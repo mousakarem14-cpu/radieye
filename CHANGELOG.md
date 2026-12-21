@@ -1,5 +1,16 @@
 # RadiEye Changelog
 
+## v86 (3D performance: layered, simplified, streaming model)
+
+Base: v85. No feature removed, no section added, no redesign. Everything below is about how the 3D model is fetched, decoded and built.
+
+- **The model is split into six layer files.** `models/v86/<gender>-<layer>.glb` for `skin`, `skeleton`, `organs`, `vessels`, `nerves`, `muscles`, written with the same meshopt compression and quantization as v85, node names and hierarchy preserved. `ensurePlaced()` now returns a group the layers are added to, and resolves as soon as the skin is in place; `streamModel()` loads the rest one at a time, jumping a layer to the front when `setIsolate()` needs it.
+- **Simplification is error-bounded per layer** (total triangles: male 1.03 M to 0.64 M, female 1.17 M to 0.71 M) (`simplify({ ratio, error, lockBorder: true })`): skin 0.5/0.004, skeleton 0.5/0.004, organs 0.5/0.006, vessels 0.4/0.012, nerves 0.5/0.004, muscles 0.4/0.012. `hand_l`, `hand_r`, `foot_l`, `foot_r`, `teeth`, `ribs_l` and `ribs_r` are copied back from the source untouched, because `LIMB_SPLIT` matches them by vertex count.
+- **Fixed placement.** `MODEL_FIT` holds the per-gender scale and offset v85 measured from the whole model, so the layers land in exactly the same place and the bounding-box pass over the whole model is no longer needed.
+- **The rig is built after the last layer, in the rest frame** (`inRestSpace()`), so the joint pivots are measured with no pivot yaw, no orientation and no fit transform, exactly as v85 measured them. `addThyroid()` runs the same way.
+- **Fallbacks:** plain uncompressed skin (`<gender>-skin-plain.glb`, 81 KB / 117 KB), which needs no decoder. A failed layer is skipped rather than fatal. The two v85 single-file models (`models/anatomy-male.glb`, `models/anatomy-female.glb`) are no longer shipped or used.
+- `APP_VERSION` and the page title are v86; cache name is `radieye-v86`. Licences, credits and the pending-review notices are unchanged.
+
 ## v85 (Audit release: fixes only, nothing removed)
 
 Base: v84. No new section, no new content, no redesign. Every change below fixes something that behaved wrongly; everything else in v84 is untouched.

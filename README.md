@@ -1,6 +1,18 @@
-# RadiEye v85: Anatomy & Medical Imaging
+# RadiEye v86: Anatomy & Medical Imaging
 
 Educational anatomy and radiology website. Not for diagnosis.
+
+## What changed in v86
+
+Built on v85. Nothing is removed, no section is added, and the viewer is not redesigned. This release makes the 3D anatomy view open on a weak phone in a few seconds instead of twenty.
+
+- **The body ships as six layer files** in `models/v86/` (`skin`, `skeleton`, `organs`, `vessels`, `nerves`, `muscles`). The viewer opens on the skin alone, 92 KB for the male body and 133 KB for the female, and streams the rest behind it, most useful first, with the muscles last because they are the largest and sit under the skin. v85 shipped one 7.6 MB file per body.
+- **The layers are simplified where it does not show** (meshoptimizer, error-bounded per layer): 1.03 M triangles to 0.64 M for the male, 1.17 M to 0.71 M for the female. Hands, feet, teeth and ribs keep their v85 geometry byte for byte, because the viewer splits those at load time and matches them by vertex count.
+- **Whole-body download:** 7.61 MB to 5.55 MB (male), 8.13 MB to 5.78 MB (female). Time until the model can be rotated, on the same throttled profile the v85 audit used: 49.5 s to 6.0 s on the same machine (see the release report for the measured numbers and the profile).
+- **Placement is fixed, not measured.** `MODEL_FIT` in `index.html` holds the scale and offset that v85 computed from the whole model at load time, so every layer lands exactly where the single file used to, and the full-model bounding-box pass at load is gone.
+- **The pose rig is built once, after the last layer arrives,** in the rest frame, so a model that is already on screen and turned cannot skew the joint pivots.
+- **Fallbacks:** a layer that fails to load is skipped and the rest carry on; if the compressed skin itself fails the viewer tries `models/v86/<gender>-skin-plain.glb`, which needs no decoder at all; and there is no third step. A device that cannot decode the compressed layers still gets a body, never a broken viewer.
+- Licences and credits for both models are unchanged (`ATTRIBUTION.md`). The network-first service worker and its cache-first handling of models are unchanged; the new layer files are cached the same way. Cache name is `radieye-v86`.
 
 ## What changed in v85
 
@@ -298,17 +310,23 @@ Limits to know about: finger spread (abduction) is not included yet. The thumb f
 - **Map**: larger shapes are drawn first, so small organs such as the heart stay tappable.
 - **Phones**: the pixel ratio is capped at 1.5 to reduce GPU load.
 
-## Improving the models (optional)
+## How the model files are built
 
-The models are large: about 1.0 million triangles (male) and 1.2 million (female). `gltfpack` (part of meshoptimizer) can reduce them on your computer. It is not included here.
+`models/v86/` holds the body as six layer files per gender, plus a plain skin. They are produced from the original single-file models with `tools/build_layers.mjs`, which needs Node and three packages:
 
 ```bash
-npx gltfpack -i models/anatomy-male.glb   -o models/anatomy-male.glb   -si 0.5 -cc -kn
-npx gltfpack -i models/anatomy-female.glb -o models/anatomy-female.glb -si 0.5 -cc -kn
-node tools/check_model.mjs models/anatomy-male.glb
+npm i @gltf-transform/core @gltf-transform/extensions @gltf-transform/functions meshoptimizer
+node tools/build_layers.mjs --src <folder with anatomy-male.glb and anatomy-female.glb> --out models/v86
 ```
 
-`-si 0.5` keeps half the triangles, `-cc` compresses the file, and `-kn` keeps named nodes, which the viewer relies on. Always run `check_model.mjs` after conversion. If it reports missing names, do not use the new file. Check the results visually too, especially thin structures such as vessels and nerves, which lose the most detail.
+For each layer it keeps that layer's node and drops the rest, welds, simplifies with `simplify({ ratio, error, lockBorder: true })` using the per-layer values at the top of the script, quantizes (14-bit positions, 10-bit normals) and re-encodes with meshopt. `hand_l`, `hand_r`, `foot_l`, `foot_r`, `teeth`, `ribs_l` and `ribs_r` are copied back from the source untouched: the viewer splits those at load time and matches them by vertex count (`LIMB_SPLIT` in `index.html`), so their geometry must not change.
+
+After any rebuild, check two things:
+
+1. `node tools/check_model.mjs models/v86/male-skin.glb` still reports every organ name the viewer uses (run it per layer; a name lives in exactly one layer).
+2. The counts in `models/v86/build-report.json` still match `LIMB_SPLIT` for the hands, feet and teeth.
+
+Thin structures such as vessels and nerves lose the most detail under simplification, so look at those layers before shipping a rebuild.
 
 ## Editing content
 

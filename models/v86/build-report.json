@@ -1,0 +1,142 @@
+[
+  {
+    "gender": "male",
+    "system": "v85 single file",
+    "bytes": 7614076,
+    "tris": 1026032,
+    "verts": 986873,
+    "meshes": 128
+  },
+  {
+    "gender": "male",
+    "system": "skin",
+    "bytes": 94336,
+    "tris": 20338,
+    "verts": 10566,
+    "meshes": 1,
+    "trisBefore": 40676
+  },
+  {
+    "gender": "male",
+    "system": "skin-plain",
+    "bytes": 81324,
+    "tris": 14236,
+    "verts": 7488,
+    "meshes": 1
+  },
+  {
+    "gender": "male",
+    "system": "skeleton",
+    "bytes": 732088,
+    "tris": 110740,
+    "verts": 86139,
+    "meshes": 28,
+    "trisBefore": 136674
+  },
+  {
+    "gender": "male",
+    "system": "organs",
+    "bytes": 1086388,
+    "tris": 136418,
+    "verts": 133138,
+    "meshes": 34,
+    "trisBefore": 251056
+  },
+  {
+    "gender": "male",
+    "system": "vessels",
+    "bytes": 636556,
+    "tris": 92936,
+    "verts": 77291,
+    "meshes": 22,
+    "trisBefore": 213926
+  },
+  {
+    "gender": "male",
+    "system": "nerves",
+    "bytes": 57452,
+    "tris": 9108,
+    "verts": 6472,
+    "meshes": 2,
+    "trisBefore": 18218
+  },
+  {
+    "gender": "male",
+    "system": "muscles",
+    "bytes": 2940276,
+    "tris": 273360,
+    "verts": 418343,
+    "meshes": 41,
+    "trisBefore": 365482
+  },
+  {
+    "gender": "female",
+    "system": "v85 single file",
+    "bytes": 8134732,
+    "tris": 1168999,
+    "verts": 1056771,
+    "meshes": 133
+  },
+  {
+    "gender": "female",
+    "system": "skin",
+    "bytes": 136020,
+    "tris": 32104,
+    "verts": 16054,
+    "meshes": 1,
+    "trisBefore": 64214
+  },
+  {
+    "gender": "female",
+    "system": "skin-plain",
+    "bytes": 117356,
+    "tris": 22472,
+    "verts": 11238,
+    "meshes": 1
+  },
+  {
+    "gender": "female",
+    "system": "skeleton",
+    "bytes": 719848,
+    "tris": 109504,
+    "verts": 85344,
+    "meshes": 28,
+    "trisBefore": 136674
+  },
+  {
+    "gender": "female",
+    "system": "organs",
+    "bytes": 1327192,
+    "tris": 192545,
+    "verts": 159489,
+    "meshes": 39,
+    "trisBefore": 370485
+  },
+  {
+    "gender": "female",
+    "system": "vessels",
+    "bytes": 650256,
+    "tris": 96572,
+    "verts": 79314,
+    "meshes": 22,
+    "trisBefore": 213926
+  },
+  {
+    "gender": "female",
+    "system": "nerves",
+    "bytes": 57516,
+    "tris": 9108,
+    "verts": 6481,
+    "meshes": 2,
+    "trisBefore": 18218
+  },
+  {
+    "gender": "female",
+    "system": "muscles",
+    "bytes": 2890048,
+    "tris": 272922,
+    "verts": 416995,
+    "meshes": 41,
+    "trisBefore": 365482
+  }
+]

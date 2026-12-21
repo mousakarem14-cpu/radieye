@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>RadiEye v85 — Anatomy &amp; Medical Imaging</title>
+<title>RadiEye v86 — Anatomy &amp; Medical Imaging</title>
 <meta name="description" content="Interactive anatomy and medical imaging reference: a 3D body, X-ray, CT, MRI and ultrasound views, and patient positioning. For teaching, not for diagnosis.">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
@@ -1024,7 +1024,7 @@
   document.querySelectorAll("[data-open]").forEach((b) => b.addEventListener("click", () => go(b.dataset.open)));
 
   /* ---------- v80: sharing, contact, and the visible error state ---------- */
-  const APP_VERSION = "v85";
+  const APP_VERSION = "v86";
   const SITE_URL = "https://mousakarem14-cpu.github.io/radieye/";
   const BASE_TITLE = document.title;
   const ORGAN_HASH = /^#\/organ\/([A-Za-z0-9_-]+)$/;
@@ -1132,7 +1132,6 @@
   /* ---------- embedded models + shared 3D viewer ---------- */
   let payload = null;
   try { payload = JSON.parse($("embedded-glb-data").textContent || "null"); } catch (e) { payload = null; }
-  const modelCache = {};
   let loadCb = null;
   const yieldUI = () => new Promise((r) => setTimeout(r, 0));
   async function decodeB64(raw) {
@@ -1148,39 +1147,31 @@
     }
     return out;
   }
-  async function loadGltf(name) {
-    if (modelCache[name]) return modelCache[name];
-    await loadThree();
-    const baseUrl = name === "female" ? "./models/anatomy-female.glb" : "./models/anatomy-male.glb";
-    const ENABLE_LOD_FILES = false; // Set true after running tools/make_lod_models.sh
-    async function pickLodUrl(fullUrl) {
-      if (!ENABLE_LOD_FILES) return fullUrl;
-      const q = (window.RADIEYE_QUALITY && window.RADIEYE_QUALITY.effective) ? window.RADIEYE_QUALITY.effective() : "balanced";
-      const candidates = q === "low"
-        ? [fullUrl.replace(/\.glb$/, "-lod2.glb"), fullUrl.replace(/\.glb$/, "-lod1.glb"), fullUrl]
-        : q === "balanced"
-          ? [fullUrl.replace(/\.glb$/, "-lod1.glb"), fullUrl]
-          : [fullUrl];
-      for (const c of candidates) {
-        if (c === fullUrl) return fullUrl;
-        try {
-          const r = await fetch(c, { method: "HEAD" });
-          if (r.ok) return c;
-        } catch (_) {}
-      }
-      return fullUrl;
+  /* v86: the body ships as six files, one per layer. The 3D view opens on the skin
+     (about 95 KB) instead of the whole 7.6 MB body, and the inner layers stream in
+     behind it. MODEL_FIT is the placement v85 measured from the whole model at load
+     time; it is fixed here so every layer lands exactly where it did before. */
+  const MODEL_FIT = {
+    male: { s: 1.86108061426, pos: [1.20635341e-5, -1.6, 2.04664095e-5] },
+    female: { s: 1.97530863616, pos: [2.3657699e-4, -1.6, 1.97504773e-5] },
+  };
+  const MODEL_SYSTEMS = ["skin", "skeleton", "organs", "vessels", "nerves", "muscles"];
+  const systemUrl = (g, sys) => "./models/v86/" + g + "-" + sys + ".glb";
+  const plainSkinUrl = (g) => "./models/v86/" + g + "-skin-plain.glb";
+  // Which layer file holds each mesh, so isolating an organ can pull its layer to the front of the queue.
+  const MESH_SYSTEM = {abdominal_muscles:"muscles",adductors_l:"muscles",adductors_r:"muscles",adrenal_l:"organs",adrenal_r:"organs",aorta:"vessels",appendix:"organs",arteries_abdomen:"vessels",arteries_arm_l:"vessels",arteries_arm_r:"vessels",arteries_head:"vessels",arteries_leg_l:"vessels",arteries_leg_r:"vessels",arteries_pelvis:"vessels",arteries_thorax:"vessels",back_muscles_l:"muscles",back_muscles_r:"muscles",bladder:"organs",brain:"organs",brainstem:"organs",breast_l:"organs",breast_r:"organs",bronchi:"organs",calf_l:"muscles",calf_r:"muscles",carotid_l:"vessels",carotid_r:"vessels",cerebellum:"organs",chest_muscles_l:"muscles",chest_muscles_r:"muscles",clavicle_l:"skeleton",clavicle_r:"skeleton",colon:"organs",coronary_arteries:"vessels",cranial_nerves:"nerves",deltoid_l:"muscles",deltoid_r:"muscles",diaphragm:"muscles",esophagus:"organs",eye_l:"organs",eye_r:"organs",fallopian_tubes:"organs",femur_l:"skeleton",femur_r:"skeleton",foot_l:"skeleton",foot_muscles_l:"muscles",foot_muscles_r:"muscles",foot_r:"skeleton",forearm_l:"skeleton",forearm_muscles_l:"muscles",forearm_muscles_r:"muscles",forearm_r:"skeleton",gallbladder:"organs",gluteal_l:"muscles",gluteal_r:"muscles",hamstrings_l:"muscles",hamstrings_r:"muscles",hand_l:"skeleton",hand_muscles_l:"muscles",hand_muscles_r:"muscles",hand_r:"skeleton",heart:"organs",humerus_l:"skeleton",humerus_r:"skeleton",iliopsoas_l:"muscles",iliopsoas_r:"muscles",intercostals_l:"muscles",intercostals_r:"muscles",kidney_l:"organs",kidney_r:"organs",larynx:"organs",liver:"organs",lower_leg_l:"skeleton",lower_leg_r:"skeleton",lung_l:"organs",lung_r:"organs",mandible:"skeleton",neck_muscles_l:"muscles",neck_muscles_r:"muscles",ovary_l:"organs",ovary_r:"organs",pancreas:"organs",patella_l:"skeleton",patella_r:"skeleton",pelvic_floor:"muscles",pelvis:"skeleton",pharynx:"organs",pituitary:"organs",prostate:"organs",pulmonary_vessels:"vessels",quadriceps_l:"muscles",quadriceps_r:"muscles",reproductive:"organs",ribs_l:"skeleton",ribs_r:"skeleton",rotator_cuff_l:"muscles",rotator_cuff_r:"muscles",salivary_glands:"organs",scapula_l:"skeleton",scapula_r:"skeleton",shin_muscles_l:"muscles",shin_muscles_r:"muscles",shoulder_muscles_l:"muscles",shoulder_muscles_r:"muscles",skin:"skin",skull:"skeleton",small_intestine:"organs",spinal_cord:"nerves",spine_cervical:"skeleton",spine_lumbar:"skeleton",spine_thoracic:"skeleton",spleen:"organs",sternum:"skeleton",stomach:"organs",teeth:"skeleton",thymus:"organs",tongue:"organs",trachea:"organs",trapezius_l:"muscles",trapezius_r:"muscles",upper_arm_muscles_l:"muscles",upper_arm_muscles_r:"muscles",ureter_l:"organs",ureter_r:"organs",uterus:"organs",vagina:"organs",veins_abdomen:"vessels",veins_arm_l:"vessels",veins_arm_r:"vessels",veins_leg_l:"vessels",veins_leg_r:"vessels",veins_pelvis:"vessels",veins_thorax:"vessels",vena_cava_inferior:"vessels",vena_cava_superior:"vessels"};
+
+  const systemCache = {};
+  function loadSystemGlb(url) {
+    if (!systemCache[url]) {
+      systemCache[url] = loadThree().then(() => new Promise((res, rej) => {
+        const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+        loader.load(url, (gltf) => { if (loadCb) loadCb(1); res(gltf); }, undefined,
+          () => rej(new Error("Could not load " + url + ". Serve this folder over http(s) (e.g. GitHub Pages).")));
+      }));
+      systemCache[url].catch(() => { delete systemCache[url]; });
     }
-    const url = await pickLodUrl(baseUrl);
-    const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
-    modelCache[name] = await new Promise((res, rej) => {
-      loader.load(
-        url,
-        (gltf) => { if (loadCb) loadCb(1); res(gltf); },
-        (evt) => { if (loadCb && evt.total) loadCb(Math.min(0.98, evt.loaded / evt.total)); },
-        (err) => rej(new Error("Could not load " + url + ". Serve this folder over http(s) (e.g. Live Server / GitHub Pages)."))
-      );
-    });
-    return modelCache[name];
+    return systemCache[url];
   }
 
   const CATS = {
@@ -1720,25 +1711,65 @@
       mesh.parent.remove(mesh);
     });
   }
+  /* v86: one record per gender. `scene` is a group the layer files are added to; `first`
+     resolves as soon as the skin is in place and the rest of the layers follow behind it. */
   async function ensurePlaced(name) {
     if (placed[name]) return placed[name];
-    const gltf = await loadGltf(name);
-    const scene = gltf.scene;
-    splitBones(scene);
-    splitLimbBones(scene, name);
-    addThyroid(scene);
-    scene.position.set(0, 0, 0); scene.scale.set(1, 1, 1); scene.rotation.set(0, 0, 0);
-    scene.updateMatrixWorld(true);
-    const box = new THREE.Box3().setFromObject(scene);
-    const size = box.getSize(new THREE.Vector3());
-    const center = box.getCenter(new THREE.Vector3());
-    const s = 3.2 / Math.max(size.y, 0.0001);
-    scene.scale.setScalar(s);
-    scene.position.copy(center).multiplyScalar(-s);
-    scene.updateMatrixWorld(true);
-    tagModel(scene);
-    placed[name] = { scene, rig: buildRig(scene) };
-    return placed[name];
+    const fit = MODEL_FIT[name] || MODEL_FIT.male;
+    const rec = { scene: new THREE.Group(), rig: null, systems: new Set(), counts: {}, done: false, failed: new Set(), want: new Set(), single: false, onChunk: null, onCounts: null, onReady: null, onDone: null };
+    rec.scene.name = "anatomy-" + name;
+    rec.scene.scale.setScalar(fit.s);
+    rec.scene.position.set(fit.pos[0], fit.pos[1], fit.pos[2]);
+    rec.queue = MODEL_SYSTEMS.slice();
+    placed[name] = rec;
+    rec.first = new Promise((res) => { rec.firstResolve = res; });
+    rec.run = streamModel(name, rec);
+    rec.run.catch((err) => console.warn("RadiEye: the layered model stopped early.", err));
+    await rec.first;
+    return rec;
+  }
+
+  function addModelChunk(rec, gltfScene, sys, name) {
+    if (sys === "skeleton") { splitBones(gltfScene); splitLimbBones(gltfScene, name); }
+    tagModel(gltfScene);
+    rec.scene.add(gltfScene);
+    rec.systems.add(sys);
+    if (rec.onChunk) rec.onChunk(sys);
+  }
+
+  async function streamModel(name, rec) {
+    try {
+      const gltf = await loadSystemGlb(systemUrl(name, "skin"));
+      addModelChunk(rec, gltf.scene, "skin", name);
+    } catch (err) {
+      // No mesh-compressed skin: a plain skin needs no decoder, and the single file is the last resort.
+      console.warn("RadiEye: the layered skin did not load.", err);
+      rec.failed.add("skin");
+      try {
+        const plain = await loadSystemGlb(plainSkinUrl(name));
+        addModelChunk(rec, plain.scene, "skin", name);
+      } catch (err2) {
+        console.warn("RadiEye: the plain skin did not load either.", err2);
+        rec.firstResolve();
+        throw err2;
+      }
+    }
+    rec.firstResolve();
+    while (rec.queue.length) {
+      let i = rec.queue.findIndex((s) => rec.want.has(s));
+      if (i < 0) i = 0;
+      const sys = rec.queue.splice(i, 1)[0];
+      if (rec.single || rec.failed.has(sys)) continue;
+      try {
+        const gltf = await loadSystemGlb(systemUrl(name, sys));
+        addModelChunk(rec, gltf.scene, sys, name);
+      } catch (err) {
+        rec.failed.add(sys);
+        console.warn("RadiEye: the " + sys + " layer did not load.", err);
+      }
+    }
+    rec.done = true;
+    if (rec.onDone) rec.onDone();
   }
 
   // Pose values (degrees). Positive flexion bends forward; abduction moves a limb outward; slider ranges are deliberately wide.
@@ -1977,6 +2008,41 @@
         if (mode !== "normal" && cat === "Skin" && IMAGING[mode].Skin[1] === 0) vis = false;
         o.visible = vis;
       });
+    }
+    /* v86: the layers arrive one at a time, so the rig and the thyroid are measured after the
+       model may already be on screen and turned. They are measured in the rest frame, exactly
+       where v85 measured them: no pivot yaw, no orientation, no fit transform. */
+    function inRestSpace(st, fn) {
+      const yaw0 = pivot.rotation.y, or0 = orient.rotation.clone();
+      const s0 = st.scene.scale.x, p0 = st.scene.position.clone();
+      pivot.rotation.y = 0; orient.rotation.set(0, 0, 0);
+      st.scene.scale.setScalar(1); st.scene.position.set(0, 0, 0);
+      st.scene.updateMatrixWorld(true);
+      try { return fn(); }
+      finally {
+        st.scene.scale.setScalar(s0); st.scene.position.copy(p0);
+        pivot.rotation.y = yaw0; orient.rotation.copy(or0);
+        st.scene.updateMatrixWorld(true);
+        applyCut();
+      }
+    }
+    /* v86: building the rig walks every vertex of the body, which is the single most expensive
+       thing the viewer does (about 5 s on a slow phone). It used to run at load, after the model
+       was already on screen. It now runs the first time the pose tools are used, so opening the
+       3D view never pays for it, and the result is identical. */
+    function rigPrereqs() {
+      if (!cur) return false;
+      return ["spine_lumbar", "spine_cervical", "humerus_l", "humerus_r", "femur_l", "femur_r"].every((n) => !!cur.scene.getObjectByName(n));
+    }
+    let rigBusy = false;
+    function ensureRig() {
+      if (!cur || cur.rig) return !!cur;
+      if (rigBusy || !rigPrereqs()) return false;
+      rigBusy = true;
+      try { cur.rig = inRestSpace(cur, () => buildRig(cur.scene)); }
+      finally { rigBusy = false; }
+      applyPose();
+      return !!cur.rig;
     }
     function applyPose() {
       if (!cur || !cur.rig) return;
@@ -2283,20 +2349,48 @@
     };
 
     return {
-      async setModel(name) {
+      async setModel(name, hooks) {
         const st = await ensurePlaced(name);
         if (cur && cur.scene.parent === orient) orient.remove(cur.scene);
         cur = st;
         orient.add(st.scene);
+        st.onCounts = (hooks && hooks.onCounts) || null;
+        st.onReady = (hooks && hooks.onReady) || null;
+        const report = () => {
+          const counts = {};
+          st.scene.traverse((o) => { if (o.isMesh && o.userData.cat) counts[o.userData.cat] = (counts[o.userData.cat] || 0) + 1; });
+          st.counts = counts;
+          if (st.onCounts) st.onCounts(counts);
+        };
+        st.onChunk = (sys) => {
+          if (sys === "organs") inRestSpace(st, () => addThyroid(st.scene));
+          applyMode(); applyCats(); report();
+        };
+        const finish = () => {
+          applyPose(); report();
+          if (st.onReady) st.onReady(rigPrereqs());
+        };
+        st.onDone = finish;
         applyMode();
         applyPose();
         applyCats();
         if (isolatedSet) frameVisible();
-        const counts = {};
-        st.scene.traverse((o) => { if (o.isMesh && o.userData.cat) counts[o.userData.cat] = (counts[o.userData.cat] || 0) + 1; });
-        return { counts, rig: !!st.rig };
+        report();
+        if (st.done) finish();
+        return { counts: st.counts, rig: !!st.rig, streaming: !st.done };
       },
-      refresh() { if (!refreshQueued) { refreshQueued = true; requestAnimationFrame(() => { refreshQueued = false; applyPose(); }); } },
+      refresh() { if (!refreshQueued) { refreshQueued = true; requestAnimationFrame(() => { refreshQueued = false; if (cur && !cur.rig) ensureRig(); applyPose(); }); } },
+      /* Called when the pose tools are opened: shows a message, lets it paint, then builds the rig. */
+      preparePose() {
+        if (!cur || cur.rig) return Promise.resolve(!!(cur && cur.rig));
+        const msg = document.getElementById("viewer-status");
+        if (msg) msg.textContent = "Preparing the pose tools…";
+        return new Promise((res) => requestAnimationFrame(() => setTimeout(() => {
+          const ok = ensureRig();
+          if (msg) msg.textContent = ok ? "Drag to rotate · pinch or scroll to zoom" : "Pose tools are not available for this model.";
+          res(ok);
+        }, 0)));
+      },
       setMode(m) { mode = m; applyMode(); applyCats(); },
       setCut(v) { cutPlane.constant = v; },
       setCutAxis(a) { cutLocal.set(a === "sagittal" ? -1 : 0, a === "axial" ? -1 : 0, a === "coronal" ? -1 : 0); applyCut(); },
@@ -2329,6 +2423,10 @@
       setIsolate(names) {
         isolatedNames = (names && names.length) ? names : null;
         isolatedSet = isolatedNames ? new Set(isolatedNames.map((n) => n.toLowerCase())) : null;
+        // v86: if the organ sits in a layer that has not arrived yet, fetch that layer next.
+        if (isolatedSet && cur && cur.want && !cur.done) {
+          isolatedNames.forEach((n) => { const sys = MESH_SYSTEM[String(n).toLowerCase()]; if (sys && !cur.systems.has(sys)) cur.want.add(sys); });
+        }
         applyCats();
         if (isolatedSet) frameVisible(); else { targetDist = 6.2; panX = 0; panY = 0; }
         const sIso = document.getElementById("sel-isolate");
@@ -2482,12 +2580,21 @@
     vStatus.textContent = "Loading model…"; vStatus.className = ""; vStatus.classList.remove("quiet");
     try {
       loadCb = (p) => { vStatus.classList.add("loading"); vStatus.style.setProperty("--p", Math.round(p * 100) + "%"); vStatus.textContent = "Loading 3D model… " + Math.round(p * 100) + "%"; };
-      let info;
-      window.viewer = viewer; try { info = await viewer.setModel(viewerGender); } finally { loadCb = null; vStatus.classList.remove("loading"); }
+      window.viewer = viewer;
+      const info = await viewer.setModel(viewerGender, {
+        onCounts: (counts) => buildLayerChips(counts),
+        onReady: (hasRig) => {
+          vStatus.classList.remove("loading");
+          vStatus.textContent = hasRig ? "Drag to rotate · pinch or scroll to zoom" : "Pose tools are not available for this model.";
+          vStatus.classList.toggle("err", !hasRig);
+        },
+      });
+      loadCb = null;
+      vStatus.classList.remove("loading");
       buildLayerChips(info.counts);
-      vStatus.textContent = info.rig ? "Drag to rotate · pinch or scroll to zoom" : "Pose tools are not available for this model.";
-      if (!info.rig) vStatus.classList.add("err");
-    } catch (err) { vStatus.textContent = err.message; vStatus.classList.add("err"); }
+      if (info.streaming) { vStatus.textContent = "Drag to rotate · pinch or scroll to zoom · loading the inner layers…"; }
+      else { vStatus.textContent = info.rig ? "Drag to rotate · pinch or scroll to zoom" : "Pose tools are not available for this model."; if (!info.rig) vStatus.classList.add("err"); }
+    } catch (err) { loadCb = null; vStatus.classList.remove("loading"); vStatus.textContent = err.message; vStatus.classList.add("err"); }
   }
   async function viewerStart() {
     if (!THREE) {
@@ -2531,6 +2638,7 @@
   }
   function startAnim(name) {
     stopAnim();
+    if (viewer) { const p = viewer.preparePose(); if (p && p.then) { p.then(() => { if (animName !== name) return; animStart = performance.now(); }); } }
     animName = name; animStart = performance.now();
     document.querySelectorAll("[data-anim]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.anim === name)));
     animFrameId = requestAnimationFrame(animFrame);
@@ -2564,7 +2672,11 @@
   document.querySelectorAll("[data-tab]").forEach((b) => b.addEventListener("click", () => {
     document.querySelectorAll("[data-tab]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
     ["layers", "pose", "img"].forEach((t) => $("tab-" + t).classList.toggle("hide", t !== b.dataset.tab));
+    if (b.dataset.tab === "pose" && viewer) viewer.preparePose();
   }));
+
+  document.querySelectorAll("#tab-pose button, #tab-pose [data-preset]").forEach((b) => b.addEventListener("click", () => { if (viewer) viewer.preparePose(); }, { capture: true }));
+  document.querySelectorAll("#tab-pose input[type=range]").forEach((r) => r.addEventListener("pointerdown", () => { if (viewer) viewer.preparePose(); }, { capture: true, passive: true }));
 
   $("v-panel").addEventListener("click", () => {
     const panel = document.querySelector(".vpanel");
