@@ -1,5 +1,22 @@
 # RadiEye Changelog
 
+## v91 (A real spine: 48 fitted nodes replace the three block meshes)
+
+Base: v94. Geometry only: no new section, no content change, no redesign, and the layer files are unchanged.
+
+- **`models/v86/spine.glb` + `spine_manifest.json`** added; `attachSpine()` runs when the skeleton layer loads and replaces the lumbar, thoracic and cervical blocks.
+- **48 nodes**: C1-C7, T1-T12, L1-L5, sacrum, 23 discs. Meshes are collected first and reparented after, because moving during `traverse()` mutates the child list.
+- **Groups keep the names the pose rig needs**: `spine_cervical` (7), `spine_thoracic` (12), `spine_lumbar` (5 + sacrum), `spine_discs` (23). `buildRig()` reads its pivots from those names and returns null without them.
+- **One rigid fit**: the thoracic group lands within 0.0003 units of the block it replaces; no per-region scale.
+- **Normals are computed at load.** The file has POSITION only, no normals and no material, so the nodes rendered black until `computeVertexNormals()` ran in `attachSpine()`.
+- **`viewer.invalidate()`** bumps the scene version and re-applies the mode and the layer visibility, so a late-arriving chunk gets its material.
+- **`structObjs(key)`** falls back to the object with that name and returns every mesh under it, so the three region keys still resolve now that they are groups.
+- **48 new structure entries** (24 vertebrae, sacrum, 23 discs) with Arabic labels; structures 135 -> 183.
+- **Per-level case highlight**: the case card resolves `["disc_L4_L5","L4","L5"]` from the case level, waits for the node, isolates exactly those, and reports the result in the status line: "Highlight: the L4-L5 disc with the L4 and L5 vertebrae." Falls back to the region with the old wording when the level is not available.
+- **Measured on the real UI**: swap log "RadiEye: spine replaced with 48 fitted nodes."; node centres and heights as listed above; pose sliders present after the swap (104); no console warnings.
+- Cache name is `radieye-v91`.
+
+
 ## v94 (Structure lookup: one key can be many meshes)
 
 Base: v90. A defect fix. No new section, no new content, geometry and layer files unchanged.

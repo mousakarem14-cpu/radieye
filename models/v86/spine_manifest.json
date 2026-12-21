@@ -1,0 +1,1154 @@
+[
+ {
+  "node": "C1",
+  "english": [
+   "Atlas"
+  ],
+  "fma": [
+   "FMA12519"
+  ],
+  "source_files": [
+   "FJ3176"
+  ],
+  "tris": 2094,
+  "verts": 1433,
+  "bbox_min": [
+   -0.0414,
+   1.5402,
+   -0.0872
+  ],
+  "bbox_max": [
+   0.0402,
+   1.5594,
+   -0.0402
+  ]
+ },
+ {
+  "node": "C2",
+  "english": [
+   "Axis"
+  ],
+  "fma": [
+   "FMA12520"
+  ],
+  "source_files": [
+   "FJ3177"
+  ],
+  "tris": 2288,
+  "verts": 1540,
+  "bbox_min": [
+   -0.026,
+   1.5112,
+   -0.0861
+  ],
+  "bbox_max": [
+   0.0246,
+   1.5563,
+   -0.0363
+  ]
+ },
+ {
+  "node": "C3",
+  "english": [
+   "Third cervical vertebra"
+  ],
+  "fma": [
+   "FMA12521"
+  ],
+  "source_files": [
+   "FJ3161"
+  ],
+  "tris": 2030,
+  "verts": 1323,
+  "bbox_min": [
+   -0.0298,
+   1.495,
+   -0.0874
+  ],
+  "bbox_max": [
+   0.0285,
+   1.5237,
+   -0.0377
+  ]
+ },
+ {
+  "node": "C4",
+  "english": [
+   "Fourth cervical vertebra"
+  ],
+  "fma": [
+   "FMA12522"
+  ],
+  "source_files": [
+   "FJ3164"
+  ],
+  "tris": 2410,
+  "verts": 1469,
+  "bbox_min": [
+   -0.0278,
+   1.4826,
+   -0.0887
+  ],
+  "bbox_max": [
+   0.0264,
+   1.5101,
+   -0.0403
+  ]
+ },
+ {
+  "node": "C5",
+  "english": [
+   "Fifth cervical vertebra"
+  ],
+  "fma": [
+   "FMA12523"
+  ],
+  "source_files": [
+   "FJ3167"
+  ],
+  "tris": 2196,
+  "verts": 1539,
+  "bbox_min": [
+   -0.0297,
+   1.4718,
+   -0.0904
+  ],
+  "bbox_max": [
+   0.0283,
+   1.496,
+   -0.0357
+  ]
+ },
+ {
+  "node": "C6",
+  "english": [
+   "Sixth cervical vertebra"
+  ],
+  "fma": [
+   "FMA12524"
+  ],
+  "source_files": [
+   "FJ3170"
+  ],
+  "tris": 2374,
+  "verts": 1498,
+  "bbox_min": [
+   -0.0313,
+   1.4596,
+   -0.0913
+  ],
+  "bbox_max": [
+   0.0299,
+   1.4827,
+   -0.0288
+  ]
+ },
+ {
+  "node": "C7",
+  "english": [
+   "Seventh cervical vertebra"
+  ],
+  "fma": [
+   "FMA12525"
+  ],
+  "source_files": [
+   "FJ3172"
+  ],
+  "tris": 1820,
+  "verts": 1324,
+  "bbox_min": [
+   -0.0332,
+   1.4427,
+   -0.0896
+  ],
+  "bbox_max": [
+   0.0319,
+   1.4698,
+   -0.0209
+  ]
+ },
+ {
+  "node": "T1",
+  "english": [
+   "First thoracic vertebra"
+  ],
+  "fma": [
+   "FMA9165"
+  ],
+  "source_files": [
+   "FJ3158"
+  ],
+  "tris": 1700,
+  "verts": 1078,
+  "bbox_min": [
+   -0.0374,
+   1.4252,
+   -0.0865
+  ],
+  "bbox_max": [
+   0.0359,
+   1.4549,
+   -0.0167
+  ]
+ },
+ {
+  "node": "T2",
+  "english": [
+   "Second thoracic vertebra"
+  ],
+  "fma": [
+   "FMA9187"
+  ],
+  "source_files": [
+   "FJ3160"
+  ],
+  "tris": 1938,
+  "verts": 1161,
+  "bbox_min": [
+   -0.0359,
+   1.4046,
+   -0.0823
+  ],
+  "bbox_max": [
+   0.0346,
+   1.4384,
+   -0.0117
+  ]
+ },
+ {
+  "node": "T3",
+  "english": [
+   "Third thoracic vertebra"
+  ],
+  "fma": [
+   "FMA9209"
+  ],
+  "source_files": [
+   "FJ3163"
+  ],
+  "tris": 2038,
+  "verts": 1175,
+  "bbox_min": [
+   -0.033,
+   1.3802,
+   -0.0763
+  ],
+  "bbox_max": [
+   0.0318,
+   1.4198,
+   -0.001
+  ]
+ },
+ {
+  "node": "T4",
+  "english": [
+   "Fourth thoracic vertebra"
+  ],
+  "fma": [
+   "FMA9248"
+  ],
+  "source_files": [
+   "FJ3166"
+  ],
+  "tris": 2066,
+  "verts": 1210,
+  "bbox_min": [
+   -0.0355,
+   1.3557,
+   -0.0692
+  ],
+  "bbox_max": [
+   0.0343,
+   1.3994,
+   0.0002
+  ]
+ },
+ {
+  "node": "T5",
+  "english": [
+   "Fifth thoracic vertebra"
+  ],
+  "fma": [
+   "FMA9922"
+  ],
+  "source_files": [
+   "FJ3169"
+  ],
+  "tris": 2280,
+  "verts": 1321,
+  "bbox_min": [
+   -0.0362,
+   1.3178,
+   -0.0656
+  ],
+  "bbox_max": [
+   0.0349,
+   1.3753,
+   0.0004
+  ]
+ },
+ {
+  "node": "T6",
+  "english": [
+   "Sixth thoracic vertebra"
+  ],
+  "fma": [
+   "FMA9945"
+  ],
+  "source_files": [
+   "FJ3171"
+  ],
+  "tris": 2248,
+  "verts": 1353,
+  "bbox_min": [
+   -0.0364,
+   1.2874,
+   -0.0648
+  ],
+  "bbox_max": [
+   0.035,
+   1.3471,
+   -0.0008
+  ]
+ },
+ {
+  "node": "T7",
+  "english": [
+   "Seventh thoracic vertebra"
+  ],
+  "fma": [
+   "FMA9968"
+  ],
+  "source_files": [
+   "FJ3173"
+  ],
+  "tris": 2574,
+  "verts": 1478,
+  "bbox_min": [
+   -0.0372,
+   1.2573,
+   -0.0666
+  ],
+  "bbox_max": [
+   0.0363,
+   1.3198,
+   -0.0003
+  ]
+ },
+ {
+  "node": "T8",
+  "english": [
+   "Eighth thoracic vertebra"
+  ],
+  "fma": [
+   "FMA9991"
+  ],
+  "source_files": [
+   "FJ3174"
+  ],
+  "tris": 2424,
+  "verts": 1392,
+  "bbox_min": [
+   -0.0337,
+   1.2318,
+   -0.0716
+  ],
+  "bbox_max": [
+   0.0322,
+   1.291,
+   -0.0005
+  ]
+ },
+ {
+  "node": "T9",
+  "english": [
+   "Ninth thoracic vertebra"
+  ],
+  "fma": [
+   "FMA10014"
+  ],
+  "source_files": [
+   "FJ3175"
+  ],
+  "tris": 2586,
+  "verts": 1443,
+  "bbox_min": [
+   -0.0344,
+   1.2046,
+   -0.0773
+  ],
+  "bbox_max": [
+   0.033,
+   1.2628,
+   -0.0058
+  ]
+ },
+ {
+  "node": "T10",
+  "english": [
+   "Tenth thoracic vertebra"
+  ],
+  "fma": [
+   "FMA10037"
+  ],
+  "source_files": [
+   "FJ3154"
+  ],
+  "tris": 2790,
+  "verts": 1584,
+  "bbox_min": [
+   -0.0337,
+   1.1778,
+   -0.0837
+  ],
+  "bbox_max": [
+   0.0322,
+   1.2351,
+   -0.0074
+  ]
+ },
+ {
+  "node": "T11",
+  "english": [
+   "Eleventh thoracic vertebra"
+  ],
+  "fma": [
+   "FMA10059"
+  ],
+  "source_files": [
+   "FJ3155"
+  ],
+  "tris": 2674,
+  "verts": 1593,
+  "bbox_min": [
+   -0.0268,
+   1.1537,
+   -0.0921
+  ],
+  "bbox_max": [
+   0.0256,
+   1.2073,
+   -0.0126
+  ]
+ },
+ {
+  "node": "T12",
+  "english": [
+   "Twelfth thoracic vertebra"
+  ],
+  "fma": [
+   "FMA10081"
+  ],
+  "source_files": [
+   "FJ3156"
+  ],
+  "tris": 2772,
+  "verts": 1593,
+  "bbox_min": [
+   -0.0224,
+   1.128,
+   -0.101
+  ],
+  "bbox_max": [
+   0.0211,
+   1.1796,
+   -0.0222
+  ]
+ },
+ {
+  "node": "L1",
+  "english": [
+   "First lumbar vertebra"
+  ],
+  "fma": [
+   "FMA13072"
+  ],
+  "source_files": [
+   "FJ3157"
+  ],
+  "tris": 2972,
+  "verts": 1682,
+  "bbox_min": [
+   -0.0358,
+   1.0932,
+   -0.1091
+  ],
+  "bbox_max": [
+   0.0345,
+   1.15,
+   -0.0288
+  ]
+ },
+ {
+  "node": "L2",
+  "english": [
+   "Second lumbar vertebra"
+  ],
+  "fma": [
+   "FMA13073"
+  ],
+  "source_files": [
+   "FJ3159"
+  ],
+  "tris": 3214,
+  "verts": 1875,
+  "bbox_min": [
+   -0.0404,
+   1.0703,
+   -0.1143
+  ],
+  "bbox_max": [
+   0.0391,
+   1.1178,
+   -0.0339
+  ]
+ },
+ {
+  "node": "L3",
+  "english": [
+   "Third lumbar vertebra"
+  ],
+  "fma": [
+   "FMA13074"
+  ],
+  "source_files": [
+   "FJ3162"
+  ],
+  "tris": 3272,
+  "verts": 1849,
+  "bbox_min": [
+   -0.0402,
+   1.0457,
+   -0.115
+  ],
+  "bbox_max": [
+   0.0388,
+   1.0877,
+   -0.0291
+  ]
+ },
+ {
+  "node": "L4",
+  "english": [
+   "Fourth lumbar vertebra"
+  ],
+  "fma": [
+   "FMA13075"
+  ],
+  "source_files": [
+   "FJ3165"
+  ],
+  "tris": 3512,
+  "verts": 1968,
+  "bbox_min": [
+   -0.0428,
+   1.0167,
+   -0.11
+  ],
+  "bbox_max": [
+   0.0414,
+   1.0614,
+   -0.0258
+  ]
+ },
+ {
+  "node": "L5",
+  "english": [
+   "Fifth lumbar vertebra"
+  ],
+  "fma": [
+   "FMA13076"
+  ],
+  "source_files": [
+   "FJ3168"
+  ],
+  "tris": 3892,
+  "verts": 2115,
+  "bbox_min": [
+   -0.051,
+   0.9826,
+   -0.0987
+  ],
+  "bbox_max": [
+   0.0496,
+   1.0328,
+   -0.0178
+  ]
+ },
+ {
+  "node": "sacrum",
+  "english": [
+   "Sacrum"
+  ],
+  "fma": [
+   "FMA16202"
+  ],
+  "source_files": [
+   "FJ3393"
+  ],
+  "tris": 9922,
+  "verts": 5293,
+  "bbox_min": [
+   -0.0596,
+   0.8608,
+   -0.081
+  ],
+  "bbox_max": [
+   0.0582,
+   1.0052,
+   0.0077
+  ]
+ },
+ {
+  "node": "disc_C2_C3",
+  "english": [
+   "Intervertebral disk of axis"
+  ],
+  "fma": [
+   "FMA25058"
+  ],
+  "source_files": [
+   "FJ3202"
+  ],
+  "tris": 3712,
+  "verts": 1941,
+  "bbox_min": [
+   -0.0134,
+   1.5195,
+   -0.0869
+  ],
+  "bbox_max": [
+   0.0117,
+   1.5289,
+   -0.0688
+  ]
+ },
+ {
+  "node": "disc_C3_C4",
+  "english": [
+   "Intervertebral disk of third cervical vertebra"
+  ],
+  "fma": [
+   "FMA13896"
+  ],
+  "source_files": [
+   "FJ3213"
+  ],
+  "tris": 770,
+  "verts": 608,
+  "bbox_min": [
+   -0.012,
+   1.5049,
+   -0.0883
+  ],
+  "bbox_max": [
+   0.0107,
+   1.5111,
+   -0.0723
+  ]
+ },
+ {
+  "node": "disc_C4_C5",
+  "english": [
+   "Intervertebral disk of fourth cervical vertebra"
+  ],
+  "fma": [
+   "FMA13897"
+  ],
+  "source_files": [
+   "FJ3218"
+  ],
+  "tris": 926,
+  "verts": 676,
+  "bbox_min": [
+   -0.0134,
+   1.4867,
+   -0.0909
+  ],
+  "bbox_max": [
+   0.0121,
+   1.4973,
+   -0.0738
+  ]
+ },
+ {
+  "node": "disc_C5_C6",
+  "english": [
+   "Intervertebral disk of fifth cervical vertebra"
+  ],
+  "fma": [
+   "FMA13898"
+  ],
+  "source_files": [
+   "FJ3219"
+  ],
+  "tris": 956,
+  "verts": 685,
+  "bbox_min": [
+   -0.0148,
+   1.4706,
+   -0.0916
+  ],
+  "bbox_max": [
+   0.0135,
+   1.4813,
+   -0.0751
+  ]
+ },
+ {
+  "node": "disc_C6_C7",
+  "english": [
+   "Intervertebral disk of sixth cervical vertebra"
+  ],
+  "fma": [
+   "FMA13899"
+  ],
+  "source_files": [
+   "FJ3220"
+  ],
+  "tris": 892,
+  "verts": 888,
+  "bbox_min": [
+   -0.0148,
+   1.4552,
+   -0.0899
+  ],
+  "bbox_max": [
+   0.0134,
+   1.4648,
+   -0.0731
+  ]
+ },
+ {
+  "node": "disc_C7_T1",
+  "english": [
+   "Intervertebral disk of seventh cervical vertebra"
+  ],
+  "fma": [
+   "FMA13900"
+  ],
+  "source_files": [
+   "FJ3221"
+  ],
+  "tris": 1092,
+  "verts": 949,
+  "bbox_min": [
+   -0.0163,
+   1.438,
+   -0.0872
+  ],
+  "bbox_max": [
+   0.0149,
+   1.4497,
+   -0.0694
+  ]
+ },
+ {
+  "node": "disc_T12_L1",
+  "english": [
+   "Intervertebral disk"
+  ],
+  "fma": [
+   "FMA10446"
+  ],
+  "source_files": [
+   "FJ3211"
+  ],
+  "tris": 3476,
+  "verts": 4131,
+  "bbox_min": [
+   -0.0218,
+   1.1395,
+   -0.1047
+  ],
+  "bbox_max": [
+   0.0205,
+   1.1569,
+   -0.0654
+  ]
+ },
+ {
+  "node": "disc_T1_T2",
+  "english": [
+   "Intervertebral disk of first thoracic vertebra"
+  ],
+  "fma": [
+   "FMA10458"
+  ],
+  "source_files": [
+   "FJ3222"
+  ],
+  "tris": 1232,
+  "verts": 1049,
+  "bbox_min": [
+   -0.0171,
+   1.4199,
+   -0.0834
+  ],
+  "bbox_max": [
+   0.0155,
+   1.4328,
+   -0.0635
+  ]
+ },
+ {
+  "node": "disc_T2_T3",
+  "english": [
+   "Intervertebral disk of second thoracic vertebra"
+  ],
+  "fma": [
+   "FMA13495"
+  ],
+  "source_files": [
+   "FJ3223"
+  ],
+  "tris": 1374,
+  "verts": 1237,
+  "bbox_min": [
+   -0.0166,
+   1.3987,
+   -0.0779
+  ],
+  "bbox_max": [
+   0.0153,
+   1.4136,
+   -0.055
+  ]
+ },
+ {
+  "node": "disc_T3_T4",
+  "english": [
+   "Intervertebral disk of third thoracic vertebra"
+  ],
+  "fma": [
+   "FMA13500"
+  ],
+  "source_files": [
+   "FJ3224"
+  ],
+  "tris": 1474,
+  "verts": 1495,
+  "bbox_min": [
+   -0.0155,
+   1.3777,
+   -0.0712
+  ],
+  "bbox_max": [
+   0.0142,
+   1.3924,
+   -0.0453
+  ]
+ },
+ {
+  "node": "disc_T4_T5",
+  "english": [
+   "Intervertebral disk of fourth thoracic vertebra"
+  ],
+  "fma": [
+   "FMA13501"
+  ],
+  "source_files": [
+   "FJ3203"
+  ],
+  "tris": 1560,
+  "verts": 1164,
+  "bbox_min": [
+   -0.0155,
+   1.356,
+   -0.0663
+  ],
+  "bbox_max": [
+   0.0142,
+   1.3693,
+   -0.0373
+  ]
+ },
+ {
+  "node": "disc_T5_T6",
+  "english": [
+   "Intervertebral disk of fifth thoracic vertebra"
+  ],
+  "fma": [
+   "FMA13502"
+  ],
+  "source_files": [
+   "FJ3204"
+  ],
+  "tris": 1836,
+  "verts": 1470,
+  "bbox_min": [
+   -0.0159,
+   1.3325,
+   -0.0649
+  ],
+  "bbox_max": [
+   0.0146,
+   1.343,
+   -0.0332
+  ]
+ },
+ {
+  "node": "disc_T6_T7",
+  "english": [
+   "Intervertebral disk of sixth thoracic vertebra"
+  ],
+  "fma": [
+   "FMA13503"
+  ],
+  "source_files": [
+   "FJ3205"
+  ],
+  "tris": 2564,
+  "verts": 2106,
+  "bbox_min": [
+   -0.0177,
+   1.3051,
+   -0.0658
+  ],
+  "bbox_max": [
+   0.0164,
+   1.3171,
+   -0.0302
+  ]
+ },
+ {
+  "node": "disc_T7_T8",
+  "english": [
+   "Intervertebral disk of seventh thoracic vertebra"
+  ],
+  "fma": [
+   "FMA13504"
+  ],
+  "source_files": [
+   "FJ3206"
+  ],
+  "tris": 2630,
+  "verts": 2105,
+  "bbox_min": [
+   -0.0176,
+   1.279,
+   -0.0691
+  ],
+  "bbox_max": [
+   0.0163,
+   1.2912,
+   -0.0324
+  ]
+ },
+ {
+  "node": "disc_T8_T9",
+  "english": [
+   "Intervertebral disk of eighth thoracic vertebra"
+  ],
+  "fma": [
+   "FMA13505"
+  ],
+  "source_files": [
+   "FJ3207"
+  ],
+  "tris": 2894,
+  "verts": 2919,
+  "bbox_min": [
+   -0.0185,
+   1.2527,
+   -0.0738
+  ],
+  "bbox_max": [
+   0.0172,
+   1.2674,
+   -0.038
+  ]
+ },
+ {
+  "node": "disc_T9_T10",
+  "english": [
+   "Intervertebral disk of ninth thoracic vertebra"
+  ],
+  "fma": [
+   "FMA13506"
+  ],
+  "source_files": [
+   "FJ3208"
+  ],
+  "tris": 2940,
+  "verts": 2876,
+  "bbox_min": [
+   -0.0196,
+   1.2251,
+   -0.0792
+  ],
+  "bbox_max": [
+   0.0183,
+   1.2405,
+   -0.0432
+  ]
+ },
+ {
+  "node": "disc_T10_T11",
+  "english": [
+   "Intervertebral disk of tenth thoracic vertebra"
+  ],
+  "fma": [
+   "FMA13507"
+  ],
+  "source_files": [
+   "FJ3209"
+  ],
+  "tris": 3102,
+  "verts": 2963,
+  "bbox_min": [
+   -0.02,
+   1.1979,
+   -0.0874
+  ],
+  "bbox_max": [
+   0.0187,
+   1.2133,
+   -0.0493
+  ]
+ },
+ {
+  "node": "disc_T11_T12",
+  "english": [
+   "Intervertebral disk of eleventh thoracic vertebra"
+  ],
+  "fma": [
+   "FMA13508"
+  ],
+  "source_files": [
+   "FJ3210"
+  ],
+  "tris": 3336,
+  "verts": 3353,
+  "bbox_min": [
+   -0.0208,
+   1.1696,
+   -0.0966
+  ],
+  "bbox_max": [
+   0.0194,
+   1.1862,
+   -0.0566
+  ]
+ },
+ {
+  "node": "disc_L1_L2",
+  "english": [
+   "Intervertebral disk of first lumbar vertebra"
+  ],
+  "fma": [
+   "FMA16033"
+  ],
+  "source_files": [
+   "FJ3212"
+  ],
+  "tris": 3498,
+  "verts": 3874,
+  "bbox_min": [
+   -0.0219,
+   1.1106,
+   -0.1119
+  ],
+  "bbox_max": [
+   0.0206,
+   1.1266,
+   -0.0741
+  ]
+ },
+ {
+  "node": "disc_L2_L3",
+  "english": [
+   "Intervertebral disk of second lumbar vertebra"
+  ],
+  "fma": [
+   "FMA16034"
+  ],
+  "source_files": [
+   "FJ3214"
+  ],
+  "tris": 3406,
+  "verts": 3518,
+  "bbox_min": [
+   -0.023,
+   1.0791,
+   -0.1156
+  ],
+  "bbox_max": [
+   0.0216,
+   1.0906,
+   -0.0777
+  ]
+ },
+ {
+  "node": "disc_L3_L4",
+  "english": [
+   "Intervertebral disk of third lumbar vertebra"
+  ],
+  "fma": [
+   "FMA16035"
+  ],
+  "source_files": [
+   "FJ3215"
+  ],
+  "tris": 3454,
+  "verts": 4151,
+  "bbox_min": [
+   -0.023,
+   1.0413,
+   -0.1125
+  ],
+  "bbox_max": [
+   0.0217,
+   1.0587,
+   -0.0742
+  ]
+ },
+ {
+  "node": "disc_L4_L5",
+  "english": [
+   "Intervertebral disk of fourth lumbar vertebra"
+  ],
+  "fma": [
+   "FMA16036"
+  ],
+  "source_files": [
+   "FJ3216"
+  ],
+  "tris": 3512,
+  "verts": 3650,
+  "bbox_min": [
+   -0.0253,
+   1.0086,
+   -0.1024
+  ],
+  "bbox_max": [
+   0.0239,
+   1.0316,
+   -0.0639
+  ]
+ },
+ {
+  "node": "disc_L5_S1",
+  "english": [
+   "Intervertebral disk of fifth lumbar vertebra"
+  ],
+  "fma": [
+   "FMA16037"
+  ],
+  "source_files": [
+   "FJ3217"
+  ],
+  "tris": 3498,
+  "verts": 2582,
+  "bbox_min": [
+   -0.0244,
+   0.9728,
+   -0.0907
+  ],
+  "bbox_max": [
+   0.023,
+   1.0018,
+   -0.0535
+  ]
+ }
+]

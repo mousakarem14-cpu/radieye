@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>RadiEye v94 — Anatomy &amp; Medical Imaging</title>
+<title>RadiEye v91 — Anatomy &amp; Medical Imaging</title>
 <meta name="description" content="Interactive anatomy and medical imaging reference: a 3D body, X-ray, CT, MRI and ultrasound views, and patient positioning. For teaching, not for diagnosis.">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
@@ -1191,7 +1191,7 @@
   document.querySelectorAll("[data-open]").forEach((b) => b.addEventListener("click", () => go(b.dataset.open)));
 
   /* ---------- v80: sharing, contact, and the visible error state ---------- */
-  const APP_VERSION = "v94";
+  const APP_VERSION = "v91";
   const SITE_URL = "https://mousakarem14-cpu.github.io/radieye/";
   const BASE_TITLE = document.title;
   const ORGAN_HASH = /^#\/organ\/([A-Za-z0-9_-]+)$/;
@@ -1331,6 +1331,32 @@
   /* v88: every named mesh in the model, with the name a reader should see in both languages,
      the layer it belongs to, and one line on what it does. Keys are the mesh names in the GLB. */
   const STRUCTURES = {"abdominal_muscles":{en:"Abdominal wall",ar:"عضلات جدار البطن",sys:"muscles",fn:"The flat muscles of the belly that bend the trunk and hold the organs in."},"adductors_l":{en:"Adductor muscles (left)",ar:"العضلات المقربة (يسار)",sys:"muscles",fn:"The inner thigh muscles that pull the leg toward the midline."},"adductors_r":{en:"Adductor muscles (right)",ar:"العضلات المقربة (يمين)",sys:"muscles",fn:"The inner thigh muscles that pull the leg toward the midline."},"adrenal_l":{en:"Adrenal gland (left)",ar:"الغدة الكظرية (يسار)",sys:"organs",fn:"The gland on top of the kidney that makes cortisol and adrenaline."},"adrenal_r":{en:"Adrenal gland (right)",ar:"الغدة الكظرية (يمين)",sys:"organs",fn:"The gland on top of the kidney that makes cortisol and adrenaline."},"aorta":{en:"Aorta",ar:"الأبهر",sys:"vessels",fn:"The main artery leaving the heart; it supplies the whole body."},"appendix":{en:"Appendix",ar:"الزائدة الدودية",sys:"organs",fn:"A small blind pouch at the start of the colon."},"arteries_abdomen":{en:"Abdominal arteries",ar:"شرايين البطن",sys:"vessels",fn:"The arteries that supply the abdominal organs and gut."},"arteries_arm_l":{en:"Arm arteries (left)",ar:"شرايين الذراع (يسار)",sys:"vessels",fn:"The arteries that run down the arm to the hand."},"arteries_arm_r":{en:"Arm arteries (right)",ar:"شرايين الذراع (يمين)",sys:"vessels",fn:"The arteries that run down the arm to the hand."},"arteries_head":{en:"Head and neck arteries",ar:"شرايين الرأس والرقبة",sys:"vessels",fn:"The arteries that supply the brain, face and scalp."},"arteries_leg_l":{en:"Leg arteries (left)",ar:"شرايين الساق (يسار)",sys:"vessels",fn:"The arteries that run down the leg to the foot."},"arteries_leg_r":{en:"Leg arteries (right)",ar:"شرايين الساق (يمين)",sys:"vessels",fn:"The arteries that run down the leg to the foot."},"arteries_pelvis":{en:"Pelvic arteries",ar:"شرايين الحوض",sys:"vessels",fn:"The arteries that supply the pelvic organs."},"arteries_thorax":{en:"Thoracic arteries",ar:"شرايين الصدر",sys:"vessels",fn:"The arteries that supply the chest wall and its organs."},"back_muscles_l":{en:"Back muscles (left)",ar:"العضلات الظهرية (يسار)",sys:"muscles",fn:"The long muscles either side of the spine that straighten the back."},"back_muscles_r":{en:"Back muscles (right)",ar:"العضلات الظهرية (يمين)",sys:"muscles",fn:"The long muscles either side of the spine that straighten the back."},"bladder":{en:"Bladder",ar:"المثانة",sys:"organs",fn:"The muscular sac that stores urine."},"brain":{en:"Brain",ar:"الدماغ",sys:"organs",fn:"The cerebrum: thought, movement, sensation and speech."},"brainstem":{en:"Brainstem",ar:"جذع الدماغ",sys:"organs",fn:"The stalk that joins the brain to the spinal cord; it carries the pathways for breathing and consciousness."},"breast_l":{en:"Breast (left)",ar:"الثدي (يسار)",sys:"organs",fn:"The gland on the chest wall that produces milk."},"breast_r":{en:"Breast (right)",ar:"الثدي (يمين)",sys:"organs",fn:"The gland on the chest wall that produces milk."},"bronchi":{en:"Bronchi",ar:"القصبات الهوائية",sys:"organs",fn:"The two main air passages into the lungs."},"calf_l":{en:"Calf muscles (left)",ar:"عضلات السمانة (يسار)",sys:"muscles",fn:"The gastrocnemius and soleus, which point the foot down and push off in walking."},"calf_r":{en:"Calf muscles (right)",ar:"عضلات السمانة (يمين)",sys:"muscles",fn:"The gastrocnemius and soleus, which point the foot down and push off in walking."},"carotid_l":{en:"Carotid artery (left)",ar:"الشريان السباتي (يسار)",sys:"vessels",fn:"The main artery of the neck that supplies the brain and face."},"carotid_r":{en:"Carotid artery (right)",ar:"الشريان السباتي (يمين)",sys:"vessels",fn:"The main artery of the neck that supplies the brain and face."},"cerebellum":{en:"Cerebellum",ar:"المخيخ",sys:"organs",fn:"The small brain at the back of the skull that coordinates movement and balance."},"chest_muscles_l":{en:"Pectoralis major (left)",ar:"العضلة الصدرية الكبرى (يسار)",sys:"muscles",fn:"The large chest muscle that pulls the arm forward and inward."},"chest_muscles_r":{en:"Pectoralis major (right)",ar:"العضلة الصدرية الكبرى (يمين)",sys:"muscles",fn:"The large chest muscle that pulls the arm forward and inward."},"clavicle_l":{en:"Clavicle (left)",ar:"الترقوة (يسار)",sys:"skeleton",fn:"The collarbone; it props the shoulder out from the chest."},"clavicle_r":{en:"Clavicle (right)",ar:"الترقوة (يمين)",sys:"skeleton",fn:"The collarbone; it props the shoulder out from the chest."},"colon":{en:"Colon",ar:"القولون",sys:"organs",fn:"The large intestine, which absorbs water and forms stool."},"coronary_arteries":{en:"Coronary arteries",ar:"الشرايين التاجية",sys:"vessels",fn:"The vessels on the heart's surface that supply its own muscle."},"cranial_nerves":{en:"Cranial nerves",ar:"الأعصاب القحفية",sys:"nerves",fn:"The twelve pairs of nerves that leave the brain directly, for the senses, face and gut."},"deltoid_l":{en:"Deltoid (left)",ar:"العضلة الدالية (يسار)",sys:"muscles",fn:"The rounded shoulder muscle that lifts the arm sideways."},"deltoid_r":{en:"Deltoid (right)",ar:"العضلة الدالية (يمين)",sys:"muscles",fn:"The rounded shoulder muscle that lifts the arm sideways."},"diaphragm":{en:"Diaphragm",ar:"الحجاب الحاجز",sys:"muscles",fn:"The dome of muscle under the lungs that drives breathing."},"esophagus":{en:"Esophagus",ar:"المريء",sys:"organs",fn:"The muscular tube that carries swallowed food to the stomach."},"eye_l":{en:"Eye (left)",ar:"العين (يسار)",sys:"organs",fn:"The globe that turns light into nerve signals."},"eye_r":{en:"Eye (right)",ar:"العين (يمين)",sys:"organs",fn:"The globe that turns light into nerve signals."},"fallopian_tubes":{en:"Fallopian tubes",ar:"قناتا فالوب",sys:"organs",fn:"The tubes that carry the egg from the ovary to the uterus."},"femur_l":{en:"Femur (left)",ar:"عظم الفخذ (يسار)",sys:"skeleton",fn:"The thigh bone, the longest bone in the body."},"femur_r":{en:"Femur (right)",ar:"عظم الفخذ (يمين)",sys:"skeleton",fn:"The thigh bone, the longest bone in the body."},"foot_l":{en:"Foot bones (left)",ar:"عظام القدم (يسار)",sys:"skeleton",fn:"The tarsals, metatarsals and phalanges that carry the body's weight."},"foot_muscles_l":{en:"Foot muscles (left)",ar:"عضلات القدم (يسار)",sys:"muscles",fn:"The small muscles that support the arches and move the toes."},"foot_muscles_r":{en:"Foot muscles (right)",ar:"عضلات القدم (يمين)",sys:"muscles",fn:"The small muscles that support the arches and move the toes."},"foot_r":{en:"Foot bones (right)",ar:"عظام القدم (يمين)",sys:"skeleton",fn:"The tarsals, metatarsals and phalanges that carry the body's weight."},"forearm_l":{en:"Forearm bones (left)",ar:"عظما الساعد (الزند والكعبرة) (يسار)",sys:"skeleton",fn:"The radius and ulna, which let the forearm turn the palm up and down."},"forearm_muscles_l":{en:"Forearm muscles (left)",ar:"عضلات الساعد (يسار)",sys:"muscles",fn:"The muscles that bend the wrist and fingers and turn the forearm."},"forearm_muscles_r":{en:"Forearm muscles (right)",ar:"عضلات الساعد (يمين)",sys:"muscles",fn:"The muscles that bend the wrist and fingers and turn the forearm."},"forearm_r":{en:"Forearm bones (right)",ar:"عظما الساعد (الزند والكعبرة) (يمين)",sys:"skeleton",fn:"The radius and ulna, which let the forearm turn the palm up and down."},"gallbladder":{en:"Gallbladder",ar:"المرارة",sys:"organs",fn:"The small sac under the liver that stores bile."},"gluteal_l":{en:"Gluteal muscles (left)",ar:"العضلات الألوية (يسار)",sys:"muscles",fn:"The buttock muscles that extend and steady the hip."},"gluteal_r":{en:"Gluteal muscles (right)",ar:"العضلات الألوية (يمين)",sys:"muscles",fn:"The buttock muscles that extend and steady the hip."},"hamstrings_l":{en:"Hamstrings (left)",ar:"عضلات المأبض (يسار)",sys:"muscles",fn:"The muscles at the back of the thigh that bend the knee and extend the hip."},"hamstrings_r":{en:"Hamstrings (right)",ar:"عضلات المأبض (يمين)",sys:"muscles",fn:"The muscles at the back of the thigh that bend the knee and extend the hip."},"hand_l":{en:"Hand bones (left)",ar:"عظام اليد (يسار)",sys:"skeleton",fn:"The carpals, metacarpals and phalanges."},"hand_muscles_l":{en:"Hand muscles (left)",ar:"عضلات اليد (يسار)",sys:"muscles",fn:"The small muscles between the bones of the hand that move the fingers."},"hand_muscles_r":{en:"Hand muscles (right)",ar:"عضلات اليد (يمين)",sys:"muscles",fn:"The small muscles between the bones of the hand that move the fingers."},"hand_r":{en:"Hand bones (right)",ar:"عظام اليد (يمين)",sys:"skeleton",fn:"The carpals, metacarpals and phalanges."},"heart":{en:"Heart",ar:"القلب",sys:"organs",fn:"The four-chambered pump that drives the circulation."},"humerus_l":{en:"Humerus (left)",ar:"عظم العضد (يسار)",sys:"skeleton",fn:"The upper arm bone, from the shoulder to the elbow."},"humerus_r":{en:"Humerus (right)",ar:"عظم العضد (يمين)",sys:"skeleton",fn:"The upper arm bone, from the shoulder to the elbow."},"iliopsoas_l":{en:"Iliopsoas (left)",ar:"العضلة الحرقفية القطنية (يسار)",sys:"muscles",fn:"The deep hip flexor that lifts the thigh toward the trunk."},"iliopsoas_r":{en:"Iliopsoas (right)",ar:"العضلة الحرقفية القطنية (يمين)",sys:"muscles",fn:"The deep hip flexor that lifts the thigh toward the trunk."},"intercostals_l":{en:"Intercostal muscles (left)",ar:"العضلات الوربية (يسار)",sys:"muscles",fn:"The muscles between the ribs that lift the rib cage when you breathe in."},"intercostals_r":{en:"Intercostal muscles (right)",ar:"العضلات الوربية (يمين)",sys:"muscles",fn:"The muscles between the ribs that lift the rib cage when you breathe in."},"kidney_l":{en:"Kidney (left)",ar:"الكلية (يسار)",sys:"organs",fn:"The organ that filters the blood and makes urine."},"kidney_r":{en:"Kidney (right)",ar:"الكلية (يمين)",sys:"organs",fn:"The organ that filters the blood and makes urine."},"larynx":{en:"Larynx",ar:"الحنجرة",sys:"organs",fn:"The voice box, which holds the vocal cords and guards the airway."},"liver":{en:"Liver",ar:"الكبد",sys:"organs",fn:"The large organ of metabolism, detoxification and bile production."},"lower_leg_l":{en:"Leg bones (left)",ar:"عظما الساق (الظنبوب والشظية) (يسار)",sys:"skeleton",fn:"The tibia and fibula, from the knee to the ankle."},"lower_leg_r":{en:"Leg bones (right)",ar:"عظما الساق (الظنبوب والشظية) (يمين)",sys:"skeleton",fn:"The tibia and fibula, from the knee to the ankle."},"lung_l":{en:"Lung (left)",ar:"الرئة (يسار)",sys:"organs",fn:"The organ of gas exchange, where oxygen enters the blood."},"lung_r":{en:"Lung (right)",ar:"الرئة (يمين)",sys:"organs",fn:"The organ of gas exchange, where oxygen enters the blood."},"mandible":{en:"Mandible",ar:"الفك السفلي",sys:"skeleton",fn:"The lower jaw; it carries the lower teeth and moves at the temporomandibular joint."},"neck_muscles_l":{en:"Neck muscles (left)",ar:"عضلات الرقبة (يسار)",sys:"muscles",fn:"The muscles that move and steady the head and neck."},"neck_muscles_r":{en:"Neck muscles (right)",ar:"عضلات الرقبة (يمين)",sys:"muscles",fn:"The muscles that move and steady the head and neck."},"ovary_l":{en:"Ovary (left)",ar:"المبيض (يسار)",sys:"organs",fn:"The gland that releases eggs and makes oestrogen and progesterone."},"ovary_r":{en:"Ovary (right)",ar:"المبيض (يمين)",sys:"organs",fn:"The gland that releases eggs and makes oestrogen and progesterone."},"pancreas":{en:"Pancreas",ar:"البنكرياس",sys:"organs",fn:"The gland behind the stomach that makes digestive enzymes and insulin."},"patella_l":{en:"Patella (left)",ar:"الرضفة (يسار)",sys:"skeleton",fn:"The kneecap; it protects the front of the knee and improves the leverage of the quadriceps."},"patella_r":{en:"Patella (right)",ar:"الرضفة (يمين)",sys:"skeleton",fn:"The kneecap; it protects the front of the knee and improves the leverage of the quadriceps."},"pelvic_floor":{en:"Pelvic floor",ar:"قاع الحوض",sys:"muscles",fn:"The sheet of muscle that closes the bottom of the pelvis and supports the organs above it."},"pelvis":{en:"Pelvis",ar:"الحوض",sys:"skeleton",fn:"The ring of bones that carries the spine and transmits weight to the legs."},"pharynx":{en:"Pharynx",ar:"البلعوم",sys:"organs",fn:"The throat: the shared passage for air and food."},"pituitary":{en:"Pituitary gland",ar:"الغدة النخامية",sys:"organs",fn:"The pea-sized gland under the brain that directs the other endocrine glands."},"prostate":{en:"Prostate",ar:"البروستاتا",sys:"organs",fn:"The gland below the bladder that surrounds the first part of the urethra."},"pulmonary_vessels":{en:"Pulmonary vessels",ar:"الأوعية الرئوية",sys:"vessels",fn:"The arteries and veins between the heart and the lungs."},"quadriceps_l":{en:"Quadriceps (left)",ar:"العضلة رباعية الرؤوس (يسار)",sys:"muscles",fn:"The four muscles at the front of the thigh that straighten the knee."},"quadriceps_r":{en:"Quadriceps (right)",ar:"العضلة رباعية الرؤوس (يمين)",sys:"muscles",fn:"The four muscles at the front of the thigh that straighten the knee."},"reproductive":{en:"Reproductive organs",ar:"الأعضاء التناسلية",sys:"organs",fn:"The internal genital organs."},"ribs_l":{en:"Ribs (left)",ar:"الضلوع (يسار)",sys:"skeleton",fn:"Twelve curved bones on each side that form the rib cage and protect the heart and lungs."},"ribs_r":{en:"Ribs (right)",ar:"الضلوع (يمين)",sys:"skeleton",fn:"Twelve curved bones on each side that form the rib cage and protect the heart and lungs."},"rotator_cuff_l":{en:"Rotator cuff (left)",ar:"الكفة المدورة (يسار)",sys:"muscles",fn:"Four deep shoulder muscles that hold the head of the humerus in its socket."},"rotator_cuff_r":{en:"Rotator cuff (right)",ar:"الكفة المدورة (يمين)",sys:"muscles",fn:"Four deep shoulder muscles that hold the head of the humerus in its socket."},"salivary_glands":{en:"Salivary glands",ar:"الغدد اللعابية",sys:"organs",fn:"The glands that make saliva, which moistens food and starts digestion."},"scapula_l":{en:"Scapula (left)",ar:"لوح الكتف (يسار)",sys:"skeleton",fn:"The shoulder blade; the arm socket sits on its outer corner."},"scapula_r":{en:"Scapula (right)",ar:"لوح الكتف (يمين)",sys:"skeleton",fn:"The shoulder blade; the arm socket sits on its outer corner."},"shin_muscles_l":{en:"Shin muscles (left)",ar:"عضلات مقدمة الساق (يسار)",sys:"muscles",fn:"The muscles at the front of the shin that lift the foot and toes."},"shin_muscles_r":{en:"Shin muscles (right)",ar:"عضلات مقدمة الساق (يمين)",sys:"muscles",fn:"The muscles at the front of the shin that lift the foot and toes."},"shoulder_muscles_l":{en:"Shoulder muscles (left)",ar:"عضلات الكتف (يسار)",sys:"muscles",fn:"The deep muscles around the shoulder joint that steady it."},"shoulder_muscles_r":{en:"Shoulder muscles (right)",ar:"عضلات الكتف (يمين)",sys:"muscles",fn:"The deep muscles around the shoulder joint that steady it."},"skin":{en:"Skin",ar:"الجلد",sys:"skin",fn:"The outer covering: surface contours and landmarks used in examination."},"skull":{en:"Skull",ar:"الجمجمة",sys:"skeleton",fn:"The bones of the head that enclose and protect the brain."},"small_intestine":{en:"Small intestine",ar:"الأمعاء الدقيقة",sys:"organs",fn:"The long coiled tube where most digestion and absorption happens."},"spinal_cord":{en:"Spinal cord",ar:"الحبل الشوكي",sys:"nerves",fn:"The cord inside the vertebral canal that carries signals between the brain and the body."},"spine_cervical":{en:"Cervical spine",ar:"الفقرات العنقية",sys:"skeleton",fn:"The seven neck vertebrae; they carry the head and allow it to turn and nod."},"spine_lumbar":{en:"Lumbar spine",ar:"الفقرات القطنية",sys:"skeleton",fn:"The five lower-back vertebrae; they carry most of the body's weight."},"spine_thoracic":{en:"Thoracic spine",ar:"الفقرات الصدرية",sys:"skeleton",fn:"The twelve chest vertebrae; each one carries a pair of ribs."},"spleen":{en:"Spleen",ar:"الطحال",sys:"organs",fn:"The organ on the left that filters blood and stores white cells."},"sternum":{en:"Sternum",ar:"القص",sys:"skeleton",fn:"The breastbone in the midline of the chest; the ribs join it at the front."},"stomach":{en:"Stomach",ar:"المعدة",sys:"organs",fn:"The muscular bag that mixes food with acid and enzymes."},"teeth":{en:"Teeth",ar:"الأسنان",sys:"skeleton",fn:"Upper and lower teeth, used for cutting and grinding food."},"thymus":{en:"Thymus",ar:"الغدة الزعترية",sys:"organs",fn:"A lymphoid organ behind the sternum where T cells mature; it shrinks after childhood."},"tongue":{en:"Tongue",ar:"اللسان",sys:"organs",fn:"The muscular organ of taste, speech and swallowing."},"trachea":{en:"Trachea",ar:"القصبة الهوائية",sys:"organs",fn:"The windpipe from the larynx to the bronchi."},"trapezius_l":{en:"Trapezius (left)",ar:"العضلة شبه المنحرفة (يسار)",sys:"muscles",fn:"The diamond-shaped muscle of the upper back that raises and squares the shoulder."},"trapezius_r":{en:"Trapezius (right)",ar:"العضلة شبه المنحرفة (يمين)",sys:"muscles",fn:"The diamond-shaped muscle of the upper back that raises and squares the shoulder."},"upper_arm_muscles_l":{en:"Upper arm muscles (left)",ar:"عضلات العضد (يسار)",sys:"muscles",fn:"The biceps at the front and triceps at the back, which bend and straighten the elbow."},"upper_arm_muscles_r":{en:"Upper arm muscles (right)",ar:"عضلات العضد (يمين)",sys:"muscles",fn:"The biceps at the front and triceps at the back, which bend and straighten the elbow."},"ureter_l":{en:"Ureter (left)",ar:"الحالب (يسار)",sys:"organs",fn:"The tube that carries urine from the kidney to the bladder."},"ureter_r":{en:"Ureter (right)",ar:"الحالب (يمين)",sys:"organs",fn:"The tube that carries urine from the kidney to the bladder."},"uterus":{en:"Uterus",ar:"الرحم",sys:"organs",fn:"The muscular organ where a pregnancy develops."},"vagina":{en:"Vagina",ar:"المهبل",sys:"organs",fn:"The canal from the cervix to the outside."},"veins_abdomen":{en:"Abdominal veins",ar:"أوردة البطن",sys:"vessels",fn:"The veins that drain the abdominal organs, including the portal system."},"veins_arm_l":{en:"Arm veins (left)",ar:"أوردة الذراع (يسار)",sys:"vessels",fn:"The veins that return blood from the arm."},"veins_arm_r":{en:"Arm veins (right)",ar:"أوردة الذراع (يمين)",sys:"vessels",fn:"The veins that return blood from the arm."},"veins_leg_l":{en:"Leg veins (left)",ar:"أوردة الساق (يسار)",sys:"vessels",fn:"The veins that return blood from the leg, against gravity."},"veins_leg_r":{en:"Leg veins (right)",ar:"أوردة الساق (يمين)",sys:"vessels",fn:"The veins that return blood from the leg, against gravity."},"veins_pelvis":{en:"Pelvic veins",ar:"أوردة الحوض",sys:"vessels",fn:"The veins that drain the pelvic organs."},"veins_thorax":{en:"Thoracic veins",ar:"أوردة الصدر",sys:"vessels",fn:"The veins that drain the chest wall and its organs."},"vena_cava_inferior":{en:"Inferior vena cava",ar:"الوريد الأجوف السفلي",sys:"vessels",fn:"The large vein that returns blood from the abdomen and legs."},"vena_cava_superior":{en:"Superior vena cava",ar:"الوريد الأجوف العلوي",sys:"vessels",fn:"The large vein that returns blood from the head, neck and arms."}};
+
+  /* v91: one entry per fitted vertebra and disc. Generated from the same naming rule the spine file
+     uses, so a node that exists is always addressable and searchable, and a node that does not exist
+     never invents a label. */
+  (function () {
+    const reg = (k) => (/^C\d+$/.test(k) ? "cervical" : /^T\d+$/.test(k) ? "thoracic" : "lumbar");
+    const fnOf = {
+      cervical: "One of the seven neck vertebrae; together they carry the head and let it turn and nod.",
+      thoracic: "One of the twelve chest vertebrae; each one carries a pair of ribs.",
+      lumbar: "One of the five lower-back vertebrae; they carry most of the body's weight.",
+    };
+    const arReg = { cervical: "العنقية", thoracic: "الصدرية", lumbar: "القطنية" };
+    const add = (k, en, ar, fn) => {
+      if (!STRUCTURES[k]) STRUCTURES[k] = { en, ar, sys: "skeleton", fn };
+      if (!MESH_SYSTEM[k]) MESH_SYSTEM[k] = "skeleton";
+    };
+    ["C1","C2","C3","C4","C5","C6","C7","T1","T2","T3","T4","T5","T6","T7","T8","T9","T10","T11","T12","L1","L2","L3","L4","L5"].forEach((k) => {
+      const r = reg(k);
+      add(k, k + " vertebra", "الفقرة " + arReg[r] + " " + k, fnOf[r]);
+    });
+    add("sacrum", "Sacrum", "العجز", "The fused bone at the base of the spine that joins it to the pelvis.");
+    ["C2_C3","C3_C4","C4_C5","C5_C6","C6_C7","C7_T1","T1_T2","T2_T3","T3_T4","T4_T5","T5_T6","T6_T7","T7_T8","T8_T9","T9_T10","T10_T11","T11_T12","T12_L1","L1_L2","L2_L3","L3_L4","L4_L5","L5_S1"].forEach((seg) => {
+      const nm = "disc_" + seg, label = seg.replace("_", "-");
+      add(nm, label + " disc", "القرص الفقري " + label, "The disc between " + label.replace("-", " and ") + "; it cushions the joint and is where a herniation starts.");
+    });
+  })();
 
   /* v89: the fifteen projections the app already documents in DATA.EX. Each one says where the
      beam comes from (camera), which region to frame, which pose preset puts the body there (null
@@ -1973,9 +1999,77 @@
   function addModelChunk(rec, gltfScene, sys, name) {
     if (sys === "skeleton") { splitBones(gltfScene); splitLimbBones(gltfScene, name); }
     tagModel(gltfScene);
+    if (sys === "skeleton") attachSpine(gltfScene);
     rec.scene.add(gltfScene);
     rec.systems.add(sys);
     if (rec.onChunk) rec.onChunk(sys);
+  }
+
+  /* v91: the spine arrives as 48 fitted nodes (C1..C7, T1..T12, L1..L5, sacrum, and 23 discs) in the
+     same BodyParts3D frame as the rest of the skeleton, so it takes the model's own transform. The
+     three region blocks are replaced, but three groups keep their names, because buildRig() reads its
+     lumbar, thoracic and cervical pivots from meshes called spine_lumbar, spine_thoracic and
+     spine_cervical. Without those names the pose rig returns null for the whole model. */
+  let spineBusy = false, spineDone = false;
+  async function attachSpine(skeletonScene) {
+    if (spineBusy || spineDone) return;
+    spineBusy = true;
+    try {
+      const gltf = await loadSystemGlb("./models/v86/spine.glb");
+      const src = gltf && gltf.scene;
+      if (!src || !src.traverse) {
+        console.warn("RadiEye: the spine file loaded but had no scene; the region blocks stay.", gltf && Object.keys(gltf));
+        spineDone = true;
+        return;
+      }
+      const blocks = {};
+      ["spine_cervical", "spine_thoracic", "spine_lumbar"].forEach((n) => { blocks[n] = skeletonScene.getObjectByName(n); });
+      const host = (blocks.spine_lumbar && blocks.spine_lumbar.parent) || skeletonScene;
+      const groups = {};
+      ["spine_cervical", "spine_thoracic", "spine_lumbar", "spine_discs"].forEach((n) => {
+        const g = new THREE.Group();
+        g.name = n;
+        g.userData.cat = "Skeleton";
+        host.add(g);
+        groups[n] = g;
+      });
+      /* Collect first, reparent afterwards: moving a node during traverse() mutates the child list
+         the traversal is walking. */
+      const found = [];
+      src.traverse((o) => { if (o.isMesh) found.push(o); });
+      const moved = [];
+      found.forEach((o) => {
+        const n = o.name || "";
+        let target = null;
+        if (/^C\d+$/.test(n)) target = "spine_cervical";
+        else if (/^T\d+$/.test(n)) target = "spine_thoracic";
+        else if (/^L\d+$/.test(n) || n === "sacrum") target = "spine_lumbar";
+        else if (/^disc_/.test(n)) target = "spine_discs";
+        if (!target) return;
+        o.userData.cat = "Skeleton";
+        /* the spine file carries positions only: no normals and no material, so it renders black
+           until both are supplied */
+        if (o.geometry && !o.geometry.attributes.normal) {
+          try { o.geometry.computeVertexNormals(); } catch (e) {}
+        }
+        moved.push(o);
+        groups[target].add(o);
+      });
+      if (!moved.length) {
+        console.warn("RadiEye: the spine file loaded but no vertebra or disc node was recognised; the blocks were left in place.");
+        Object.values(groups).forEach((g) => g.parent && g.parent.remove(g));
+        spineDone = true;
+        return;
+      }
+      ["spine_cervical", "spine_thoracic", "spine_lumbar"].forEach((n) => { if (blocks[n] && blocks[n].parent) blocks[n].parent.remove(blocks[n]); });
+      if (typeof window.__radieyeInvalidate === "function") window.__radieyeInvalidate();
+      spineDone = true;
+      console.info("RadiEye: spine replaced with " + moved.length + " fitted nodes.");
+    } catch (err) {
+      console.warn("RadiEye: the per-level spine did not load, so the region blocks stay.", err);
+    } finally {
+      spineBusy = false;
+    }
   }
 
   async function streamModel(name, rec) {
@@ -2571,13 +2665,29 @@
         if (m && STRUCTURES[m[1]]) add(m[1], o);
       });
       structIdx = map; structIdxVer = sceneVer;
-      const empty = Object.keys(STRUCTURES).filter((k) => !map.has(k));
+      /* A key can name a group (the spine regions), so ask the scene as well before calling it empty. */
+      const empty = Object.keys(STRUCTURES).filter((k) => {
+        if (map.has(k)) return false;
+        const o = cur.scene.getObjectByName(k);
+        if (!o) return true;
+        let any = false;
+        o.traverse((c) => { if (c.isMesh) any = true; });
+        return !any;
+      });
       if (empty.length) console.info("RadiEye: structures with no mesh in this model: " + empty.join(", "));
     }
     function structObjs(key) {
       if (!cur) return [];
       if (structIdxVer !== sceneVer || !structIdx) buildStructIndex();
-      return structIdx.get(key) || [];
+      const hit = structIdx.get(key);
+      if (hit && hit.length) return hit;
+      /* v91: a key can name a group rather than a mesh (the three spine regions are groups over the
+         fitted vertebrae now), so fall back to every mesh under the object with that name. */
+      const o = cur.scene.getObjectByName(key);
+      if (!o) return [];
+      const out = [];
+      o.traverse((c) => { if (c.isMesh) out.push(c); });
+      return out;
     }
     function frameVisible() {
       if (!cur) return;
@@ -2813,9 +2923,30 @@
         });
         const look = new THREE.Vector3(tFramePanX, tFramePanY, tFramePanZ).project(camera);
         out.aim = { nx: +look.x.toFixed(3), ny: +look.y.toFixed(3) };
+        /* the box the camera was actually framed on, so a caller can work out how much of the view
+           the framed target fills */
+        out.box = lastFrameBox;
         return out;
       },
       /* Every structure key and how many meshes it resolves to in this model. */
+      /* DBG: the pieces behind a structure key, with the label the limb split gave each one. */
+      pieces(keys) {
+        if (!cur) return null;
+        const out = {};
+        (keys || []).forEach((k) => {
+          out[k] = structObjs(k).map((o) => {
+            const b = new THREE.Box3().setFromObject(o), sz = b.getSize(new THREE.Vector3());
+            return { name: o.name, label: o.userData.label || null, seg: o.userData.seg || null, limbGrp: o.userData.limbGrp || null, size: [+sz.x.toFixed(3), +sz.y.toFixed(3), +sz.z.toFixed(3)] };
+          });
+        });
+        const bones = [];
+        cur.scene.traverse((o) => { if (o.isBone) bones.push(o.name); });
+        const meshes = [];
+        cur.scene.traverse((o) => { if (o.isMesh && /radius|ulna|tibia|fibula|forearm|lower_leg/i.test(o.name)) meshes.push(o.name); });
+        return { pieces: out, bones: bones.slice(0, 40), forearmLike: meshes };
+      },
+      invalidate() { sceneVer++; applyMode(); applyCats(); },
+      hasStructure(key) { return structObjs(key).length > 0; },
       structureIndex() {
         if (!cur) return null;
         const out = {};
@@ -2962,6 +3093,7 @@
 
   /* 3D viewer layer */
   let viewer = null, viewerGender = "male";
+  window.__radieyeInvalidate = () => { try { if (viewer) viewer.invalidate(); } catch (e) {} };
   const vStatus = $("viewer-status");
   const layerChips = $("layer-chips"), layerInfo = $("layer-info");
   function setGenderChips() {
@@ -4594,7 +4726,7 @@
              ${c.correlation ? `<div class="reveal-box warnbox"><b>Correlation point:</b> ${esc(c.correlation)}</div>` : ""}
              ${c.teaching ? `<p><b>Teaching note:</b> ${esc(c.teaching)}</p>` : ""}
              <div class="chips" style="margin-top:8px"><button class="chip" type="button" data-hl-region="${esc(c.region)}" data-hl-level="${esc(c.level)}">Highlight the ${esc(c.region)} region in the model</button></div>
-             <p class="small" style="color:var(--warn)">The highlight is the ${esc(c.region)} region of the spine, not the ${esc(c.level)} segment. The model carries one block per region until the per-level spine lands.</p>
+             <p class="small" style="color:var(--warn)">Highlighting shows the ${esc(c.level)} disc with the two vertebrae either side of it. Where a model has no per-level spine, it falls back to the ${esc(c.region)} region and the status line says so.</p>
              <p class="small" style="color:var(--mut)"><b>Licence:</b> ${esc(c.licence || "")}<br><b>Attribution:</b> ${esc(c.attribution || "")}</p>`) + `</div>`;
           return;
         }
@@ -4619,15 +4751,36 @@
         list.querySelectorAll("[data-hl-region]").forEach((b) => b.addEventListener("click", () => {
           const reg = b.dataset.hlRegion, lvl = b.dataset.hlLevel || "";
           const mesh = reg === "cervical" ? "spine_cervical" : reg === "thoracic" ? "spine_thoracic" : "spine_lumbar";
+          /* v91: the fitted spine carries one node per vertebra and per disc, so a case can highlight
+             its own level. If those nodes are not in this model, it falls back to the region and says so. */
+          const parts = lvl.split("-");
+          const levelNodes = parts.length === 2 ? ["disc_" + parts[0] + "_" + parts[1], parts[0], parts[1]] : [];
           go("viewer");
-          setTimeout(() => {
+          /* The viewer starts asynchronously and writes its own hint into the status line, so the
+             highlight is applied and described once the model is actually there. */
+          let tries = 0;
+          const apply = () => {
+            tries++;
+            /* wait for the per-level spine itself: the region group exists before the swap lands, so
+               testing for that would decide too early and always fall back */
+            const wantLevel = levelNodes.length === 3;
+            const ready = !!viewer && (!wantLevel || viewer.hasStructure(levelNodes[0]) || tries > 25);
+            if (!ready && tries < 30) { setTimeout(apply, 150); return; }
             if (!viewer) return;
+            const exact = levelNodes.length === 3 && levelNodes.every((n) => viewer.hasStructure(n));
             if (!viewer.isVisible("Skeleton")) viewer.setVisible("Skeleton", true);
             viewer.setMode("normal");
-            viewer.setIsolate([mesh]);
+            viewer.setIsolate(exact ? levelNodes : [mesh]);
+            const msg = exact
+              ? "Highlight: the " + parts[0] + "-" + parts[1] + " disc with the " + parts[0] + " and " + parts[1] + " vertebrae."
+              : "Highlight: the " + reg + " region of the spine. This model has no per-level spine, so this is the region, not the " + lvl + " segment.";
             const st = $("viewer-status");
-            if (st) st.textContent = "Highlight: the " + reg + " region of the spine. The model has one block per region, so this is the region, not the " + lvl + " segment.";
-          }, 450);
+            /* the viewer writes its own ready hint when the model finishes, so the line is set again
+               after that, rather than racing it */
+            if (st) st.textContent = msg;
+            setTimeout(() => { const s2 = $("viewer-status"); if (s2) s2.textContent = msg; }, 1500);
+          };
+          setTimeout(apply, 400);
         }));
         list.querySelectorAll("[data-case-filter]").forEach((b) => b.addEventListener("click", () => {
           const want = b.dataset.caseFilter;

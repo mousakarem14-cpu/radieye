@@ -2,6 +2,19 @@
 
 Educational anatomy and radiology website. Not for diagnosis.
 
+## What changed in v91
+
+Built on v94. One change: the spine is now a real spine. No new section, no redesign, and nothing else in the model or the layer files is touched.
+
+- **The three block meshes are gone.** The lumbar, thoracic and cervical blocks that stood in for the spine are replaced at load by `models/v86/spine.glb`: 48 fitted nodes, C1 to C7, T1 to T12, L1 to L5, the sacrum and 23 intervertebral discs. Each vertebra is a separate mesh with its own position and size, measured in the scene: C1 centre y 1.284, C7 1.110, T1 1.080, T12 0.547, L1 0.487, L5 0.275, sacrum 0.136.
+- **The three region names are kept.** The vertebrae are reparented into groups still called `spine_cervical`, `spine_thoracic` and `spine_lumbar`, and the discs into `spine_discs`. The pose rig reads its pivots from those names, so the rig, the sliders and the existing region highlights keep working; the swap is geometry only.
+- **The nodes are fitted with one transform, not scaled per region.** The file is placed with the same fit the other chunks use; thoracic lands within 0.0003 units of the block it replaces, cervical and lumbar differ mainly in depth. No per-region scale is applied.
+- **The file carries positions only.** `spine.glb` has no normals and no material, so the new nodes render black until normals are computed at load; `attachSpine()` now does that, and the material comes from the existing mode and layer path like every other mesh.
+- **Every vertebra and disc is a structure.** 48 new entries in the structure table and the layer list, with Arabic labels: 24 vertebrae, the sacrum and 23 discs, named by level (`L4`, `L5`, `disc_L4_L5`). The structure count goes from 135 to 183.
+- **The disc cases highlight the level, not the region.** A case with a level now isolates the exact disc with the two vertebrae either side of it: L4-L5 highlights the disc with L4 and L5. The status line says which structures were highlighted. If the level node is not there, the card falls back to the region and says so, as before.
+- **The layer panel and the search work on the new nodes**: each vertebra can be isolated, shown and hidden, and found in English or Arabic.
+- Cache name is `radieye-v91`.
+
 ## What changed in v94
 
 Built on v90. A defect fix only: no new section, no new content, the geometry and the layer files are untouched.
