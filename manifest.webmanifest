@@ -1,0 +1,29 @@
+{
+  "name": "RadiEye \u2014 Anatomy & Medical Imaging",
+  "short_name": "RadiEye",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0a1116",
+  "theme_color": "#0a1116",
+  "description": "Interactive anatomy and medical imaging reference for teaching.",
+  "lang": "en",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "./icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

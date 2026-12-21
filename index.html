@@ -6,20 +6,20 @@
 <title>RadiEye v63 — Anatomy &amp; Medical Imaging</title>
 <meta name="description" content="Interactive anatomy and medical imaging reference: a 3D body, X-ray, CT, MRI and ultrasound views, and patient positioning. For teaching, not for diagnosis.">
 <link rel="manifest" href="./manifest.webmanifest">
-<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
-<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
-<!-- Link previews (WhatsApp, Telegram, X) need absolute URLs: once the site address is known, replace ./icons/og-image.png with the full https:// address and add <meta property="og:url" content="https://YOUR-SITE/"> below. -->
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://mousakarem14-cpu.github.io/radieye/">
 <meta property="og:title" content="RadiEye: anatomy and medical imaging reference">
 <meta property="og:description" content="A 3D body, X-ray, CT, MRI and ultrasound views, and patient positioning, for teaching.">
-<meta property="og:image" content="./icons/og-image.png">
+<meta property="og:image" content="https://mousakarem14-cpu.github.io/radieye/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0a1116">
 <meta name="radieye-model-attribution" content="Open Anatomy 3D; adapted from BodyParts3D (DBCLS), Human Reference Atlas (HuBMAP), and MakeHuman. Model data licensed CC BY 4.0; educational use only, not for diagnosis.">
 <script type="importmap">
-{"imports":{"three":"./vendor/three/three.module.js","three/addons/controls/OrbitControls.js":"./vendor/three/addons/controls/OrbitControls.js","three/addons/loaders/GLTFLoader.js":"./vendor/three/addons/loaders/GLTFLoader.js","three/addons/utils/BufferGeometryUtils.js":"./vendor/three/addons/utils/BufferGeometryUtils.js","three/addons/libs/meshopt_decoder.module.js":"./vendor/three/addons/libs/meshopt_decoder.module.js"}}
+{"imports":{"three":"./three.module.js","three/addons/controls/OrbitControls.js":"./OrbitControls.js","three/addons/loaders/GLTFLoader.js":"./GLTFLoader.js","three/addons/utils/BufferGeometryUtils.js":"./BufferGeometryUtils.js","three/addons/libs/meshopt_decoder.module.js":"./meshopt_decoder.module.js"}}
 </script>
 <style>
   :root {
@@ -703,7 +703,7 @@
   }
   async function loadGltf(name) {
     if (modelCache[name]) return modelCache[name];
-    const url = name === "female" ? "./models/anatomy-female.glb" : "./models/anatomy-male.glb";
+    const url = name === "female" ? "./anatomy-female.glb" : "./anatomy-male.glb";
     const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
     modelCache[name] = await new Promise((res, rej) => {
       loader.load(
@@ -1833,7 +1833,7 @@
   function warmModelCache() {
     const c = navigator.connection;
     if (c && (c.saveData || /(^|-)[23]g$/.test(c.effectiveType || ""))) return;
-    (window.requestIdleCallback || ((f) => setTimeout(f, 4000)))(() => { fetch("./models/anatomy-male.glb").then((r) => r.arrayBuffer()).catch(() => {}); });
+    (window.requestIdleCallback || ((f) => setTimeout(f, 4000)))(() => { fetch("./anatomy-male.glb").then((r) => r.arrayBuffer()).catch(() => {}); });
   }
   $("enter").addEventListener("click", () => {
     if (intro) { intro.destroy(); intro = null; }
@@ -3632,7 +3632,7 @@ window.showRadiEyeToast = function(msg) {
   async function loadLiveFeed() {
     const safeHttps = (u) => typeof u === "string" && /^https:\/\//i.test(u.trim());
     try {
-      const res = await fetch("./content/feed.json", { cache: "no-store" });
+      const res = await fetch("./feed.json", { cache: "no-store" });
       if (!res.ok) return;
       const feed = await res.json();
       if (!feed || typeof feed !== "object") return;

@@ -1,0 +1,7 @@
+{
+  "_instructions": "Add approved new cases and organ lesson links here. Only items with status 'approved' and https:// URLs are loaded by index.html. Offline fallback always uses built-in data.json.",
+  "updatedAt": "2026-12-20",
+  "cases": [],
+  "organLessons": {},
+  "references": []
+}
