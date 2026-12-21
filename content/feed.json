@@ -4,5 +4,893 @@
   "cases": [],
   "organLessons": {},
   "references": [],
-  "articles": []
+  "articles": [
+    {
+      "id": "erect-chest-radiograph-order",
+      "status": "approved",
+      "title": "Reading the erect chest radiograph in a fixed order",
+      "topic": "Chest",
+      "topic_ar": "الصدر",
+      "date": "2026-12-21",
+      "reading_minutes": 8,
+      "summary_en": "The chest radiograph is the most common film you will be asked to look at and the easiest one to read badly. This article sets out a fixed order (film quality, airway, bones, heart, diaphragm, fields) so that the same six checks happen every time, and explains the artefacts that imitate disease.",
+      "summary_ar": "صورة الصدر الشعاعية هي أكثر صورة ستُطلب منك قراءتها، وأسهلها في أن تُقرأ بشكل ناقص. يشرح المقال ترتيبًا ثابتًا للقراءة يبدأ بجودة الصورة ثم المجرى الهوائي والعظام والقلب والحجاب ثم الرئتين، وينتهي بالأخطاء الشائعة التي تشبه المرض ولا تكون مرضًا.",
+      "licence": "original",
+      "source": "RadiEye",
+      "review": "pending",
+      "organs": [
+        "lungs",
+        "heart",
+        "ribs_sternum",
+        "diaphragm",
+        "trachea",
+        "clavicle"
+      ],
+      "cases": [
+        "Lobar Pneumonia",
+        "Tension Pneumothorax",
+        "Pneumoperitoneum (Perforated Viscus)"
+      ],
+      "body": [
+        {
+          "p": "A chest radiograph takes about ten seconds to perform and about thirty seconds to read properly. The trap is that it looks simple. Because the whole thorax is superimposed on one image, a small abnormality can sit behind a rib, a clavicle or the heart, and a normal structure can cast a shadow that looks like disease. Radiologists who read thousands of films do not rely on memory of what a normal chest looks like. They follow the same short list every time, in the same order, and they check the quality of the film before they check the patient."
+        },
+        {
+          "h": "First, is this the film you think it is?"
+        },
+        {
+          "p": "Before any clinical question, confirm four technical points. These decide whether a finding is real or an artefact of how the image was made."
+        },
+        {
+          "list": [
+            "Projection: PA (posteroanterior) or AP (anteroposterior, usually portable). On an AP film the scapulae overlap the lungs, the heart looks larger and the clavicles sit higher. Do not measure the heart on an AP film.",
+            "Position: erect or supine. A supine film changes everything about air and fluid. Free air under the diaphragm needs an erect film or a decubitus view; air-fluid levels need a horizontal beam.",
+            "Inspiration: count posterior ribs above the diaphragm. Nine to ten visible posterior ribs means a good inspiratory effort. Fewer than eight and the lung bases crowd together, the heart looks wide and the diaphragm looks high.",
+            "Rotation and penetration: the spinous processes should sit midway between the medial ends of the clavicles. If they do not, the mediastinum looks wider on one side. You should just see the vertebral bodies through the heart; if you cannot, the film is underpenetrated and the retrocardiac area is being hidden from you."
+          ]
+        },
+        {
+          "h": "The order: airway, bones, heart, diaphragm, fields"
+        },
+        {
+          "p": "Airway. Follow the trachea from the neck to the carina. It should be central, or slightly to the right at the aortic arch. Deviation means something is pushing or pulling: a large pneumothorax, a collapsed lobe, a neck mass or a fibrotic lung. Check the carina and the main bronchi, and look for a widened paratracheal stripe."
+        },
+        {
+          "p": "Bones and soft tissues. Trace each rib in turn, looking for cortical steps, and remember that the posterior and anterior arcs of the same rib cross each other. Check the clavicles, the scapulae, the humeral heads and the visible spine. Then look outside the rib cage: surgical emphysema in the axilla or neck, breast shadows, and any lines or tubes. A misplaced central line or nasogastric tube is a finding you are expected to report."
+        },
+        {
+          "p": "Heart and mediastinum. On a PA film the cardiothoracic ratio should be under 0.5. Look at the right heart border, the left border, the aortic knuckle and the hilar vessels. Hila should be concave or flat, with vessels that branch and taper. Compare the size of the hilum with the other side; a unilateral bulky hilum is abnormal until proven otherwise."
+        },
+        {
+          "p": "Diaphragm and pleura. The right hemidiaphragm normally sits one intercostal space above the left. Trace both domes from the lateral chest wall to the mediastinum and look at the costophrenic angles, which should be sharp and deep. A blunted angle means a small effusion, and it can be as little as 200 mL on an erect film. Then look directly under each hemidiaphragm for a crescent of free gas."
+        },
+        {
+          "p": "Fields. Compare the two lungs zone by zone, upper to lower, and take each side out to the chest wall. Lung markings should reach the periphery, becoming finer as they go. Look for asymmetry, not just for white patches: a lung that is too black is as abnormal as a lung that is too white."
+        },
+        {
+          "img": {
+            "alt": "Normal PA chest radiograph",
+            "caption": "Normal PA chest radiograph. Trace the same landmarks every time: trachea, clavicles, hila, heart borders, both domes, both costophrenic angles.",
+            "credit": "Mikael Häggström, M.D.",
+            "licence": "CC0 1.0",
+            "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+            "page": "https://commons.wikimedia.org/wiki/File:Normal_posteroanterior_(PA)_chest_radiograph_(X-ray).jpg",
+            "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Normal_posteroanterior_%28PA%29_chest_radiograph_%28X-ray%29.jpg?width=1000"
+          }
+        },
+        {
+          "h": "What the film cannot tell you"
+        },
+        {
+          "p": "A normal chest radiograph does not exclude pulmonary embolism, early pneumonia, pneumothorax in a supine patient, or a small rib fracture. CT answers those questions. What the plain film does well is show gross air and fluid, the size of the heart and mediastinum, the position of lines, and the lung bases at the edges of the pleura."
+        },
+        {
+          "h": "The traps that catch beginners"
+        },
+        {
+          "list": [
+            "Rotation pretending to be mediastinal widening. Check the spinous process position before you call a widened mediastinum.",
+            "An expiratory film pretending to be cardiomegaly and basal consolidation. Count the ribs.",
+            "Nipple shadows and scapular edges pretending to be nodules. Follow the edge: a true nodule has a complete border and does not continue as a line across the film.",
+            "A small apical pneumothorax hidden by the clavicle. Look above the clavicle with the lung window in mind, and use the deep sulcus sign on supine films.",
+            "Free gas under the diaphragm mistaken for the stomach bubble or for Chilaiditi sign, where colon sits between the liver and diaphragm."
+          ]
+        },
+        {
+          "h": "Practise it in RadiEye"
+        },
+        {
+          "p": "The app's Lobar Pneumonia case shows what a real consolidation looks like inside this checklist, and the Tension Pneumothorax case shows the film where the order has to be fast. The Pneumoperitoneum case takes you back to the diaphragm, which is the step most often skipped. Use the organ pages for the lungs, heart, ribs and diaphragm while you practise the sequence, and the Imaging positions section for how the PA and lateral films are actually produced."
+        },
+        {
+          "p": "The point of the fixed order is that the sixth check still happens when the first one has already found something."
+        }
+      ],
+      "refs": [
+        {
+          "label": "A Systematic Approach to Chest Radiographic Analysis. Diseases of the Chest, Breast, Heart and Vessels. NCBI Bookshelf NBK553874.",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK553874/"
+        },
+        {
+          "label": "Chest Roentgenography for Pulmonary Evaluation. Clinical Methods. NCBI Bookshelf NBK370.",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK370/"
+        },
+        {
+          "label": "Keyte E, Roe G, Jeanes A, Kraft JK. Immediate chest radiograph interpretation by radiographers. Pediatric Radiology, 2021. CC BY.",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8363543/"
+        }
+      ]
+    },
+    {
+      "id": "tension-pneumothorax",
+      "status": "approved",
+      "title": "Tension pneumothorax: the film that changes the plan",
+      "topic": "Chest",
+      "topic_ar": "الصدر",
+      "date": "2026-12-21",
+      "reading_minutes": 8,
+      "summary_en": "A tension pneumothorax is a clinical diagnosis with a radiographic signature, and the two must agree before anyone waits for a film. This article covers the one-way valve mechanism, the signs on erect and supine films, the ultrasound signs that beat the radiograph, and the mimics that get treated as tension when they are not.",
+      "summary_ar": "استرواح الصدر الضاغط تشخيص سريري له علامات شعاعية، ولا يجوز أن ينتظر أحد الصورة إذا كان المريض غير مستقر. يشرح المقال آلية الصمام أحادي الاتجاه، وعلامات الصورة في وضع الوقوف والاستلقاء، وعلامات الموجات فوق الصوتية، والأخطاء التي تجعل حالات أخرى تُعالج كاسترواح ضاغط.",
+      "licence": "original",
+      "source": "RadiEye",
+      "review": "pending",
+      "organs": [
+        "lungs",
+        "trachea",
+        "heart",
+        "ribs_sternum",
+        "vena_cava"
+      ],
+      "cases": [
+        "Tension Pneumothorax"
+      ],
+      "body": [
+        {
+          "p": "A pneumothorax is air in the pleural space. A tension pneumothorax is air in the pleural space that cannot get out. The pleural tear behaves as a one-way valve: each breath pushes more air into the cavity, and none of it returns. Intrapleural pressure rises above atmospheric pressure, the lung collapses, the mediastinum is pushed to the opposite side, and venous return to the heart falls. This is a mechanical problem with a mechanical solution, and it can kill a patient before the radiograph is developed."
+        },
+        {
+          "h": "Why the film is not always the first step"
+        },
+        {
+          "p": "In a patient who is unstable, hypotensive, hypoxic and has absent breath sounds on one side, the decision to decompress is clinical. Waiting for imaging in that situation is the classic error. The radiograph is for the patient who is stable enough to have one, and for confirming the diagnosis in someone whose signs are ambiguous."
+        },
+        {
+          "h": "What the erect chest radiograph shows"
+        },
+        {
+          "p": "The classic picture has five parts, and examiners expect you to describe them in order."
+        },
+        {
+          "list": [
+            "A visible pleural line with no lung markings beyond it. The lung edge is sharp and the peripheral space is uniformly black, without the fine vascular lines that should reach the chest wall.",
+            "A hyperinflated hemithorax, with the affected side larger than the normal side and the ribs spread further apart.",
+            "Flattening or inversion of the ipsilateral hemidiaphragm, because the pressure pushes it down.",
+            "Mediastinal shift to the opposite side: the trachea deviates, the heart border moves, and the contralateral lung is compressed.",
+            "On a left-sided tension, the heart border can become indistinct and the whole cardiac silhouette can shift so far that it resembles a right-sided heart."
+          ]
+        },
+        {
+          "p": "These signs describe a large collection under pressure. A small pneumothorax can be subtle, especially at the apex behind the clavicle, where a few millimetres of air are easy to miss. Always look above the clavicle, and always compare the two apices rather than looking at one in isolation."
+        },
+        {
+          "h": "The supine patient: a different film"
+        },
+        {
+          "p": "In a supine patient, air collects anteriorly and basally instead of rising to the apex. The result is the deep sulcus sign: an abnormally deep and lucent costophrenic angle on the affected side. The hemidiaphragm may look unusually sharp, and the inferior edge of the lung can be outlined by air. In a trauma patient lying flat, a pneumothorax that would be obvious on an erect film can be almost invisible. This is why the supine film is a poor test for pneumothorax, and why CT or ultrasound is used when the answer matters."
+        },
+        {
+          "img": {
+            "alt": "Illustration of a tension pneumothorax with mediastinal shift",
+            "caption": "Tension pneumothorax. The air-filled pleural space pushes the mediastinum away from the affected side and flattens the diaphragm.",
+            "credit": "Baedr-9439",
+            "licence": "CC0 1.0",
+            "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+            "page": "https://commons.wikimedia.org/wiki/File:Tension-pneumothorax.png",
+            "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Tension-pneumothorax.png?width=1000"
+          }
+        },
+        {
+          "h": "Ultrasound and CT"
+        },
+        {
+          "p": "Lung ultrasound is faster and more sensitive than the plain film in trained hands. Normal lung sliding, the shimmering movement of the visceral pleura against the parietal pleura during breathing, disappears when air separates them. The M-mode trace loses its granular pattern and becomes a series of horizontal lines, the barcode or stratosphere sign. A lung point, where sliding is present on one side of the screen and absent on the other, marks the edge of the pneumothorax and is highly specific."
+        },
+        {
+          "p": "CT shows the air collection, its size, the condition of the underlying lung and any associated injury. It is the reference standard, but a patient with a tension pneumothorax should not be sent to the scanner before decompression."
+        },
+        {
+          "h": "The mimics"
+        },
+        {
+          "list": [
+            "A skin fold or bed sheet edge produces a straight line that crosses the chest wall and does not follow the pleural contour. Look for lung markings beyond the line and for the line continuing outside the rib cage.",
+            "A large bulla is a focal area of hyperlucency with a thin curved wall. It does not shift the mediastinum unless it is enormous, and its wall is concave towards the lung, not convex.",
+            "A giant hiatal hernia or a distended stomach can mimic a left basal lucency, and a colonic interposition can mimic free air under the diaphragm.",
+            "Overlying tubes, ECG leads and clothing create linear densities that can be mistaken for a pleural edge."
+          ]
+        },
+        {
+          "h": "What happens next"
+        },
+        {
+          "p": "The treatment is decompression, first with a needle or finger thoracostomy at the second intercostal space in the midclavicular line or the fifth space in the anterior axillary line depending on local protocol, then with a chest drain. Re-expansion should be confirmed with a repeat film. This article describes the principles only; the procedure itself is taught and supervised hands-on, and local protocols vary."
+        },
+        {
+          "h": "Practise it in RadiEye"
+        },
+        {
+          "p": "Open the Tension Pneumothorax case and describe the five signs before you reveal the answer. The lungs and trachea organ pages show the normal anatomy the film is deviating from, and the Imaging positions section explains why an erect PA film is preferred when the patient can stand."
+        }
+      ],
+      "refs": [
+        {
+          "label": "Sahota RJ, Sayad E. Tension Pneumothorax. StatPearls, NCBI Bookshelf NBK559090 (CC BY-NC-ND 4.0, cited for facts).",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559090/"
+        },
+        {
+          "label": "McKnight CL, Burns B. Pneumothorax. StatPearls, NCBI Bookshelf NBK441885 (CC BY-NC-ND 4.0, cited for facts).",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441885/"
+        },
+        {
+          "label": "Roberts DJ et al. Clinical manifestations of tension pneumothorax: protocol for a systematic review. Systematic Reviews, 2014. CC BY.",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3880980/"
+        }
+      ]
+    },
+    {
+      "id": "pulmonary-embolism-ctpa",
+      "status": "approved",
+      "title": "Pulmonary embolism on CTPA: filling defects and the things that imitate them",
+      "topic": "Chest",
+      "topic_ar": "الصدر والأوعية",
+      "date": "2026-12-21",
+      "reading_minutes": 8,
+      "summary_en": "CT pulmonary angiography is the test that decides most pulmonary embolism questions, and most of the errors are not missed clots but misinterpreted flow. This article covers the technique, the appearance of thrombus at each level of the arterial tree, the secondary signs of right heart strain, and the artefacts that produce false filling defects.",
+      "summary_ar": "التصوير المقطعي الرئوي بالصبغة هو الفحص الذي يحسم معظم حالات الانسداد الرئوي، وأكثر الأخطاء ليست clots فائتة بل تدفق مُفسَّر خطأ. يشرح المقال التقنية، وشكل الخثرة في كل مستوى من الشريان الرئوي، وعلامات إجهاد القلب الأيمن، والأخطاء التقنية التي تُنتج عيوب امتلاء كاذبة.",
+      "licence": "original",
+      "source": "RadiEye",
+      "review": "pending",
+      "organs": [
+        "pulmonary_vessels",
+        "heart",
+        "lungs",
+        "vena_cava"
+      ],
+      "cases": [
+        "Acute Pulmonary Embolism (PE)"
+      ],
+      "body": [
+        {
+          "p": "Pulmonary embolism is common, dangerous and easy to miss, and CT pulmonary angiography (CTPA) is the test most patients end up having. The scan is technically demanding: the contrast bolus has to be in the pulmonary arteries when the scanner fires, and the whole arterial tree has to be read down to the segmental and subsegmental branches. When a CTPA is reported as negative, the radiologist is making a strong claim. It is worth knowing what that claim depends on."
+        },
+        {
+          "h": "What the scan is doing"
+        },
+        {
+          "p": "A CTPA is timed so that the pulmonary arteries are densely opacified and the aorta is less so. Contrast is injected at a high rate through a large cannula, usually with a bolus trigger on the pulmonary trunk. Thin slices, 1 mm or less, allow reformats in axial, coronal and sagittal planes. A study that is too early shows unopacified pulmonary arteries; one that is too late shows dense aorta and a washout artefact in the pulmonary arteries. Both produce the same result: a scan that cannot be trusted."
+        },
+        {
+          "h": "The appearance of thrombus"
+        },
+        {
+          "p": "Acute thrombus is a filling defect inside an opacified artery. It may be central, surrounded by contrast, or it may be eccentric and abut the wall. In a longitudinal reformat it can look like a railway track, with contrast on both sides of the clot. It distends the vessel it sits in, and the vessel may be larger than its counterpart on the other side."
+        },
+        {
+          "list": [
+            "Main pulmonary artery and saddle: a clot straddling the bifurcation, often with a sudden cut-off of flow into one or both lungs.",
+            "Lobar and segmental arteries: a defect that ends abruptly, with the distal vessel either unopacified or narrowed.",
+            "Subsegmental arteries: small defects in vessels a few millimetres across. This is where interobserver agreement falls and where artefacts are most often mistaken for clot.",
+            "Chronic thromboembolic disease: webs, bands, mural thickening and a mosaic perfusion pattern rather than a central filling defect."
+          ]
+        },
+        {
+          "p": "Secondary signs matter. A right ventricle that is wider than the left on the same axial slice suggests right heart strain. Contrast refluxing into the inferior vena cava and hepatic veins is another sign of raised right-sided pressure. Pulmonary infarction appears as a peripheral wedge-shaped opacity, sometimes with a small effusion. These signs do not make the diagnosis on their own, but they change how urgent the finding is."
+        },
+        {
+          "img": {
+            "alt": "CT pulmonary angiogram showing a saddle pulmonary embolism",
+            "caption": "CT pulmonary angiogram showing thrombus within the pulmonary arterial tree. Follow each branch to its segmental level and compare the two sides.",
+            "credit": "Aung Myat and Arif Ahsan",
+            "licence": "CC BY 2.0",
+            "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+            "page": "https://commons.wikimedia.org/wiki/File:Pulmonary_embolism_CTPA.JPEG",
+            "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Pulmonary_embolism_CTPA.JPEG?width=1000"
+          }
+        },
+        {
+          "h": "The chest radiograph in PE"
+        },
+        {
+          "p": "Most chest radiographs in pulmonary embolism are normal or show nothing specific. When they are abnormal, the findings are indirect: a raised hemidiaphragm, a small pleural effusion, a peripheral wedge-shaped opacity (Hampton's hump), or a focal area of oligaemia (Westermark sign). These are teaching signs because they are rare, not because they are sensitive. The value of the plain film in suspected PE is to find an alternative diagnosis: pneumonia, pneumothorax, a large effusion, pulmonary oedema."
+        },
+        {
+          "h": "The traps"
+        },
+        {
+          "list": [
+            "Flow artefact: transient interruption of contrast, usually from unopacified blood entering the right atrium from the inferior vena cava. It produces a defect that does not respect the vessel wall and resolves on a different phase.",
+            "Unopacified pulmonary veins lying next to arteries. Follow the vessel back to its origin before calling a defect.",
+            "Lymph nodes and masses adjacent to a vessel can compress it and mimic an intraluminal filling defect.",
+            "Catheters, pacemaker leads and ports create dense lines that produce streak artefact across the arteries.",
+            "Motion and breathing artefact, especially in a patient who cannot hold their breath. Check the images in more than one plane before deciding."
+          ]
+        },
+        {
+          "h": "Putting the scan in context"
+        },
+        {
+          "p": "CTPA is not a screening test. It is requested after a clinical assessment that puts the patient into a pre-test probability group, using a score such as Wells or the revised Geneva score, sometimes with D-dimer. A negative CTPA in a patient with a low pre-test probability is reassuring. A negative scan in a patient with a high pre-test probability deserves a second look at the images and a conversation with the clinical team. The scan answers the question you ask it, and nothing more."
+        },
+        {
+          "h": "Practise it in RadiEye"
+        },
+        {
+          "p": "The Acute Pulmonary Embolism case in the app walks through a CTPA with a saddle embolus. Compare it with the pulmonary vessels organ page, then look at the heart page for the right ventricular anatomy that the RV/LV ratio is measuring."
+        }
+      ],
+      "refs": [
+        {
+          "label": "Vyas V, Sankari A, Goyal A. Acute Pulmonary Embolism. StatPearls, NCBI Bookshelf NBK560551 (CC BY-NC-ND 4.0, cited for facts).",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560551/"
+        },
+        {
+          "label": "Guidance for the treatment of deep vein thrombosis and pulmonary embolism. 2016. CC BY.",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4715858/"
+        },
+        {
+          "label": "The prognostic value of markers of right ventricular dysfunction in pulmonary embolism. 2011. CC BY.",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3219376/"
+        }
+      ]
+    },
+    {
+      "id": "epidural-versus-subdural",
+      "status": "approved",
+      "title": "The lens and the crescent: epidural and subdural haematoma on non-contrast CT",
+      "topic": "Neuro",
+      "topic_ar": "الأعصاب",
+      "date": "2026-12-21",
+      "reading_minutes": 9,
+      "summary_en": "Two extra-axial collections, two different arteries and veins, and one shape difference that carries most of the diagnosis. This article explains why an epidural haematoma is lentiform and a subdural is crescentic, how to look for them systematically on a non-contrast head CT, and the traps that include the bilateral subdural that hides its own midline shift.",
+      "summary_ar": "تجمّعان خارج الأمّيغا، شريان ووريد مختلفان، وفرق واحد في الشكل يحمل معظم التشخيص. يشرح المقال لماذا يكون الورم الدموي فوق الجافية عدسيًا وتحت الجافية هلاليًا، وكيف تبحث عنهما بترتيب ثابت في الأشعة المقطعية بدون صبغة، والأخطاء ومنها الورم تحت الجافية الثنائي الذي يخفي انزياح الخط المتوسط.",
+      "licence": "original",
+      "source": "RadiEye",
+      "review": "pending",
+      "organs": [
+        "brain",
+        "skull",
+        "cerebellum",
+        "spinal_cord"
+      ],
+      "cases": [
+        "Acute Epidural Hematoma",
+        "Acute Subdural Hematoma"
+      ],
+      "body": [
+        {
+          "p": "Head trauma produces blood in three places: inside the brain, under the skull, and between the layers of the meninges. The two collections that matter most on a non-contrast CT are the epidural haematoma, between the skull and the dura, and the subdural haematoma, between the dura and the arachnoid. They come from different vessels, they behave differently, and they look different. Getting the shape right is most of the diagnosis."
+        },
+        {
+          "h": "Why the shapes differ"
+        },
+        {
+          "p": "The dura is tightly attached to the inner table of the skull at the sutures, and loosely attached elsewhere. An epidural haematoma is usually arterial, most often from the middle meningeal artery torn by a temporal bone fracture. The blood strips the dura from the bone but cannot cross the sutures, so it collects in a limited space and pushes the dura inward. The result is a biconvex or lentiform collection, like a lens, with a smooth inner margin."
+        },
+        {
+          "p": "The subdural space has no such attachments. Blood from torn bridging veins spreads freely along the inner surface of the dura, over the hemisphere, across sutures, and into the interhemispheric fissure. It follows the curve of the skull, so it forms a crescent. A subdural can cross the midline at the falx but does not cross the tentorium, while an epidural respects the sutures and can cross the midline only if there is a fracture there."
+        },
+        {
+          "img": {
+            "alt": "Diagram of haemorrhage locations within the meningeal layers",
+            "caption": "Where the blood sits decides the shape. Epidural blood lifts the dura from the bone and is limited by sutures; subdural blood spreads under the dura along the hemisphere.",
+            "credit": "Nadezdha D. Kiriyak",
+            "licence": "CC BY 4.0",
+            "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+            "page": "https://commons.wikimedia.org/wiki/File:Illustration_depicting_hemorrhages_by_location_within_the_different_layers_of_the_meninges_(left_of_image)_and_scalp_(right_of_image).webp",
+            "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Illustration_depicting_hemorrhages_by_location_within_the_different_layers_of_the_meninges_%28left_of_image%29_and_scalp_%28right_of_image%29.webp?width=1000"
+          }
+        },
+        {
+          "h": "The clinical difference"
+        },
+        {
+          "p": "An epidural haematoma classically follows a head injury with a brief loss of consciousness, a lucid interval of minutes to hours, then rapid deterioration as the arterial bleed expands. A skull fracture is present in most cases, and the temporal region is the commonest site in adults. A subdural haematoma can present immediately after severe trauma or, in an older patient on an anticoagulant, after a fall that nobody thought was significant. Cerebral atrophy stretches the bridging veins, which is why an elderly brain bleeds into the subdural space from a low-energy injury. Alcohol use, anticoagulation and seizures all raise the risk."
+        },
+        {
+          "h": "How to read the scan"
+        },
+        {
+          "p": "Start with the technique: is this a non-contrast CT with thin slices and bone windows? Then follow a fixed sequence."
+        },
+        {
+          "list": [
+            "Symmetry. Compare the two hemispheres at every level. A collection is a difference between the sides, so look for asymmetry before you look for a lesion.",
+            "The extra-axial spaces. Follow the inner table around each hemisphere, front to back, at several levels. Look at the interhemispheric fissure and the tentorium.",
+            "Density. Acute blood is hyperdense, 50 to 90 Hounsfield units. It becomes isodense at one to three weeks and hypodense after that, which is why a chronic subdural can look like the brain itself.",
+            "Mass effect. Midline shift, effacement of the sulci, compression of the lateral ventricle and obliteration of the basal cisterns. Measure the shift at the septum pellucidum.",
+            "Bone windows. Look for a skull fracture, especially across the temporal bone, and for a depressed fragment."
+          ]
+        },
+        {
+          "h": "The traps"
+        },
+        {
+          "list": [
+            "Bilateral subdural haematomas of equal size can cancel each other's mass effect, so the midline stays central and the scan looks almost normal. Look at the inner table, not only at the midline.",
+            "A small epidural haematoma over the vertex or the posterior fossa is easy to miss because the slices are few and the bone is thick. Review the top and bottom of the stack.",
+            "An isodense chronic subdural looks like a swollen hemisphere. The giveaway is that the sulci on that side are effaced and the surface of the brain is pushed away from the skull.",
+            "Subdural hygroma, a collection of cerebrospinal fluid rather than blood, follows the same crescent shape but is the density of fluid.",
+            "Artefact from motion or from a thick slice can imitate a thin collection. Check the adjacent slices before committing."
+          ]
+        },
+        {
+          "h": "Why the distinction matters"
+        },
+        {
+          "p": "An acute epidural haematoma with mass effect is a neurosurgical emergency, and the classical lucid interval means the patient can look well while the bleed is growing. An acute subdural with significant shift is also surgical, but the decision depends on the Glasgow Coma Scale, the size, the shift and the patient's baseline. Small collections in a stable patient are often observed with repeat imaging. The radiologist's job is to describe the type, the size, the shift and the signs of herniation clearly enough that the team can decide."
+        },
+        {
+          "h": "Practise it in RadiEye"
+        },
+        {
+          "p": "The app has both cases: Acute Epidural Hematoma and Acute Subdural Hematoma. Read them together, decide the shape before you reveal the answer, then look at the brain and skull organ pages for the anatomy the blood is displacing."
+        }
+      ],
+      "refs": [
+        {
+          "label": "Khairat A, Margetis K, Waseem M. Epidural Hematoma. StatPearls, NCBI Bookshelf NBK518982 (CC BY-NC-ND 4.0, cited for facts).",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK518982/"
+        },
+        {
+          "label": "Subdural Hematoma. StatPearls, NCBI Bookshelf NBK532970 (CC BY-NC-ND 4.0, cited for facts).",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK532970/"
+        },
+        {
+          "label": "Intracranial Hemorrhage Overview. StatPearls, NCBI Bookshelf NBK470242 (CC BY-NC-ND 4.0, cited for facts).",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470242/"
+        },
+        {
+          "label": "Chen H et al. Progressive epidural hematoma in patients with head trauma. Emergency Medicine International, 2012. CC BY.",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3536037/"
+        }
+      ]
+    },
+    {
+      "id": "small-bowel-obstruction",
+      "status": "approved",
+      "title": "Small bowel obstruction on the erect abdominal radiograph",
+      "topic": "Abdomen",
+      "topic_ar": "البطن",
+      "date": "2026-12-21",
+      "reading_minutes": 8,
+      "summary_en": "The plain abdominal film is a screening test for obstruction, not a diagnosis. This article explains what dilated loops and air-fluid levels actually mean, why the valvulae conniventes matter, what CT adds, and the traps that include an ileus that looks like obstruction and an obstruction with almost no gas.",
+      "summary_ar": "صورة البطن الشعاعية فحص مبدئي للانسداد وليست تشخيصًا. يشرح المقال معنى العروات المتسعة ومستويات الهواء والسائل، وأهمية الطيات الحلقية، وما تضيفه الأشعة المقطعية، وأخطاء مثل الشلل المعوي الذي يشبه الانسداد والانسداد الذي لا يظهر فيه غاز تقريبًا.",
+      "licence": "original",
+      "source": "RadiEye",
+      "review": "pending",
+      "organs": [
+        "bowel",
+        "stomach",
+        "abdominal_muscles",
+        "diaphragm"
+      ],
+      "cases": [
+        "Small Bowel Obstruction"
+      ],
+      "body": [
+        {
+          "p": "A patient arrives with vomiting, colicky abdominal pain and a distended abdomen. The first film is usually a plain abdominal radiograph, erect or supine, sometimes with a chest film on top. The film answers a small number of questions well: is there a lot of gas, is it in the small or large bowel, are there air-fluid levels, and is there free air. It does not tell you where the obstruction is, why it happened, or whether the bowel is dying. Those questions belong to CT."
+        },
+        {
+          "h": "What normal gas looks like"
+        },
+        {
+          "p": "A normal abdomen has some gas in the stomach and a little in the colon. Small bowel should not be visibly distended; a few loops of gas in the small bowel are acceptable, but more than three loops of 3 cm or more is abnormal. The colon is identified by its haustral markings, which do not cross the whole lumen, and by its peripheral position. The small bowel sits centrally, and its valvulae conniventes are thin, closely spaced lines that cross the entire lumen."
+        },
+        {
+          "h": "The signs of small bowel obstruction"
+        },
+        {
+          "list": [
+            "Dilated central loops, usually 3 cm or more across, arranged like a ladder or a stack of coins.",
+            "Air-fluid levels on an erect or decubitus film. A horizontal beam is required; a supine film cannot show them.",
+            "Valvulae conniventes visible in the dilated loops, distinguishing small from large bowel.",
+            "A relative paucity of gas in the colon and rectum, which supports a complete or high-grade obstruction.",
+            "A gasless abdomen in a patient with vomiting can also be obstruction, especially if the loops are fluid filled."
+          ]
+        },
+        {
+          "p": "The film cannot reliably tell mechanical obstruction from ileus. In ileus, both small and large bowel are dilated and air-fluid levels may be present, but the transition is not sharp and there is usually gas throughout. In obstruction, the transition is the key, and the transition is a CT finding."
+        },
+        {
+          "h": "What CT adds"
+        },
+        {
+          "p": "CT with intravenous contrast, and often oral or rectal contrast, identifies the transition point, the cause (adhesions, hernia, tumour, volvulus, intussusception), and the complications that decide management: ischaemia, perforation, a closed loop. The Bologna guidelines on adhesive small bowel obstruction make CT the central imaging test in patients who are not clearly improving, and water-soluble contrast follow-through has both diagnostic and therapeutic value in selected adhesive obstruction. A plain film that shows obstruction should usually be followed by CT rather than repeated."
+        },
+        {
+          "h": "The traps"
+        },
+        {
+          "list": [
+            "Ileus mistaken for obstruction. Look for gas in the colon and a generalised rather than segmental pattern.",
+            "Colonic obstruction mistaken for small bowel obstruction. Haustral markings and peripheral position give the colon away, and a competent ileocaecal valve changes the whole picture.",
+            "Pseudo-obstruction, a dilated colon without a mechanical block, often in an unwell or immobile patient.",
+            "A closed-loop obstruction, where a segment of bowel is blocked at two points. The film can look unremarkable while the bowel is already ischaemic.",
+            "Overlapping gas shadows and stool that mimic a fluid level. Check the film is genuinely erect by looking at the fluid levels in the stomach and the position of the diaphragm."
+          ]
+        },
+        {
+          "h": "Reading it in order"
+        },
+        {
+          "p": "Start with the technical quality: erect or supine, exposure, whether the diaphragm is included. Then follow the gas: stomach, small bowel, colon, rectum. Measure the widest loop. Look for air-fluid levels and their number. Look at the bowel wall and the valvulae. Then look outside the bowel: the liver, the psoas margins, the renal outlines, the bones, and under the diaphragm. Finish with the things that are not bowel, because a perforated ulcer or a leaking aneurysm can present with a non-specific abdomen."
+        },
+        {
+          "h": "Practise it in RadiEye"
+        },
+        {
+          "p": "The Small Bowel Obstruction case shows the erect film with dilated loops and air-fluid levels. Read it before you reveal the answer, then use the bowel organ page for the normal calibre and the Imaging positions section for how the erect abdominal film is positioned and why the horizontal beam matters."
+        }
+      ],
+      "refs": [
+        {
+          "label": "Small Bowel Obstruction. StatPearls, NCBI Bookshelf NBK448079 (CC BY-NC-ND 4.0, cited for facts).",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448079/"
+        },
+        {
+          "label": "Ten Broek RPG et al. Bologna guidelines for diagnosis and management of adhesive small bowel obstruction. World Journal of Emergency Surgery, 2018. CC BY.",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6006983/"
+        },
+        {
+          "label": "The Abdominal Radiograph. 2014 review. CC BY.",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3913410/"
+        }
+      ]
+    },
+    {
+      "id": "pneumoperitoneum",
+      "status": "approved",
+      "title": "Pneumoperitoneum: free gas, the thin crescent and its mimics",
+      "topic": "Abdomen",
+      "topic_ar": "البطن",
+      "date": "2026-12-21",
+      "reading_minutes": 8,
+      "summary_en": "Free intraperitoneal gas is a surgical finding that is often found on a chest film rather than an abdominal one. This article covers the erect chest radiograph, the supine signs including Rigler sign, how much gas each sign needs, and the mimics that lead to unnecessary laparotomy, especially Chilaiditi sign.",
+      "summary_ar": "الغاز الحر داخل البريتون علامة جراحية كثيرًا ما تُكتشف في صورة الصدر لا البطن. يشرح المقال صورة الصدر في وضع الوقوف، وعلامات صورة الاستلقاء ومنها علامة ريجлер، وكمية الغاز التي تحتاجها كل علامة، والأخطاء التي تؤدي إلى جراحة غير لازمة وأهمها علامة كيلايديتي.",
+      "licence": "original",
+      "source": "RadiEye",
+      "review": "pending",
+      "organs": [
+        "stomach",
+        "liver",
+        "bowel",
+        "diaphragm",
+        "ribs_sternum"
+      ],
+      "cases": [
+        "Pneumoperitoneum (Perforated Viscus)"
+      ],
+      "body": [
+        {
+          "p": "Air outside the bowel is one of the few plain film findings that sends a patient to theatre. It usually comes from a perforated hollow viscus, most often a duodenal ulcer, and it can also follow recent surgery, endoscopy, trauma or peritoneal dialysis. The amount of gas is often small, which is why the film you choose and the way you look at it decide whether you find it."
+        },
+        {
+          "h": "The erect chest radiograph first"
+        },
+        {
+          "p": "The most sensitive plain film for free gas is an erect chest radiograph, not an abdominal film. Air rises under the diaphragm, where a thin crescent is easier to see against the uniform density of the liver and spleen than against the mixed gas of the abdomen. Ask for an erect chest film when perforation is suspected, and include the lung bases and both domes."
+        },
+        {
+          "p": "The sign is a crescent of lucency between the diaphragm and the liver on the right, or between the diaphragm and the stomach or spleen on the left. On the left it is easy to confuse with the gastric bubble, so look for a line of gas that is separate from the stomach wall and that does not change shape with a nasogastric tube. A small sliver may be only a millimetre thick. Window the image yourself if you can."
+        },
+        {
+          "img": {
+            "alt": "Erect chest radiograph showing free air beneath the diaphragm",
+            "caption": "Erect chest radiograph with free air under the diaphragm. The thin crescent is easy to miss on a small screen; look at both domes before anything else.",
+            "credit": "Bill Rhodes",
+            "licence": "CC BY 2.0",
+            "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+            "page": "https://commons.wikimedia.org/wiki/File:Pneumoperitoneum_chest_X-ray.jpg",
+            "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Pneumoperitoneum_chest_X-ray.jpg?width=1000"
+          }
+        },
+        {
+          "h": "When the patient cannot stand"
+        },
+        {
+          "p": "Many patients with an acute abdomen are too unwell to stand, so the film is supine. Air then collects anteriorly rather than under the diaphragm, and different signs appear."
+        },
+        {
+          "list": [
+            "Rigler sign, also called the double-wall sign: both sides of the bowel wall become visible because gas is present inside and outside the bowel. It usually needs a large volume of free air, in the order of a litre, so a negative Rigler sign means very little.",
+            "The football sign: a large oval lucency outlining the whole peritoneal cavity in a child or a very distended abdomen.",
+            "The falciform ligament sign: the ligament outlined by gas on both sides, visible as a thin line in the upper abdomen.",
+            "The urachus sign and the inverted V sign of the lateral umbilical ligaments, all versions of the same principle: gas outlines a structure that is normally invisible."
+          ]
+        },
+        {
+          "p": "A left lateral decubitus film can be used when the patient cannot stand. Air rises to the right side of the abdomen, between the liver and the abdominal wall, and is easier to see than on a supine film."
+        },
+        {
+          "h": "CT is the reference standard"
+        },
+        {
+          "p": "CT detects much smaller volumes of free gas than any plain film, and it shows the site of perforation, the extent of contamination and any associated collection. In a stable patient with a high clinical suspicion and a negative plain film, CT is the next step. Ultrasound can also show free gas as echogenic lines with posterior reverberation artefact, and it is used in some emergency departments, but it is operator dependent."
+        },
+        {
+          "h": "The mimics"
+        },
+        {
+          "list": [
+            "Chilaiditi sign: colon interposed between the liver and the right hemidiaphragm. It looks like free gas but the lucency contains haustral markings and does not move with position. Recognising it prevents an unnecessary operation.",
+            "The gastric bubble and the splenic flexure on the left, which sit under the diaphragm and are often mistaken for free air.",
+            "Subdiaphragmatic fat, which is less lucent than gas and has a different texture.",
+            "Lung base: a thin sliver of basal lung can look like a crescent if the diaphragm is not traced carefully.",
+            "Pneumatosis intestinalis and portal venous gas, which indicate a different kind of emergency and look different if you look for gas in the bowel wall or the liver."
+          ]
+        },
+        {
+          "h": "Reading it in order"
+        },
+        {
+          "p": "Look at both domes before anything else, with the image windowed so that soft tissue and gas are both visible. Trace each diaphragm from the chest wall to the mediastinum. Compare the two sides. Then look at the rest of the film for the signs of the underlying cause: a distended stomach, a dilated loop, a collection of fluid, or a line of gas along the bowel wall. Then ask whether the patient has had recent surgery or endoscopy, because that changes the interpretation of a small amount of gas."
+        },
+        {
+          "h": "Practise it in RadiEye"
+        },
+        {
+          "p": "The Pneumoperitoneum case in the app shows an erect chest radiograph with free gas. Before you reveal the answer, decide whether the lucency is under the diaphragm or inside the bowel, and say which signs you used. The stomach, liver and diaphragm organ pages give you the normal anatomy to compare against."
+        }
+      ],
+      "refs": [
+        {
+          "label": "Rigler Sign. StatPearls, NCBI Bookshelf NBK539847 (CC BY-NC-ND 4.0, cited for facts).",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539847/"
+        },
+        {
+          "label": "Peptic Ulcer Perforated. StatPearls, NCBI Bookshelf NBK538326 (CC BY-NC-ND 4.0, cited for facts).",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538326/"
+        },
+        {
+          "label": "Chilaiditi Syndrome. StatPearls, NCBI Bookshelf NBK554565 (CC BY-NC-ND 4.0, cited for facts).",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK554565/"
+        },
+        {
+          "label": "Gastrointestinal perforation: clinical and MDCT clues for identification of aetiology. Insights into Imaging, 2020. CC BY.",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7035412/"
+        }
+      ]
+    },
+    {
+      "id": "acute-appendicitis",
+      "status": "approved",
+      "title": "Acute appendicitis: CT first, ultrasound when it fits",
+      "topic": "Abdomen",
+      "topic_ar": "البطن",
+      "date": "2026-12-21",
+      "reading_minutes": 8,
+      "summary_en": "Appendicitis is the commonest abdominal emergency in young adults and one of the most frequently missed. This article covers the ultrasound criteria, the CT criteria, when each test is the right one, and the mimics that get called appendicitis when the appendix is normal.",
+      "summary_ar": "التهاب الزائدة الدودية أكثر الحالات البطنية الطارئة شيوعًا في الشباب ومن أكثر ما يُفوَّت. يشرح المقال معايير الموجات فوق الصوتية والأشعة المقطعية، وأي الفحصين يناسب أي مريض، والأخطاء التي تجعل حالات أخرى تُشخَّص كالتهاب زائدة مع أن الزائدة سليمة.",
+      "licence": "original",
+      "source": "RadiEye",
+      "review": "pending",
+      "organs": [
+        "appendix",
+        "bowel",
+        "kidneys",
+        "abdominal_muscles"
+      ],
+      "cases": [
+        "Acute Appendicitis"
+      ],
+      "body": [
+        {
+          "p": "Appendicitis starts as obstruction of the appendiceal lumen, usually by a faecolith or lymphoid hyperplasia, and progresses to distension, inflammation, ischaemia and eventually perforation. The classic history of periumbilical pain migrating to the right iliac fossa, with anorexia, nausea and low-grade fever, is present in maybe half of patients. The rest present with something vaguer, which is why imaging carries so much of the diagnosis."
+        },
+        {
+          "h": "Clinical scores help, but they do not decide"
+        },
+        {
+          "p": "The Alvarado score and its modified versions combine symptoms, signs and a white cell count. They are useful for stratifying risk and for deciding who needs imaging, and they are not accurate enough to rule appendicitis in or out on their own. A low score in a young man with a soft abdomen is reassuring. A low score in an older patient with a rigid abdomen is not."
+        },
+        {
+          "h": "Ultrasound"
+        },
+        {
+          "p": "Graded compression ultrasound is the first-line test in children and in many young women, because it avoids radiation and can be done quickly. The technique compresses the right iliac fossa with the probe to displace gas and bring the appendix into view."
+        },
+        {
+          "list": [
+            "An outer diameter greater than 6 mm, measured from outer wall to outer wall.",
+            "A blind-ending tubular structure that does not compress.",
+            "Wall thickening, loss of the normal thin wall, and increased echogenicity of the surrounding fat.",
+            "An appendicolith, seen as a bright focus with acoustic shadowing.",
+            "Increased colour Doppler flow in the wall in early inflammation, which can be absent once the appendix is necrotic."
+          ]
+        },
+        {
+          "p": "The main limitation is that a normal appendix is not always found. A non-visualised appendix is not a negative scan, and the decision then depends on the clinical picture and on whether the operator is experienced. Ultrasound is also poor at showing perforation and abscess, which is where CT takes over."
+        },
+        {
+          "img": {
+            "alt": "Coronal contrast-enhanced CT showing acute appendicitis",
+            "caption": "Contrast-enhanced CT of the abdomen and pelvis in coronal reformat. Follow the taeniae of the caecum down to the appendiceal base before measuring anything.",
+            "credit": "Goleisureintl",
+            "licence": "CC BY 4.0",
+            "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+            "page": "https://commons.wikimedia.org/wiki/File:Contrast-enhanced_CT_scan_(coronal)_of_abdomen_and_pelvis_showing_acute_appendicitis.jpg",
+            "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Contrast-enhanced_CT_scan_%28coronal%29_of_abdomen_and_pelvis_showing_acute_appendicitis.jpg?width=1000"
+          }
+        },
+        {
+          "h": "CT"
+        },
+        {
+          "p": "CT with intravenous contrast is the test of choice in adults, in older patients, in anyone with an equivocal ultrasound, and when complications are suspected. It shows the appendix, the surrounding fat, the caecum and any collection, and it offers alternative diagnoses when the appendix is normal."
+        },
+        {
+          "list": [
+            "A dilated appendix, usually more than 6 mm, with a thickened enhancing wall.",
+            "Periappendiceal fat stranding, which is often the most obvious sign.",
+            "An appendicolith in the lumen or at the base.",
+            "A fluid collection or extraluminal gas suggesting perforation and abscess.",
+            "Inflamed fat tracking along the right paracolic gutter or into the pelvis."
+          ]
+        },
+        {
+          "p": "In pregnancy, ultrasound is first line and MRI is used when ultrasound is inconclusive, because both avoid ionising radiation. In children, ultrasound is first line and CT is reserved for equivocal cases."
+        },
+        {
+          "h": "The traps"
+        },
+        {
+          "list": [
+            "A retrocaecal or pelvic appendix sits where the probe and the eye do not expect it. Follow the caecum and the taeniae rather than searching the right iliac fossa at random.",
+            "Tip appendicitis affects only the distal end, so the base can look normal. Trace the whole length.",
+            "A normal appendix can be up to 6 mm, and a slightly prominent appendix in a young patient with lymphoid hyperplasia is not automatically appendicitis.",
+            "Gynaecological mimics are common: a ruptured ovarian cyst, an ovarian torsion, pelvic inflammatory disease and an ectopic pregnancy can all produce right lower quadrant pain. Look at the adnexa.",
+            "An inflamed terminal ileum, mesenteric adenitis and a urinary tract infection can mimic appendicitis. The CT is also a test for these."
+          ]
+        },
+        {
+          "h": "What the radiologist should say"
+        },
+        {
+          "p": "A useful report answers four questions: is the appendix visualised, is it inflamed, is there a complication, and is there an alternative diagnosis? A report that says only inflamed or not inflamed leaves the team without the information they need when the answer is equivocal. If the appendix is not seen on ultrasound and the patient is not improving, say so plainly and recommend the next test."
+        },
+        {
+          "h": "Practise it in RadiEye"
+        },
+        {
+          "p": "The Acute Appendicitis case in the app shows a contrast-enhanced CT. Before you reveal the finding, find the caecum, follow the taeniae, and measure the appendix. The appendix and bowel organ pages give you the normal anatomy."
+        }
+      ],
+      "refs": [
+        {
+          "label": "Appendicitis. StatPearls, NCBI Bookshelf NBK493193 (CC BY-NC-ND 4.0, cited for facts).",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK493193/"
+        },
+        {
+          "label": "Appendix Imaging. StatPearls, NCBI Bookshelf NBK549903 (CC BY-NC-ND 4.0, cited for facts).",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK549903/"
+        },
+        {
+          "label": "Di Saverio S et al. Diagnosis and treatment of acute appendicitis: 2020 update of the WSES Jerusalem guidelines. World Journal of Emergency Surgery. CC BY.",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7386163/"
+        }
+      ]
+    },
+    {
+      "id": "lobar-pneumonia",
+      "status": "approved",
+      "title": "Lobar pneumonia: consolidation, air bronchograms and the silhouette sign",
+      "topic": "Chest",
+      "topic_ar": "الصدر",
+      "date": "2026-12-21",
+      "reading_minutes": 8,
+      "summary_en": "Consolidation is the easiest chest radiograph finding to see and one of the easiest to misinterpret. This article explains what fills the alveoli, why air bronchograms appear, how the silhouette sign localises a pneumonia to a lobe, and how to separate consolidation from effusion, collapse and oedema.",
+      "summary_ar": "التكثّف أسهل علامة تُرى في صورة الصدر وأسهل ما يُفسَّر خطأ. يشرح المقال ما يملأ الحويصلات، ولماذا تظهر القصبات الهوائية، وكيف تحدد علامة الظل فصًا مصابًا، وكيف تفرق التكثّف عن الانصباب والانخماص والوذمة.",
+      "licence": "original",
+      "source": "RadiEye",
+      "review": "pending",
+      "organs": [
+        "lungs",
+        "ribs_sternum",
+        "diaphragm",
+        "heart",
+        "trachea"
+      ],
+      "cases": [
+        "Lobar Pneumonia"
+      ],
+      "body": [
+        {
+          "p": "Pneumonia fills alveoli with fluid, cells and debris. Air is replaced by something closer to soft tissue density, so the affected part of the lung becomes white on the radiograph. When the process involves a whole lobe, the result is a lobar consolidation. When it involves patches around the bronchi, it is bronchopneumonia. The distinction is less important than it used to be, because antibiotics and CT have changed management, but the radiographic pattern still tells you where to look and what else to consider."
+        },
+        {
+          "h": "What consolidation looks like"
+        },
+        {
+          "list": [
+            "Increased opacity that does not respect the fissures in patchy disease, or that fills a lobe and stops at a fissure in lobar disease.",
+            "Air bronchograms: the bronchi remain air filled inside the opacified lung, so they appear as branching dark tubes. This is the most useful sign that the opacity is alveolar rather than pleural.",
+            "No volume loss. The fissures stay in place or bulge slightly. A collapsed lobe, by contrast, pulls the fissures and the mediastinum towards it.",
+            "Silhouette sign: an opacity that touches a structure with the same density erases its border. Right middle lobe disease erases the right heart border; lingula disease erases the left heart border; lower lobe disease erases the diaphragm but leaves the heart border visible."
+          ]
+        },
+        {
+          "p": "The silhouette sign is worth learning properly, because it converts a white patch into an anatomical location. On a PA film, the right heart border is adjacent to the right middle lobe. If the border is lost, the disease is anterior and touches it. If the border is preserved while the diaphragm is lost, the disease is posterior, in the lower lobe."
+        },
+        {
+          "img": {
+            "alt": "Chest radiograph showing lobar pneumonia",
+            "caption": "Lobar pneumonia. The opacity follows a lobe, and air bronchograms show that the alveoli are filled while the bronchi are not.",
+            "credit": "Mikael Häggström, M.D.",
+            "licence": "CC0 1.0",
+            "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+            "page": "https://commons.wikimedia.org/wiki/File:X-ray_of_lobar_pneumonia.jpg",
+            "src": "https://commons.wikimedia.org/wiki/Special:FilePath/X-ray_of_lobar_pneumonia.jpg?width=1000"
+          }
+        },
+        {
+          "h": "The lateral film earns its place"
+        },
+        {
+          "p": "Lower lobe pneumonia is often invisible or subtle on the PA film, hidden behind the heart or the diaphragm. The lateral film shows the retrocardiac space and the posterior costophrenic recess, and it separates lower lobe from middle lobe disease. If you are looking for pneumonia and only have a PA film, you are missing part of the answer."
+        },
+        {
+          "h": "How it looks on CT and ultrasound"
+        },
+        {
+          "p": "On CT, consolidation is dense lung with air bronchograms, often with ground-glass opacity at its edges and no volume loss. CT is not needed for a straightforward pneumonia, but it is used when the diagnosis is unclear, when the patient is not improving, or when a complication such as an abscess or an empyema is suspected. Lung ultrasound shows a consolidated, tissue-like lung with sonographic air bronchograms, and it is increasingly used at the bedside in children and in critical care."
+        },
+        {
+          "h": "The mimics"
+        },
+        {
+          "list": [
+            "Pleural effusion: uniform density that blunts the costophrenic angle, meniscus shaped, and it moves with posture. An effusion does not contain air bronchograms.",
+            "Atelectasis: opacity with volume loss, fissure displacement, and mediastinal shift towards the opacity.",
+            "Pulmonary oedema: usually bilateral, perihilar, with septal lines and a normal or enlarged heart.",
+            "Tumour: a mass can obstruct a bronchus and produce distal consolidation that does not resolve with antibiotics.",
+            "Aspiration: often in a dependent segment, with a history that points to it, and sometimes with a visible foreign body.",
+            "Haemorrhage and infarction: both can produce consolidation, and both need clinical context to separate from infection."
+          ]
+        },
+        {
+          "h": "Reading it in order"
+        },
+        {
+          "p": "Confirm the film is adequate and erect. Compare the two lungs zone by zone. If you find an opacity, describe its border, its density, whether it contains air bronchograms, and which border it erases. Then check the fissures, the heart size, the hila and the pleural spaces. Finally, look at the film for the signs that change management: a large effusion, a cavity, a pneumothorax, or a mass."
+        },
+        {
+          "h": "What happens after the film"
+        },
+        {
+          "p": "A follow-up radiograph is not routine in a patient who is recovering. It is requested when symptoms persist, when there is a risk of an underlying lesion, in smokers, and in patients over 50, because a resolving pneumonia and an obstructing tumour can look the same at first. The timing and the need for follow-up are clinical decisions, and the radiograph is one input among several."
+        },
+        {
+          "h": "Practise it in RadiEye"
+        },
+        {
+          "p": "The Lobar Pneumonia case in the app is built around this pattern. Before you reveal the finding, decide which lobe is involved, which border is erased, and whether the fissure has moved. The lungs, diaphragm and heart organ pages give you the anatomy, and the Imaging positions section explains what the lateral film adds."
+        }
+      ],
+      "refs": [
+        {
+          "label": "Community-Acquired Pneumonia. StatPearls, NCBI Bookshelf NBK430749 (CC BY-NC-ND 4.0, cited for facts).",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430749/"
+        },
+        {
+          "label": "Lung Imaging. StatPearls, NCBI Bookshelf NBK558976 (CC BY-NC-ND 4.0, cited for facts).",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK558976/"
+        },
+        {
+          "label": "Etiology of community-acquired pneumonia in adults: a systematic review. 2020. CC BY.",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7533148/"
+        }
+      ]
+    }
+  ]
 }

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>RadiEye v81 — Anatomy &amp; Medical Imaging</title>
+<title>RadiEye v82 — Anatomy &amp; Medical Imaging</title>
 <meta name="description" content="Interactive anatomy and medical imaging reference: a 3D body, X-ray, CT, MRI and ultrasound views, and patient positioning. For teaching, not for diagnosis.">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
@@ -342,6 +342,37 @@
   #s-list.art-rtl .art-top { flex-direction: row-reverse; }
   #s-list.art-rtl .art-cred { direction: rtl; }
   #s-list.art-rtl .art-cred dt { text-align: right; }
+  /* Articles: pending review, article body, figures and references (v82) */
+  .art-pending-badge { display: inline-block; font-size: 11px; letter-spacing: .04em; color: #fbbf24; border: 1px solid rgba(251, 191, 36, .35); background: rgba(251, 191, 36, .08); border-radius: 999px; padding: 2px 9px; margin: 0 0 10px; }
+  .art-pending-box { border-left: 3px solid #fbbf24; background: rgba(251, 191, 36, .07); padding: 10px 12px; border-radius: 0 10px 10px 0; font-size: 13px; line-height: 1.65; color: #fde68a; margin: 0 0 18px; }
+  .art-open { display: inline-block; margin: 6px 0 4px; padding: 9px 14px; border-radius: 10px; border: 1px solid rgba(94, 234, 212, .45); background: rgba(94, 234, 212, .10); color: var(--acc); font-size: 13px; font-weight: 600; cursor: pointer; }
+  .art-open:hover { border-color: rgba(94, 234, 212, .75); }
+  .art-sum-ar { direction: rtl; text-align: right; font-size: 13px; line-height: 1.9; color: var(--mut); margin: 0 0 10px; }
+  .art-back { margin: 0 0 14px; }
+  .art-article { max-width: 74ch; }
+  .art-kicker { display: block; margin: 0 0 6px; }
+  .art-title-lg { font-size: 24px; line-height: 1.3; margin: 0 0 14px; }
+  .art-body { font-size: 15.5px; line-height: 1.85; color: #d6e3e8; }
+  .art-h { font-size: 15px; margin: 22px 0 8px; color: #eaf4f6; }
+  .art-p { margin: 0 0 12px; }
+  .art-ul, .art-ol { margin: 0 0 14px; padding-inline-start: 20px; }
+  .art-ul li, .art-ol li { margin: 0 0 7px; }
+  .art-fig { margin: 16px 0 18px; background: var(--glass); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  .art-fig img { display: block; width: auto; max-width: 100%; height: auto; max-height: 420px; margin: 0 auto; background: #05080b; }
+  .art-fig figcaption { padding: 9px 12px; font-size: 12px; line-height: 1.55; color: var(--mut); }
+  .art-fig-cred { display: block; margin-top: 4px; font-size: 11px; color: #8fa6ad; overflow-wrap: anywhere; }
+  .art-rel { margin: 22px 0 0; border-top: 1px solid rgba(255, 255, 255, .08); padding-top: 14px; }
+  .art-rel-label { margin: 10px 0 6px; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--acc2); }
+  .art-chips { margin: 0; }
+  .art-refs { margin: 24px 0 8px; border-top: 1px solid rgba(255, 255, 255, .08); padding-top: 14px; }
+  .art-refs a { color: #c3d3d9; overflow-wrap: anywhere; }
+  .art-ol { font-size: 12.5px; line-height: 1.7; color: var(--mut); }
+  .art-small { font-size: 11.5px; line-height: 1.6; color: var(--mut); margin: 10px 0 0; }
+  @media (max-width: 440px) {
+    .art-title-lg { font-size: 20px; }
+    .art-body { font-size: 15px; }
+    .art-fig img { max-height: 280px; }
+  }
 </style>
 <style id="radieye-fx-v74">
   /* Clinical glass surfaces & crisp micro-interactions */
@@ -864,7 +895,7 @@
     ["physio", "Physiology", "Joint movement and normal ranges"],
     ["topics", "Topics", "Short explainers on imaging and safety"],
     ["cases", "Cases", "Worked imaging cases with questions"],
-    ["articles", "Weekly articles", "Radiology and imaging updates, reviewed every week"],
+    ["articles", "Articles", "Teaching articles, pending clinical review"],
     ["progress", "My progress", "What you have explored and your quiz results"],
     ["viewer", "3D anatomy", "Rotate, isolate and pose the body"],
     ["dicom", "DICOM Viewer (local)", "Open local .dcm files with WW/WL, HU & measure"],
@@ -877,7 +908,7 @@
     physio: ["الفسيولوجيا", "حركة المفاصل والمدى الطبيعي"],
     topics: ["موضوعات تعليمية", "شروحات مختصرة عن التصوير والسلامة"],
     cases: ["حالات تعليمية", "حالات أشعة محلولة مع أسئلة"],
-    articles: ["مقالات أسبوعية", "تحديثات الأشعة والتصوير، تُراجع كل أسبوع"],
+    articles: ["مقالات", "مقالات تعليمية في انتظار المراجعة العلمية"],
     progress: ["تقدّمي", "ما تم استكشافه ونتائج المراجعة"],
     viewer: ["التشريح ثلاثي الأبعاد", "تدوير وعزل وتحريك الجسم"],
     dicom: ["عارض DICOM المحلي", "فتح ملفات .dcm محليًا مع WW/WL وHU"],
@@ -978,12 +1009,12 @@
   document.querySelectorAll("[data-open]").forEach((b) => b.addEventListener("click", () => go(b.dataset.open)));
 
   /* ---------- v80: sharing, contact, and the visible error state ---------- */
-  const APP_VERSION = "v81";
+  const APP_VERSION = "v82";
   const SITE_URL = "https://mousakarem14-cpu.github.io/radieye/";
   const BASE_TITLE = document.title;
   const ORGAN_HASH = /^#\/organ\/([A-Za-z0-9_-]+)$/;
   const DEEP_ORGAN_ID = (ORGAN_HASH.exec(location.hash || "") || [])[1] || null;
-  const SECTION_LABELS = { positioning: "Imaging positions", physio: "Physiology", topics: "Topics", cases: "Cases", progress: "My progress", viewer: "3D anatomy" };
+  const SECTION_LABELS = { positioning: "Imaging positions", physio: "Physiology", topics: "Topics", cases: "Cases", articles: "Articles", progress: "My progress", viewer: "3D anatomy" };
   let lastSection = "the app";
   let errPanel = null;
 
@@ -3610,8 +3641,25 @@
     try { renderSection(name); clearAppError(); }
     catch (err) { showAppError("Section: " + (SECTION_LABELS[name] || name), err, () => openSection(name)); }
   }
-  // The live-feed loader lives in a later script block; it needs this handle.
+  // The live-feed loader and the articles module live in later script blocks; they need these handles.
   window.RADIEYE_OPEN_SECTION = openSection;
+  window.RADIEYE_OPEN_ORGAN = openOrgan;
+  window.RADIEYE_OPEN_CASE = openCaseByTitle;
+  function openCaseByTitle(title) {
+    const want = String(title || "").trim();
+    if (!want) return;
+    openSection("cases");
+    const box = $("s-list");
+    const el = Array.from(box.querySelectorAll("[data-case-title]")).find((n) => n.dataset.caseTitle === want);
+    if (!el) return;
+    const it = el.querySelector(".item");
+    if (it) {
+      it.classList.add("open");
+      const head = it.querySelector(".head");
+      if (head) head.setAttribute("aria-expanded", "true");
+    }
+    el.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
   function renderSection(name) {
     lastSection = SECTION_LABELS[name] || name;
     const list = $("s-list"), eyebrow = $("s-eyebrow"), title = $("s-title");
@@ -3782,7 +3830,7 @@
         const cImg = c.src
           ? `<figure style="margin:8px 0 10px;background:var(--glass);border:1px solid var(--line);border-radius:14px;overflow:hidden"><img src="${esc(c.src)}" alt="${esc(c.caption || c.title)}" loading="lazy" decoding="async" data-wl-img style="display:block;width:100%;max-height:260px;object-fit:contain;background:#05080b"><figcaption style="padding:7px 11px;font-size:11px;opacity:.78;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span>${esc(c.caption || c.title)}</span>${c.page ? `<a href="${esc(c.page)}" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">${esc(c.source || "Wikimedia Commons")}</a>` : ""}</figcaption></figure>`
           : "";
-        html += `<div data-case-sys="${esc(sysName)}">` + item(i++, `${isDone ? "✓ " : ""}${c.title}`, `${c.modality} · ${sysName}`,
+        html += `<div data-case-sys="${esc(sysName)}" data-case-title="${esc(c.title)}">` + item(i++, `${isDone ? "✓ " : ""}${c.title}`, `${c.modality} · ${sysName}`,
           `${cImg}<p class="small">Think about the image before revealing the answer.</p>
            <button class="btn ghost" type="button" data-reveal="cf-${idx}">Reveal the finding</button>
            <div class="reveal-box hide" id="cf-${idx}">${esc(c.finding)}</div>
@@ -3836,6 +3884,7 @@
       after = () => {
         const btn = list.querySelector("#art-lang");
         if (btn) btn.addEventListener("click", () => { A.setLang(lang === "ar" ? "en" : "ar"); openSection("articles"); });
+        if (typeof A.wire === "function") A.wire(list, () => openSection("articles"));
       };
     } else if (name === "progress") {
       eyebrow.textContent = "My progress"; title.textContent = `${seen.size} of ${ORGANS.length} explored`;

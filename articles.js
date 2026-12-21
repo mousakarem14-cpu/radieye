@@ -1,10 +1,18 @@
-/* RadiEye v64 — Weekly articles section.
+/* RadiEye v82 — Articles section.
  *
  * Renders ONLY items the owner has approved in feed.json. Every guard below is
- * deliberate: if an item is not approved, has no https link, has no Arabic
- * summary, or carries a licence outside the free allow-list, it is dropped and
- * never reaches the page. With nothing approved the section renders nothing at
- * all (the menu entry is hidden too), so the app never shows an empty shell.
+ * deliberate: if an item is not approved, has no Arabic summary, carries a
+ * licence outside the free allow-list, or is a third-party item without an
+ * https link, it is dropped and never reaches the page. With nothing approved
+ * the section renders nothing at all (the menu entry is hidden too), so the app
+ * never shows an empty shell.
+ *
+ * v82 adds full articles written for RadiEye itself: those carry
+ * licence "original" (no third-party text is reused), an English summary, an
+ * optional body of blocks, a reference list and links to the app's own organs
+ * and cases. Original items are allowed to have no external url; every
+ * third-party item still needs an https link, a free licence and an Arabic
+ * summary. Every article is marked as pending clinical review.
  *
  * No network calls here: feed.json is loaded by index.html, which hands the
  * items to RadiEyeArticles.set().
@@ -12,44 +20,68 @@
 (function () {
   "use strict";
 
-  // Free licences only. Share-alike (CC BY-SA), non-commercial and no-derivatives
-  // licences are refused on purpose: they would bind the site's own content.
-  var ALLOWED_LICENCE = /^(cc by( \d\.\d)?|cc0|public domain)$/i;
+  // Free licences only, plus "original" for text written for RadiEye itself.
+  // Share-alike (CC BY-SA), non-commercial and no-derivatives licences are
+  // refused on purpose: they would bind the site's own content.
+  var ALLOWED_LICENCE = /^(cc by( \d\.\d)?|cc0|public domain|original)$/i;
+  var ORIGINAL = /^original$/i;
   var MAX_ITEMS = 12;
   var LANG_KEY = "radieye_articles_lang";
 
   var LABELS = {
     en: {
-      eyebrow: "Weekly articles",
+      eyebrow: "Articles",
       one: "1 article",
       many: "{n} articles",
       updated: "updated {date}",
-      intro: "Chosen each week from open-access journals and agency news that allow reuse, then published only after a review. Each summary is written in RadiEye's own words, not copied from the paper.",
+      intro: "Teaching articles written for RadiEye from open sources, each with its reference list and image credits. Every one is marked pending clinical review until a clinician signs it off.",
       toggle: "العربية",
       toggleLabel: "Switch the section labels to Arabic",
       read: "Read the article",
+      back: "All articles",
       source: "Source",
       authors: "Authors",
       licence: "Licence",
       retrieved: "Retrieved",
       translation: "The Arabic summary is a translation of the paper's abstract.",
-      noDate: "Date not recorded"
+      noDate: "Date not recorded",
+      pending: "Pending clinical review",
+      pendingLong: "This article was written for RadiEye and has not yet been reviewed by a clinician. It is teaching material, not a protocol, and it must not be used for patient care.",
+      minutes: "min read",
+      related: "In RadiEye",
+      organs: "Organs",
+      cases: "Cases",
+      refs: "References",
+      refsNote: "Facts are cited from the sources below. No text or figures are reproduced from them. Images are credited under each figure with their licence.",
+      written: "Written for RadiEye",
+      notFound: "That article is no longer in the approved list."
     },
     ar: {
-      eyebrow: "مقالات أسبوعية",
+      eyebrow: "مقالات",
       one: "مقالة واحدة",
       many: "{n} مقالات",
       updated: "آخر تحديث {date}",
-      intro: "تُختار كل أسبوع من دورات مفتوحة الوصول ومواقع هيئات تسمح بإعادة الاستخدام، ولا تُنشر إلا بعد المراجعة. كل ملخص مكتوب بصياغة RadiEye، وليس نسخًا من الورقة.",
+      intro: "مقالات تعليمية مكتوبة لـ RadiEye من مصادر مفتوحة، ومعها قائمة المراجع وحقوق الصور. كل مقال مكتوب عليه أنه في انتظار المراجعة العلمية حتى يعتمده طبيب.",
       toggle: "English",
       toggleLabel: "Switch the section labels to English",
       read: "اقرأ المقال",
+      back: "كل المقالات",
       source: "المصدر",
       authors: "المؤلفون",
       licence: "الترخيص",
       retrieved: "تاريخ الجلب",
       translation: "الملخص العربي ترجمة لنص الملخص العلمي.",
-      noDate: "التاريخ غير مسجل"
+      noDate: "التاريخ غير مسجل",
+      pending: "في انتظار المراجعة العلمية",
+      pendingLong: "هذا المقال مكتوب لـ RadiEye ولم يراجعه طبيب بعد. هو مادة تعليمية وليس بروتوكولًا، ولا يُستخدم في رعاية المرضى.",
+      minutes: "دقائق قراءة",
+      related: "داخل RadiEye",
+      organs: "الأعضاء",
+      cases: "الحالات",
+      refs: "المراجع",
+      refsNote: "الحقائق موثقة من المصادر أدناه، ولا يُنسخ منها نص أو شكل. كل صورة مذكورة تحتها حقوقها وترخيصها.",
+      written: "مكتوب لـ RadiEye",
+      notFound: "هذا المقال لم يعد في القائمة المعتمدة."
     }
   };
 
@@ -57,6 +89,7 @@
   var loaded = false;
   var feedUpdatedAt = "";
   var lang = "en";
+  var view = { mode: "list", id: "" };
   try {
     var saved = localStorage.getItem(LANG_KEY);
     if (saved === "ar" || saved === "en") lang = saved;
@@ -71,27 +104,84 @@
   function text(v) { return typeof v === "string" ? v.trim() : ""; }
   function isDate(v) { return /^\d{4}-\d{2}-\d{2}$/.test(text(v)); }
 
+  function cleanBlocks(raw) {
+    if (!Array.isArray(raw)) return [];
+    var out = [];
+    raw.forEach(function (b) {
+      if (!b || typeof b !== "object") return;
+      if (text(b.h)) { out.push({ h: text(b.h) }); return; }
+      if (text(b.p)) { out.push({ p: text(b.p) }); return; }
+      if (Array.isArray(b.list)) {
+        var ls = b.list.map(text).filter(function (x) { return x; });
+        if (ls.length) out.push({ list: ls });
+        return;
+      }
+      if (b.img && typeof b.img === "object" && isHttps(b.img.src)) {
+        out.push({
+          img: {
+            src: text(b.img.src),
+            alt: text(b.img.alt),
+            caption: text(b.img.caption),
+            credit: text(b.img.credit),
+            licence: text(b.img.licence),
+            licence_url: isHttps(b.img.licence_url) ? text(b.img.licence_url) : "",
+            page: isHttps(b.img.page) ? text(b.img.page) : ""
+          }
+        });
+      }
+    });
+    return out;
+  }
+
+  function cleanRefs(raw) {
+    if (!Array.isArray(raw)) return [];
+    return raw.map(function (r) {
+      if (!r || typeof r !== "object") return null;
+      var url = text(r.url), label = text(r.label);
+      if (!isHttps(url) || !label) return null;
+      return { label: label, url: url };
+    }).filter(Boolean);
+  }
+
   function clean(raw) {
     if (!raw || typeof raw !== "object") return null;
     if (text(raw.status).toLowerCase() !== "approved") return null;
+    var licence = text(raw.licence);
+    if (!ALLOWED_LICENCE.test(licence)) return null;
+    var original = ORIGINAL.test(licence);
     var url = text(raw.url);
     var title = text(raw.title);
     var summary = text(raw.summary_ar);
-    if (!isHttps(url) || !title || summary.length < 20) return null;
-    if (!ALLOWED_LICENCE.test(text(raw.licence))) return null;
+    if (!title || summary.length < 20) return null;
+    var body = cleanBlocks(raw.body);
+    if (original) {
+      if (!body.length) return null;            // an original article must have text
+    } else if (!isHttps(url)) {
+      return null;                              // third-party items still need a link
+    }
     return {
-      id: text(raw.id) || url,
+      id: text(raw.id) || url || title,
       title: title,
+      topic: text(raw.topic),
+      topic_ar: text(raw.topic_ar),
       journal: text(raw.journal),
       date: isDate(raw.date) ? text(raw.date) : "",
       url: url,
+      summary_en: text(raw.summary_en),
       summary_ar: summary,
       authors: text(raw.authors),
       source: text(raw.source) || "Europe PMC",
-      licence: text(raw.licence),
-      licence_url: isHttps(raw.licence_url) ? raw.licence_url.trim() : "",
+      licence: licence,
+      licence_url: isHttps(raw.licence_url) ? text(raw.licence_url) : "",
       retrieved: isDate(raw.retrieved) ? text(raw.retrieved) : "",
-      is_translation: raw.is_translation === true
+      is_translation: raw.is_translation === true,
+      is_original: original,
+      reading_minutes: Math.max(1, Math.min(60, parseInt(raw.reading_minutes, 10) || 0)) || 0,
+      review: text(raw.review) || (original ? "pending" : ""),
+      body: body,
+      refs: cleanRefs(raw.refs),
+      organs: Array.isArray(raw.organs) ? raw.organs.map(text).filter(Boolean) : [],
+      cases: Array.isArray(raw.cases) ? raw.cases.map(text).filter(Boolean) : []
     };
   }
 
@@ -107,9 +197,14 @@
     });
     out.sort(function (a, b) { return (b.date || "").localeCompare(a.date || ""); });
     items = out.slice(0, MAX_ITEMS);
+    if (view.mode === "article" && !find(view.id)) view = { mode: "list", id: "" };
     return items.length;
   }
 
+  function find(id) {
+    for (var i = 0; i < items.length; i++) if (items[i].id === id) return items[i];
+    return null;
+  }
   function approved() { return items; }
   function isLoaded() { return loaded; }
   function updatedAt() {
@@ -123,44 +218,130 @@
     return lang;
   }
   function labels(l) { return LABELS[l === "ar" ? "ar" : "en"]; }
+  function open(id) { view = { mode: "article", id: id }; }
+  function close() { view = { mode: "list", id: "" }; }
+  function currentView() { return view; }
 
   function credRow(label, valueHtml) {
     return "<div><dt>" + esc(label) + "</dt><dd>" + valueHtml + "</dd></div>";
   }
 
-  function render(list, l) {
-    var L = labels(l);
-    var rtl = l === "ar";
+  function figureHtml(img, L) {
+    var lic = esc(img.licence);
+    if (img.licence_url) lic = '<a href="' + esc(img.licence_url) + '" target="_blank" rel="noopener noreferrer">' + lic + "</a>";
+    var page = img.page ? ' · <a href="' + esc(img.page) + '" target="_blank" rel="noopener noreferrer">' + esc(L.source) + "</a>" : "";
+    return '<figure class="art-fig"><img src="' + esc(img.src) + '" alt="' + esc(img.alt || img.caption) +
+      '" loading="lazy" decoding="async"><figcaption>' + esc(img.caption) +
+      '<span class="art-fig-cred">' + esc(img.credit) + " · " + lic + page + "</span></figcaption></figure>";
+  }
+
+  function bodyHtml(blocks, L) {
     var out = [];
-    out.push(
-      '<div class="art-head"><p class="art-intro" dir="auto">' + esc(L.intro) + "</p>" +
-      '<button class="chip" id="art-lang" type="button" aria-label="' + esc(L.toggleLabel) + '">' + esc(L.toggle) + "</button></div>"
-    );
-    list.forEach(function (it, idx) {
-      var lic = esc(it.licence);
-      if (it.licence_url) {
-        lic = '<a href="' + esc(it.licence_url) + '" target="_blank" rel="noopener noreferrer">' + lic + "</a>";
+    blocks.forEach(function (b) {
+      if (b.h) { out.push('<h4 class="art-h">' + esc(b.h) + "</h4>"); return; }
+      if (b.p) { out.push('<p class="art-p">' + esc(b.p) + "</p>"); return; }
+      if (b.list) {
+        out.push('<ul class="art-ul">' + b.list.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>");
+        return;
       }
-      var cred = "";
-      cred += credRow(L.source, esc(it.source));
-      if (it.authors) cred += credRow(L.authors, esc(it.authors));
-      cred += credRow(L.licence, lic);
-      if (it.retrieved) cred += credRow(L.retrieved, esc(it.retrieved));
-      var top = '<div class="art-top"><span class="art-journal" dir="auto">' + esc(it.journal || it.source) + "</span>" +
-        '<time class="art-date" datetime="' + esc(it.date) + '">' + esc(it.date || L.noDate) + "</time></div>";
-      var note = it.is_translation ? '<p class="art-note" dir="' + (rtl ? "rtl" : "auto") + '">' + esc(L.translation) + "</p>" : "";
-      out.push(
-        '<article class="art-card rise" style="--i:' + Math.min(idx + 1, 10) + '">' +
-          top +
-          '<h3 class="art-title" dir="auto">' + esc(it.title) + "</h3>" +
-          '<p class="art-sum" dir="rtl" lang="ar">' + esc(it.summary_ar) + "</p>" +
-          note +
-          '<a class="art-link" href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer">' + esc(L.read) + " ↗</a>" +
-          '<dl class="art-cred">' + cred + "</dl>" +
-        "</article>"
-      );
+      if (b.img) out.push(figureHtml(b.img, L));
     });
     return out.join("");
+  }
+
+  function listCard(it, idx, L) {
+    var meta = [];
+    if (it.topic) meta.push(esc(it.topic));
+    if (it.reading_minutes) meta.push(it.reading_minutes + " " + esc(L.minutes));
+    var sum = it.summary_en || it.summary_ar;
+    var note = it.summary_en && it.summary_ar
+      ? '<p class="art-sum-ar" dir="rtl" lang="ar">' + esc(it.summary_ar) + "</p>"
+      : "";
+    var link = it.is_original
+      ? '<button class="art-open" type="button" data-art-open="' + esc(it.id) + '">' + esc(L.read) + " →</button>"
+      : '<a class="art-link" href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer">' + esc(L.read) + " ↗</a>";
+    return '<article class="art-card rise" style="--i:' + Math.min(idx + 1, 10) + '">' +
+      '<div class="art-top"><span class="art-journal">' + (meta.length ? meta.join(" · ") : esc(it.source)) + "</span>" +
+      '<time class="art-date" datetime="' + esc(it.date) + '">' + esc(it.date || L.noDate) + "</time></div>" +
+      '<h3 class="art-title">' + esc(it.title) + "</h3>" +
+      '<p class="art-pending-badge">' + esc(L.pending) + "</p>" +
+      '<p class="art-sum">' + esc(sum) + "</p>" + note + link +
+      "</article>";
+  }
+
+  function renderList(list, L) {
+    var out = ['<div class="art-head"><p class="art-intro">' + esc(L.intro) + "</p>" +
+      '<button class="chip" id="art-lang" type="button" aria-label="' + esc(L.toggleLabel) + '">' + esc(L.toggle) + "</button></div>"];
+    list.forEach(function (it, idx) { out.push(listCard(it, idx, L)); });
+    return out.join("");
+  }
+
+  function renderArticle(it, L) {
+    if (!it) return '<p class="art-p">' + esc(L.notFound) + "</p>";
+    var meta = [];
+    if (it.topic) meta.push(esc(it.topic));
+    if (it.reading_minutes) meta.push(it.reading_minutes + " " + esc(L.minutes));
+    if (it.date) meta.push('<bdi dir="ltr">' + esc(it.date) + "</bdi>");
+    var rel = "";
+    if (it.organs.length || it.cases.length) {
+      rel += '<section class="art-rel"><h4 class="art-h">' + esc(L.related) + "</h4>";
+      if (it.organs.length) {
+        rel += '<p class="art-rel-label">' + esc(L.organs) + '</p><div class="chips art-chips">' +
+          it.organs.map(function (o) { return '<button class="chip" type="button" data-art-organ="' + esc(o) + '">' + esc(o.replace(/_/g, " ")) + "</button>"; }).join("") + "</div>";
+      }
+      if (it.cases.length) {
+        rel += '<p class="art-rel-label">' + esc(L.cases) + '</p><div class="chips art-chips">' +
+          it.cases.map(function (c) { return '<button class="chip" type="button" data-art-case="' + esc(c) + '">' + esc(c) + "</button>"; }).join("") + "</div>";
+      }
+      rel += "</section>";
+    }
+    var refs = "";
+    if (it.refs.length) {
+      refs = '<section class="art-refs"><h4 class="art-h">' + esc(L.refs) + '</h4><ol class="art-ol">' +
+        it.refs.map(function (r) {
+          return '<li><a href="' + esc(r.url) + '" target="_blank" rel="noopener noreferrer">' + esc(r.label) + "</a></li>";
+        }).join("") + "</ol><p class=\"art-small\">" + esc(L.refsNote) + "</p></section>";
+    }
+    return '<button class="chip art-back" type="button" data-art-back>← ' + esc(L.back) + "</button>" +
+      '<article class="art-article">' +
+        '<p class="art-journal art-kicker">' + meta.join(" · ") + "</p>" +
+        '<h3 class="art-title art-title-lg">' + esc(it.title) + "</h3>" +
+        '<p class="art-pending-box">' + esc(L.pendingLong) + "</p>" +
+        '<div class="art-body">' + bodyHtml(it.body, L) + "</div>" +
+        rel + refs +
+      "</article>";
+  }
+
+  function render(list, l) {
+    var L = labels(l);
+    if (view.mode === "article") {
+      var it = find(view.id);
+      return renderArticle(it, L);
+    }
+    return renderList(list, L);
+  }
+
+  function wire(root, onChange) {
+    if (!root) return;
+    var go = typeof onChange === "function" ? onChange : function () {};
+    root.querySelectorAll("[data-art-open]").forEach(function (b) {
+      b.addEventListener("click", function () { open(b.dataset.artOpen); go(); });
+    });
+    root.querySelectorAll("[data-art-back]").forEach(function (b) {
+      b.addEventListener("click", function () { close(); go(); });
+    });
+    root.querySelectorAll("[data-art-organ]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var fn = window.RADIEYE_OPEN_ORGAN;
+        if (typeof fn === "function") fn(b.dataset.artOrgan);
+      });
+    });
+    root.querySelectorAll("[data-art-case]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var fn = window.RADIEYE_OPEN_CASE;
+        if (typeof fn === "function") fn(b.dataset.artCase);
+      });
+    });
   }
 
   window.RadiEyeArticles = {
@@ -172,6 +353,10 @@
     setLang: setLang,
     labels: labels,
     render: render,
+    wire: wire,
+    open: open,
+    close: close,
+    view: currentView,
     esc: esc,
     allowedLicence: ALLOWED_LICENCE
   };

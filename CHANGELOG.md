@@ -1,5 +1,16 @@
 # RadiEye Changelog
 
+## v82 (First real articles)
+
+Base: v81. Everything v81, v80 and v79 fixed is kept.
+
+- **Eight teaching articles** in `content/feed.json`, written for RadiEye: a systematic read of the erect chest radiograph, tension pneumothorax, pulmonary embolism on CTPA, epidural versus subdural haematoma, small bowel obstruction, pneumoperitoneum, acute appendicitis and lobar pneumonia. 657 to 892 words each, with an English summary, an Arabic summary, a reading time, a topic tag, a reference list with working URLs, and links to the app's organs and cases.
+- **Article reader.** `articles.js` gained a list view and an article view with headings, bullet lists, figures, references and related links. `wire()` attaches the interactions, and `index.html` calls it after the section renders. Two globals were added for the cross-links: `window.RADIEYE_OPEN_ORGAN` and `window.RADIEYE_OPEN_CASE`; the case wrapper in the Cases renderer now carries `data-case-title` so a case link can open and scroll to the right card.
+- **Reviewer gate extended, not weakened.** The allow-list now also accepts `licence: "original"`, which is only for text written for RadiEye and requires a body; an original item may have no external URL. Every third-party item still needs `status: approved`, an `https` link, an Arabic summary of at least 20 characters and a licence from CC BY / CC0 / public domain. CC BY-SA, non-commercial and no-derivative items are still refused.
+- **Pending review shown.** Each card carries a pending badge and each article opens with a notice that no clinician has reviewed it.
+- **Menu label.** `Weekly articles` is now `Articles`, with a description that says the articles are pending clinical review. `SECTION_LABELS` gained an `articles` entry so the error panel names the section.
+- `sw.js` cache bumped to `radieye-v82`.
+
 ## v81 (Weekly Articles, merged into v80)
 
 Base: v80. Everything v80 fixed is kept (visible error state, absolute share tags, `sitemap.xml`, `robots.txt`, per-organ deep links, deferred three.js with no prefetch, the licence text, the contact and report action), together with the v79 automation (`.github/workflows/ci.yml`, `.nojekyll`, `tools/extract_strings.py` with `review_strings.csv`).

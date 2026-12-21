@@ -1,10 +1,21 @@
-# RadiEye v81: Anatomy & Medical Imaging
+# RadiEye v82: Anatomy & Medical Imaging
 
 Educational anatomy and radiology website. Not for diagnosis.
 
+## What changed in v82
+
+Built on v81; nothing in v81 or v80 is removed. This release fills the Articles section with the first batch of real teaching articles.
+
+- **Eight articles, written for RadiEye.** `content/feed.json` now carries eight approved articles: a systematic read of the erect chest radiograph, tension pneumothorax, pulmonary embolism on CTPA, epidural versus subdural haematoma, small bowel obstruction, pneumoperitoneum, acute appendicitis and lobar pneumonia. Each is 650 to 900 words, with a short English summary, an Arabic summary, a reading time, a topic tag, and links to the organs and cases it discusses.
+- **Article view.** `articles.js` now renders a list card and a full article view with headings, lists, figures, a reference list and in-app links to organs and cases. `window.RADIEYE_OPEN_ORGAN` and `window.RADIEYE_OPEN_CASE` let an article open the matching organ sheet or jump to the matching case in the Cases section.
+- **Pending review is visible.** Every card carries a `Pending clinical review` badge and every article opens with a plain notice that no clinician has signed it off and it must not be used for patient care.
+- **Licences.** The reviewer allow-list still refuses CC BY-SA, non-commercial and no-derivative items from outside. It now also accepts `original` for text written for RadiEye itself, which is what these eight articles are: no third-party text or figures are reproduced. Images are CC0, CC BY or public domain, credited under each figure with a licence link.
+- **Menu.** The section entry is now `Articles`, and it appears because there is approved content.
+- `sw.js` cache is `radieye-v82`.
+
 ## What changed in v81
 
-Built on v80; nothing in v80 is removed. This release adds the weekly Articles section and its review pipeline.
+Built on v80; nothing in v80 is removed. This release adds the Articles section and its review pipeline.
 
 - **Weekly articles.** A new `Weekly articles` entry in the menu, backed by `articles.js` and the `articles` array in `content/feed.json`. An item is rendered only when it is `approved`, has an `https` link, carries an Arabic summary of at least 20 characters, and its licence is on the free allow-list (CC BY, CC0, public domain). With nothing approved the menu entry does not appear and no empty section opens.
 - **Review pipeline.** `scripts/fetch-feed.mjs` collects open-access radiology papers from Europe PMC into `content/feed.json` as `pending`, `scripts/validate-feed.mjs` enforces the same rules in CI, and `scripts/pending-review.mjs` stops the weekly job while a review pull request is open. `.github/workflows/weekly-feed.yml` opens that pull request on a dated branch and never force-pushes. `WEEKLY-FEED.md` describes the five-minute weekly review in Arabic and English.

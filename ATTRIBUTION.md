@@ -94,3 +94,19 @@ Open Anatomy 3D, adapted from BodyParts3D (DBCLS), Human Reference Atlas (HuBMAP
 ## Needs a licence check before publishing
 
 aorta, back_muscles, femur, kidneys, knee_leg, liver, lumbar_spine, stomach, trapezius
+
+## Article images (v82)
+
+Every image in the Articles section is CC0, CC BY or public domain, credited under the figure with a licence link.
+
+| Article | File | Author | Licence |
+| --- | --- | --- | --- |
+| Reading the erect chest radiograph | Normal posteroanterior (PA) chest radiograph (X-ray).jpg | Mikael Häggström, M.D. | CC0 1.0 |
+| Tension pneumothorax | Tension-pneumothorax.png | Baedr-9439 | CC0 1.0 |
+| Pulmonary embolism on CTPA | Pulmonary embolism CTPA.JPEG | Aung Myat and Arif Ahsan | CC BY 2.0 |
+| Epidural versus subdural haematoma | Illustration depicting hemorrhages by location within the different layers of the meninges.webp | Nadezdha D. Kiriyak | CC BY 4.0 |
+| Pneumoperitoneum | Pneumoperitoneum chest X-ray.jpg | Bill Rhodes | CC BY 2.0 |
+| Acute appendicitis | Contrast-enhanced CT scan (coronal) of abdomen and pelvis showing acute appendicitis.jpg | Goleisureintl | CC BY 4.0 |
+| Lobar pneumonia | X-ray of lobar pneumonia.jpg | Mikael Häggström, M.D. | CC0 1.0 |
+
+The small bowel obstruction article has no figure: no radiograph of that finding on Wikimedia Commons carries a CC0, CC BY or public-domain licence. Its case image in the Cases section is credited separately in `data.json`.
