@@ -304,6 +304,29 @@
   .tab { min-height: 40px; }
 }
 .sheet-body, .panel, .chips { -webkit-overflow-scrolling: touch; }
+
+  /* ===== v64: weekly articles (Articles section) ===== */
+  .art-head { display: flex; gap: 12px; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; margin: 2px 0 14px; }
+  .art-intro { margin: 0; font-size: 13px; color: var(--mut); max-width: 62ch; line-height: 1.6; flex: 1 1 320px; }
+  .art-card { background: var(--glass); border: 1px solid var(--line); border-radius: 16px; padding: 15px 16px; margin-bottom: 12px; transition: border-color .25s var(--ease), transform .25s var(--ease); }
+  .art-card:hover { border-color: rgba(79, 209, 197, .45); transform: translateY(-1px); }
+  .art-top { display: flex; gap: 10px; justify-content: space-between; align-items: baseline; flex-wrap: wrap; }
+  .art-journal { font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--acc); }
+  .art-date { font-size: 12px; color: var(--mut); white-space: nowrap; }
+  .art-title { margin: 8px 0 10px; font-size: 17px; line-height: 1.4; font-weight: 700; }
+  .art-sum { margin: 0 0 8px; font-size: 15px; line-height: 1.85; color: #d6e3e8; }
+  .art-note { margin: 0 0 8px; font-size: 11.5px; color: var(--warn); }
+  .art-link { display: inline-block; color: var(--acc2); font-size: 13px; text-decoration: underline; text-underline-offset: 3px; margin: 2px 0 12px; }
+  .art-cred { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 0; font-size: 11.5px; line-height: 1.5; color: var(--mut); border-top: 1px solid rgba(255, 255, 255, .07); padding-top: 10px; }
+  .art-cred dt { color: var(--mut); }
+  .art-cred dd { margin: 0; color: #c3d3d9; word-break: break-word; }
+  .art-cred a { color: #c3d3d9; }
+  #s-list.art-rtl .art-head { direction: rtl; }
+  #s-list.art-rtl .art-card { text-align: right; }
+  #s-list.art-rtl .art-title { text-align: right; }
+  #s-list.art-rtl .art-top { flex-direction: row-reverse; }
+  #s-list.art-rtl .art-cred { direction: rtl; }
+  #s-list.art-rtl .art-cred dt { text-align: right; }
 </style>
 </head>
 <body>
@@ -611,6 +634,7 @@
     ["physio", "Physiology", "Joint movement and normal ranges"],
     ["topics", "Topics", "Short explainers on imaging and safety"],
     ["cases", "Cases", "Worked imaging cases with questions"],
+    ["articles", "Weekly articles", "Radiology and imaging updates, reviewed every week"],
     ["progress", "My progress", "What you have explored and your quiz results"],
     ["viewer", "3D anatomy", "Rotate, isolate and pose the body"],
     ["dicom", "DICOM Viewer (local)", "Open local .dcm files with WW/WL, HU & measure"],
@@ -622,12 +646,16 @@
     physio: ["الفسيولوجيا", "حركة المفاصل والمدى الطبيعي"],
     topics: ["موضوعات تعليمية", "شروحات مختصرة عن التصوير والسلامة"],
     cases: ["حالات تعليمية", "حالات أشعة محلولة مع أسئلة"],
+    articles: ["مقالات أسبوعية", "تحديثات الأشعة والتصوير، تُراجع كل أسبوع"],
     progress: ["تقدّمي", "ما تم استكشافه ونتائج المراجعة"],
     viewer: ["التشريح ثلاثي الأبعاد", "تدوير وعزل وتحريك الجسم"],
     dicom: ["عارض DICOM المحلي", "فتح ملفات .dcm محليًا مع WW/WL وHU"],
     quickquiz: ["مراجعة سريعة (10 أسئلة)", "اختبار عشوائي من بنك الـ 100 سؤال"],
     privacy: ["الخصوصية والبيانات", "التخزين المحلي وحذف بياناتك"]
   };
+  function hasApprovedArticles() {
+    return !!(window.RadiEyeArticles && window.RadiEyeArticles.approved().length);
+  }
   let menuSheet = null;
   function closeMenu() { if (menuSheet) { menuSheet.remove(); menuSheet = null; $("open-menu").focus(); } }
   function openPrivacy() {
@@ -667,6 +695,7 @@
     menuSheet.className = "msheet"; menuSheet.setAttribute("role", "dialog"); menuSheet.setAttribute("aria-label", "Sections");
     const panel = document.createElement("div"); panel.className = "mpanel";
     MENU_ITEMS.forEach(([k, t, d]) => {
+      if (k === "articles" && !hasApprovedArticles()) return; // no approved items: no menu entry, no empty section
       const b = document.createElement("button"); b.type = "button";
       const arM = (window.RADIEYE_CONFIG && window.RADIEYE_CONFIG.arabicUI && AR_MENU[k]) || null; b.innerHTML = `<b>${esc(arM ? arM[0] : t)}</b><span>${esc(arM ? arM[1] : d)}</span>`;
       b.addEventListener("click", () => { const m = menuSheet; menuSheet = null; m.remove(); if (k === "privacy") openPrivacy(); else if (k === "quickquiz") window.openRadiEyeQuickQuiz && window.openRadiEyeQuickQuiz(ORGANS, openOrgan); else if (k === "dicom") location.href = "./dicom-viewer.html"; else openSection(k); });
@@ -2940,21 +2969,30 @@
       });
     }));
   }
-  const LIB = [["positioning", "Imaging positions"], ["physio", "Physiology"], ["topics", "Topics"], ["cases", "Cases"], ["progress", "My progress"], ["viewer", "3D anatomy"]];
+  const LIB = [["positioning", "Imaging positions"], ["physio", "Physiology"], ["topics", "Topics"], ["cases", "Cases"], ["articles", "Articles"], ["progress", "My progress"], ["viewer", "3D anatomy"]];
   function buildLibTabs(active) {
     const box = $("lib-tabs"); box.innerHTML = "";
     LIB.forEach(([k, l]) => {
+      if (k === "articles" && !hasApprovedArticles()) return;
       const b = document.createElement("button");
       b.className = "chip"; b.type = "button"; b.textContent = l;
       b.setAttribute("aria-pressed", String(k === active));
       b.addEventListener("click", () => openSection(k));
       box.appendChild(b);
     });
+    const activeTab = box.querySelector('[aria-pressed="true"]');
+    if (activeTab && box.scrollWidth > box.clientWidth) activeTab.scrollIntoView({ inline: "center", block: "nearest" });
   }
+  // One lookup for "the organ this id names", or null when there is no such organ.
+  // The Cases section used an undefined id lookup here, which threw and rendered nothing.
+  const organById = (id) => ORGANS.find((o) => o && o.id === id) || null;
+  let articlesRetry = false;
   function openSection(name) {
     const list = $("s-list"), eyebrow = $("s-eyebrow"), title = $("s-title");
     let html = "", i = 0;
     let after = null;
+    list.classList.remove("art-rtl");
+    eyebrow.dir = "ltr"; title.dir = "ltr";
     if (name === "viewer") { go("viewer"); return; }
     if (name === "positioning") {
       eyebrow.textContent = "Imaging positions"; title.textContent = "Projections and error cases";
@@ -3114,6 +3152,7 @@
       DATA.CASES.forEach((c, idx) => {
         const sysName = caseSys(c);
         const isDone = casesDone.has(c.title);
+        const organRec = c.organ ? organById(c.organ) : null; // a case may name an organ that is not in this build
         const cImg = c.src
           ? `<figure style="margin:8px 0 10px;background:var(--glass);border:1px solid var(--line);border-radius:14px;overflow:hidden"><img src="${esc(c.src)}" alt="${esc(c.caption || c.title)}" loading="lazy" decoding="async" data-wl-img style="display:block;width:100%;max-height:260px;object-fit:contain;background:#05080b"><figcaption style="padding:7px 11px;font-size:11px;opacity:.78;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span>${esc(c.caption || c.title)}</span>${c.page ? `<a href="${esc(c.page)}" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">${esc(c.source || "Wikimedia Commons")}</a>` : ""}</figcaption></figure>`
           : "";
@@ -3123,7 +3162,7 @@
            <div class="reveal-box hide" id="cf-${idx}">${esc(c.finding)}</div>
            <div class="sub-reveal"><button class="btn ghost" type="button" data-reveal="cn-${idx}">Comparison with normal and a tip</button></div>
            <div class="reveal-box warnbox hide" id="cn-${idx}"><b>Compared with normal:</b> ${esc(c.normalCompare)}<br><span class="pearl">Tip: ${esc(c.pearl)}</span></div>
-           <div class="chips" style="margin-top:8px"><button class="chip" type="button" data-case-done="${esc(c.title)}">${isDone ? "Reviewed ✓" : "Mark as reviewed"}</button>${c.organ && BY_ID[c.organ] ? `<button class="chip" type="button" data-open-organ="${esc(c.organ)}">Open organ: ${esc(BY_ID[c.organ].en)}</button>` : ""}</div>`) + `</div>`;
+           <div class="chips" style="margin-top:8px"><button class="chip" type="button" data-case-done="${esc(c.title)}">${isDone ? "Reviewed ✓" : "Mark as reviewed"}</button>${organRec ? `<button class="chip" type="button" data-open-organ="${esc(organRec.id)}">Open organ: ${esc(organRec.en)}</button>` : ""}</div>`) + `</div>`;
       });
       after = () => {
         list.querySelectorAll("[data-reveal]").forEach((b) => b.addEventListener("click", () => {
@@ -3144,6 +3183,32 @@
           saveCasesDone(casesDone);
           openSection("cases");
         }));
+      };
+    } else if (name === "articles") {
+      // Weekly articles. Only items the owner approved in feed.json, and only when
+      // they carry a free licence, an https link and an Arabic summary. With none,
+      // this section does not open at all rather than showing an empty shell.
+      const A = window.RadiEyeArticles;
+      const arts = A ? A.approved() : [];
+      if (!arts.length) {
+        if (A && !A.isLoaded() && !articlesRetry && typeof window.loadRadiEyeFeed === "function") {
+          articlesRetry = true;
+          window.loadRadiEyeFeed().then(() => { if (A.approved().length) openSection("articles"); });
+        }
+        return;
+      }
+      const lang = A.lang();
+      const L = A.labels(lang);
+      eyebrow.textContent = L.eyebrow;
+      eyebrow.dir = lang === "ar" ? "rtl" : "ltr";
+      title.dir = lang === "ar" ? "rtl" : "ltr";
+      const head = arts.length === 1 ? L.one : L.many.replace("{n}", arts.length);
+      title.innerHTML = `${esc(head)} · ${esc(L.updated).replace("{date}", `<bdi dir="ltr">${esc(A.updatedAt())}</bdi>`)}`;
+      if (lang === "ar") list.classList.add("art-rtl");
+      html = A.render(arts, lang);
+      after = () => {
+        const btn = list.querySelector("#art-lang");
+        if (btn) btn.addEventListener("click", () => { A.setLang(lang === "ar" ? "en" : "ar"); openSection("articles"); });
       };
     } else if (name === "progress") {
       eyebrow.textContent = "My progress"; title.textContent = `${seen.size} of ${ORGANS.length} explored`;
@@ -3525,6 +3590,7 @@ window.showRadiEyeToast = function(msg) {
     <div id="re-modal-body"></div>
   </div>
 </div>
+<script src="./articles.js"></script>
 <script>
 (function() {
   // Search & Progress modal logic
@@ -3663,6 +3729,7 @@ window.showRadiEyeToast = function(msg) {
           if (safeHttps(url)) ORGAN_YT[id] = url.trim();
         });
       }
+      if (window.RadiEyeArticles) window.RadiEyeArticles.set(feed.articles, feed.updatedAt);
       if (addedCases) {
         if (typeof window.showRadiEyeToast === "function") {
           window.showRadiEyeToast(`Loaded ${addedCases} new approved case(s) from live feed.`);
@@ -3678,6 +3745,7 @@ window.showRadiEyeToast = function(msg) {
       return 0;
     }
   }
+  window.loadRadiEyeFeed = loadLiveFeed;
   window.refreshRadiEyeFeed = async () => {
     const n = await loadLiveFeed();
     if (typeof window.showRadiEyeToast === "function") {
