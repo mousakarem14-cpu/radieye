@@ -1,0 +1,12 @@
+{
+  "_instructions": "Curated society and agency news for the weekly Articles section. Add one object per item. The weekly job never fetches these pages: it copies each entry into feed.json with status 'pending', checks the licence against the allow-list, and leaves it for review. source must be the publisher's name; licence must be CC BY, CC0 or Public domain.",
+  "_example": {
+    "title": "Example: a headline from the publisher",
+    "url": "https://example.org/page",
+    "source": "IAEA Human Health Campus",
+    "date": "2026-12-21",
+    "licence": "CC BY",
+    "authors": ""
+  },
+  "items": []
+}

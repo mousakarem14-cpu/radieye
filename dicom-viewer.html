@@ -13,15 +13,17 @@
     .brand a, .btn { border:1px solid var(--line); background:rgba(255,255,255,.04); color:var(--txt); padding:6px 12px; border-radius:999px; font-size:12px; text-decoration:none; cursor:pointer; }
     .btn.acc { border-color:rgba(94,234,212,.5); color:var(--acc); background:rgba(94,234,212,.1); }
     .btn[aria-pressed="true"] { border-color:var(--acc); background:rgba(94,234,212,.2); color:#fff; }
-    .warnbar { background:rgba(245,185,113,.1); color:var(--warn); font-size:11px; padding:6px 14px; border-bottom:1px solid rgba(245,185,113,.25); }
-    main { flex:1; display:grid; grid-template-columns:1fr 290px; min-height:0; }
+    .btn:disabled { opacity:.45; cursor:not-allowed; }
+    .warnbar { background:rgba(245,185,113,.1); color:var(--warn); font-size:11px; padding:6px 14px; border-bottom:1px solid rgba(245,185,113,.25); display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; }
+    main { flex:1; display:grid; grid-template-columns:1fr 300px; min-height:0; }
     @media (max-width:860px) { main { grid-template-columns:1fr; } aside { border-left:none !important; border-top:1px solid var(--line); } }
-    .stage { position:relative; display:flex; align-items:center; justify-content:center; padding:12px; min-height:58vh; background:#000; overflow:hidden; }
+    .stage { position:relative; display:flex; align-items:center; justify-content:center; padding:12px; min-height:58vh; background:#000; overflow:hidden; user-select:none; }
     canvas { max-width:100%; max-height:76vh; image-rendering:pixelated; cursor:crosshair; }
     .drop { position:absolute; inset:16px; border:2px dashed rgba(94,234,212,.35); border-radius:16px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:24px; color:var(--mut); gap:10px; }
     .drop.drag { border-color:var(--acc); background:rgba(94,234,212,.06); color:var(--txt); }
     .hud { position:absolute; left:14px; top:14px; font-size:11px; line-height:1.45; color:#cfe3ea; text-shadow:0 1px 3px #000; pointer-events:none; }
     .hud-r { position:absolute; right:14px; top:14px; font-size:11px; line-height:1.45; color:var(--acc); text-shadow:0 1px 3px #000; text-align:right; pointer-events:none; }
+    .hud-b { position:absolute; left:14px; bottom:10px; font-size:11px; color:var(--mut); text-shadow:0 1px 3px #000; pointer-events:none; }
     aside { background:var(--panel); border-left:1px solid var(--line); padding:12px 14px; overflow-y:auto; display:flex; flex-direction:column; gap:12px; }
     .card { border:1px solid var(--line); border-radius:12px; padding:10px; background:rgba(255,255,255,.02); }
     .card h3 { margin:0 0 8px; font-size:12px; letter-spacing:.04em; text-transform:uppercase; color:var(--mut); }
@@ -32,7 +34,9 @@
     .kv { display:grid; grid-template-columns:auto 1fr; gap:4px 8px; font-size:11px; }
     .kv span:nth-child(odd) { color:var(--mut); }
     .hide { display:none !important; }
-    .err { color:var(--bad); font-size:12px; margin-top:6px; }
+    .err { color:var(--bad); font-size:12px; margin-top:6px; max-width:520px; }
+    .hint { color:var(--mut); font-size:11px; margin:6px 0 0; line-height:1.4; }
+    .badge { display:inline-block; padding:1px 6px; border-radius:999px; border:1px solid rgba(94,234,212,.35); color:var(--acc); font-size:10px; }
   </style>
 </head>
 <body>
@@ -40,6 +44,7 @@
     <div class="brand">
       <a href="./index.html">← RadiEye</a>
       <strong style="font-size:14px">Local DICOM Viewer</strong>
+      <span class="badge" id="codec-badge">Uncompressed + RLE</span>
     </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
       <label class="btn acc" for="dcm-file">Open .dcm files</label>
@@ -54,20 +59,31 @@
     </div>
   </header>
   <div class="warnbar">
-    100% local in your browser — files are never uploaded or saved. Supports uncompressed DICOM Part 10 (Explicit/Implicit VR Little Endian). Educational use only; not for clinical diagnosis.
+    <span>100% local in your browser — files are never uploaded or saved. Supports uncompressed DICOM Part 10, RLE Lossless, &amp; native 8-bit JPEG Baseline, with adapter hooks for JPEG Lossless / JPEG 2000.</span>
+    <span>Educational use only; not for clinical diagnosis.</span>
   </div>
+  <div id="err-bar" class="err" role="alert" style="padding:0 14px;background:rgba(248,113,113,.12);border-bottom:1px solid rgba(248,113,113,.3);display:none"><span id="err"></span></div>
   <main>
     <section class="stage" id="stage">
       <div class="drop" id="drop">
         <strong style="color:var(--txt);font-size:15px">Drop one or more <code>.dcm</code> files here</strong>
-        <span style="font-size:12px">Multi-file series are sorted automatically by Instance Number / Slice Location.</span>
-        <span id="err" class="err"></span>
-      </div>
+        <span style="font-size:12px">Multi-file series are sorted automatically by Image Position (Z) / Slice Location / Instance Number.</span>
+        </div>
       <canvas id="cv" class="hide"></canvas>
       <div class="hud" id="hud-l"></div>
       <div class="hud-r" id="hud-r"></div>
+      <div class="hud-b" id="hud-b">Scroll: slices · Shift+Drag / Right-Drag: WW/WL · 1/2/3: Axial/Coronal/Sagittal · Space: Cine</div>
     </section>
     <aside>
+      <div class="card">
+        <h3>Plane (MPR)</h3>
+        <div class="presets" id="plane-btns">
+          <button class="btn" type="button" data-plane="axial" aria-pressed="true" disabled>Axial</button>
+          <button class="btn" type="button" data-plane="coronal" aria-pressed="false" disabled>Coronal</button>
+          <button class="btn" type="button" data-plane="sagittal" aria-pressed="false" disabled>Sagittal</button>
+        </div>
+        <p class="hint" id="mpr-hint">Load 2+ aligned slices with matching dimensions to enable Coronal &amp; Sagittal MPR views.</p>
+      </div>
       <div class="card">
         <h3>Slice &amp; Cine</h3>
         <div class="row"><span>Slice</span><span id="sl-lbl">0 / 0</span></div>
@@ -101,13 +117,17 @@
     </aside>
   </main>
 
+  <script src="./vendor/dicom/codec-loader.js"></script>
   <script>
     (function () {
       const LONG_VRS = new Set(["OB", "OD", "OF", "OL", "OV", "OW", "SQ", "UC", "UN", "UR", "UT"]);
       const COMPRESSED_TS = {
-        "1.2.840.10008.1.2.4.50": "JPEG Baseline",
-        "1.2.840.10008.1.2.4.57": "JPEG Lossless",
+        "1.2.840.10008.1.2.4.50": "JPEG Baseline (Process 1)",
+        "1.2.840.10008.1.2.4.51": "JPEG Extended (Process 2 & 4)",
+        "1.2.840.10008.1.2.4.57": "JPEG Lossless (Process 14)",
         "1.2.840.10008.1.2.4.70": "JPEG Lossless SV1",
+        "1.2.840.10008.1.2.4.80": "JPEG-LS Lossless",
+        "1.2.840.10008.1.2.4.81": "JPEG-LS Near-Lossless",
         "1.2.840.10008.1.2.4.90": "JPEG 2000 Lossless",
         "1.2.840.10008.1.2.4.91": "JPEG 2000",
         "1.2.840.10008.1.2.5": "RLE Lossless"
@@ -115,15 +135,91 @@
       const TAG_IMPLICIT_VR = {
         "0008,0016":"UI","0008,0018":"UI","0008,0020":"DA","0008,0060":"CS","0008,1030":"LO","0008,103e":"LO",
         "0010,0010":"PN","0010,0020":"LO","0010,0030":"DA","0010,0040":"CS",
-        "0018,0050":"DS","0020,0013":"IS","0020,1041":"DS",
+        "0018,0050":"DS","0020,0013":"IS","0020,0032":"DS","0020,0037":"DS","0020,1041":"DS",
         "0028,0002":"US","0028,0004":"CS","0028,0010":"US","0028,0011":"US","0028,0030":"DS",
         "0028,0100":"US","0028,0101":"US","0028,0103":"US","0028,1050":"DS","0028,1051":"DS",
         "0028,1052":"DS","0028,1053":"DS","7fe0,0010":"OW"
       };
       const dec = new TextDecoder("utf-8", { fatal: false });
       const readStr = (bytes, off, len) => dec.decode(bytes.subarray(off, off + len)).replace(/\0+$/g, "").trim();
+      const escHtml = (x) => String(x == null ? "" : x).replace(/[<>&"']/g, (c) => ({ "<":"&lt;", ">":"&gt;", "&":"&amp;", '"':"&quot;", "'":"&#39;" }[c]));
 
-      function parseDicom(buffer) {
+      // Codec adapter registry: drop WASM/JS decoders into window.RADIEYE_DICOM_CODECS[tsUid] = (frameBytes, info) => TypedArray
+      const CODECS = window.RADIEYE_DICOM_CODECS || (window.RADIEYE_DICOM_CODECS = {});
+
+      function decodePackBits(src, outLen) {
+        const out = new Uint8Array(outLen);
+        let si = 0, oi = 0;
+        while (si < src.length && oi < outLen) {
+          let n = src[si++];
+          if (n > 127) n -= 256;
+          if (n >= 0 && n <= 127) {
+            const count = n + 1;
+            for (let k = 0; k < count && si < src.length && oi < outLen; k++) out[oi++] = src[si++];
+          } else if (n >= -127 && n <= -1) {
+            const count = -n + 1;
+            const val = src[si++];
+            for (let k = 0; k < count && oi < outLen; k++) out[oi++] = val;
+          }
+          // n === -128 is a no-op in PackBits
+        }
+        return out;
+      }
+
+      // Built-in pure-JS decoder for DICOM RLE Lossless (1.2.840.10008.1.2.5)
+      CODECS["1.2.840.10008.1.2.5"] = function decodeRLE(frameBytes, info) {
+        const dv = new DataView(frameBytes.buffer, frameBytes.byteOffset, frameBytes.byteLength);
+        if (frameBytes.byteLength < 64) throw new Error("Invalid RLE header (<64 bytes).");
+        const numSegments = dv.getUint32(0, true);
+        const count = info.rows * info.cols;
+        const bytesPerSample = info.bits === 16 ? 2 : 1;
+        if (numSegments < bytesPerSample) throw new Error("RLE segment count does not match BitsAllocated.");
+        const offsets = [];
+        for (let i = 0; i < Math.min(numSegments, 15); i++) offsets.push(dv.getUint32(4 + i * 4, true));
+        offsets.push(frameBytes.byteLength);
+        const segs = [];
+        for (let s = 0; s < bytesPerSample; s++) {
+          const start = offsets[s];
+          const end = offsets[s + 1] || frameBytes.byteLength;
+          segs.push(decodePackBits(frameBytes.subarray(start, end), count));
+        }
+        const rawBuf = new ArrayBuffer(count * bytesPerSample);
+        const rawBytes = new Uint8Array(rawBuf);
+        if (bytesPerSample === 2) {
+          // DICOM RLE stores MSB in segment 0, LSB in segment 1; convert to little-endian Uint16/Int16
+          for (let i = 0; i < count; i++) {
+            rawBytes[i * 2] = segs[1][i];
+            rawBytes[i * 2 + 1] = segs[0][i];
+          }
+          return info.signed ? new Int16Array(rawBuf) : new Uint16Array(rawBuf);
+        }
+        rawBytes.set(segs[0]);
+        return info.signed ? new Int8Array(rawBuf) : rawBytes;
+      };
+
+      function extractEncapsulatedFrames(bytes, dv, startOff) {
+        const frames = [];
+        let off = startOff;
+        let firstItem = true;
+        while (off + 8 <= bytes.length) {
+          const sg = dv.getUint16(off, true);
+          const se = dv.getUint16(off + 2, true);
+          const ilen = dv.getUint32(off + 4, true);
+          off += 8;
+          if (sg === 0xfffe && se === 0xe0dd) break; // Sequence delimitation
+          if (sg === 0xfffe && se === 0xe000) {
+            if (off + ilen > bytes.length) break;
+            if (!firstItem && ilen > 0) frames.push(bytes.subarray(off, off + ilen));
+            firstItem = false;
+            off += ilen;
+          } else {
+            break;
+          }
+        }
+        return frames;
+      }
+
+      async function parseDicom(buffer) {
         const bytes = new Uint8Array(buffer);
         const dv = new DataView(buffer);
         if (bytes.length < 132 || readStr(bytes, 128, 4) !== "DICM") {
@@ -133,7 +229,7 @@
         const tags = {};
         let explicit = true;
         let tsUid = "1.2.840.10008.1.2.1";
-        let pixelOff = -1, pixelLen = 0;
+        let pixelOff = -1, pixelLen = 0, encapsulatedFrames = null;
 
         while (off + 8 <= bytes.length) {
           const group = dv.getUint16(off, true);
@@ -160,7 +256,15 @@
           }
           if (len === 0xffffffff) {
             if (key === "7fe0,0010") {
-              throw new Error("Encapsulated/compressed pixel data is not supported without a codec (Transfer Syntax: " + (COMPRESSED_TS[tsUid] || tsUid) + ").");
+              const codecName = COMPRESSED_TS[tsUid] || tsUid;
+              if (!CODECS[tsUid]) {
+                throw new Error(
+                  `Compressed DICOM (${codecName}, UID ${tsUid}) needs a codec adapter registered on window.RADIEYE_DICOM_CODECS["${tsUid}"].`
+                );
+              }
+              encapsulatedFrames = extractEncapsulatedFrames(bytes, dv, off);
+              if (!encapsulatedFrames.length) throw new Error(`No encapsulated pixel frames found for ${codecName}.`);
+              break;
             }
             // Skip undefined-length sequence safely until sequence delimitation item (fffe,e0dd)
             while (off + 8 <= bytes.length) {
@@ -179,11 +283,15 @@
             tsUid = tags[key];
             if (tsUid === "1.2.840.10008.1.2") explicit = false;
             else if (tsUid === "1.2.840.10008.1.2.2") throw new Error("Explicit VR Big Endian is not supported.");
-            else if (COMPRESSED_TS[tsUid]) throw new Error("Compressed DICOM (" + COMPRESSED_TS[tsUid] + ") is not supported by the local zero-dependency parser.");
+            else if (COMPRESSED_TS[tsUid] && !CODECS[tsUid]) {
+              throw new Error(
+                `Compressed DICOM (${COMPRESSED_TS[tsUid]}) requires a codec adapter registered on window.RADIEYE_DICOM_CODECS["${tsUid}"].`
+              );
+            }
           }
           off += len;
         }
-        if (pixelOff < 0) throw new Error("PixelData tag (7FE0,0010) not found.");
+
         const rows = Number(tags["0028,0010"] || 0);
         const cols = Number(tags["0028,0011"] || 0);
         const bits = Number(tags["0028,0100"] || 16);
@@ -193,29 +301,45 @@
         const wcRaw = String(tags["0028,1050"] || "").split("\\")[0];
         const wwRaw = String(tags["0028,1051"] || "").split("\\")[0];
         const spRaw = String(tags["0028,0030"] || "").split("\\");
+        const ippRaw = String(tags["0020,0032"] || "").split("\\");
         const count = rows * cols;
         if (!rows || !cols) throw new Error("Invalid Rows/Columns in DICOM header.");
 
         const vals = new Float32Array(count);
         let mn = Infinity, mx = -Infinity;
-        for (let i = 0; i < count; i++) {
-          let raw = 0;
-          if (bits === 16) raw = signed ? dv.getInt16(pixelOff + i * 2, true) : dv.getUint16(pixelOff + i * 2, true);
-          else if (bits === 8) raw = signed ? dv.getInt8(pixelOff + i) : dv.getUint8(pixelOff + i);
-          else throw new Error("Unsupported BitsAllocated: " + bits);
-          const v = raw * slope + intercept;
-          vals[i] = v;
-          if (v < mn) mn = v;
-          if (v > mx) mx = v;
+
+        if (encapsulatedFrames) {
+          const decoded = await CODECS[tsUid](encapsulatedFrames[0], { rows, cols, bits, signed, tsUid });
+          for (let i = 0; i < count; i++) {
+            const v = decoded[i] * slope + intercept;
+            vals[i] = v;
+            if (v < mn) mn = v;
+            if (v > mx) mx = v;
+          }
+        } else {
+          if (pixelOff < 0) throw new Error("PixelData tag (7FE0,0010) not found.");
+          for (let i = 0; i < count; i++) {
+            let raw = 0;
+            if (bits === 16) raw = signed ? dv.getInt16(pixelOff + i * 2, true) : dv.getUint16(pixelOff + i * 2, true);
+            else if (bits === 8) raw = signed ? dv.getInt8(pixelOff + i) : dv.getUint8(pixelOff + i);
+            else throw new Error("Unsupported BitsAllocated: " + bits);
+            const v = raw * slope + intercept;
+            vals[i] = v;
+            if (v < mn) mn = v;
+            if (v > mx) mx = v;
+          }
         }
+
         const autoWL = (mn + mx) / 2;
         const autoWW = Math.max(1, mx - mn);
+        const ippZ = ippRaw.length >= 3 && !isNaN(+ippRaw[2]) ? +ippRaw[2] : null;
         return {
           rows, cols, vals, min: mn, max: mx,
           wl: wcRaw !== "" && !isNaN(+wcRaw) ? +wcRaw : autoWL,
           ww: wwRaw !== "" && !isNaN(+wwRaw) ? Math.max(1, +wwRaw) : autoWW,
           spacingY: spRaw[0] && !isNaN(+spRaw[0]) ? +spRaw[0] : null,
           spacingX: spRaw[1] && !isNaN(+spRaw[1]) ? +spRaw[1] : null,
+          ippZ,
           instance: parseInt(tags["0020,0013"] || "0", 10) || 0,
           sliceLoc: parseFloat(tags["0020,1041"] || "0") || 0,
           invertPhotometric: tags["0028,0004"] === "MONOCHROME1",
@@ -225,6 +349,7 @@
             series: tags["0008,103e"] || "—",
             date: tags["0008,0020"] || "—",
             thickness: tags["0018,0050"] || "—",
+            ts: COMPRESSED_TS[tsUid] || (tsUid === "1.2.840.10008.1.2" ? "Implicit VR LE" : "Explicit VR LE"),
             patientName: tags["0010,0010"] || "—",
             patientId: tags["0010,0020"] || "—"
           }
@@ -233,27 +358,75 @@
 
       const $ = (id) => document.getElementById(id);
       const cv = $("cv"), ctx = cv.getContext("2d");
-      let slices = [], idx = 0, anon = true, invert = false, measureOn = false, roiOn = false, showRL = false, noteOn = false, notes = [], pts = [], cineTimer = null;
+      let slices = [], plane = "axial", idx = 0, anon = true, invert = false, measureOn = false, roiOn = false, showRL = false, noteOn = false, notes = [], pts = [], cineTimer = null;
       let curWW = 400, curWL = 40;
+      let mprReady = false, volCols = 0, volRows = 0, volDepth = 0, volSpacingZ = null;
+      let wwDrag = null;
+
+      function currentMaxIdx() {
+        if (!slices.length) return 0;
+        if (plane === "coronal") return Math.max(0, volRows - 1);
+        if (plane === "sagittal") return Math.max(0, volCols - 1);
+        return Math.max(0, slices.length - 1);
+      }
+
+      function buildViewSlice() {
+        const base = slices[0];
+        if (!base) return null;
+        if (plane === "axial" || !mprReady) {
+          return slices[Math.min(idx, slices.length - 1)];
+        }
+        if (plane === "coronal") {
+          const y = Math.min(idx, volRows - 1);
+          const vals = new Float32Array(volCols * volDepth);
+          for (let z = 0; z < volDepth; z++) {
+            const src = slices[volDepth - 1 - z].vals;
+            const rowOff = y * volCols;
+            const dstOff = z * volCols;
+            for (let x = 0; x < volCols; x++) vals[dstOff + x] = src[rowOff + x];
+          }
+          return {
+            rows: volDepth, cols: volCols, vals,
+            spacingX: base.spacingX, spacingY: volSpacingZ,
+            invertPhotometric: base.invertPhotometric,
+            meta: base.meta
+          };
+        }
+        // sagittal
+        const x = Math.min(idx, volCols - 1);
+        const vals = new Float32Array(volRows * volDepth);
+        for (let z = 0; z < volDepth; z++) {
+          const src = slices[volDepth - 1 - z].vals;
+          const dstOff = z * volRows;
+          for (let y = 0; y < volRows; y++) vals[dstOff + y] = src[y * volCols + x];
+        }
+        return {
+          rows: volDepth, cols: volRows, vals,
+          spacingX: base.spacingY, spacingY: volSpacingZ,
+          invertPhotometric: base.invertPhotometric,
+          meta: base.meta
+        };
+      }
 
       function renderMeta(s) {
         const rows = [
           ["Modality", s.meta.modality],
+          ["Transfer Syntax", s.meta.ts],
+          ["Plane", plane.toUpperCase()],
           ["Size", `${s.cols} × ${s.rows}`],
           ["Slice thickness", s.meta.thickness === "—" ? "—" : `${s.meta.thickness} mm`],
-          ["Pixel spacing", s.spacingX ? `${s.spacingX.toFixed(2)} × ${s.spacingY.toFixed(2)} mm` : "—"],
+          ["Pixel spacing", s.spacingX ? `${s.spacingX.toFixed(2)} × ${(s.spacingY || s.spacingX).toFixed(2)} mm` : "—"],
           ["Study", s.meta.study],
           ["Series", s.meta.series],
           ["Date", s.meta.date],
           ["Patient", anon ? "Anonymized" : s.meta.patientName],
           ["Patient ID", anon ? "Hidden" : s.meta.patientId]
         ];
-        const escHtml = (x) => String(x == null ? "" : x).replace(/[<>&"']/g, (c) => ({ "<":"&lt;", ">":"&gt;", "&":"&amp;", '"':"&quot;", "'":"&#39;" }[c]));
-      $("meta-kv").innerHTML = rows.map(([k, v]) => `<span>${escHtml(k)}</span><span>${escHtml(v)}</span>`).join("");
+        $("meta-kv").innerHTML = rows.map(([k, v]) => `<span>${escHtml(k)}</span><span>${escHtml(v)}</span>`).join("");
       }
 
       function draw() {
-        const s = slices[idx];
+        const s = buildViewSlice();
         if (!s) return;
         if (cv.width !== s.cols || cv.height !== s.rows) { cv.width = s.cols; cv.height = s.rows; }
         const img = ctx.createImageData(s.cols, s.rows);
@@ -270,7 +443,6 @@
         }
         ctx.putImageData(img, 0, 0);
 
-        // Draw measurement overlay
         if (pts.length) {
           ctx.strokeStyle = "#5eead4"; ctx.fillStyle = "#5eead4"; ctx.lineWidth = Math.max(1.5, s.cols / 300);
           pts.forEach((p) => { ctx.beginPath(); ctx.arc(p.x, p.y, Math.max(3, s.cols / 140), 0, Math.PI * 2); ctx.fill(); });
@@ -317,50 +489,125 @@
         }
         if (showRL) {
           ctx.fillStyle = "#f5b971";
-          ctx.font = `bold ${Math.max(14, Math.round(s.rows / 22))}px system-ui, sans-serif`;
-          ctx.fillText("R", 10, Math.round(s.rows / 2));
-          ctx.fillText("L", s.cols - Math.max(18, Math.round(s.rows / 22)), Math.round(s.rows / 2));
+          ctx.font = `bold ${Math.max(12, Math.round(s.rows / 22))}px system-ui, sans-serif`;
+          const leftLbl = plane === "sagittal" ? "A" : "R";
+          const rightLbl = plane === "sagittal" ? "P" : "L";
+          ctx.fillText(leftLbl, 8, Math.round(s.rows / 2));
+          ctx.fillText(rightLbl, s.cols - Math.max(16, Math.round(s.rows / 22)), Math.round(s.rows / 2));
         }
-        notes.filter((n) => n.slice === idx).forEach((n) => {
+        notes.filter((n) => n.plane === plane && n.slice === idx).forEach((n) => {
           ctx.fillStyle = "#f5b971";
           ctx.beginPath(); ctx.arc(n.x, n.y, Math.max(3, s.cols / 160), 0, Math.PI * 2); ctx.fill();
           ctx.font = `bold ${Math.max(11, Math.round(s.rows / 36))}px system-ui, sans-serif`;
           ctx.fillText(n.text, n.x + 6, n.y + 4);
         });
-        $("hud-l").innerHTML = `${String(s.meta.modality || "").replace(/[<>&"']/g, (c) => ({ "<":"&lt;", ">":"&gt;", "&":"&amp;", '"':"&quot;", "'":"&#39;" }[c]))} · Slice ${idx + 1}/${slices.length}<br>WW: ${Math.round(curWW)} · WL: ${Math.round(curWL)}`;
-        $("sl-lbl").textContent = `${idx + 1} / ${slices.length}`;
+        const total = currentMaxIdx() + 1;
+        $("hud-l").innerHTML = `${escHtml(s.meta.modality || "")} · ${plane.toUpperCase()} · Slice ${idx + 1}/${total}<br>WW: ${Math.round(curWW)} · WL: ${Math.round(curWL)}`;
+        $("sl-lbl").textContent = `${idx + 1} / ${total}`;
         $("ww-v").textContent = Math.round(curWW);
         $("wl-v").textContent = Math.round(curWL);
         renderMeta(s);
       }
 
+      let syncingFromParent = false;
+      function emitSliceSync() {
+        if (syncingFromParent || window.parent === window || !slices.length) return;
+        const max = currentMaxIdx();
+        const ratio = max > 0 ? idx / max : 0.5;
+        const targetOrigin = (window.location.origin && window.location.origin !== "null") ? window.location.origin : "*";
+        try {
+          window.parent.postMessage({
+            type: "radieye:dicom-slice",
+            plane,
+            index: idx,
+            total: max + 1,
+            ratio,
+            modality: (slices[0] && slices[0].meta && slices[0].meta.modality) || ""
+          }, targetOrigin);
+        } catch (_) {}
+      }
       function showSlice(i) {
         if (!slices.length) return;
-        idx = Math.max(0, Math.min(slices.length - 1, i));
+        const max = currentMaxIdx();
+        idx = Math.max(0, Math.min(max, i));
+        $("sl-range").max = String(max);
         $("sl-range").value = String(idx);
+        $("sl-range").disabled = max <= 0;
+        $("btn-cine").disabled = max <= 0;
         draw();
+        emitSliceSync();
+      }
+      window.addEventListener("message", (e) => {
+        if (window.location.origin && window.location.origin !== "null" && e.origin !== window.location.origin) return;
+        const msg = e.data;
+        if (!msg || msg.type !== "radieye:3d-slice" || !slices.length) return;
+        syncingFromParent = true;
+        try {
+          if (msg.plane && msg.plane !== plane && (msg.plane === "axial" || mprReady)) setPlane(msg.plane);
+          const max = currentMaxIdx();
+          if (typeof msg.ratio === "number" && max > 0) showSlice(Math.round(Math.max(0, Math.min(1, msg.ratio)) * max));
+        } finally {
+          syncingFromParent = false;
+        }
+      });
+
+      function setPlane(next) {
+        if (!slices.length) return;
+        if ((next === "coronal" || next === "sagittal") && !mprReady) return;
+        plane = next;
+        pts = [];
+        document.querySelectorAll("#plane-btns button").forEach((b) => {
+          b.setAttribute("aria-pressed", String(b.dataset.plane === plane));
+        });
+        const mid = Math.floor(currentMaxIdx() / 2);
+        showSlice(plane === "axial" ? Math.min(idx, slices.length - 1) : mid);
       }
 
       async function loadFiles(fileList) {
-        $("err").textContent = "";
+        const errEl = $("err"), errBar = $("err-bar"); errEl.textContent = ""; if (errBar) errBar.style.display = "none";
         const loaded = [];
         for (const f of Array.from(fileList)) {
           if (f.size > 128 * 1024 * 1024) { $("err").textContent = `Skipped ${f.name} (>128 MB).`; continue; }
           try {
-            loaded.push(parseDicom(await f.arrayBuffer()));
+            loaded.push(await parseDicom(await f.arrayBuffer()));
           } catch (e) {
-            $("err").textContent = `${f.name}: ${e.message}`;
+            errEl.textContent = `${f.name}: ${e.message}`; if (errBar) { errBar.style.display = "block"; errBar.style.padding = "8px 14px"; }
           }
         }
         if (!loaded.length) return;
-        loaded.sort((a, b) => (a.instance - b.instance) || (a.sliceLoc - b.sliceLoc));
-        slices = loaded; idx = 0; pts = [];
+        loaded.sort((a, b) => {
+          if (a.ippZ !== null && b.ippZ !== null && a.ippZ !== b.ippZ) return a.ippZ - b.ippZ;
+          if (a.sliceLoc !== b.sliceLoc) return a.sliceLoc - b.sliceLoc;
+          return a.instance - b.instance;
+        });
+        slices = loaded; idx = 0; pts = []; notes = []; plane = "axial";
+        volCols = slices[0].cols;
+        volRows = slices[0].rows;
+        volDepth = slices.length;
+        mprReady = slices.length >= 2 && slices.every((s) => s.cols === volCols && s.rows === volRows);
+        if (mprReady) {
+          const zDiffs = [];
+          for (let i = 1; i < slices.length; i++) {
+            const dz = slices[i].ippZ !== null && slices[i - 1].ippZ !== null
+              ? Math.abs(slices[i].ippZ - slices[i - 1].ippZ)
+              : Math.abs(slices[i].sliceLoc - slices[i - 1].sliceLoc);
+            if (dz > 0) zDiffs.push(dz);
+          }
+          volSpacingZ = zDiffs.length ? (zDiffs.reduce((a, b) => a + b, 0) / zDiffs.length) : (parseFloat(slices[0].meta.thickness) || null);
+          $("mpr-hint").textContent = `MPR ready: ${volCols}×${volRows}×${volDepth} volume.`;
+        } else {
+          volSpacingZ = null;
+          $("mpr-hint").textContent = "Load 2+ aligned slices with matching dimensions to enable Coronal & Sagittal MPR views.";
+        }
+        document.querySelectorAll("#plane-btns button").forEach((b) => {
+          const p = b.dataset.plane;
+          b.disabled = p !== "axial" && !mprReady;
+          b.setAttribute("aria-pressed", String(p === "axial"));
+        });
+
         curWW = slices[0].ww; curWL = slices[0].wl;
         $("drop").classList.add("hide");
         cv.classList.remove("hide");
-        $("sl-range").max = String(slices.length - 1);
-        $("sl-range").disabled = slices.length <= 1;
-        $("btn-cine").disabled = slices.length <= 1;
         $("ww-r").disabled = false; $("wl-r").disabled = false;
         $("ww-r").value = String(Math.round(curWW));
         $("wl-r").value = String(Math.round(curWL));
@@ -372,7 +619,14 @@
       ["dragenter", "dragover"].forEach((ev) => stage.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.add("drag"); }));
       ["dragleave", "drop"].forEach((ev) => stage.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.remove("drag"); }));
       stage.addEventListener("drop", (e) => { if (e.dataTransfer && e.dataTransfer.files) loadFiles(e.dataTransfer.files); });
+      stage.addEventListener("wheel", (e) => {
+        if (!slices.length) return;
+        e.preventDefault();
+        showSlice(idx + (e.deltaY > 0 ? 1 : -1));
+      }, { passive: false });
+      stage.addEventListener("contextmenu", (e) => { if (slices.length) e.preventDefault(); });
 
+      document.querySelectorAll("#plane-btns button").forEach((b) => b.addEventListener("click", () => setPlane(b.dataset.plane)));
       $("sl-range").addEventListener("input", (e) => showSlice(+e.target.value));
       $("ww-r").addEventListener("input", (e) => { curWW = +e.target.value; draw(); });
       $("wl-r").addEventListener("input", (e) => { curWL = +e.target.value; draw(); });
@@ -394,34 +648,57 @@
         draw();
       });
       $("btn-measure").addEventListener("click", (e) => {
-        measureOn = !measureOn; if (measureOn) roiOn = false; pts = [];
+        measureOn = !measureOn; if (measureOn) { roiOn = false; noteOn = false; } pts = [];
         e.currentTarget.setAttribute("aria-pressed", String(measureOn));
         $("btn-roi").setAttribute("aria-pressed", String(roiOn));
+        $("btn-note").setAttribute("aria-pressed", String(noteOn));
         $("meas-out").textContent = measureOn ? "Click two points on the image." : "Measurement cleared.";
         draw();
       });
       $("btn-roi").addEventListener("click", (e) => {
-        roiOn = !roiOn; if (roiOn) measureOn = false; pts = [];
+        roiOn = !roiOn; if (roiOn) { measureOn = false; noteOn = false; } pts = [];
         e.currentTarget.setAttribute("aria-pressed", String(roiOn));
         $("btn-measure").setAttribute("aria-pressed", String(measureOn));
+        $("btn-note").setAttribute("aria-pressed", String(noteOn));
         $("meas-out").textContent = roiOn ? "Click two opposite corners to draw a rectangular ROI." : "ROI cleared.";
         draw();
       });
       $("btn-reset").addEventListener("click", () => {
         if (!slices.length) return;
-        curWW = slices[idx].ww; curWL = slices[idx].wl; invert = false; pts = []; notes = [];
+        curWW = slices[0].ww; curWL = slices[0].wl; invert = false; pts = []; notes = [];
         $("btn-invert").setAttribute("aria-pressed", "false");
         $("ww-r").value = String(Math.round(curWW)); $("wl-r").value = String(Math.round(curWL));
         draw();
       });
-      $("btn-cine").addEventListener("click", (e) => {
-        if (cineTimer) { clearInterval(cineTimer); cineTimer = null; e.currentTarget.textContent = "Play Cine"; e.currentTarget.setAttribute("aria-pressed", "false"); return; }
+      function toggleCine() {
+        const b = $("btn-cine");
+        if (cineTimer) { clearInterval(cineTimer); cineTimer = null; b.textContent = "Play Cine"; b.setAttribute("aria-pressed", "false"); return; }
+        const total = currentMaxIdx() + 1;
+        if (total <= 1) return;
         const fps = Math.max(1, +$("cine-fps").value || 6);
-        e.currentTarget.textContent = "Pause Cine"; e.currentTarget.setAttribute("aria-pressed", "true");
-        cineTimer = setInterval(() => showSlice((idx + 1) % slices.length), Math.round(1000 / fps));
+        b.textContent = "Pause Cine"; b.setAttribute("aria-pressed", "true");
+        cineTimer = setInterval(() => showSlice((idx + 1) % (currentMaxIdx() + 1)), Math.round(1000 / fps));
+      }
+      $("btn-cine").addEventListener("click", toggleCine);
+
+      cv.addEventListener("mousedown", (e) => {
+        if (!slices.length) return;
+        if (e.button === 2 || e.shiftKey) {
+          wwDrag = { x: e.clientX, y: e.clientY, ww: curWW, wl: curWL };
+        }
       });
+      window.addEventListener("mousemove", (e) => {
+        if (!wwDrag) return;
+        curWW = Math.max(1, Math.min(4000, wwDrag.ww + (e.clientX - wwDrag.x) * 4));
+        curWL = Math.max(-1200, Math.min(2000, wwDrag.wl - (e.clientY - wwDrag.y) * 2));
+        $("ww-r").value = String(Math.round(curWW));
+        $("wl-r").value = String(Math.round(curWL));
+        draw();
+      });
+      window.addEventListener("mouseup", () => { wwDrag = null; });
+
       cv.addEventListener("mousemove", (e) => {
-        const s = slices[idx]; if (!s) return;
+        const s = buildViewSlice(); if (!s) return;
         const r = cv.getBoundingClientRect();
         const x = Math.floor(((e.clientX - r.left) / r.width) * s.cols);
         const y = Math.floor(((e.clientY - r.top) / r.height) * s.rows);
@@ -441,19 +718,29 @@
         $("meas-out").textContent = noteOn ? "Click on the image to place a local teaching note (not saved)." : "Note mode off.";
       });
       cv.addEventListener("click", (e) => {
-        if (!slices[idx]) return;
-        const s = slices[idx], r = cv.getBoundingClientRect();
+        if (wwDrag) return;
+        const s = buildViewSlice(); if (!s) return;
+        const r = cv.getBoundingClientRect();
         const x = ((e.clientX - r.left) / r.width) * s.cols;
         const y = ((e.clientY - r.top) / r.height) * s.rows;
         if (noteOn) {
           const text = (prompt("Short teaching label (local memory only):") || "").trim().slice(0, 40);
-          if (text) { notes.push({ slice: idx, x, y, text }); draw(); }
+          if (text) { notes.push({ plane, slice: idx, x, y, text }); draw(); }
           return;
         }
         if (!measureOn && !roiOn) return;
         if (pts.length >= 2) pts = [];
         pts.push({ x, y });
         draw();
+      });
+      window.addEventListener("keydown", (e) => {
+        if (!slices.length || /INPUT|TEXTAREA/.test((e.target && e.target.tagName) || "")) return;
+        if (e.key === "ArrowRight" || e.key === "ArrowDown") { e.preventDefault(); showSlice(idx + 1); }
+        else if (e.key === "ArrowLeft" || e.key === "ArrowUp") { e.preventDefault(); showSlice(idx - 1); }
+        else if (e.key === " ") { e.preventDefault(); toggleCine(); }
+        else if (e.key === "1") setPlane("axial");
+        else if (e.key === "2") setPlane("coronal");
+        else if (e.key === "3") setPlane("sagittal");
       });
     })();
   </script>

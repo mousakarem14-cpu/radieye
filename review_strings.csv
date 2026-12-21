@@ -1,0 +1,1132 @@
+﻿section,item_id,field,en_text,ar_text,word_count
+ORGANS_NAME,brain,en,Brain,المخ,1
+ORGANS_TEXT,brain,sum_en,"Primary central control organ (~1.3 kg), protected by the calvarium and CSF.",,12
+ORGANS_TEXT,brain,xr_en,Plain skull shows bony vault and fractures; cannot resolve soft-tissue parenchyma.,,11
+ORGANS_TEXT,brain,ct_en,First-line in emergencies: detects acute hemorrhage (hyperdense) and fractures.,,9
+ORGANS_TEXT,brain,mr_en,Highest soft-tissue contrast: resolves gray/white matter and early ischemia.,,9
+ORGANS_TEXT,brain,us_en,Limited in adults; used transfontanellarly in infants.,,7
+ORGANS_TEXT,brain,cn_en,Non-contrast CT is always performed first in suspected acute stroke to exclude hemorrhage.,,13
+QUIZ,brain.q,text,First-line test for suspected acute stroke to rule out hemorrhage?,,10
+QUIZ,brain.q,opt_0,Non-contrast Head CT,,3
+QUIZ,brain.q,opt_1,Ultrasound,,1
+QUIZ,brain.q,opt_2,Skull X-ray,,2
+QUIZ,brain.q,exp,"Non-contrast CT is first-line in suspected stroke because it quickly excludes hemorrhage before any treatment decision. It often cannot show early ischemia, which needs MRI.",,25
+QUIZ,brain.q2,text,Which MRI sequence makes CSF appear bright (hyperintense)?,,8
+QUIZ,brain.q2,opt_0,T2-weighted,,1
+QUIZ,brain.q2,opt_1,T1-weighted,,1
+QUIZ,brain.q2,opt_2,Susceptibility-weighted (SWI),,2
+QUIZ,brain.q2,exp,"CSF and edema are bright on T2-weighted MRI, whereas CSF is dark on T1-weighted images.",,15
+ORGANS_NAME,thyroid,en,Thyroid Gland,الغدة الدرقية,2
+ORGANS_TEXT,thyroid,sum_en,"Butterfly-shaped endocrine gland in anterior neck, spanning C5–T1.",,8
+ORGANS_TEXT,thyroid,xr_en,Plain neck may show goiter mass effect or tracheal deviation.,,10
+ORGANS_TEXT,thyroid,ct_en,Evaluates retrosternal extension and airway compression.,,6
+ORGANS_TEXT,thyroid,mr_en,Useful for deep soft-tissue invasion without iodine contrast.,,8
+ORGANS_TEXT,thyroid,us_en,Primary modality: high-frequency linear transducer (7–15 MHz) with TI-RADS.,,9
+ORGANS_TEXT,thyroid,cn_en,Ultrasound is the gold standard for palpable thyroid nodules.,,9
+QUIZ,thyroid.q,text,Gold-standard initial imaging for a palpable thyroid nodule?,,8
+QUIZ,thyroid.q,opt_0,High-frequency Ultrasound,,2
+QUIZ,thyroid.q,opt_1,Cervical X-ray,,2
+QUIZ,thyroid.q,opt_2,Non-contrast CT,,2
+QUIZ,thyroid.q,exp,"High-frequency ultrasound shows nodule size, echogenicity, margins and calcification, and it guides fine-needle aspiration when a nodule needs sampling.",,19
+QUIZ,thyroid.q2,text,Best first-line imaging test to characterize a palpable thyroid nodule?,,10
+QUIZ,thyroid.q2,opt_0,High-resolution neck ultrasound,,3
+QUIZ,thyroid.q2,opt_1,Non-contrast neck CT,,3
+QUIZ,thyroid.q2,opt_2,Plain skull X-ray,,3
+QUIZ,thyroid.q2,exp,Ultrasound provides superior resolution for cystic vs solid nodules and guides fine-needle aspiration.,,13
+ORGANS_NAME,lungs,en,Lungs,الرئتان,1
+ORGANS_TEXT,lungs,sum_en,"Paired respiratory organs for gas exchange; right has 3 lobes, left has 2.",,13
+ORGANS_TEXT,lungs,xr_en,Healthy lung appears radiolucent (dark) with delicate vascular markings.,,9
+ORGANS_TEXT,lungs,ct_en,HRCT detects subtle nodules and ILD; CTPA detects pulmonary embolism.,,10
+ORGANS_TEXT,lungs,mr_en,Limited for parenchyma due to low proton density.,,8
+ORGANS_TEXT,lungs,us_en,"Rapid bedside for effusion, pneumothorax sliding, and consolidation.",,8
+ORGANS_TEXT,lungs,cn_en,Pneumonia appears as radiopaque consolidation replacing dark air.,,8
+QUIZ,lungs.q,text,How does normal aerated lung appear on a PA chest radiograph?,,11
+QUIZ,lungs.q,opt_0,Radiolucent (dark),,2
+QUIZ,lungs.q,opt_1,Radiopaque (white),,2
+QUIZ,lungs.q,opt_2,Isointense to bone,,3
+QUIZ,lungs.q,exp,"Aerated lung transmits X-rays, so it appears dark. Consolidation, effusion or collapse makes the same area look whiter.",,18
+QUIZ,lungs.q2,text,"On a normal erect PA chest X-ray, what should the costophrenic angles look like?",,14
+QUIZ,lungs.q2,opt_0,Sharp and acute,,3
+QUIZ,lungs.q2,opt_1,Blunted bilaterally,,2
+QUIZ,lungs.q2,opt_2,Filled with fluid meniscus,,4
+QUIZ,lungs.q2,exp,Sharp costophrenic angles exclude significant pleural effusion; blunting suggests fluid or pleural scarring.,,13
+ORGANS_NAME,heart,en,Heart,القلب,1
+ORGANS_TEXT,heart,sum_en,"Four-chambered pump, angled toward the left anterior thorax.",,8
+ORGANS_TEXT,heart,xr_en,Cardiac silhouette; CTR normally < 0.50 on erect PA view.,,10
+ORGANS_TEXT,heart,ct_en,ECG-gated CTA evaluates coronary calcium and stenosis.,,7
+ORGANS_TEXT,heart,mr_en,"Cardiac MRI quantifies EF, edema, and scar.",,7
+ORGANS_TEXT,heart,us_en,Echocardiography is primary for valve motion and ejection fraction.,,9
+ORGANS_TEXT,heart,cn_en,AP supine magnifies heart; evaluate cardiomegaly on erect PA.,,9
+QUIZ,heart.q,text,Upper limit of normal for Cardiothoracic Ratio on erect PA?,,10
+QUIZ,heart.q,opt_0,< 0.50,,2
+QUIZ,heart.q,opt_1,< 0.75,,2
+QUIZ,heart.q,opt_2,< 0.25,,2
+QUIZ,heart.q,exp,"On an erect PA film, a cardiothoracic ratio below 0.5 is normal. Measure it only on a well-inspired PA view, because a poor inspiration or an AP projection can make the heart look enlarged.",,34
+QUIZ,heart.q2,text,Which cardiothoracic ratio (CTR) threshold suggests cardiomegaly on an erect PA chest X-ray?,,13
+QUIZ,heart.q2,opt_0,> 0.50,,2
+QUIZ,heart.q2,opt_1,> 0.70,,2
+QUIZ,heart.q2,opt_2,< 0.35,,2
+QUIZ,heart.q2,exp,A CTR above 0.50 on a standard PA film suggests cardiac enlargement (AP portable films magnify the heart).,,18
+ORGANS_NAME,liver,en,Liver,الكبد,1
+ORGANS_TEXT,liver,sum_en,Largest visceral gland in right upper quadrant beneath diaphragm.,,9
+ORGANS_TEXT,liver,xr_en,Limited on plain films; homogeneous soft-tissue shadow in RUQ.,,9
+ORGANS_TEXT,liver,ct_en,Multiphasic CT characterizes lesions and trauma.,,6
+ORGANS_TEXT,liver,mr_en,Excels at characterizing lesions and quantifying fat/iron.,,7
+ORGANS_TEXT,liver,us_en,First-line screening; fatty infiltration increases echogenicity.,,6
+ORGANS_TEXT,liver,cn_en,Hepatic steatosis is among the most common incidental findings.,,9
+QUIZ,liver.q,text,How does fatty infiltration alter liver ultrasound appearance?,,8
+QUIZ,liver.q,opt_0,Increases echogenicity,,2
+QUIZ,liver.q,opt_1,Becomes anechoic,,2
+QUIZ,liver.q,opt_2,Casts acoustic shadow,,3
+QUIZ,liver.q,exp,"Fat reflects more sound than normal liver, so fatty infiltration looks brighter on ultrasound and the deep vessels can become harder to see.",,23
+QUIZ,liver.q2,text,Which imaging modality is most commonly used first-line to assess diffuse fatty liver (steatosis)?,,14
+QUIZ,liver.q2,opt_0,Abdominal ultrasound,,2
+QUIZ,liver.q2,opt_1,Plain abdominal X-ray,,3
+QUIZ,liver.q2,opt_2,Bone scan,,2
+QUIZ,liver.q2,exp,Ultrasound shows increased hepatic echogenicity relative to the renal cortex without ionizing radiation.,,13
+ORGANS_NAME,gallbladder,en,Gallbladder,المرارة,1
+ORGANS_TEXT,gallbladder,sum_en,"Pear-shaped sac beneath the right liver lobe, stores bile.",,9
+ORGANS_TEXT,gallbladder,xr_en,Only ~15% of gallstones contain enough calcium to be visible.,,10
+ORGANS_TEXT,gallbladder,ct_en,"Detects wall thickening, pericholecystic fluid, complications.",,6
+ORGANS_TEXT,gallbladder,mr_en,MRCP non-invasively maps biliary tree.,,5
+ORGANS_TEXT,gallbladder,us_en,Modality of choice: echogenic stones cast posterior acoustic shadowing.,,9
+ORGANS_TEXT,gallbladder,cn_en,RUQ pain after fatty meals prompts gallbladder ultrasound after fasting.,,10
+QUIZ,gallbladder.q,text,Classic ultrasound artifact behind a gallstone?,,6
+QUIZ,gallbladder.q,opt_0,Posterior acoustic shadowing,,3
+QUIZ,gallbladder.q,opt_1,Posterior enhancement,,2
+QUIZ,gallbladder.q,opt_2,Comet tail,,2
+QUIZ,gallbladder.q,exp,"Gallstones reflect sound strongly and block the beam behind them, creating a dark shadow. This shadowing helps tell stones apart from polyps.",,22
+QUIZ,gallbladder.q2,text,What classic ultrasound finding defines acute calculous cholecystitis?,,8
+QUIZ,gallbladder.q2,opt_0,Gallstones with wall thickening (>3 mm) and sonographic Murphy sign,,10
+QUIZ,gallbladder.q2,opt_1,Pneumobilia alone,,2
+QUIZ,gallbladder.q2,opt_2,Dilated pancreatic duct,,3
+QUIZ,gallbladder.q2,exp,Cholelithiasis combined with focal tenderness over the gallbladder and wall thickening strongly supports acute cholecystitis.,,15
+ORGANS_NAME,pancreas,en,Pancreas,البنكرياس,1
+ORGANS_TEXT,pancreas,sum_en,Retroperitoneal exocrine/endocrine gland across the posterior abdomen.,,7
+ORGANS_TEXT,pancreas,xr_en,Generally non-diagnostic except chronic pancreatitis calcifications.,,6
+ORGANS_TEXT,pancreas,ct_en,Pancreatic-protocol CT essential for staging and masses.,,7
+ORGANS_TEXT,pancreas,mr_en,MRCP evaluates duct dilation and IPMNs.,,6
+ORGANS_TEXT,pancreas,us_en,Obscured by stomach/bowel gas; EUS provides high detail.,,8
+ORGANS_TEXT,pancreas,cn_en,Epigastric pain radiating to back with elevated lipase warrants CT.,,10
+QUIZ,pancreas.q,text,Why is transabdominal US often limited for pancreas?,,8
+QUIZ,pancreas.q,opt_0,Overlying bowel gas,,3
+QUIZ,pancreas.q,opt_1,Pelvic shadowing,,2
+QUIZ,pancreas.q,opt_2,High calcium content,,3
+QUIZ,pancreas.q,exp,"The pancreas lies deep behind the stomach and bowel. Gas in the overlying bowel blocks the sound beam, so CT or MRI is often needed.",,25
+QUIZ,pancreas.q2,text,Which modality gives the clearest assessment of pancreatic necrosis in severe acute pancreatitis?,,13
+QUIZ,pancreas.q2,opt_0,Contrast-enhanced CT,,2
+QUIZ,pancreas.q2,opt_1,Plain abdominal X-ray,,3
+QUIZ,pancreas.q2,opt_2,Single-view chest X-ray,,3
+QUIZ,pancreas.q2,exp,"Necrotic parenchyma fails to enhance on IV contrast CT, helping stage severity.",,12
+ORGANS_NAME,stomach,en,Stomach,المعدة,1
+ORGANS_TEXT,stomach,sum_en,Muscular organ in left upper quadrant mixing food with HCl.,,10
+ORGANS_TEXT,stomach,xr_en,Erect films show gastric air bubble; barium outlines mucosa.,,9
+ORGANS_TEXT,stomach,ct_en,Evaluates wall thickening and masses.,,5
+ORGANS_TEXT,stomach,mr_en,Rarely primary for gastric lumen.,,5
+ORGANS_TEXT,stomach,us_en,Limited by gas; endoscopy is more direct.,,7
+ORGANS_TEXT,stomach,cn_en,Free air under diaphragm on erect film suggests perforation.,,9
+QUIZ,stomach.q,text,Free air under diaphragm on erect chest X-ray suggests:,,9
+QUIZ,stomach.q,opt_0,Perforated viscus,,2
+QUIZ,stomach.q,opt_1,Normal fundus,,2
+QUIZ,stomach.q,opt_2,Hepatic cyst,,2
+QUIZ,stomach.q,exp,"Free air rises under the diaphragm on an erect film. In a patient without recent surgery it usually means a perforated hollow organ, which is an emergency.",,27
+QUIZ,stomach.q2,text,Where does free intraperitoneal air (pneumoperitoneum) collect on an erect chest X-ray?,,12
+QUIZ,stomach.q2,opt_0,Beneath the hemidiaphragms,,3
+QUIZ,stomach.q2,opt_1,Inside the mediastinum,,3
+QUIZ,stomach.q2,opt_2,Behind the trachea,,3
+QUIZ,stomach.q2,exp,Air rises to the highest point under the diaphragm in an upright patient.,,13
+ORGANS_NAME,spleen,en,Spleen,الطحال,1
+ORGANS_TEXT,spleen,sum_en,"Lymphoid organ in LUQ beneath ribs 9–11, filters blood.",,9
+ORGANS_TEXT,spleen,xr_en,Soft-tissue shadow; splenomegaly displaces gastric bubble.,,6
+ORGANS_TEXT,spleen,ct_en,Best for trauma (portal venous phase) laceration.,,7
+ORGANS_TEXT,spleen,mr_en,Selective for focal lesion characterization.,,5
+ORGANS_TEXT,spleen,us_en,Measures craniocaudal length (< 12–13 cm) and free fluid.,,9
+ORGANS_TEXT,spleen,cn_en,Most commonly injured solid organ in blunt trauma.,,8
+QUIZ,spleen.q,text,Most frequently injured solid organ in blunt trauma?,,8
+QUIZ,spleen.q,opt_0,Spleen,,1
+QUIZ,spleen.q,opt_1,Pancreas,,1
+QUIZ,spleen.q,opt_2,Gallbladder,,1
+QUIZ,spleen.q,exp,"The spleen is fragile and richly supplied with blood, so it is the solid organ most often ruptured in blunt abdominal trauma.",,22
+QUIZ,spleen.q2,text,Which modality is preferred to grade splenic laceration after blunt abdominal trauma?,,12
+QUIZ,spleen.q2,opt_0,Contrast-enhanced abdominal CT,,3
+QUIZ,spleen.q2,opt_1,Barium swallow,,2
+QUIZ,spleen.q2,opt_2,Plain lumbar X-ray,,3
+QUIZ,spleen.q2,exp,"IV contrast CT delineates lacerations, hematomas, and active extravasation rapidly.",,10
+ORGANS_NAME,kidneys,en,Kidneys,الكليتان,1
+ORGANS_TEXT,kidneys,sum_en,"Paired retroperitoneal organs flanking T12–L3, filter plasma.",,7
+ORGANS_TEXT,kidneys,xr_en,"About 80–90% of urinary stones are radiopaque, but overall KUB sensitivity is limited (~45–60%).",,14
+ORGANS_TEXT,kidneys,ct_en,Non-contrast CT KUB is gold standard for renal colic.,,9
+ORGANS_TEXT,kidneys,mr_en,Radiation-free alternative for masses and MRA.,,6
+ORGANS_TEXT,kidneys,us_en,First-line for hydronephrosis and cortical thickness.,,6
+ORGANS_TEXT,kidneys,cn_en,Low-dose non-contrast CT KUB is definitive for acute stone.,,9
+QUIZ,kidneys.q,text,Gold-standard imaging for acute ureteral stone?,,6
+QUIZ,kidneys.q,opt_0,Non-contrast CT KUB,,3
+QUIZ,kidneys.q,opt_1,Pelvic MRI,,2
+QUIZ,kidneys.q,opt_2,Barium enema,,2
+QUIZ,kidneys.q,exp,"Non-contrast CT detects almost all stones, including radiolucent ones, and needs no contrast, so it is the gold standard for suspected ureteric stones.",,23
+QUIZ,kidneys.q2,text,Which imaging study is preferred first-line for suspected nephrolithiasis in pregnancy?,,11
+QUIZ,kidneys.q2,opt_0,Renal ultrasound,,2
+QUIZ,kidneys.q2,opt_1,Contrast-enhanced CT,,2
+QUIZ,kidneys.q2,opt_2,IV urography,,2
+QUIZ,kidneys.q2,exp,Ultrasound avoids ionizing radiation while detecting hydronephrosis and larger stones.,,10
+ORGANS_NAME,bowel,en,Intestines,الأمعاء,1
+ORGANS_TEXT,bowel,sum_en,"Small intestine (central, valvulae) absorbs nutrients; large intestine absorbs water.",,10
+ORGANS_TEXT,bowel,xr_en,Dilated loops (>3 cm small bowel) and air-fluid levels in obstruction.,,11
+ORGANS_TEXT,bowel,ct_en,"Best for acute abdomen, transition points, ischemia.",,7
+ORGANS_TEXT,bowel,mr_en,MR enterography evaluates Crohn activity.,,5
+ORGANS_TEXT,bowel,us_en,Graded-compression US first-line for appendicitis in children.,,7
+ORGANS_TEXT,bowel,cn_en,Central dilated loops with valvulae conniventes = small bowel obstruction.,,10
+QUIZ,bowel.q,text,Which feature identifies small bowel on abdominal radiograph?,,8
+QUIZ,bowel.q,opt_0,Central location & valvulae,,4
+QUIZ,bowel.q,opt_1,Peripheral frame & haustra,,4
+QUIZ,bowel.q,opt_2,Solid fecal matter,,3
+QUIZ,bowel.q,exp,"Small bowel sits centrally and shows valvulae conniventes, the feathery folds that cross the full lumen. Colon sits peripherally and shows haustra.",,22
+QUIZ,bowel.q2,text,Small bowel loops are generally considered dilated on abdominal imaging when their diameter exceeds:,,14
+QUIZ,bowel.q2,opt_0,3 cm,,2
+QUIZ,bowel.q2,opt_1,1 cm,,2
+QUIZ,bowel.q2,opt_2,9 cm,,2
+QUIZ,bowel.q2,exp,"Remember the 3-6-9 rule: small bowel >3 cm, colon >6 cm, cecum >9 cm.",,14
+ORGANS_NAME,bladder,en,Urinary Bladder,المثانة البولية,2
+ORGANS_TEXT,bladder,sum_en,Muscular pelvic reservoir storing urine (~400–600 mL).,,7
+ORGANS_TEXT,bladder,xr_en,Usually invisible unless calcified stones or cystogram.,,7
+ORGANS_TEXT,bladder,ct_en,CT cystography evaluates traumatic rupture.,,5
+ORGANS_TEXT,bladder,mr_en,High soft-tissue contrast for local T-staging.,,6
+ORGANS_TEXT,bladder,us_en,Full bladder creates acoustic window for pelvic organs.,,8
+ORGANS_TEXT,bladder,cn_en,Full bladder is required for transabdominal pelvic ultrasound.,,8
+QUIZ,bladder.q,text,Why is a full bladder required for pelvic US?,,9
+QUIZ,bladder.q,opt_0,Acoustic window,,2
+QUIZ,bladder.q,opt_1,Increases attenuation,,2
+QUIZ,bladder.q,opt_2,Prevents spasm,,2
+QUIZ,bladder.q,exp,"A full bladder pushes bowel out of the pelvis and provides a fluid window, so pelvic organs can be seen clearly through the bladder.",,24
+QUIZ,bladder.q2,text,What shape does a normal fluid-filled urinary bladder show on T2-weighted pelvic MRI?,,13
+QUIZ,bladder.q2,opt_0,Smooth thin-walled bright oval,,4
+QUIZ,bladder.q2,opt_1,Irregular calcified dark ring,,4
+QUIZ,bladder.q2,opt_2,Air-filled crescent,,2
+QUIZ,bladder.q2,exp,"Urine is hyperintense on T2-weighted MRI, outlining the thin dark detrusor wall.",,12
+ORGANS_NAME,trachea,en,Trachea,القصبة الهوائية,1
+ORGANS_TEXT,trachea,sum_en,"Air conduit from the larynx to the carina (about T4–T5), 10–12 cm long.",,13
+ORGANS_TEXT,trachea,xr_en,Midline air-filled lucency; its position is a quick check for mass effect.,,12
+ORGANS_TEXT,trachea,ct_en,"Shows stenosis, tumors and tracheomalacia (expiratory scans).",,7
+ORGANS_TEXT,trachea,mr_en,Limited role; used for mediastinal mass extension.,,7
+ORGANS_TEXT,trachea,us_en,Limited by air; point-of-care use for tube confirmation.,,8
+ORGANS_TEXT,trachea,cn_en,Tension pneumothorax pushes the trachea away from the affected side.,,10
+QUIZ,trachea.q,text,Tracheal deviation AWAY from the affected side suggests:,,8
+QUIZ,trachea.q,opt_0,Tension pneumothorax,,2
+QUIZ,trachea.q,opt_1,Lobar collapse,,2
+QUIZ,trachea.q,opt_2,Pneumonectomy,,1
+QUIZ,trachea.q,exp,A tension pneumothorax pushes the trachea and mediastinum away from the affected side. Deviation toward the side suggests collapse or a pneumonectomy.,,22
+QUIZ,trachea.q2,text,"On a well-centered PA chest X-ray, the trachea should sit:",,10
+QUIZ,trachea.q2,opt_0,Midline over the spinous processes,,5
+QUIZ,trachea.q2,opt_1,Displaced into the left apex,,5
+QUIZ,trachea.q2,opt_2,Anterior to the sternum,,4
+QUIZ,trachea.q2,exp,Tracheal deviation suggests mass effect (pushing away) or volume loss/atelectasis (pulling toward).,,12
+ORGANS_NAME,aorta,en,Aorta,الأورطى,1
+ORGANS_TEXT,aorta,sum_en,Largest artery; the abdominal part runs left of midline and bifurcates near L4.,,13
+ORGANS_TEXT,aorta,xr_en,Aortic knob is seen on PA chest; wall calcification can outline an aneurysm.,,13
+ORGANS_TEXT,aorta,ct_en,CT angiography is first-line for dissection and rupture.,,8
+ORGANS_TEXT,aorta,mr_en,MRA is a radiation-free option for follow-up.,,7
+ORGANS_TEXT,aorta,us_en,First-line screening for abdominal aortic aneurysm.,,6
+ORGANS_TEXT,aorta,cn_en,An abdominal aortic aneurysm is defined as a diameter of 3 cm or more.,,14
+QUIZ,aorta.q,text,Diameter threshold defining an abdominal aortic aneurysm?,,7
+QUIZ,aorta.q,opt_0,3 cm or more,,4
+QUIZ,aorta.q,opt_1,1 cm or more,,4
+QUIZ,aorta.q,opt_2,6 cm or more,,4
+QUIZ,aorta.q,exp,An infrarenal aortic diameter of 3 cm or more defines an aneurysm. Normal aorta measures less than this.,,18
+QUIZ,aorta.q2,text,What abdominal aortic diameter defines an abdominal aortic aneurysm (AAA)?,,10
+QUIZ,aorta.q2,opt_0,≥ 3.0 cm,,3
+QUIZ,aorta.q2,opt_1,≥ 1.5 cm,,3
+QUIZ,aorta.q2,opt_2,≥ 6.0 cm,,3
+QUIZ,aorta.q2,exp,A focal dilation ≥3.0 cm (or >50% normal diameter) meets criteria for an AAA.,,14
+ORGANS_NAME,adrenal,en,Adrenal Glands,الغدة الكظرية,2
+ORGANS_TEXT,adrenal,sum_en,Paired endocrine glands on the upper poles of the kidneys (cortex and medulla).,,13
+ORGANS_TEXT,adrenal,xr_en,Not visible on plain films unless calcified.,,7
+ORGANS_TEXT,adrenal,ct_en,Unenhanced attenuation of 10 HU or less indicates a lipid-rich benign adenoma.,,12
+ORGANS_TEXT,adrenal,mr_en,Chemical-shift imaging shows signal drop in lipid-rich adenomas.,,8
+ORGANS_TEXT,adrenal,us_en,Poorly seen in adults; visible in neonates.,,7
+ORGANS_TEXT,adrenal,cn_en,Incidental adrenal nodules are common; unenhanced CT HU helps characterize them.,,11
+QUIZ,adrenal.q,text,Unenhanced CT attenuation suggesting a benign lipid-rich adrenal adenoma?,,9
+QUIZ,adrenal.q,opt_0,10 HU or less,,4
+QUIZ,adrenal.q,opt_1,More than 50 HU,,4
+QUIZ,adrenal.q,opt_2,More than 100 HU,,4
+QUIZ,adrenal.q,exp,"Lipid-rich adenomas have low unenhanced attenuation, 10 HU or less. Higher values need further characterization, such as washout imaging.",,19
+QUIZ,adrenal.q2,text,Which non-contrast CT attenuation strongly favors a benign lipid-rich adrenal adenoma?,,11
+QUIZ,adrenal.q2,opt_0,≤ 10 HU,,3
+QUIZ,adrenal.q2,opt_1,> 40 HU,,3
+QUIZ,adrenal.q2,opt_2,> 100 HU,,3
+QUIZ,adrenal.q2,exp,Intracellular lipid lowers CT attenuation to 10 HU or less on non-contrast scans.,,13
+ORGANS_NAME,appendix,en,Appendix,الزائدة الدودية,1
+ORGANS_TEXT,appendix,sum_en,Blind-ended tube arising from the caecum in the right iliac fossa.,,11
+ORGANS_TEXT,appendix,xr_en,Normally not seen; an appendicolith is occasionally visible.,,8
+ORGANS_TEXT,appendix,ct_en,First-line in adults: dilated (over 6 mm) appendix with wall thickening and fat stranding.,,14
+ORGANS_TEXT,appendix,mr_en,Alternative in pregnancy when ultrasound is non-diagnostic.,,7
+ORGANS_TEXT,appendix,us_en,Graded compression: non-compressible blind-ended tube over 6 mm.,,8
+ORGANS_TEXT,appendix,cn_en,Ultrasound is first-line for suspected appendicitis in children and pregnancy.,,10
+QUIZ,appendix.q,text,Preferred first imaging for suspected appendicitis in a child?,,9
+QUIZ,appendix.q,opt_0,Graded-compression ultrasound,,2
+QUIZ,appendix.q,opt_1,Barium enema,,2
+QUIZ,appendix.q,opt_2,Plain abdominal X-ray,,3
+QUIZ,appendix.q,exp,Graded-compression ultrasound avoids radiation and is first-line in children. CT is used when ultrasound is inconclusive.,,16
+QUIZ,appendix.q2,text,What appendiceal outer diameter on ultrasound or CT supports acute appendicitis?,,11
+QUIZ,appendix.q2,opt_0,> 6 mm (non-compressible),,4
+QUIZ,appendix.q2,opt_1,< 3 mm,,3
+QUIZ,appendix.q2,opt_2,> 25 mm,,3
+QUIZ,appendix.q2,exp,A non-compressible blind-ending tubular structure >6 mm with periappendiceal inflammation suggests appendicitis.,,12
+ORGANS_NAME,skull,en,Skull (Cranium),الجمجمة,2
+ORGANS_TEXT,skull,sum_en,"Bony vault protecting the brain, orbits, and inner ear.",,9
+ORGANS_TEXT,skull,xr_en,"Shows vault fractures, sutures, and sinus air-fluid levels; largely replaced by CT in trauma.",,14
+ORGANS_TEXT,skull,ct_en,"Gold standard for calvarial, skull-base, and facial bone fractures (bone window).",,11
+ORGANS_TEXT,skull,mr_en,Cortical bone appears as signal void; best for marrow lesions and adjacent parenchyma.,,13
+ORGANS_TEXT,skull,us_en,Not useful in adults except limited superficial soft-tissue evaluation.,,9
+ORGANS_TEXT,skull,cn_en,Always inspect skull base windows on head CT after trauma to catch CSF-leak-prone fractures.,,14
+QUIZ,skull.q,text,Best imaging test for suspected skull-base fracture?,,7
+QUIZ,skull.q,opt_0,Non-contrast CT (bone window),,4
+QUIZ,skull.q,opt_1,Plain skull X-ray,,3
+QUIZ,skull.q,opt_2,Ultrasound,,1
+QUIZ,skull.q,opt_3,Contrast-enhanced MRI,,2
+QUIZ,skull.q,exp,CT bone window provides high-resolution multiplanar visualization of thin skull-base bones.,,11
+QUIZ,skull.q2,text,Which CT window is best to detect a subtle linear skull fracture?,,12
+QUIZ,skull.q2,opt_0,Bone window,,2
+QUIZ,skull.q2,opt_1,Lung window,,2
+QUIZ,skull.q2,opt_2,Soft-tissue brain window,,3
+QUIZ,skull.q2,exp,"Bone window (wide WW, high WL) sharply defines cortical interruptions in the calvarium.",,13
+ORGANS_NAME,mandible,en,Mandible (Jaw),الفك السفلي,2
+ORGANS_TEXT,mandible,sum_en,"Only movable skull bone, articulating at the temporomandibular joints (TMJs).",,10
+ORGANS_TEXT,mandible,xr_en,"Panoramic (OPG) shows body, ramus, condyles, and dentition; check for 'ring' fractures.",,12
+ORGANS_TEXT,mandible,ct_en,"Preferred for complex, displaced, or condylar fractures and preoperative planning.",,10
+ORGANS_TEXT,mandible,mr_en,Gold standard for TMJ disc displacement and joint effusion.,,9
+ORGANS_TEXT,mandible,us_en,Limited to superficial masseter/parotid assessment.,,5
+ORGANS_TEXT,mandible,cn_en,"Because the mandible forms a ring with the skull base, look for a second fracture when one is found.",,19
+QUIZ,mandible.q,text,Best modality to evaluate the TMJ articular disc?,,8
+QUIZ,mandible.q,opt_0,MRI,,1
+QUIZ,mandible.q,opt_1,Plain X-ray,,2
+QUIZ,mandible.q,opt_2,Ultrasound,,1
+QUIZ,mandible.q,opt_3,Non-contrast CT,,2
+QUIZ,mandible.q,exp,MRI directly visualizes soft-tissue articular disc position in open and closed mouth views.,,13
+QUIZ,mandible.q2,text,"Which view gives a complete single-film overview of both mandibular bodies, rami, and condyles?",,14
+QUIZ,mandible.q2,opt_0,Panoramic radiograph (OPG),,3
+QUIZ,mandible.q2,opt_1,PA chest X-ray,,3
+QUIZ,mandible.q2,opt_2,Lateral knee X-ray,,3
+QUIZ,mandible.q2,exp,An orthopantomogram displays the entire mandible and dentition on one curved image.,,12
+ORGANS_NAME,cerebellum,en,Cerebellum,المخيخ,1
+ORGANS_TEXT,cerebellum,sum_en,"Posterior fossa structure coordinating balance, posture, and fine motor control.",,10
+ORGANS_TEXT,cerebellum,xr_en,Cannot be visualized on plain skull radiographs.,,7
+ORGANS_TEXT,cerebellum,ct_en,Often degraded by posterior fossa beam-hardening artifact; detects large bleeds or mass effect.,,13
+ORGANS_TEXT,cerebellum,mr_en,"Modality of choice for posterior fossa ischemia, demyelination, and tumors.",,10
+ORGANS_TEXT,cerebellum,us_en,Neonatal mastoid window only.,,4
+ORGANS_TEXT,cerebellum,cn_en,Posterior fossa swelling can compress the 4th ventricle and cause acute obstructive hydrocephalus.,,13
+QUIZ,cerebellum.q,text,Why is MRI preferred over CT for posterior fossa stroke?,,10
+QUIZ,cerebellum.q,opt_0,Avoids beam-hardening artifact,,3
+QUIZ,cerebellum.q,opt_1,Faster acquisition,,2
+QUIZ,cerebellum.q,opt_2,Shows calcium better,,3
+QUIZ,cerebellum.q,opt_3,No contraindications,,2
+QUIZ,cerebellum.q,exp,Dense petrous bone causes beam-hardening streaks on CT that obscure the cerebellum and brainstem.,,14
+QUIZ,cerebellum.q2,text,Why is MRI superior to CT for evaluating posterior fossa (cerebellar/brainstem) lesions?,,12
+QUIZ,cerebellum.q2,opt_0,Avoids dense bone beam-hardening artifacts,,5
+QUIZ,cerebellum.q2,opt_1,Uses higher radiation dose,,4
+QUIZ,cerebellum.q2,opt_2,Cannot show fluid,,3
+QUIZ,cerebellum.q2,exp,The thick petrous temporal bones cause streak artifacts on CT that degrade posterior fossa detail.,,15
+ORGANS_NAME,spinal_cord,en,Spinal Cord,الحبل الشوكي,2
+ORGANS_TEXT,spinal_cord,sum_en,Central neural pathway inside the vertebral canal terminating around L1–L2 (conus medullaris).,,12
+ORGANS_TEXT,spinal_cord,xr_en,Shows only bony canal alignment; cannot see cord parenchyma.,,9
+ORGANS_TEXT,spinal_cord,ct_en,Good for bony canal narrowing or epidural hematoma; limited cord detail.,,11
+ORGANS_TEXT,spinal_cord,mr_en,"Essential for cord compression, edema, syrinx, tumors, and disc herniation.",,10
+ORGANS_TEXT,spinal_cord,us_en,Used in neonates (<6 months) before posterior elements ossify.,,9
+ORGANS_TEXT,spinal_cord,cn_en,Suspected acute cauda equina syndrome requires urgent lumbar MRI.,,9
+QUIZ,spinal_cord.q,text,At what vertebral level does the adult spinal cord typically end?,,11
+QUIZ,spinal_cord.q,opt_0,L1–L2,,1
+QUIZ,spinal_cord.q,opt_1,C7–T1,,1
+QUIZ,spinal_cord.q,opt_2,T10–T11,,1
+QUIZ,spinal_cord.q,opt_3,S1–S2,,1
+QUIZ,spinal_cord.q,exp,In most adults the conus medullaris terminates at the L1–L2 disc level.,,12
+QUIZ,spinal_cord.q2,text,"Which imaging modality directly visualizes spinal cord edema, compression, and disc herniation?",,12
+QUIZ,spinal_cord.q2,opt_0,Spine MRI,,2
+QUIZ,spinal_cord.q2,opt_1,Plain AP X-ray,,3
+QUIZ,spinal_cord.q2,opt_2,Renal ultrasound,,2
+QUIZ,spinal_cord.q2,exp,"MRI offers unmatched soft-tissue contrast for the cord, nerve roots, and CSF spaces.",,13
+ORGANS_NAME,cervical_spine,en,Cervical Spine (C1–C7),الفقرات العنقية,3
+ORGANS_TEXT,cervical_spine,sum_en,Seven cervical vertebrae supporting the head; C1 (atlas) and C2 (axis) enable head rotation.,,14
+ORGANS_TEXT,cervical_spine,xr_en,"AP, lateral, and open-mouth odontoid views assess alignment (3 smooth contour lines) and prevertebral tissue.",,15
+ORGANS_TEXT,cervical_spine,ct_en,First-line in significant neck trauma per Nexus/CCR criteria.,,8
+ORGANS_TEXT,cervical_spine,mr_en,"Evaluates ligaments, discs, nerve roots, and spinal cord injury.",,9
+ORGANS_TEXT,cervical_spine,us_en,Not used for vertebral bone imaging.,,6
+ORGANS_TEXT,cervical_spine,cn_en,Always visualize down to the C7–T1 junction on trauma lateral views.,,11
+QUIZ,cervical_spine.q,text,Which view specifically assesses the odontoid process (dens) of C2?,,10
+QUIZ,cervical_spine.q,opt_0,Open-mouth AP view,,3
+QUIZ,cervical_spine.q,opt_1,Swimmer's view,,2
+QUIZ,cervical_spine.q,opt_2,PA chest,,2
+QUIZ,cervical_spine.q,opt_3,Axial skull,,2
+QUIZ,cervical_spine.q,exp,The open-mouth odontoid view clears the teeth and occiput to display C1–C2 articulation.,,13
+QUIZ,cervical_spine.q2,text,Which cervical spine X-ray view specifically visualizes the odontoid process (dens) of C2?,,13
+QUIZ,cervical_spine.q2,opt_0,Open-mouth AP (odontoid) view,,4
+QUIZ,cervical_spine.q2,opt_1,Lateral lumbar view,,3
+QUIZ,cervical_spine.q2,opt_2,PA hand view,,3
+QUIZ,cervical_spine.q2,exp,The open-mouth view projects C1 and C2 between the teeth to rule out dens fractures.,,15
+ORGANS_NAME,thoracic_spine,en,Thoracic Spine (T1–T12),الفقرات الصدرية,3
+ORGANS_TEXT,thoracic_spine,sum_en,Twelve rib-bearing vertebrae forming the rigid posterior wall of the thoracic cage.,,12
+ORGANS_TEXT,thoracic_spine,xr_en,"AP and lateral views detect compression fractures, scoliosis, and paraspinal widening.",,11
+ORGANS_TEXT,thoracic_spine,ct_en,"Detailed assessment of burst fractures, posterior wall retropulsion, and osteolytic lesions.",,11
+ORGANS_TEXT,thoracic_spine,mr_en,Identifies bone-marrow edema (acute vs chronic compression fracture) and epidural disease.,,11
+ORGANS_TEXT,thoracic_spine,us_en,Not used for routine thoracic spine assessment.,,7
+ORGANS_TEXT,thoracic_spine,cn_en,Loss of vertebral height >20% anteriorly suggests a wedge compression fracture.,,11
+QUIZ,thoracic_spine.q,text,Which finding best distinguishes acute from chronic compression fracture?,,9
+QUIZ,thoracic_spine.q,opt_0,Bone-marrow edema on MRI (STIR),,5
+QUIZ,thoracic_spine.q,opt_1,Anterior wedging on X-ray,,4
+QUIZ,thoracic_spine.q,opt_2,Osteophytes,,1
+QUIZ,thoracic_spine.q,opt_3,Scoliosis,,1
+QUIZ,thoracic_spine.q,exp,Acute fractures show bright marrow edema on fluid-sensitive MRI sequences like STIR.,,12
+QUIZ,thoracic_spine.q2,text,Why are the upper thoracic vertebrae often obscured on a standard lateral chest/T-spine view?,,14
+QUIZ,thoracic_spine.q2,opt_0,Superimposed shoulders,,2
+QUIZ,thoracic_spine.q2,opt_1,Overlying liver,,2
+QUIZ,thoracic_spine.q2,opt_2,Gas in the colon,,4
+QUIZ,thoracic_spine.q2,exp,A swimmer's lateral view lowers one arm and elevates the other to clear the shoulders from C7–T2.,,17
+ORGANS_NAME,lumbar_spine,en,Lumbar Spine (L1–L5),الفقرات القطنية,3
+ORGANS_TEXT,lumbar_spine,sum_en,Five large load-bearing vertebrae; L4–L5 and L5–S1 are the most common sites of disc herniation.,,15
+ORGANS_TEXT,lumbar_spine,xr_en,"AP/lateral/oblique views assess alignment, spondylolisthesis, and pars defects (Scottie dog).",,10
+ORGANS_TEXT,lumbar_spine,ct_en,"Excellent for bony stenosis, facet arthropathy, and complex trauma.",,9
+ORGANS_TEXT,lumbar_spine,mr_en,"Gold standard for disc disease, nerve root impingement, and cauda equina syndrome.",,12
+ORGANS_TEXT,lumbar_spine,us_en,Not used for adult lumbar vertebral diagnosis.,,7
+ORGANS_TEXT,lumbar_spine,cn_en,Check the 'Scottie dog collar' sign on oblique views for spondylolysis (pars interarticularis defect).,,14
+QUIZ,lumbar_spine.q,text,Most common spinal levels for symptomatic disc herniation?,,8
+QUIZ,lumbar_spine.q,opt_0,L4–L5 and L5–S1,,3
+QUIZ,lumbar_spine.q,opt_1,C1–C2,,1
+QUIZ,lumbar_spine.q,opt_2,T4–T5,,1
+QUIZ,lumbar_spine.q,opt_3,T10–T11,,1
+QUIZ,lumbar_spine.q,exp,Maximum mechanical load occurs at the lower lumbar motion segments.,,10
+QUIZ,lumbar_spine.q2,text,"On an oblique lumbar spine X-ray, what structure corresponds to the 'neck' of the Scottie dog?",,16
+QUIZ,lumbar_spine.q2,opt_0,Pars interarticularis,,2
+QUIZ,lumbar_spine.q2,opt_1,Spinous process,,2
+QUIZ,lumbar_spine.q2,opt_2,Coccyx,,1
+QUIZ,lumbar_spine.q2,exp,A defect (collar) in the pars interarticularis indicates spondylolysis.,,9
+ORGANS_NAME,clavicle,en,Clavicle (Collarbone),الترقوة,2
+ORGANS_TEXT,clavicle,sum_en,S-shaped strut connecting the sternum to the acromion; middle third is the most common fracture site.,,16
+ORGANS_TEXT,clavicle,xr_en,"AP and 15°–30° cephalad tilt views evaluate displacement, shortening, and AC joint alignment.",,13
+ORGANS_TEXT,clavicle,ct_en,Reserved for medial sternoclavicular joint dislocations (close to great vessels).,,10
+ORGANS_TEXT,clavicle,mr_en,Rarely needed unless evaluating adjacent brachial plexus or soft-tissue injury.,,10
+ORGANS_TEXT,clavicle,us_en,Useful at bedside for rapid pediatric fracture screening without radiation.,,10
+ORGANS_TEXT,clavicle,cn_en,Posterior sternoclavicular dislocation is an emergency due to mediastinal vessel/airway risk.,,11
+QUIZ,clavicle.q,text,Which portion of the clavicle fractures most commonly?,,8
+QUIZ,clavicle.q,opt_0,Middle third,,2
+QUIZ,clavicle.q,opt_1,Medial third,,2
+QUIZ,clavicle.q,opt_2,Lateral tip,,2
+QUIZ,clavicle.q,opt_3,Sternoclavicular end,,2
+QUIZ,clavicle.q,exp,Roughly 75–80% of clavicle fractures occur at the middle third transition zone.,,12
+QUIZ,clavicle.q2,text,Which third of the clavicle is most frequently fractured?,,9
+QUIZ,clavicle.q2,opt_0,Middle third,,2
+QUIZ,clavicle.q2,opt_1,Lateral 1 cm only,,4
+QUIZ,clavicle.q2,opt_2,Medial articular cartilage,,3
+QUIZ,clavicle.q2,exp,"Roughly 70–80% of clavicle fractures occur in the midshaft, the thinnest transitional zone.",,13
+ORGANS_NAME,scapula,en,Scapula (Shoulder Blade),لوح الكتف,3
+ORGANS_TEXT,scapula,sum_en,Flat triangular bone providing the glenoid fossa for the glenohumeral joint and rotator cuff attachment.,,15
+ORGANS_TEXT,scapula,xr_en,Scapular Y-view confirms anterior vs posterior shoulder dislocation.,,8
+ORGANS_TEXT,scapula,ct_en,Best for glenoid rim fractures (bony Bankart) and complex body fractures.,,11
+ORGANS_TEXT,scapula,mr_en,"Evaluates rotator cuff tendons, glenoid labrum, and Hill-Sachs marrow edema.",,10
+ORGANS_TEXT,scapula,us_en,Good dynamic tool for rotator cuff tears and impingement.,,9
+ORGANS_TEXT,scapula,cn_en,A scapular fracture implies high-energy trauma — always inspect ribs and lungs closely.,,13
+QUIZ,scapula.q,text,Which plain X-ray view best confirms anterior vs posterior shoulder dislocation?,,11
+QUIZ,scapula.q,opt_0,Scapular Y-view,,2
+QUIZ,scapula.q,opt_1,AP clavicle,,2
+QUIZ,scapula.q,opt_2,PA chest,,2
+QUIZ,scapula.q,opt_3,Axial elbow,,2
+QUIZ,scapula.q,exp,"The Y-view aligns the glenoid at the intersection of the Y legs, showing humeral head offset.",,16
+QUIZ,scapula.q2,text,Which projection aligns the scapular body in a true 'Y' shape to check shoulder dislocation?,,15
+QUIZ,scapula.q2,opt_0,Scapular Y lateral view,,4
+QUIZ,scapula.q2,opt_1,AP pelvis view,,3
+QUIZ,scapula.q2,opt_2,PA wrist view,,3
+QUIZ,scapula.q2,exp,The humeral head should sit directly over the junction of the Y (the glenoid fossa).,,15
+ORGANS_NAME,ribs_sternum,en,Ribs & Sternum,الأضلاع وعظمة القص,3
+ORGANS_TEXT,ribs_sternum,sum_en,"Protective bony cage around the heart, lungs, and upper abdominal organs.",,11
+ORGANS_TEXT,ribs_sternum,xr_en,CXR screens for pneumothorax/hemothorax; oblique rib series are low sensitivity for nondisplaced fractures.,,13
+ORGANS_TEXT,ribs_sternum,ct_en,"Superior for sternal fractures, flail chest, costal cartilage, and underlying contusion.",,11
+ORGANS_TEXT,ribs_sternum,mr_en,Rarely needed except for occult stress fractures or marrow pathology.,,10
+ORGANS_TEXT,ribs_sternum,us_en,Sensitive for localized anterior rib cortical steps and pleural effusion.,,10
+ORGANS_TEXT,ribs_sternum,cn_en,Lower rib fractures (9–12) should prompt evaluation of the liver (right) or spleen (left).,,14
+QUIZ,ribs_sternum.q,text,Lower left rib fractures raise highest concern for injury to which organ?,,12
+QUIZ,ribs_sternum.q,opt_0,Spleen,,1
+QUIZ,ribs_sternum.q,opt_1,Gallbladder,,1
+QUIZ,ribs_sternum.q,opt_2,Appendix,,1
+QUIZ,ribs_sternum.q,opt_3,Urinary bladder,,2
+QUIZ,ribs_sternum.q,exp,The spleen lies immediately deep to left ribs 9–11.,,9
+QUIZ,ribs_sternum.q2,text,Which view best demonstrates the sternum free of direct spine superimposition?,,11
+QUIZ,ribs_sternum.q2,opt_0,RAO oblique sternum (or lateral),,5
+QUIZ,ribs_sternum.q2,opt_1,AP abdomen,,2
+QUIZ,ribs_sternum.q2,opt_2,Waters sinus view,,3
+QUIZ,ribs_sternum.q2,exp,A slight RAO rotation projects the sternum over the homogeneous heart shadow.,,12
+ORGANS_NAME,humerus,en,Humerus,عظمة العضد,1
+ORGANS_TEXT,humerus,sum_en,Long bone of the upper arm; radial nerve runs in the spiral groove along the midshaft.,,16
+ORGANS_TEXT,humerus,xr_en,AP and lateral views including both shoulder and elbow joints.,,10
+ORGANS_TEXT,humerus,ct_en,Useful for comminuted proximal/distal intra-articular fractures.,,6
+ORGANS_TEXT,humerus,mr_en,"Evaluates occult fractures, bone lesions, and rotator cuff/labral pathology.",,9
+ORGANS_TEXT,humerus,us_en,Can assess radial nerve continuity near the midshaft.,,8
+ORGANS_TEXT,humerus,cn_en,Always test wrist extension (radial nerve) in midshaft humeral fractures.,,10
+QUIZ,humerus.q,text,Which nerve is most at risk in a midshaft humerus fracture?,,11
+QUIZ,humerus.q,opt_0,Radial nerve,,2
+QUIZ,humerus.q,opt_1,Ulnar nerve,,2
+QUIZ,humerus.q,opt_2,Median nerve,,2
+QUIZ,humerus.q,opt_3,Sciatic nerve,,2
+QUIZ,humerus.q,exp,The radial nerve courses directly along the posterior humeral spiral groove.,,11
+QUIZ,humerus.q2,text,Which nerve is at greatest risk with a midshaft humeral fracture?,,11
+QUIZ,humerus.q2,opt_0,Radial nerve,,2
+QUIZ,humerus.q2,opt_1,Median nerve,,2
+QUIZ,humerus.q2,opt_2,Femoral nerve,,2
+QUIZ,humerus.q2,exp,The radial nerve travels directly in the spiral groove along the posterior humeral midshaft.,,14
+ORGANS_NAME,forearm,en,Radius & Ulna (Forearm),الكعبرة والزند,4
+ORGANS_TEXT,forearm,sum_en,Paired forearm bones enabling pronation and supination; distal radius (Colles') is a classic FOOSH fracture.,,15
+ORGANS_TEXT,forearm,xr_en,AP and lateral views including wrist and elbow to catch Monteggia/Galeazzi fracture-dislocations.,,12
+ORGANS_TEXT,forearm,ct_en,Maps intra-articular distal radius steps for operative planning.,,8
+ORGANS_TEXT,forearm,mr_en,"Evaluates TFCC tears, occult scaphoid/radius fractures, and tendons.",,8
+ORGANS_TEXT,forearm,us_en,Useful for superficial flexor/extensor tendon tears.,,6
+ORGANS_TEXT,forearm,cn_en,Rule of twos: always image two views and include the two adjacent joints.,,13
+QUIZ,forearm.q,text,What is a Monteggia injury?,,5
+QUIZ,forearm.q,opt_0,Proximal ulna fracture + radial head dislocation,,7
+QUIZ,forearm.q,opt_1,Distal radius fracture + DRUJ dislocation,,6
+QUIZ,forearm.q,opt_2,Scaphoid waist fracture,,3
+QUIZ,forearm.q,opt_3,Clavicle midshaft fracture,,3
+QUIZ,forearm.q,exp,Monteggia pairs proximal ulnar shaft fracture with radial head dislocation (Galeazzi is distal radius + DRUJ).,,16
+QUIZ,forearm.q2,text,Which projection is essential to detect subtle radial head dislocation with an ulnar shaft fracture (Monteggia)?,,16
+QUIZ,forearm.q2,opt_0,True lateral elbow X-ray,,4
+QUIZ,forearm.q2,opt_1,AP foot X-ray,,3
+QUIZ,forearm.q2,opt_2,Axial skull CT,,3
+QUIZ,forearm.q2,exp,The radiocapitellar line on a true lateral view must bisect the capitellum in all flexion angles.,,16
+ORGANS_NAME,hand_bones,en,Hand & Wrist Bones,عظام اليد والرسغ,4
+ORGANS_TEXT,hand_bones,sum_en,"Carpals (8), metacarpals (5), and phalanges (14) per hand.",,9
+ORGANS_TEXT,hand_bones,xr_en,"PA, oblique, and lateral views; add scaphoid (ulnar deviation) view for snuffbox tenderness.",,13
+ORGANS_TEXT,hand_bones,ct_en,"Gold standard for carpal fractures, nonunion, and complex alignment.",,9
+ORGANS_TEXT,hand_bones,mr_en,Most sensitive for occult scaphoid fracture and AVN of the proximal pole.,,12
+ORGANS_TEXT,hand_bones,us_en,"First-line for tendon ruptures, pulley injuries, and inflammatory synovitis.",,9
+ORGANS_TEXT,hand_bones,cn_en,Treat anatomic snuffbox tenderness as a scaphoid fracture until proven otherwise.,,11
+QUIZ,hand_bones.q,text,Which carpal bone has high risk of avascular necrosis after waist fracture?,,12
+QUIZ,hand_bones.q,opt_0,Scaphoid,,1
+QUIZ,hand_bones.q,opt_1,Pisiform,,1
+QUIZ,hand_bones.q,opt_2,Trapezium,,1
+QUIZ,hand_bones.q,opt_3,Hamate,,1
+QUIZ,hand_bones.q,exp,"Retrograde blood supply enters distally, placing the proximal pole at risk of AVN.",,13
+QUIZ,hand_bones.q2,text,Why is a repeat X-ray or MRI performed 10–14 days after negative initial films for snuffbox tenderness?,,17
+QUIZ,hand_bones.q2,opt_0,Occult scaphoid fracture,,3
+QUIZ,hand_bones.q2,opt_1,Normal ossification center,,3
+QUIZ,hand_bones.q2,opt_2,Radial head fracture,,3
+QUIZ,hand_bones.q2,exp,Scaphoid fractures can be invisible initially; bone resorption or marrow edema on MRI confirms them.,,15
+ORGANS_NAME,pelvis,en,Pelvis (Hip Ring),الحوض,3
+ORGANS_TEXT,pelvis,sum_en,"Closed bony ring formed by innominate bones and sacrum protecting bladder, bowel, and iliac vessels.",,15
+ORGANS_TEXT,pelvis,xr_en,"AP pelvis screens ring integrity, Shenton's line, and hip dislocations in trauma.",,12
+ORGANS_TEXT,pelvis,ct_en,"Essential for acetabular, sacral, and unstable ring fractures plus active pelvic hemorrhage.",,12
+ORGANS_TEXT,pelvis,mr_en,Gold standard for occult hip/sacral insufficiency fractures in elderly patients.,,10
+ORGANS_TEXT,pelvis,us_en,Used in infants for developmental dysplasia of the hip (DDH).,,10
+ORGANS_TEXT,pelvis,cn_en,Interruptions of Shenton's line on AP pelvis suggest femoral neck fracture or hip dislocation.,,14
+QUIZ,pelvis.q,text,Best test for suspected occult femoral neck fracture with normal X-ray?,,11
+QUIZ,pelvis.q,opt_0,MRI pelvis/hip,,2
+QUIZ,pelvis.q,opt_1,Repeat AP X-ray same day,,5
+QUIZ,pelvis.q,opt_2,Ultrasound,,1
+QUIZ,pelvis.q,opt_3,Nuclear bone scan only,,4
+QUIZ,pelvis.q,exp,MRI approaches 100% sensitivity for occult trabecular hip fractures.,,9
+QUIZ,pelvis.q2,text,Which pelvic ring joint should measure <5 mm wide on a normal adult AP pelvis X-ray?,,16
+QUIZ,pelvis.q2,opt_0,Pubic symphysis,,2
+QUIZ,pelvis.q2,opt_1,Hip joint space,,3
+QUIZ,pelvis.q2,opt_2,Obturator foramen,,2
+QUIZ,pelvis.q2,exp,Widening of the pubic symphysis (>5–10 mm) raises concern for open-book pelvic injury.,,13
+ORGANS_NAME,femur,en,Femur (Thigh Bone),عظمة الفخذ,3
+ORGANS_TEXT,femur,sum_en,Longest and strongest bone in the body; femoral head blood supply depends on medial circumflex artery.,,16
+ORGANS_TEXT,femur,xr_en,AP and cross-table lateral hip/femur views assess fracture displacement and Garden stage.,,12
+ORGANS_TEXT,femur,ct_en,Clarifies comminution and intra-articular distal femur fractures.,,7
+ORGANS_TEXT,femur,mr_en,Sensitive for early avascular necrosis (AVN) and occult stress fractures.,,10
+ORGANS_TEXT,femur,us_en,Detects pediatric hip joint effusion.,,5
+ORGANS_TEXT,femur,cn_en,Displaced intracapsular femoral neck fractures carry high AVN risk.,,9
+QUIZ,femur.q,text,Primary arterial supply to the adult femoral head?,,8
+QUIZ,femur.q,opt_0,Medial circumflex femoral artery,,4
+QUIZ,femur.q,opt_1,Internal iliac artery,,3
+QUIZ,femur.q,opt_2,Obturator artery,,2
+QUIZ,femur.q,opt_3,Popliteal artery,,2
+QUIZ,femur.q,exp,The medial femoral circumflex artery supplies most of the weight-bearing femoral head.,,12
+QUIZ,femur.q2,text,Which imaging modality is most sensitive for an occult femoral neck stress fracture when X-rays are normal?,,17
+QUIZ,femur.q2,opt_0,Hip MRI,,2
+QUIZ,femur.q2,opt_1,Plain abdominal X-ray,,3
+QUIZ,femur.q2,opt_2,Chest CT,,2
+QUIZ,femur.q2,exp,MRI detects bone marrow edema and fracture lines long before plain film changes appear.,,14
+ORGANS_NAME,knee_leg,en,"Patella, Tibia & Fibula",الرضفة والقصبة والشظية,4
+ORGANS_TEXT,knee_leg,sum_en,"Weight-bearing tibia, lateral fibula, and sesamoid patella forming the knee and ankle joints.",,13
+ORGANS_TEXT,knee_leg,xr_en,"AP, lateral, and sunrise/tunnel views; check lateral knee for lipohemarthrosis (fat-fluid level).",,12
+ORGANS_TEXT,knee_leg,ct_en,Essential for tibial plateau depression and pilon fractures.,,8
+ORGANS_TEXT,knee_leg,mr_en,"Gold standard for menisci, ACL/PCL, MCL/LCL, and cartilage injuries.",,9
+ORGANS_TEXT,knee_leg,us_en,Dynamic assessment of patellar/quadriceps tendon tears and Baker's cysts.,,9
+ORGANS_TEXT,knee_leg,cn_en,A fat-fluid level (lipohemarthrosis) on horizontal-beam lateral knee strongly predicts an intra-articular fracture.,,13
+QUIZ,knee_leg.q,text,What does a fat-fluid level (lipohemarthrosis) on lateral knee X-ray indicate?,,11
+QUIZ,knee_leg.q,opt_0,Intra-articular fracture,,2
+QUIZ,knee_leg.q,opt_1,Meniscal tear only,,3
+QUIZ,knee_leg.q,opt_2,Baker's cyst,,2
+QUIZ,knee_leg.q,opt_3,Patellar tendinitis,,2
+QUIZ,knee_leg.q,exp,Marrow fat escaping into the joint space indicates an intra-articular fracture (commonly tibial plateau).,,14
+QUIZ,knee_leg.q2,text,A fat-fluid level (lipohemarthrosis) on a cross-table lateral knee X-ray strongly suggests:,,12
+QUIZ,knee_leg.q2,opt_0,Intra-articular fracture,,2
+QUIZ,knee_leg.q2,opt_1,Simple quadriceps strain,,3
+QUIZ,knee_leg.q2,opt_2,Normal joint effusion,,3
+QUIZ,knee_leg.q2,exp,Marrow fat escaping into the joint space creates a sharp horizontal fat-over-blood layer.,,13
+ORGANS_NAME,deltoid,en,Deltoid Muscle,العضلة الدالية,2
+ORGANS_TEXT,deltoid,sum_en,"Primary shoulder abductor (15°–90°), innervated by the axillary nerve (C5–C6).",,10
+ORGANS_TEXT,deltoid,xr_en,Indirect contour only; detects calcific tendinitis or soft-tissue swelling.,,9
+ORGANS_TEXT,deltoid,ct_en,"Shows muscle bulk, fatty atrophy, or intramuscular hematoma.",,8
+ORGANS_TEXT,deltoid,mr_en,Best for denervation edema (axillary nerve injury) and muscle strain.,,10
+ORGANS_TEXT,deltoid,us_en,Assesses superficial fibers and subdeltoid bursitis.,,6
+ORGANS_TEXT,deltoid,cn_en,Loss of lateral shoulder contour ('squared-off shoulder') suggests anterior dislocation or axillary nerve palsy.,,14
+QUIZ,deltoid.q,text,Which nerve innervates the deltoid muscle?,,6
+QUIZ,deltoid.q,opt_0,Axillary nerve,,2
+QUIZ,deltoid.q,opt_1,Radial nerve,,2
+QUIZ,deltoid.q,opt_2,Median nerve,,2
+QUIZ,deltoid.q,opt_3,Ulnar nerve,,2
+QUIZ,deltoid.q,exp,The axillary nerve (C5–C6) travels around the surgical neck of the humerus to supply the deltoid.,,16
+QUIZ,deltoid.q2,text,Which nerve supplies motor innervation to the deltoid muscle?,,9
+QUIZ,deltoid.q2,opt_0,Axillary nerve,,2
+QUIZ,deltoid.q2,opt_1,Ulnar nerve,,2
+QUIZ,deltoid.q2,opt_2,Sciatic nerve,,2
+QUIZ,deltoid.q2,exp,The axillary nerve wraps around the surgical neck of the humerus and innervates the deltoid.,,15
+ORGANS_NAME,rotator_cuff,en,Rotator Cuff,الكفة المدورة,2
+ORGANS_TEXT,rotator_cuff,sum_en,"Four stabilizing muscles (SITS: supraspinatus, infraspinatus, teres minor, subscapularis).",,9
+ORGANS_TEXT,rotator_cuff,xr_en,Narrowed acromiohumeral interval (<7 mm) suggests massive chronic tear.,,9
+ORGANS_TEXT,rotator_cuff,ct_en,Evaluates muscle fatty infiltration (Goutallier grade) and bone anchor quality.,,10
+ORGANS_TEXT,rotator_cuff,mr_en,"Gold standard for partial vs full-thickness tears, tendon retraction, and atrophy.",,11
+ORGANS_TEXT,rotator_cuff,us_en,"Highly accurate, dynamic bedside test for full-thickness supraspinatus tears.",,9
+ORGANS_TEXT,rotator_cuff,cn_en,Supraspinatus is the most commonly torn rotator cuff tendon.,,9
+QUIZ,rotator_cuff.q,text,Which rotator cuff tendon is most frequently torn?,,8
+QUIZ,rotator_cuff.q,opt_0,Supraspinatus,,1
+QUIZ,rotator_cuff.q,opt_1,Teres minor,,2
+QUIZ,rotator_cuff.q,opt_2,Subscapularis,,1
+QUIZ,rotator_cuff.q,opt_3,Infraspinatus,,1
+QUIZ,rotator_cuff.q,exp,The supraspinatus passes beneath the acromion and is prone to impingement and degeneration.,,13
+QUIZ,rotator_cuff.q2,text,Which imaging modality best evaluates full-thickness vs partial-thickness rotator cuff tears?,,11
+QUIZ,rotator_cuff.q2,opt_0,Shoulder MRI (or ultrasound),,4
+QUIZ,rotator_cuff.q2,opt_1,Plain AP clavicle X-ray,,4
+QUIZ,rotator_cuff.q2,opt_2,Bone scan,,2
+QUIZ,rotator_cuff.q2,exp,"Both MRI and high-resolution ultrasound directly visualize tendon fibers, retraction, and atrophy.",,12
+ORGANS_NAME,pectorals,en,Chest Muscles (Pectoralis),عضلات الصدر,3
+ORGANS_TEXT,pectorals,sum_en,Anterior chest wall muscles powering humeral adduction and internal rotation.,,10
+ORGANS_TEXT,pectorals,xr_en,Contributes to anterior axillary fold shadows on chest X-ray.,,9
+ORGANS_TEXT,pectorals,ct_en,Clear symmetric assessment; detects chest wall masses or asymmetry.,,9
+ORGANS_TEXT,pectorals,mr_en,Gold standard for pectoralis major tendon rupture at the humeral insertion.,,11
+ORGANS_TEXT,pectorals,us_en,Useful for acute myotendinous tears and hematoma.,,7
+ORGANS_TEXT,pectorals,cn_en,Absent unilateral pectoral shadow on CXR can mimic hyperlucent lung (e.g. mastectomy or Poland syndrome).,,15
+QUIZ,pectorals.q,text,Best imaging modality to confirm a pectoralis major tendon avulsion?,,10
+QUIZ,pectorals.q,opt_0,MRI,,1
+QUIZ,pectorals.q,opt_1,Plain chest X-ray,,3
+QUIZ,pectorals.q,opt_2,Ultrasound only,,2
+QUIZ,pectorals.q,opt_3,Bone scan,,2
+QUIZ,pectorals.q,exp,MRI clearly depicts tendon retraction and the humeral footprint.,,9
+QUIZ,pectorals.q2,text,"On a standard chest X-ray, absence of the unilateral pectoral muscle shadow causes:",,13
+QUIZ,pectorals.q2,opt_0,Hyperlucent hemithorax (Poland syndrome mimic),,5
+QUIZ,pectorals.q2,opt_1,Complete white-out lung,,3
+QUIZ,pectorals.q2,opt_2,Widened mediastinum,,2
+QUIZ,pectorals.q2,exp,"Less overlying soft tissue makes the affected side appear darker, mimicking hyperinflation or pneumothorax.",,14
+ORGANS_NAME,trapezius,en,Trapezius,العضلة شبه المنحرفة,1
+ORGANS_TEXT,trapezius,sum_en,Superficial upper-back muscle elevating and rotating the scapula; innervated by CN XI.,,12
+ORGANS_TEXT,trapezius,xr_en,Not specifically resolved on plain radiography.,,6
+ORGANS_TEXT,trapezius,ct_en,Shows asymmetry or atrophy in spinal accessory nerve injury.,,9
+ORGANS_TEXT,trapezius,mr_en,"Evaluates denervation edema, strain, and soft-tissue tumors.",,7
+ORGANS_TEXT,trapezius,us_en,Guides trigger-point or diagnostic injections.,,5
+ORGANS_TEXT,trapezius,cn_en,Posterior triangle neck surgery puts the spinal accessory nerve (CN XI) at risk.,,13
+QUIZ,trapezius.q,text,Which cranial nerve supplies the trapezius muscle?,,7
+QUIZ,trapezius.q,opt_0,Accessory nerve (CN XI),,4
+QUIZ,trapezius.q,opt_1,Vagus nerve (CN X),,4
+QUIZ,trapezius.q,opt_2,Facial nerve (CN VII),,4
+QUIZ,trapezius.q,opt_3,Hypoglossal nerve (CN XII),,4
+QUIZ,trapezius.q,exp,CN XI provides motor innervation to both the sternocleidomastoid and trapezius.,,11
+QUIZ,trapezius.q2,text,Which cranial nerve provides motor innervation to the trapezius?,,9
+QUIZ,trapezius.q2,opt_0,Spinal accessory nerve (CN XI),,5
+QUIZ,trapezius.q2,opt_1,Optic nerve (CN II),,4
+QUIZ,trapezius.q2,opt_2,Trigeminal nerve (CN V),,4
+QUIZ,trapezius.q2,exp,CN XI travels superficially in the posterior triangle of the neck to supply trapezius and SCM.,,16
+ORGANS_NAME,upper_arm_muscles,en,Upper Arm Muscles,عضلات العضد,3
+ORGANS_TEXT,upper_arm_muscles,sum_en,Anterior flexors (biceps/brachialis) and posterior extensor (triceps).,,7
+ORGANS_TEXT,upper_arm_muscles,xr_en,Soft-tissue outline only; detects distal triceps avulsion flake ('fleck' sign).,,10
+ORGANS_TEXT,upper_arm_muscles,ct_en,"Shows deep abscesses, calcifications (myositis ossificans), or compartment hematoma.",,9
+ORGANS_TEXT,upper_arm_muscles,mr_en,Best for distal biceps tendon tear (FABS view) and muscle strain.,,11
+ORGANS_TEXT,upper_arm_muscles,us_en,Rapid dynamic assessment of long head biceps tendon in the bicipital groove.,,12
+ORGANS_TEXT,upper_arm_muscles,cn_en,Bicipital groove emptiness on ultrasound suggests long head biceps tendon rupture or dislocation.,,13
+QUIZ,upper_arm_muscles.q,text,Preferred MRI view to assess distal biceps tendon tears?,,9
+QUIZ,upper_arm_muscles.q,opt_0,FABS view,,2
+QUIZ,upper_arm_muscles.q,opt_1,Scapular Y-view,,2
+QUIZ,upper_arm_muscles.q,opt_2,Sunset view,,2
+QUIZ,upper_arm_muscles.q,opt_3,Mortise view,,2
+QUIZ,upper_arm_muscles.q,exp,Flexed Abducted Supinated (FABS) positioning displays the entire distal biceps tendon on a single plane.,,15
+QUIZ,upper_arm_muscles.q2,text,Which imaging plane best demonstrates distal biceps tendon retraction on elbow MRI?,,12
+QUIZ,upper_arm_muscles.q2,opt_0,Axial and sagittal planes,,4
+QUIZ,upper_arm_muscles.q2,opt_1,Coronal brain plane,,3
+QUIZ,upper_arm_muscles.q2,opt_2,PA chest plane,,3
+QUIZ,upper_arm_muscles.q2,exp,Sagittal and axial T2/STIR images show the torn tendon stump and surrounding fluid.,,13
+ORGANS_NAME,forearm_muscles,en,Forearm Muscles,عضلات الساعد,2
+ORGANS_TEXT,forearm_muscles,sum_en,Anterior flexor-pronator and posterior extensor-supinator compartments.,,6
+ORGANS_TEXT,forearm_muscles,xr_en,"Screens for foreign bodies, gas in tissues, and adjacent fractures.",,10
+ORGANS_TEXT,forearm_muscles,ct_en,Maps deep abscesses or compartment hematomas.,,6
+ORGANS_TEXT,forearm_muscles,mr_en,"Evaluates epicondylitis, myositis, tendonitis, and nerve entrapment.",,7
+ORGANS_TEXT,forearm_muscles,us_en,First-line for lateral epicondylitis (tennis elbow) and tendon tears.,,9
+ORGANS_TEXT,forearm_muscles,cn_en,Tense painful forearm after supracondylar fracture requires urgent evaluation for compartment syndrome.,,12
+QUIZ,forearm_muscles.q,text,Common extensor origin tendinopathy at the lateral epicondyle is known as?,,11
+QUIZ,forearm_muscles.q,opt_0,Tennis elbow,,2
+QUIZ,forearm_muscles.q,opt_1,Golfer's elbow,,2
+QUIZ,forearm_muscles.q,opt_2,De Quervain's,,2
+QUIZ,forearm_muscles.q,opt_3,Trigger finger,,2
+QUIZ,forearm_muscles.q,exp,Lateral epicondylitis (tennis elbow) primarily involves the extensor carpi radialis brevis.,,11
+QUIZ,forearm_muscles.q2,text,Dynamic ultrasound of the forearm is especially useful for evaluating:,,10
+QUIZ,forearm_muscles.q2,opt_0,Tendon gliding and partial tears,,5
+QUIZ,forearm_muscles.q2,opt_1,Skull fractures,,2
+QUIZ,forearm_muscles.q2,opt_2,Pulmonary emboli,,2
+QUIZ,forearm_muscles.q2,exp,Real-time probe observation confirms tendon continuity during active finger flexion/extension.,,10
+ORGANS_NAME,abdominal_muscles,en,Abdominal Wall Muscles,عضلات جدار البطن,3
+ORGANS_TEXT,abdominal_muscles,sum_en,"Rectus abdominis, external/internal obliques, and transversus abdominis.",,7
+ORGANS_TEXT,abdominal_muscles,xr_en,Does not resolve individual abdominal wall layers.,,7
+ORGANS_TEXT,abdominal_muscles,ct_en,"Gold standard for abdominal wall hernias, rectus sheath hematoma, and dehiscence.",,11
+ORGANS_TEXT,abdominal_muscles,mr_en,Used for athletic pubalgia (sports hernia) and soft-tissue tumors.,,9
+ORGANS_TEXT,abdominal_muscles,us_en,"Excellent dynamic test with Valsalva for inguinal, umbilical, and ventral hernias.",,11
+ORGANS_TEXT,abdominal_muscles,cn_en,Rectus sheath hematomas below the arcuate line can cross midline and expand into the pelvis.,,15
+QUIZ,abdominal_muscles.q,text,Why is ultrasound with Valsalva helpful for abdominal wall hernias?,,10
+QUIZ,abdominal_muscles.q,opt_0,Shows dynamic protrusion,,3
+QUIZ,abdominal_muscles.q,opt_1,Visualizes bone detail,,3
+QUIZ,abdominal_muscles.q,opt_2,Replaces CT for perforation,,4
+QUIZ,abdominal_muscles.q,opt_3,No operator skill needed,,4
+QUIZ,abdominal_muscles.q,exp,Increasing intra-abdominal pressure during Valsalva makes reducible hernias clearly visible.,,10
+QUIZ,abdominal_muscles.q2,text,Which imaging feature helps differentiate an abdominal wall hernia from an intra-abdominal mass on CT?,,15
+QUIZ,abdominal_muscles.q2,opt_0,Defect in the fascial/muscular layer with protruding contents,,8
+QUIZ,abdominal_muscles.q2,opt_1,Calcified renal stone,,3
+QUIZ,abdominal_muscles.q2,opt_2,Dilated bile ducts,,3
+QUIZ,abdominal_muscles.q2,exp,Cross-sectional CT directly traces the fascial defect and sac contents.,,10
+ORGANS_NAME,diaphragm,en,Diaphragm,الحجاب الحاجز,1
+ORGANS_TEXT,diaphragm,sum_en,Primary muscle of respiration separating thorax and abdomen; innervated by C3–C5 (phrenic).,,12
+ORGANS_TEXT,diaphragm,xr_en,Right hemidiaphragm sits ~1–2 cm higher than left; check under it for free air (pneumoperitoneum).,,15
+ORGANS_TEXT,diaphragm,ct_en,Sensitive for traumatic diaphragmatic rupture (collar sign) and hiatus hernia.,,10
+ORGANS_TEXT,diaphragm,mr_en,Dynamic cine imaging evaluates paradoxical motion.,,6
+ORGANS_TEXT,diaphragm,us_en,Bedside thickening fraction & excursion predict ventilator weaning success.,,9
+ORGANS_TEXT,diaphragm,cn_en,Free air beneath the right hemidiaphragm on upright CXR indicates perforated viscus until excluded.,,14
+QUIZ,diaphragm.q,text,Which nerve roots form the phrenic nerve supplying the diaphragm?,,10
+QUIZ,diaphragm.q,opt_0,"C3, C4, C5",,3
+QUIZ,diaphragm.q,opt_1,T1–T3,,1
+QUIZ,diaphragm.q,opt_2,C7–C8,,1
+QUIZ,diaphragm.q,opt_3,L1–L2,,1
+QUIZ,diaphragm.q,exp,"'C3, 4, 5 keeps the diaphragm alive.'",,7
+QUIZ,diaphragm.q2,text,"On a normal erect PA chest X-ray, the right hemidiaphragm is usually:",,12
+QUIZ,diaphragm.q2,opt_0,Slightly higher than the left,,5
+QUIZ,diaphragm.q2,opt_1,Lower than the left by 5 cm,,7
+QUIZ,diaphragm.q2,opt_2,Completely absent,,2
+QUIZ,diaphragm.q2,exp,"The liver sits beneath the right hemidiaphragm, typically elevating it 1–2 cm above the left.",,15
+ORGANS_NAME,gluteal,en,Gluteal Muscles,عضلات الأرداف,2
+ORGANS_TEXT,gluteal,sum_en,"Gluteus maximus (hip extensor), medius and minimus (hip abductors).",,9
+ORGANS_TEXT,gluteal,xr_en,Limited to soft-tissue fullness or dystrophic calcifications.,,7
+ORGANS_TEXT,gluteal,ct_en,"Detects gluteal abscesses, hematomas, and piriformis asymmetry.",,7
+ORGANS_TEXT,gluteal,mr_en,Gold standard for gluteus medius tendinopathy (greater trochanteric pain syndrome).,,10
+ORGANS_TEXT,gluteal,us_en,Guides safe trochanteric bursa and piriformis injections.,,7
+ORGANS_TEXT,gluteal,cn_en,Intramuscular injections must target the upper-outer quadrant to protect the sciatic nerve.,,12
+QUIZ,gluteal.q,text,Which gluteal tendon tear causes lateral hip pain and Trendelenburg gait?,,11
+QUIZ,gluteal.q,opt_0,Gluteus medius,,2
+QUIZ,gluteal.q,opt_1,Gluteus maximus,,2
+QUIZ,gluteal.q,opt_2,Rectus femoris,,2
+QUIZ,gluteal.q,opt_3,Gracilis,,1
+QUIZ,gluteal.q,exp,Gluteus medius and minimus stabilize the pelvis during single-leg stance.,,10
+QUIZ,gluteal.q2,text,"Which imaging plane clearly separates gluteus maximus, medius, and minimus attachments on the greater trochanter?",,15
+QUIZ,gluteal.q2,opt_0,Axial and coronal hip MRI,,5
+QUIZ,gluteal.q2,opt_1,Lateral skull X-ray,,3
+QUIZ,gluteal.q2,opt_2,PA hand X-ray,,3
+QUIZ,gluteal.q2,exp,MRI easily distinguishes each gluteal tendon insertion and trochanteric bursal fluid.,,11
+ORGANS_NAME,quadriceps,en,Quadriceps Femoris,العضلة الرباعية,2
+ORGANS_TEXT,quadriceps,sum_en,Anterior thigh knee extensor group (rectus femoris and three vasti).,,10
+ORGANS_TEXT,quadriceps,xr_en,Low-riding patella (patella baja) on lateral knee suggests quadriceps tendon rupture.,,11
+ORGANS_TEXT,quadriceps,ct_en,Useful for hematoma or myositis ossificans after blunt trauma.,,9
+ORGANS_TEXT,quadriceps,mr_en,"Best for tendon tear grading, muscle strain, and retraction distance.",,10
+ORGANS_TEXT,quadriceps,us_en,Fast dynamic bedside test for quadriceps tendon discontinuity.,,8
+ORGANS_TEXT,quadriceps,cn_en,Patella baja + loss of active knee extension indicates quadriceps tendon tear.,,12
+QUIZ,quadriceps.q,text,Patellar position in complete quadriceps tendon rupture?,,7
+QUIZ,quadriceps.q,opt_0,Patella baja (low-riding),,3
+QUIZ,quadriceps.q,opt_1,Patella alta (high-riding),,3
+QUIZ,quadriceps.q,opt_2,Normal position,,2
+QUIZ,quadriceps.q,opt_3,Lateral dislocation,,2
+QUIZ,quadriceps.q,exp,Loss of superior pull from the quadriceps allows the patella to drop inferiorly.,,13
+QUIZ,quadriceps.q2,text,"On a lateral knee X-ray, patella alta (abnormally high patella) can be seen with:",,14
+QUIZ,quadriceps.q2,opt_0,Patellar tendon rupture,,3
+QUIZ,quadriceps.q2,opt_1,Normal meniscus,,2
+QUIZ,quadriceps.q2,opt_2,Achilles tear,,2
+QUIZ,quadriceps.q2,exp,Loss of the inferior tether allows the quadriceps to pull the patella superiorly.,,13
+ORGANS_NAME,hamstrings,en,Hamstrings,عضلات الفخذ الخلفية,1
+ORGANS_TEXT,hamstrings,sum_en,Posterior thigh hip extensors and knee flexors attaching to the ischial tuberosity.,,12
+ORGANS_TEXT,hamstrings,xr_en,Screens for pediatric/adolescent ischial tuberosity avulsion fracture.,,7
+ORGANS_TEXT,hamstrings,ct_en,Clarifies bony avulsion fragment displacement.,,5
+ORGANS_TEXT,hamstrings,mr_en,Gold standard for grading proximal hamstring tendon avulsion and retraction.,,10
+ORGANS_TEXT,hamstrings,us_en,Good for mid-belly tears and hematoma aspiration.,,7
+ORGANS_TEXT,hamstrings,cn_en,Complete proximal avulsion of all 3 tendons with >2 cm retraction often warrants surgical repair.,,15
+QUIZ,hamstrings.q,text,Proximal bony origin of the hamstring muscles?,,7
+QUIZ,hamstrings.q,opt_0,Ischial tuberosity,,2
+QUIZ,hamstrings.q,opt_1,Anterior superior iliac spine,,4
+QUIZ,hamstrings.q,opt_2,Greater trochanter,,2
+QUIZ,hamstrings.q,opt_3,Pubic tubercle,,2
+QUIZ,hamstrings.q,exp,All hamstring heads except the short head of biceps femoris originate from the ischial tuberosity.,,15
+QUIZ,hamstrings.q2,text,What MRI sequence highlights acute hamstring muscle strain edema best?,,10
+QUIZ,hamstrings.q2,opt_0,Fluid-sensitive T2/STIR,,2
+QUIZ,hamstrings.q2,opt_1,Non-contrast bone CT,,3
+QUIZ,hamstrings.q2,opt_2,Plain AP pelvis,,3
+QUIZ,hamstrings.q2,exp,STIR suppresses fat signal so intramuscular edema and hematomas stand out brightly.,,12
+ORGANS_NAME,calf,en,Calf Muscles,عضلات السمانة,2
+ORGANS_TEXT,calf,sum_en,Gastrocnemius and soleus converging into the Achilles tendon for ankle plantarflexion.,,11
+ORGANS_TEXT,calf,xr_en,Obliteration of Kager's fat pad suggests Achilles tendon pathology.,,9
+ORGANS_TEXT,calf,ct_en,Limited routine role compared with US/MRI.,,6
+ORGANS_TEXT,calf,mr_en,"Gold standard for Achilles tendinosis, partial/full tears, and soleus strain.",,10
+ORGANS_TEXT,calf,us_en,First-line for dynamic Achilles gap measurement and excluding DVT (compressibility).,,10
+ORGANS_TEXT,calf,cn_en,Always evaluate calf swelling with venous compression ultrasound when DVT is suspected.,,12
+QUIZ,calf.q,text,First-line test for suspected calf deep vein thrombosis (DVT)?,,9
+QUIZ,calf.q,opt_0,Venous compression ultrasound,,3
+QUIZ,calf.q,opt_1,Plain X-ray,,2
+QUIZ,calf.q,opt_2,Non-contrast CT,,2
+QUIZ,calf.q,opt_3,MRI,,1
+QUIZ,calf.q,exp,"Doppler/compression ultrasound is fast, accurate, and radiation-free.",,7
+QUIZ,calf.q2,text,Which ultrasound technique is first-line to rule out deep vein thrombosis (DVT) in the calf/popliteal veins?,,16
+QUIZ,calf.q2,opt_0,Compression Doppler ultrasound,,3
+QUIZ,calf.q2,opt_1,Plain tibia X-ray,,3
+QUIZ,calf.q2,opt_2,Non-contrast head CT,,3
+QUIZ,calf.q2,exp,A patent normal vein collapses completely under gentle transducer compression.,,10
+ORGANS_NAME,back_muscles,en,Back Muscles (Erector Spinae),عضلات الظهر,4
+ORGANS_TEXT,back_muscles,sum_en,Paraspinal extensor group maintaining upright posture and stabilizing the spine.,,10
+ORGANS_TEXT,back_muscles,xr_en,Not visualized directly.,,3
+ORGANS_TEXT,back_muscles,ct_en,"Shows paraspinal hematomas, abscesses, and fatty degeneration.",,7
+ORGANS_TEXT,back_muscles,mr_en,"Detects myositis, edema, denervation atrophy, and soft-tissue infection.",,8
+ORGANS_TEXT,back_muscles,us_en,Limited to superficial trigger-point and regional block guidance.,,8
+ORGANS_TEXT,back_muscles,cn_en,Asymmetric paraspinal swelling + fever requires MRI to exclude psoas/paraspinal abscess.,,11
+QUIZ,back_muscles.q,text,Best modality to evaluate suspected paraspinal abscess?,,7
+QUIZ,back_muscles.q,opt_0,Contrast-enhanced MRI,,2
+QUIZ,back_muscles.q,opt_1,Plain X-ray,,2
+QUIZ,back_muscles.q,opt_2,Ultrasound,,1
+QUIZ,back_muscles.q,opt_3,Non-contrast CT only,,3
+QUIZ,back_muscles.q,exp,MRI with contrast cleanly delineates epidural extension and fluid collections.,,10
+QUIZ,back_muscles.q2,text,What is the imaging hallmark of chronic paraspinal muscle denervation or disuse on T1-weighted MRI?,,15
+QUIZ,back_muscles.q2,opt_0,Fatty infiltration (bright streaks),,4
+QUIZ,back_muscles.q2,opt_1,Air bronchograms,,2
+QUIZ,back_muscles.q2,opt_2,Calcified ribs,,2
+QUIZ,back_muscles.q2,exp,"Replaced muscle fibers fill with fat, appearing bright on T1-weighted sequences.",,11
+ORGANS_NAME,carotid,en,Carotid Arteries,الشرايين السباتية,2
+ORGANS_TEXT,carotid,sum_en,Major anterior neck arteries supplying blood to the brain; bifurcate around C3–C4.,,12
+ORGANS_TEXT,carotid,xr_en,Only calcified atherosclerotic plaques are faintly visible.,,7
+ORGANS_TEXT,carotid,ct_en,"CTA maps stenosis degree (NASCET criteria), dissection, and plaque ulceration.",,10
+ORGANS_TEXT,carotid,mr_en,MRA (especially fat-sat T1) excels at detecting acute mural hematoma in dissection.,,12
+ORGANS_TEXT,carotid,us_en,First-line screening test using peak systolic velocity for carotid stenosis.,,10
+ORGANS_TEXT,carotid,cn_en,Acute painful Horner syndrome + neck pain suggests internal carotid artery dissection.,,12
+QUIZ,carotid.q,text,First-line screening test for internal carotid artery stenosis?,,8
+QUIZ,carotid.q,opt_0,Carotid Doppler ultrasound,,3
+QUIZ,carotid.q,opt_1,Plain neck X-ray,,3
+QUIZ,carotid.q,opt_2,Non-contrast head CT,,3
+QUIZ,carotid.q,opt_3,Bone scan,,2
+QUIZ,carotid.q,exp,Duplex ultrasound measures stenosis severity non-invasively via flow velocities.,,9
+QUIZ,carotid.q2,text,Which non-invasive imaging test is first-line for screening carotid artery stenosis?,,11
+QUIZ,carotid.q2,opt_0,Carotid Duplex Doppler ultrasound,,4
+QUIZ,carotid.q2,opt_1,Plain cervical spine X-ray,,4
+QUIZ,carotid.q2,opt_2,Non-contrast chest CT,,3
+QUIZ,carotid.q2,exp,Doppler velocity measurements accurately estimate percent luminal narrowing.,,8
+ORGANS_NAME,vena_cava,en,Vena Cava (SVC & IVC),الوريد الأجوف العلوي والسفلي,5
+ORGANS_TEXT,vena_cava,sum_en,Great veins returning deoxygenated blood from the upper and lower body to the right atrium.,,15
+ORGANS_TEXT,vena_cava,xr_en,Central line tip placement is normally checked at the cavoatrial junction.,,11
+ORGANS_TEXT,vena_cava,ct_en,"CT venography detects SVC syndrome, thrombus, tumor invasion, and IVC filter position.",,12
+ORGANS_TEXT,vena_cava,mr_en,Non-contrast MRV assesses thrombosis when iodinated contrast is contraindicated.,,9
+ORGANS_TEXT,vena_cava,us_en,IVC diameter and inspiratory collapse estimate right atrial pressure/volume status.,,10
+ORGANS_TEXT,vena_cava,cn_en,"Flattened, collapsed IVC on CT trauma scan signals significant hypovolemia/shock.",,10
+QUIZ,vena_cava.q,text,Ideal tip position for a central venous catheter on chest X-ray?,,11
+QUIZ,vena_cava.q,opt_0,Cavoatrial junction,,2
+QUIZ,vena_cava.q,opt_1,Right ventricle,,2
+QUIZ,vena_cava.q,opt_2,Internal jugular vein,,3
+QUIZ,vena_cava.q,opt_3,Subclavian vein,,2
+QUIZ,vena_cava.q,exp,Positioning at the lower SVC / cavoatrial junction minimizes thrombosis and arrhythmia risk.,,13
+QUIZ,vena_cava.q2,text,What is the classic imaging appearance of the IVC on axial abdominal CT with poor venous return/tamponade?,,17
+QUIZ,vena_cava.q2,opt_0,Dilated IVC with contrast reflux into hepatic veins,,8
+QUIZ,vena_cava.q2,opt_1,Collapsed air-filled IVC,,3
+QUIZ,vena_cava.q2,opt_2,Calcified aortic wall,,3
+QUIZ,vena_cava.q2,exp,Elevated right heart pressures distend the IVC and push contrast backward into hepatic veins.,,14
+ORGANS_NAME,coronary_arteries,en,Coronary Arteries,الشرايين التاجية,2
+ORGANS_TEXT,coronary_arteries,sum_en,"Supply the myocardium directly from the aortic root (LCA: LAD/LCx, and RCA).",,12
+ORGANS_TEXT,coronary_arteries,xr_en,Occasionally shows heavy coronary calcification on lateral CXR.,,8
+ORGANS_TEXT,coronary_arteries,ct_en,ECG-gated Coronary CTA has very high negative predictive value in low-to-intermediate risk chest pain.,,14
+ORGANS_TEXT,coronary_arteries,mr_en,Assesses myocardial viability and scar via late gadolinium enhancement (LGE).,,10
+ORGANS_TEXT,coronary_arteries,us_en,Stress echo indirectly detects ischemia via wall-motion abnormalities.,,8
+ORGANS_TEXT,coronary_arteries,cn_en,A zero Agatston coronary calcium score strongly lowers short-term obstructive CAD risk in asymptomatic adults.,,15
+QUIZ,coronary_arteries.q,text,Main clinical strength of ECG-gated Coronary CTA?,,7
+QUIZ,coronary_arteries.q,opt_0,Very high negative predictive value,,5
+QUIZ,coronary_arteries.q,opt_1,Lowest radiation of all tests,,5
+QUIZ,coronary_arteries.q,opt_2,Replaces ECG in STEMI,,4
+QUIZ,coronary_arteries.q,opt_3,Requires no heart rate control,,5
+QUIZ,coronary_arteries.q,exp,A normal Coronary CTA reliably rules out significant obstructive coronary artery disease.,,12
+QUIZ,coronary_arteries.q2,text,What does a coronary artery calcium (CAC) score of 0 on gated CT generally indicate?,,15
+QUIZ,coronary_arteries.q2,opt_0,Very low short-term risk of obstructive CAD,,7
+QUIZ,coronary_arteries.q2,opt_1,Confirmed acute STEMI,,3
+QUIZ,coronary_arteries.q2,opt_2,Severe aortic dissection,,3
+QUIZ,coronary_arteries.q2,exp,Absence of calcified plaque carries a high negative predictive value in low-to-intermediate risk patients.,,14
+ORGANS_NAME,pulmonary_vessels,en,Pulmonary Vessels,الأوعية الرئوية,2
+ORGANS_TEXT,pulmonary_vessels,sum_en,Carry deoxygenated blood from right ventricle to lungs and return oxygenated blood to left atrium.,,15
+ORGANS_TEXT,pulmonary_vessels,xr_en,Enlarged central pulmonary trunk (>16 mm right descending PA) suggests pulmonary hypertension.,,12
+ORGANS_TEXT,pulmonary_vessels,ct_en,CT Pulmonary Angiography (CTPA) is the gold standard for acute pulmonary embolism (PE).,,13
+ORGANS_TEXT,pulmonary_vessels,mr_en,Evaluates RV function and chronic thromboembolic pulmonary hypertension.,,8
+ORGANS_TEXT,pulmonary_vessels,us_en,Echo estimates pulmonary artery systolic pressure and checks RV strain (McConnell's sign).,,12
+ORGANS_TEXT,pulmonary_vessels,cn_en,RV/LV ratio >0.9–1.0 on CTPA indicates right heart strain in acute PE.,,12
+QUIZ,pulmonary_vessels.q,text,Gold-standard imaging test for suspected acute pulmonary embolism (PE)?,,9
+QUIZ,pulmonary_vessels.q,opt_0,CT Pulmonary Angiography (CTPA),,4
+QUIZ,pulmonary_vessels.q,opt_1,Plain chest X-ray,,3
+QUIZ,pulmonary_vessels.q,opt_2,Ultrasound,,1
+QUIZ,pulmonary_vessels.q,opt_3,Non-contrast chest CT,,3
+QUIZ,pulmonary_vessels.q,exp,CTPA directly visualizes intraluminal filling defects inside the pulmonary arteries.,,10
+QUIZ,pulmonary_vessels.q2,text,What is the gold-standard imaging test for suspected acute pulmonary embolism?,,11
+QUIZ,pulmonary_vessels.q2,opt_0,CT Pulmonary Angiography (CTPA),,4
+QUIZ,pulmonary_vessels.q2,opt_1,Plain abdomen X-ray,,3
+QUIZ,pulmonary_vessels.q2,opt_2,Renal ultrasound,,2
+QUIZ,pulmonary_vessels.q2,exp,CTPA directly visualizes intraluminal filling defects inside pulmonary arteries.,,9
+ORGANS_NAME,esophagus,en,Esophagus,المريء,1
+ORGANS_TEXT,esophagus,sum_en,Muscular tube conveying food from pharynx to stomach posterior to the trachea.,,12
+ORGANS_TEXT,esophagus,xr_en,Shows radiopaque foreign bodies or pneumomediastinum (perforation).,,7
+ORGANS_TEXT,esophagus,ct_en,"Evaluates wall thickening, esophageal cancer staging, and mediastinal leak/collection.",,9
+ORGANS_TEXT,esophagus,mr_en,Limited routine use compared with CT and endoscopy.,,8
+ORGANS_TEXT,esophagus,us_en,Endoscopic ultrasound (EUS) gives gold-standard T-staging of esophageal wall layers.,,10
+ORGANS_TEXT,esophagus,cn_en,"In suspected perforation (Boerhaave syndrome), use water-soluble contrast first (not barium).",,11
+QUIZ,esophagus.q,text,Preferred oral contrast for suspected esophageal perforation?,,7
+QUIZ,esophagus.q,opt_0,Water-soluble contrast,,2
+QUIZ,esophagus.q,opt_1,Barium sulfate,,2
+QUIZ,esophagus.q,opt_2,None needed,,2
+QUIZ,esophagus.q,opt_3,Oil-based contrast,,2
+QUIZ,esophagus.q,exp,Barium extravasation into the mediastinum causes severe fibrosing mediastinitis.,,9
+QUIZ,esophagus.q2,text,"Which contrast study dynamically evaluates swallowing mechanics, strictures, and reflux?",,10
+QUIZ,esophagus.q2,opt_0,Fluoroscopic barium swallow (esophagogram),,4
+QUIZ,esophagus.q2,opt_1,Non-contrast knee MRI,,3
+QUIZ,esophagus.q2,opt_2,Carotid Doppler,,2
+QUIZ,esophagus.q2,exp,Real-time fluoroscopy tracks contrast passage from pharynx through the GE junction.,,11
+PROJECTIONS,pa,title,PA Chest,,2
+PROJECTIONS,pa,summary_en,"Erect, facing IR, shoulders rolled forward, full inspiration.",,8
+PROJECTIONS,pa,criteria_en,"~10 posterior ribs visible, symmetric SC joints, scapulae clear of lung fields.",,12
+PROJECTIONS,pa,collimation,Include lung apices to costophrenic angles; tight lateral skin margins (~35×43 cm max).,,13
+PROJECTIONS,pa,exposure,"110–125 kVp, AEC (~2–5 mAs typical adult), grid used — educational reference only; follow local protocol.",,16
+PROJECTIONS,lat,title,Lateral Chest,,2
+PROJECTIONS,lat,summary_en,"Left lateral, arms raised, full inspiration.",,6
+PROJECTIONS,lat,criteria_en,"Superimposed posterior ribs, open retrocardiac and retrosternal spaces.",,8
+PROJECTIONS,lat,collimation,Apex to costophrenic angles; sternum anteriorly to posterior skin border.,,10
+PROJECTIONS,lat,exposure,"110–125 kVp, AEC (~5–10 mAs typical adult), grid used — educational reference only; follow local protocol.",,16
+PROJECTIONS,axial,title,AP Axial C-Spine,,3
+PROJECTIONS,axial,summary_en,"15°–20° cephalad angulation, centered to C4.",,6
+PROJECTIONS,axial,criteria_en,Open intervertebral disc spaces from C3 through T2.,,8
+PROJECTIONS,axial,collimation,Tightly to C3–T2 vertebral borders and soft tissue of neck.,,10
+PROJECTIONS,axial,exposure,"70–80 kVp, ~6–12 mAs (or AEC), grid if ≥10 cm — educational reference only; follow local protocol.",,17
+PROJECTIONS,shoulderap,title,AP Shoulder,,2
+PROJECTIONS,shoulderap,summary_en,"Erect or supine, centered 2.5 cm below coracoid process.",,9
+PROJECTIONS,shoulderap,criteria_en,"Proximal humerus, glenoid cavity, and acromioclavicular joint demonstrated.",,8
+PROJECTIONS,shoulderap,collimation,"Include proximal third of humerus, clavicle, AC joint, and superior scapula.",,11
+PROJECTIONS,shoulderap,exposure,"65–75 kVp, ~8–15 mAs, grid — educational reference only; follow local protocol.",,12
+PROJECTIONS,obl,title,PA Oblique Hand,,3
+PROJECTIONS,obl,summary_en,"45° lateral oblique rotation, digits separated.",,6
+PROJECTIONS,obl,criteria_en,Open IP and MCP joints with minimal metacarpal overlap.,,9
+PROJECTIONS,obl,collimation,Include fingertips to distal radius/ulna (~2.5 cm proximal to wrist).,,10
+PROJECTIONS,obl,exposure,"50–60 kVp, ~2–4 mAs, tabletop (no grid) — educational reference only; follow local protocol.",,14
+PROJECTIONS,wristpa,title,PA Wrist,,2
+PROJECTIONS,wristpa,summary_en,"Pronated on IR, fingers slightly flexed, centered mid-carpal.",,8
+PROJECTIONS,wristpa,criteria_en,All carpal bones plus distal radius and ulna clearly visible.,,10
+PROJECTIONS,wristpa,collimation,Mid-metacarpals distally to distal quarter of radius and ulna.,,9
+PROJECTIONS,wristpa,exposure,"50–60 kVp, ~2–4 mAs, tabletop (no grid) — educational reference only; follow local protocol.",,14
+PROJECTIONS,lumbarap,title,AP Lumbar Spine,,3
+PROJECTIONS,lumbarap,summary_en,"Supine with knees flexed to flatten lumbar lordosis, centered L4.",,10
+PROJECTIONS,lumbarap,criteria_en,L1–L5 vertebral bodies and symmetric sacroiliac joints.,,7
+PROJECTIONS,lumbarap,collimation,Narrow to psoas margins; include T12 to sacrum.,,8
+PROJECTIONS,lumbarap,exposure,"75–85 kVp, AEC (~20–40 mAs typical adult), grid — educational reference only; follow local protocol.",,15
+PROJECTIONS,abdoerect,title,Erect Abdomen,,2
+PROJECTIONS,abdoerect,summary_en,Upright ≥5 minutes prior to exposure; horizontal CR.,,8
+PROJECTIONS,abdoerect,criteria_en,Both hemidiaphragms included to assess free intraperitoneal air.,,8
+PROJECTIONS,abdoerect,collimation,Must include both hemidiaphragms superiorly down to iliac crests/symphysis per protocol.,,11
+PROJECTIONS,abdoerect,exposure,"70–80 kVp, AEC (~15–30 mAs typical adult), grid — educational reference only; follow local protocol.",,15
+PROJECTIONS,ap,title,AP Pelvis,,2
+PROJECTIONS,ap,summary_en,Supine with 15° internal rotation of lower limbs if uninjured.,,10
+PROJECTIONS,ap,criteria_en,Symmetric iliac alae and obturator foramina; femoral necks profile.,,9
+PROJECTIONS,ap,collimation,Include iliac crests superiorly and lesser trochanters/proximal femora inferiorly.,,9
+PROJECTIONS,ap,exposure,"75–85 kVp, AEC (~15–30 mAs typical adult), grid — educational reference only; follow local protocol.",,15
+PROJECTIONS,kneeap,title,AP Knee,,2
+PROJECTIONS,kneeap,summary_en,"Supine with slight internal rotation, CR 1.5 cm distal to patellar apex.",,12
+PROJECTIONS,kneeap,criteria_en,Symmetric femoral/tibial condyles and open femorotibial joint space.,,8
+PROJECTIONS,kneeap,collimation,Include distal femur to proximal tibia/fibula (~20×25 cm).,,8
+PROJECTIONS,kneeap,exposure,"60–70 kVp, ~4–8 mAs, tabletop or grid (thickness dependent) — educational reference only; follow local protocol.",,16
+PROJECTIONS,apankle,title,AP Ankle,,2
+PROJECTIONS,apankle,summary_en,"Supine, leg extended, foot dorsiflexed; the mortise view adds about 15°–20° medial rotation of the leg.",,16
+PROJECTIONS,apankle,criteria_en,"Tibiotalar joint open (mortise view), fibula and talus clear, both malleoli and about 5 cm of distal tibia/fibula included.",,19
+PROJECTIONS,apankle,collimation,Include distal 5 cm of tibia/fibula through talus and calcaneal base.,,11
+PROJECTIONS,apankle,exposure,"55–65 kVp, ~3–6 mAs, tabletop (no grid) — educational reference only; follow local protocol.",,14
+PROJECTIONS,elbowap,title,AP Elbow,,2
+PROJECTIONS,elbowap,summary_en,"Arm fully extended, supinated, epicondyles parallel to the IR.",,9
+PROJECTIONS,elbowap,criteria_en,"Open elbow joint, radial head slightly overlapping the ulna, epicondyles in profile, distal humerus and proximal forearm included.",,18
+PROJECTIONS,elbowap,collimation,Include distal humerus and proximal radius/ulna (~8 cm above and below joint).,,12
+PROJECTIONS,elbowap,exposure,"55–65 kVp, ~3–6 mAs, tabletop (no grid) — educational reference only; follow local protocol.",,14
+PROJECTIONS,latlumbar,title,Lateral Lumbar Spine,,3
+PROJECTIONS,latlumbar,summary_en,"Lateral recumbent, knees flexed, midcoronal plane centered to the table.",,10
+PROJECTIONS,latlumbar,criteria_en,"Open intervertebral disc spaces, superimposed posterior vertebral margins, L1 to L5-S1 included.",,12
+PROJECTIONS,latlumbar,collimation,Tightly to vertebral bodies anteriorly and spinous processes posteriorly; T12–S1.,,10
+PROJECTIONS,latlumbar,exposure,"85–95 kVp, AEC (~40–80 mAs typical adult), grid — educational reference only; follow local protocol.",,15
+PROJECTIONS,clavap,title,AP Clavicle,,2
+PROJECTIONS,clavap,summary_en,"Erect or supine, arm at side, held breath; add 15°–30° cephalic angle for the AP axial.",,16
+PROJECTIONS,clavap,criteria_en,Entire clavicle from sternoclavicular to acromioclavicular joint included; in the axial view the clavicle projects above the scapula.,,18
+PROJECTIONS,clavap,collimation,Include SC joint medially to AC joint laterally; tight superior/inferior borders.,,11
+PROJECTIONS,clavap,exposure,"65–75 kVp, ~6–12 mAs, tabletop or grid — educational reference only; follow local protocol.",,14
+PROJECTIONS,kneelat,title,Lateral Knee,,2
+PROJECTIONS,kneelat,summary_en,Recumbent lateral with 20°–30° knee flexion and 5°–7° cephalad CR.,,10
+PROJECTIONS,kneelat,criteria_en,Patella in lateral profile and femoral condyles superimposed.,,8
+PROJECTIONS,kneelat,collimation,"Include distal femur, patella, and proximal tibia/fibula.",,7
+PROJECTIONS,kneelat,exposure,"60–70 kVp, ~4–8 mAs, tabletop or grid — educational reference only; follow local protocol.",,14
+CASES,case_00,title,Tension Pneumothorax,,2
+CASES,case_00,modality,Erect PA Chest X-ray,,4
+CASES,case_00,finding,"Absent peripheral vascular markings, visible visceral pleural line, hyperlucent hemithorax, contralateral mediastinal shift.",,13
+CASES,case_00,normalCompare,Normal PA chest shows vascular markings extending to the chest wall and midline trachea.,,14
+CASES,case_00,pearl,Emergency! Do not delay decompression for CT if hemodynamically unstable.,,10
+CASES,case_00,caption,Left tension pneumothorax with absent lung markings and mediastinal shift,,10
+CASES,case_01,title,Acute Epidural Hematoma,,3
+CASES,case_01,modality,Non-Contrast Head CT,,3
+CASES,case_01,finding,Biconvex (lens-shaped) hyperdense collection not crossing cranial sutures; often associated with temporal bone fracture.,,14
+CASES,case_01,normalCompare,Subdural hemorrhage is typically crescent-shaped and can cross sutures.,,9
+CASES,case_01,pearl,Classically linked to middle meningeal artery injury; may present with a lucid interval.,,13
+CASES,case_01,caption,Non-contrast head CT showing acute epidural hematoma with skull fracture,,10
+CASES,case_02,title,Small Bowel Obstruction,,3
+CASES,case_02,modality,Erect Abdomen,,2
+CASES,case_02,finding,Central dilated loops (>3 cm) with valvulae conniventes and multiple air-fluid levels.,,12
+CASES,case_02,normalCompare,Normal bowel shows minimal gas without step-ladder air-fluid levels or marked dilation.,,12
+CASES,case_02,pearl,"Look for a transition point on CT to help identify adhesion, hernia, or mass.",,14
+CASES,case_02,caption,Abdominal radiograph showing dilated bowel loops with air-fluid levels,,9
+CASES,case_03,title,Acute Subdural Hematoma,,3
+CASES,case_03,modality,Non-Contrast Head CT,,3
+CASES,case_03,finding,Crescent-shaped (concave) hyperdense extra-axial collection that crosses cranial sutures but respects dural reflections (falx/tentorium).,,14
+CASES,case_03,normalCompare,Normal brain shows symmetric sulci closely apposed to the inner table of the skull with midline septum pellucidum.,,18
+CASES,case_03,pearl,"Unlike epidural hematoma (lens-shaped, arterial), subdural hematomas typically result from torn bridging veins.",,13
+CASES,case_03,caption,Head CT showing acute crescent-shaped subdural hematoma,,7
+CASES,case_04,title,Acute Pulmonary Embolism (PE),,4
+CASES,case_04,modality,CT Pulmonary Angiography (CTPA),,4
+CASES,case_04,finding,Intraluminal low-attenuation filling defect within the pulmonary artery; possible saddle embolus and RV/LV ratio > 1.0.,,16
+CASES,case_04,normalCompare,Normal CTPA shows homogeneous bright contrast filling all lobar and segmental pulmonary arteries.,,13
+CASES,case_04,pearl,RV/LV ratio > 0.9–1.0 on axial CT indicates acute right heart strain and higher short-term risk.,,16
+CASES,case_04,caption,CT pulmonary angiography (CTPA) confirming saddle pulmonary embolism,,8
+CASES,case_05,title,Pneumoperitoneum (Perforated Viscus),,3
+CASES,case_05,modality,Erect PA Chest X-ray,,4
+CASES,case_05,finding,Crescent of free intraperitoneal air beneath the right (and sometimes left) hemidiaphragm.,,12
+CASES,case_05,normalCompare,Normal erect CXR shows homogeneous soft-tissue liver density directly under the right hemidiaphragm.,,13
+CASES,case_05,pearl,Patient should sit upright for ~10 minutes prior to exposure; left lateral decubitus is used if unable to stand.,,19
+CASES,case_05,caption,Erect chest radiograph showing free air beneath the diaphragm (pneumoperitoneum),,10
+CASES,case_06,title,Acute Appendicitis,,2
+CASES,case_06,modality,Contrast Abdominal CT / Graded-Compression US,,6
+CASES,case_06,finding,"Non-compressible dilated appendix (> 6 mm diameter), wall thickening (> 2 mm), periappendiceal fat stranding, possible appendicolith.",,17
+CASES,case_06,normalCompare,"Normal appendix is < 6 mm, compressible, often air-filled without surrounding fat inflammation.",,13
+CASES,case_06,pearl,"In pregnant patients or children, start with ultrasound (or MRI) to avoid ionizing radiation.",,14
+CASES,case_06,caption,Abdominal CT demonstrating enlarged appendix suggestive of acute appendicitis,,9
+CASES,case_07,title,Acute Cholecystitis,,2
+CASES,case_07,modality,Right Upper Quadrant Ultrasound,,4
+CASES,case_07,finding,"Gallstones with gallbladder wall thickening (> 3 mm), pericholecystic fluid, and positive sonographic Murphy sign.",,15
+CASES,case_07,normalCompare,Normal fasting gallbladder is thin-walled (< 3 mm) with anechoic bile and no focal tenderness.,,15
+CASES,case_07,pearl,Ultrasound is first-line; hepatobiliary (HIDA) scan is reserved for equivocal cases.,,11
+CASES,case_07,caption,Ultrasound axial view showing gallbladder wall thickening and gallstones,,9
+CASES,case_08,title,Scaphoid Waist Fracture,,3
+CASES,case_08,modality,Wrist X-ray (incl. Scaphoid / Ulnar Deviation View),,8
+CASES,case_08,finding,Radiolucent fracture line across the scaphoid waist; early films may be occult with subtle scaphoid fat-pad obliteration.,,17
+CASES,case_08,normalCompare,Normal scaphoid shows smooth cortical margins and clear parallel soft-tissue fat stripe.,,12
+CASES,case_08,pearl,Retrograde blood supply places proximal-pole fractures at high risk of avascular necrosis (AVN).,,13
+CASES,case_08,caption,Wrist radiograph demonstrating a fracture across the scaphoid waist,,9
+CASES,case_09,title,Tibial Plateau Fracture (Lipohemarthrosis),,4
+CASES,case_09,modality,Horizontal-Beam Lateral Knee X-ray,,4
+CASES,case_09,finding,"Straight fat-fluid level in the suprapatellar pouch above the joint space, indicating marrow fat leakage.",,15
+CASES,case_09,normalCompare,Normal lateral knee shows no suprapatellar effusion or layered lucency.,,10
+CASES,case_09,pearl,CT is recommended to map articular step-off and depression before surgical fixation.,,12
+CASES,case_09,caption,Horizontal-beam lateral knee radiograph showing fat-fluid level (lipohemarthrosis),,8
+CASES,case_10,title,Lobar Pneumonia,,2
+CASES,case_10,modality,PA & Lateral Chest X-ray,,5
+CASES,case_10,finding,Homogeneous airspace consolidation confined to a lobe with visible air bronchograms and no significant volume loss.,,16
+CASES,case_10,normalCompare,Normal lung parenchyma appears radiolucent with crisp vascular markings and clear costophrenic angles.,,13
+CASES,case_10,pearl,Use the silhouette sign to localize the lobe: loss of right heart border indicates right middle lobe; loss of hemidiaphragm suggests lower lobe.,,23
+CASES,case_10,caption,Lobar consolidation with air bronchograms,,5
+CASES,case_11,title,Acute Ischemic Stroke,,3
+CASES,case_11,modality,Non-contrast Head CT & Diffusion MRI,,6
+CASES,case_11,finding,CT excludes hemorrhage and may show early loss of gray-white differentiation or hyperdense MCA sign; MRI DWI shows restricted diffusion (bright).,,21
+CASES,case_11,normalCompare,"Normal brain shows symmetric gray-white matter differentiation, patent cisterns, and no diffusion restriction.",,13
+CASES,case_11,pearl,Non-contrast CT is always first-line to rule out hemorrhage rapidly before reperfusion therapy.,,13
+CASES,case_11,caption,Hyperdense MCA sign / restricted diffusion on DWI,,8
+CASES,case_12,title,Acute Pancreatitis,,2
+CASES,case_12,modality,Contrast-Enhanced Abdominal CT,,3
+CASES,case_12,finding,"Focal or diffuse pancreatic enlargement with peripancreatic fat stranding, fluid collections, or non-enhancing necrotic areas.",,15
+CASES,case_12,normalCompare,"Normal pancreas has smooth lobulated margins, uniform enhancement, and clean surrounding retroperitoneal fat.",,13
+CASES,case_12,pearl,Early CT is often reserved for diagnostic uncertainty or suspected complications; diagnosis is primarily clinical and biochemical (lipase).,,18
+CASES,case_12,caption,Enlarged pancreas with peripancreatic fat stranding,,6
+CASES,case_13,title,Urolithiasis (Renal Calculi),,3
+CASES,case_13,modality,Non-contrast CT KUB,,3
+CASES,case_13,finding,"High-attenuation calcified focus along the renal pelvis or ureter, often with upstream hydronephrosis and perinephric fat stranding.",,17
+CASES,case_13,normalCompare,"Normal collecting system is symmetric with no radiopaque stones, no pelvicalyceal dilation, and clean perinephric fat.",,16
+CASES,case_13,pearl,Non-contrast low-dose CT is the gold standard for stone detection; ultrasound is preferred first-line in pregnancy and children.,,18
+CASES,case_13,caption,Obstructing ureteric calculus with upstream hydronephrosis,,6
+CASES,case_14,title,Anterior Shoulder Dislocation,,3
+CASES,case_14,modality,AP & Scapular Y Shoulder X-ray,,6
+CASES,case_14,finding,"Humeral head displaced anteriorly and inferiorly (subcoracoid) relative to the glenoid fossa, leaving an empty glenoid.",,16
+CASES,case_14,normalCompare,Normal AP and Y-views show the humeral head centered symmetrically over the glenoid fossa.,,14
+CASES,case_14,pearl,Always inspect for associated Hill-Sachs impaction fracture (posterolateral humeral head) and bony Bankart lesion (anteroinferior glenoid).,,16
+CASES,case_14,caption,Subcoracoid displacement of the humeral head,,6
+CASES,case_15,title,Distal Radius (Colles) Fracture,,4
+CASES,case_15,modality,PA & Lateral Wrist X-ray,,5
+CASES,case_15,finding,"Extra-articular distal radius fracture with dorsal angulation, dorsal displacement, and shortening producing the classic dinner-fork deformity.",,16
+CASES,case_15,normalCompare,Normal lateral wrist shows slight volar tilt of the distal radius articular surface (~11°).,,14
+CASES,case_15,pearl,"Evaluate distal radioulnar joint alignment, radial inclination, and associated ulnar styloid avulsion fracture.",,13
+CASES,case_15,caption,Dorsally angulated distal radius fracture,,5
+TOPICS,chest,name,Chest Radiography,,2
+TOPICS,chest,summary,"ABCDE interpretation, PA vs AP technical differences.",,7
+TOPICS,chest,notes,"Check rotation (medial clavicles equidistant), inspiration (9–10 posterior ribs), penetration (thoracic spine visible behind heart).",,15
+TOPICS,spine,name,Spine Alignment,,2
+TOPICS,spine,summary,4 lateral spinal contour lines and pars interarticularis.,,8
+TOPICS,spine,notes,"Trace anterior vertebral, posterior vertebral, spinolaminar, and posterior spinous lines. Any step-off suggests subluxation or spondylolisthesis. Key points: myelography injects contrast into the subarachnoid space (cervical C1–C2, lumbar L2–L3), using non-ionic contrast up to 3 g iodine. It is avoided with raised intracranial pressure or a recent lumbar puncture. For CT, the arms stay by the sides for cervical scans and go above the head for lumbar scans.",,68
+TOPICS,radiation,name,ALARA & Protection,,3
+TOPICS,radiation,summary,"Time, distance, shielding, collimation, high-kVp techniques.",,6
+TOPICS,radiation,notes,"Tight collimation reduces both patient dose and Compton scatter, improving image contrast. Key points: by the Bergonié–Tribondeau law, radiosensitivity rises with mitotic rate and falls with differentiation. Oxygen increases free-radical damage, and alpha particles have higher LET than X or gamma rays. Radiation protection assumes a linear non-threshold dose-response.",,49
+TOPICS,mri,name,MRI Basics (T1 / T2),,5
+TOPICS,mri,summary,Sequence appearance and safety screening.,,5
+TOPICS,mri,notes,"T1: fat bright, fluid dark (good for anatomy). T2: fluid bright (good for pathology). FLAIR suppresses CSF. Screen every patient for pacemakers, implants and ferromagnetic foreign bodies before Zone IV. Key points: T1 shows anatomy with dark CSF, T2 shows pathology and edema with bright CSF, FLAIR suppresses CSF to reveal lesions beside the ventricles, DWI/ADC detects acute infarcts, SWI shows blood and calcium, and TOF MRA shows vessels without contrast.",,71
+TOPICS,us,name,Ultrasound Physics,,2
+TOPICS,us,summary,Frequency vs depth and common artifacts.,,6
+TOPICS,us,notes,"Higher frequency gives better resolution but less penetration (linear 7–15 MHz superficial; curvilinear 2–5 MHz abdomen). Key artifacts: posterior acoustic shadowing (stones, bone), posterior enhancement (fluid), reverberation, comet-tail. Key points: ultrasound is mechanical energy, diagnostic frequencies are about 1–20 MHz, and depth comes from echo time divided by two at 1540 m/s. Higher frequency gives finer detail but less penetration. Linear probes suit superficial structures, convex probes suit the deep abdomen, and phased array probes fit between the ribs.",,79
+TOPICS,contrast,name,Contrast Media Safety,,3
+TOPICS,contrast,summary,Iodinated and gadolinium agents.,,4
+TOPICS,contrast,notes,"Before iodinated contrast check allergy history, renal function (eGFR) and metformin policy per local protocol. For gadolinium assess eGFR (NSF risk with some agents). Keep emergency equipment and drugs available.",,30
+TOPICS,abdomen,name,Abdominal Radiograph,,2
+TOPICS,abdomen,summary,Systematic review of the plain abdomen.,,6
+TOPICS,abdomen,notes,"Bowel gas pattern (dilated: small bowel >3 cm, colon >6 cm, caecum >9 cm), free air, calcifications (stones), soft-tissue masses, bones. Erect or decubitus films show air-fluid levels and free gas.",,31
+TOPICS,ct_window,name,CT Hounsfield Units,,3
+TOPICS,ct_window,summary,Understanding tissue attenuation (HU) and windowing (WW/WL).,,7
+TOPICS,ct_window,notes,"Water ≈ 0 HU, Air ≈ -1000 HU, Fat ≈ -50 to -100 HU, Acute blood ≈ +50 to +80 HU, Cortical bone ≈ +700 to +3000 HU.",,28
+TOPICS,skull,name,Skull Radiography,,2
+TOPICS,skull,summary,"Landmarks, baselines and standard projections of the skull.",,8
+TOPICS,skull,notes,"Lecture series on anatomical landmarks, the orbitomeatal baseline and its angles, and the lateral, Towne's, Stenvers, mastoid and mandible views. Key points: the OML is the radiographic baseline and the AML sits about 10° to it. Towne's view (30° caudal) shows the sella turcica through the foramen magnum. Stenvers uses a 45° head rotation with a 12° cranial tube angle. The lateral mandible uses 30° cranial angulation to separate the two sides.",,72
+TOPICS,videos,name,Other Lectures,,2
+TOPICS,videos,summary,Special imaging examinations and salivary gland imaging.,,7
+TOPICS,videos,notes,Lectures that do not belong to a core topic yet.,,10
+ERR_CASES,err_00,scenario,Only 6–7 posterior ribs visible; crowded markings; magnified heart.,,9
+ERR_CASES,err_00,opt_0,Insufficient inspiration — repeat on full inspiration.,,7
+ERR_CASES,err_00,opt_1,Excessive kVp — lower to 60.,,6
+ERR_CASES,err_00,opt_2,Wrong SID — reduce to 90 cm.,,7
+ERR_CASES,err_00,why,Full inspiration typically demonstrates ~10 posterior ribs above the diaphragm.,,10
+ERR_CASES,err_01,scenario,Right iliac wing narrower; right obturator foramen foreshortened.,,8
+ERR_CASES,err_01,opt_0,Pelvic rotation — align ASIS equidistant from table.,,8
+ERR_CASES,err_01,opt_1,Over-collimation — open collimation.,,4
+ERR_CASES,err_01,opt_2,Internal rotation omitted.,,3
+ERR_CASES,err_01,why,Asymmetric iliac wings and obturator foramina indicate pelvic rotation.,,9
+ERR_CASES,err_02,scenario,Femoral condyles offset vertically; joint space partially closed.,,8
+ERR_CASES,err_02,opt_0,Rotation or insufficient 5°–7° cephalad angulation.,,6
+ERR_CASES,err_02,opt_1,Use chest bucky.,,3
+ERR_CASES,err_02,opt_2,Increase SID to 200 cm.,,5
+ERR_CASES,err_02,why,Proper lateral positioning superimposes condyles and uses slight cephalad angulation to open the joint space.,,15
+ERR_CASES,err_03,scenario,Medial ends of the clavicles are not equidistant from the spinous processes.,,12
+ERR_CASES,err_03,opt_0,Patient rotation — square the shoulders to the detector.,,9
+ERR_CASES,err_03,opt_1,Insufficient inspiration.,,2
+ERR_CASES,err_03,opt_2,Excessive kVp.,,2
+ERR_CASES,err_03,why,Asymmetric clavicular ends relative to the spinous processes indicate rotation.,,10
+ERR_CASES,err_04,scenario,Lungs look very dark and fine vascular markings are lost.,,10
+ERR_CASES,err_04,opt_0,Overexposure — reduce mAs (and/or kVp).,,6
+ERR_CASES,err_04,opt_1,Patient rotation.,,2
+ERR_CASES,err_04,opt_2,Insufficient inspiration.,,2
+ERR_CASES,err_04,why,Too much exposure darkens the image and burns out lung detail; thoracic vertebrae should be faintly visible behind the heart.,,20
+ERR_CASES,err_05,scenario,C7 is not visualised on the lateral cervical spine.,,9
+ERR_CASES,err_05,opt_0,"Depress the shoulders / apply traction, or add a swimmer's view.",,11
+ERR_CASES,err_05,opt_1,Increase SID to 200 cm.,,5
+ERR_CASES,err_05,opt_2,Use a 16:1 grid.,,4
+ERR_CASES,err_05,why,The shoulders usually obscure the cervicothoracic junction; lowering them or an alternative view shows C7.,,15
+PHYS_JOINTS,neck,name,Cervical Spine,,2
+PHYS_JOINTS,neck,info,"Cervical flexion ~50°, extension ~60°.",,5
+PHYS_JOINTS,back,name,Lumbar Spine,,2
+PHYS_JOINTS,back,info,"Lumbar flexion ~60°, extension ~25°.",,5
+PHYS_JOINTS,shoulder,name,Shoulder,,1
+PHYS_JOINTS,shoulder,info,"Shoulder flexion/abduction 0–180°, extension 0–50°.",,5
+PHYS_JOINTS,elbow,name,Elbow,,1
+PHYS_JOINTS,elbow,info,Elbow flexion 0–150°.,,3
+PHYS_JOINTS,wrist,name,Wrist,,1
+PHYS_JOINTS,wrist,info,"Wrist flexion ~80°, extension ~70°.",,5
+PHYS_JOINTS,hip,name,Hip,,1
+PHYS_JOINTS,hip,info,"Hip flexion 0–120°, extension ~30°.",,5
+PHYS_JOINTS,knee,name,Knee,,1
+PHYS_JOINTS,knee,info,Knee flexion 0–135°.,,3
+PHYS_JOINTS,ankle,name,Ankle,,1
+PHYS_JOINTS,ankle,info,"Ankle dorsiflexion ~20°, plantarflexion ~50°.",,5

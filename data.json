@@ -35,7 +35,11 @@
         ],
         "ans": 0,
         "exp": "CSF and edema are bright on T2-weighted MRI, whereas CSF is dark on T1-weighted images."
-      }
+      },
+      "difficulty": "intermediate",
+      "short_summary": "Primary central control organ (~1.3 kg), protected by the calvarium and CSF.",
+      "reviewed_on": null,
+      "review_status": "draft"
     },
     {
       "id": "thyroid",
@@ -72,7 +76,11 @@
         ],
         "ans": 0,
         "exp": "Ultrasound provides superior resolution for cystic vs solid nodules and guides fine-needle aspiration."
-      }
+      },
+      "difficulty": "advanced",
+      "short_summary": "Butterfly-shaped endocrine gland in anterior neck, spanning C5–T1.",
+      "reviewed_on": null,
+      "review_status": "draft"
     },
     {
       "id": "lungs",
@@ -115,7 +123,11 @@
         ],
         "ans": 0,
         "exp": "Sharp costophrenic angles exclude significant pleural effusion; blunting suggests fluid or pleural scarring."
-      }
+      },
+      "difficulty": "intermediate",
+      "short_summary": "Paired respiratory organs for gas exchange; right has 3 lobes, left has 2.",
+      "reviewed_on": null,
+      "review_status": "draft"
     },
     {
       "id": "heart",
@@ -152,7 +164,11 @@
         ],
         "ans": 0,
         "exp": "A CTR above 0.50 on a standard PA film suggests cardiac enlargement (AP portable films magnify the heart)."
-      }
+      },
+      "difficulty": "intermediate",
+      "short_summary": "Four-chambered pump, angled toward the left anterior thorax.",
+      "reviewed_on": null,
+      "review_status": "draft"
     },
     {
       "id": "liver",
@@ -189,7 +205,11 @@
         ],
         "ans": 0,
         "exp": "Ultrasound shows increased hepatic echogenicity relative to the renal cortex without ionizing radiation."
-      }
+      },
+      "difficulty": "intermediate",
+      "short_summary": "Largest visceral gland in right upper quadrant beneath diaphragm.",
+      "reviewed_on": null,
+      "review_status": "draft"
     },
     {
       "id": "gallbladder",
@@ -249,7 +269,11 @@
         ],
         "ans": 0,
         "exp": "Cholelithiasis combined with focal tenderness over the gallbladder and wall thickening strongly supports acute cholecystitis."
-      }
+      },
+      "difficulty": "intermediate",
+      "short_summary": "Pear-shaped sac beneath the right liver lobe, stores bile.",
+      "reviewed_on": null,
+      "review_status": "draft"
     },
     {
       "id": "pancreas",
@@ -286,7 +310,11 @@
         ],
         "ans": 0,
         "exp": "Necrotic parenchyma fails to enhance on IV contrast CT, helping stage severity."
-      }
+      },
+      "difficulty": "advanced",
+      "short_summary": "Retroperitoneal exocrine/endocrine gland across the posterior abdomen.",
+      "reviewed_on": null,
+      "review_status": "draft"
     },
     {
       "id": "stomach",
@@ -323,7 +351,11 @@
         ],
         "ans": 0,
         "exp": "Air rises to the highest point under the diaphragm in an upright patient."
-      }
+      },
+      "difficulty": "intermediate",
+      "short_summary": "Muscular organ in left upper quadrant mixing food with HCl.",
+      "reviewed_on": null,
+      "review_status": "draft"
     },
     {
       "id": "spleen",
@@ -360,7 +392,11 @@
         ],
         "ans": 0,
         "exp": "IV contrast CT delineates lacerations, hematomas, and active extravasation rapidly."
-      }
+      },
+      "difficulty": "advanced",
+      "short_summary": "Lymphoid organ in LUQ beneath ribs 9–11, filters blood.",
+      "reviewed_on": null,
+      "review_status": "draft"
     },
     {
       "id": "kidneys",
@@ -419,7 +455,11 @@
         ],
         "ans": 0,
         "exp": "Ultrasound avoids ionizing radiation while detecting hydronephrosis and larger stones."
-      }
+      },
+      "difficulty": "intermediate",
+      "short_summary": "Paired retroperitoneal organs flanking T12–L3, filter plasma.",
+      "reviewed_on": null,
+      "review_status": "draft"
     },
     {
       "id": "bowel",
@@ -456,7 +496,11 @@
         ],
         "ans": 0,
         "exp": "Remember the 3-6-9 rule: small bowel >3 cm, colon >6 cm, cecum >9 cm."
-      }
+      },
+      "difficulty": "beginner",
+      "short_summary": "Small intestine (central, valvulae) absorbs nutrients; large intestine absorbs water.",
+      "reviewed_on": null,
+      "review_status": "draft"
     },
     {
       "id": "bladder",
@@ -493,7 +537,11 @@
         ],
         "ans": 0,
         "exp": "Urine is hyperintense on T2-weighted MRI, outlining the thin dark detrusor wall."
-      }
+      },
+      "difficulty": "intermediate",
+      "short_summary": "Muscular pelvic reservoir storing urine (~400–600 mL).",
+      "reviewed_on": null,
+      "review_status": "draft"
     },
     {
       "id": "trachea",
@@ -530,7 +578,11 @@
         ],
         "ans": 0,
         "exp": "Tracheal deviation suggests mass effect (pushing away) or volume loss/atelectasis (pulling toward)."
-      }
+      },
+      "difficulty": "beginner",
+      "short_summary": "Air conduit from the larynx to the carina (about T4–T5), 10–12 cm long.",
+      "reviewed_on": null,
+      "review_status": "draft"
     },
     {
       "id": "aorta",
@@ -567,7 +619,11 @@
         ],
         "ans": 0,
         "exp": "A focal dilation ≥3.0 cm (or >50% normal diameter) meets criteria for an AAA."
-      }
+      },
+      "difficulty": "advanced",
+      "short_summary": "Largest artery; the abdominal part runs left of midline and bifurcates near L4.",
+      "reviewed_on": null,
+      "review_status": "draft"
     },
     {
       "id": "adrenal",
@@ -610,7 +666,11 @@
         ],
         "ans": 0,
         "exp": "Intracellular lipid lowers CT attenuation to 10 HU or less on non-contrast scans."
-      }
+      },
+      "difficulty": "beginner",
+      "short_summary": "Paired endocrine glands on the upper poles of the kidneys (cortex and medulla).",
+      "reviewed_on": null,
+      "review_status": "draft"
     },
     {
       "id": "appendix",
@@ -647,7 +707,11 @@
         ],
         "ans": 0,
         "exp": "A non-compressible blind-ending tubular structure >6 mm with periappendiceal inflammation suggests appendicitis."
-      }
+      },
+      "difficulty": "beginner",
+      "short_summary": "Blind-ended tube arising from the caecum in the right iliac fossa.",
+      "reviewed_on": null,
+      "review_status": "draft"
     },
     {
       "id": "skull",
@@ -685,7 +749,11 @@
         ],
         "ans": 0,
         "exp": "Bone window (wide WW, high WL) sharply defines cortical interruptions in the calvarium."
-      }
+      },
+      "difficulty": "beginner",
+      "short_summary": "Bony vault protecting the brain, orbits, and inner ear.",
+      "reviewed_on": null,
+      "review_status": "draft"
     },
     {
       "id": "mandible",
@@ -723,7 +791,11 @@
         ],
         "ans": 0,
         "exp": "An orthopantomogram displays the entire mandible and dentition on one curved image."
-      }
+      },
+      "difficulty": "beginner",
+      "short_summary": "Only movable skull bone, articulating at the temporomandibular joints (TMJs).",
+      "reviewed_on": null,
+      "review_status": "draft"
     },
     {
       "id": "cerebellum",
@@ -761,7 +833,11 @@
         ],
         "ans": 0,
         "exp": "The thick petrous temporal bones cause streak artifacts on CT that degrade posterior fossa detail."
-      }
+      },
+      "difficulty": "beginner",
+      "short_summary": "Posterior fossa structure coordinating balance, posture, and fine motor control.",
+      "reviewed_on": null,
+      "review_status": "draft"
     },
     {
       "id": "spinal_cord",
@@ -799,7 +875,11 @@
         ],
         "ans": 0,
         "exp": "MRI offers unmatched soft-tissue contrast for the cord, nerve roots, and CSF spaces."
-      }
+      },
+      "difficulty": "advanced",
+      "short_summary": "Central neural pathway inside the vertebral canal terminating around L1–L2 (conus medullaris).",
+      "reviewed_on": null,
+      "review_status": "draft"
     },
     {
       "id": "cervical_spine",
@@ -837,7 +917,11 @@
         ],
         "ans": 0,
         "exp": "The open-mouth view projects C1 and C2 between the teeth to rule out dens fractures."
-      }
+      },
+      "difficulty": "intermediate",
+      "short_summary": "Seven cervical vertebrae supporting the head; C1 (atlas) and C2 (axis) enable head rotation.",
+      "reviewed_on": null,
+      "review_status": "draft"
     },
     {
       "id": "thoracic_spine",
@@ -875,7 +959,11 @@
         ],
         "ans": 0,
         "exp": "A swimmer's lateral view lowers one arm and elevates the other to clear the shoulders from C7–T2."
-      }
+      },
+      "difficulty": "intermediate",
+      "short_summary": "Twelve rib-bearing vertebrae forming the rigid posterior wall of the thoracic cage.",
+      "reviewed_on": null,
+      "review_status": "draft"
     },
     {
       "id": "lumbar_spine",
@@ -913,7 +1001,11 @@
         ],
         "ans": 0,
         "exp": "A defect (collar) in the pars interarticularis indicates spondylolysis."
-      }
+      },
+      "difficulty": "intermediate",
+      "short_summary": "Five large load-bearing vertebrae; L4–L5 and L5–S1 are the most common sites of disc herniation.",
+      "reviewed_on": null,
+      "review_status": "draft"
     },
     {
       "id": "clavicle",
@@ -951,7 +1043,11 @@
         ],
         "ans": 0,
         "exp": "Roughly 70–80% of clavicle fractures occur in the midshaft, the thinnest transitional zone."
-      }
+      },
+      "difficulty": "beginner",
+      "short_summary": "S-shaped strut connecting the sternum to the acromion; middle third is the most common fracture site.",
+      "reviewed_on": null,
+      "review_status": "draft"
     },
     {
       "id": "scapula",
@@ -989,7 +1085,11 @@
         ],
         "ans": 0,
         "exp": "The humeral head should sit directly over the junction of the Y (the glenoid fossa)."
-      }
+      },
+      "difficulty": "beginner",
+      "short_summary": "Flat triangular bone providing the glenoid fossa for the glenohumeral joint and rotator cuff attachment.",
+      "reviewed_on": null,
+      "review_status": "draft"
     },
     {
       "id": "ribs_sternum",
@@ -1027,7 +1127,11 @@
         ],
         "ans": 0,
         "exp": "A slight RAO rotation projects the sternum over the homogeneous heart shadow."
-      }
+      },
+      "difficulty": "beginner",
+      "short_summary": "Protective bony cage around the heart, lungs, and upper abdominal organs.",
+      "reviewed_on": null,
+      "review_status": "draft"
     },
     {
       "id": "humerus",
@@ -1065,7 +1169,11 @@
         ],
         "ans": 0,
         "exp": "The radial nerve travels directly in the spiral groove along the posterior humeral midshaft."
-      }
+      },
+      "difficulty": "beginner",
+      "short_summary": "Long bone of the upper arm; radial nerve runs in the spiral groove along the midshaft.",
+      "reviewed_on": null,
+      "review_status": "draft"
     },
     {
       "id": "forearm",
@@ -1103,7 +1211,11 @@
         ],
         "ans": 0,
         "exp": "The radiocapitellar line on a true lateral view must bisect the capitellum in all flexion angles."
-      }
+      },
+      "difficulty": "beginner",
+      "short_summary": "Paired forearm bones enabling pronation and supination; distal radius (Colles') is a classic FOOSH fracture.",
+      "reviewed_on": null,
+      "review_status": "draft"
     },
     {
       "id": "hand_bones",
@@ -1141,7 +1253,11 @@
         ],
         "ans": 0,
         "exp": "Scaphoid fractures can be invisible initially; bone resorption or marrow edema on MRI confirms them."
-      }
+      },
+      "difficulty": "beginner",
+      "short_summary": "Carpals (8), metacarpals (5), and phalanges (14) per hand.",
+      "reviewed_on": null,
+      "review_status": "draft"
     },
     {
       "id": "pelvis",
@@ -1179,7 +1295,11 @@
         ],
         "ans": 0,
         "exp": "Widening of the pubic symphysis (>5–10 mm) raises concern for open-book pelvic injury."
-      }
+      },
+      "difficulty": "intermediate",
+      "short_summary": "Closed bony ring formed by innominate bones and sacrum protecting bladder, bowel, and iliac vessels.",
+      "reviewed_on": null,
+      "review_status": "draft"
     },
     {
       "id": "femur",
@@ -1217,7 +1337,11 @@
         ],
         "ans": 0,
         "exp": "MRI detects bone marrow edema and fracture lines long before plain film changes appear."
-      }
+      },
+      "difficulty": "beginner",
+      "short_summary": "Longest and strongest bone in the body; femoral head blood supply depends on medial circumflex artery.",
+      "reviewed_on": null,
+      "review_status": "draft"
     },
     {
       "id": "knee_leg",
@@ -1255,7 +1379,11 @@
         ],
         "ans": 0,
         "exp": "Marrow fat escaping into the joint space creates a sharp horizontal fat-over-blood layer."
-      }
+      },
+      "difficulty": "intermediate",
+      "short_summary": "Weight-bearing tibia, lateral fibula, and sesamoid patella forming the knee and ankle joints.",
+      "reviewed_on": null,
+      "review_status": "draft"
     },
     {
       "id": "deltoid",
@@ -1298,7 +1426,11 @@
         ],
         "ans": 0,
         "exp": "The axillary nerve wraps around the surgical neck of the humerus and innervates the deltoid."
-      }
+      },
+      "difficulty": "beginner",
+      "short_summary": "Primary shoulder abductor (15°–90°), innervated by the axillary nerve (C5–C6).",
+      "reviewed_on": null,
+      "review_status": "draft"
     },
     {
       "id": "rotator_cuff",
@@ -1341,7 +1473,11 @@
         ],
         "ans": 0,
         "exp": "Both MRI and high-resolution ultrasound directly visualize tendon fibers, retraction, and atrophy."
-      }
+      },
+      "difficulty": "advanced",
+      "short_summary": "Four stabilizing muscles (SITS: supraspinatus, infraspinatus, teres minor, subscapularis).",
+      "reviewed_on": null,
+      "review_status": "draft"
     },
     {
       "id": "pectorals",
@@ -1384,7 +1520,11 @@
         ],
         "ans": 0,
         "exp": "Less overlying soft tissue makes the affected side appear darker, mimicking hyperinflation or pneumothorax."
-      }
+      },
+      "difficulty": "beginner",
+      "short_summary": "Anterior chest wall muscles powering humeral adduction and internal rotation.",
+      "reviewed_on": null,
+      "review_status": "draft"
     },
     {
       "id": "trapezius",
@@ -1427,7 +1567,11 @@
         ],
         "ans": 0,
         "exp": "CN XI travels superficially in the posterior triangle of the neck to supply trapezius and SCM."
-      }
+      },
+      "difficulty": "intermediate",
+      "short_summary": "Superficial upper-back muscle elevating and rotating the scapula; innervated by CN XI.",
+      "reviewed_on": null,
+      "review_status": "draft"
     },
     {
       "id": "upper_arm_muscles",
@@ -1470,7 +1614,11 @@
         ],
         "ans": 0,
         "exp": "Sagittal and axial T2/STIR images show the torn tendon stump and surrounding fluid."
-      }
+      },
+      "difficulty": "beginner",
+      "short_summary": "Anterior flexors (biceps/brachialis) and posterior extensor (triceps).",
+      "reviewed_on": null,
+      "review_status": "draft"
     },
     {
       "id": "forearm_muscles",
@@ -1513,7 +1661,11 @@
         ],
         "ans": 0,
         "exp": "Real-time probe observation confirms tendon continuity during active finger flexion/extension."
-      }
+      },
+      "difficulty": "beginner",
+      "short_summary": "Anterior flexor-pronator and posterior extensor-supinator compartments.",
+      "reviewed_on": null,
+      "review_status": "draft"
     },
     {
       "id": "abdominal_muscles",
@@ -1556,7 +1708,11 @@
         ],
         "ans": 0,
         "exp": "Cross-sectional CT directly traces the fascial defect and sac contents."
-      }
+      },
+      "difficulty": "beginner",
+      "short_summary": "Rectus abdominis, external/internal obliques, and transversus abdominis.",
+      "reviewed_on": null,
+      "review_status": "draft"
     },
     {
       "id": "diaphragm",
@@ -1599,7 +1755,11 @@
         ],
         "ans": 0,
         "exp": "The liver sits beneath the right hemidiaphragm, typically elevating it 1–2 cm above the left."
-      }
+      },
+      "difficulty": "advanced",
+      "short_summary": "Primary muscle of respiration separating thorax and abdomen; innervated by C3–C5 (phrenic).",
+      "reviewed_on": null,
+      "review_status": "draft"
     },
     {
       "id": "gluteal",
@@ -1642,7 +1802,11 @@
         ],
         "ans": 0,
         "exp": "MRI easily distinguishes each gluteal tendon insertion and trochanteric bursal fluid."
-      }
+      },
+      "difficulty": "beginner",
+      "short_summary": "Gluteus maximus (hip extensor), medius and minimus (hip abductors).",
+      "reviewed_on": null,
+      "review_status": "draft"
     },
     {
       "id": "quadriceps",
@@ -1685,7 +1849,11 @@
         ],
         "ans": 0,
         "exp": "Loss of the inferior tether allows the quadriceps to pull the patella superiorly."
-      }
+      },
+      "difficulty": "beginner",
+      "short_summary": "Anterior thigh knee extensor group (rectus femoris and three vasti).",
+      "reviewed_on": null,
+      "review_status": "draft"
     },
     {
       "id": "hamstrings",
@@ -1728,7 +1896,11 @@
         ],
         "ans": 0,
         "exp": "STIR suppresses fat signal so intramuscular edema and hematomas stand out brightly."
-      }
+      },
+      "difficulty": "beginner",
+      "short_summary": "Posterior thigh hip extensors and knee flexors attaching to the ischial tuberosity.",
+      "reviewed_on": null,
+      "review_status": "draft"
     },
     {
       "id": "calf",
@@ -1771,7 +1943,11 @@
         ],
         "ans": 0,
         "exp": "A patent normal vein collapses completely under gentle transducer compression."
-      }
+      },
+      "difficulty": "beginner",
+      "short_summary": "Gastrocnemius and soleus converging into the Achilles tendon for ankle plantarflexion.",
+      "reviewed_on": null,
+      "review_status": "draft"
     },
     {
       "id": "back_muscles",
@@ -1814,7 +1990,11 @@
         ],
         "ans": 0,
         "exp": "Replaced muscle fibers fill with fat, appearing bright on T1-weighted sequences."
-      }
+      },
+      "difficulty": "intermediate",
+      "short_summary": "Paraspinal extensor group maintaining upright posture and stabilizing the spine.",
+      "reviewed_on": null,
+      "review_status": "draft"
     },
     {
       "id": "carotid",
@@ -1852,7 +2032,11 @@
         ],
         "ans": 0,
         "exp": "Doppler velocity measurements accurately estimate percent luminal narrowing."
-      }
+      },
+      "difficulty": "beginner",
+      "short_summary": "Major anterior neck arteries supplying blood to the brain; bifurcate around C3–C4.",
+      "reviewed_on": null,
+      "review_status": "draft"
     },
     {
       "id": "vena_cava",
@@ -1890,7 +2074,11 @@
         ],
         "ans": 0,
         "exp": "Elevated right heart pressures distend the IVC and push contrast backward into hepatic veins."
-      }
+      },
+      "difficulty": "advanced",
+      "short_summary": "Great veins returning deoxygenated blood from the upper and lower body to the right atrium.",
+      "reviewed_on": null,
+      "review_status": "draft"
     },
     {
       "id": "coronary_arteries",
@@ -1928,7 +2116,11 @@
         ],
         "ans": 0,
         "exp": "Absence of calcified plaque carries a high negative predictive value in low-to-intermediate risk patients."
-      }
+      },
+      "difficulty": "beginner",
+      "short_summary": "Supply the myocardium directly from the aortic root (LCA: LAD/LCx, and RCA).",
+      "reviewed_on": null,
+      "review_status": "draft"
     },
     {
       "id": "pulmonary_vessels",
@@ -1966,7 +2158,11 @@
         ],
         "ans": 0,
         "exp": "CTPA directly visualizes intraluminal filling defects inside pulmonary arteries."
-      }
+      },
+      "difficulty": "beginner",
+      "short_summary": "Carry deoxygenated blood from right ventricle to lungs and return oxygenated blood to left atrium.",
+      "reviewed_on": null,
+      "review_status": "draft"
     },
     {
       "id": "esophagus",
@@ -2004,7 +2200,11 @@
         ],
         "ans": 0,
         "exp": "Real-time fluoroscopy tracks contrast passage from pharynx through the GE junction."
-      }
+      },
+      "difficulty": "intermediate",
+      "short_summary": "Muscular tube conveying food from pharynx to stomach posterior to the trachea.",
+      "reviewed_on": null,
+      "review_status": "draft"
     }
   ],
   "SYS": {
@@ -3177,7 +3377,9 @@
       "page": "https://commons.wikimedia.org/wiki/File:Pneumothorax_CXR.jpg",
       "source": "Wikimedia Commons (CC BY-SA 2.5)",
       "caption": "Left tension pneumothorax with absent lung markings and mediastinal shift",
-      "organ": "lungs"
+      "organ": "lungs",
+      "difficulty": "advanced",
+      "reviewed_on": null
     },
     {
       "title": "Acute Epidural Hematoma",
@@ -3189,7 +3391,9 @@
       "page": "https://commons.wikimedia.org/wiki/File:EpiduralHematoma.jpg",
       "source": "Wikimedia Commons (CC BY-SA 4.0, James Heilman, MD)",
       "caption": "Non-contrast head CT showing acute epidural hematoma with skull fracture",
-      "organ": "brain"
+      "organ": "brain",
+      "difficulty": "intermediate",
+      "reviewed_on": null
     },
     {
       "title": "Small Bowel Obstruction",
@@ -3201,7 +3405,9 @@
       "page": "https://commons.wikimedia.org/wiki/File:1._Bowel-obstruction-x-ray.jpg",
       "source": "Wikimedia Commons (CC BY-SA 4.0, Igboeze)",
       "caption": "Abdominal radiograph showing dilated bowel loops with air-fluid levels",
-      "organ": "bowel"
+      "organ": "bowel",
+      "difficulty": "intermediate",
+      "reviewed_on": null
     },
     {
       "title": "Acute Subdural Hematoma",
@@ -3213,7 +3419,9 @@
       "page": "https://commons.wikimedia.org/wiki/File:Ct-scan_of_the_brain_with_an_subdural_hematoma.jpg",
       "source": "Wikimedia Commons (CC BY-SA 3.0, Lucien Monfils)",
       "caption": "Head CT showing acute crescent-shaped subdural hematoma",
-      "organ": "brain"
+      "organ": "brain",
+      "difficulty": "intermediate",
+      "reviewed_on": null
     },
     {
       "title": "Acute Pulmonary Embolism (PE)",
@@ -3225,7 +3433,9 @@
       "page": "https://commons.wikimedia.org/wiki/File:Pulmonary_embolism_CTPA.JPEG",
       "source": "Wikimedia Commons (CC BY 2.0, Myat & Ahsan)",
       "caption": "CT pulmonary angiography (CTPA) confirming saddle pulmonary embolism",
-      "organ": "pulmonary_vessels"
+      "organ": "pulmonary_vessels",
+      "difficulty": "advanced",
+      "reviewed_on": null
     },
     {
       "title": "Pneumoperitoneum (Perforated Viscus)",
@@ -3237,7 +3447,9 @@
       "page": "https://commons.wikimedia.org/wiki/File:Pneumoperitoneum_chest_X-ray.jpg",
       "source": "Wikimedia Commons (CC BY 2.0, Bill Rhodes)",
       "caption": "Erect chest radiograph showing free air beneath the diaphragm (pneumoperitoneum)",
-      "organ": "stomach"
+      "organ": "stomach",
+      "difficulty": "advanced",
+      "reviewed_on": null
     },
     {
       "title": "Acute Appendicitis",
@@ -3249,7 +3461,9 @@
       "page": "https://commons.wikimedia.org/wiki/File:CT_scan_of_the_abdomen_showing_acute_appendicitis.jpg",
       "source": "Wikimedia Commons (CC BY-SA 4.0, Cerevisae)",
       "caption": "Abdominal CT demonstrating enlarged appendix suggestive of acute appendicitis",
-      "organ": "appendix"
+      "organ": "appendix",
+      "difficulty": "intermediate",
+      "reviewed_on": null
     },
     {
       "title": "Acute Cholecystitis",
@@ -3261,7 +3475,9 @@
       "page": "https://commons.wikimedia.org/wiki/File:Acute_cholecystitis_as_seen_on_ultrasound_axial_view.jpg",
       "source": "Wikimedia Commons (CC BY-SA 4.0, Cerevisae)",
       "caption": "Ultrasound axial view showing gallbladder wall thickening and gallstones",
-      "organ": "gallbladder"
+      "organ": "gallbladder",
+      "difficulty": "intermediate",
+      "reviewed_on": null
     },
     {
       "title": "Scaphoid Waist Fracture",
@@ -3273,7 +3489,9 @@
       "page": "https://commons.wikimedia.org/wiki/File:X-ray_of_scaphoid_fracture.png",
       "source": "Wikimedia Commons (CC BY 3.0, Gilo1969)",
       "caption": "Wrist radiograph demonstrating a fracture across the scaphoid waist",
-      "organ": "hand_bones"
+      "organ": "hand_bones",
+      "difficulty": "intermediate",
+      "reviewed_on": null
     },
     {
       "title": "Tibial Plateau Fracture (Lipohemarthrosis)",
@@ -3285,7 +3503,9 @@
       "page": "https://commons.wikimedia.org/wiki/File:Lipohemarthrosis.png",
       "source": "Wikimedia Commons (CC BY-SA 3.0, Doc James)",
       "caption": "Horizontal-beam lateral knee radiograph showing fat-fluid level (lipohemarthrosis)",
-      "organ": "knee_leg"
+      "organ": "knee_leg",
+      "difficulty": "intermediate",
+      "reviewed_on": null
     },
     {
       "title": "Lobar Pneumonia",
@@ -3297,7 +3517,9 @@
       "src": "",
       "page": "",
       "source": "",
-      "caption": "Lobar consolidation with air bronchograms"
+      "caption": "Lobar consolidation with air bronchograms",
+      "difficulty": "intermediate",
+      "reviewed_on": null
     },
     {
       "title": "Acute Ischemic Stroke",
@@ -3309,7 +3531,9 @@
       "src": "",
       "page": "",
       "source": "",
-      "caption": "Hyperdense MCA sign / restricted diffusion on DWI"
+      "caption": "Hyperdense MCA sign / restricted diffusion on DWI",
+      "difficulty": "intermediate",
+      "reviewed_on": null
     },
     {
       "title": "Acute Pancreatitis",
@@ -3321,7 +3545,9 @@
       "src": "",
       "page": "",
       "source": "",
-      "caption": "Enlarged pancreas with peripancreatic fat stranding"
+      "caption": "Enlarged pancreas with peripancreatic fat stranding",
+      "difficulty": "intermediate",
+      "reviewed_on": null
     },
     {
       "title": "Urolithiasis (Renal Calculi)",
@@ -3333,7 +3559,9 @@
       "src": "",
       "page": "",
       "source": "",
-      "caption": "Obstructing ureteric calculus with upstream hydronephrosis"
+      "caption": "Obstructing ureteric calculus with upstream hydronephrosis",
+      "difficulty": "intermediate",
+      "reviewed_on": null
     },
     {
       "title": "Anterior Shoulder Dislocation",
@@ -3345,7 +3573,9 @@
       "src": "",
       "page": "",
       "source": "",
-      "caption": "Subcoracoid displacement of the humeral head"
+      "caption": "Subcoracoid displacement of the humeral head",
+      "difficulty": "intermediate",
+      "reviewed_on": null
     },
     {
       "title": "Distal Radius (Colles) Fracture",
@@ -3357,7 +3587,9 @@
       "src": "",
       "page": "",
       "source": "",
-      "caption": "Dorsally angulated distal radius fracture"
+      "caption": "Dorsally angulated distal radius fracture",
+      "difficulty": "intermediate",
+      "reviewed_on": null
     }
   ],
   "IMAGES": [
@@ -3369,7 +3601,9 @@
       "src": "https://commons.wikimedia.org/wiki/Special:FilePath/MRI_T2_Brain_axial_image.jpg?width=960",
       "caption": "Normal axial T2-weighted Brain MRI (CSF bright, cortex gray).",
       "source": "Aaron G. Filler, MD, PhD · Wikimedia Commons (CC BY-SA 3.0)",
-      "page": "https://commons.wikimedia.org/wiki/File:MRI_T2_Brain_axial_image.jpg"
+      "page": "https://commons.wikimedia.org/wiki/File:MRI_T2_Brain_axial_image.jpg",
+      "license_status": "verified_in_source_text",
+      "reviewed_on": null
     },
     {
       "organ": "lungs",
@@ -3379,7 +3613,9 @@
       "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Normal_posteroanterior_(PA)_chest_radiograph_(X-ray).jpg?width=960",
       "caption": "Normal PA Chest Radiograph (X-ray) showing clear lung fields, cardiac silhouette, clavicles, and ribs.",
       "source": "Mikael Häggström · Wikimedia Commons (CC0)",
-      "page": "https://commons.wikimedia.org/wiki/File:Normal_posteroanterior_(PA)_chest_radiograph_(X-ray).jpg"
+      "page": "https://commons.wikimedia.org/wiki/File:Normal_posteroanterior_(PA)_chest_radiograph_(X-ray).jpg",
+      "license_status": "verified_in_source_text",
+      "reviewed_on": null
     },
     {
       "organ": "heart",
@@ -3389,7 +3625,9 @@
       "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Normal_posteroanterior_(PA)_chest_radiograph_(X-ray).jpg?width=960",
       "caption": "Normal PA Chest Radiograph — cardiac silhouette (CTR < 0.50).",
       "source": "Mikael Häggström · Wikimedia Commons (CC0)",
-      "page": "https://commons.wikimedia.org/wiki/File:Normal_posteroanterior_(PA)_chest_radiograph_(X-ray).jpg"
+      "page": "https://commons.wikimedia.org/wiki/File:Normal_posteroanterior_(PA)_chest_radiograph_(X-ray).jpg",
+      "license_status": "verified_in_source_text",
+      "reviewed_on": null
     },
     {
       "organ": "ribs_sternum",
@@ -3399,7 +3637,9 @@
       "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Normal_posteroanterior_(PA)_chest_radiograph_(X-ray).jpg?width=960",
       "caption": "Normal PA Chest Radiograph — bony rib cage and clavicles.",
       "source": "Mikael Häggström · Wikimedia Commons (CC0)",
-      "page": "https://commons.wikimedia.org/wiki/File:Normal_posteroanterior_(PA)_chest_radiograph_(X-ray).jpg"
+      "page": "https://commons.wikimedia.org/wiki/File:Normal_posteroanterior_(PA)_chest_radiograph_(X-ray).jpg",
+      "license_status": "verified_in_source_text",
+      "reviewed_on": null
     },
     {
       "organ": "thoracic_spine",
@@ -3409,7 +3649,9 @@
       "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Normal_lateral_chest_radiograph_(X-ray).jpg?width=960",
       "caption": "Normal Lateral Chest Radiograph showing thoracic vertebral alignment and retrosternal clear space.",
       "source": "Mikael Häggström · Wikimedia Commons (CC0)",
-      "page": "https://commons.wikimedia.org/wiki/File:Normal_lateral_chest_radiograph_(X-ray).jpg"
+      "page": "https://commons.wikimedia.org/wiki/File:Normal_lateral_chest_radiograph_(X-ray).jpg",
+      "license_status": "verified_in_source_text",
+      "reviewed_on": null
     },
     {
       "organ": "diaphragm",
@@ -3419,7 +3661,9 @@
       "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Normal_lateral_chest_radiograph_(X-ray).jpg?width=960",
       "caption": "Normal Lateral Chest Radiograph showing posterior costophrenic angles and diaphragmatic domes.",
       "source": "Mikael Häggström · Wikimedia Commons (CC0)",
-      "page": "https://commons.wikimedia.org/wiki/File:Normal_lateral_chest_radiograph_(X-ray).jpg"
+      "page": "https://commons.wikimedia.org/wiki/File:Normal_lateral_chest_radiograph_(X-ray).jpg",
+      "license_status": "verified_in_source_text",
+      "reviewed_on": null
     },
     {
       "organ": "liver",
@@ -3429,7 +3673,9 @@
       "src": "https://commons.wikimedia.org/wiki/Special:FilePath/CT_Scan_of_Liver_and_Kidneys_(CECT_Abdomen_and_Pelvis).jpg?width=960",
       "caption": "Contrast-enhanced Abdominal CT (CECT) showing normal liver and kidneys.",
       "source": "Wikimedia Commons",
-      "page": "https://commons.wikimedia.org/wiki/File:CT_Scan_of_Liver_and_Kidneys_(CECT_Abdomen_and_Pelvis).jpg"
+      "page": "https://commons.wikimedia.org/wiki/File:CT_Scan_of_Liver_and_Kidneys_(CECT_Abdomen_and_Pelvis).jpg",
+      "license_status": "needs_license_verification",
+      "reviewed_on": null
     },
     {
       "organ": "kidneys",
@@ -3439,7 +3685,9 @@
       "src": "https://commons.wikimedia.org/wiki/Special:FilePath/CT_Scan_of_Liver_and_Kidneys_(CECT_Abdomen_and_Pelvis).jpg?width=960",
       "caption": "Contrast-enhanced Abdominal CT (CECT) showing bilateral renal enhancement.",
       "source": "Wikimedia Commons",
-      "page": "https://commons.wikimedia.org/wiki/File:CT_Scan_of_Liver_and_Kidneys_(CECT_Abdomen_and_Pelvis).jpg"
+      "page": "https://commons.wikimedia.org/wiki/File:CT_Scan_of_Liver_and_Kidneys_(CECT_Abdomen_and_Pelvis).jpg",
+      "license_status": "needs_license_verification",
+      "reviewed_on": null
     },
     {
       "organ": "cervical_spine",
@@ -3449,7 +3697,9 @@
       "src": "https://commons.wikimedia.org/wiki/Special:FilePath/X-ray_of_the_cervical_spine_of_a_20_year_old_male_-_lateral.jpg?width=960",
       "caption": "Normal lateral cervical spine radiograph (20-year-old male) showing vertebral alignment and prevertebral space.",
       "source": "UC San Diego Health · Wikimedia Commons (Public Domain)",
-      "page": "https://commons.wikimedia.org/wiki/File:X-ray_of_the_cervical_spine_of_a_20_year_old_male_-_lateral.jpg"
+      "page": "https://commons.wikimedia.org/wiki/File:X-ray_of_the_cervical_spine_of_a_20_year_old_male_-_lateral.jpg",
+      "license_status": "verified_in_source_text",
+      "reviewed_on": null
     },
     {
       "organ": "pelvis",
@@ -3459,7 +3709,9 @@
       "src": "https://commons.wikimedia.org/wiki/Special:FilePath/X-ray_of_the_pelvis_of_a_3_year_old_male_-_case_2_-_anteroposterior.jpg?width=960",
       "caption": "Normal AP pelvis radiograph (pediatric, 3-year-old male).",
       "source": "UC San Diego Health · Wikimedia Commons (Public Domain)",
-      "page": "https://commons.wikimedia.org/wiki/File:X-ray_of_the_pelvis_of_a_3_year_old_male_-_case_2_-_anteroposterior.jpg"
+      "page": "https://commons.wikimedia.org/wiki/File:X-ray_of_the_pelvis_of_a_3_year_old_male_-_case_2_-_anteroposterior.jpg",
+      "license_status": "verified_in_source_text",
+      "reviewed_on": null
     },
     {
       "organ": "knee_leg",
@@ -3469,7 +3721,9 @@
       "src": "https://commons.wikimedia.org/wiki/Special:FilePath/X-ray_of_a_normal_knee_by_anteroposterior_projection.jpg?width=960",
       "caption": "Normal knee radiograph — anteroposterior (AP) projection.",
       "source": "Wikimedia Commons",
-      "page": "https://commons.wikimedia.org/wiki/File:X-ray_of_a_normal_knee_by_anteroposterior_projection.jpg"
+      "page": "https://commons.wikimedia.org/wiki/File:X-ray_of_a_normal_knee_by_anteroposterior_projection.jpg",
+      "license_status": "needs_license_verification",
+      "reviewed_on": null
     },
     {
       "organ": "femur",
@@ -3479,7 +3733,9 @@
       "src": "https://commons.wikimedia.org/wiki/Special:FilePath/X-ray_of_a_normal_knee_by_lateral_projection.jpg?width=960",
       "caption": "Normal knee radiograph — lateral projection showing distal femur, patella, and proximal tibia.",
       "source": "Wikimedia Commons",
-      "page": "https://commons.wikimedia.org/wiki/File:X-ray_of_a_normal_knee_by_lateral_projection.jpg"
+      "page": "https://commons.wikimedia.org/wiki/File:X-ray_of_a_normal_knee_by_lateral_projection.jpg",
+      "license_status": "needs_license_verification",
+      "reviewed_on": null
     },
     {
       "organ": "lumbar_spine",
@@ -3489,7 +3745,9 @@
       "src": "https://commons.wikimedia.org/wiki/Special:FilePath/AP_lumbar_xray.jpg?width=960",
       "caption": "AP radiograph of a normal lumbar spine",
       "source": "Wikimedia Commons",
-      "page": "https://commons.wikimedia.org/wiki/File:AP_lumbar_xray.jpg"
+      "page": "https://commons.wikimedia.org/wiki/File:AP_lumbar_xray.jpg",
+      "license_status": "needs_license_verification",
+      "reviewed_on": null
     },
     {
       "organ": "hand_bones",
@@ -3499,7 +3757,9 @@
       "source": "Wikimedia Commons (CC0)",
       "page": "https://commons.wikimedia.org/wiki/File:X-ray_of_normal_hand_by_dorsoplantar_projection.jpg",
       "yMin": 260,
-      "yMax": 298
+      "yMax": 298,
+      "license_status": "verified_in_source_text",
+      "reviewed_on": null
     },
     {
       "organ": "skull",
@@ -3509,7 +3769,9 @@
       "source": "Wikimedia Commons (CC0)",
       "page": "https://commons.wikimedia.org/wiki/File:CT_of_a_normal_brain,_coronal_12.png",
       "yMin": 12,
-      "yMax": 68
+      "yMax": 68,
+      "license_status": "verified_in_source_text",
+      "reviewed_on": null
     },
     {
       "organ": "gallbladder",
@@ -3519,7 +3781,9 @@
       "source": "Wikimedia Commons (CC BY-SA 4.0, Ptrump16)",
       "page": "https://commons.wikimedia.org/wiki/File:Gallbladder_and_common_bile_duct_ultrasound.jpg",
       "yMin": 188,
-      "yMax": 206
+      "yMax": 206,
+      "license_status": "verified_in_source_text",
+      "reviewed_on": null
     },
     {
       "organ": "scapula",
@@ -3529,7 +3793,9 @@
       "source": "Wikimedia Commons (CC0)",
       "page": "https://commons.wikimedia.org/wiki/File:Y-projection_X-ray_of_a_normal_shoulder.jpg",
       "yMin": 102,
-      "yMax": 152
+      "yMax": 152,
+      "license_status": "verified_in_source_text",
+      "reviewed_on": null
     },
     {
       "organ": "forearm",
@@ -3539,7 +3805,9 @@
       "source": "Wikimedia Commons (CC BY-SA 3.0, Challiyan)",
       "page": "https://commons.wikimedia.org/wiki/File:X_ray_of_Fore_arm_ap_and_lat_view.jpg",
       "yMin": 192,
-      "yMax": 265
+      "yMax": 265,
+      "license_status": "verified_in_source_text",
+      "reviewed_on": null
     },
     {
       "organ": "spleen",
@@ -3549,7 +3817,9 @@
       "source": "Wikimedia Commons (CC BY-SA 4.0, Ptrump16)",
       "page": "https://commons.wikimedia.org/wiki/File:Spleen_ultrasound.jpg",
       "yMin": 178,
-      "yMax": 199
+      "yMax": 199,
+      "license_status": "verified_in_source_text",
+      "reviewed_on": null
     },
     {
       "organ": "aorta",
@@ -3559,7 +3829,9 @@
       "source": "Wikimedia Commons (Frank Gaillard / Radiopaedia)",
       "page": "https://commons.wikimedia.org/wiki/File:Abdominal_aorta.jpg",
       "yMin": 176,
-      "yMax": 250
+      "yMax": 250,
+      "license_status": "needs_license_verification",
+      "reviewed_on": null
     },
     {
       "organ": "trachea",
@@ -3569,7 +3841,9 @@
       "source": "Wikimedia Commons (CC0)",
       "page": "https://commons.wikimedia.org/wiki/File:Drawing_and_CT_Scan_of_Normal_Epiglottis_and_Surrounding_Structures.png",
       "yMin": 72,
-      "yMax": 120
+      "yMax": 120,
+      "license_status": "verified_in_source_text",
+      "reviewed_on": null
     },
     {
       "organ": "carotid",
@@ -3579,7 +3853,9 @@
       "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Left_proximal_internal_carotid_artery_normal_spectral_doppler.jpg?width=960",
       "caption": "Normal spectral Doppler ultrasound of the left proximal internal carotid artery.",
       "source": "Cerevisae · Wikimedia Commons (CC BY-SA 4.0)",
-      "page": "https://commons.wikimedia.org/wiki/File:Left_proximal_internal_carotid_artery_normal_spectral_doppler.jpg"
+      "page": "https://commons.wikimedia.org/wiki/File:Left_proximal_internal_carotid_artery_normal_spectral_doppler.jpg",
+      "license_status": "verified_in_source_text",
+      "reviewed_on": null
     },
     {
       "organ": "esophagus",
@@ -3589,7 +3865,9 @@
       "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Normal_barium_swallow_animation.gif",
       "caption": "Normal barium swallow (animated fluoroscopy showing contrast passing through the esophagus).",
       "source": "Hellerhoff / Anka Friedrich · Wikimedia Commons (CC BY 4.0)",
-      "page": "https://commons.wikimedia.org/wiki/File:Normal_barium_swallow_animation.gif"
+      "page": "https://commons.wikimedia.org/wiki/File:Normal_barium_swallow_animation.gif",
+      "license_status": "verified_in_source_text",
+      "reviewed_on": null
     },
     {
       "organ": "coronary_arteries",
@@ -3599,7 +3877,9 @@
       "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Ct-angiography.png?width=960",
       "caption": "Contrast-enhanced dual-source CT coronary angiography (CTA).",
       "source": "Scheffel H et al. · Wikimedia Commons (CC BY 2.5)",
-      "page": "https://commons.wikimedia.org/wiki/File:Ct-angiography.png"
+      "page": "https://commons.wikimedia.org/wiki/File:Ct-angiography.png",
+      "license_status": "verified_in_source_text",
+      "reviewed_on": null
     },
     {
       "organ": "spinal_cord",
@@ -3609,7 +3889,9 @@
       "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Lumbar_MRI_t2-tse-rst-sagittal_10.jpg?width=960",
       "caption": "Sagittal T2-weighted lumbar MRI showing the distal spinal cord and conus medullaris.",
       "source": "Stillwaterising · Wikimedia Commons (CC0)",
-      "page": "https://commons.wikimedia.org/wiki/File:Lumbar_MRI_t2-tse-rst-sagittal_10.jpg"
+      "page": "https://commons.wikimedia.org/wiki/File:Lumbar_MRI_t2-tse-rst-sagittal_10.jpg",
+      "license_status": "verified_in_source_text",
+      "reviewed_on": null
     },
     {
       "organ": "appendix",
@@ -3619,7 +3901,9 @@
       "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Ultrasonography_of_a_normal_appendix_without_and_with_compression.jpg?width=960",
       "caption": "Ultrasound of a normal compressible appendix (4 mm diameter) without and with graded compression.",
       "source": "Mikael Häggström · Wikimedia Commons (CC0)",
-      "page": "https://commons.wikimedia.org/wiki/File:Ultrasonography_of_a_normal_appendix_without_and_with_compression.jpg"
+      "page": "https://commons.wikimedia.org/wiki/File:Ultrasonography_of_a_normal_appendix_without_and_with_compression.jpg",
+      "license_status": "verified_in_source_text",
+      "reviewed_on": null
     },
     {
       "organ": "bladder",
@@ -3629,7 +3913,9 @@
       "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Normal_hysterosonography.png?width=960",
       "caption": "Pelvic ultrasound (sonohysterography) showing the normal anechoic urinary bladder anteriorly (bottom right).",
       "source": "Mikael Häggström · Wikimedia Commons (CC0)",
-      "page": "https://commons.wikimedia.org/wiki/File:Normal_hysterosonography.png"
+      "page": "https://commons.wikimedia.org/wiki/File:Normal_hysterosonography.png",
+      "license_status": "verified_in_source_text",
+      "reviewed_on": null
     },
     {
       "organ": "pancreas",
@@ -3639,7 +3925,9 @@
       "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Normal_Pancreas_VS_Pancreatic_Agenesis.png?width=960",
       "caption": "MRI comparison of a normal pancreas versus dorsal pancreatic agenesis.",
       "source": "ChocChocsugarsugar · Wikimedia Commons (CC BY-SA 4.0)",
-      "page": "https://commons.wikimedia.org/wiki/File:Normal_Pancreas_VS_Pancreatic_Agenesis.png"
+      "page": "https://commons.wikimedia.org/wiki/File:Normal_Pancreas_VS_Pancreatic_Agenesis.png",
+      "license_status": "verified_in_source_text",
+      "reviewed_on": null
     },
     {
       "organ": "mandible",
@@ -3649,7 +3937,9 @@
       "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Dental_Panorama_X-ray.jpg?width=960",
       "caption": "Normal adult panoramic dental radiograph (OPG) demonstrating mandible body, ramus, condyles, and dentition.",
       "source": "Farhang Amini · Wikimedia Commons (CC BY 4.0)",
-      "page": "https://commons.wikimedia.org/wiki/File:Dental_Panorama_X-ray.jpg"
+      "page": "https://commons.wikimedia.org/wiki/File:Dental_Panorama_X-ray.jpg",
+      "license_status": "verified_in_source_text",
+      "reviewed_on": null
     },
     {
       "organ": "vena_cava",
@@ -3659,7 +3949,9 @@
       "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Inferior_vena_cava_ultrasound.gif",
       "caption": "Animated ultrasound of a normal inferior vena cava (IVC) showing respiratory variability.",
       "source": "Tinss · Wikimedia Commons (CC BY-SA 4.0)",
-      "page": "https://commons.wikimedia.org/wiki/File:Inferior_vena_cava_ultrasound.gif"
+      "page": "https://commons.wikimedia.org/wiki/File:Inferior_vena_cava_ultrasound.gif",
+      "license_status": "verified_in_source_text",
+      "reviewed_on": null
     },
     {
       "organ": "pancreas",
@@ -3669,7 +3961,9 @@
       "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Pancreas_ultrasound_normal.jpg?width=960",
       "caption": "Abdominal ultrasound of a normal pancreas (labeled with splenic vein and IVC landmarks).",
       "source": "Ptrump16 · Wikimedia Commons (CC BY-SA 4.0)",
-      "page": "https://commons.wikimedia.org/wiki/File:Pancreas_ultrasound_normal.jpg"
+      "page": "https://commons.wikimedia.org/wiki/File:Pancreas_ultrasound_normal.jpg",
+      "license_status": "verified_in_source_text",
+      "reviewed_on": null
     },
     {
       "organ": "clavicle",
@@ -3679,7 +3973,9 @@
       "src": "https://commons.wikimedia.org/wiki/Special:FilePath/AP_radiograph_demonstrating_companion_shadow_of_the_clavicle.jpg?width=960",
       "caption": "AP radiograph demonstrating the clavicle and its normal companion shadow.",
       "source": "Jto410 · Wikimedia Commons (CC BY-SA 3.0)",
-      "page": "https://commons.wikimedia.org/wiki/File:AP_radiograph_demonstrating_companion_shadow_of_the_clavicle.jpg"
+      "page": "https://commons.wikimedia.org/wiki/File:AP_radiograph_demonstrating_companion_shadow_of_the_clavicle.jpg",
+      "license_status": "verified_in_source_text",
+      "reviewed_on": null
     },
     {
       "organ": "pulmonary_vessels",
@@ -3689,7 +3985,9 @@
       "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Pulmonary_embolism_CTPA.JPEG?width=960",
       "caption": "CT pulmonary angiography (CTPA) demonstrating bilateral pulmonary arteries with a saddle embolus filling defect (teaching example).",
       "source": "Aung Myat & Arif Ahsan · Wikimedia Commons (CC BY 2.0)",
-      "page": "https://commons.wikimedia.org/wiki/File:Pulmonary_embolism_CTPA.JPEG"
+      "page": "https://commons.wikimedia.org/wiki/File:Pulmonary_embolism_CTPA.JPEG",
+      "license_status": "verified_in_source_text",
+      "reviewed_on": null
     },
     {
       "organ": "thyroid",
@@ -3699,7 +3997,9 @@
       "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Thyroid_ultrasound_110316083054_0832120.jpg?width=960",
       "caption": "Transverse ultrasound view through the thyroid gland.",
       "source": "Nevit Dilmen · Wikimedia Commons (CC BY-SA 3.0)",
-      "page": "https://commons.wikimedia.org/wiki/File:Thyroid_ultrasound_110316083054_0832120.jpg"
+      "page": "https://commons.wikimedia.org/wiki/File:Thyroid_ultrasound_110316083054_0832120.jpg",
+      "license_status": "verified_in_source_text",
+      "reviewed_on": null
     },
     {
       "organ": "adrenal",
@@ -3709,7 +4009,9 @@
       "src": "https://commons.wikimedia.org/wiki/Special:FilePath/CT_of_adrenal_adenoma.jpg?width=960",
       "caption": "Non-contrast axial CT demonstrating an incidental low-attenuation adrenal adenoma (teaching example).",
       "source": "Guerrisi et al., 2013 · Wikimedia Commons (CC BY 4.0)",
-      "page": "https://commons.wikimedia.org/wiki/File:CT_of_adrenal_adenoma.jpg"
+      "page": "https://commons.wikimedia.org/wiki/File:CT_of_adrenal_adenoma.jpg",
+      "license_status": "verified_in_source_text",
+      "reviewed_on": null
     },
     {
       "organ": "bowel",
@@ -3719,7 +4021,9 @@
       "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Upright_abdominal_X-ray_demonstrating_a_bowel_obstruction.jpg?width=960",
       "caption": "Upright abdominal radiograph demonstrating bowel obstruction with dilated loops and air-fluid levels (teaching example).",
       "source": "Doc James · Wikimedia Commons (CC BY-SA 3.0)",
-      "page": "https://commons.wikimedia.org/wiki/File:Upright_abdominal_X-ray_demonstrating_a_bowel_obstruction.jpg"
+      "page": "https://commons.wikimedia.org/wiki/File:Upright_abdominal_X-ray_demonstrating_a_bowel_obstruction.jpg",
+      "license_status": "verified_in_source_text",
+      "reviewed_on": null
     },
     {
       "organ": "cerebellum",
@@ -3729,7 +4033,9 @@
       "src": "https://commons.wikimedia.org/wiki/Special:FilePath/MRI_brain_sagittal_section.jpg?width=960",
       "caption": "Midline sagittal brain MRI cleanly showing the normal cerebellum, fourth ventricle, and brainstem.",
       "source": "Wikimedia Commons (CC BY-SA 2.0)",
-      "page": "https://commons.wikimedia.org/wiki/File:MRI_brain_sagittal_section.jpg"
+      "page": "https://commons.wikimedia.org/wiki/File:MRI_brain_sagittal_section.jpg",
+      "license_status": "verified_in_source_text",
+      "reviewed_on": null
     },
     {
       "organ": "humerus",
@@ -3739,7 +4045,9 @@
       "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Radiocapitellar_line_-_normal.jpg?width=960",
       "caption": "Normal elbow radiograph showing the distal humerus and radiocapitellar line alignment.",
       "source": "Kilborn et al., 2015 · Wikimedia Commons (CC BY-SA 4.0)",
-      "page": "https://commons.wikimedia.org/wiki/File:Radiocapitellar_line_-_normal.jpg"
+      "page": "https://commons.wikimedia.org/wiki/File:Radiocapitellar_line_-_normal.jpg",
+      "license_status": "verified_in_source_text",
+      "reviewed_on": null
     },
     {
       "organ": "stomach",
@@ -3749,7 +4057,9 @@
       "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Maag.jpg?width=960",
       "caption": "Double-contrast radiograph of the stomach using barium sulfate (positive contrast) and CO2 (negative contrast).",
       "source": "Lucien Monfils · Wikimedia Commons",
-      "page": "https://commons.wikimedia.org/wiki/File:Maag.jpg"
+      "page": "https://commons.wikimedia.org/wiki/File:Maag.jpg",
+      "license_status": "needs_license_verification",
+      "reviewed_on": null
     },
     {
       "organ": "rotator_cuff",
@@ -3759,7 +4069,9 @@
       "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Subacromial_Impingement_with_Supraspinatus_Rupture.jpg?width=960",
       "caption": "Shoulder MRI demonstrating subacromial impingement with a partial supraspinatus tendon tear (teaching example).",
       "source": "Wikimedia Commons (CC BY-SA 4.0)",
-      "page": "https://commons.wikimedia.org/wiki/File:Subacromial_Impingement_with_Supraspinatus_Rupture.jpg"
+      "page": "https://commons.wikimedia.org/wiki/File:Subacromial_Impingement_with_Supraspinatus_Rupture.jpg",
+      "license_status": "verified_in_source_text",
+      "reviewed_on": null
     },
     {
       "organ": "calf",
@@ -3769,7 +4081,9 @@
       "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Achillessehnenruptur_Sono.jpg?width=960",
       "caption": "Ultrasound of an Achilles tendon rupture showing tendon fiber discontinuity (red line; teaching example).",
       "source": "Hellerhoff · Wikimedia Commons (CC BY-SA 3.0)",
-      "page": "https://commons.wikimedia.org/wiki/File:Achillessehnenruptur_Sono.jpg"
+      "page": "https://commons.wikimedia.org/wiki/File:Achillessehnenruptur_Sono.jpg",
+      "license_status": "verified_in_source_text",
+      "reviewed_on": null
     },
     {
       "organ": "pectorals",
@@ -3779,7 +4093,9 @@
       "src": "https://commons.wikimedia.org/wiki/Special:FilePath/CT_pyomyositis.jpg?width=960",
       "caption": "Contrast-enhanced axial CT showing pyomyositis of the right pectoralis major muscle (teaching example).",
       "source": "Jto410 · Wikimedia Commons (CC BY-SA 3.0)",
-      "page": "https://commons.wikimedia.org/wiki/File:CT_pyomyositis.jpg"
+      "page": "https://commons.wikimedia.org/wiki/File:CT_pyomyositis.jpg",
+      "license_status": "verified_in_source_text",
+      "reviewed_on": null
     },
     {
       "organ": "upper_arm_muscles",
@@ -3789,7 +4105,9 @@
       "src": "https://commons.wikimedia.org/wiki/Special:FilePath/MRI._rupture_of_the_distal_biceps_tendon..jpg?width=960",
       "caption": "MRI of the upper arm and elbow demonstrating a ruptured distal biceps tendon with proximal retraction (teaching example).",
       "source": "RSatUSZ · Wikimedia Commons (CC BY-SA 3.0)",
-      "page": "https://commons.wikimedia.org/wiki/File:MRI._rupture_of_the_distal_biceps_tendon..jpg"
+      "page": "https://commons.wikimedia.org/wiki/File:MRI._rupture_of_the_distal_biceps_tendon..jpg",
+      "license_status": "verified_in_source_text",
+      "reviewed_on": null
     },
     {
       "organ": "abdominal_muscles",
@@ -3799,7 +4117,9 @@
       "src": "https://commons.wikimedia.org/wiki/Special:FilePath/CT_of_rectus_sheath_hematomas.png?width=960",
       "caption": "Abdominal CT showing a left rectus sheath hematoma and abdominal wall muscle layers (teaching example).",
       "source": "Mikael Häggström · Wikimedia Commons (CC0)",
-      "page": "https://commons.wikimedia.org/wiki/File:CT_of_rectus_sheath_hematomas.png"
+      "page": "https://commons.wikimedia.org/wiki/File:CT_of_rectus_sheath_hematomas.png",
+      "license_status": "verified_in_source_text",
+      "reviewed_on": null
     },
     {
       "organ": "gluteal",
@@ -3809,7 +4129,9 @@
       "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Pyomyositis_MRI.jpg?width=960",
       "caption": "Axial T2 MRI of the gluteal and hip region showing muscle planes in relation to the sciatic nerve (teaching example).",
       "source": "Kamal et al., 2008 · Wikimedia Commons (CC BY 2.0)",
-      "page": "https://commons.wikimedia.org/wiki/File:Pyomyositis_MRI.jpg"
+      "page": "https://commons.wikimedia.org/wiki/File:Pyomyositis_MRI.jpg",
+      "license_status": "verified_in_source_text",
+      "reviewed_on": null
     },
     {
       "organ": "deltoid",
@@ -3819,7 +4141,9 @@
       "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Subacromial_Impingement_with_Supraspinatus_Rupture.jpg?width=960",
       "caption": "Coronal shoulder MRI showing the lateral deltoid muscle contour and subdeltoid space alongside supraspinatus impingement (teaching example).",
       "source": "Wikimedia Commons (CC BY-SA 4.0)",
-      "page": "https://commons.wikimedia.org/wiki/File:Subacromial_Impingement_with_Supraspinatus_Rupture.jpg"
+      "page": "https://commons.wikimedia.org/wiki/File:Subacromial_Impingement_with_Supraspinatus_Rupture.jpg",
+      "license_status": "verified_in_source_text",
+      "reviewed_on": null
     },
     {
       "organ": "trapezius",
@@ -3829,7 +4153,9 @@
       "src": "https://commons.wikimedia.org/wiki/Special:FilePath/T1-Weighted_MRI_FSHD_left_lower_trapezius.jpg?width=960",
       "caption": "Axial T1-weighted thoracic MRI at T8 demonstrating the lower trapezius muscle (teaching example showing left/right asymmetry).",
       "source": "Wikimedia Commons",
-      "page": "https://commons.wikimedia.org/wiki/File:T1-Weighted_MRI_FSHD_left_lower_trapezius.jpg"
+      "page": "https://commons.wikimedia.org/wiki/File:T1-Weighted_MRI_FSHD_left_lower_trapezius.jpg",
+      "license_status": "needs_license_verification",
+      "reviewed_on": null
     },
     {
       "organ": "back_muscles",
@@ -3839,7 +4165,9 @@
       "src": "https://commons.wikimedia.org/wiki/Special:FilePath/T1-Weighted_MRI_FSHD_left_lower_trapezius.jpg?width=960",
       "caption": "Axial T1-weighted thoracic MRI showing the paraspinal (erector spinae) and latissimus dorsi muscles.",
       "source": "Wikimedia Commons",
-      "page": "https://commons.wikimedia.org/wiki/File:T1-Weighted_MRI_FSHD_left_lower_trapezius.jpg"
+      "page": "https://commons.wikimedia.org/wiki/File:T1-Weighted_MRI_FSHD_left_lower_trapezius.jpg",
+      "license_status": "needs_license_verification",
+      "reviewed_on": null
     },
     {
       "organ": "forearm_muscles",
@@ -3849,7 +4177,9 @@
       "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Epicondylitis_in_MRI.JPG?width=960",
       "caption": "Elbow MRI demonstrating lateral epicondylitis (tennis elbow) at the common forearm extensor origin (teaching example).",
       "source": "Dr. Harry Gouvas · Wikimedia Commons (CC BY-SA 3.0)",
-      "page": "https://commons.wikimedia.org/wiki/File:Epicondylitis_in_MRI.JPG"
+      "page": "https://commons.wikimedia.org/wiki/File:Epicondylitis_in_MRI.JPG",
+      "license_status": "verified_in_source_text",
+      "reviewed_on": null
     },
     {
       "organ": "quadriceps",
@@ -3859,7 +4189,9 @@
       "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Diabetic_Myonecrosis_Ax_T2_MRI.JPG?width=960",
       "caption": "Axial fat-suppressed T2 MRI of the thighs showing anterior (quadriceps) and medial adductor muscle compartments (teaching example).",
       "source": "Jto410 · Wikimedia Commons (CC BY-SA 3.0)",
-      "page": "https://commons.wikimedia.org/wiki/File:Diabetic_Myonecrosis_Ax_T2_MRI.JPG"
+      "page": "https://commons.wikimedia.org/wiki/File:Diabetic_Myonecrosis_Ax_T2_MRI.JPG",
+      "license_status": "verified_in_source_text",
+      "reviewed_on": null
     },
     {
       "organ": "hamstrings",
@@ -3869,7 +4201,28 @@
       "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Hamstring_tear_STIR_cor_annotatios.jpg?width=960",
       "caption": "Coronal STIR MRI demonstrating a proximal hamstring avulsion at the ischial tuberosity with tendon retraction (teaching example).",
       "source": "Hellerhoff · Wikimedia Commons (CC BY-SA 3.0)",
-      "page": "https://commons.wikimedia.org/wiki/File:Hamstring_tear_STIR_cor_annotatios.jpg"
+      "page": "https://commons.wikimedia.org/wiki/File:Hamstring_tear_STIR_cor_annotatios.jpg",
+      "license_status": "verified_in_source_text",
+      "reviewed_on": null
     }
-  ]
+  ],
+  "REVIEW": {
+    "status": "educational draft, not yet reviewed by a clinical expert",
+    "reviewers": [],
+    "reviewed_on": null,
+    "scope": [
+      "anatomy and organ descriptions",
+      "imaging positions and criteria",
+      "physiology reference values",
+      "quiz questions",
+      "clinical case teaching notes"
+    ],
+    "images_pending_license_verification": 9,
+    "difficulty_levels": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ]
+  },
+  "SCHEMA_VERSION": 2
 }

@@ -1,0 +1,53 @@
+name: RadiEye CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  audit-and-e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Run static audit & parity checks
+        run: python3 tools/audit_app.py
+
+      - name: Verify 3D GLB model node names
+        run: |
+          node tools/check_model.mjs models/anatomy-male.glb
+          node tools/check_model.mjs models/anatomy-female.glb
+
+      - name: Syntax-check test & codec scripts
+        run: |
+          node --check tools/e2e_smoke.mjs
+          node --check tools/e2e_transitions.mjs
+          node --check vendor/dicom/codec-loader.js
+
+      - name: Install Playwright Chromium
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+
+      - name: Serve app and run E2E smoke + transition tests
+        run: |
+          python3 -m http.server 8000 &
+          SERVER_PID=$!
+          sleep 2
+          node tools/e2e_smoke.mjs http://localhost:8000/ --offline
+          node tools/e2e_transitions.mjs http://localhost:8000/
+          kill $SERVER_PID || true

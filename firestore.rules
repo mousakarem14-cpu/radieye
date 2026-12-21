@@ -1,0 +1,30 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isOwner(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    // Shape written by the app: { progress: { resetAt, seenAt, poseTomb, quiz, poses, updatedAt } }.
+    // Only these fields are accepted, each with the right type and a cap on how many entries it may hold.
+    function validProgress(p) {
+      return p is map
+        && p.keys().hasOnly(['resetAt', 'seenAt', 'poseTomb', 'quiz', 'poses', 'updatedAt'])
+        && (!('resetAt' in p) || (p.resetAt is number && p.resetAt >= 0))
+        && (!('updatedAt' in p) || (p.updatedAt is number && p.updatedAt >= 0))
+        && (!('seenAt' in p) || (p.seenAt is map && p.seenAt.size() <= 300))
+        && (!('poseTomb' in p) || (p.poseTomb is map && p.poseTomb.size() <= 200))
+        && (!('quiz' in p) || (p.quiz is map && p.quiz.size() <= 1000))
+        && (!('poses' in p) || (p.poses is map && p.poses.size() <= 100));
+    }
+
+    // Each signed-in user can read, write and delete only their own progress document.
+    match /users/{userId} {
+      allow read, delete: if isOwner(userId);
+      allow create, update: if isOwner(userId)
+        && request.resource.data.keys().hasOnly(['progress'])
+        && validProgress(request.resource.data.progress);
+    }
+  }
+}

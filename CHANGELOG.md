@@ -1,0 +1,73 @@
+# RadiEye Changelog
+
+## v81 (Weekly Articles, merged into v80)
+
+Base: v80. Everything v80 fixed is kept (visible error state, absolute share tags, `sitemap.xml`, `robots.txt`, per-organ deep links, deferred three.js with no prefetch, the licence text, the contact and report action), together with the v79 automation (`.github/workflows/ci.yml`, `.nojekyll`, `tools/extract_strings.py` with `review_strings.csv`).
+
+- **Articles section.** `articles.js` and a `Weekly articles` menu entry, ported from the earlier v64 build and adapted to v80's section renderer. It renders only items the owner approved in `content/feed.json`, and drops any item that is not `approved`, has no `https` link, has no Arabic summary (under 20 characters), or carries a licence outside CC BY / CC0 / public domain. Nothing approved means no menu entry and no empty section.
+- **Feed shape.** `content/feed.json` gains an `articles` array next to `cases`, `organLessons` and `references`. The existing non-blocking loader now hands `feed.articles` and `updatedAt` to `RadiEyeArticles.set()`; a failed or missing feed still leaves the built-in content untouched.
+- **Review pipeline.** `scripts/fetch-feed.mjs` (Europe PMC, licence allow-list, `pending` only), `scripts/validate-feed.mjs` (same rules as the app, run in CI), `scripts/pending-review.mjs` (stops the job while a review PR is open, fails closed), `sources/news.json`, `.github/workflows/weekly-feed.yml` (dated branch per run, no force push, skips when a review is open) and `.github/workflows/validate-feed.yml`. `WEEKLY-FEED.md` documents the weekly review.
+- **Paths adapted to v80.** The scripts and workflows default to `content/feed.json`, where v80 keeps its feed, instead of the old root `feed.json`.
+- **Section handle for the feed loader.** The live-feed loader runs in a later script block than the section renderer, so `openSection` is now exposed as `window.RADIEYE_OPEN_SECTION`. Before this, the loader's "re-open the cases section after new items arrive" call referenced a function it could not see.
+- **Section state reset.** Opening any section now clears the articles' RTL class and resets the eyebrow/title direction, so the Arabic article layout cannot leak into another section.
+- `sw.js` cache bumped to `radieye-v81`, with `articles.js` and `content/feed.json` added to `CORE`.
+
+## v80 (Fixes re-applied on the v79 base)
+Base: the owner's v79. Everything v79 added is kept: `.github/workflows/ci.yml`, `.nojekyll`, `tools/extract_strings.py` with `review_strings.csv`, and the v67-v79 changelog below.
+
+- **Visible error state.** `openSection` and `openOrgan` now run their render inside a guard. If a render throws, the screen shows the section name, a plain-words reason, `Try again` and `Go back`, and the real error goes to the console. Before this, a failed render left a blank screen. (v79 had none.)
+- **Share tags and crawl files.** `og:url`, `og:image`, `og:image:alt`, `twitter:image`, `twitter:image:alt` and `canonical` are now absolute on `https://mousakarem14-cpu.github.io/radieye/`; `og-image.png` is copied to the site root so the image URL resolves today; `sitemap.xml` (52 URLs: the app, the DICOM viewer and one per organ) and `robots.txt` are restored. (v79 still had `https://YOUR-SITE/`, a relative `og:image`, and no sitemap or robots.)
+- **Per-organ deep links.** `#/organ/heart` opens that organ on a fresh load, the page title becomes `Heart — RadiEye`, and the address bar keeps the link. An unknown id opens the app normally. A `Copy link` button in the organ sheet copies the absolute URL. (v79 had no hash routing.)
+- **Real weight fix.** The background 7.6 MB model prefetch is deleted, and three.js is imported only when the 3D view is opened (`loadThree()`). First load drops from about 1.76 MB to 439 KB (6 requests to 2), measured in Chrome at 390 and 1280. (v79 still imported three.js at startup and kept the prefetch behind a slow-network guard.)
+- **Accurate model licence.** The attribution meta tag, `ATTRIBUTION.md`, the Sources panel and `README.md` now say what the LSDB pages say: the BodyParts3D licence page (last updated 2025-02-27) states CC BY 4.0, and an LSDB notice dated 2026-11-26 says some OBJ files still carry an old CC BY-SA 2.1 JP header comment while the current licence is CC BY 4.0. Which files this model came from is still unverified, and the owner has to confirm it. (v79 stated CC BY-SA 2.1 JP as the licence.)
+- **Contact and problem reports.** `mousakarem14@gmail.com` is set as the contact address: a footer line in the intro, the Privacy panel and the Sources panel. `Report a problem` opens a plain `mailto:` with the section, the app version and the browser user agent already in the body, and asks the user to describe what happened. Nothing is sent automatically, there is no third-party form and no tracking. (v79 had a feedback slot but no address and no report action.)
+- **Test harness timing.** `tools/e2e_transitions.mjs` waits for the organ sheet to finish opening before clicking `Show in 3D`; the fixed 700 ms wait failed on a loaded machine even on the untouched v79.
+- `sw.js` cache bumped to `radieye-v80`.
+
+## v79 (Week 1 Automation & Review Pack)
+- Added `.nojekyll` for clean GitHub Pages publishing.
+- Added `.github/workflows/ci.yml` running `audit_app.py`, `check_model.mjs`, syntax checks, and Playwright E2E tests (`e2e_smoke.mjs --offline` + `e2e_transitions.mjs`) on every push/PR.
+- Added `tools/extract_strings.py` and generated `review_strings.csv` as a single source of truth for clinical review and Arabic translation.
+
+## v78 (P0 Bugfix Release)
+- **Fixed `Cases` crash (`ReferenceError: BY_ID is not defined`)**: defined `BY_ID` from `DATA.ORGANS` inside the `cases` renderer in `index.html`.
+- **Fixed hidden DICOM error message**: moved `#err` out of `#drop` into a persistent visible `#err-bar` alert banner in `dicom-viewer.html` so unsupported files (e.g. JPEG 2000) always show an error even after another file is already loaded.
+- **Removed LOD 404 console errors**: gated `pickLodUrl` behind `ENABLE_LOD_FILES = false` until `tools/make_lod_models.sh` is run locally.
+- **Stopped unconditional 7.6 MB background GLB prefetch on constrained networks**: respects `navigator.connection.saveData`, `2g`/`3g`, and `deviceMemory <= 4`.
+- **Corrected 3D model license notice**: updated `radieye-model-attribution` meta tag and `ATTRIBUTION.md` to warn that BodyParts3D (DBCLS) is CC BY-SA 2.1 JP (ShareAlike), not plain CC BY 4.0.
+- **Added this `CHANGELOG.md`**.
+
+## v77 (RC Stabilization)
+- Horizontal mobile scroll polish for `.vtabs` (`<= 640px`).
+- `try/catch` guard on `localStorage` read for `radieye_quality`.
+- Extended `tools/e2e_transitions.mjs` and updated `tools/QA_CHECKLIST.md`.
+
+## v76
+- Added DICOM `Split View` toggle, visible `Spaced Repetition · Due Now` card inside `Learning Lab`, bilingual `EN + AR` organ-name toggle (using existing `o.ar` entries; note: full UI translation remains paused), and interactive `Spotter` clue quiz.
+
+## v75
+- Added `pickLodUrl` fallback hook, same-origin `postMessage` sync between docked `dicom-viewer.html` and 3D section cut, and `window.RADIEYE_SR` localStorage error tracking.
+
+## v74
+- Added isolated UI polish/FX blocks (`#radieye-fx-v74`, `#radieye-fx-controller`), `Auto-Scan` sweep, optional `X-ray beam FX`, `Heartbeat` badge, quiz pop/shake, and `prefers-reduced-motion` support.
+
+## v73
+- Added `vendor/dicom/codec-loader.js` (native browser 8-bit JPEG Baseline + WASM adapter hook), `vendor/dicom/README.md`, and offline `CORE` caching.
+
+## v72
+- Added `Learning Lab` modal with difficulty filters (`beginner`/`intermediate`/`advanced`) and `PHYS_JOINTS` quick-link to 3D poses.
+
+## v71
+- Added approximate Axial slice-to-organ chip bar (`#cut-organs`), `Sync slice to selected organ`, and docked `DICOM` iframe drawer.
+
+## v70
+- Enriched `data.json` (`SCHEMA_VERSION: 2`) with `difficulty`, `short_summary`, `license_status` (marking 9 images `needs_license_verification`), and `reviewed_on: null`.
+
+## v69
+- Added `Quality` tier (`Auto`/`Low`/`Balanced`/`High` pixel ratio), anatomic `renderOrder`/`polygonOffset` separation, and `tools/make_lod_models.sh`.
+
+## v68
+- Added `tools/e2e_transitions.mjs`, pure-JS DICOM `RLE Lossless` decoder, `Axial/Coronal/Sagittal` MPR prototype, wheel/keyboard/WW-WL drag controls, and `ImagePositionPatient (Z)` slice sorting.
+
+## v67
+- Baseline archive received.

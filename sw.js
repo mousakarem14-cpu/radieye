@@ -1,21 +1,24 @@
 // RadiEye service worker. Bump CACHE whenever index.html, vendor files or models change.
-const CACHE = "radieye-v63";
+const CACHE = "radieye-v81";
 const IMG_CACHE = "radieye-img-v1";   // pictures from Wikimedia Commons that the user has already opened
 const IMG_MAX = 60;
 const CORE = [
   "./",
   "./index.html",
   "./dicom-viewer.html",
+  "./articles.js",
+  "./content/feed.json",
   "./manifest.webmanifest",
-  "./icon-192.png",
-  "./icon-512.png",
-  "./icon-maskable-512.png",
-  "./apple-touch-icon.png",
-  "./three.module.js",
-  "./OrbitControls.js",
-  "./GLTFLoader.js",
-  "./BufferGeometryUtils.js",
-  "./meshopt_decoder.module.js"
+  "./icons/icon-192.png",
+  "./icons/icon-512.png",
+  "./icons/icon-maskable-512.png",
+  "./icons/apple-touch-icon.png",
+  "./vendor/three/three.module.js",
+  "./vendor/three/addons/controls/OrbitControls.js",
+  "./vendor/three/addons/loaders/GLTFLoader.js",
+  "./vendor/three/addons/utils/BufferGeometryUtils.js",
+  "./vendor/three/addons/libs/meshopt_decoder.module.js",
+  "./vendor/dicom/codec-loader.js"
 ];
 
 self.addEventListener("install", (e) => {

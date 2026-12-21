@@ -1,0 +1,90 @@
+name: Weekly feed (pending articles only)
+
+# Monday 07:00 Cairo. Cairo is UTC+2 in winter and UTC+3 in summer, so from late
+# April to late October the run lands at 08:00 local time. Everything else about
+# the job is unchanged by that.
+on:
+  schedule:
+    - cron: "0 5 * * 1"
+  workflow_dispatch:
+
+# These job-level permissions are all the job needs: push one branch, open one
+# pull request. The repository-wide Actions default can stay restricted.
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: weekly-feed
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      # Stop before doing anything if the owner is still reviewing last week's
+      # pull request. Fails closed: if this check cannot run, the job stops.
+      - name: Is a review already waiting?
+        id: review
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/pending-review.mjs
+
+      - name: Fetch candidates (written as pending, never approved)
+        id: fetch
+        if: steps.review.outputs.pending != 'true'
+        run: node scripts/fetch-feed.mjs
+
+      - name: Validate feed.json
+        if: steps.review.outputs.pending != 'true'
+        run: node scripts/validate-feed.mjs
+
+      - name: Open a pull request for review
+        if: steps.review.outputs.pending != 'true' && steps.fetch.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BODY: ${{ steps.fetch.outputs.body }}
+          COUNT: ${{ steps.fetch.outputs.count }}
+          BRANCH: ${{ steps.fetch.outputs.branch }}
+        run: |
+          set -euo pipefail
+          git config user.name "radieye-feed-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          # One branch per run, never a shared branch, never a force push. A
+          # branch that already exists is left untouched: whatever a reviewer
+          # wrote on it is worth more than this week's candidates.
+          if git ls-remote --exit-code --heads origin "${BRANCH}" >/dev/null 2>&1; then
+            echo "::warning::${BRANCH} already exists on the remote. Nothing was overwritten; merge or delete that branch first."
+            exit 0
+          fi
+
+          git checkout -b "${BRANCH}"
+          git add content/feed.json
+          if git diff --cached --quiet; then
+            echo "Nothing staged; no pull request needed."
+            exit 0
+          fi
+          git commit -m "feed: ${COUNT} pending article(s) for review ($(date -u +%F))"
+          git push origin "HEAD:refs/heads/${BRANCH}"
+
+          if ! gh pr create --base main --head "${BRANCH}" \
+            --title "Weekly feed: ${COUNT} pending article(s) to review" \
+            --body-file "${BODY}"; then
+            echo "::error::The branch ${BRANCH} was pushed but the pull request could not be opened."
+            echo "::error::Open it by hand: https://github.com/${GITHUB_REPOSITORY}/compare/main...${BRANCH}?expand=1"
+            echo "::error::Or enable Settings > Actions > General > 'Allow GitHub Actions to create and approve pull requests'."
+            exit 1
+          fi

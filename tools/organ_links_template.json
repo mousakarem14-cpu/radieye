@@ -1,0 +1,355 @@
+{
+  "_instructions": "Fill in YouTube and/or Telegram lesson URLs for each organ (only https:// links). Once filled, merge youtube links into ORGAN_YT in index.html.",
+  "organs": [
+    {
+      "id": "brain",
+      "en": "Brain",
+      "ar": "المخ",
+      "youtube": "https://youtu.be/OxT-ZD0RhnI",
+      "telegram": ""
+    },
+    {
+      "id": "thyroid",
+      "en": "Thyroid Gland",
+      "ar": "الغدة الدرقية",
+      "youtube": "",
+      "telegram": ""
+    },
+    {
+      "id": "lungs",
+      "en": "Lungs",
+      "ar": "الرئتان",
+      "youtube": "",
+      "telegram": ""
+    },
+    {
+      "id": "heart",
+      "en": "Heart",
+      "ar": "القلب",
+      "youtube": "",
+      "telegram": ""
+    },
+    {
+      "id": "liver",
+      "en": "Liver",
+      "ar": "الكبد",
+      "youtube": "",
+      "telegram": ""
+    },
+    {
+      "id": "gallbladder",
+      "en": "Gallbladder",
+      "ar": "المرارة",
+      "youtube": "",
+      "telegram": ""
+    },
+    {
+      "id": "pancreas",
+      "en": "Pancreas",
+      "ar": "البنكرياس",
+      "youtube": "",
+      "telegram": ""
+    },
+    {
+      "id": "stomach",
+      "en": "Stomach",
+      "ar": "المعدة",
+      "youtube": "",
+      "telegram": ""
+    },
+    {
+      "id": "spleen",
+      "en": "Spleen",
+      "ar": "الطحال",
+      "youtube": "",
+      "telegram": ""
+    },
+    {
+      "id": "kidneys",
+      "en": "Kidneys",
+      "ar": "الكليتان",
+      "youtube": "",
+      "telegram": ""
+    },
+    {
+      "id": "bowel",
+      "en": "Intestines",
+      "ar": "الأمعاء",
+      "youtube": "",
+      "telegram": ""
+    },
+    {
+      "id": "bladder",
+      "en": "Urinary Bladder",
+      "ar": "المثانة البولية",
+      "youtube": "",
+      "telegram": ""
+    },
+    {
+      "id": "trachea",
+      "en": "Trachea",
+      "ar": "القصبة الهوائية",
+      "youtube": "",
+      "telegram": ""
+    },
+    {
+      "id": "aorta",
+      "en": "Aorta",
+      "ar": "الأورطى",
+      "youtube": "",
+      "telegram": ""
+    },
+    {
+      "id": "adrenal",
+      "en": "Adrenal Glands",
+      "ar": "الغدة الكظرية",
+      "youtube": "",
+      "telegram": ""
+    },
+    {
+      "id": "appendix",
+      "en": "Appendix",
+      "ar": "الزائدة الدودية",
+      "youtube": "",
+      "telegram": ""
+    },
+    {
+      "id": "skull",
+      "en": "Skull (Cranium)",
+      "ar": "الجمجمة",
+      "youtube": "",
+      "telegram": ""
+    },
+    {
+      "id": "mandible",
+      "en": "Mandible (Jaw)",
+      "ar": "الفك السفلي",
+      "youtube": "",
+      "telegram": ""
+    },
+    {
+      "id": "cerebellum",
+      "en": "Cerebellum",
+      "ar": "المخيخ",
+      "youtube": "",
+      "telegram": ""
+    },
+    {
+      "id": "spinal_cord",
+      "en": "Spinal Cord",
+      "ar": "الحبل الشوكي",
+      "youtube": "",
+      "telegram": ""
+    },
+    {
+      "id": "cervical_spine",
+      "en": "Cervical Spine (C1–C7)",
+      "ar": "الفقرات العنقية",
+      "youtube": "",
+      "telegram": ""
+    },
+    {
+      "id": "thoracic_spine",
+      "en": "Thoracic Spine (T1–T12)",
+      "ar": "الفقرات الصدرية",
+      "youtube": "",
+      "telegram": ""
+    },
+    {
+      "id": "lumbar_spine",
+      "en": "Lumbar Spine (L1–L5)",
+      "ar": "الفقرات القطنية",
+      "youtube": "",
+      "telegram": ""
+    },
+    {
+      "id": "clavicle",
+      "en": "Clavicle (Collarbone)",
+      "ar": "الترقوة",
+      "youtube": "",
+      "telegram": ""
+    },
+    {
+      "id": "scapula",
+      "en": "Scapula (Shoulder Blade)",
+      "ar": "لوح الكتف",
+      "youtube": "",
+      "telegram": ""
+    },
+    {
+      "id": "ribs_sternum",
+      "en": "Ribs & Sternum",
+      "ar": "الأضلاع وعظمة القص",
+      "youtube": "",
+      "telegram": ""
+    },
+    {
+      "id": "humerus",
+      "en": "Humerus",
+      "ar": "عظمة العضد",
+      "youtube": "",
+      "telegram": ""
+    },
+    {
+      "id": "forearm",
+      "en": "Radius & Ulna (Forearm)",
+      "ar": "الكعبرة والزند",
+      "youtube": "",
+      "telegram": ""
+    },
+    {
+      "id": "hand_bones",
+      "en": "Hand & Wrist Bones",
+      "ar": "عظام اليد والرسغ",
+      "youtube": "",
+      "telegram": ""
+    },
+    {
+      "id": "pelvis",
+      "en": "Pelvis (Hip Ring)",
+      "ar": "الحوض",
+      "youtube": "",
+      "telegram": ""
+    },
+    {
+      "id": "femur",
+      "en": "Femur (Thigh Bone)",
+      "ar": "عظمة الفخذ",
+      "youtube": "",
+      "telegram": ""
+    },
+    {
+      "id": "knee_leg",
+      "en": "Patella, Tibia & Fibula",
+      "ar": "الرضفة والقصبة والشظية",
+      "youtube": "",
+      "telegram": ""
+    },
+    {
+      "id": "deltoid",
+      "en": "Deltoid Muscle",
+      "ar": "العضلة الدالية",
+      "youtube": "",
+      "telegram": ""
+    },
+    {
+      "id": "rotator_cuff",
+      "en": "Rotator Cuff",
+      "ar": "الكفة المدورة",
+      "youtube": "",
+      "telegram": ""
+    },
+    {
+      "id": "pectorals",
+      "en": "Chest Muscles (Pectoralis)",
+      "ar": "عضلات الصدر",
+      "youtube": "",
+      "telegram": ""
+    },
+    {
+      "id": "trapezius",
+      "en": "Trapezius",
+      "ar": "العضلة شبه المنحرفة",
+      "youtube": "",
+      "telegram": ""
+    },
+    {
+      "id": "upper_arm_muscles",
+      "en": "Upper Arm Muscles",
+      "ar": "عضلات العضد",
+      "youtube": "",
+      "telegram": ""
+    },
+    {
+      "id": "forearm_muscles",
+      "en": "Forearm Muscles",
+      "ar": "عضلات الساعد",
+      "youtube": "",
+      "telegram": ""
+    },
+    {
+      "id": "abdominal_muscles",
+      "en": "Abdominal Wall Muscles",
+      "ar": "عضلات جدار البطن",
+      "youtube": "",
+      "telegram": ""
+    },
+    {
+      "id": "diaphragm",
+      "en": "Diaphragm",
+      "ar": "الحجاب الحاجز",
+      "youtube": "",
+      "telegram": ""
+    },
+    {
+      "id": "gluteal",
+      "en": "Gluteal Muscles",
+      "ar": "عضلات الأرداف",
+      "youtube": "",
+      "telegram": ""
+    },
+    {
+      "id": "quadriceps",
+      "en": "Quadriceps Femoris",
+      "ar": "العضلة الرباعية",
+      "youtube": "",
+      "telegram": ""
+    },
+    {
+      "id": "hamstrings",
+      "en": "Hamstrings",
+      "ar": "عضلات الفخذ الخلفية",
+      "youtube": "",
+      "telegram": ""
+    },
+    {
+      "id": "calf",
+      "en": "Calf Muscles",
+      "ar": "عضلات السمانة",
+      "youtube": "",
+      "telegram": ""
+    },
+    {
+      "id": "back_muscles",
+      "en": "Back Muscles (Erector Spinae)",
+      "ar": "عضلات الظهر",
+      "youtube": "",
+      "telegram": ""
+    },
+    {
+      "id": "carotid",
+      "en": "Carotid Arteries",
+      "ar": "الشرايين السباتية",
+      "youtube": "",
+      "telegram": ""
+    },
+    {
+      "id": "vena_cava",
+      "en": "Vena Cava (SVC & IVC)",
+      "ar": "الوريد الأجوف العلوي والسفلي",
+      "youtube": "",
+      "telegram": ""
+    },
+    {
+      "id": "coronary_arteries",
+      "en": "Coronary Arteries",
+      "ar": "الشرايين التاجية",
+      "youtube": "",
+      "telegram": ""
+    },
+    {
+      "id": "pulmonary_vessels",
+      "en": "Pulmonary Vessels",
+      "ar": "الأوعية الرئوية",
+      "youtube": "",
+      "telegram": ""
+    },
+    {
+      "id": "esophagus",
+      "en": "Esophagus",
+      "ar": "المريء",
+      "youtube": "",
+      "telegram": ""
+    }
+  ]
+}

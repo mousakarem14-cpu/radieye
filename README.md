@@ -1,0 +1,324 @@
+# RadiEye v81: Anatomy & Medical Imaging
+
+Educational anatomy and radiology website. Not for diagnosis.
+
+## What changed in v81
+
+Built on v80; nothing in v80 is removed. This release adds the weekly Articles section and its review pipeline.
+
+- **Weekly articles.** A new `Weekly articles` entry in the menu, backed by `articles.js` and the `articles` array in `content/feed.json`. An item is rendered only when it is `approved`, has an `https` link, carries an Arabic summary of at least 20 characters, and its licence is on the free allow-list (CC BY, CC0, public domain). With nothing approved the menu entry does not appear and no empty section opens.
+- **Review pipeline.** `scripts/fetch-feed.mjs` collects open-access radiology papers from Europe PMC into `content/feed.json` as `pending`, `scripts/validate-feed.mjs` enforces the same rules in CI, and `scripts/pending-review.mjs` stops the weekly job while a review pull request is open. `.github/workflows/weekly-feed.yml` opens that pull request on a dated branch and never force-pushes. `WEEKLY-FEED.md` describes the five-minute weekly review in Arabic and English.
+- `sw.js` cache is `radieye-v81`, and `articles.js` and `content/feed.json` are in `CORE`.
+
+## What changed in v80
+
+Built on v79; the v79 automation (CI workflow, `.nojekyll`, `tools/extract_strings.py` with `review_strings.csv`) is unchanged.
+
+- A failed section render now shows a message instead of a blank screen: section name, plain-words reason, `Try again`, `Go back`, and the real error in the console.
+- Absolute `og:url`, `og:image`, `og:image:alt`, `twitter:image` and `canonical` on `https://mousakarem14-cpu.github.io/radieye/`, plus `sitemap.xml` and `robots.txt`. `og-image.png` is at the site root so the preview image resolves.
+- Per-organ links: `#/organ/heart` opens the heart on a fresh load, the title follows the organ, and `Copy link` copies the absolute URL.
+- three.js is loaded only when the 3D view is opened, and the background model prefetch is gone. First load is about 439 KB instead of about 1.76 MB.
+- The model licence text now matches the LSDB pages (see Attribution below).
+- A contact address (`mousakarem14@gmail.com`) in the intro footer, the Privacy panel and the Sources panel, with a `Report a problem` mailto that pre-fills the section, the app version and the browser. Nothing is sent automatically.
+
+## Run locally
+
+Serve the folder over HTTP(S). Opening `index.html` from disk will not load the 3D models or the service worker.
+
+```bash
+python3 -m http.server 8080
+# open http://localhost:8080
+```
+
+## Files
+
+- `index.html`: the whole app. Three.js r160 lives in `vendor/three/`. The organ data is inlined so the app starts instantly.
+- `data.json`: the editable source for all content (organs, quizzes, exams, cases, images, physiology). Edit this file, then run the build step below.
+- `tools/build.py`: copies `data.json` into `index.html`.
+- `models/`: two meshopt-compressed GLB models (about 16 MB together), loaded on demand.
+- `articles.js`: the Weekly articles section. It renders only approved items and drops anything without an Arabic summary, an `https` link or an allow-listed licence.
+- `scripts/`: the weekly feed job (`fetch-feed.mjs`, `pending-review.mjs`, `validate-feed.mjs`) and `sources/news.json` for hand-added agency news. See `WEEKLY-FEED.md`.
+- `sw.js`: offline cache. Bump `CACHE` in this file whenever you change `index.html`, `vendor/` or `models/`.
+- `firestore.rules`: security rules for cloud progress (see Firebase setup).
+- `tools/check_model.mjs`: checks a GLB model against the names the viewer uses.
+
+## What changed in v67
+
+- **Security review**: every interpolated value in the app and the DICOM viewer was checked. The feed's lesson keys must now match a real organ id. `SECURITY.md` lists the data handling and the headers to use when hosting.
+- **Developer guide**: `DEVELOPER.md` explains the layout, how to add questions, lessons, images, cases and projections, and the checks to run before publishing.
+- **Arabic menu label** for "Sources & review" (applies when the Arabic switch is on; the switch stays off).
+- **Breathing**: during Breathe the status line says "Inhale" or "Exhale", because the thorax movement alone is too small to see.
+
+## What changed in v66 (offline and release tests)
+
+- **Release smoke tests**: `tools/e2e_smoke.mjs` runs the main flows in Chromium: the map, the organ sheet, the quiz bonus question, the 3D view, Open sheet by a real tap, the projection lab (open and close), the Sources panel, and the DICOM viewer. Run it before every publish:
+
+  ```bash
+  npm i -D playwright && npx playwright install chromium
+  node tools/e2e_smoke.mjs http://localhost:8000/            # online checks
+  node tools/e2e_smoke.mjs http://localhost:8000/ --offline  # also cuts the network and checks the app again
+  ```
+  Serve the folder first (`python3 -m http.server 8000`). The script exits with an error if any check fails or the page throws an uncaught error.
+
+- **Fixed regressions found by the tests**: taps on the 3D overlays (Open sheet, the lab's close button) did not register, because the 3D view took the pointer. The PA and AP beam angles were reversed again. Both are fixed, and the test checks the PA angle so it cannot quietly return.
+- **Offline**: after one online visit, the app, the map, the DICOM viewer and the 3D model (once opened) work with the network off. Images from Wikimedia are not cached offline, so they will not show unless they were downloaded with `tools/download_images.py`.
+- **Not yet covered by the tests**: Firefox, Edge, Android, phone screen sizes, and the old 3D recovery path after a graphics reset.
+
+## What changed in v65 (trust and learning)
+
+- **Sources & review** (menu): explains the educational status, the clinical-review record (`REVIEW` in `data.json`), the model attribution, the image and case licence counts, and links to `ATTRIBUTION.md`. By default it says that no clinical reviewer has signed off the content yet.
+- **Review status on every organ**: each organ sheet shows the content status, and says who reviewed it once a reviewer is listed.
+- **Feedback link**: set `window.RADIEYE_CONFIG.contactEmail` in `index.html` to show "Report an issue with this organ" on each organ. Without an address, no link is shown.
+- **Needs focus**: the progress page lists up to six organs whose quiz accuracy is under 70%, with the number of answers.
+- **Visible keyboard focus** on every button, link and input, and the 3D status line is announced to screen readers.
+
+To record a clinical review, add the reviewers and the date to `REVIEW` in `data.json` (`reviewers`, `reviewed_on`), then run `python3 tools/build.py`.
+
+## What changed in v64
+
+- **Muscles, vessels and nerves follow the pose.** They use the same weighted skinning as the skin. Each one takes the weights of its nearest skin vertex, so it moves with the skin over it. In the forward-bend pose the back muscles and vessels now stay under the skin, and in the walk and arm-raise poses most of the clipping is gone. Hand and foot muscles keep their own path, and organs stay rigid.
+- **Known remaining issue:** in the arms-up pose some thin vessel strands still show along the side of the torso. This needs more work.
+- **Animations** (Poses tab, "Animate"): **Walk** (alternating legs with arm swing), **Raise arms**, and **Breathe**. Breathing is an approximation: the thorax extends by about 2 degrees about 15 times a minute, because the ribs are not separate deformable meshes. Breathe has not been checked visually yet.
+- **Redraws are coalesced** to one per animation frame, so dragging a slider no longer triggers a full redraw for every input event.
+- **Skin depth offset** (`polygonOffset`) removes the speckling where muscles lie just under the skin.
+- **Phones**: the 3D selection bar moves to the top-left corner below 440 px, so it no longer covers the feet. A full layout pass is not done yet.
+- **Licences**: `tools/make_attribution.py` writes `ATTRIBUTION.md` from `data.json`, with a flag for every image and case whose licence is not stated in its source text. Nine organs still need a licence check. The attribution is not verified against the original sources in this release.
+
+## What changed in v63
+
+- **Page title fixed.** `index.html` said "RadiEye v47"; it now matches the release.
+- **README "Known gaps" rewritten** to match the app: the quiz bank has 100 questions (two per organ) and the ribs are already split, so those old gaps are gone.
+- **New release check in `tools/audit_app.py`.** The audit now fails if the page title, the README heading and `sw.js` `CACHE` show different versions, so the title cannot go stale again.
+- **Skinned body surface (experimental).** The skin shell now follows the pose instead of hiding: each vertex is blended (up to 4 influences) between the existing joint matrices, with weights from the distance to body segments. Code: `buildBodySkin` / `updateBodySkin` in `index.html`; if it fails, the console shows "Body skin disabled" and the rest of the viewer still works.
+- **Bumped `sw.js` `CACHE` to `radieye-v63`.**
+
+## What changed in v62
+
+- **3D viewer keyboard shortcuts & tooltips**: Added `R` (Reset view), `L` (Layers), `P` (Poses), `X` (Imaging), and `H` (Hide/Show tools) shortcuts while the 3D viewer is active, with matching hover tooltips on the toolbar buttons.
+- **Updated `tools/audit_app.py`**: Added `PRESET_CATS` validation confirming all **40** categorized pose presets remain intact.
+- **Synced `tools/QA_CHECKLIST.md` to v62**: Updated verification items for the 100-question quiz bank, 16 linked cases, 40 pose presets, quick review modal, and keyboard shortcuts.
+- **Bumped `sw.js` `CACHE` to `radieye-v62`.**
+
+## What changed in v61
+
+- **Complete ready-made pose library (11 → 40 presets)**: Expanded `PRESETS` inside the 3D **Poses** tab with 29 new clinically and functionally accurate presets covering **Radiology** (9), **Functional / Daily** (16), **Spine & Head** (6), **Upper limb** (3), and **Hands & feet** (6) — including *Chest PA*, *Chest Lateral*, *Shoulder AP (ext rot)*, *Elbow Lateral 90°*, *Wrist PA*, *Hand Oblique 45°*, *Pelvis AP*, *Knee Lateral 25°*, *Ankle Mortise*, *Seated 90/90*, *Lunge*, *Salute*, *Prayer / Namaste*, *Pinch grip*, *Pointing index*, *Jaw open*, *Biceps curl*, *Forearm supinated/pronated*, and *Dorsiflexed ankles*.
+- **Category filter chips**: Added a compact filter bar (`All`, `Radiology`, `Functional`, `Spine & Head`, `Upper limb`, `Hands & feet`) with live preset counts right above the pose buttons.
+- **Bumped `sw.js` `CACHE` to `radieye-v61`.**
+
+## What changed in v60
+
+- **Sequential organ navigation (`#o-nav`)**: Added **← Previous / Next →** buttons at the top of every organ sheet showing position within the same anatomical system (`X / N`), allowing uninterrupted system-by-system study.
+- **Quick 10-question review mode**: Added an interactive random 10-question quiz modal drawn from all 100 organ quiz questions (`q` + `q2`), accessible from the main menu (**Quick review (10 Qs)**) and **My progress** (**Start 10-question review**), with live progress bar, instant explanations, score summary, and **Retry missed**.
+- **Desktop keyboard shortcuts**: `/` opens Quick Search, `Esc` closes the quick quiz modal, and `←`/`→` moves to the previous/next organ in the same system when viewing an organ sheet.
+- **Color-coded study cards**: Styled **Quick lesson** (teal), **Bonus question (2/2)** (blue), and **Related clinical cases** (amber) for instant visual scanning inside each organ sheet.
+- **Bumped `sw.js` `CACHE` to `radieye-v60`.**
+
+## What changed in v59
+
+- **Doubled per-organ quiz bank (50 → 100 questions)**: Added a verified second question (`q2`) with options, answer, and explanation to all 50 organs in `data.json`, displayed as an interactive **Bonus question (2/2)** inside every organ sheet.
+- **Cases review tracking & system filter**: Added **Mark as reviewed / Reviewed ✓** persistence (`localStorage`), a live `X/16 reviewed` header counter, and clickable **System filter chips** (`All` + per-system filters) inside **Cases**.
+- **Smarter `My progress` dashboard**: Added a **Clinical cases reviewed** progress bar alongside explored organs and a **Needs review (unexplored)** quick-jump chip bar opening up to 12 remaining organs directly; **Reset progress** clears both.
+- **Arabic menu labels (`AR_MENU`)**: Added Arabic navigation labels and descriptions activated automatically when `window.RADIEYE_CONFIG.arabicUI` is enabled.
+- **Audit check & cache bump**: Added `q`/`q2` completeness validation in `tools/audit_app.py` and bumped `sw.js` `CACHE` to `radieye-v59`.
+
+## What changed in v58
+
+- **Built-in mini-lesson per organ (50/50 offline)**: Added a collapsible **Quick lesson · Modality summary** card inside every organ sheet built directly from each organ's X-ray, CT, MRI, Ultrasound, and Contrast notes.
+- **Clinical cases expanded & linked (10 → 16)**: Linked all 10 existing cases to their exact organ IDs and added 6 textbook cases (*Lobar Pneumonia*, *Acute Ischemic Stroke*, *Acute Pancreatitis*, *Urolithiasis*, *Anterior Shoulder Dislocation*, *Distal Radius/Colles Fracture*). Cases now show a clickable **Open organ** button, and organ sheets display a **Related clinical cases** panel.
+- **Mobile UX & image decoding**: Added `@media (pointer: coarse)` touch-target sizing (`min-height: 40px–42px`), smooth touch scrolling (`-webkit-overflow-scrolling: touch`), and `decoding="async"` on lazy-loaded radiology images.
+- **Audit check & cache bump**: Added `CASES` organ-link validation in `tools/audit_app.py` and bumped `sw.js` `CACHE` to `radieye-v58`.
+
+## What changed in v57
+
+- **XSS hardening (`index.html` & `dicom-viewer.html`)**: Escaped dynamic `innerHTML` values across clinical case search results (`c.modality`, `c.finding`), scan-level labels (`level`), menu items, and DICOM HUD/metadata overlays (`s.meta.modality` and quoted attributes).
+- **Enhanced pre-release audit (`tools/audit_app.py`)**: Added checks for `content/feed.json` validity, placeholder `og:url` / relative `og:image`, missing explicit license wording on `IMAGES`, per-organ `yt`/`tg` link coverage, and Radiopaedia reference counts.
+- **Updated `tools/QA_CHECKLIST.md` to v57**: Added explicit items for the 9 image entries lacking CC/Public Domain wording, the 5 shared image URLs, and security verification.
+- **Bumped `sw.js` `CACHE` to `radieye-v57`.**
+
+## What changed in v56
+
+- **Enhanced organ & system isolation**: Added an **Isolate `<System>`** button inside the 3D selection bar (alongside **Isolate**, **Open sheet**, and **×** clear/reset) so users can isolate either a single organ or all organs belonging to the same anatomical system.
+- **Muscle details directly in 3D**: Selecting any of the 13 muscular organs on the 3D model displays a compact preview of its **Layer**, **Action**, and **Innervation** right above the selection bar (full **Origin / Insertion / Action / Innervation** stays in the organ sheet).
+- **System & region linking**: Organ sheets now show **`System · Region`** at the top and a clickable **Related organs in `<System>`** chip bar to jump directly between related structures.
+- **Double-click interaction**: Double-clicking on the 3D viewer isolates and frames the selected organ (or restores the full body when already isolated).
+
+## What changed in v55
+
+- **Live Feed refresh fix (`sw.js` + `index.html`)**: Fixed the service worker so `./content/feed.json` and `/content/*` now use **network-first** instead of stale cache-first. Added a **Refresh live feed** button inside **Cases** and auto-refresh when new approved cases arrive while viewing **Cases**.
+- **Three.js memory management**: Updated `viewer.destroy()` to traverse and dispose mesh geometries, materials, material texture maps, and cached materials in `matCache` before calling `renderer.dispose()`.
+- **Verified**: Both GLBs passed `node tools/check_model.mjs` (100% organ node names present); static audit found 0 broken `data-open` layer routes (`['intro', 'map', 'organ', 'section', 'viewer']`) and 100/101 `$()` IDs present (the only absent one is optional `embedded-glb-data` fallback).
+
+## What changed in v54
+
+- **Live approved content feed (`content/feed.json`)**: `index.html` now fetches `./content/feed.json` asynchronously (`cache: "no-store"`) without blocking startup. Only items marked `"status": "approved"` with `https://` URLs are appended to `DATA.CASES` / `ORGAN_YT`; if offline or missing, the app silently falls back to built-in `data.json`.
+- **Safe draft fetcher (`tools/fetch_feed.py`)**: Stdlib-only script that pulls draft updates from official APIs (**YouTube Data API v3** for your own playlists and **PubMed E-utilities** for references) into `content/draft_feed.json` for human review before publishing.
+- **Weekly workflow stub (`.github/workflows/update_feed.yml`)**: Optional GitHub Action template to refresh drafts automatically every Monday.
+- Bumped `sw.js` `CACHE` to `radieye-v54`.
+
+## What changed in v53
+
+- **DICOM Viewer `R/L` & `Note` overlays**: Added an **R/L** orientation marker toggle (reminder: verify patient side against DICOM metadata/protocol) and click-to-place local **Note** labels (kept in memory only, cleared on reset).
+- **Automated pre-release audit**: Added `tools/audit_app.py` (checks JSON/inline parity, JS syntax for `index.html` and `dicom-viewer.html`, muscle metadata completeness, and `sw.js` `CORE` file existence) and `tools/QA_CHECKLIST.md`.
+- Bumped `sw.js` `CACHE` to `radieye-v53`.
+
+## What changed in v52
+
+- **DICOM Viewer ROI tool**: Added a rectangular **ROI** mode in `dicom-viewer.html` that calculates **Mean, SD, Min, Max (HU/value), and Area (`mm²` or `px`)** directly on loaded uncompressed `.dcm` slices.
+- **Structured learning path & review metadata**: Added a **3-week starter study path** and a **Sources & last reviewed (`2026-12-20`)** card in **Topics** documenting reference standards and educational disclaimers.
+- Bumped `sw.js` `CACHE` to `radieye-v52`.
+
+## What changed in v51
+
+- **Local DICOM Viewer (`dicom-viewer.html`)**: Added a zero-dependency, 100% browser-local DICOM Part 10 viewer linked from the main menu (**DICOM Viewer (local)**) and cached in `sw.js`.
+  - Features: drag-and-drop single or multi-slice `.dcm` loading, **Anonymized mode ON by default**, live **WW/WL sliders + CT presets** (Soft tissue, Lung, Bone, Brain), live **HU / pixel value readout**, **distance measurement** (using `Pixel Spacing` when available), **Invert**, **Slice slider & Cine playback**.
+  - Privacy: files are never uploaded to a server or stored in `localStorage`/Firebase.
+  - Honest limitation: supports uncompressed **Explicit VR Little Endian** and **Implicit VR Little Endian** only. Compressed transfer syntaxes (JPEG, JPEG2000, RLE) show a clear message and require an external codec. Educational use only; not for clinical diagnosis.
+
+## What changed in v50
+
+- **Image ↔ 3D sync (`Locate in 3D`)**: Every organ image card now includes a **Locate in 3D** button that opens the 3D viewer, switches to the matching modality (`X-ray`/`CT`/`MRI`/`US`), and moves the axial section cut plane to the organ's level.
+- **Interactive physiology labs**: Added three live slider simulators inside **Physiology** — **Gas exchange & ventilation** (`RR` & `FiO₂`), **Renal filtration & clearance** (serum creatinine trend), and **Thermoregulation** (core temperature responses).
+- **Positioning quiz bank**: Added a dedicated **Practice all 15 projection questions** section inside **Imaging positions** with live score tracking and explanations.
+
+## What changed in v49
+
+- **WebGL resilience**: Added `webglcontextlost` and `webglcontextrestored` handling inside the 3D viewer (`pixelRatio` already capped at `1.5`).
+- **Muscle anatomy details (13/13 muscles)**: Added structured `layer` (superficial/deep), `origin`, `insertion`, `action`, and `innervation` fields to every muscular organ in `data.json` and displayed them in the organ detail sheet.
+- **Projection Lab upgrade (15/15 views)**: Added `collimation` guidance, illustrative adult `exposure` starting guidelines (with local-protocol reminder), and an interactive **Quick check** mini-quiz inside the `See X-ray` panel.
+- **Privacy & upload safety**: Added a **Privacy & data** dialog in the main menu (no patient data notice, local-storage explanation, one-click delete of local data) and a `512 KB` file-size guard on pose JSON imports.
+
+## What changed in v48
+
+- **Projection Lab (`See X-ray`)**: Every one of the 15 positioning cards in **Imaging positions** now has a **See X-ray** button next to **Show pose in 3D**. It applies the same pose and patient orientation, switches the viewer to X-ray mode, aligns the camera to the projection's beam direction (PA, AP, lateral, or oblique), and opens a compact **Projection Lab** panel showing the projection specs and quality criteria beside the image.
+- **Organ lesson links template**: Added `tools/organ_links_template.json` listing all 50 organs (`youtube` pre-filled for `brain`, `telegram` ready to fill in).
+- **Honest README & clean package**: Corrected the image wording to note 51 entries across 45 unique Wikimedia Commons URLs (not visually verified here), bumped `sw.js` `CACHE` to `radieye-v48`, and removed `__pycache__` from the release zip.
+- **Note on local release steps**: Run `tools/optimize_models.sh` and `tools/download_images.py --rewrite` on a machine with internet access, then bump `CACHE` in `sw.js`. Visual 3D overlap (skin/eyes/thyroid) should also be checked in a browser before publishing.
+
+## What changed in v47.1–v47.9
+
+- **50/50 organ image coverage (51 entries, 45 unique Wikimedia Commons URLs)**: expanded `IMAGES` from 21 to 51 entries (`X-ray`: 17, `MRI`: 14, `US`: 9, `CT`: 7, `Contrast`: 4). Live links and image licenses have not been visually verified here — review them when running `tools/download_images.py`.
+- **Contrast tab enabled**: updated `MOD_OF_KEY.cn_en` from `null` to `"Contrast"` in `index.html`.
+- **Bug fixes**: corrected `lumbar_spine` X-ray `yMin`/`yMax` (`0.42..0.56` -> `184..236`), fixed anatomically mislabeled limb regions in `REG` (`Upper limb` / `Lower limb`), removed the stale merged-mesh note from `hand_bones.sum_en`, and added `Space` key activation on SVG map organs.
+- **PWA & security hardening**: added `./icons/icon-maskable-512.png` to `sw.js` `CORE`, enforced non-negative `resetAt`/`updatedAt` in `firestore.rules`, and updated the `og:image`/`og:url` comment in `index.html`.
+- **Release scripts in `tools/`**:
+  - `bash tools/optimize_models.sh` — compresses both GLBs with `gltfpack` (`-si 0.5 -cc -kn`) and verifies node names with `tools/check_model.mjs`.
+  - `python3 tools/set_site_url.py https://YOUR-DOMAIN/` — sets absolute `og:url` and `og:image` in `index.html` for WhatsApp/Telegram link previews.
+  - `python3 tools/download_images.py --rewrite` — downloads Wikimedia Commons images into `images/` for fully offline first loads (run on a machine with internet access, then check licences and bump `CACHE` in `sw.js`).
+
+## What changed in v47
+
+- **Modality tabs are honest.** In an organ sheet, X-ray, CT, MRI and Ultrasound now show only pictures of that modality. If there is none, a note says so instead of showing a different scan under the wrong name. Each picture caption starts with its modality. The Contrast tab has no pictures yet. (The images in `data.json` use the keys `yMin`/`yMax` and `modality`; the scan-level image strip read old keys and never showed anything, and now works.)
+- **The map opens coloured by system** with a legend, and "Colour by system" is the first choice in the Scan level row, before X-ray, CT, MRI and Ultrasound. The two pills at the top no longer overlap on narrow phones.
+- **The menu button is a real menu** listing all six sections with one line each: Imaging positions, Physiology, Topics, Cases, My progress, 3D anatomy.
+- **First load is about 1.7 MB instead of 9.3 MB.** The first screen no longer loads the 3D body; the viewer fetches the model when it is opened. After "Enter workspace", on a fast connection with data saver off, the male model is fetched quietly in the background.
+- **Pictures keep working offline once seen.** The service worker keeps up to 60 Wikimedia pictures the user has opened. A picture that cannot load shows a short message instead of a broken icon.
+- **Home-screen icons and link previews.** `icons/` holds the PWA icons (also listed in the manifest) and `og-image.png`. For WhatsApp and Telegram previews the image address must be absolute: replace `./icons/og-image.png` in the `og:image` tag of `index.html` with the full https address of the site.
+
+Not done: `gltfpack` (the tool was not available here, so the models are still about 16 MB together), local copies of the pictures (needs a connection to download them, and each licence should be checked), and Arabic content.
+
+## What changed in v46
+
+- **Finger spread**: each finger has a spread slider (index, ring and little: positive moves away from the middle finger; middle: sideways, positive toward the thumb). The thumb has **palmar abduction** (away from the palm). Preset: Spread fingers.
+- **PA Oblique Hand now has its "Show pose in 3D" button** (elbow bent, forearm pronated about 40°, fingers slightly separated). All 15 positioning topics now have a 3D pose button.
+- **Positioning poses use the new motions**: PA Wrist (forearm pronated, fingers slightly flexed), AP Pelvis (both legs rotated 15° inward), AP Knee (slight inward rotation).
+- **Wrist movement follows the hand's own palm direction.** The female hand rests with the palm facing inward, so flexion used to move it the wrong way. Flexion and radial/ulnar deviation now use the measured palm frame, and the wrist axis is the proximal edge of the carpal bones, so the hand stays joined to the forearm when it bends. Male movement is unchanged in direction.
+- **Wrist deviation slider**: the label and normal range were reversed. Positive is now radial deviation (toward the thumb), range -35 (ulnar) to +25 (radial).
+
+Still not included: toe spread, a true thumb opposition path, and separate radius/ulna motion. Ranges for the finger and thumb sliders still need a physiotherapist's review.
+
+## What changed in v45
+
+- **Every finger and toe now moves.** The hand and foot meshes already hold each bone as its own piece (27 per hand, 28 to 29 per foot), so no new model was needed. Each piece is identified and split at load time (`LIMB_SPLIT` in `index.html`; a mesh whose vertex count does not match is left alone). Tapping a phalanx now names it, for example "Index finger, proximal phalanx (left)".
+- **New sliders** in the Poses tab: Right fingers, Left fingers, Right toes, Left toes. Each digit has its own joints: MCP/PIP/DIP (thumb: CMC/MCP/IP), and for toes MTP/PIP/DIP (big toe: MTP/IP). Positive is flexion (toward the palm or sole). Mirror, saved poses and the pose export work with the new keys. Two new presets: Fists and Curled toes.
+- **Hand and foot soft tissue** follows the bones: each vertex blends between its two nearest bone groups, so tendons bend with the digits instead of staying behind.
+- **Lower teeth** now move with the jaw. Before, they stayed with the head when the jaw opened.
+- Already in v43/v44 and unchanged: shoulder and hip rotation, forearm pronation/supination, wrist deviation, ankle inversion/eversion, separate thoracic spine, jaw opening.
+
+Limits to know about: finger spread (abduction) is not included yet. The thumb flexes across the palm about one fixed axis, which is a simplification of the real saddle joint. Forearm pronation turns the whole forearm and hand together, because radius and ulna are one mesh in the model's forearm group. The joint ranges shown next to the new sliders are textbook-style approximations and should be checked by a physiotherapist before teaching use.
+
+## What changed in v44
+
+- **Skin no longer shows the layers under it.** The skin shell is pushed out 8 mm along its normals when it is drawn, so the thyroid, neck muscles, sternum tip and eyes stay hidden behind it.
+- **Thyroid** is now true size (each lobe about 5 x 2 x 2 cm, in metres like the rest of the model) and is placed from the skin depth measured on the model, so its front face stays at least 11 mm behind the skin. It is still a schematic and needs checking against an atlas.
+- **Ribs isolation fixed.** "Show in 3D" on Ribs & Sternum used to show only the sternum and cartilage stumps, because the list of parts was copied before the model finished loading and the 24 split ribs were added after. The list is now read again each time the view updates, and the camera re-frames when the model arrives.
+- **Phones**: the tab row (Layers, Poses, Imaging, Review due, Search, Progress, Hide tools) can now scroll sideways, and every scrollable chip row fades at the right edge while more chips are hidden. The "Drag to rotate" hint is a small pill that fades after the first touch and hides while the selection bar is open. The body is framed with a little margin at the feet.
+- **firestore.rules** now accepts only a `progress` map with the known fields, correct types and a cap on how many entries each field can hold. Test it in the Firebase Rules Playground before publishing.
+- The X-ray note in the Imaging tab already says that X-ray is a projection and CT, MRI and ultrasound are symbolic. Older screenshots showed the previous wording; the screenshots in this folder were retaken.
+
+## What changed in v43
+
+- **X-ray view** is now a projection estimated from tissue thickness (bones bright, lungs dark). It is computed on demand, so it does not run every frame. It needs WebGL2 with float render targets; otherwise the view falls back to the old colour overlay. Cut planes are not applied in this view. CT, MRI and ultrasound are still symbolic colour overlays.
+- **Tapping a structure in 3D** now names the real part (for example "Thyroid Gland" or "Lung R"). Before, every tap named the category group.
+- **Ribs** are split into 24 separate labelled ribs (Rib 1 to Rib 12, left and right), grouped under "Ribs & sternum".
+- **Thyroid gland** is added. The model file has no thyroid, so this is a simple two-lobe schematic placed from the trachea. Its shape and position need checking against a real atlas before you rely on it for teaching.
+- **Framing**: the full body fits the frame, and an isolated part is zoomed to fill it.
+- **Map**: larger shapes are drawn first, so small organs such as the heart stay tappable.
+- **Phones**: the pixel ratio is capped at 1.5 to reduce GPU load.
+
+## Improving the models (optional)
+
+The models are large: about 1.0 million triangles (male) and 1.2 million (female). `gltfpack` (part of meshoptimizer) can reduce them on your computer. It is not included here.
+
+```bash
+npx gltfpack -i models/anatomy-male.glb   -o models/anatomy-male.glb   -si 0.5 -cc -kn
+npx gltfpack -i models/anatomy-female.glb -o models/anatomy-female.glb -si 0.5 -cc -kn
+node tools/check_model.mjs models/anatomy-male.glb
+```
+
+`-si 0.5` keeps half the triangles, `-cc` compresses the file, and `-kn` keeps named nodes, which the viewer relies on. Always run `check_model.mjs` after conversion. If it reports missing names, do not use the new file. Check the results visually too, especially thin structures such as vessels and nerves, which lose the most detail.
+
+## Editing content
+
+```bash
+# 1. edit data.json
+# 2. rebuild the inline copy
+python3 tools/build.py
+# 3. bump CACHE in sw.js so returning visitors get the update
+```
+
+## Settings
+
+At the top of the data script in `index.html`, `window.RADIEYE_CONFIG` holds two switches:
+
+- `arabicUI`: the Arabic interface is paused (`false`). The Arabic names of the organs are still in the data. Set this to `true` to bring back the EN/عربي toggle. The Arabic text for the rest of the interface is not complete yet.
+- `firebase`: `null` keeps progress on each device. Paste a Firebase config object here to turn on sign-in and cloud sync (below).
+
+## Firebase setup (optional, cloud progress)
+
+1. Firebase console, project `radieye-anatomy`:
+   - Authentication > Sign-in method > enable **Email/Password**.
+   - Authentication > Settings > Authorized domains: add the domain where the site is hosted. `localhost` is already allowed.
+   - Firestore Database: create the database if it does not exist.
+2. Firestore > Rules: paste the contents of `firestore.rules` and publish.
+3. Project settings > Your apps > Web app: copy the `firebaseConfig` object into `window.RADIEYE_CONFIG.firebase` in `index.html`, then run `python3 tools/build.py`. The config values are public identifiers, not secrets. Security comes from the rules.
+4. Open **Progress** in the 3D workspace and create an account.
+
+How sync works: progress is always saved on the device first. When you sign in, this device's progress is merged with the account. After that, changes sync about 1.5 seconds after you make them, and the app syncs again when you return to the tab. Each device pulls and merges before it writes, so progress from another device is not overwritten. A reset on one device clears visits on all devices. A deleted pose stays deleted.
+
+Signing out keeps the progress on that device. On a shared computer, sign out and clear the site data when you are done.
+
+## Offline
+
+The first visit caches the app, the Three.js files and each model you open. The models are not cached before you first open them, so the 3D view needs one online visit per model. Cloud sync needs a connection and retries on the next change.
+
+## Attribution
+
+- 3D models: Open Anatomy 3D; adapted from BodyParts3D (DBCLS), Human Reference Atlas (HuBMAP), and MakeHuman. BodyParts3D's licence page (LSDB Archive, last updated 2025-02-27) states CC BY 4.0; an LSDB notice dated 2026-11-26 says some OBJ files still carry an old CC BY-SA 2.1 JP header comment and that the current licence is CC BY 4.0. Which BodyParts3D files this model was built from has not been verified, so the owner has to confirm it before relying on the licence. Attribution wording for CC BY 4.0: "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International".
+- Medical images: Wikimedia Commons (CC0 / Public Domain / CC BY-SA; the license and source are shown under each image). Radiopaedia links open the original cases; they are not copied.
+- Three.js r160: MIT license.
+
+## Known gaps
+
+- Several organs still share one picture (the chest radiograph for lungs, heart and ribs; one CT for liver and kidneys; one MRI for trapezius and back muscles; one MRI for deltoid and rotator cuff). Femur uses a knee radiograph. Each should get its own image.
+- 9 images have no explicit licence wording in `IMAGES` and must be checked before publishing: liver, kidneys, knee_leg, femur, lumbar_spine, aorta, stomach, trapezius, back_muscles. The aorta image credits Radiopaedia, so confirm its licence in particular.
+- Only 2 of 50 organs have linked Radiopaedia cases.
+- Per-organ YouTube and Telegram links are 0/50: the links still go to the channels, not to each organ's lesson (`yt` and `tg` fields in `data.json`).
+- Link previews use the live URL `https://mousakarem14-cpu.github.io/radieye/`. If the site moves, run `python3 tools/set_site_url.py https://NEW-DOMAIN/` and update `sitemap.xml`, `robots.txt` and `SITE_URL` in `index.html`.
+- The model licence is unverified for this particular file: confirm which BodyParts3D release the GLB came from (see Attribution).
+- `tools/e2e_transitions.mjs` still fails one check on both v79 and v80: it clicks the `Section cut on · clear` pill, which the selection bar covers at 390 px, so the forced click lands on the bar. The clear action itself works.
+- The two GLB models are about 16 MB together and are not compressed (`tools/optimize_models.sh` needs `gltfpack` and a connection).
+- Posing is a rigid-joint preview, not a skinned rig: skin is hidden during posing.
+- Only the rib cage is split into separate bones. Cervical, thoracic and lumbar vertebrae are still whole regions.
+- Physiology ranges are standard reference values. Source citations are not shown yet.
+- The thyroid is a schematic. It is not from an anatomical atlas.
+- Arabic content is not done (organ names only).
