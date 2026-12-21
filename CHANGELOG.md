@@ -1,5 +1,17 @@
 # RadiEye Changelog
 
+## v85 (Audit release: fixes only, nothing removed)
+
+Base: v84. No new section, no new content, no redesign. Every change below fixes something that behaved wrongly; everything else in v84 is untouched.
+
+- **Organ sheet navigation now moves the address bar and the page title.** Opening another organ from inside the sheet (the related-organ chips, the previous/next buttons in `#o-nav`, the arrow keys) re-rendered the sheet but left `#/organ/<old-id>` and the old `<title>` in place, so "Copy link" and a refresh took the reader back to the organ they arrived on. `openOrgan()` now calls `setOrganHash()` and sets the title whenever the sheet is the visible layer.
+- **An unknown organ hash no longer leaves a stale sheet.** `#/organ/notreal` used to keep the previous organ on screen with the bad id in the URL. The `hashchange` handler now clears the hash and returns to the map.
+- **3D viewer controls no longer hide past the right edge at desktop widths.** `.vtools` and `.vtabs` are horizontally scrollable with a hidden scrollbar, so at 1280 px "Reset view" sat off-screen with no way to reach it by mouse. Both rows wrap above 760 px; phones keep the scrolling row.
+- **Layer opacity sliders no longer clip.** The browser's default margin on `input[type=range]` added 4 px to `width:100%` inside the two-column grid, pushing each slider past the panel edge. `#layer-opacity input[type=range] { margin: 0 }`.
+- **The 3D viewer header no longer clips at 390 px.** It read "Explore the …" because the gender chips take half the row. Under 480 px the title wraps at 15 px, the same treatment the section header got in v84.
+- **`dicom-viewer.html` has a favicon.** Without one the page requested `/favicon.ico` and logged a 404 on every visit.
+- Cache name is `radieye-v85`; the network-first behaviour for the app's own files is unchanged.
+
 ## v84 (Network-first app files, topic filter, two more articles)
 
 Base: v83. Everything v83 and earlier is kept.

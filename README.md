@@ -1,6 +1,18 @@
-# RadiEye v84: Anatomy & Medical Imaging
+# RadiEye v85: Anatomy & Medical Imaging
 
 Educational anatomy and radiology website. Not for diagnosis.
+
+## What changed in v85
+
+Fixes only: no new section, no new article, nothing removed. The v84 build was audited section by section on desktop, on a 390 px Android profile and offline; this release fixes what the audit found.
+
+- **Organ sheet navigation updates the URL and the title.** Related-organ chips, previous/next and the arrow keys used to change the sheet while `#/organ/<old-id>` stayed in the address bar, so a copied link or a refresh reopened the previous organ.
+- **An unknown organ hash clears itself** and returns to the map instead of leaving a stale sheet on screen.
+- **The 3D viewer's control rows wrap above 760 px**, so "Reset view" is reachable with a mouse instead of sitting behind a hidden horizontal scrollbar.
+- **Layer opacity sliders sit inside the panel** (the range input's default margin was pushing them 4 px past the edge).
+- **The viewer header wraps at 390 px** instead of clipping to "Explore the …".
+- **`dicom-viewer.html` has a favicon**, so it no longer logs a 404 for `/favicon.ico`.
+- Cache name is `radieye-v85`; the network-first app-file behaviour from v84 is unchanged.
 
 ## What changed in v84
 
