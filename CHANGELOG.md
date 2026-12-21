@@ -1,5 +1,16 @@
 # RadiEye Changelog
 
+## v88 (Every named structure, camera follows the layer)
+
+Base: v87. UI and data only; the geometry, the layer files and the 3D performance profile are unchanged.
+
+- **`STRUCTURES` table** (135 entries, one per named mesh): English label, Arabic label, layer, one line of function. Generated from the mesh names in the GLB so nothing is missed; a mesh with no entry would have shown up in the build check (none did).
+- **Structures panel** in the existing Layers tab: search over both labels and the mesh name, results capped at 60 with a count, `pickStructure()` isolates the mesh, turns its layer on if it was off, frames it and fills the card (`#sc-en`, `#sc-ar`, `#sc-sys`, `#sc-fn`), `clearStructure()` releases it.
+- **Camera follows the visible layer:** `framePanX/Y` and `targetDist` are lerped in `tick()`, `frameForLayers()` runs on every `setVisible()` and frames the last remaining layer (floor 0.8) or returns to the whole body at 6.2.
+- **No more "Pose tools are not available" on layer isolation:** `onReady` only writes the interactive hint, and only for the record on screen; `rigPrereqs(st)` now takes the record it is asked about. The unavailable message comes only from `preparePose()`.
+- **Preset categories:** `reconcilePresetCats()` drops names that are not presets, adds unlisted presets to Functional with a warning, and the chip count is `PRESET_CATS[cat].filter((n) => n in PRESETS).length`.
+- Cache name `radieye-v88`; `APP_VERSION`, title and `articles.js` header are v88.
+
 ## v87 (Nerves layer: real spinal cord, honest name)
 
 Base: v86. No section added, no redesign, the 3D performance work of v86 is untouched.

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>RadiEye v87 — Anatomy &amp; Medical Imaging</title>
+<title>RadiEye v88 — Anatomy &amp; Medical Imaging</title>
 <meta name="description" content="Interactive anatomy and medical imaging reference: a 3D body, X-ray, CT, MRI and ultrasound views, and patient positioning. For teaching, not for diagnosis.">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
@@ -765,6 +765,21 @@
           </div>
         </div>
         <p class="small" id="layer-info">Tap a layer to show or hide it and read what it does.</p>
+        <div id="struct-block" style="margin-top:10px;padding-top:8px;border-top:1px solid rgba(255,255,255,.1)">
+          <p class="small" style="margin:0 0 6px;color:var(--mut)">Structures <span id="struct-count"></span></p>
+          <input id="struct-q" type="search" autocomplete="off" placeholder="Search a structure, in English or Arabic"
+                 style="width:100%;box-sizing:border-box;padding:7px 10px;border-radius:10px;border:1px solid var(--line);background:var(--glass);color:inherit;font:inherit;font-size:12px">
+          <div id="struct-list" class="chips" style="margin-top:8px;max-height:170px;overflow:auto"></div>
+          <div id="struct-card" class="hide" style="margin-top:8px;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--glass)">
+            <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start">
+              <b id="sc-en" style="font-size:13px"></b>
+              <button class="chip" type="button" id="sc-clear" style="padding:3px 9px;font-size:11px">Show all</button>
+            </div>
+            <div id="sc-ar" dir="rtl" style="font-size:13px;margin-top:2px;color:var(--ink)"></div>
+            <div id="sc-sys" class="small" style="margin-top:6px;color:var(--mut)"></div>
+            <div id="sc-fn" class="small" style="margin-top:4px"></div>
+          </div>
+        </div>
       </div>
       <div id="tab-pose" class="hide">
         <div class="vlayers" id="pose-tabs"></div>
@@ -1030,7 +1045,7 @@
   document.querySelectorAll("[data-open]").forEach((b) => b.addEventListener("click", () => go(b.dataset.open)));
 
   /* ---------- v80: sharing, contact, and the visible error state ---------- */
-  const APP_VERSION = "v87";
+  const APP_VERSION = "v88";
   const SITE_URL = "https://mousakarem14-cpu.github.io/radieye/";
   const BASE_TITLE = document.title;
   const ORGAN_HASH = /^#\/organ\/([A-Za-z0-9_-]+)$/;
@@ -1166,6 +1181,10 @@
   const plainSkinUrl = (g) => "./models/v86/" + g + "-skin-plain.glb";
   // Which layer file holds each mesh, so isolating an organ can pull its layer to the front of the queue.
   const MESH_SYSTEM = {abdominal_muscles:"muscles",adductors_l:"muscles",adductors_r:"muscles",adrenal_l:"organs",adrenal_r:"organs",aorta:"vessels",appendix:"organs",arteries_abdomen:"vessels",arteries_arm_l:"vessels",arteries_arm_r:"vessels",arteries_head:"vessels",arteries_leg_l:"vessels",arteries_leg_r:"vessels",arteries_pelvis:"vessels",arteries_thorax:"vessels",back_muscles_l:"muscles",back_muscles_r:"muscles",bladder:"organs",brain:"organs",brainstem:"organs",breast_l:"organs",breast_r:"organs",bronchi:"organs",calf_l:"muscles",calf_r:"muscles",carotid_l:"vessels",carotid_r:"vessels",cerebellum:"organs",chest_muscles_l:"muscles",chest_muscles_r:"muscles",clavicle_l:"skeleton",clavicle_r:"skeleton",colon:"organs",coronary_arteries:"vessels",cranial_nerves:"nerves",deltoid_l:"muscles",deltoid_r:"muscles",diaphragm:"muscles",esophagus:"organs",eye_l:"organs",eye_r:"organs",fallopian_tubes:"organs",femur_l:"skeleton",femur_r:"skeleton",foot_l:"skeleton",foot_muscles_l:"muscles",foot_muscles_r:"muscles",foot_r:"skeleton",forearm_l:"skeleton",forearm_muscles_l:"muscles",forearm_muscles_r:"muscles",forearm_r:"skeleton",gallbladder:"organs",gluteal_l:"muscles",gluteal_r:"muscles",hamstrings_l:"muscles",hamstrings_r:"muscles",hand_l:"skeleton",hand_muscles_l:"muscles",hand_muscles_r:"muscles",hand_r:"skeleton",heart:"organs",humerus_l:"skeleton",humerus_r:"skeleton",iliopsoas_l:"muscles",iliopsoas_r:"muscles",intercostals_l:"muscles",intercostals_r:"muscles",kidney_l:"organs",kidney_r:"organs",larynx:"organs",liver:"organs",lower_leg_l:"skeleton",lower_leg_r:"skeleton",lung_l:"organs",lung_r:"organs",mandible:"skeleton",neck_muscles_l:"muscles",neck_muscles_r:"muscles",ovary_l:"organs",ovary_r:"organs",pancreas:"organs",patella_l:"skeleton",patella_r:"skeleton",pelvic_floor:"muscles",pelvis:"skeleton",pharynx:"organs",pituitary:"organs",prostate:"organs",pulmonary_vessels:"vessels",quadriceps_l:"muscles",quadriceps_r:"muscles",reproductive:"organs",ribs_l:"skeleton",ribs_r:"skeleton",rotator_cuff_l:"muscles",rotator_cuff_r:"muscles",salivary_glands:"organs",scapula_l:"skeleton",scapula_r:"skeleton",shin_muscles_l:"muscles",shin_muscles_r:"muscles",shoulder_muscles_l:"muscles",shoulder_muscles_r:"muscles",skin:"skin",skull:"skeleton",small_intestine:"organs",spinal_cord:"nerves",spine_cervical:"skeleton",spine_lumbar:"skeleton",spine_thoracic:"skeleton",spleen:"organs",sternum:"skeleton",stomach:"organs",teeth:"skeleton",thymus:"organs",tongue:"organs",trachea:"organs",trapezius_l:"muscles",trapezius_r:"muscles",upper_arm_muscles_l:"muscles",upper_arm_muscles_r:"muscles",ureter_l:"organs",ureter_r:"organs",uterus:"organs",vagina:"organs",veins_abdomen:"vessels",veins_arm_l:"vessels",veins_arm_r:"vessels",veins_leg_l:"vessels",veins_leg_r:"vessels",veins_pelvis:"vessels",veins_thorax:"vessels",vena_cava_inferior:"vessels",vena_cava_superior:"vessels"};
+
+  /* v88: every named mesh in the model, with the name a reader should see in both languages,
+     the layer it belongs to, and one line on what it does. Keys are the mesh names in the GLB. */
+  const STRUCTURES = {"abdominal_muscles":{en:"Abdominal wall",ar:"عضلات جدار البطن",sys:"muscles",fn:"The flat muscles of the belly that bend the trunk and hold the organs in."},"adductors_l":{en:"Adductor muscles (left)",ar:"العضلات المقربة (يسار)",sys:"muscles",fn:"The inner thigh muscles that pull the leg toward the midline."},"adductors_r":{en:"Adductor muscles (right)",ar:"العضلات المقربة (يمين)",sys:"muscles",fn:"The inner thigh muscles that pull the leg toward the midline."},"adrenal_l":{en:"Adrenal gland (left)",ar:"الغدة الكظرية (يسار)",sys:"organs",fn:"The gland on top of the kidney that makes cortisol and adrenaline."},"adrenal_r":{en:"Adrenal gland (right)",ar:"الغدة الكظرية (يمين)",sys:"organs",fn:"The gland on top of the kidney that makes cortisol and adrenaline."},"aorta":{en:"Aorta",ar:"الأبهر",sys:"vessels",fn:"The main artery leaving the heart; it supplies the whole body."},"appendix":{en:"Appendix",ar:"الزائدة الدودية",sys:"organs",fn:"A small blind pouch at the start of the colon."},"arteries_abdomen":{en:"Abdominal arteries",ar:"شرايين البطن",sys:"vessels",fn:"The arteries that supply the abdominal organs and gut."},"arteries_arm_l":{en:"Arm arteries (left)",ar:"شرايين الذراع (يسار)",sys:"vessels",fn:"The arteries that run down the arm to the hand."},"arteries_arm_r":{en:"Arm arteries (right)",ar:"شرايين الذراع (يمين)",sys:"vessels",fn:"The arteries that run down the arm to the hand."},"arteries_head":{en:"Head and neck arteries",ar:"شرايين الرأس والرقبة",sys:"vessels",fn:"The arteries that supply the brain, face and scalp."},"arteries_leg_l":{en:"Leg arteries (left)",ar:"شرايين الساق (يسار)",sys:"vessels",fn:"The arteries that run down the leg to the foot."},"arteries_leg_r":{en:"Leg arteries (right)",ar:"شرايين الساق (يمين)",sys:"vessels",fn:"The arteries that run down the leg to the foot."},"arteries_pelvis":{en:"Pelvic arteries",ar:"شرايين الحوض",sys:"vessels",fn:"The arteries that supply the pelvic organs."},"arteries_thorax":{en:"Thoracic arteries",ar:"شرايين الصدر",sys:"vessels",fn:"The arteries that supply the chest wall and its organs."},"back_muscles_l":{en:"Back muscles (left)",ar:"العضلات الظهرية (يسار)",sys:"muscles",fn:"The long muscles either side of the spine that straighten the back."},"back_muscles_r":{en:"Back muscles (right)",ar:"العضلات الظهرية (يمين)",sys:"muscles",fn:"The long muscles either side of the spine that straighten the back."},"bladder":{en:"Bladder",ar:"المثانة",sys:"organs",fn:"The muscular sac that stores urine."},"brain":{en:"Brain",ar:"الدماغ",sys:"organs",fn:"The cerebrum: thought, movement, sensation and speech."},"brainstem":{en:"Brainstem",ar:"جذع الدماغ",sys:"organs",fn:"The stalk that joins the brain to the spinal cord; it carries the pathways for breathing and consciousness."},"breast_l":{en:"Breast (left)",ar:"الثدي (يسار)",sys:"organs",fn:"The gland on the chest wall that produces milk."},"breast_r":{en:"Breast (right)",ar:"الثدي (يمين)",sys:"organs",fn:"The gland on the chest wall that produces milk."},"bronchi":{en:"Bronchi",ar:"القصبات الهوائية",sys:"organs",fn:"The two main air passages into the lungs."},"calf_l":{en:"Calf muscles (left)",ar:"عضلات السمانة (يسار)",sys:"muscles",fn:"The gastrocnemius and soleus, which point the foot down and push off in walking."},"calf_r":{en:"Calf muscles (right)",ar:"عضلات السمانة (يمين)",sys:"muscles",fn:"The gastrocnemius and soleus, which point the foot down and push off in walking."},"carotid_l":{en:"Carotid artery (left)",ar:"الشريان السباتي (يسار)",sys:"vessels",fn:"The main artery of the neck that supplies the brain and face."},"carotid_r":{en:"Carotid artery (right)",ar:"الشريان السباتي (يمين)",sys:"vessels",fn:"The main artery of the neck that supplies the brain and face."},"cerebellum":{en:"Cerebellum",ar:"المخيخ",sys:"organs",fn:"The small brain at the back of the skull that coordinates movement and balance."},"chest_muscles_l":{en:"Pectoralis major (left)",ar:"العضلة الصدرية الكبرى (يسار)",sys:"muscles",fn:"The large chest muscle that pulls the arm forward and inward."},"chest_muscles_r":{en:"Pectoralis major (right)",ar:"العضلة الصدرية الكبرى (يمين)",sys:"muscles",fn:"The large chest muscle that pulls the arm forward and inward."},"clavicle_l":{en:"Clavicle (left)",ar:"الترقوة (يسار)",sys:"skeleton",fn:"The collarbone; it props the shoulder out from the chest."},"clavicle_r":{en:"Clavicle (right)",ar:"الترقوة (يمين)",sys:"skeleton",fn:"The collarbone; it props the shoulder out from the chest."},"colon":{en:"Colon",ar:"القولون",sys:"organs",fn:"The large intestine, which absorbs water and forms stool."},"coronary_arteries":{en:"Coronary arteries",ar:"الشرايين التاجية",sys:"vessels",fn:"The vessels on the heart's surface that supply its own muscle."},"cranial_nerves":{en:"Cranial nerves",ar:"الأعصاب القحفية",sys:"nerves",fn:"The twelve pairs of nerves that leave the brain directly, for the senses, face and gut."},"deltoid_l":{en:"Deltoid (left)",ar:"العضلة الدالية (يسار)",sys:"muscles",fn:"The rounded shoulder muscle that lifts the arm sideways."},"deltoid_r":{en:"Deltoid (right)",ar:"العضلة الدالية (يمين)",sys:"muscles",fn:"The rounded shoulder muscle that lifts the arm sideways."},"diaphragm":{en:"Diaphragm",ar:"الحجاب الحاجز",sys:"muscles",fn:"The dome of muscle under the lungs that drives breathing."},"esophagus":{en:"Esophagus",ar:"المريء",sys:"organs",fn:"The muscular tube that carries swallowed food to the stomach."},"eye_l":{en:"Eye (left)",ar:"العين (يسار)",sys:"organs",fn:"The globe that turns light into nerve signals."},"eye_r":{en:"Eye (right)",ar:"العين (يمين)",sys:"organs",fn:"The globe that turns light into nerve signals."},"fallopian_tubes":{en:"Fallopian tubes",ar:"قناتا فالوب",sys:"organs",fn:"The tubes that carry the egg from the ovary to the uterus."},"femur_l":{en:"Femur (left)",ar:"عظم الفخذ (يسار)",sys:"skeleton",fn:"The thigh bone, the longest bone in the body."},"femur_r":{en:"Femur (right)",ar:"عظم الفخذ (يمين)",sys:"skeleton",fn:"The thigh bone, the longest bone in the body."},"foot_l":{en:"Foot bones (left)",ar:"عظام القدم (يسار)",sys:"skeleton",fn:"The tarsals, metatarsals and phalanges that carry the body's weight."},"foot_muscles_l":{en:"Foot muscles (left)",ar:"عضلات القدم (يسار)",sys:"muscles",fn:"The small muscles that support the arches and move the toes."},"foot_muscles_r":{en:"Foot muscles (right)",ar:"عضلات القدم (يمين)",sys:"muscles",fn:"The small muscles that support the arches and move the toes."},"foot_r":{en:"Foot bones (right)",ar:"عظام القدم (يمين)",sys:"skeleton",fn:"The tarsals, metatarsals and phalanges that carry the body's weight."},"forearm_l":{en:"Forearm bones (left)",ar:"عظما الساعد (الزند والكعبرة) (يسار)",sys:"skeleton",fn:"The radius and ulna, which let the forearm turn the palm up and down."},"forearm_muscles_l":{en:"Forearm muscles (left)",ar:"عضلات الساعد (يسار)",sys:"muscles",fn:"The muscles that bend the wrist and fingers and turn the forearm."},"forearm_muscles_r":{en:"Forearm muscles (right)",ar:"عضلات الساعد (يمين)",sys:"muscles",fn:"The muscles that bend the wrist and fingers and turn the forearm."},"forearm_r":{en:"Forearm bones (right)",ar:"عظما الساعد (الزند والكعبرة) (يمين)",sys:"skeleton",fn:"The radius and ulna, which let the forearm turn the palm up and down."},"gallbladder":{en:"Gallbladder",ar:"المرارة",sys:"organs",fn:"The small sac under the liver that stores bile."},"gluteal_l":{en:"Gluteal muscles (left)",ar:"العضلات الألوية (يسار)",sys:"muscles",fn:"The buttock muscles that extend and steady the hip."},"gluteal_r":{en:"Gluteal muscles (right)",ar:"العضلات الألوية (يمين)",sys:"muscles",fn:"The buttock muscles that extend and steady the hip."},"hamstrings_l":{en:"Hamstrings (left)",ar:"عضلات المأبض (يسار)",sys:"muscles",fn:"The muscles at the back of the thigh that bend the knee and extend the hip."},"hamstrings_r":{en:"Hamstrings (right)",ar:"عضلات المأبض (يمين)",sys:"muscles",fn:"The muscles at the back of the thigh that bend the knee and extend the hip."},"hand_l":{en:"Hand bones (left)",ar:"عظام اليد (يسار)",sys:"skeleton",fn:"The carpals, metacarpals and phalanges."},"hand_muscles_l":{en:"Hand muscles (left)",ar:"عضلات اليد (يسار)",sys:"muscles",fn:"The small muscles between the bones of the hand that move the fingers."},"hand_muscles_r":{en:"Hand muscles (right)",ar:"عضلات اليد (يمين)",sys:"muscles",fn:"The small muscles between the bones of the hand that move the fingers."},"hand_r":{en:"Hand bones (right)",ar:"عظام اليد (يمين)",sys:"skeleton",fn:"The carpals, metacarpals and phalanges."},"heart":{en:"Heart",ar:"القلب",sys:"organs",fn:"The four-chambered pump that drives the circulation."},"humerus_l":{en:"Humerus (left)",ar:"عظم العضد (يسار)",sys:"skeleton",fn:"The upper arm bone, from the shoulder to the elbow."},"humerus_r":{en:"Humerus (right)",ar:"عظم العضد (يمين)",sys:"skeleton",fn:"The upper arm bone, from the shoulder to the elbow."},"iliopsoas_l":{en:"Iliopsoas (left)",ar:"العضلة الحرقفية القطنية (يسار)",sys:"muscles",fn:"The deep hip flexor that lifts the thigh toward the trunk."},"iliopsoas_r":{en:"Iliopsoas (right)",ar:"العضلة الحرقفية القطنية (يمين)",sys:"muscles",fn:"The deep hip flexor that lifts the thigh toward the trunk."},"intercostals_l":{en:"Intercostal muscles (left)",ar:"العضلات الوربية (يسار)",sys:"muscles",fn:"The muscles between the ribs that lift the rib cage when you breathe in."},"intercostals_r":{en:"Intercostal muscles (right)",ar:"العضلات الوربية (يمين)",sys:"muscles",fn:"The muscles between the ribs that lift the rib cage when you breathe in."},"kidney_l":{en:"Kidney (left)",ar:"الكلية (يسار)",sys:"organs",fn:"The organ that filters the blood and makes urine."},"kidney_r":{en:"Kidney (right)",ar:"الكلية (يمين)",sys:"organs",fn:"The organ that filters the blood and makes urine."},"larynx":{en:"Larynx",ar:"الحنجرة",sys:"organs",fn:"The voice box, which holds the vocal cords and guards the airway."},"liver":{en:"Liver",ar:"الكبد",sys:"organs",fn:"The large organ of metabolism, detoxification and bile production."},"lower_leg_l":{en:"Leg bones (left)",ar:"عظما الساق (الظنبوب والشظية) (يسار)",sys:"skeleton",fn:"The tibia and fibula, from the knee to the ankle."},"lower_leg_r":{en:"Leg bones (right)",ar:"عظما الساق (الظنبوب والشظية) (يمين)",sys:"skeleton",fn:"The tibia and fibula, from the knee to the ankle."},"lung_l":{en:"Lung (left)",ar:"الرئة (يسار)",sys:"organs",fn:"The organ of gas exchange, where oxygen enters the blood."},"lung_r":{en:"Lung (right)",ar:"الرئة (يمين)",sys:"organs",fn:"The organ of gas exchange, where oxygen enters the blood."},"mandible":{en:"Mandible",ar:"الفك السفلي",sys:"skeleton",fn:"The lower jaw; it carries the lower teeth and moves at the temporomandibular joint."},"neck_muscles_l":{en:"Neck muscles (left)",ar:"عضلات الرقبة (يسار)",sys:"muscles",fn:"The muscles that move and steady the head and neck."},"neck_muscles_r":{en:"Neck muscles (right)",ar:"عضلات الرقبة (يمين)",sys:"muscles",fn:"The muscles that move and steady the head and neck."},"ovary_l":{en:"Ovary (left)",ar:"المبيض (يسار)",sys:"organs",fn:"The gland that releases eggs and makes oestrogen and progesterone."},"ovary_r":{en:"Ovary (right)",ar:"المبيض (يمين)",sys:"organs",fn:"The gland that releases eggs and makes oestrogen and progesterone."},"pancreas":{en:"Pancreas",ar:"البنكرياس",sys:"organs",fn:"The gland behind the stomach that makes digestive enzymes and insulin."},"patella_l":{en:"Patella (left)",ar:"الرضفة (يسار)",sys:"skeleton",fn:"The kneecap; it protects the front of the knee and improves the leverage of the quadriceps."},"patella_r":{en:"Patella (right)",ar:"الرضفة (يمين)",sys:"skeleton",fn:"The kneecap; it protects the front of the knee and improves the leverage of the quadriceps."},"pelvic_floor":{en:"Pelvic floor",ar:"قاع الحوض",sys:"muscles",fn:"The sheet of muscle that closes the bottom of the pelvis and supports the organs above it."},"pelvis":{en:"Pelvis",ar:"الحوض",sys:"skeleton",fn:"The ring of bones that carries the spine and transmits weight to the legs."},"pharynx":{en:"Pharynx",ar:"البلعوم",sys:"organs",fn:"The throat: the shared passage for air and food."},"pituitary":{en:"Pituitary gland",ar:"الغدة النخامية",sys:"organs",fn:"The pea-sized gland under the brain that directs the other endocrine glands."},"prostate":{en:"Prostate",ar:"البروستاتا",sys:"organs",fn:"The gland below the bladder that surrounds the first part of the urethra."},"pulmonary_vessels":{en:"Pulmonary vessels",ar:"الأوعية الرئوية",sys:"vessels",fn:"The arteries and veins between the heart and the lungs."},"quadriceps_l":{en:"Quadriceps (left)",ar:"العضلة رباعية الرؤوس (يسار)",sys:"muscles",fn:"The four muscles at the front of the thigh that straighten the knee."},"quadriceps_r":{en:"Quadriceps (right)",ar:"العضلة رباعية الرؤوس (يمين)",sys:"muscles",fn:"The four muscles at the front of the thigh that straighten the knee."},"reproductive":{en:"Reproductive organs",ar:"الأعضاء التناسلية",sys:"organs",fn:"The internal genital organs."},"ribs_l":{en:"Ribs (left)",ar:"الضلوع (يسار)",sys:"skeleton",fn:"Twelve curved bones on each side that form the rib cage and protect the heart and lungs."},"ribs_r":{en:"Ribs (right)",ar:"الضلوع (يمين)",sys:"skeleton",fn:"Twelve curved bones on each side that form the rib cage and protect the heart and lungs."},"rotator_cuff_l":{en:"Rotator cuff (left)",ar:"الكفة المدورة (يسار)",sys:"muscles",fn:"Four deep shoulder muscles that hold the head of the humerus in its socket."},"rotator_cuff_r":{en:"Rotator cuff (right)",ar:"الكفة المدورة (يمين)",sys:"muscles",fn:"Four deep shoulder muscles that hold the head of the humerus in its socket."},"salivary_glands":{en:"Salivary glands",ar:"الغدد اللعابية",sys:"organs",fn:"The glands that make saliva, which moistens food and starts digestion."},"scapula_l":{en:"Scapula (left)",ar:"لوح الكتف (يسار)",sys:"skeleton",fn:"The shoulder blade; the arm socket sits on its outer corner."},"scapula_r":{en:"Scapula (right)",ar:"لوح الكتف (يمين)",sys:"skeleton",fn:"The shoulder blade; the arm socket sits on its outer corner."},"shin_muscles_l":{en:"Shin muscles (left)",ar:"عضلات مقدمة الساق (يسار)",sys:"muscles",fn:"The muscles at the front of the shin that lift the foot and toes."},"shin_muscles_r":{en:"Shin muscles (right)",ar:"عضلات مقدمة الساق (يمين)",sys:"muscles",fn:"The muscles at the front of the shin that lift the foot and toes."},"shoulder_muscles_l":{en:"Shoulder muscles (left)",ar:"عضلات الكتف (يسار)",sys:"muscles",fn:"The deep muscles around the shoulder joint that steady it."},"shoulder_muscles_r":{en:"Shoulder muscles (right)",ar:"عضلات الكتف (يمين)",sys:"muscles",fn:"The deep muscles around the shoulder joint that steady it."},"skin":{en:"Skin",ar:"الجلد",sys:"skin",fn:"The outer covering: surface contours and landmarks used in examination."},"skull":{en:"Skull",ar:"الجمجمة",sys:"skeleton",fn:"The bones of the head that enclose and protect the brain."},"small_intestine":{en:"Small intestine",ar:"الأمعاء الدقيقة",sys:"organs",fn:"The long coiled tube where most digestion and absorption happens."},"spinal_cord":{en:"Spinal cord",ar:"الحبل الشوكي",sys:"nerves",fn:"The cord inside the vertebral canal that carries signals between the brain and the body."},"spine_cervical":{en:"Cervical spine",ar:"الفقرات العنقية",sys:"skeleton",fn:"The seven neck vertebrae; they carry the head and allow it to turn and nod."},"spine_lumbar":{en:"Lumbar spine",ar:"الفقرات القطنية",sys:"skeleton",fn:"The five lower-back vertebrae; they carry most of the body's weight."},"spine_thoracic":{en:"Thoracic spine",ar:"الفقرات الصدرية",sys:"skeleton",fn:"The twelve chest vertebrae; each one carries a pair of ribs."},"spleen":{en:"Spleen",ar:"الطحال",sys:"organs",fn:"The organ on the left that filters blood and stores white cells."},"sternum":{en:"Sternum",ar:"القص",sys:"skeleton",fn:"The breastbone in the midline of the chest; the ribs join it at the front."},"stomach":{en:"Stomach",ar:"المعدة",sys:"organs",fn:"The muscular bag that mixes food with acid and enzymes."},"teeth":{en:"Teeth",ar:"الأسنان",sys:"skeleton",fn:"Upper and lower teeth, used for cutting and grinding food."},"thymus":{en:"Thymus",ar:"الغدة الزعترية",sys:"organs",fn:"A lymphoid organ behind the sternum where T cells mature; it shrinks after childhood."},"tongue":{en:"Tongue",ar:"اللسان",sys:"organs",fn:"The muscular organ of taste, speech and swallowing."},"trachea":{en:"Trachea",ar:"القصبة الهوائية",sys:"organs",fn:"The windpipe from the larynx to the bronchi."},"trapezius_l":{en:"Trapezius (left)",ar:"العضلة شبه المنحرفة (يسار)",sys:"muscles",fn:"The diamond-shaped muscle of the upper back that raises and squares the shoulder."},"trapezius_r":{en:"Trapezius (right)",ar:"العضلة شبه المنحرفة (يمين)",sys:"muscles",fn:"The diamond-shaped muscle of the upper back that raises and squares the shoulder."},"upper_arm_muscles_l":{en:"Upper arm muscles (left)",ar:"عضلات العضد (يسار)",sys:"muscles",fn:"The biceps at the front and triceps at the back, which bend and straighten the elbow."},"upper_arm_muscles_r":{en:"Upper arm muscles (right)",ar:"عضلات العضد (يمين)",sys:"muscles",fn:"The biceps at the front and triceps at the back, which bend and straighten the elbow."},"ureter_l":{en:"Ureter (left)",ar:"الحالب (يسار)",sys:"organs",fn:"The tube that carries urine from the kidney to the bladder."},"ureter_r":{en:"Ureter (right)",ar:"الحالب (يمين)",sys:"organs",fn:"The tube that carries urine from the kidney to the bladder."},"uterus":{en:"Uterus",ar:"الرحم",sys:"organs",fn:"The muscular organ where a pregnancy develops."},"vagina":{en:"Vagina",ar:"المهبل",sys:"organs",fn:"The canal from the cervix to the outside."},"veins_abdomen":{en:"Abdominal veins",ar:"أوردة البطن",sys:"vessels",fn:"The veins that drain the abdominal organs, including the portal system."},"veins_arm_l":{en:"Arm veins (left)",ar:"أوردة الذراع (يسار)",sys:"vessels",fn:"The veins that return blood from the arm."},"veins_arm_r":{en:"Arm veins (right)",ar:"أوردة الذراع (يمين)",sys:"vessels",fn:"The veins that return blood from the arm."},"veins_leg_l":{en:"Leg veins (left)",ar:"أوردة الساق (يسار)",sys:"vessels",fn:"The veins that return blood from the leg, against gravity."},"veins_leg_r":{en:"Leg veins (right)",ar:"أوردة الساق (يمين)",sys:"vessels",fn:"The veins that return blood from the leg, against gravity."},"veins_pelvis":{en:"Pelvic veins",ar:"أوردة الحوض",sys:"vessels",fn:"The veins that drain the pelvic organs."},"veins_thorax":{en:"Thoracic veins",ar:"أوردة الصدر",sys:"vessels",fn:"The veins that drain the chest wall and its organs."},"vena_cava_inferior":{en:"Inferior vena cava",ar:"الوريد الأجوف السفلي",sys:"vessels",fn:"The large vein that returns blood from the abdomen and legs."},"vena_cava_superior":{en:"Superior vena cava",ar:"الوريد الأجوف العلوي",sys:"vessels",fn:"The large vein that returns blood from the head, neck and arms."}};
 
   const systemCache = {};
   function loadSystemGlb(url) {
@@ -1945,6 +1964,9 @@
     const opac = {};
     let sceneVer = 0, drrSig = "", refreshQueued = false;
     let yaw = 0, targetYaw = null, vel = 0, dist = 6.2, targetDist = 6.2, autoRot = !!opts.autorotate;
+    /* v88: the camera follows what is visible. When one layer is left on its own the view moves to
+       that layer's bounds, and back to the whole body when another layer comes on. */
+    let framePanX = 0, framePanY = 0, tFramePanX = 0, tFramePanY = 0;
     let elev = 0.033, panX = 0, panY = 0, lastMid = null, tapStart = null;
     let orientMode = "stand";
     let running = false, last = performance.now(), raf = 0;
@@ -2036,9 +2058,10 @@
        thing the viewer does (about 5 s on a slow phone). It used to run at load, after the model
        was already on screen. It now runs the first time the pose tools are used, so opening the
        3D view never pays for it, and the result is identical. */
-    function rigPrereqs() {
-      if (!cur) return false;
-      return ["spine_lumbar", "spine_cervical", "humerus_l", "humerus_r", "femur_l", "femur_r"].every((n) => !!cur.scene.getObjectByName(n));
+    function rigPrereqs(st) {
+      const rec = st || cur;
+      if (!rec) return false;
+      return ["spine_lumbar", "spine_cervical", "humerus_l", "humerus_r", "femur_l", "femur_r"].every((n) => !!rec.scene.getObjectByName(n));
     }
     let rigBusy = false;
     function ensureRig() {
@@ -2319,7 +2342,21 @@
       const size = box.getSize(new THREE.Vector3()), c = box.getCenter(new THREE.Vector3());
       const extent = Math.max(size.y, size.x * 1.1, size.z);
       targetDist = clamp(extent * 2.6, 0.8, 6);
-      panX = c.x; panY = c.y;
+      tFramePanX = c.x; tFramePanY = c.y;
+    }
+    // Which categories still have something visible.
+    function visibleCats() {
+      if (!cur) return [];
+      const seen = new Set();
+      cur.scene.traverse((o) => { if (o.isMesh && effectivelyVisible(o)) seen.add(o.userData.cat); });
+      return [...seen];
+    }
+    // One layer left on its own: frame it. More than one: back to the whole body.
+    function frameForLayers() {
+      if (!cur) return;
+      const cats = visibleCats();
+      if (cats.length === 1 && !isolatedSet) frameVisible();
+      else if (cats.length > 1 && !isolatedSet) { tFramePanX = 0; tFramePanY = 0; targetDist = 6.2; }
     }
     function drawFrame() {
       if (mode === "xray" && cur && xrReady()) {
@@ -2346,8 +2383,11 @@
         }
       }
       dist += (targetDist - dist) * 0.15;
-      camera.position.set(panX, panY + dist * Math.sin(elev), dist * Math.cos(elev));
-      camera.lookAt(panX, panY, 0);
+      framePanX += (tFramePanX - framePanX) * 0.12;
+      framePanY += (tFramePanY - framePanY) * 0.12;
+      const cx = panX + framePanX, cy = panY + framePanY;
+      camera.position.set(cx, cy + dist * Math.sin(elev), dist * Math.cos(elev));
+      camera.lookAt(cx, cy, 0);
       pivot.rotation.y = yaw;
       applyCut();
       drawFrame();
@@ -2374,7 +2414,9 @@
         };
         const finish = () => {
           applyPose(); report();
-          if (st.onReady) st.onReady(rigPrereqs());
+          // Only the record on screen may write the status line: a model that finished streaming
+          // after the reader moved on must not speak for the one they are looking at.
+          if (st.onReady && st === cur) st.onReady(rigPrereqs(st));
         };
         st.onDone = finish;
         applyMode();
@@ -2415,9 +2457,9 @@
         applyCut();
       },
       zoom(f) { targetDist = clamp(targetDist * f, 3, 12); },
-      reset() { targetYaw = 0; targetDist = 6.2; elev = orientMode === "stand" ? 0.033 : (orientMode === "fowler" ? 0.45 : 1.05); panX = 0; panY = 0; },
+      reset() { targetYaw = 0; targetDist = 6.2; tFramePanX = 0; tFramePanY = 0; elev = orientMode === "stand" ? 0.033 : (orientMode === "fowler" ? 0.45 : 1.05); panX = 0; panY = 0; },
       setAuto(on) { autoRot = on; },
-      setVisible(cat, on) { if (on) hidden.delete(cat); else hidden.add(cat); applyCats(); },
+      setVisible(cat, on) { if (on) hidden.delete(cat); else hidden.add(cat); applyCats(); frameForLayers(); },
       setOpacity(cat, alpha) {
         opac[cat] = clamp(alpha, 0, 1);
         Object.keys(matCache).forEach((key) => {
@@ -2557,6 +2599,74 @@
       : "";
     layerInfo.innerHTML = `<b>${esc(layerLabel(cat))}</b>: ${esc(CATS[cat])}${note}`;
   }
+  /* v88: the structure list. It reads the STRUCTURES table, filters on both labels, isolates the
+     chosen mesh and shows the card. The layer chips still decide what is on the screen. */
+  let structPicked = null;
+  function structLabel(k) { const t = STRUCTURES[k]; return t ? (ARABIC_ON ? t.ar : t.en) : k; }
+  function renderStructures(q) {
+    const list = $("struct-list"); if (!list) return;
+    const query = String(q || "").trim().toLowerCase();
+    const keys = Object.keys(STRUCTURES).filter((k) => {
+      const t = STRUCTURES[k];
+      if (!query) return true;
+      return (t.en + " " + t.ar + " " + k).toLowerCase().includes(query);
+    });
+    const LIMIT = 60;
+    list.innerHTML = "";
+    keys.slice(0, LIMIT).forEach((k) => {
+      const t = STRUCTURES[k];
+      const b = document.createElement("button");
+      b.className = "chip"; b.type = "button";
+      b.textContent = (ARABIC_ON ? t.ar : t.en);
+      b.setAttribute("aria-pressed", String(structPicked === k));
+      b.addEventListener("click", () => pickStructure(k));
+      list.appendChild(b);
+    });
+    if (!keys.length) {
+      const p = document.createElement("p"); p.className = "small"; p.style.color = "var(--mut)"; p.textContent = "Nothing matches that.";
+      list.appendChild(p);
+    } else if (keys.length > LIMIT) {
+      const p = document.createElement("p"); p.className = "small"; p.style.color = "var(--mut)"; p.textContent = (keys.length - LIMIT) + " more: keep typing to narrow it.";
+      list.appendChild(p);
+    }
+    const c = $("struct-count"); if (c) c.textContent = "(" + keys.length + " of " + Object.keys(STRUCTURES).length + ")";
+  }
+  const SYS_CAT = { skin: "Skin", skeleton: "Skeleton", muscles: "Muscles", organs: "Organs", vessels: "Vessels", nerves: "Nerves" };
+  function pickStructure(k) {
+    const t = STRUCTURES[k]; if (!t || !viewer) return;
+    structPicked = k;
+    const cat = SYS_CAT[t.sys] || t.sys;
+    // the layer it lives in has to be on, or isolating it would show nothing
+    if (!viewer.isVisible(cat)) { viewer.setVisible(cat, true); buildLayerChips(currentCounts()); }
+    viewer.setIsolate([k]);
+    $("sc-en").textContent = t.en;
+    $("sc-ar").textContent = t.ar;
+    $("sc-sys").textContent = "Layer: " + layerLabel(cat);
+    $("sc-fn").textContent = t.fn;
+    $("struct-card").classList.remove("hide");
+    renderStructures($("struct-q") ? $("struct-q").value : "");
+  }
+  function clearStructure() {
+    structPicked = null;
+    if (viewer) viewer.clearSelect();
+    const c = $("struct-card"); if (c) c.classList.add("hide");
+    renderStructures($("struct-q") ? $("struct-q").value : "");
+  }
+  function currentCounts() {
+    const counts = {};
+    if (!viewer) return counts;
+    const st = placed[viewerGender];
+    if (!st || !st.scene) return counts;
+    st.scene.traverse((o) => { if (o.isMesh && o.userData.cat) counts[o.userData.cat] = (counts[o.userData.cat] || 0) + 1; });
+    return counts;
+  }
+  {
+    const q = $("struct-q");
+    if (q) q.addEventListener("input", () => renderStructures(q.value));
+    const c = $("sc-clear");
+    if (c) c.addEventListener("click", clearStructure);
+    renderStructures("");
+  }
   function buildLayerChips(counts) {
     layerChips.innerHTML = "";
     Object.keys(CATS).forEach((cat) => {
@@ -2594,10 +2704,13 @@
       window.viewer = viewer;
       const info = await viewer.setModel(viewerGender, {
         onCounts: (counts) => buildLayerChips(counts),
-        onReady: (hasRig) => {
+        onReady: () => {
+          // v88: the status line never claims the pose tools are missing. It said so on layer
+          // isolation, which has nothing to do with posing; the warning now appears only when the
+          // pose tools are actually opened (preparePose).
           vStatus.classList.remove("loading");
-          vStatus.textContent = hasRig ? "Drag to rotate · pinch or scroll to zoom" : "Pose tools are not available for this model.";
-          vStatus.classList.toggle("err", !hasRig);
+          vStatus.textContent = "Drag to rotate · pinch or scroll to zoom";
+          vStatus.classList.remove("err");
         },
       });
       loadCb = null;
@@ -2992,12 +3105,30 @@
         listWrap.appendChild(b);
       });
     }
+    /* v88: the category lists are checked against the presets themselves, so a preset that is
+       added or renamed can never silently fall out of its chip or into another one. Any preset the
+       lists do not mention joins "Functional" rather than disappearing. */
+    (function reconcilePresetCats() {
+      const names = Object.keys(PRESETS);
+      const seen = new Set();
+      Object.keys(PRESET_CATS).forEach((cat) => {
+        if (cat === "All" || !PRESET_CATS[cat]) return;
+        const kept = PRESET_CATS[cat].filter((n) => names.includes(n) && !seen.has(n));
+        kept.forEach((n) => seen.add(n));
+        PRESET_CATS[cat] = kept;
+      });
+      const orphans = names.filter((n) => !seen.has(n));
+      if (orphans.length) {
+        PRESET_CATS.Functional = (PRESET_CATS.Functional || []).concat(orphans);
+        console.warn("RadiEye: presets not in any category were added to Functional:", orphans.join(", "));
+      }
+    })();
     Object.keys(PRESET_CATS).forEach((cat) => {
       const cb = document.createElement("button");
       cb.className = "chip" + (cat === "All" ? " on" : "");
       cb.type = "button";
       cb.dataset.pcat = cat;
-      const cnt = PRESET_CATS[cat] ? PRESET_CATS[cat].length : Object.keys(PRESETS).length;
+      const cnt = PRESET_CATS[cat] ? PRESET_CATS[cat].filter((n) => n in PRESETS).length : Object.keys(PRESETS).length;
       cb.textContent = `${cat} (${cnt})`;
       cb.style.fontSize = "11px";
       cb.addEventListener("click", () => renderCat(cat));
