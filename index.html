@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>RadiEye v89 — Anatomy &amp; Medical Imaging</title>
+<title>RadiEye v90 — Anatomy &amp; Medical Imaging</title>
 <meta name="description" content="Interactive anatomy and medical imaging reference: a 3D body, X-ray, CT, MRI and ultrasound views, and patient positioning. For teaching, not for diagnosis.">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
@@ -887,6 +887,137 @@
   const SCAN_AR = { sys: "Colour by system", xr: "Grayscale X-ray", ct: "CT slice", mr: "MRI soft tissue", us: "Ultrasound echo" };
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const hex = (n) => "#" + (Number(n) >>> 0).toString(16).padStart(6, "0");
+  /* v90: the five disc cases. Text and licence lines are taken verbatim from the case pack;
+     case-1 carries no report text, case-3 has no named root, case-5's root is labelled as
+     assigned from exit anatomy, and case-2 keeps its clinico-radiological mismatch. */
+  const DISC_CASES = [
+ {
+  "id": "case-1",
+  "title": "Left paramedian L4-L5 disc herniation",
+  "level": "L4-L5",
+  "region": "lumbar",
+  "type": "paramedian focal protrusion (herniation) on a global disc bulge; not an extrusion or sequestration",
+  "root": "L5",
+  "rootSide": "left",
+  "rootBasis": "stated by source: the file's radiology report describes conflict with the left L5 root sheath (traversing root)",
+  "expected": {
+   "dermatome": "L5: lateral leg, dorsum of the foot, great toe and the web space of the first and second toes",
+   "myotome": "L5: ankle dorsiflexion, extensor hallucis longus, hip abduction, knee flexion, foot inversion and eversion",
+   "reflex": "L5: medial hamstring (semitendinosus/semimembranosus) reflex reduced; patellar and Achilles reflexes preserved",
+   "source": "StatPearls, Disk Herniation (NCBI Bookshelf NBK441822), https://www.ncbi.nlm.nih.gov/books/NBK441822/"
+  },
+  "published": null,
+  "correlation": null,
+  "teaching": "Clean example of the commonest pattern: paramedian L4-L5 herniation hitting the traversing L5 root, not the exiting L4 root.",
+  "imageShows": "Sagittal T2-weighted MRI of the lumbar spine with two red annotation circles drawn over the two lowest disc spaces. Both discs are dark (dehydrated) and protrude posteriorly into the ventral CSF space; the protrusion in the lower circle is larger and indents the thecal sac. A sagittal slice cannot show left from right; the left paramedian position comes from the accompanying radiology report, not from the picture.",
+  "img": "assets/cases/case-1.png",
+  "licence": "This file is made available under the Creative Commons CC0 1.0 Universal Public Domain Dedication.",
+  "attribution": "None required. Optional courtesy credit: \"MRI of a left paramedian L4-L5 disc herniation, Miguel Tremblay, CC0 1.0, via Wikimedia Commons.\"",
+  "disc": true,
+  "organ": "lumbar_spine"
+ },
+ {
+  "id": "case-2",
+  "title": "Central L3-L4 disc extrusion with severe canal stenosis",
+  "level": "L3-L4",
+  "region": "lumbar",
+  "type": "central disc extrusion, 12 x 8 x 6 mm, severe central canal stenosis",
+  "root": "L4",
+  "rootSide": "bilateral (descending L4 roots in the central canal)",
+  "rootBasis": "stated by source: the article reports compression of the descending L4 nerve roots bilaterally",
+  "expected": {
+   "dermatome": "L4: medial lower leg and medial malleolus",
+   "myotome": "L4: knee extension (quadriceps), ankle dorsiflexion (tibialis anterior)",
+   "reflex": "L4: patellar reflex reduced or absent",
+   "source": "StatPearls, Disk Herniation (NCBI Bookshelf NBK441822), https://www.ncbi.nlm.nih.gov/books/NBK441822/ (the source groups this as the L2-L4 pattern: anterior thigh and medial lower leg sensory loss, knee extension weakness, decreased patellar reflex)"
+  },
+  "published": "Bilateral posterior thigh and calf pain after a volleyball jump. Bilateral L5 myotome weakness 4/5, patellar reflexes 0/5 bilaterally, straight leg raise limited to 30 degrees bilaterally, perianal sensation intact.",
+  "correlation": "The published findings do not fit L4 cleanly: the imaging and the absent patellar reflexes point to L4, but the authors recorded bilateral L5 weakness. Keep the mismatch visible as a teaching point about clinico-radiological correlation; do not edit the case to make it tidy.",
+  "teaching": null,
+  "imageShows": "Two sagittal T2-weighted MRI panels side by side. Panel A labels the L3 and L4 vertebral bodies and puts a red arrow on a dark extruded mass behind the L3-L4 disc space, indenting the ventral thecal sac and narrowing the canal. Panel B, the nine-month follow-up, shows the same level with the extrusion resolved and the canal open.",
+  "img": "assets/cases/case-2.jpg",
+  "licence": "License: https://creativecommons.org/licenses/by/3.0/",
+  "attribution": "Chu EC-P, Sabourdy E. Non-surgical Restoration of L3/L4 Disc Herniation. Cureus. 2023;15(6):e40941. doi:10.7759/cureus.40941. Licensed under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/). Image reproduced unmodified.",
+  "disc": true,
+  "organ": "lumbar_spine"
+ },
+ {
+  "id": "case-3",
+  "title": "Right L5-S1 extruded disc herniation that resorbed",
+  "level": "L5-S1",
+  "region": "lumbar",
+  "type": "right-sided extrusion (fragment cranio-caudal length exceeds its base), sagittal protrusion 16.10 mm, canal diameter 12.16 mm",
+  "root": null,
+  "rootSide": null,
+  "rootBasis": "not stated by source: the caption says only \"nerve root compression\" on the right. The root expected at a right L5-S1 herniation is S1, but the source does not name it, so the field stays null. Do not display a root name for this case as if the article stated it.",
+  "expected": {
+   "dermatome": "S1: lateral and plantar foot, posterior leg",
+   "myotome": "S1: gastrocnemius-soleus (ankle plantarflexion), foot eversion",
+   "reflex": "S1: Achilles reflex reduced or absent",
+   "source": "StatPearls, Disk Herniation (NCBI Bookshelf NBK441822), https://www.ncbi.nlm.nih.gov/books/NBK441822/ (textbook expectation for the level; this case did not show these signs)"
+  },
+  "published": "Right lower limb radiating pain and numbness, Lasegue 30 degrees on the right, straight leg raise positive; power, tone, Achilles reflex and sensation all normal.",
+  "correlation": null,
+  "teaching": "Large image, small exam: a 16 mm extrusion with a 12 mm canal and normal reflexes and power. Use it against case-1 to teach that imaging severity and neurological deficit do not track each other.",
+  "imageShows": "Four MRI panels. A: sagittal T2 with a yellow measurement line at L5-S1 reading 16.10 mm across a large dark extruded mass behind the disc. B: axial T2 at the same level showing a large right-sided disc herniation filling the right half of the canal and compressing the sac and root, with the canal measured at 12.16 mm. C and D: the same views after treatment, measuring 9.60 mm and 14.56 mm, with the fragment visibly smaller and the canal wider.",
+  "img": "assets/cases/case-3.jpg",
+  "licence": "License: https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "Liang H, Huang J. Case report: Spontaneous regression of extruded lumbar disc herniation with acupuncture therapy. Front Neurol. 2024;15:1381292. doi:10.3389/fneur.2024.1381292. Licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Image reproduced unmodified.",
+  "disc": true,
+  "organ": "lumbar_spine"
+ },
+ {
+  "id": "case-4",
+  "title": "Intradural L4-L5 disc herniation (hawk beak sign)",
+  "level": "L4-L5",
+  "region": "lumbar",
+  "type": "paracentral disc herniation with intradural (transdural) extension; a rare variant",
+  "root": "L5",
+  "rootSide": "right",
+  "rootBasis": "stated by source: the article reports significant nerve root impingement at L4-L5 and the disc was found inside the dura at surgery; the impinged root at that level is the descending L5",
+  "expected": {
+   "dermatome": "L5: lateral leg, dorsum of the foot, great toe",
+   "myotome": "L5: ankle dorsiflexion, extensor hallucis longus, hip abduction, knee flexion",
+   "reflex": "L5: medial hamstring reflex reduced; patellar and Achilles preserved",
+   "source": "StatPearls, Disk Herniation (NCBI Bookshelf NBK441822), https://www.ncbi.nlm.nih.gov/books/NBK441822/"
+  },
+  "published": "30-year-old man, right lower limb radicular pain for 2.5 years after lifting, straight leg raise positive at 60 degrees, power 5/5, no sensory deficit. MRI: L4-L5 prolapse with nerve root impingement; at surgery the disc was intradural.",
+  "correlation": null,
+  "teaching": "Use for the intradural pitfall and the sagittal hawk beak sign, not as a typical L4-L5 case.",
+  "imageShows": "Three MRI panels. A: sagittal T2 with a white arrow pointing to a dark mass behind the L4-L5 disc that projects down behind the L5 body with a beak shape, indenting the sac. B: sagittal T1 at the same level, arrow on the same mass, which is dark against the brighter epidural fat. C: axial T2 with two arrows on a focal paracentral disc protrusion narrowing the canal.",
+  "img": "assets/cases/case-4.jpg",
+  "licence": "License: https://creativecommons.org/licenses/by/3.0/",
+  "attribution": "Javeed F, Khan J, Rehman L. Herniating Intradural Disc at Lumbar L4-L5 Level: A Case Report. Cureus. 2023;15(2):e35067. doi:10.7759/cureus.35067. Licensed under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/). Image reproduced unmodified.",
+  "disc": true,
+  "organ": "lumbar_spine"
+ },
+ {
+  "id": "case-5",
+  "title": "Right C5-C6 intradural disc extrusion causing Brown-Sequard syndrome",
+  "level": "C5-C6",
+  "region": "cervical",
+  "type": "right paracentral extrusion breaching the posterior longitudinal ligament, intradural extension, severe cord compression without myelomalacia",
+  "root": "C6",
+  "rootSide": "right",
+  "rootBasis": "assigned from standard exit anatomy (the C6 root exits at the C5-C6 foramen). The source reports cord compression and a Brown-Sequard syndrome, not a named root, so the app must not present C6 radiculopathy as the article's finding.",
+  "expected": {
+   "dermatome": "C6: thumb and index finger (standard dermatome map; NBK441828 gives the myotome and reflex only)",
+   "myotome": "C6: wrist extensors",
+   "reflex": "C6: brachioradialis reflex reduced (biceps reflex is C5-C6)",
+   "source": "StatPearls, Cervical Radiculopathy (NCBI Bookshelf NBK441828), https://www.ncbi.nlm.nih.gov/books/NBK441828/"
+  },
+  "published": "Sudden right shoulder and scapular pain, right flaccid paresis 2/5 in upper and lower limb, left pain and temperature loss, preserved proprioception and vibration, right hyperreflexia and extensor plantar response, left reflexes normal: incomplete Brown-Sequard syndrome.",
+  "correlation": null,
+  "teaching": "This is a cord case, not a radiculopathy case. Use it to show what changes when a cervical disc hits the cord instead of the root: the deficit is below the level and crossed, not dermatomal.",
+  "imageShows": "Four MRI panels. Top left: sagittal T2 of the cervical spine with a red circle at C5-C6 around a dark extruded fragment behind the disc that indents the cord. Top right: axial T2 at that level showing the dark fragment in the canal with the cord flattened and displaced. Bottom left and right: a second sagittal and axial pair at the same level, again with the fragment and cord compression marked.",
+  "img": "assets/cases/case-5.jpg",
+  "licence": "License: https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "Jamaleddine Y, Ali M, Dib E-Y, Assi C, Moucharafieh R, Badra M. Acute Brown-Sequard syndrome from an intradural C5-C6 disc herniation: Case report and literature review. Int J Surg Case Rep. 2025;135:111905. doi:10.1016/j.ijscr.2025.111905. Licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Image reproduced unmodified.",
+  "disc": true,
+  "organ": "cervical_spine"
+ }
+];
+  DATA.CASES = (DATA.CASES || []).concat(DISC_CASES);
   const SVG_NS = "http://www.w3.org/2000/svg";
   const storeGet = (k, d) => { try { return localStorage.getItem(k) ?? d; } catch (e) { return d; } };
   const storeSet = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
@@ -928,6 +1059,12 @@
     else { document.title = BASE_TITLE; clearOrganHash(); }
   }
   function go(id) {
+    /* v90: a link to a section that is not in this build leaves the current view alone instead of
+       blanking the page. The console says which id was asked for. */
+    if (!document.querySelector('[data-layer="' + id + '"]')) {
+      console.warn("RadiEye: no section called " + id + " in this build, so the view was left as it was.");
+      return;
+    }
     if (stack[stack.length - 1] === id) return;
     if (stack.includes(id)) stack.splice(stack.indexOf(id) + 1);
     else stack.push(id);
@@ -1054,7 +1191,7 @@
   document.querySelectorAll("[data-open]").forEach((b) => b.addEventListener("click", () => go(b.dataset.open)));
 
   /* ---------- v80: sharing, contact, and the visible error state ---------- */
-  const APP_VERSION = "v89";
+  const APP_VERSION = "v90";
   const SITE_URL = "https://mousakarem14-cpu.github.io/radieye/";
   const BASE_TITLE = document.title;
   const ORGAN_HASH = /^#\/organ\/([A-Za-z0-9_-]+)$/;
@@ -1206,63 +1343,63 @@
   const PROJECTIONS = {
     pa: { dir: "PA, front to back, upright", tilt: 0.033, pos: "upright, arms internally rotated so the shoulders sit clear of the lungs",
           show: ["ribs_l", "ribs_r", "sternum", "clavicle_l", "clavicle_r", "lung_l", "lung_r", "heart", "trachea", "bronchi", "aorta", "diaphragm"],
-          focus: ["ribs_l", "ribs_r", "sternum", "clavicle_l", "clavicle_r"],
+          frame: { names: ["ribs_l", "ribs_r", "sternum", "clavicle_l", "clavicle_r"] },
           kase: "Tension Pneumothorax" },
     lat: { dir: "left lateral, beam side to side", tilt: 0.033, pos: "upright, arms raised",
           show: ["spine_thoracic", "sternum", "ribs_l", "ribs_r", "lung_l", "lung_r", "heart", "aorta", "diaphragm"],
-          focus: ["ribs_l", "ribs_r", "spine_thoracic", "sternum"],
+          frame: { names: ["ribs_l", "ribs_r", "spine_thoracic", "sternum"] },
           kase: "Lobar Pneumonia" },
     axial: { dir: "AP axial, 15-20 degrees cephalad", tilt: 0.033, pos: "supine, neck extended",
           show: ["spine_cervical", "skull", "mandible", "pharynx", "larynx", "trachea", "carotid_l", "carotid_r", "spinal_cord"],
-          focus: ["spine_cervical", "skull", "mandible", "larynx"],
+          frame: { names: ["spine_cervical", "skull", "mandible", "larynx"] },
           kase: null },
     shoulderap: { dir: "AP, beam front to back", tilt: 0.033, pos: "supine, arm externally rotated",
           show: ["humerus_l", "scapula_l", "clavicle_l", "deltoid_l", "rotator_cuff_l"],
-          focus: ["humerus_l", "scapula_l", "clavicle_l"],
+          frame: { joint: ["humerus_l", "scapula_l"] },
           kase: "Anterior Shoulder Dislocation" },
     obl: { dir: "PA oblique, 45 degrees rotation", tilt: 0.033, pos: "upright, hand rotated 45 degrees",
           show: ["hand_l", "hand_muscles_l", "forearm_l", "arteries_arm_l", "veins_arm_l"],
-          focus: ["hand_l"],
+          frame: { names: ["hand_l", "hand_muscles_l"] },
           kase: "Scaphoid Waist Fracture" },
     wristpa: { dir: "PA, front to back", tilt: 0.033, pos: "upright, elbow flexed 90 degrees, forearm pronated",
           show: ["forearm_l", "hand_l", "forearm_muscles_l"],
-          focus: ["forearm_l", "hand_l"],
+          frame: { joint: ["forearm_l", "hand_l"] },
           kase: "Distal Radius (Colles) Fracture" },
     lumbarap: { dir: "AP, front to back, supine", tilt: 0.033, pos: "supine, hips and knees flexed",
           show: ["spine_lumbar", "pelvis", "abdominal_muscles", "iliopsoas_l", "iliopsoas_r", "kidney_l", "kidney_r", "colon", "aorta", "vena_cava_inferior"],
-          focus: ["spine_lumbar", "pelvis"],
+          frame: { names: ["spine_lumbar"] },
           kase: null },
     abdoerect: { dir: "AP, horizontal beam, upright", tilt: 0.0, pos: "upright",
           show: ["colon", "small_intestine", "stomach", "liver", "spleen", "kidney_l", "kidney_r", "bladder", "aorta"],
-          focus: ["colon", "small_intestine", "stomach", "liver"],
+          frame: { names: ["colon", "small_intestine", "stomach", "liver"] },
           kase: "Small Bowel Obstruction" },
     ap: { dir: "AP, front to back", tilt: 0.033, pos: "supine, hips internally rotated 15 degrees",
           show: ["pelvis", "femur_l", "femur_r", "bladder", "gluteal_l", "gluteal_r", "iliopsoas_l", "iliopsoas_r", "arteries_pelvis", "veins_pelvis"],
-          focus: ["pelvis", "femur_l", "femur_r"],
+          frame: { names: ["pelvis"] },
           kase: null },
     kneeap: { dir: "AP, front to back", tilt: 0.033, pos: "supine, leg straight",
           show: ["femur_l", "lower_leg_l", "patella_l", "quadriceps_l", "hamstrings_l", "calf_l"],
-          focus: ["femur_l", "lower_leg_l", "patella_l"],
-          kase: "Tibial Plateau Fracture (Lipohemarthrosis)" },
+          frame: { joint: ["femur_l", "lower_leg_l"] },
+          kase: null },
     apankle: { dir: "AP mortise, 15 degrees internal rotation", tilt: 0.033, pos: "supine, ankle internally rotated 15 degrees",
           show: ["foot_l", "lower_leg_l", "calf_l", "shin_muscles_l", "foot_muscles_l"],
-          focus: ["foot_l", "lower_leg_l"],
+          frame: { joint: ["lower_leg_l", "foot_l"] },
           kase: null },
     elbowap: { dir: "AP, front to back, arm extended and supinated", tilt: 0.033, pos: "supine, arm extended and supinated",
           show: ["humerus_l", "forearm_l", "upper_arm_muscles_l", "forearm_muscles_l"],
-          focus: ["humerus_l", "forearm_l"],
+          frame: { joint: ["humerus_l", "forearm_l"] },
           kase: null },
     latlumbar: { dir: "lateral, beam side to side", tilt: 0.033, pos: "side-lying, hips and knees flexed",
           show: ["spine_lumbar", "spine_thoracic", "pelvis", "abdominal_muscles", "colon"],
-          focus: ["spine_lumbar", "spine_thoracic"],
+          frame: { names: ["spine_lumbar"] },
           kase: null },
     clavap: { dir: "AP, 15-30 degrees cephalad", tilt: 0.26, pos: "supine, shoulders flat",
           show: ["clavicle_l", "clavicle_r", "scapula_l", "scapula_r", "sternum", "ribs_l", "ribs_r", "lung_l", "lung_r"],
-          focus: ["clavicle_l", "clavicle_r", "sternum"],
+          frame: { names: ["clavicle_l", "clavicle_r", "sternum"] },
           kase: null },
     kneelat: { dir: "lateral, 20-30 degrees knee flexion", tilt: 0.033, pos: "side-lying, knee flexed 25 degrees",
           show: ["femur_l", "patella_l", "lower_leg_l", "quadriceps_l", "hamstrings_l", "calf_l"],
-          focus: ["femur_l", "patella_l", "lower_leg_l"],
+          frame: { joint: ["femur_l", "lower_leg_l"] },
           kase: "Tibial Plateau Fracture (Lipohemarthrosis)" }
   };
   const systemCache = {};
@@ -2047,7 +2184,7 @@
        that layer's bounds, and back to the whole body when another layer comes on. */
     let framePanX = 0, framePanY = 0, tFramePanX = 0, tFramePanY = 0;
     let elev = 0.033, targetElev = 0.033, panX = 0, panY = 0, framePanZ = 0, tFramePanZ = 0, lastMid = null, tapStart = null;
-    let projFocus = null, needReframe = false;
+    let projFrame = null, needReframe = false, projFramesLeft = 0, lastFrameBox = null;
     let orientMode = "stand";
     let running = false, last = performance.now(), raf = 0;
     const pts = new Map();
@@ -2207,6 +2344,9 @@
       }
 
       applyCats();
+      /* v90: the pose moves the meshes, so a projection that is on screen frames its region again
+         once the pose has been applied. Without this the frame was measured before the arm moved. */
+      if (projFrame) { needReframe = true; frameNames(projFrame.names, projFrame.joint); }
     }
 
     const resize = () => {
@@ -2439,20 +2579,44 @@
       else if (cats.length > 1 && !isolatedSet) { tFramePanX = 0; tFramePanY = 0; tFramePanZ = 0; targetDist = 6.2; }
     }
     // v89: zoom and centre on the region a projection covers, by mesh name.
-    function frameNames(names) {
-      if (!cur || !names || !names.length) return false;
+    function frameNames(names, joint) {
+      if (!cur) return false;
       /* The model sits under the orientation and pivot groups, so the matrices have to be refreshed
          from the top of the tree: a lying body has different world bounds from a standing one. */
       let root = cur.scene; while (root.parent) root = root.parent;
       root.updateMatrixWorld(true);
-      const box = new THREE.Box3(); let any = false;
-      names.forEach((n) => { const o = cur.scene.getObjectByName(n); if (o) { box.expandByObject(o); any = true; } });
-      if (!any || box.isEmpty()) return false;
+      const boxOf = (n) => { const o = cur.scene.getObjectByName(n); return o ? new THREE.Box3().setFromObject(o) : null; };
+      const missing = [];
+      let box = null;
+      if (joint && joint.length === 2) {
+        /* v90: the meshes are whole bones, so a joint is framed where the two bones meet, not by
+           the union of both, which is the whole limb. */
+        const a = boxOf(joint[0]), b = boxOf(joint[1]);
+        if (!a) missing.push(joint[0]);
+        if (!b) missing.push(joint[1]);
+        if (a && b) {
+          /* The joint is the overlap of the two bones. If the overlap is nearly as big as one of the
+             bones, the two meshes share a region instead of meeting at a joint, so the smaller bone
+             is the honest target. */
+          const inter = a.clone().intersect(b);
+          const small = a.getSize(new THREE.Vector3()).length() <= b.getSize(new THREE.Vector3()).length() ? a : b;
+          const iLen = inter.isEmpty() ? 0 : inter.getSize(new THREE.Vector3()).length();
+          box = (iLen > 0 && iLen < small.getSize(new THREE.Vector3()).length() * 0.6) ? inter : small;
+        }
+      } else {
+        box = new THREE.Box3(); let any = false;
+        (names || []).forEach((n) => { const b = boxOf(n); if (b) { box.union(b); any = true; } else missing.push(n); });
+        if (!any) box = null;
+      }
+      /* A target that does not resolve is a bug, not a quiet no-op. */
+      if (missing.length) console.warn("RadiEye: frame target not found in the model: " + missing.join(", "));
+      if (!box || box.isEmpty()) return false;
       const size = box.getSize(new THREE.Vector3()), c = box.getCenter(new THREE.Vector3());
       const extent = Math.max(size.y, size.x * 1.1, size.z);
       targetDist = clamp(extent * 2.6, 0.7, 6.5);
       /* v89: the depth matters too, because a lying body runs along z. */
       tFramePanX = c.x; tFramePanY = c.y; tFramePanZ = c.z;
+      lastFrameBox = { x: +c.x.toFixed(3), y: +c.y.toFixed(3), z: +c.z.toFixed(3), sx: +size.x.toFixed(3), sy: +size.y.toFixed(3), sz: +size.z.toFixed(3) };
       return true;
     }
     function drawFrame() {
@@ -2486,7 +2650,10 @@
       const ease = 1 - Math.exp(-Math.min(raw, 0.5) * 9);
       /* v89: once the body has finished turning to the beam direction, frame the region again, so
          the camera centres a side view on the same structures a front view would. */
-      if (needReframe && targetYaw === null) { needReframe = false; frameNames(projFocus); }
+      if (needReframe && targetYaw === null) { needReframe = false; projFramesLeft = 12; }
+      /* v90: measure again for the first frames after a pick, because a pose or a rig build can move
+         the meshes after the first measurement. */
+      if (projFramesLeft > 0 && projFrame) { frameNames(projFrame.names, projFrame.joint); projFramesLeft--; }
       dist += (targetDist - dist) * ease;
       elev += (targetElev - elev) * ease;
       framePanX += (tFramePanX - framePanX) * (ease * 0.85);
@@ -2581,10 +2748,11 @@
         if (!p) return;
         if (p.yaw !== undefined) targetYaw = p.yaw;
         if (p.elev !== undefined) targetElev = p.elev;
-        if (p.focus) {
-          projFocus = p.focus.slice();
+        if (p.frame) {
+          projFrame = p.frame;
           needReframe = true;
-          frameNames(p.focus);
+          projFramesLeft = 12;
+          frameNames(p.frame.names, p.frame.joint);
         } else {
           if (p.dist !== undefined) targetDist = clamp(p.dist, 0.6, 12);
           if (p.panX !== undefined) tFramePanX = p.panX;
@@ -2592,7 +2760,7 @@
         }
       },
       /* Called again once a pose has settled, so the frame follows the body. */
-      reframe() { if (projFocus) { needReframe = true; frameNames(projFocus); } },
+      reframe() { if (projFrame) { needReframe = true; frameNames(projFrame.names, projFrame.joint); } },
       /* True when this device can compute the thickness estimate at all. */
       xrayReady() { return xrReady(); },
       reset() { targetYaw = 0; targetDist = 6.2; tFramePanX = 0; tFramePanY = 0; tFramePanZ = 0; elev = orientMode === "stand" ? 0.033 : (orientMode === "fowler" ? 0.45 : 1.05); panX = 0; panY = 0; },
@@ -2974,7 +3142,7 @@
     const standing = shownOrient === "stand";
     if (viewer) {
       viewer.setView(standing ? beam.yaw : 0);
-      viewer.setProjection({ yaw: standing ? beam.yaw : 0, elev: standing ? p.tilt : undefined, focus: p.focus || p.show });
+      viewer.setProjection({ yaw: standing ? beam.yaw : 0, elev: standing ? p.tilt : undefined, frame: p.frame || { names: p.show } });
       viewer.setMode("xray");
       // the pose settles a moment later, so frame the region again once it has
       setTimeout(() => { if (viewer && projPicked === k) viewer.reframe(); }, 500);
@@ -3011,9 +3179,11 @@
       const hit = p.kase ? (DATA.CASES || []).find((c) => c.title === p.kase) : null;
       if (hit) {
         cb.innerHTML = '<b>Case for this region:</b> ' + esc(hit.title) + ' <span style="color:var(--mut)">(' + esc(hit.modality) + ')</span> ';
+        /* v90: only offer the link when there is a Cases section to land on; go() refuses an id
+           that is not in the build, and this keeps a dead link off the screen too. */
         const link = document.createElement("a");
         link.href = "#"; link.textContent = "Open in Cases";
-        link.addEventListener("click", (e) => { e.preventDefault(); go("cases"); });
+        link.addEventListener("click", (e) => { e.preventDefault(); openCaseByTitle(hit.title); });
         cb.appendChild(link);
       } else {
         cb.textContent = "No case for this region yet.";
@@ -4335,6 +4505,31 @@
       html += `<div class="chips" style="margin:0 0 8px"><button class="chip" type="button" onclick="window.refreshRadiEyeFeed && window.refreshRadiEyeFeed()">Refresh live feed</button>${sysSet.map((s) => `<button class="chip${s === "All" ? " on" : ""}" type="button" data-case-filter="${esc(s)}">${esc(s)}</button>`).join("")}</div>`;
       DATA.CASES.forEach((c, idx) => {
         const sysName = caseSys(c);
+        if (c.disc) {
+          /* v90: a disc case card. The expected findings are the textbook expectation for the level,
+             which is a different thing from what the paper reported, so they are labelled apart. */
+          const exp = c.expected || {};
+          const img = c.img
+            ? `<figure style="margin:8px 0 10px;background:var(--glass);border:1px solid var(--line);border-radius:14px;overflow:hidden"><img src="${esc(c.img)}" alt="${esc(c.title)}" loading="lazy" decoding="async" style="display:block;width:100%;max-height:300px;object-fit:contain;background:#05080b"><figcaption style="padding:7px 11px;font-size:11px;opacity:.78">${esc(c.level)} · ${esc(c.licence || "")}</figcaption></figure>`
+            : "";
+          const rootLine = c.root
+            ? `<b>Affected root:</b> ${esc(c.root)} <span class="small" style="color:var(--mut)">${esc(c.rootBasis || "")}</span>`
+            : `<b>Affected root:</b> the source does not name one. <span class="small" style="color:var(--mut)">${esc(c.rootBasis || "")}</span>`;
+          html += `<div data-case-sys="${esc(sysName)}" data-case-title="${esc(c.title)}">` + item(i++, c.title, `${esc(c.level)} · ${esc(c.type)}`,
+            `${img}
+             <p>${rootLine}</p>
+             <p><b>Expected findings at ${esc(c.level)}</b> <span class="small" style="color:var(--mut)">— the textbook expectation for this level, not this case's own findings</span></p>
+             <ul class="small" style="margin:6px 0 6px 18px"><li><b>Dermatome:</b> ${esc(exp.dermatome || "")}</li><li><b>Myotome:</b> ${esc(exp.myotome || "")}</li><li><b>Reflex:</b> ${esc(exp.reflex || "")}</li></ul>
+             <p class="small" style="color:var(--mut)">Source for the expected findings: ${esc(exp.source || "")}</p>
+             <p><b>What the image shows:</b> ${esc(c.imageShows || "")}</p>
+             ${c.published ? `<p><b>What the source reports:</b> ${esc(c.published)}</p>` : ""}
+             ${c.correlation ? `<div class="reveal-box warnbox"><b>Correlation point:</b> ${esc(c.correlation)}</div>` : ""}
+             ${c.teaching ? `<p><b>Teaching note:</b> ${esc(c.teaching)}</p>` : ""}
+             <div class="chips" style="margin-top:8px"><button class="chip" type="button" data-hl-region="${esc(c.region)}" data-hl-level="${esc(c.level)}">Highlight the ${esc(c.region)} region in the model</button></div>
+             <p class="small" style="color:var(--warn)">The highlight is the ${esc(c.region)} region of the spine, not the ${esc(c.level)} segment. The model carries one block per region until the per-level spine lands.</p>
+             <p class="small" style="color:var(--mut)"><b>Licence:</b> ${esc(c.licence || "")}<br><b>Attribution:</b> ${esc(c.attribution || "")}</p>`) + `</div>`;
+          return;
+        }
         const isDone = casesDone.has(c.title);
         const cImg = c.src
           ? `<figure style="margin:8px 0 10px;background:var(--glass);border:1px solid var(--line);border-radius:14px;overflow:hidden"><img src="${esc(c.src)}" alt="${esc(c.caption || c.title)}" loading="lazy" decoding="async" data-wl-img style="display:block;width:100%;max-height:260px;object-fit:contain;background:#05080b"><figcaption style="padding:7px 11px;font-size:11px;opacity:.78;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span>${esc(c.caption || c.title)}</span>${c.page ? `<a href="${esc(c.page)}" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">${esc(c.source || "Wikimedia Commons")}</a>` : ""}</figcaption></figure>`
@@ -4353,6 +4548,19 @@
           t.classList.remove("hide"); b.classList.add("hide");
         }));
         list.querySelectorAll("[data-open-organ]").forEach((b) => b.addEventListener("click", () => openOrgan(b.dataset.openOrgan)));
+        list.querySelectorAll("[data-hl-region]").forEach((b) => b.addEventListener("click", () => {
+          const reg = b.dataset.hlRegion, lvl = b.dataset.hlLevel || "";
+          const mesh = reg === "cervical" ? "spine_cervical" : reg === "thoracic" ? "spine_thoracic" : "spine_lumbar";
+          go("viewer");
+          setTimeout(() => {
+            if (!viewer) return;
+            if (!viewer.isVisible("Skeleton")) viewer.setVisible("Skeleton", true);
+            viewer.setMode("normal");
+            viewer.setIsolate([mesh]);
+            const st = $("viewer-status");
+            if (st) st.textContent = "Highlight: the " + reg + " region of the spine. The model has one block per region, so this is the region, not the " + lvl + " segment.";
+          }, 450);
+        }));
         list.querySelectorAll("[data-case-filter]").forEach((b) => b.addEventListener("click", () => {
           const want = b.dataset.caseFilter;
           list.querySelectorAll("[data-case-filter]").forEach((x) => x.classList.toggle("on", x === b));

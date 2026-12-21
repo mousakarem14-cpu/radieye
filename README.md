@@ -1,6 +1,18 @@
-# RadiEye v89: Anatomy & Medical Imaging
+# RadiEye v90: Anatomy & Medical Imaging
 
 Educational anatomy and radiology website. Not for diagnosis.
+
+## What changed in v90
+
+Built on v89. No section added to the menu (Cases already existed), no redesign, the geometry and the layer files are untouched.
+
+- **Five disc herniation cases** in the existing Cases section: L4-L5 left paramedian, L3-L4 central extrusion, L5-S1 extrusion that resorbed, L4-L5 intradural (hawk beak), C5-C6 intradural with Brown-Sequard. Each shows its published MRI image, the level, the type, the affected root where the source names one, the expected dermatome, myotome and reflex findings for that level (labelled as the textbook expectation, not the paper's own findings), what the image shows, the licence string and the attribution line verbatim, and a button that highlights the region of the spine in the model.
+- **The text keeps the sources' limits.** The L5-S1 case has no named root, so the card says the source does not name one. The C5-C6 case's C6 root is marked as assigned from standard exit anatomy. The L3-L4 case keeps its imaging-versus-examination mismatch as a stated correlation point. The CC0 case's clinical report is not reproduced anywhere.
+- **The highlight says what it is.** The model carries one block per region, so the card and the status line both say the highlight is the lumbar or cervical region, not the disc level.
+- **A link to a missing section can no longer blank the app.** `go()` now checks that the section exists and leaves the current view alone with a console warning; "Open in Cases" goes through the app's own `openCaseByTitle`.
+- **Projection framing fixed on the chips that were wrong.** The meshes are whole bones (femur, leg bones, forearm bones), so framing their union framed the whole limb. A joint is now framed where the two bones meet, and the camera re-measures for the first frames after a pick so a pose that lands late is included.
+- **AP Knee no longer shows a lateral-beam case**; it says there is no case for that projection yet.
+- Cache name is `radieye-v90`.
 
 ## What changed in v89
 

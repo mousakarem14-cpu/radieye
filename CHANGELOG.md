@@ -1,5 +1,18 @@
 # RadiEye Changelog
 
+## v90 (Disc herniation cases, and the projection framing fixed)
+
+Base: v89. Content plus camera and navigation fixes; the geometry and the layer files are unchanged.
+
+- **`DISC_CASES`**: five cases from the case pack, merged into `DATA.CASES`, each with image, level, type, root and its basis, expected findings with their source, what the image shows, teaching note, licence string and attribution verbatim, and `highlightRegion`.
+- **Case cards** for the disc cases show the expected findings under a line that says they are the textbook expectation for the level, not the case's own findings; case-3 prints "the source does not name one" for the root; case-5's C6 is shown with its "assigned from standard exit anatomy" basis; case-2 carries its mismatch as a correlation point; case-1 carries no report text.
+- **Region highlight:** the card button isolates `spine_lumbar` or `spine_cervical` and the status line says the highlight is the region, not the segment.
+- **`go(id)` guard:** an id with no `[data-layer]` leaves the view alone and warns in the console instead of blanking the page. The projection panel's "Open in Cases" now calls `openCaseByTitle`.
+- **Projection framing:** `frameNames(names, joint)` frames a joint as the overlap of the two bones (falling back to the smaller bone when the overlap is not joint-sized), re-measures for the first frames after a pick and after every pose application, and warns in the console when a frame target does not resolve.
+- **Per-projection frame targets:** every chip now names a real mesh or a joint pair; AP Knee's case link removed.
+- Cache name is `radieye-v90`.
+
+
 ## v89 (Projections: position, beam and region together)
 
 Base: v88. UI and camera behaviour only; the geometry, the layer files and the load performance profile are unchanged.
