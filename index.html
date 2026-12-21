@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>RadiEye v88 — Anatomy &amp; Medical Imaging</title>
+<title>RadiEye v89 — Anatomy &amp; Medical Imaging</title>
 <meta name="description" content="Interactive anatomy and medical imaging reference: a 3D body, X-ray, CT, MRI and ultrasound views, and patient positioning. For teaching, not for diagnosis.">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
@@ -807,6 +807,15 @@
         <div class="vlayers" id="saved-poses"></div>
       </div>
       <div id="tab-img" class="hide">
+        <div id="proj-block" style="margin:2px 0 10px;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,.1)">
+          <p class="small" style="margin:0 0 6px;color:var(--mut)">Projection</p>
+          <div class="vlayers" id="proj-list"></div>
+          <p class="small" id="proj-line" style="margin:6px 0 0"></p>
+          <p class="small" id="proj-pose" style="margin:4px 0 0;color:var(--mut)"></p>
+          <p class="small" id="proj-honest" style="margin:4px 0 0;color:var(--warn)"></p>
+          <div id="proj-structs" class="vlayers" style="margin-top:6px"></div>
+          <p class="small" id="proj-case" style="margin:6px 0 0"></p>
+        </div>
         <p class="small" style="margin:2px 2px 8px;color:var(--warn)">X-ray is a projection estimated from tissue thickness, not a clinical image. CT, MRI and ultrasound are symbolic colour overlays only.</p>
         <div class="vlayers" id="img-chips"></div>
         <p class="small" id="img-info"></p>
@@ -1045,7 +1054,7 @@
   document.querySelectorAll("[data-open]").forEach((b) => b.addEventListener("click", () => go(b.dataset.open)));
 
   /* ---------- v80: sharing, contact, and the visible error state ---------- */
-  const APP_VERSION = "v88";
+  const APP_VERSION = "v89";
   const SITE_URL = "https://mousakarem14-cpu.github.io/radieye/";
   const BASE_TITLE = document.title;
   const ORGAN_HASH = /^#\/organ\/([A-Za-z0-9_-]+)$/;
@@ -1186,6 +1195,76 @@
      the layer it belongs to, and one line on what it does. Keys are the mesh names in the GLB. */
   const STRUCTURES = {"abdominal_muscles":{en:"Abdominal wall",ar:"عضلات جدار البطن",sys:"muscles",fn:"The flat muscles of the belly that bend the trunk and hold the organs in."},"adductors_l":{en:"Adductor muscles (left)",ar:"العضلات المقربة (يسار)",sys:"muscles",fn:"The inner thigh muscles that pull the leg toward the midline."},"adductors_r":{en:"Adductor muscles (right)",ar:"العضلات المقربة (يمين)",sys:"muscles",fn:"The inner thigh muscles that pull the leg toward the midline."},"adrenal_l":{en:"Adrenal gland (left)",ar:"الغدة الكظرية (يسار)",sys:"organs",fn:"The gland on top of the kidney that makes cortisol and adrenaline."},"adrenal_r":{en:"Adrenal gland (right)",ar:"الغدة الكظرية (يمين)",sys:"organs",fn:"The gland on top of the kidney that makes cortisol and adrenaline."},"aorta":{en:"Aorta",ar:"الأبهر",sys:"vessels",fn:"The main artery leaving the heart; it supplies the whole body."},"appendix":{en:"Appendix",ar:"الزائدة الدودية",sys:"organs",fn:"A small blind pouch at the start of the colon."},"arteries_abdomen":{en:"Abdominal arteries",ar:"شرايين البطن",sys:"vessels",fn:"The arteries that supply the abdominal organs and gut."},"arteries_arm_l":{en:"Arm arteries (left)",ar:"شرايين الذراع (يسار)",sys:"vessels",fn:"The arteries that run down the arm to the hand."},"arteries_arm_r":{en:"Arm arteries (right)",ar:"شرايين الذراع (يمين)",sys:"vessels",fn:"The arteries that run down the arm to the hand."},"arteries_head":{en:"Head and neck arteries",ar:"شرايين الرأس والرقبة",sys:"vessels",fn:"The arteries that supply the brain, face and scalp."},"arteries_leg_l":{en:"Leg arteries (left)",ar:"شرايين الساق (يسار)",sys:"vessels",fn:"The arteries that run down the leg to the foot."},"arteries_leg_r":{en:"Leg arteries (right)",ar:"شرايين الساق (يمين)",sys:"vessels",fn:"The arteries that run down the leg to the foot."},"arteries_pelvis":{en:"Pelvic arteries",ar:"شرايين الحوض",sys:"vessels",fn:"The arteries that supply the pelvic organs."},"arteries_thorax":{en:"Thoracic arteries",ar:"شرايين الصدر",sys:"vessels",fn:"The arteries that supply the chest wall and its organs."},"back_muscles_l":{en:"Back muscles (left)",ar:"العضلات الظهرية (يسار)",sys:"muscles",fn:"The long muscles either side of the spine that straighten the back."},"back_muscles_r":{en:"Back muscles (right)",ar:"العضلات الظهرية (يمين)",sys:"muscles",fn:"The long muscles either side of the spine that straighten the back."},"bladder":{en:"Bladder",ar:"المثانة",sys:"organs",fn:"The muscular sac that stores urine."},"brain":{en:"Brain",ar:"الدماغ",sys:"organs",fn:"The cerebrum: thought, movement, sensation and speech."},"brainstem":{en:"Brainstem",ar:"جذع الدماغ",sys:"organs",fn:"The stalk that joins the brain to the spinal cord; it carries the pathways for breathing and consciousness."},"breast_l":{en:"Breast (left)",ar:"الثدي (يسار)",sys:"organs",fn:"The gland on the chest wall that produces milk."},"breast_r":{en:"Breast (right)",ar:"الثدي (يمين)",sys:"organs",fn:"The gland on the chest wall that produces milk."},"bronchi":{en:"Bronchi",ar:"القصبات الهوائية",sys:"organs",fn:"The two main air passages into the lungs."},"calf_l":{en:"Calf muscles (left)",ar:"عضلات السمانة (يسار)",sys:"muscles",fn:"The gastrocnemius and soleus, which point the foot down and push off in walking."},"calf_r":{en:"Calf muscles (right)",ar:"عضلات السمانة (يمين)",sys:"muscles",fn:"The gastrocnemius and soleus, which point the foot down and push off in walking."},"carotid_l":{en:"Carotid artery (left)",ar:"الشريان السباتي (يسار)",sys:"vessels",fn:"The main artery of the neck that supplies the brain and face."},"carotid_r":{en:"Carotid artery (right)",ar:"الشريان السباتي (يمين)",sys:"vessels",fn:"The main artery of the neck that supplies the brain and face."},"cerebellum":{en:"Cerebellum",ar:"المخيخ",sys:"organs",fn:"The small brain at the back of the skull that coordinates movement and balance."},"chest_muscles_l":{en:"Pectoralis major (left)",ar:"العضلة الصدرية الكبرى (يسار)",sys:"muscles",fn:"The large chest muscle that pulls the arm forward and inward."},"chest_muscles_r":{en:"Pectoralis major (right)",ar:"العضلة الصدرية الكبرى (يمين)",sys:"muscles",fn:"The large chest muscle that pulls the arm forward and inward."},"clavicle_l":{en:"Clavicle (left)",ar:"الترقوة (يسار)",sys:"skeleton",fn:"The collarbone; it props the shoulder out from the chest."},"clavicle_r":{en:"Clavicle (right)",ar:"الترقوة (يمين)",sys:"skeleton",fn:"The collarbone; it props the shoulder out from the chest."},"colon":{en:"Colon",ar:"القولون",sys:"organs",fn:"The large intestine, which absorbs water and forms stool."},"coronary_arteries":{en:"Coronary arteries",ar:"الشرايين التاجية",sys:"vessels",fn:"The vessels on the heart's surface that supply its own muscle."},"cranial_nerves":{en:"Cranial nerves",ar:"الأعصاب القحفية",sys:"nerves",fn:"The twelve pairs of nerves that leave the brain directly, for the senses, face and gut."},"deltoid_l":{en:"Deltoid (left)",ar:"العضلة الدالية (يسار)",sys:"muscles",fn:"The rounded shoulder muscle that lifts the arm sideways."},"deltoid_r":{en:"Deltoid (right)",ar:"العضلة الدالية (يمين)",sys:"muscles",fn:"The rounded shoulder muscle that lifts the arm sideways."},"diaphragm":{en:"Diaphragm",ar:"الحجاب الحاجز",sys:"muscles",fn:"The dome of muscle under the lungs that drives breathing."},"esophagus":{en:"Esophagus",ar:"المريء",sys:"organs",fn:"The muscular tube that carries swallowed food to the stomach."},"eye_l":{en:"Eye (left)",ar:"العين (يسار)",sys:"organs",fn:"The globe that turns light into nerve signals."},"eye_r":{en:"Eye (right)",ar:"العين (يمين)",sys:"organs",fn:"The globe that turns light into nerve signals."},"fallopian_tubes":{en:"Fallopian tubes",ar:"قناتا فالوب",sys:"organs",fn:"The tubes that carry the egg from the ovary to the uterus."},"femur_l":{en:"Femur (left)",ar:"عظم الفخذ (يسار)",sys:"skeleton",fn:"The thigh bone, the longest bone in the body."},"femur_r":{en:"Femur (right)",ar:"عظم الفخذ (يمين)",sys:"skeleton",fn:"The thigh bone, the longest bone in the body."},"foot_l":{en:"Foot bones (left)",ar:"عظام القدم (يسار)",sys:"skeleton",fn:"The tarsals, metatarsals and phalanges that carry the body's weight."},"foot_muscles_l":{en:"Foot muscles (left)",ar:"عضلات القدم (يسار)",sys:"muscles",fn:"The small muscles that support the arches and move the toes."},"foot_muscles_r":{en:"Foot muscles (right)",ar:"عضلات القدم (يمين)",sys:"muscles",fn:"The small muscles that support the arches and move the toes."},"foot_r":{en:"Foot bones (right)",ar:"عظام القدم (يمين)",sys:"skeleton",fn:"The tarsals, metatarsals and phalanges that carry the body's weight."},"forearm_l":{en:"Forearm bones (left)",ar:"عظما الساعد (الزند والكعبرة) (يسار)",sys:"skeleton",fn:"The radius and ulna, which let the forearm turn the palm up and down."},"forearm_muscles_l":{en:"Forearm muscles (left)",ar:"عضلات الساعد (يسار)",sys:"muscles",fn:"The muscles that bend the wrist and fingers and turn the forearm."},"forearm_muscles_r":{en:"Forearm muscles (right)",ar:"عضلات الساعد (يمين)",sys:"muscles",fn:"The muscles that bend the wrist and fingers and turn the forearm."},"forearm_r":{en:"Forearm bones (right)",ar:"عظما الساعد (الزند والكعبرة) (يمين)",sys:"skeleton",fn:"The radius and ulna, which let the forearm turn the palm up and down."},"gallbladder":{en:"Gallbladder",ar:"المرارة",sys:"organs",fn:"The small sac under the liver that stores bile."},"gluteal_l":{en:"Gluteal muscles (left)",ar:"العضلات الألوية (يسار)",sys:"muscles",fn:"The buttock muscles that extend and steady the hip."},"gluteal_r":{en:"Gluteal muscles (right)",ar:"العضلات الألوية (يمين)",sys:"muscles",fn:"The buttock muscles that extend and steady the hip."},"hamstrings_l":{en:"Hamstrings (left)",ar:"عضلات المأبض (يسار)",sys:"muscles",fn:"The muscles at the back of the thigh that bend the knee and extend the hip."},"hamstrings_r":{en:"Hamstrings (right)",ar:"عضلات المأبض (يمين)",sys:"muscles",fn:"The muscles at the back of the thigh that bend the knee and extend the hip."},"hand_l":{en:"Hand bones (left)",ar:"عظام اليد (يسار)",sys:"skeleton",fn:"The carpals, metacarpals and phalanges."},"hand_muscles_l":{en:"Hand muscles (left)",ar:"عضلات اليد (يسار)",sys:"muscles",fn:"The small muscles between the bones of the hand that move the fingers."},"hand_muscles_r":{en:"Hand muscles (right)",ar:"عضلات اليد (يمين)",sys:"muscles",fn:"The small muscles between the bones of the hand that move the fingers."},"hand_r":{en:"Hand bones (right)",ar:"عظام اليد (يمين)",sys:"skeleton",fn:"The carpals, metacarpals and phalanges."},"heart":{en:"Heart",ar:"القلب",sys:"organs",fn:"The four-chambered pump that drives the circulation."},"humerus_l":{en:"Humerus (left)",ar:"عظم العضد (يسار)",sys:"skeleton",fn:"The upper arm bone, from the shoulder to the elbow."},"humerus_r":{en:"Humerus (right)",ar:"عظم العضد (يمين)",sys:"skeleton",fn:"The upper arm bone, from the shoulder to the elbow."},"iliopsoas_l":{en:"Iliopsoas (left)",ar:"العضلة الحرقفية القطنية (يسار)",sys:"muscles",fn:"The deep hip flexor that lifts the thigh toward the trunk."},"iliopsoas_r":{en:"Iliopsoas (right)",ar:"العضلة الحرقفية القطنية (يمين)",sys:"muscles",fn:"The deep hip flexor that lifts the thigh toward the trunk."},"intercostals_l":{en:"Intercostal muscles (left)",ar:"العضلات الوربية (يسار)",sys:"muscles",fn:"The muscles between the ribs that lift the rib cage when you breathe in."},"intercostals_r":{en:"Intercostal muscles (right)",ar:"العضلات الوربية (يمين)",sys:"muscles",fn:"The muscles between the ribs that lift the rib cage when you breathe in."},"kidney_l":{en:"Kidney (left)",ar:"الكلية (يسار)",sys:"organs",fn:"The organ that filters the blood and makes urine."},"kidney_r":{en:"Kidney (right)",ar:"الكلية (يمين)",sys:"organs",fn:"The organ that filters the blood and makes urine."},"larynx":{en:"Larynx",ar:"الحنجرة",sys:"organs",fn:"The voice box, which holds the vocal cords and guards the airway."},"liver":{en:"Liver",ar:"الكبد",sys:"organs",fn:"The large organ of metabolism, detoxification and bile production."},"lower_leg_l":{en:"Leg bones (left)",ar:"عظما الساق (الظنبوب والشظية) (يسار)",sys:"skeleton",fn:"The tibia and fibula, from the knee to the ankle."},"lower_leg_r":{en:"Leg bones (right)",ar:"عظما الساق (الظنبوب والشظية) (يمين)",sys:"skeleton",fn:"The tibia and fibula, from the knee to the ankle."},"lung_l":{en:"Lung (left)",ar:"الرئة (يسار)",sys:"organs",fn:"The organ of gas exchange, where oxygen enters the blood."},"lung_r":{en:"Lung (right)",ar:"الرئة (يمين)",sys:"organs",fn:"The organ of gas exchange, where oxygen enters the blood."},"mandible":{en:"Mandible",ar:"الفك السفلي",sys:"skeleton",fn:"The lower jaw; it carries the lower teeth and moves at the temporomandibular joint."},"neck_muscles_l":{en:"Neck muscles (left)",ar:"عضلات الرقبة (يسار)",sys:"muscles",fn:"The muscles that move and steady the head and neck."},"neck_muscles_r":{en:"Neck muscles (right)",ar:"عضلات الرقبة (يمين)",sys:"muscles",fn:"The muscles that move and steady the head and neck."},"ovary_l":{en:"Ovary (left)",ar:"المبيض (يسار)",sys:"organs",fn:"The gland that releases eggs and makes oestrogen and progesterone."},"ovary_r":{en:"Ovary (right)",ar:"المبيض (يمين)",sys:"organs",fn:"The gland that releases eggs and makes oestrogen and progesterone."},"pancreas":{en:"Pancreas",ar:"البنكرياس",sys:"organs",fn:"The gland behind the stomach that makes digestive enzymes and insulin."},"patella_l":{en:"Patella (left)",ar:"الرضفة (يسار)",sys:"skeleton",fn:"The kneecap; it protects the front of the knee and improves the leverage of the quadriceps."},"patella_r":{en:"Patella (right)",ar:"الرضفة (يمين)",sys:"skeleton",fn:"The kneecap; it protects the front of the knee and improves the leverage of the quadriceps."},"pelvic_floor":{en:"Pelvic floor",ar:"قاع الحوض",sys:"muscles",fn:"The sheet of muscle that closes the bottom of the pelvis and supports the organs above it."},"pelvis":{en:"Pelvis",ar:"الحوض",sys:"skeleton",fn:"The ring of bones that carries the spine and transmits weight to the legs."},"pharynx":{en:"Pharynx",ar:"البلعوم",sys:"organs",fn:"The throat: the shared passage for air and food."},"pituitary":{en:"Pituitary gland",ar:"الغدة النخامية",sys:"organs",fn:"The pea-sized gland under the brain that directs the other endocrine glands."},"prostate":{en:"Prostate",ar:"البروستاتا",sys:"organs",fn:"The gland below the bladder that surrounds the first part of the urethra."},"pulmonary_vessels":{en:"Pulmonary vessels",ar:"الأوعية الرئوية",sys:"vessels",fn:"The arteries and veins between the heart and the lungs."},"quadriceps_l":{en:"Quadriceps (left)",ar:"العضلة رباعية الرؤوس (يسار)",sys:"muscles",fn:"The four muscles at the front of the thigh that straighten the knee."},"quadriceps_r":{en:"Quadriceps (right)",ar:"العضلة رباعية الرؤوس (يمين)",sys:"muscles",fn:"The four muscles at the front of the thigh that straighten the knee."},"reproductive":{en:"Reproductive organs",ar:"الأعضاء التناسلية",sys:"organs",fn:"The internal genital organs."},"ribs_l":{en:"Ribs (left)",ar:"الضلوع (يسار)",sys:"skeleton",fn:"Twelve curved bones on each side that form the rib cage and protect the heart and lungs."},"ribs_r":{en:"Ribs (right)",ar:"الضلوع (يمين)",sys:"skeleton",fn:"Twelve curved bones on each side that form the rib cage and protect the heart and lungs."},"rotator_cuff_l":{en:"Rotator cuff (left)",ar:"الكفة المدورة (يسار)",sys:"muscles",fn:"Four deep shoulder muscles that hold the head of the humerus in its socket."},"rotator_cuff_r":{en:"Rotator cuff (right)",ar:"الكفة المدورة (يمين)",sys:"muscles",fn:"Four deep shoulder muscles that hold the head of the humerus in its socket."},"salivary_glands":{en:"Salivary glands",ar:"الغدد اللعابية",sys:"organs",fn:"The glands that make saliva, which moistens food and starts digestion."},"scapula_l":{en:"Scapula (left)",ar:"لوح الكتف (يسار)",sys:"skeleton",fn:"The shoulder blade; the arm socket sits on its outer corner."},"scapula_r":{en:"Scapula (right)",ar:"لوح الكتف (يمين)",sys:"skeleton",fn:"The shoulder blade; the arm socket sits on its outer corner."},"shin_muscles_l":{en:"Shin muscles (left)",ar:"عضلات مقدمة الساق (يسار)",sys:"muscles",fn:"The muscles at the front of the shin that lift the foot and toes."},"shin_muscles_r":{en:"Shin muscles (right)",ar:"عضلات مقدمة الساق (يمين)",sys:"muscles",fn:"The muscles at the front of the shin that lift the foot and toes."},"shoulder_muscles_l":{en:"Shoulder muscles (left)",ar:"عضلات الكتف (يسار)",sys:"muscles",fn:"The deep muscles around the shoulder joint that steady it."},"shoulder_muscles_r":{en:"Shoulder muscles (right)",ar:"عضلات الكتف (يمين)",sys:"muscles",fn:"The deep muscles around the shoulder joint that steady it."},"skin":{en:"Skin",ar:"الجلد",sys:"skin",fn:"The outer covering: surface contours and landmarks used in examination."},"skull":{en:"Skull",ar:"الجمجمة",sys:"skeleton",fn:"The bones of the head that enclose and protect the brain."},"small_intestine":{en:"Small intestine",ar:"الأمعاء الدقيقة",sys:"organs",fn:"The long coiled tube where most digestion and absorption happens."},"spinal_cord":{en:"Spinal cord",ar:"الحبل الشوكي",sys:"nerves",fn:"The cord inside the vertebral canal that carries signals between the brain and the body."},"spine_cervical":{en:"Cervical spine",ar:"الفقرات العنقية",sys:"skeleton",fn:"The seven neck vertebrae; they carry the head and allow it to turn and nod."},"spine_lumbar":{en:"Lumbar spine",ar:"الفقرات القطنية",sys:"skeleton",fn:"The five lower-back vertebrae; they carry most of the body's weight."},"spine_thoracic":{en:"Thoracic spine",ar:"الفقرات الصدرية",sys:"skeleton",fn:"The twelve chest vertebrae; each one carries a pair of ribs."},"spleen":{en:"Spleen",ar:"الطحال",sys:"organs",fn:"The organ on the left that filters blood and stores white cells."},"sternum":{en:"Sternum",ar:"القص",sys:"skeleton",fn:"The breastbone in the midline of the chest; the ribs join it at the front."},"stomach":{en:"Stomach",ar:"المعدة",sys:"organs",fn:"The muscular bag that mixes food with acid and enzymes."},"teeth":{en:"Teeth",ar:"الأسنان",sys:"skeleton",fn:"Upper and lower teeth, used for cutting and grinding food."},"thymus":{en:"Thymus",ar:"الغدة الزعترية",sys:"organs",fn:"A lymphoid organ behind the sternum where T cells mature; it shrinks after childhood."},"tongue":{en:"Tongue",ar:"اللسان",sys:"organs",fn:"The muscular organ of taste, speech and swallowing."},"trachea":{en:"Trachea",ar:"القصبة الهوائية",sys:"organs",fn:"The windpipe from the larynx to the bronchi."},"trapezius_l":{en:"Trapezius (left)",ar:"العضلة شبه المنحرفة (يسار)",sys:"muscles",fn:"The diamond-shaped muscle of the upper back that raises and squares the shoulder."},"trapezius_r":{en:"Trapezius (right)",ar:"العضلة شبه المنحرفة (يمين)",sys:"muscles",fn:"The diamond-shaped muscle of the upper back that raises and squares the shoulder."},"upper_arm_muscles_l":{en:"Upper arm muscles (left)",ar:"عضلات العضد (يسار)",sys:"muscles",fn:"The biceps at the front and triceps at the back, which bend and straighten the elbow."},"upper_arm_muscles_r":{en:"Upper arm muscles (right)",ar:"عضلات العضد (يمين)",sys:"muscles",fn:"The biceps at the front and triceps at the back, which bend and straighten the elbow."},"ureter_l":{en:"Ureter (left)",ar:"الحالب (يسار)",sys:"organs",fn:"The tube that carries urine from the kidney to the bladder."},"ureter_r":{en:"Ureter (right)",ar:"الحالب (يمين)",sys:"organs",fn:"The tube that carries urine from the kidney to the bladder."},"uterus":{en:"Uterus",ar:"الرحم",sys:"organs",fn:"The muscular organ where a pregnancy develops."},"vagina":{en:"Vagina",ar:"المهبل",sys:"organs",fn:"The canal from the cervix to the outside."},"veins_abdomen":{en:"Abdominal veins",ar:"أوردة البطن",sys:"vessels",fn:"The veins that drain the abdominal organs, including the portal system."},"veins_arm_l":{en:"Arm veins (left)",ar:"أوردة الذراع (يسار)",sys:"vessels",fn:"The veins that return blood from the arm."},"veins_arm_r":{en:"Arm veins (right)",ar:"أوردة الذراع (يمين)",sys:"vessels",fn:"The veins that return blood from the arm."},"veins_leg_l":{en:"Leg veins (left)",ar:"أوردة الساق (يسار)",sys:"vessels",fn:"The veins that return blood from the leg, against gravity."},"veins_leg_r":{en:"Leg veins (right)",ar:"أوردة الساق (يمين)",sys:"vessels",fn:"The veins that return blood from the leg, against gravity."},"veins_pelvis":{en:"Pelvic veins",ar:"أوردة الحوض",sys:"vessels",fn:"The veins that drain the pelvic organs."},"veins_thorax":{en:"Thoracic veins",ar:"أوردة الصدر",sys:"vessels",fn:"The veins that drain the chest wall and its organs."},"vena_cava_inferior":{en:"Inferior vena cava",ar:"الوريد الأجوف السفلي",sys:"vessels",fn:"The large vein that returns blood from the abdomen and legs."},"vena_cava_superior":{en:"Superior vena cava",ar:"الوريد الأجوف العلوي",sys:"vessels",fn:"The large vein that returns blood from the head, neck and arms."}};
 
+  /* v89: the fifteen projections the app already documents in DATA.EX. Each one says where the
+     beam comes from (camera), which region to frame, which pose preset puts the body there (null
+     where this build has no matching preset, and the UI says so), the structures that view should
+     show, and the organs whose cases belong to it. */
+  /* v89: the fifteen projections that already exist in DATA.EX. The pose comes from EX_POSE and
+     the beam direction from EX_BEAM, so there is one source of truth; this table adds the region
+     to frame, the tube tilt, and the case that belongs to the region. kase: null means the build
+     has no case for that region and the panel says so. */
+  const PROJECTIONS = {
+    pa: { dir: "PA, front to back, upright", tilt: 0.033, pos: "upright, arms internally rotated so the shoulders sit clear of the lungs",
+          show: ["ribs_l", "ribs_r", "sternum", "clavicle_l", "clavicle_r", "lung_l", "lung_r", "heart", "trachea", "bronchi", "aorta", "diaphragm"],
+          focus: ["ribs_l", "ribs_r", "sternum", "clavicle_l", "clavicle_r"],
+          kase: "Tension Pneumothorax" },
+    lat: { dir: "left lateral, beam side to side", tilt: 0.033, pos: "upright, arms raised",
+          show: ["spine_thoracic", "sternum", "ribs_l", "ribs_r", "lung_l", "lung_r", "heart", "aorta", "diaphragm"],
+          focus: ["ribs_l", "ribs_r", "spine_thoracic", "sternum"],
+          kase: "Lobar Pneumonia" },
+    axial: { dir: "AP axial, 15-20 degrees cephalad", tilt: 0.033, pos: "supine, neck extended",
+          show: ["spine_cervical", "skull", "mandible", "pharynx", "larynx", "trachea", "carotid_l", "carotid_r", "spinal_cord"],
+          focus: ["spine_cervical", "skull", "mandible", "larynx"],
+          kase: null },
+    shoulderap: { dir: "AP, beam front to back", tilt: 0.033, pos: "supine, arm externally rotated",
+          show: ["humerus_l", "scapula_l", "clavicle_l", "deltoid_l", "rotator_cuff_l"],
+          focus: ["humerus_l", "scapula_l", "clavicle_l"],
+          kase: "Anterior Shoulder Dislocation" },
+    obl: { dir: "PA oblique, 45 degrees rotation", tilt: 0.033, pos: "upright, hand rotated 45 degrees",
+          show: ["hand_l", "hand_muscles_l", "forearm_l", "arteries_arm_l", "veins_arm_l"],
+          focus: ["hand_l"],
+          kase: "Scaphoid Waist Fracture" },
+    wristpa: { dir: "PA, front to back", tilt: 0.033, pos: "upright, elbow flexed 90 degrees, forearm pronated",
+          show: ["forearm_l", "hand_l", "forearm_muscles_l"],
+          focus: ["forearm_l", "hand_l"],
+          kase: "Distal Radius (Colles) Fracture" },
+    lumbarap: { dir: "AP, front to back, supine", tilt: 0.033, pos: "supine, hips and knees flexed",
+          show: ["spine_lumbar", "pelvis", "abdominal_muscles", "iliopsoas_l", "iliopsoas_r", "kidney_l", "kidney_r", "colon", "aorta", "vena_cava_inferior"],
+          focus: ["spine_lumbar", "pelvis"],
+          kase: null },
+    abdoerect: { dir: "AP, horizontal beam, upright", tilt: 0.0, pos: "upright",
+          show: ["colon", "small_intestine", "stomach", "liver", "spleen", "kidney_l", "kidney_r", "bladder", "aorta"],
+          focus: ["colon", "small_intestine", "stomach", "liver"],
+          kase: "Small Bowel Obstruction" },
+    ap: { dir: "AP, front to back", tilt: 0.033, pos: "supine, hips internally rotated 15 degrees",
+          show: ["pelvis", "femur_l", "femur_r", "bladder", "gluteal_l", "gluteal_r", "iliopsoas_l", "iliopsoas_r", "arteries_pelvis", "veins_pelvis"],
+          focus: ["pelvis", "femur_l", "femur_r"],
+          kase: null },
+    kneeap: { dir: "AP, front to back", tilt: 0.033, pos: "supine, leg straight",
+          show: ["femur_l", "lower_leg_l", "patella_l", "quadriceps_l", "hamstrings_l", "calf_l"],
+          focus: ["femur_l", "lower_leg_l", "patella_l"],
+          kase: "Tibial Plateau Fracture (Lipohemarthrosis)" },
+    apankle: { dir: "AP mortise, 15 degrees internal rotation", tilt: 0.033, pos: "supine, ankle internally rotated 15 degrees",
+          show: ["foot_l", "lower_leg_l", "calf_l", "shin_muscles_l", "foot_muscles_l"],
+          focus: ["foot_l", "lower_leg_l"],
+          kase: null },
+    elbowap: { dir: "AP, front to back, arm extended and supinated", tilt: 0.033, pos: "supine, arm extended and supinated",
+          show: ["humerus_l", "forearm_l", "upper_arm_muscles_l", "forearm_muscles_l"],
+          focus: ["humerus_l", "forearm_l"],
+          kase: null },
+    latlumbar: { dir: "lateral, beam side to side", tilt: 0.033, pos: "side-lying, hips and knees flexed",
+          show: ["spine_lumbar", "spine_thoracic", "pelvis", "abdominal_muscles", "colon"],
+          focus: ["spine_lumbar", "spine_thoracic"],
+          kase: null },
+    clavap: { dir: "AP, 15-30 degrees cephalad", tilt: 0.26, pos: "supine, shoulders flat",
+          show: ["clavicle_l", "clavicle_r", "scapula_l", "scapula_r", "sternum", "ribs_l", "ribs_r", "lung_l", "lung_r"],
+          focus: ["clavicle_l", "clavicle_r", "sternum"],
+          kase: null },
+    kneelat: { dir: "lateral, 20-30 degrees knee flexion", tilt: 0.033, pos: "side-lying, knee flexed 25 degrees",
+          show: ["femur_l", "patella_l", "lower_leg_l", "quadriceps_l", "hamstrings_l", "calf_l"],
+          focus: ["femur_l", "patella_l", "lower_leg_l"],
+          kase: "Tibial Plateau Fracture (Lipohemarthrosis)" }
+  };
   const systemCache = {};
   function loadSystemGlb(url) {
     if (!systemCache[url]) {
@@ -1967,7 +2046,8 @@
     /* v88: the camera follows what is visible. When one layer is left on its own the view moves to
        that layer's bounds, and back to the whole body when another layer comes on. */
     let framePanX = 0, framePanY = 0, tFramePanX = 0, tFramePanY = 0;
-    let elev = 0.033, panX = 0, panY = 0, lastMid = null, tapStart = null;
+    let elev = 0.033, targetElev = 0.033, panX = 0, panY = 0, framePanZ = 0, tFramePanZ = 0, lastMid = null, tapStart = null;
+    let projFocus = null, needReframe = false;
     let orientMode = "stand";
     let running = false, last = performance.now(), raf = 0;
     const pts = new Map();
@@ -2356,7 +2436,24 @@
       if (!cur) return;
       const cats = visibleCats();
       if (cats.length === 1 && !isolatedSet) frameVisible();
-      else if (cats.length > 1 && !isolatedSet) { tFramePanX = 0; tFramePanY = 0; targetDist = 6.2; }
+      else if (cats.length > 1 && !isolatedSet) { tFramePanX = 0; tFramePanY = 0; tFramePanZ = 0; targetDist = 6.2; }
+    }
+    // v89: zoom and centre on the region a projection covers, by mesh name.
+    function frameNames(names) {
+      if (!cur || !names || !names.length) return false;
+      /* The model sits under the orientation and pivot groups, so the matrices have to be refreshed
+         from the top of the tree: a lying body has different world bounds from a standing one. */
+      let root = cur.scene; while (root.parent) root = root.parent;
+      root.updateMatrixWorld(true);
+      const box = new THREE.Box3(); let any = false;
+      names.forEach((n) => { const o = cur.scene.getObjectByName(n); if (o) { box.expandByObject(o); any = true; } });
+      if (!any || box.isEmpty()) return false;
+      const size = box.getSize(new THREE.Vector3()), c = box.getCenter(new THREE.Vector3());
+      const extent = Math.max(size.y, size.x * 1.1, size.z);
+      targetDist = clamp(extent * 2.6, 0.7, 6.5);
+      /* v89: the depth matters too, because a lying body runs along z. */
+      tFramePanX = c.x; tFramePanY = c.y; tFramePanZ = c.z;
+      return true;
     }
     function drawFrame() {
       if (mode === "xray" && cur && xrReady()) {
@@ -2371,23 +2468,38 @@
 
     const tick = (now) => {
       if (!running) return;
-      const dt = Math.min((now - last) / 1000, 0.05); last = now;
+      const raw = (now - last) / 1000;
+      const dt = Math.min(raw, 0.05); last = now;
       if (pts.size === 0) {
         if (targetYaw !== null) {
           const diff = targetYaw - yaw;
-          yaw += diff * 0.12;
-          if (Math.abs(diff) < 0.002) { yaw = targetYaw; targetYaw = null; }
+          /* v89: time-based, so the turn to a beam direction completes at any frame rate. */
+          yaw += diff * (1 - Math.exp(-Math.min(raw, 0.5) * 7));
+          if (Math.abs(diff) < 0.004) { yaw = targetYaw; targetYaw = null; }
         } else {
           vel *= Math.pow(0.92, dt * 60);
           yaw += vel + (autoRot && !reduce ? 0.35 * dt : 0);
         }
       }
-      dist += (targetDist - dist) * 0.15;
-      framePanX += (tFramePanX - framePanX) * 0.12;
-      framePanY += (tFramePanY - framePanY) * 0.12;
-      const cx = panX + framePanX, cy = panY + framePanY;
-      camera.position.set(cx, cy + dist * Math.sin(elev), dist * Math.cos(elev));
-      camera.lookAt(cx, cy, 0);
+      /* v89: time-based easing, so a projection reaches its framed region in about a second
+         even when the thickness estimate makes the frame rate drop. */
+      const ease = 1 - Math.exp(-Math.min(raw, 0.5) * 9);
+      /* v89: once the body has finished turning to the beam direction, frame the region again, so
+         the camera centres a side view on the same structures a front view would. */
+      if (needReframe && targetYaw === null) { needReframe = false; frameNames(projFocus); }
+      dist += (targetDist - dist) * ease;
+      elev += (targetElev - elev) * ease;
+      framePanX += (tFramePanX - framePanX) * (ease * 0.85);
+      framePanY += (tFramePanY - framePanY) * (ease * 0.85);
+      framePanZ += (tFramePanZ - framePanZ) * (ease * 0.85);
+      const cx = panX + framePanX, cy = panY + framePanY, cz = framePanZ;
+      camera.position.set(cx, cy + dist * Math.sin(elev), cz + dist * Math.cos(elev));
+      /* v89: looking straight down at a supine body the default up axis is degenerate, so the head
+         direction becomes the screen's up and the image stays the right way up. */
+      if (orientMode === "supine") camera.up.set(0, 0, -1);
+      else if (orientMode === "prone") camera.up.set(0, 0, 1);
+      else camera.up.set(0, 1, 0);
+      camera.lookAt(cx, cy, cz);
       pivot.rotation.y = yaw;
       applyCut();
       drawFrame();
@@ -2452,12 +2564,38 @@
         else if (o === "llat") orient.rotation.set(-Math.PI / 2, 0, Math.PI / 2);
         else if (o === "fowler") orient.rotation.x = -Math.PI / 4;
         else if (o === "trend") orient.rotation.x = -Math.PI / 2 - 0.35;
-        elev = o === "stand" ? 0.033 : (o === "fowler" ? 0.45 : 1.05);
+        /* v89: a patient lying on their back is seen from above, and one lying on their side from the
+           side, so the camera sits at the beam angle the position implies instead of a fixed oblique. */
+        elev = o === "stand" ? 0.033
+          : o === "fowler" ? 0.45
+          : o === "supine" ? Math.PI / 2 - 0.05
+          : (o === "lateral" || o === "rlat" || o === "llat") ? 0.03
+          : 1.05;
+        targetElev = elev;
         panX = 0; panY = 0;
         applyCut();
       },
       zoom(f) { targetDist = clamp(targetDist * f, 3, 12); },
-      reset() { targetYaw = 0; targetDist = 6.2; tFramePanX = 0; tFramePanY = 0; elev = orientMode === "stand" ? 0.033 : (orientMode === "fowler" ? 0.45 : 1.05); panX = 0; panY = 0; },
+      /* v89: one call puts the camera where a projection is taken from. Everything animates. */
+      setProjection(p) {
+        if (!p) return;
+        if (p.yaw !== undefined) targetYaw = p.yaw;
+        if (p.elev !== undefined) targetElev = p.elev;
+        if (p.focus) {
+          projFocus = p.focus.slice();
+          needReframe = true;
+          frameNames(p.focus);
+        } else {
+          if (p.dist !== undefined) targetDist = clamp(p.dist, 0.6, 12);
+          if (p.panX !== undefined) tFramePanX = p.panX;
+          if (p.panY !== undefined) tFramePanY = p.panY;
+        }
+      },
+      /* Called again once a pose has settled, so the frame follows the body. */
+      reframe() { if (projFocus) { needReframe = true; frameNames(projFocus); } },
+      /* True when this device can compute the thickness estimate at all. */
+      xrayReady() { return xrReady(); },
+      reset() { targetYaw = 0; targetDist = 6.2; tFramePanX = 0; tFramePanY = 0; tFramePanZ = 0; elev = orientMode === "stand" ? 0.033 : (orientMode === "fowler" ? 0.45 : 1.05); panX = 0; panY = 0; },
       setAuto(on) { autoRot = on; },
       setVisible(cat, on) { if (on) hidden.delete(cat); else hidden.add(cat); applyCats(); frameForLayers(); },
       setOpacity(cat, alpha) {
@@ -2792,7 +2930,99 @@
   $("v-reset").addEventListener("click", () => viewer && viewer.reset());
   document.querySelectorAll("[data-view]").forEach((b) => b.addEventListener("click", () => viewer && viewer.setView(parseFloat(b.dataset.view))));
 
+  /* v89: one projection sets the pose, the beam direction, the region, the estimate, the structures
+     that view should show and the case for that region. Nothing here invents a projection: the list
+     is DATA.EX, and a projection without a pose preset says so instead of moving the body wrongly. */
+  let projPicked = null;
+  function projectionList() {
+    const box = $("proj-list"); if (!box) return;
+    box.innerHTML = "";
+    Object.keys(DATA.EX || {}).forEach((k) => {
+      const p = PROJECTIONS[k]; if (!p) return;
+      const b = document.createElement("button");
+      b.className = "chip"; b.type = "button";
+      b.textContent = DATA.EX[k].title;
+      b.setAttribute("aria-pressed", String(projPicked === k));
+      b.addEventListener("click", () => pickProjection(k));
+      box.appendChild(b);
+    });
+  }
+  function pickProjection(k) {
+    const p = PROJECTIONS[k]; const ex = DATA.EX && DATA.EX[k];
+    if (!p || !ex) return;
+    projPicked = k;
+    projectionList();
+    const cfg = EX_POSE[k];
+    const beam = EX_BEAM[k] || { yaw: 0, label: "AP beam" };
+    /* v89: a side-lying body is shown upright with the joint angles of that position, because the
+       beam then comes cleanly from the side; the line under the chips says so. */
+    const shownOrient = cfg && cfg.orient === "lateral" ? "stand" : (cfg ? cfg.orient : "stand");
+    // 1. the body goes into the position, when this build has the preset for it
+    const poseLine = $("proj-pose");
+    if (cfg) {
+      setPose(cfg.pose);
+      applyOrient(shownOrient);
+      if (poseLine) {
+        poseLine.style.color = "var(--mut)";
+        poseLine.textContent = "Position: " + p.pos + (cfg.orient === "lateral" ? " (shown upright, with the beam from the side)" : "") + ". Approximate: the model cannot show the exact positioning of every projection.";
+      }
+    } else if (poseLine) {
+      poseLine.style.color = "var(--warn)";
+      poseLine.textContent = "No matching pose preset in this build: the body stays where it is. Set the position with the joint sliders in Poses.";
+    }
+    // 2. the beam direction, the region it covers, and the estimate from that direction
+    const standing = shownOrient === "stand";
+    if (viewer) {
+      viewer.setView(standing ? beam.yaw : 0);
+      viewer.setProjection({ yaw: standing ? beam.yaw : 0, elev: standing ? p.tilt : undefined, focus: p.focus || p.show });
+      viewer.setMode("xray");
+      // the pose settles a moment later, so frame the region again once it has
+      setTimeout(() => { if (viewer && projPicked === k) viewer.reframe(); }, 500);
+    }
+    // 3. what the estimate is, and what it is not
+    const line = $("proj-line");
+    if (line) line.textContent = ex.title + " - estimated projection from the " + p.dir + " direction, computed from tissue thickness in this model. Not a radiograph: no beam divergence, scatter, exposure or collimation.";
+    const honest = $("proj-honest");
+    if (honest) {
+      if (viewer && !viewer.xrayReady()) {
+        honest.textContent = "This device cannot compute the thickness estimate (it needs WebGL2 with float render targets), so the viewer shows the colour overlay instead. The projection, the position and the structure list still apply.";
+      } else { honest.textContent = ""; }
+    }
+    // 4. the structures this view should show
+    const sb = $("proj-structs");
+    if (sb) {
+      sb.innerHTML = "";
+      const label = document.createElement("p");
+      label.className = "small"; label.style.margin = "0 0 4px"; label.style.color = "var(--mut)";
+      label.textContent = "Structures this view should show:";
+      sb.appendChild(label);
+      (p.show || []).forEach((m) => {
+        const t = STRUCTURES[m]; if (!t) return;
+        const b = document.createElement("button");
+        b.className = "chip"; b.type = "button";
+        b.textContent = ARABIC_ON ? t.ar : t.en;
+        b.addEventListener("click", () => { if (viewer) { const cat = SYS_CAT[t.sys] || t.sys; if (!viewer.isVisible(cat)) viewer.setVisible(cat, true); viewer.setIsolate([m]); } });
+        sb.appendChild(b);
+      });
+    }
+    // 5. the case for this region, or a plain statement that there is none
+    const cb = $("proj-case");
+    if (cb) {
+      const hit = p.kase ? (DATA.CASES || []).find((c) => c.title === p.kase) : null;
+      if (hit) {
+        cb.innerHTML = '<b>Case for this region:</b> ' + esc(hit.title) + ' <span style="color:var(--mut)">(' + esc(hit.modality) + ')</span> ';
+        const link = document.createElement("a");
+        link.href = "#"; link.textContent = "Open in Cases";
+        link.addEventListener("click", (e) => { e.preventDefault(); go("cases"); });
+        cb.appendChild(link);
+      } else {
+        cb.textContent = "No case for this region yet.";
+      }
+    }
+  }
+
   /* tabs: layers / pose / imaging */
+  projectionList();
   document.querySelectorAll("[data-tab]").forEach((b) => b.addEventListener("click", () => {
     document.querySelectorAll("[data-tab]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
     ["layers", "pose", "img"].forEach((t) => $("tab-" + t).classList.toggle("hide", t !== b.dataset.tab));

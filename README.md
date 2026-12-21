@@ -1,6 +1,19 @@
-# RadiEye v88: Anatomy & Medical Imaging
+# RadiEye v89: Anatomy & Medical Imaging
 
 Educational anatomy and radiology website. Not for diagnosis.
+
+## What changed in v89
+
+Built on v88. No section added, no redesign, the geometry, the layer files and the load performance profile are untouched.
+
+- **The fifteen projections are now a set of controls in the Imaging tab.** Each chip (PA Chest, Lateral Chest, AP Axial C-Spine, AP Shoulder, PA Oblique Hand, PA Wrist, AP Lumbar Spine, Erect Abdomen, AP Pelvis, AP Knee, AP Ankle, AP Elbow, Lateral Lumbar Spine, AP Clavicle, Lateral Knee) applies the pose, the beam direction and the region zoom together, then runs the existing thickness estimate from that direction.
+- **One source of truth for the position and the beam.** The pose comes from the existing `EX_POSE` table and the beam direction from `EX_BEAM`, so the projection panel and the Projection Lab can never disagree about where the body is or where the beam comes from.
+- **The camera frames the region.** The structures a projection covers are measured in the model and the camera animates to their bounds, so an AP knee is a knee and not a full body with a small knee in it. A lying patient is viewed from above and a side-lying position is shown upright with its joint angles, so the beam stays a true AP or lateral; the line under the chips says when that is the case.
+- **The panel says what the estimate is and is not.** Each projection prints its own line: a thickness estimate from that beam direction, not a radiograph, with no beam divergence, scatter, exposure or collimation. The existing X-ray disclaimer under it is unchanged.
+- **The structures that view should show** are listed as chips from the `STRUCTURES` table; choosing one isolates it in the model.
+- **The case for the region** is linked when the build has one, and says "No case for this region yet." when it does not. Eight of the fifteen projections have a matching case; the other seven say so.
+- **A projection with no pose preset says so** instead of leaving the body in the wrong position (none of the fifteen is in that state today, but the guard is in place).
+- Cache name is `radieye-v89`.
 
 ## What changed in v88
 

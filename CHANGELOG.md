@@ -1,5 +1,18 @@
 # RadiEye Changelog
 
+## v89 (Projections: position, beam and region together)
+
+Base: v88. UI and camera behaviour only; the geometry, the layer files and the load performance profile are unchanged.
+
+- **Fifteen projection chips** in the Imaging tab, keyed to the existing `DATA.EX` entries. Choosing one applies the position, the beam direction and the region zoom, then runs the existing thickness estimate from that direction.
+- **`PROJECTIONS` table** carries only what was missing: the region to frame, the tube tilt, a plain description of the position, the structures the view should show, and the case that belongs to the region. Pose comes from `EX_POSE` and beam from `EX_BEAM`, so there is one source of truth.
+- **Region framing:** `frameNames()` measures the named meshes and sets `targetDist`/`framePanX/Y/Z`; the matrices are refreshed from the root of the tree so a lying body has the right world bounds. A pan on the depth axis was added because a supine body runs along z.
+- **Lying positions:** a supine patient is viewed from above (the default up axis is degenerate there, so the head direction becomes the screen's up) and a side-lying position is shown upright with its joint angles so the beam stays a true lateral. The line under the chips says when the body is shown upright.
+- **Transitions are time-based:** the yaw, the distance and the frame pan ease against real elapsed time, so the move completes at any frame rate instead of crawling on a slow device. The region is framed again once the turn to the beam direction has finished.
+- **Honesty:** each projection prints its own thickness-estimate line, the pose line says the position is approximate, a projection without a pose preset says so, and a region with no case says there is no case for it yet.
+- Cache name is `radieye-v89`.
+
+
 ## v88 (Every named structure, camera follows the layer)
 
 Base: v87. UI and data only; the geometry, the layer files and the 3D performance profile are unchanged.
