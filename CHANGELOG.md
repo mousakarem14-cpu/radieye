@@ -1,5 +1,19 @@
 # RadiEye Changelog
 
+## v94 (Structure lookup: one key can be many meshes)
+
+Base: v90. A defect fix. No new section, no new content, geometry and layer files unchanged.
+
+- **`buildStructIndex()`** maps each `STRUCTURES` key to every mesh that belongs to it: exact name matches and numbered parts (`ribs_l_01` ...). It is rebuilt when the scene version changes, so layers that arrive later are included.
+- **Framing unions the indexed meshes** instead of using `getObjectByName()`, which returned a single mesh and was a 2 mm leftover for the ribs.
+- **Isolation matches mesh objects**, so a structure made of several same-named meshes stays whole; the name walk is kept as a fallback for grouped nodes.
+- **A key with no mesh logs a line** and is not framed, rather than framing something else.
+- **Verification hook:** `viewer.audit(keys)` and `viewer.structureIndex()`.
+- **Measured on the real UI, fifteen of fifteen aim at the centre** (canvas units, 0,0 = centre): PA Chest (0.000, 0.001) at 1.75; Lateral Chest (0.000, 0.000) at 1.78; AP Axial C-Spine (0.000, 0.000) at 2.58; AP Shoulder (0.000, 0.000) at 0.80; PA Oblique Hand (0.000, 0.000) at 1.16; PA Wrist (0.000, 0.000) at 0.70; AP Lumbar Spine (0.000, 0.000) at 0.89; Erect Abdomen (0.000, 0.000) at 2.06; AP Pelvis (0.000, 0.000) at 1.54; AP Knee (0.000, 0.000) at 0.70; AP Ankle (0.000, 0.000) at 0.70; AP Elbow (0.000, 0.000) at 0.70; Lateral Lumbar Spine (0.000, 0.000) at 0.89; AP Clavicle (0.000, 0.000) at 1.54; Lateral Knee (0.000, 0.000) at 0.70.
+- **Structure index in the male model:** 7 keys resolve to several meshes (ribs 13 each side, hand 20 each, foot 20 each, teeth 2); 6 keys resolve to nothing because they are female structures (breasts, fallopian tubes, ovaries, uterus, vagina); the other 122 resolve to one mesh.
+- Cache name is `radieye-v94`.
+
+
 ## v90 (Disc herniation cases, and the projection framing fixed)
 
 Base: v89. Content plus camera and navigation fixes; the geometry and the layer files are unchanged.

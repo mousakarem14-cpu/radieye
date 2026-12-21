@@ -1,6 +1,16 @@
-# RadiEye v90: Anatomy & Medical Imaging
+# RadiEye v94: Anatomy & Medical Imaging
 
 Educational anatomy and radiology website. Not for diagnosis.
+
+## What changed in v94
+
+Built on v90. A defect fix only: no new section, no new content, the geometry and the layer files are untouched.
+
+- **A structure key can be several meshes.** The hand and foot are split at load into twenty pieces that keep the parent's name, teeth into two, and the ribs are `ribs_l_01` ... `ribs_l_12` beside a small leftover mesh still called `ribs_l`. Looking a key up with `getObjectByName()` returned whichever mesh came first, so the camera framed a 2 mm fragment for the ribs and one piece of the hand.
+- **One index, built from the scene.** `buildStructIndex()` maps every structure key to every mesh that belongs to it, by exact name and by numbered parts, and is rebuilt whenever the scene changes. Framing unions those meshes; isolation matches mesh objects rather than names; a key with no mesh in this model logs a line instead of framing a fragment. Seven keys are affected and all seven now resolve correctly: ribs left and right (13 meshes each), hand left and right (20 each), foot left and right (20 each), teeth (2).
+- **A verification hook.** `viewer.audit(keys)` returns, per structure, how many meshes it resolves to, its size and where its centre lands on the canvas (0,0 is the centre), plus the camera's aim point; `viewer.structureIndex()` lists every key with its mesh count. That is how the fifteen-chip framing table was measured, and it can be re-measured on the live page.
+- **Fifteen of fifteen projections now aim at the centre of the named target** (measured; the table is in CHANGELOG.md).
+- Cache name is `radieye-v94`.
 
 ## What changed in v90
 

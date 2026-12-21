@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>RadiEye v90 — Anatomy &amp; Medical Imaging</title>
+<title>RadiEye v94 — Anatomy &amp; Medical Imaging</title>
 <meta name="description" content="Interactive anatomy and medical imaging reference: a 3D body, X-ray, CT, MRI and ultrasound views, and patient positioning. For teaching, not for diagnosis.">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
@@ -1191,7 +1191,7 @@
   document.querySelectorAll("[data-open]").forEach((b) => b.addEventListener("click", () => go(b.dataset.open)));
 
   /* ---------- v80: sharing, contact, and the visible error state ---------- */
-  const APP_VERSION = "v90";
+  const APP_VERSION = "v94";
   const SITE_URL = "https://mousakarem14-cpu.github.io/radieye/";
   const BASE_TITLE = document.title;
   const ORGAN_HASH = /^#\/organ\/([A-Za-z0-9_-]+)$/;
@@ -2184,7 +2184,7 @@
        that layer's bounds, and back to the whole body when another layer comes on. */
     let framePanX = 0, framePanY = 0, tFramePanX = 0, tFramePanY = 0;
     let elev = 0.033, targetElev = 0.033, panX = 0, panY = 0, framePanZ = 0, tFramePanZ = 0, lastMid = null, tapStart = null;
-    let projFrame = null, needReframe = false, projFramesLeft = 0, lastFrameBox = null;
+    let projFrame = null, needReframe = false, projFramesLeft = 0, lastFrameBox = null, isolatedObjs = null;
     let orientMode = "stand";
     let running = false, last = performance.now(), raf = 0;
     const pts = new Map();
@@ -2242,8 +2242,10 @@
         const faded = (opac[cat] ?? 1) < 0.01;
         if (isolatedSet) {
           if (!o.isMesh) { o.visible = true; return; }
-          let match = false;
-          for (let p = o; p && p !== cur.scene; p = p.parent) {
+          /* v91: match the mesh itself first, so a structure made of several meshes keeps all of
+             them, then fall back to the name walk for grouped nodes. */
+          let match = !!(isolatedObjs && isolatedObjs.has(o));
+          if (!match) for (let p = o; p && p !== cur.scene; p = p.parent) {
             if (p.name && isolatedSet.has(p.name.toLowerCase())) { match = true; break; }
           }
           o.visible = match && !faded;
@@ -2553,6 +2555,30 @@
     // Recompute the projection only when something visible changed, not every frame.
     function effectivelyVisible(o) { for (let x = o; x; x = x.parent) if (!x.visible) return false; return true; }
     // Zoom and centre the camera on whatever is currently shown (used when isolating an organ).
+    /* v91: one index from a structure key to the meshes that make it up. Some keys are several
+       meshes with the same name (the hand and foot split into pieces, teeth into two), and some
+       carry numbered parts (ribs_l_01 ... ribs_l_12 next to a small leftover ribs_l). Looking a key
+       up with getObjectByName() returned whichever mesh came first, which is why framing and
+       isolation could act on a fragment. The index is rebuilt whenever the scene changes. */
+    let structIdx = null, structIdxVer = -1;
+    function buildStructIndex() {
+      const map = new Map();
+      const add = (key, o) => { if (!map.has(key)) map.set(key, []); map.get(key).push(o); };
+      cur.scene.traverse((o) => {
+        if (!o.isMesh || !o.name) return;
+        if (STRUCTURES[o.name]) add(o.name, o);
+        const m = /^([a-z0-9_]+)_(\d+)$/.exec(o.name);
+        if (m && STRUCTURES[m[1]]) add(m[1], o);
+      });
+      structIdx = map; structIdxVer = sceneVer;
+      const empty = Object.keys(STRUCTURES).filter((k) => !map.has(k));
+      if (empty.length) console.info("RadiEye: structures with no mesh in this model: " + empty.join(", "));
+    }
+    function structObjs(key) {
+      if (!cur) return [];
+      if (structIdxVer !== sceneVer || !structIdx) buildStructIndex();
+      return structIdx.get(key) || [];
+    }
     function frameVisible() {
       if (!cur) return;
       cur.scene.updateMatrixWorld(true);
@@ -2585,7 +2611,13 @@
          from the top of the tree: a lying body has different world bounds from a standing one. */
       let root = cur.scene; while (root.parent) root = root.parent;
       root.updateMatrixWorld(true);
-      const boxOf = (n) => { const o = cur.scene.getObjectByName(n); return o ? new THREE.Box3().setFromObject(o) : null; };
+      const boxOf = (n) => {
+        const objs = structObjs(n);
+        if (!objs.length) return null;
+        const b = new THREE.Box3();
+        objs.forEach((o) => b.expandByObject(o));
+        return b;
+      };
       const missing = [];
       let box = null;
       if (joint && joint.length === 2) {
@@ -2763,6 +2795,33 @@
       reframe() { if (projFrame) { needReframe = true; frameNames(projFrame.names, projFrame.joint); } },
       /* True when this device can compute the thickness estimate at all. */
       xrayReady() { return xrReady(); },
+      /* v94: verification hook, used by the release check and by anyone auditing framing on the
+         live page. Returns, for each structure key, how many meshes it resolves to, its size in
+         model units and its centre projected to the canvas (0,0 is the centre of the view). */
+      audit(keys) {
+        if (!cur) return null;
+        let root = cur.scene; while (root.parent) root = root.parent;
+        root.updateMatrixWorld(true);
+        const out = { aim: null, dist: +dist.toFixed(3), structures: {} };
+        (keys || []).forEach((n) => {
+          const objs = structObjs(n);
+          if (!objs.length) { out.structures[n] = null; return; }
+          const b = new THREE.Box3(); objs.forEach((o) => b.expandByObject(o));
+          const c = b.getCenter(new THREE.Vector3()), sz = b.getSize(new THREE.Vector3());
+          const v = c.clone().project(camera);
+          out.structures[n] = { meshes: objs.length, nx: +v.x.toFixed(3), ny: +v.y.toFixed(3), w: +sz.x.toFixed(3), h: +sz.y.toFixed(3), d: +sz.z.toFixed(3), cx: +c.x.toFixed(4), cy: +c.y.toFixed(4), cz: +c.z.toFixed(4) };
+        });
+        const look = new THREE.Vector3(tFramePanX, tFramePanY, tFramePanZ).project(camera);
+        out.aim = { nx: +look.x.toFixed(3), ny: +look.y.toFixed(3) };
+        return out;
+      },
+      /* Every structure key and how many meshes it resolves to in this model. */
+      structureIndex() {
+        if (!cur) return null;
+        const out = {};
+        Object.keys(STRUCTURES).forEach((k) => { out[k] = structObjs(k).length; });
+        return out;
+      },
       reset() { targetYaw = 0; targetDist = 6.2; tFramePanX = 0; tFramePanY = 0; tFramePanZ = 0; elev = orientMode === "stand" ? 0.033 : (orientMode === "fowler" ? 0.45 : 1.05); panX = 0; panY = 0; },
       setAuto(on) { autoRot = on; },
       setVisible(cat, on) { if (on) hidden.delete(cat); else hidden.add(cat); applyCats(); frameForLayers(); },
@@ -2777,6 +2836,15 @@
       setIsolate(names) {
         isolatedNames = (names && names.length) ? names : null;
         isolatedSet = isolatedNames ? new Set(isolatedNames.map((n) => n.toLowerCase())) : null;
+        isolatedObjs = null;
+        if (isolatedNames) {
+          isolatedObjs = new Set();
+          isolatedNames.forEach((n) => {
+            const objs = structObjs(n);
+            if (!objs.length) console.warn("RadiEye: nothing to isolate for " + n + " in this model.");
+            objs.forEach((o) => isolatedObjs.add(o));
+          });
+        }
         // v86: if the organ sits in a layer that has not arrived yet, fetch that layer next.
         if (isolatedSet && cur && cur.want && !cur.done) {
           isolatedNames.forEach((n) => { const sys = MESH_SYSTEM[String(n).toLowerCase()]; if (sys && !cur.systems.has(sys)) cur.want.add(sys); });

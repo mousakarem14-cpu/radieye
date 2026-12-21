@@ -1,4 +1,4 @@
-/* RadiEye v90 — Articles section.
+/* RadiEye v94 — Articles section.
  *
  * Renders ONLY items the owner has approved in feed.json. Every guard below is
  * deliberate: if an item is not approved, has no Arabic summary, carries a
