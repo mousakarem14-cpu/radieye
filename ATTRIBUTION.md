@@ -14,6 +14,12 @@ Open Anatomy 3D, adapted from BodyParts3D (DBCLS), Human Reference Atlas (HuBMAP
 
 **Still unverified for this package:** which BodyParts3D release and which OBJ files the GLB model was built from. If any of those files carry the old CC BY-SA 2.1 JP header, that file's terms apply to it. The owner has to confirm the provenance of the model file; until then the licence of the model itself is documented, not proven.
 
+**Spinal cord (3D, added in v87).** The spinal cord in the nerves layer is not part of the body model. It is the Human Reference Atlas reference organ "Spinal Cord, Male" / "Spinal Cord, Female" from NIH 3D, built from the Visible Human data of the U.S. National Library of Medicine.
+
+- Source: https://3d.nih.gov/entries/3DPX-021018 (male) and https://3d.nih.gov/entries/3DPX-020988 (female), Human Reference Atlas (HuBMAP).
+- Licence stated on the NIH 3D entry page: **CC BY 4.0** (https://creativecommons.org/licenses/by/4.0/).
+- Attribution: "Spinal cord reference organ, Human Reference Atlas (NIH 3D 3DPX-021018 / 3DPX-020988), licensed CC BY 4.0." Changes made: the segments were merged, simplified, scaled and fitted to this body model, and the layer is re-encoded with meshopt.
+
 ## Images
 
 | Organ | Modality | Source | Licence stated in source | Image |

@@ -1,6 +1,17 @@
-# RadiEye v86: Anatomy & Medical Imaging
+# RadiEye v87: Anatomy & Medical Imaging
 
 Educational anatomy and radiology website. Not for diagnosis.
+
+## What changed in v87
+
+Built on v86. No section added, no redesign, performance unchanged.
+
+- **The nerves layer is named for what it actually holds.** It was "Nerves" and read as if the whole nervous system were there; it holds the cranial nerves and the spinal cord only. It is now **"Cranial nerves & spinal cord"** / **"الأعصاب القحفية والحبل الشوكي"**, and the panel says so, in both languages, with the source and licence of the cord.
+- **A real spinal cord replaces the 3.5 cm stub.** The scanned body model carries only the upper cervical cord (400 triangles). The layer now also carries the Human Reference Atlas reference organ "Spinal Cord, Male/Female" from NIH 3D, built from the Visible Human data: 13,878 triangles (male) and 25,976 (female) after simplification, merged, scaled and fitted to this body's vertebral canal, from the foramen magnum to the conus at L1-L2. Licence CC BY 4.0; attribution in `ATTRIBUTION.md`. The layer grew from 57 KB to 108 KB (male) and 165 KB (female).
+- **The cranial nerves are re-simplified more gently** (ratio 0.8, error 0.0015 instead of 0.5/0.004), because they are thin filaments and were the most aggressive cut in the set.
+- **Offline for the female body.** The service worker now precaches `female-skin.glb` and both plain skins (334 KB in total) at install, so a profile that has only ever opened the male body still gets the female skin offline, and a device that cannot decode the compressed layers still gets a body. The rest of the female layers still load on demand.
+- Cache name is `radieye-v87`. Measured time to a usable model on the v86 profile: 6.2 s against v86's 5.9 s (the difference is the precache); longest main-thread task 2.4 s, unchanged.
+
 
 ## What changed in v86
 

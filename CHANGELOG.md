@@ -1,5 +1,15 @@
 # RadiEye Changelog
 
+## v87 (Nerves layer: real spinal cord, honest name)
+
+Base: v86. No section added, no redesign, the 3D performance work of v86 is untouched.
+
+- **The layer is renamed "Cranial nerves & spinal cord"** (`LAYER_AR`, Arabic in `LAYER_AR_AR` via `layerLabel()`), because it never held the peripheral nerves. `CATS.Nerves` says what is and is not in it, and `showInfo()` adds the source note in both languages.
+- **A real spinal cord, not a reconstruction.** `models/v86/<gender>-nerves.glb` now carries the Human Reference Atlas reference organ from NIH 3D (3DPX-021018 male, 3DPX-020988 female, Visible Human, CC BY 4.0), merged into one mesh, simplified (13,878 / 25,976 triangles), scaled to this body's C1-to-conus span and recentred on its vertebral canal, replacing the 400-triangle stub. Built with `tools/build_nerves.mjs`; the fit constants it uses were measured from the skeleton layer in the browser.
+- **Cranial nerves re-simplified at ratio 0.8 / error 0.0015** instead of 0.5 / 0.004: thin filaments lose the most under simplification.
+- **`sw.js` precaches the female skin and both plain skins** (334 KB) so the female body works offline on a profile that only ever opened the male one, and so a device without the decoder still gets a body.
+- Cache name `radieye-v87`; `APP_VERSION`, the page title and `articles.js` header are v87. Attribution for the cord is in `ATTRIBUTION.md`.
+
 ## v86 (3D performance: layered, simplified, streaming model)
 
 Base: v85. No feature removed, no section added, no redesign. Everything below is about how the 3D model is fetched, decoded and built.

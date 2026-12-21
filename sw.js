@@ -1,5 +1,5 @@
 // RadiEye service worker. Bump CACHE whenever index.html, vendor files or models change.
-const CACHE = "radieye-v86";
+const CACHE = "radieye-v87";
 const IMG_CACHE = "radieye-img-v1";   // pictures from Wikimedia Commons that the user has already opened
 const IMG_MAX = 60;
 const CORE = [
@@ -18,7 +18,12 @@ const CORE = [
   "./vendor/three/addons/loaders/GLTFLoader.js",
   "./vendor/three/addons/utils/BufferGeometryUtils.js",
   "./vendor/three/addons/libs/meshopt_decoder.module.js",
-  "./vendor/dicom/codec-loader.js"
+  "./vendor/dicom/codec-loader.js",
+  // v87: a profile that has only ever opened the male body still gets the female skin offline,
+  // and either plain skin (no decoder needed) if the compressed layers cannot be read.
+  "./models/v86/female-skin.glb",
+  "./models/v86/male-skin-plain.glb",
+  "./models/v86/female-skin-plain.glb"
 ];
 
 self.addEventListener("install", (e) => {

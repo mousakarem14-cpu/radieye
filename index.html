@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>RadiEye v86 — Anatomy &amp; Medical Imaging</title>
+<title>RadiEye v87 — Anatomy &amp; Medical Imaging</title>
 <meta name="description" content="Interactive anatomy and medical imaging reference: a 3D body, X-ray, CT, MRI and ultrasound views, and patient positioning. For teaching, not for diagnosis.">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
@@ -850,7 +850,13 @@
 
   /* ---------- helpers ---------- */
   const $ = (id) => document.getElementById(id);
-  const LAYER_AR = { Skin: "Skin", Skeleton: "Skeleton", Muscles: "Muscles", Organs: "Organs", Vessels: "Vessels", Nerves: "Nerves", Other: "Other" };
+  /* v87: the "Nerves" layer holds the cranial nerves and the spinal cord only, so it is named for
+     what it shows. The internal key stays "Nerves" because it matches the model's node name. */
+  const LAYER_AR = { Skin: "Skin", Skeleton: "Skeleton", Muscles: "Muscles", Organs: "Organs", Vessels: "Vessels", Nerves: "Cranial nerves & spinal cord", Other: "Other" };
+  const LAYER_AR_AR = { Skin: "الجلد", Skeleton: "الهيكل العظمي", Muscles: "العضلات", Organs: "الأعضاء", Vessels: "الأوعية", Nerves: "الأعصاب القحفية والحبل الشوكي", Other: "أخرى" };
+  const layerLabel = (cat) => (ARABIC_ON ? LAYER_AR_AR[cat] : null) || LAYER_AR[cat] || cat;
+  const NERVES_NOTE = "Cranial nerves come from the same scan as the body. The spinal cord is a separate anatomical model from NIH 3D (Human Reference Atlas, Visible Human, CC BY 4.0), fitted to this body.";
+  const NERVES_NOTE_AR = "الأعصاب القحفية من نفس ماسح الجسم. الحبل الشوكي موديل تشريحي منفصل من NIH 3D (Human Reference Atlas، Visible Human، رخصة CC BY 4.0)، متظبّط على الجسم ده.";
   const SYS_AR = { all: "All", Nervous: "Nervous", Endocrine: "Endocrine", Respiratory: "Respiratory", Cardiovascular: "Cardiovascular", Digestive: "Digestive", Lymphatic: "Lymphatic", Urinary: "Urinary" };
   const REG_AR = { Head: "Head", Neck: "Neck", Thorax: "Thorax", Abdomen: "Abdomen", Pelvis: "Pelvis" };
   const MOD_AR = { xr: "X-ray", ct: "CT", mr: "MRI", us: "Ultrasound" };
@@ -1024,7 +1030,7 @@
   document.querySelectorAll("[data-open]").forEach((b) => b.addEventListener("click", () => go(b.dataset.open)));
 
   /* ---------- v80: sharing, contact, and the visible error state ---------- */
-  const APP_VERSION = "v86";
+  const APP_VERSION = "v87";
   const SITE_URL = "https://mousakarem14-cpu.github.io/radieye/";
   const BASE_TITLE = document.title;
   const ORGAN_HASH = /^#\/organ\/([A-Za-z0-9_-]+)$/;
@@ -1180,7 +1186,7 @@
     Muscles: "Skeletal muscles. They contract, pull on tendons and move bones at joints; the deep ones stabilise the trunk.",
     Organs: "Internal organs such as the brain, heart, lungs and the digestive and urinary systems, each with a specific function.",
     Vessels: "Arteries carry blood away from the heart and veins return it. Pressure in the vessels drives the circulation.",
-    Nerves: "Nerves and the spinal cord carry electrical signals between the brain and the rest of the body.",
+    Nerves: "The cranial nerves and the spinal cord carry signals between the brain and the body. This model has the cranial nerves and the cord only: there are no peripheral nerves in the limbs or the trunk.",
     Other: "Other structures in the model that are not in the groups above.",
   };
   const ROOT_CAT = { skin: "Skin", skeleton: "Skeleton", muscles: "Muscles", organs: "Organs", vessels: "Vessels", nerves: "Nerves" };
@@ -2545,13 +2551,18 @@
   function setGenderChips() {
     document.querySelectorAll("[data-gender]").forEach((c) => c.setAttribute("aria-pressed", String(c.dataset.gender === viewerGender)));
   }
-  function showInfo(cat) { layerInfo.innerHTML = `<b>${esc(LAYER_AR[cat] || cat)}</b>: ${esc(CATS[cat])}`; }
+  function showInfo(cat) {
+    const note = cat === "Nerves"
+      ? `<br><span class="small" dir="rtl" style="display:block;margin-top:4px">${esc(NERVES_NOTE_AR)}</span><span class="small" style="display:block;margin-top:2px">${esc(NERVES_NOTE)}</span>`
+      : "";
+    layerInfo.innerHTML = `<b>${esc(layerLabel(cat))}</b>: ${esc(CATS[cat])}${note}`;
+  }
   function buildLayerChips(counts) {
     layerChips.innerHTML = "";
     Object.keys(CATS).forEach((cat) => {
       if (!counts[cat]) return;
       const b = document.createElement("button");
-      b.className = "chip"; b.type = "button"; b.textContent = LAYER_AR[cat] || cat;
+      b.className = "chip"; b.type = "button"; b.textContent = layerLabel(cat);
       b.setAttribute("aria-pressed", String(viewer.isVisible(cat)));
       b.addEventListener("click", () => {
         const on = !viewer.isVisible(cat);
