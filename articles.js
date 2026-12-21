@@ -1,4 +1,4 @@
-/* RadiEye v82 — Articles section.
+/* RadiEye v83 — Articles section.
  *
  * Renders ONLY items the owner has approved in feed.json. Every guard below is
  * deliberate: if an item is not approved, has no Arabic summary, carries a
@@ -6,6 +6,10 @@
  * https link, it is dropped and never reaches the page. With nothing approved
  * the section renders nothing at all (the menu entry is hidden too), so the app
  * never shows an empty shell.
+ *
+ * v83 adds the second batch of articles, so the list cap rises from 12 to 60
+ * (MAX_ITEMS); the reader, the guards and the pending-review notice are
+ * unchanged.
  *
  * v82 adds full articles written for RadiEye itself: those carry
  * licence "original" (no third-party text is reused), an English summary, an
@@ -25,7 +29,7 @@
   // refused on purpose: they would bind the site's own content.
   var ALLOWED_LICENCE = /^(cc by( \d\.\d)?|cc0|public domain|original)$/i;
   var ORIGINAL = /^original$/i;
-  var MAX_ITEMS = 12;
+  var MAX_ITEMS = 60;
   var LANG_KEY = "radieye_articles_lang";
 
   var LABELS = {

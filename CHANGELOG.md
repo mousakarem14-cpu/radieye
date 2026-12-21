@@ -1,5 +1,15 @@
 # RadiEye Changelog
 
+## v83 (Second articles batch)
+
+Base: v82. Everything v82 and earlier is kept.
+
+- **Eleven teaching articles added** to `content/feed.json`, bringing the approved list to nineteen. The eight case-linked ones cover acute cholecystitis, scaphoid waist fracture, tibial plateau fracture and lipohaemarthrosis, acute ischaemic stroke and ASPECTS, acute pancreatitis, urolithiasis on CT KUB, anterior shoulder dislocation and the Colles fracture. The three cross-cutting ones cover Hounsfield units and windowing, lines and tubes on the chest radiograph, and contrast phases on CT. 642 to 858 words each, with references, figures where a free licence exists, and organ and case links.
+- **Every case now has an article.** All 16 titles in `data.json` appear in at least one article's `cases` array.
+- **`MAX_ITEMS` raised from 12 to 60** in `articles.js`, because nineteen approved articles would otherwise have been truncated at twelve. No other change to the reader or to the reviewer gate.
+- **Attribution** gained an `Article images (v83)` table listing the six new figures and their licences.
+- `sw.js` cache bumped to `radieye-v83`.
+
 ## v82 (First real articles)
 
 Base: v81. Everything v81, v80 and v79 fixed is kept.

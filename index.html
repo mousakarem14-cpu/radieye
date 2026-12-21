@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>RadiEye v82 — Anatomy &amp; Medical Imaging</title>
+<title>RadiEye v83 — Anatomy &amp; Medical Imaging</title>
 <meta name="description" content="Interactive anatomy and medical imaging reference: a 3D body, X-ray, CT, MRI and ultrasound views, and patient positioning. For teaching, not for diagnosis.">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
@@ -342,7 +342,7 @@
   #s-list.art-rtl .art-top { flex-direction: row-reverse; }
   #s-list.art-rtl .art-cred { direction: rtl; }
   #s-list.art-rtl .art-cred dt { text-align: right; }
-  /* Articles: pending review, article body, figures and references (v82) */
+  /* Articles: pending review, article body, figures and references (v82, extended v83) */
   .art-pending-badge { display: inline-block; font-size: 11px; letter-spacing: .04em; color: #fbbf24; border: 1px solid rgba(251, 191, 36, .35); background: rgba(251, 191, 36, .08); border-radius: 999px; padding: 2px 9px; margin: 0 0 10px; }
   .art-pending-box { border-left: 3px solid #fbbf24; background: rgba(251, 191, 36, .07); padding: 10px 12px; border-radius: 0 10px 10px 0; font-size: 13px; line-height: 1.65; color: #fde68a; margin: 0 0 18px; }
   .art-open { display: inline-block; margin: 6px 0 4px; padding: 9px 14px; border-radius: 10px; border: 1px solid rgba(94, 234, 212, .45); background: rgba(94, 234, 212, .10); color: var(--acc); font-size: 13px; font-weight: 600; cursor: pointer; }
@@ -1009,7 +1009,7 @@
   document.querySelectorAll("[data-open]").forEach((b) => b.addEventListener("click", () => go(b.dataset.open)));
 
   /* ---------- v80: sharing, contact, and the visible error state ---------- */
-  const APP_VERSION = "v82";
+  const APP_VERSION = "v83";
   const SITE_URL = "https://mousakarem14-cpu.github.io/radieye/";
   const BASE_TITLE = document.title;
   const ORGAN_HASH = /^#\/organ\/([A-Za-z0-9_-]+)$/;

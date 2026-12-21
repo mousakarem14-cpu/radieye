@@ -110,3 +110,19 @@ Every image in the Articles section is CC0, CC BY or public domain, credited und
 | Lobar pneumonia | X-ray of lobar pneumonia.jpg | Mikael Häggström, M.D. | CC0 1.0 |
 
 The small bowel obstruction article has no figure: no radiograph of that finding on Wikimedia Commons carries a CC0, CC BY or public-domain licence. Its case image in the Cases section is credited separately in `data.json`.
+
+## Article images (v83)
+
+The second batch of articles adds six figures. Each is CC0, CC BY or public domain, and each is credited under the figure in the article with a licence link.
+
+| Article | File | Author | Licence |
+| --- | --- | --- | --- |
+| Acute cholecystitis | Ultrasonography of cholecystitis.jpg | Mikael Häggström, M.D. | CC0 1.0 |
+| Scaphoid waist fracture | X-ray of scaphoid fracture.png | Gilo1969 | CC BY 3.0 |
+| Acute ischaemic stroke | Cerebral regions by ASPECTS.png | Shazia Mirza and Sankalp Gokhale | CC BY 4.0 |
+| Anterior shoulder dislocation | Shoulder dislocation with Bankart and Hill-Sachs lesion, before and after reduction.jpg | Mikael Häggström, M.D. | CC0 1.0 |
+| Colles fracture | Poignet Gauche suite a fracture type Pouteau Colles.jpg | Sylvain Letuffe | CC0 1.0 |
+| Hounsfield units and windowing | CT measurement of kidney stone in soft tissue and bone window.jpg | Mikael Häggström, M.D. | CC0 1.0 |
+| Lines and tubes on the chest radiograph | Human chest x-ray, adult male, with central venous catheter.jpg | Wikimedia Commons contributor | Public domain |
+
+Four of the eleven new articles have no figure: tibial plateau fracture, acute pancreatitis, urolithiasis and contrast phases. For each of those, the usable images on Wikimedia Commons were CC BY-SA or worse, so the article points to the app's own case image instead, which is credited separately in `data.json`.

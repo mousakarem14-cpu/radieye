@@ -1,6 +1,16 @@
-# RadiEye v82: Anatomy & Medical Imaging
+# RadiEye v83: Anatomy & Medical Imaging
 
 Educational anatomy and radiology website. Not for diagnosis.
+
+## What changed in v83
+
+Built on v82; nothing in v82 or earlier is removed. This release adds the second batch of articles, so that every case in the app now has an article to link to, and adds three articles on technique and physics.
+
+- **Eleven new articles, nineteen in total.** Eight of them cover the cases that had no article yet: acute cholecystitis, scaphoid waist fracture, tibial plateau fracture and lipohaemarthrosis, acute ischaemic stroke, acute pancreatitis, urolithiasis, anterior shoulder dislocation and the Colles fracture. Three are cross-cutting: Hounsfield units and windowing, lines and tubes on the chest radiograph, and contrast phases on CT. Each is 640 to 860 words, with an English summary, an Arabic summary, a reading time, a topic tag, a reference list with working URLs, and in-app links to the organs and cases it names.
+- **Every case can link to an article.** All sixteen cases in `data.json` now appear as a case link in at least one article.
+- **List cap raised.** `articles.js` had `MAX_ITEMS = 12`; it is now 60, because the approved list is nineteen items. The reviewer guards, the licence allow-list and the pending-review notice are unchanged.
+- **Sources.** StatPearls chapters are cited for facts only and never copied (their licence is CC BY-NC-ND). Every article also carries at least one CC BY open-access source. Figures are CC0, CC BY or public domain; where only a CC BY-SA image existed, the article has no figure and points to the app's own case image instead (tibial plateau, pancreatitis, urolithiasis, contrast phases).
+- `sw.js` cache is `radieye-v83`.
 
 ## What changed in v82
 
