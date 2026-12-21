@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>RadiEye — Local DICOM Viewer</title>
+  <style>
+    :root { --bg:#070c0f; --panel:#0f171d; --line:rgba(255,255,255,.12); --txt:#e8f2f5; --mut:#8fa5b0; --acc:#5eead4; --warn:#f5b971; --bad:#f87171; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--txt); min-height:100vh; display:flex; flex-direction:column; }
+    header { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 14px; border-bottom:1px solid var(--line); background:var(--panel); flex-wrap:wrap; }
+    .brand { display:flex; align-items:center; gap:10px; }
+    .brand a, .btn { border:1px solid var(--line); background:rgba(255,255,255,.04); color:var(--txt); padding:6px 12px; border-radius:999px; font-size:12px; text-decoration:none; cursor:pointer; }
+    .btn.acc { border-color:rgba(94,234,212,.5); color:var(--acc); background:rgba(94,234,212,.1); }
+    .btn[aria-pressed="true"] { border-color:var(--acc); background:rgba(94,234,212,.2); color:#fff; }
+    .warnbar { background:rgba(245,185,113,.1); color:var(--warn); font-size:11px; padding:6px 14px; border-bottom:1px solid rgba(245,185,113,.25); }
+    main { flex:1; display:grid; grid-template-columns:1fr 290px; min-height:0; }
+    @media (max-width:860px) { main { grid-template-columns:1fr; } aside { border-left:none !important; border-top:1px solid var(--line); } }
+    .stage { position:relative; display:flex; align-items:center; justify-content:center; padding:12px; min-height:58vh; background:#000; overflow:hidden; }
+    canvas { max-width:100%; max-height:76vh; image-rendering:pixelated; cursor:crosshair; }
+    .drop { position:absolute; inset:16px; border:2px dashed rgba(94,234,212,.35); border-radius:16px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:24px; color:var(--mut); gap:10px; }
+    .drop.drag { border-color:var(--acc); background:rgba(94,234,212,.06); color:var(--txt); }
+    .hud { position:absolute; left:14px; top:14px; font-size:11px; line-height:1.45; color:#cfe3ea; text-shadow:0 1px 3px #000; pointer-events:none; }
+    .hud-r { position:absolute; right:14px; top:14px; font-size:11px; line-height:1.45; color:var(--acc); text-shadow:0 1px 3px #000; text-align:right; pointer-events:none; }
+    aside { background:var(--panel); border-left:1px solid var(--line); padding:12px 14px; overflow-y:auto; display:flex; flex-direction:column; gap:12px; }
+    .card { border:1px solid var(--line); border-radius:12px; padding:10px; background:rgba(255,255,255,.02); }
+    .card h3 { margin:0 0 8px; font-size:12px; letter-spacing:.04em; text-transform:uppercase; color:var(--mut); }
+    .row { display:flex; justify-content:space-between; font-size:12px; margin-bottom:3px; gap:8px; }
+    input[type="range"] { width:100%; }
+    .presets { display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; }
+    .presets button { font-size:11px; padding:4px 8px; }
+    .kv { display:grid; grid-template-columns:auto 1fr; gap:4px 8px; font-size:11px; }
+    .kv span:nth-child(odd) { color:var(--mut); }
+    .hide { display:none !important; }
+    .err { color:var(--bad); font-size:12px; margin-top:6px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <a href="./index.html">← RadiEye</a>
+      <strong style="font-size:14px">Local DICOM Viewer</strong>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+      <label class="btn acc" for="dcm-file">Open .dcm files</label>
+      <input id="dcm-file" type="file" multiple accept=".dcm,application/dicom" class="hide">
+      <button class="btn" id="btn-anon" type="button" aria-pressed="true">Anonymized: ON</button>
+      <button class="btn" id="btn-measure" type="button" aria-pressed="false">Measure</button>
+      <button class="btn" id="btn-roi" type="button" aria-pressed="false">ROI</button>
+      <button class="btn" id="btn-rl" type="button" aria-pressed="false">R/L</button>
+      <button class="btn" id="btn-note" type="button" aria-pressed="false">Note</button>
+      <button class="btn" id="btn-invert" type="button" aria-pressed="false">Invert</button>
+      <button class="btn" id="btn-reset" type="button">Reset</button>
+    </div>
+  </header>
+  <div class="warnbar">
+    100% local in your browser — files are never uploaded or saved. Supports uncompressed DICOM Part 10 (Explicit/Implicit VR Little Endian). Educational use only; not for clinical diagnosis.
+  </div>
+  <main>
+    <section class="stage" id="stage">
+      <div class="drop" id="drop">
+        <strong style="color:var(--txt);font-size:15px">Drop one or more <code>.dcm</code> files here</strong>
+        <span style="font-size:12px">Multi-file series are sorted automatically by Instance Number / Slice Location.</span>
+        <span id="err" class="err"></span>
+      </div>
+      <canvas id="cv" class="hide"></canvas>
+      <div class="hud" id="hud-l"></div>
+      <div class="hud-r" id="hud-r"></div>
+    </section>
+    <aside>
+      <div class="card">
+        <h3>Slice &amp; Cine</h3>
+        <div class="row"><span>Slice</span><span id="sl-lbl">0 / 0</span></div>
+        <input id="sl-range" type="range" min="0" max="0" value="0" disabled>
+        <div class="presets">
+          <button class="btn" id="btn-cine" type="button" aria-pressed="false" disabled>Play Cine</button>
+          <span class="row" style="margin:0;align-items:center;gap:6px"><small style="color:var(--mut)">FPS</small><input id="cine-fps" type="range" min="1" max="15" value="6" style="width:72px"></span>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Window / Level (WW / WL)</h3>
+        <div class="row"><span>Window Width (WW)</span><span id="ww-v">—</span></div>
+        <input id="ww-r" type="range" min="1" max="4000" value="400" disabled>
+        <div class="row" style="margin-top:6px"><span>Window Level (WL)</span><span id="wl-v">—</span></div>
+        <input id="wl-r" type="range" min="-1200" max="2000" value="40" disabled>
+        <div class="presets">
+          <button class="btn" type="button" data-pww="400" data-pwl="40">Soft tissue</button>
+          <button class="btn" type="button" data-pww="1500" data-pwl="-600">Lung</button>
+          <button class="btn" type="button" data-pww="2000" data-pwl="400">Bone</button>
+          <button class="btn" type="button" data-pww="80" data-pwl="40">Brain</button>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Measurement</h3>
+        <p id="meas-out" style="margin:0;font-size:12px;color:var(--mut)">Toggle <b>Measure</b> (2 points) or <b>ROI</b> (2 corners for Mean/Min/Max/SD).</p>
+      </div>
+      <div class="card">
+        <h3>Study metadata</h3>
+        <div class="kv" id="meta-kv"><span>Status</span><span>No file loaded</span></div>
+      </div>
+    </aside>
+  </main>
+
+  <script>
+    (function () {
+      const LONG_VRS = new Set(["OB", "OD", "OF", "OL", "OV", "OW", "SQ", "UC", "UN", "UR", "UT"]);
+      const COMPRESSED_TS = {
+        "1.2.840.10008.1.2.4.50": "JPEG Baseline",
+        "1.2.840.10008.1.2.4.57": "JPEG Lossless",
+        "1.2.840.10008.1.2.4.70": "JPEG Lossless SV1",
+        "1.2.840.10008.1.2.4.90": "JPEG 2000 Lossless",
+        "1.2.840.10008.1.2.4.91": "JPEG 2000",
+        "1.2.840.10008.1.2.5": "RLE Lossless"
+      };
+      const TAG_IMPLICIT_VR = {
+        "0008,0016":"UI","0008,0018":"UI","0008,0020":"DA","0008,0060":"CS","0008,1030":"LO","0008,103e":"LO",
+        "0010,0010":"PN","0010,0020":"LO","0010,0030":"DA","0010,0040":"CS",
+        "0018,0050":"DS","0020,0013":"IS","0020,1041":"DS",
+        "0028,0002":"US","0028,0004":"CS","0028,0010":"US","0028,0011":"US","0028,0030":"DS",
+        "0028,0100":"US","0028,0101":"US","0028,0103":"US","0028,1050":"DS","0028,1051":"DS",
+        "0028,1052":"DS","0028,1053":"DS","7fe0,0010":"OW"
+      };
+      const dec = new TextDecoder("utf-8", { fatal: false });
+      const readStr = (bytes, off, len) => dec.decode(bytes.subarray(off, off + len)).replace(/\0+$/g, "").trim();
+
+      function parseDicom(buffer) {
+        const bytes = new Uint8Array(buffer);
+        const dv = new DataView(buffer);
+        if (bytes.length < 132 || readStr(bytes, 128, 4) !== "DICM") {
+          throw new Error("Not a valid DICOM Part 10 file (missing DICM header).");
+        }
+        let off = 132;
+        const tags = {};
+        let explicit = true;
+        let tsUid = "1.2.840.10008.1.2.1";
+        let pixelOff = -1, pixelLen = 0;
+
+        while (off + 8 <= bytes.length) {
+          const group = dv.getUint16(off, true);
+          const elem = dv.getUint16(off + 2, true);
+          const key = group.toString(16).padStart(4, "0") + "," + elem.toString(16).padStart(4, "0");
+          off += 4;
+          const useExplicit = (group === 0x0002) ? true : explicit;
+          let vr = "", len = 0;
+          if (useExplicit) {
+            vr = String.fromCharCode(bytes[off], bytes[off + 1]);
+            off += 2;
+            if (LONG_VRS.has(vr)) {
+              off += 2; // reserved
+              len = dv.getUint32(off, true);
+              off += 4;
+            } else {
+              len = dv.getUint16(off, true);
+              off += 2;
+            }
+          } else {
+            vr = TAG_IMPLICIT_VR[key] || "UN";
+            len = dv.getUint32(off, true);
+            off += 4;
+          }
+          if (len === 0xffffffff) {
+            if (key === "7fe0,0010") {
+              throw new Error("Encapsulated/compressed pixel data is not supported without a codec (Transfer Syntax: " + (COMPRESSED_TS[tsUid] || tsUid) + ").");
+            }
+            // Skip undefined-length sequence safely until sequence delimitation item (fffe,e0dd)
+            while (off + 8 <= bytes.length) {
+              const sg = dv.getUint16(off, true), se = dv.getUint16(off + 2, true);
+              if (sg === 0xfffe && se === 0xe0dd) { off += 8; break; }
+              off += 2;
+            }
+            continue;
+          }
+          if (off + len > bytes.length) break;
+          if (key === "7fe0,0010") { pixelOff = off; pixelLen = len; break; }
+          if (vr === "US" && len >= 2) tags[key] = dv.getUint16(off, true);
+          else if (vr === "SS" && len >= 2) tags[key] = dv.getInt16(off, true);
+          else if (TAG_IMPLICIT_VR[key] || group === 0x0002) tags[key] = readStr(bytes, off, len);
+          if (key === "0002,0010") {
+            tsUid = tags[key];
+            if (tsUid === "1.2.840.10008.1.2") explicit = false;
+            else if (tsUid === "1.2.840.10008.1.2.2") throw new Error("Explicit VR Big Endian is not supported.");
+            else if (COMPRESSED_TS[tsUid]) throw new Error("Compressed DICOM (" + COMPRESSED_TS[tsUid] + ") is not supported by the local zero-dependency parser.");
+          }
+          off += len;
+        }
+        if (pixelOff < 0) throw new Error("PixelData tag (7FE0,0010) not found.");
+        const rows = Number(tags["0028,0010"] || 0);
+        const cols = Number(tags["0028,0011"] || 0);
+        const bits = Number(tags["0028,0100"] || 16);
+        const signed = Number(tags["0028,0103"] || 0) === 1;
+        const slope = parseFloat(tags["0028,1053"] || "1") || 1;
+        const intercept = parseFloat(tags["0028,1052"] || "0") || 0;
+        const wcRaw = String(tags["0028,1050"] || "").split("\\")[0];
+        const wwRaw = String(tags["0028,1051"] || "").split("\\")[0];
+        const spRaw = String(tags["0028,0030"] || "").split("\\");
+        const count = rows * cols;
+        if (!rows || !cols) throw new Error("Invalid Rows/Columns in DICOM header.");
+
+        const vals = new Float32Array(count);
+        let mn = Infinity, mx = -Infinity;
+        for (let i = 0; i < count; i++) {
+          let raw = 0;
+          if (bits === 16) raw = signed ? dv.getInt16(pixelOff + i * 2, true) : dv.getUint16(pixelOff + i * 2, true);
+          else if (bits === 8) raw = signed ? dv.getInt8(pixelOff + i) : dv.getUint8(pixelOff + i);
+          else throw new Error("Unsupported BitsAllocated: " + bits);
+          const v = raw * slope + intercept;
+          vals[i] = v;
+          if (v < mn) mn = v;
+          if (v > mx) mx = v;
+        }
+        const autoWL = (mn + mx) / 2;
+        const autoWW = Math.max(1, mx - mn);
+        return {
+          rows, cols, vals, min: mn, max: mx,
+          wl: wcRaw !== "" && !isNaN(+wcRaw) ? +wcRaw : autoWL,
+          ww: wwRaw !== "" && !isNaN(+wwRaw) ? Math.max(1, +wwRaw) : autoWW,
+          spacingY: spRaw[0] && !isNaN(+spRaw[0]) ? +spRaw[0] : null,
+          spacingX: spRaw[1] && !isNaN(+spRaw[1]) ? +spRaw[1] : null,
+          instance: parseInt(tags["0020,0013"] || "0", 10) || 0,
+          sliceLoc: parseFloat(tags["0020,1041"] || "0") || 0,
+          invertPhotometric: tags["0028,0004"] === "MONOCHROME1",
+          meta: {
+            modality: tags["0008,0060"] || "—",
+            study: tags["0008,1030"] || "—",
+            series: tags["0008,103e"] || "—",
+            date: tags["0008,0020"] || "—",
+            thickness: tags["0018,0050"] || "—",
+            patientName: tags["0010,0010"] || "—",
+            patientId: tags["0010,0020"] || "—"
+          }
+        };
+      }
+
+      const $ = (id) => document.getElementById(id);
+      const cv = $("cv"), ctx = cv.getContext("2d");
+      let slices = [], idx = 0, anon = true, invert = false, measureOn = false, roiOn = false, showRL = false, noteOn = false, notes = [], pts = [], cineTimer = null;
+      let curWW = 400, curWL = 40;
+
+      function renderMeta(s) {
+        const rows = [
+          ["Modality", s.meta.modality],
+          ["Size", `${s.cols} × ${s.rows}`],
+          ["Slice thickness", s.meta.thickness === "—" ? "—" : `${s.meta.thickness} mm`],
+          ["Pixel spacing", s.spacingX ? `${s.spacingX.toFixed(2)} × ${s.spacingY.toFixed(2)} mm` : "—"],
+          ["Study", s.meta.study],
+          ["Series", s.meta.series],
+          ["Date", s.meta.date],
+          ["Patient", anon ? "Anonymized" : s.meta.patientName],
+          ["Patient ID", anon ? "Hidden" : s.meta.patientId]
+        ];
+        const escHtml = (x) => String(x == null ? "" : x).replace(/[<>&"']/g, (c) => ({ "<":"&lt;", ">":"&gt;", "&":"&amp;", '"':"&quot;", "'":"&#39;" }[c]));
+      $("meta-kv").innerHTML = rows.map(([k, v]) => `<span>${escHtml(k)}</span><span>${escHtml(v)}</span>`).join("");
+      }
+
+      function draw() {
+        const s = slices[idx];
+        if (!s) return;
+        if (cv.width !== s.cols || cv.height !== s.rows) { cv.width = s.cols; cv.height = s.rows; }
+        const img = ctx.createImageData(s.cols, s.rows);
+        const low = curWL - curWW / 2;
+        const scale = 255 / Math.max(1, curWW);
+        const inv = invert !== s.invertPhotometric;
+        const d = img.data, v = s.vals;
+        for (let i = 0; i < v.length; i++) {
+          let g = (v[i] - low) * scale;
+          if (g < 0) g = 0; else if (g > 255) g = 255;
+          if (inv) g = 255 - g;
+          const p = i * 4;
+          d[p] = g; d[p + 1] = g; d[p + 2] = g; d[p + 3] = 255;
+        }
+        ctx.putImageData(img, 0, 0);
+
+        // Draw measurement overlay
+        if (pts.length) {
+          ctx.strokeStyle = "#5eead4"; ctx.fillStyle = "#5eead4"; ctx.lineWidth = Math.max(1.5, s.cols / 300);
+          pts.forEach((p) => { ctx.beginPath(); ctx.arc(p.x, p.y, Math.max(3, s.cols / 140), 0, Math.PI * 2); ctx.fill(); });
+          if (pts.length === 2) {
+            if (roiOn) {
+              const x0 = Math.max(0, Math.floor(Math.min(pts[0].x, pts[1].x)));
+              const x1 = Math.min(s.cols - 1, Math.floor(Math.max(pts[0].x, pts[1].x)));
+              const y0 = Math.max(0, Math.floor(Math.min(pts[0].y, pts[1].y)));
+              const y1 = Math.min(s.rows - 1, Math.floor(Math.max(pts[0].y, pts[1].y)));
+              ctx.fillStyle = "rgba(94,234,212,.14)";
+              ctx.fillRect(x0, y0, Math.max(1, x1 - x0), Math.max(1, y1 - y0));
+              ctx.strokeRect(x0, y0, Math.max(1, x1 - x0), Math.max(1, y1 - y0));
+              let n = 0, sum = 0, mn = Infinity, mx = -Infinity;
+              for (let yy = y0; yy <= y1; yy++) {
+                for (let xx = x0; xx <= x1; xx++) {
+                  const val = s.vals[yy * s.cols + xx];
+                  sum += val; if (val < mn) mn = val; if (val > mx) mx = val; n++;
+                }
+              }
+              const mean = n ? sum / n : 0;
+              let varSum = 0;
+              for (let yy = y0; yy <= y1; yy++) {
+                for (let xx = x0; xx <= x1; xx++) {
+                  const diff = s.vals[yy * s.cols + xx] - mean;
+                  varSum += diff * diff;
+                }
+              }
+              const sd = n ? Math.sqrt(varSum / n) : 0;
+              const unit = s.meta.modality === "CT" ? "HU" : "val";
+              const area = (s.spacingX && s.spacingY) ? `${(n * s.spacingX * s.spacingY).toFixed(1)} mm²` : `${n} px`;
+              $("meas-out").innerHTML = `<b>ROI (${area}):</b> Mean ${mean.toFixed(1)} ${unit} · SD ${sd.toFixed(1)}<br>Min ${mn.toFixed(0)} · Max ${mx.toFixed(0)} ${unit}`;
+            } else {
+              ctx.beginPath(); ctx.moveTo(pts[0].x, pts[0].y); ctx.lineTo(pts[1].x, pts[1].y); ctx.stroke();
+              const dx = pts[1].x - pts[0].x, dy = pts[1].y - pts[0].y;
+              const pxDist = Math.hypot(dx, dy);
+              if (s.spacingX && s.spacingY) {
+                const mm = Math.hypot(dx * s.spacingX, dy * s.spacingY);
+                $("meas-out").textContent = `Distance: ${mm.toFixed(1)} mm (${pxDist.toFixed(1)} px)`;
+              } else {
+                $("meas-out").textContent = `Distance: ${pxDist.toFixed(1)} px (no PixelSpacing tag)`;
+              }
+            }
+          }
+        }
+        if (showRL) {
+          ctx.fillStyle = "#f5b971";
+          ctx.font = `bold ${Math.max(14, Math.round(s.rows / 22))}px system-ui, sans-serif`;
+          ctx.fillText("R", 10, Math.round(s.rows / 2));
+          ctx.fillText("L", s.cols - Math.max(18, Math.round(s.rows / 22)), Math.round(s.rows / 2));
+        }
+        notes.filter((n) => n.slice === idx).forEach((n) => {
+          ctx.fillStyle = "#f5b971";
+          ctx.beginPath(); ctx.arc(n.x, n.y, Math.max(3, s.cols / 160), 0, Math.PI * 2); ctx.fill();
+          ctx.font = `bold ${Math.max(11, Math.round(s.rows / 36))}px system-ui, sans-serif`;
+          ctx.fillText(n.text, n.x + 6, n.y + 4);
+        });
+        $("hud-l").innerHTML = `${String(s.meta.modality || "").replace(/[<>&"']/g, (c) => ({ "<":"&lt;", ">":"&gt;", "&":"&amp;", '"':"&quot;", "'":"&#39;" }[c]))} · Slice ${idx + 1}/${slices.length}<br>WW: ${Math.round(curWW)} · WL: ${Math.round(curWL)}`;
+        $("sl-lbl").textContent = `${idx + 1} / ${slices.length}`;
+        $("ww-v").textContent = Math.round(curWW);
+        $("wl-v").textContent = Math.round(curWL);
+        renderMeta(s);
+      }
+
+      function showSlice(i) {
+        if (!slices.length) return;
+        idx = Math.max(0, Math.min(slices.length - 1, i));
+        $("sl-range").value = String(idx);
+        draw();
+      }
+
+      async function loadFiles(fileList) {
+        $("err").textContent = "";
+        const loaded = [];
+        for (const f of Array.from(fileList)) {
+          if (f.size > 128 * 1024 * 1024) { $("err").textContent = `Skipped ${f.name} (>128 MB).`; continue; }
+          try {
+            loaded.push(parseDicom(await f.arrayBuffer()));
+          } catch (e) {
+            $("err").textContent = `${f.name}: ${e.message}`;
+          }
+        }
+        if (!loaded.length) return;
+        loaded.sort((a, b) => (a.instance - b.instance) || (a.sliceLoc - b.sliceLoc));
+        slices = loaded; idx = 0; pts = [];
+        curWW = slices[0].ww; curWL = slices[0].wl;
+        $("drop").classList.add("hide");
+        cv.classList.remove("hide");
+        $("sl-range").max = String(slices.length - 1);
+        $("sl-range").disabled = slices.length <= 1;
+        $("btn-cine").disabled = slices.length <= 1;
+        $("ww-r").disabled = false; $("wl-r").disabled = false;
+        $("ww-r").value = String(Math.round(curWW));
+        $("wl-r").value = String(Math.round(curWL));
+        showSlice(0);
+      }
+
+      $("dcm-file").addEventListener("change", (e) => loadFiles(e.target.files));
+      const drop = $("drop"), stage = $("stage");
+      ["dragenter", "dragover"].forEach((ev) => stage.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.add("drag"); }));
+      ["dragleave", "drop"].forEach((ev) => stage.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.remove("drag"); }));
+      stage.addEventListener("drop", (e) => { if (e.dataTransfer && e.dataTransfer.files) loadFiles(e.dataTransfer.files); });
+
+      $("sl-range").addEventListener("input", (e) => showSlice(+e.target.value));
+      $("ww-r").addEventListener("input", (e) => { curWW = +e.target.value; draw(); });
+      $("wl-r").addEventListener("input", (e) => { curWL = +e.target.value; draw(); });
+      document.querySelectorAll("[data-pww]").forEach((b) => b.addEventListener("click", () => {
+        if (!slices.length) return;
+        curWW = +b.dataset.pww; curWL = +b.dataset.pwl;
+        $("ww-r").value = String(curWW); $("wl-r").value = String(curWL);
+        draw();
+      }));
+      $("btn-anon").addEventListener("click", (e) => {
+        anon = !anon;
+        e.currentTarget.setAttribute("aria-pressed", String(anon));
+        e.currentTarget.textContent = anon ? "Anonymized: ON" : "Anonymized: OFF";
+        draw();
+      });
+      $("btn-invert").addEventListener("click", (e) => {
+        invert = !invert;
+        e.currentTarget.setAttribute("aria-pressed", String(invert));
+        draw();
+      });
+      $("btn-measure").addEventListener("click", (e) => {
+        measureOn = !measureOn; if (measureOn) roiOn = false; pts = [];
+        e.currentTarget.setAttribute("aria-pressed", String(measureOn));
+        $("btn-roi").setAttribute("aria-pressed", String(roiOn));
+        $("meas-out").textContent = measureOn ? "Click two points on the image." : "Measurement cleared.";
+        draw();
+      });
+      $("btn-roi").addEventListener("click", (e) => {
+        roiOn = !roiOn; if (roiOn) measureOn = false; pts = [];
+        e.currentTarget.setAttribute("aria-pressed", String(roiOn));
+        $("btn-measure").setAttribute("aria-pressed", String(measureOn));
+        $("meas-out").textContent = roiOn ? "Click two opposite corners to draw a rectangular ROI." : "ROI cleared.";
+        draw();
+      });
+      $("btn-reset").addEventListener("click", () => {
+        if (!slices.length) return;
+        curWW = slices[idx].ww; curWL = slices[idx].wl; invert = false; pts = []; notes = [];
+        $("btn-invert").setAttribute("aria-pressed", "false");
+        $("ww-r").value = String(Math.round(curWW)); $("wl-r").value = String(Math.round(curWL));
+        draw();
+      });
+      $("btn-cine").addEventListener("click", (e) => {
+        if (cineTimer) { clearInterval(cineTimer); cineTimer = null; e.currentTarget.textContent = "Play Cine"; e.currentTarget.setAttribute("aria-pressed", "false"); return; }
+        const fps = Math.max(1, +$("cine-fps").value || 6);
+        e.currentTarget.textContent = "Pause Cine"; e.currentTarget.setAttribute("aria-pressed", "true");
+        cineTimer = setInterval(() => showSlice((idx + 1) % slices.length), Math.round(1000 / fps));
+      });
+      cv.addEventListener("mousemove", (e) => {
+        const s = slices[idx]; if (!s) return;
+        const r = cv.getBoundingClientRect();
+        const x = Math.floor(((e.clientX - r.left) / r.width) * s.cols);
+        const y = Math.floor(((e.clientY - r.top) / r.height) * s.rows);
+        if (x < 0 || y < 0 || x >= s.cols || y >= s.rows) return;
+        const val = s.vals[y * s.cols + x];
+        $("hud-r").textContent = `(${x}, ${y}) · ${s.meta.modality === "CT" ? "HU" : "Val"}: ${val.toFixed(0)}`;
+      });
+      $("btn-rl").addEventListener("click", (e) => {
+        showRL = !showRL;
+        e.currentTarget.setAttribute("aria-pressed", String(showRL));
+        draw();
+      });
+      $("btn-note").addEventListener("click", (e) => {
+        noteOn = !noteOn;
+        if (noteOn) { measureOn = false; roiOn = false; $("btn-measure").setAttribute("aria-pressed", "false"); $("btn-roi").setAttribute("aria-pressed", "false"); }
+        e.currentTarget.setAttribute("aria-pressed", String(noteOn));
+        $("meas-out").textContent = noteOn ? "Click on the image to place a local teaching note (not saved)." : "Note mode off.";
+      });
+      cv.addEventListener("click", (e) => {
+        if (!slices[idx]) return;
+        const s = slices[idx], r = cv.getBoundingClientRect();
+        const x = ((e.clientX - r.left) / r.width) * s.cols;
+        const y = ((e.clientY - r.top) / r.height) * s.rows;
+        if (noteOn) {
+          const text = (prompt("Short teaching label (local memory only):") || "").trim().slice(0, 40);
+          if (text) { notes.push({ slice: idx, x, y, text }); draw(); }
+          return;
+        }
+        if (!measureOn && !roiOn) return;
+        if (pts.length >= 2) pts = [];
+        pts.push({ x, y });
+        draw();
+      });
+    })();
+  </script>
+</body>
+</html>
