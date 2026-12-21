@@ -1,5 +1,5 @@
 // RadiEye service worker. Bump CACHE whenever index.html, vendor files or models change.
-const CACHE = "radieye-v83";
+const CACHE = "radieye-v84";
 const IMG_CACHE = "radieye-img-v1";   // pictures from Wikimedia Commons that the user has already opened
 const IMG_MAX = 60;
 const CORE = [
@@ -37,6 +37,34 @@ self.addEventListener("activate", (e) => {
   );
 });
 
+// Files that change with every release. Everything else this app ships (models, vendor
+// libraries, icons) is versionless, so it stays cache first.
+const APP_FILES = ["", "index.html", "dicom-viewer.html", "articles.js", "content/feed.json", "manifest.webmanifest", "sw.js"];
+
+function appPath(url) {
+  const scope = new URL(self.registration.scope);
+  if (url.origin !== scope.origin) return null;
+  if (url.pathname.indexOf(scope.pathname) === 0) return url.pathname.slice(scope.pathname.length);
+  return url.pathname.replace(/^\//, "");
+}
+
+function isAppFile(url) {
+  const rel = appPath(url);
+  return rel !== null && APP_FILES.indexOf(rel) !== -1;
+}
+
+// Network first, cache second, and a cached index.html as the last resort for a
+// navigation so an offline reload still opens the app shell.
+function networkFirst(req) {
+  return fetch(req, { cache: "no-store" })
+    .then((res) => remember(req, res))
+    .catch(() => caches.match(req).then((hit) => {
+      if (hit) return hit;
+      if (req.mode === "navigate") return caches.match("./index.html").then((shell) => shell || Response.error());
+      return Response.error();
+    }));
+}
+
 function remember(req, res) {
   if (res && res.ok) {
     const copy = res.clone();
@@ -73,14 +101,13 @@ self.addEventListener("fetch", (e) => {
     return;
   }
 
+  // The app's own files (its HTML, its scripts, its JSON) are network first, with the
+  // cache as the offline fallback. A returning visitor therefore gets the build that is
+  // deployed right now on the first load, instead of the one the previous service worker
+  // cached, and still gets a working page when there is no network.
   const isNav = req.mode === "navigate" || (req.headers.get("accept") || "").includes("text/html");
-  if (isNav) {
-    e.respondWith(fetch(req).then((res) => remember(req, res)).catch(() => caches.match(req)));
-    return;
-  }
-  // Live feed JSON: network first so newly approved cases/lessons appear immediately.
-  if (url.pathname.includes("/content/") || url.pathname.endsWith("/feed.json")) {
-    e.respondWith(fetch(req, { cache: "no-store" }).then((res) => remember(req, res)).catch(() => caches.match(req)));
+  if (isNav || isAppFile(url)) {
+    e.respondWith(networkFirst(req));
     return;
   }
   // Models and vendor files: cache first, fill the cache on the first visit.

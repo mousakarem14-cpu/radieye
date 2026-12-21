@@ -13,7 +13,8 @@ import { readFileSync } from "node:fs";
 
 const FEED_PATH = process.env.FEED_PATH || "content/feed.json";
 const STATUSES = ["pending", "approved", "rejected"];
-const LICENCES = [/^cc by( \d(\.\d)?)?$/i, /^cc0( \d(\.\d)?)?$/i, /^public domain$/i];
+const LICENCES = [/^cc by( \d(\.\d)?)?$/i, /^cc0( \d(\.\d)?)?$/i, /^public domain$/i, /^original$/i];
+const ORIGINAL = /^original$/i;
 const HTTPS = /^https:\/\//i;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -72,7 +73,8 @@ const seen = new Set();
   else if (seen.has(str(a.id))) bad(`${at}: duplicate id ${a.id}`);
   else seen.add(str(a.id));
   if (!str(a.title)) bad(`${at}: title is required`);
-  if (!isHttps(a.url)) bad(`${at}: url must be https`);
+  const isOriginal = ORIGINAL.test(str(a.licence));
+  if (!isHttps(a.url) && !isOriginal) bad(`${at}: url must be https (an original article written for RadiEye may have none)`);
   if (!str(a.source)) bad(`${at}: source is required`);
   if (a.date !== undefined && a.date !== "" && !DATE.test(str(a.date))) bad(`${at}: date must be YYYY-MM-DD or empty`);
   if (a.retrieved !== undefined && a.retrieved !== "" && !DATE.test(str(a.retrieved))) bad(`${at}: retrieved must be YYYY-MM-DD or empty`);
@@ -82,7 +84,10 @@ const seen = new Set();
   if (str(a.licence_url) && !isHttps(a.licence_url)) bad(`${at}: licence_url must be https`);
   if (status === "approved") {
     if (str(a.summary_ar).length < 20) bad(`${at}: an approved article needs a 2-3 sentence Arabic summary in summary_ar`);
-    if (!str(a.journal)) bad(`${at}: an approved article needs a journal or publisher`);
+    if (!str(a.journal) && !isOriginal) bad(`${at}: an approved article needs a journal or publisher`);
+    if (isOriginal && !(Array.isArray(a.body) && a.body.some((b) => b && (str(b.p) || str(b.h) || (Array.isArray(b.list) && b.list.length))))) {
+      bad(`${at}: an original article needs a body of text blocks`);
+    }
     if (a.is_translation !== undefined && typeof a.is_translation !== "boolean") bad(`${at}: is_translation must be true or false`);
   }
 });

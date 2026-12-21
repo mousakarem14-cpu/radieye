@@ -1,5 +1,15 @@
 # RadiEye Changelog
 
+## v84 (Network-first app files, topic filter, two more articles)
+
+Base: v83. Everything v83 and earlier is kept.
+
+- **Service worker: app files are network first.** `sw.js` now treats `index.html`, `dicom-viewer.html`, `articles.js`, `content/feed.json`, `manifest.webmanifest` and `sw.js` as network first, with the cache as the offline fallback, so a returning visitor gets the deployed build on the first load instead of the previously cached one. Navigations already were network first; the scripts and the feed JSON were not, which is how a cached `articles.js` kept the 12-item cap after the v83 deploy. Models, vendor libraries and icons remain cache first, and the Wikimedia image cache is untouched. `networkFirst()` falls back to a cached `./index.html` for a navigation when nothing else is cached. Cache name is `radieye-v84`.
+- **Topic filter on the Articles list.** One chip per topic present plus an `All` chip, same chip style as the Cases filter, `aria-pressed` on each. Filtering hides cards with `.art-off`; it never removes them, so the Arabic summary, the pending badge, the organ and case chips and the article view are unchanged, and the selected topic is kept when an article is opened and closed.
+- **Section title no longer clips at 390.** `.topbar .title b#s-title` wraps instead of using `nowrap` + ellipsis, at 15 px under 440 px.
+- **Two articles added**, twenty-one in total: radiation dose and ALARA (895 words) and ultrasound physics and artefacts (797 words). Each has an English summary, an Arabic summary, a reading time, a topic tag and a reference list; the ultrasound article carries a CC0 figure of gallstones with posterior shadowing, added to `ATTRIBUTION.md`.
+- **`scripts/validate-feed.mjs`** now accepts `licence: "original"` the way the app does (body required, external URL optional), so the validator passes on the shipped feed again. Third-party rules are unchanged.
+
 ## v83 (Second articles batch)
 
 Base: v82. Everything v82 and earlier is kept.

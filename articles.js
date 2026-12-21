@@ -1,4 +1,4 @@
-/* RadiEye v83 — Articles section.
+/* RadiEye v84 — Articles section.
  *
  * Renders ONLY items the owner has approved in feed.json. Every guard below is
  * deliberate: if an item is not approved, has no Arabic summary, carries a
@@ -10,6 +10,12 @@
  * v83 adds the second batch of articles, so the list cap rises from 12 to 60
  * (MAX_ITEMS); the reader, the guards and the pending-review notice are
  * unchanged.
+ *
+ * v84 adds two more articles and a topic filter on the list: one chip per topic
+ * present in the approved items plus an All chip. The filter only hides cards
+ * (it never drops them from the list), so the Arabic summaries, the pending
+ * badges and the article deep links behave exactly as before, and the chosen
+ * topic survives opening an article and coming back.
  *
  * v82 adds full articles written for RadiEye itself: those carry
  * licence "original" (no third-party text is reused), an English summary, an
@@ -58,6 +64,8 @@
       refs: "References",
       refsNote: "Facts are cited from the sources below. No text or figures are reproduced from them. Images are credited under each figure with their licence.",
       written: "Written for RadiEye",
+      all: "All",
+      filterLabel: "Filter articles by topic",
       notFound: "That article is no longer in the approved list."
     },
     ar: {
@@ -85,6 +93,8 @@
       refs: "المراجع",
       refsNote: "الحقائق موثقة من المصادر أدناه، ولا يُنسخ منها نص أو شكل. كل صورة مذكورة تحتها حقوقها وترخيصها.",
       written: "مكتوب لـ RadiEye",
+      all: "الكل",
+      filterLabel: "تصفية المقالات حسب الموضوع",
       notFound: "هذا المقال لم يعد في القائمة المعتمدة."
     }
   };
@@ -94,6 +104,7 @@
   var feedUpdatedAt = "";
   var lang = "en";
   var view = { mode: "list", id: "" };
+  var topicFilter = "All";
   try {
     var saved = localStorage.getItem(LANG_KEY);
     if (saved === "ar" || saved === "en") lang = saved;
@@ -253,6 +264,44 @@
     return out.join("");
   }
 
+  function topicList() {
+    var seen = {}, out = [];
+    items.forEach(function (it) {
+      if (it.topic && !seen[it.topic]) { seen[it.topic] = 1; out.push(it.topic); }
+    });
+    return out;
+  }
+  function getTopicFilter() { return topicFilter; }
+  function setTopicFilter(next) {
+    var t = text(next);
+    topicFilter = (t && (t === "All" || topicList().indexOf(t) !== -1)) ? t : "All";
+    return topicFilter;
+  }
+  function matchesFilter(it) {
+    return topicFilter === "All" || it.topic === topicFilter;
+  }
+
+  function topicLabel(t, l) {
+    if (l !== "ar") return t;
+    for (var i = 0; i < items.length; i++) {
+      if (items[i].topic === t && items[i].topic_ar) return items[i].topic_ar;
+    }
+    return t;
+  }
+
+  function filterHtml(L, l) {
+    var ts = topicList();
+    if (ts.length < 2) return "";
+    var chip = function (value, label, on) {
+      return '<button class="chip' + (on ? " on" : "") + '" type="button" data-art-filter-topic="' + esc(value) +
+        '" aria-pressed="' + (on ? "true" : "false") + '">' + esc(label) + "</button>";
+    };
+    return '<div class="chips art-filter" role="group" aria-label="' + esc(L.filterLabel) + '">' +
+      chip("All", L.all, topicFilter === "All") +
+      ts.map(function (t) { return chip(t, topicLabel(t, l), topicFilter === t); }).join("") +
+      "</div>";
+  }
+
   function listCard(it, idx, L) {
     var meta = [];
     if (it.topic) meta.push(esc(it.topic));
@@ -264,7 +313,7 @@
     var link = it.is_original
       ? '<button class="art-open" type="button" data-art-open="' + esc(it.id) + '">' + esc(L.read) + " →</button>"
       : '<a class="art-link" href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer">' + esc(L.read) + " ↗</a>";
-    return '<article class="art-card rise" style="--i:' + Math.min(idx + 1, 10) + '">' +
+    return '<article class="art-card rise' + (matchesFilter(it) ? "" : " art-off") + '" data-art-topic="' + esc(it.topic) + '" style="--i:' + Math.min(idx + 1, 10) + '">' +
       '<div class="art-top"><span class="art-journal">' + (meta.length ? meta.join(" · ") : esc(it.source)) + "</span>" +
       '<time class="art-date" datetime="' + esc(it.date) + '">' + esc(it.date || L.noDate) + "</time></div>" +
       '<h3 class="art-title">' + esc(it.title) + "</h3>" +
@@ -273,9 +322,10 @@
       "</article>";
   }
 
-  function renderList(list, L) {
+  function renderList(list, L, l) {
     var out = ['<div class="art-head"><p class="art-intro">' + esc(L.intro) + "</p>" +
       '<button class="chip" id="art-lang" type="button" aria-label="' + esc(L.toggleLabel) + '">' + esc(L.toggle) + "</button></div>"];
+    out.push(filterHtml(L, l));
     list.forEach(function (it, idx) { out.push(listCard(it, idx, L)); });
     return out.join("");
   }
@@ -322,12 +372,25 @@
       var it = find(view.id);
       return renderArticle(it, L);
     }
-    return renderList(list, L);
+    return renderList(list, L, l);
   }
 
   function wire(root, onChange) {
     if (!root) return;
     var go = typeof onChange === "function" ? onChange : function () {};
+    root.querySelectorAll("[data-art-filter-topic]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        setTopicFilter(b.dataset.artFilterTopic);
+        root.querySelectorAll("[data-art-filter-topic]").forEach(function (x) {
+          var on = x.dataset.artFilterTopic === topicFilter;
+          x.classList.toggle("on", on);
+          x.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+        root.querySelectorAll("[data-art-topic]").forEach(function (card) {
+          card.classList.toggle("art-off", !(topicFilter === "All" || card.dataset.artTopic === topicFilter));
+        });
+      });
+    });
     root.querySelectorAll("[data-art-open]").forEach(function (b) {
       b.addEventListener("click", function () { open(b.dataset.artOpen); go(); });
     });
@@ -361,6 +424,9 @@
     open: open,
     close: close,
     view: currentView,
+    topics: topicList,
+    topicFilter: getTopicFilter,
+    setTopicFilter: setTopicFilter,
     esc: esc,
     allowedLicence: ALLOWED_LICENCE
   };

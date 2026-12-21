@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>RadiEye v83 — Anatomy &amp; Medical Imaging</title>
+<title>RadiEye v84 — Anatomy &amp; Medical Imaging</title>
 <meta name="description" content="Interactive anatomy and medical imaging reference: a 3D body, X-ray, CT, MRI and ultrasound views, and patient positioning. For teaching, not for diagnosis.">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
@@ -64,6 +64,8 @@
   .topbar { display: flex; align-items: center; gap: 12px; padding: calc(12px + env(safe-area-inset-top, 0px)) 16px 10px; }
   .topbar .title { flex: 1; min-width: 0; }
   .topbar .title b { display: block; font-size: 17px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  /* v84: a long section title wraps instead of clipping at narrow widths (the Articles header read "…2026-12…" at 390). */
+  .topbar .title b#s-title { white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.3; overflow-wrap: break-word; }
   .scroll { flex: 1; min-height: 0; overflow: auto; padding: 0 16px calc(24px + env(safe-area-inset-bottom, 0px)); -webkit-overflow-scrolling: touch; }
   .rise { opacity: 0; transform: translateY(14px); transition: opacity .5s var(--ease), transform .5s var(--ease); transition-delay: calc(var(--i, 0) * 60ms); }
   .layer.active .rise { opacity: 1; transform: none; }
@@ -368,10 +370,14 @@
   .art-refs a { color: #c3d3d9; overflow-wrap: anywhere; }
   .art-ol { font-size: 12.5px; line-height: 1.7; color: var(--mut); }
   .art-small { font-size: 11.5px; line-height: 1.6; color: var(--mut); margin: 10px 0 0; }
+  /* v84: topic filter on the Articles list */
+  .art-filter { margin: 0 0 14px; flex-wrap: wrap; }
+  .art-off { display: none !important; }
   @media (max-width: 440px) {
     .art-title-lg { font-size: 20px; }
     .art-body { font-size: 15px; }
     .art-fig img { max-height: 280px; }
+    .topbar .title b#s-title { font-size: 15px; }
   }
 </style>
 <style id="radieye-fx-v74">
@@ -1009,7 +1015,7 @@
   document.querySelectorAll("[data-open]").forEach((b) => b.addEventListener("click", () => go(b.dataset.open)));
 
   /* ---------- v80: sharing, contact, and the visible error state ---------- */
-  const APP_VERSION = "v83";
+  const APP_VERSION = "v84";
   const SITE_URL = "https://mousakarem14-cpu.github.io/radieye/";
   const BASE_TITLE = document.title;
   const ORGAN_HASH = /^#\/organ\/([A-Za-z0-9_-]+)$/;

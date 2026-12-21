@@ -1,6 +1,16 @@
-# RadiEye v83: Anatomy & Medical Imaging
+# RadiEye v84: Anatomy & Medical Imaging
 
 Educational anatomy and radiology website. Not for diagnosis.
+
+## What changed in v84
+
+Built on v83; nothing in v83 or earlier is removed. This release makes a new build reach returning visitors on the first load, adds a topic filter to the Articles list, fixes the section title at 390 px, and adds two articles.
+
+- **The service worker no longer serves a stale build.** The app's own files (`index.html`, `dicom-viewer.html`, `articles.js`, `content/feed.json`, `manifest.webmanifest`, `sw.js`) are now network first with the cache as the offline fallback, instead of cache first. A returning visitor gets the build that is deployed now on the first load, and still gets a working page with the network off. Models, vendor libraries and icons stay cache first, and the Wikimedia image cache is unchanged. Cache name is `radieye-v84`.
+- **Topic filter.** The Articles list carries one chip per topic present in the approved items plus an `All` chip, using the same chip style as the Cases filter. It hides cards rather than dropping them, so the Arabic summary, the pending badge and the article deep links are untouched, and the chosen topic survives opening an article and coming back.
+- **Section title at 390 px.** The section header title used to clip with an ellipsis (`…2026-12…`); it now wraps, with a slightly smaller size under 440 px. No horizontal overflow.
+- **Two new articles, twenty-one in total.** Dose, ALARA and radiation protection (895 words) and ultrasound physics and artefacts (797 words), each with an English summary, an Arabic summary, references and, for the ultrasound one, a CC0 figure.
+- `scripts/validate-feed.mjs` now accepts `licence: "original"` on the same terms as the app: an original item needs a body and may have no external URL, and only third-party items need an https link and a journal.
 
 ## What changed in v83
 

@@ -126,3 +126,13 @@ The second batch of articles adds six figures. Each is CC0, CC BY or public doma
 | Lines and tubes on the chest radiograph | Human chest x-ray, adult male, with central venous catheter.jpg | Wikimedia Commons contributor | Public domain |
 
 Four of the eleven new articles have no figure: tibial plateau fracture, acute pancreatitis, urolithiasis and contrast phases. For each of those, the usable images on Wikimedia Commons were CC BY-SA or worse, so the article points to the app's own case image instead, which is credited separately in `data.json`.
+
+## Article images (v84)
+
+Two articles were added in v84. One carries a figure, CC0, credited under the figure with its licence link.
+
+| Article | File | Author | Licence |
+| --- | --- | --- | --- |
+| Ultrasound physics at the bedside | Ultrasonography of sludge and gallstones.jpg | Mikael Häggström, M.D. | CC0 1.0 |
+
+The radiation dose and ALARA article has no figure: it is a physics and practice piece, and the images that would fit it on Wikimedia Commons are not under a free licence. It points to the app's own organ pages instead, which are credited separately in `data.json`.

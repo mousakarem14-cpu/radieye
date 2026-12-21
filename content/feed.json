@@ -6,6 +6,226 @@
  "references": [],
  "articles": [
   {
+   "id": "dose-alara-radiation-protection",
+   "status": "approved",
+   "title": "Dose, ALARA and the protection you actually control",
+   "topic": "Physics",
+   "topic_ar": "الفيزياء",
+   "date": "2026-12-21",
+   "reading_minutes": 7,
+   "summary_en": "Every film and every scan carries a dose, and the request in front of you is not always the right one. This article sets out what absorbed and effective dose mean, the approximate dose of common examinations, and the three principles that decide whether an exposure should happen at all.",
+   "summary_ar": "كل صورة وكل فحص يحمل جرعة إشعاعية، والطلب الذي أمامك ليس دائمًا هو الفحص الصحيح. يشرح المقال معنى الجرعة الممتصة والجرعة الفعالة، والجرعات التقريبية للفحوص الشائعة، والمبادئ الثلاثة التي تحدد ما إذا كان التصوير ضروريًا من الأصل.",
+   "licence": "original",
+   "source": "RadiEye",
+   "review": "pending",
+   "organs": [
+    "thyroid",
+    "lungs",
+    "brain",
+    "cervical_spine",
+    "hand_bones"
+   ],
+   "cases": [],
+   "body": [
+    {
+     "p": "A young adult arrives with a headache that has lasted three weeks and no red flags. The CT is quick, the scanner is sitting idle, and nobody in the department will ever see the dose. That is exactly the situation where dose matters most, because the decision feels easy and nobody weighs the cost."
+    },
+    {
+     "p": "Radiation protection is not an argument against imaging. It is a set of habits that keeps a useful test useful: the right examination, done once, at the lowest dose that still answers the question."
+    },
+    {
+     "h": "What a dose actually is"
+    },
+    {
+     "p": "Two numbers do most of the work. The absorbed dose, measured in gray (Gy) or milligray (mGy), is the energy deposited per kilogram of tissue. It says nothing about how damaging that energy is. The effective dose, in sievert (Sv) or millisievert (mSv), weights each exposed tissue by its radiosensitivity and adds the results into a single number, so a chest radiograph and a CT of the abdomen can be compared on one scale."
+    },
+    {
+     "p": "The reference point most people carry around is natural background radiation, roughly 2 to 3 mSv a year in most of Europe and North America. Against that, a PA chest radiograph is in the order of 0.02 mSv, a lumbar spine series about 1 to 2 mSv, a head CT around 2 mSv, and a CT of the abdomen and pelvis around 8 to 10 mSv. Treat those as orders of magnitude rather than fixed values: they move with the scanner, the protocol, the patient's size and the number of phases acquired."
+    },
+    {
+     "h": "The three principles"
+    },
+    {
+     "p": "Justification comes first. Every exposure needs a clinical question that imaging can answer, and the question has to be worth answering now. If the answer will not change what happens to the patient, the examination is not justified, however small its dose."
+    },
+    {
+     "p": "Optimisation is the ALARA principle, as low as reasonably achievable. It covers the protocol you choose, the collimation you set, the number of views you take and the repeats you avoid. The extended versions of the same idea, ALADA for adults and ALADAIP for children, simply add the word appropriate: the lowest dose that still produces an image good enough for the question."
+    },
+    {
+     "p": "Dose limits are the third principle and the one most often misapplied. Occupational and public limits do not apply to a patient's medical exposure, because the exposure is justified individually and a limit could deny a patient a needed examination. For patients the tool is the diagnostic reference level: a local and national benchmark for a standard examination, used to notice when a protocol is drifting above its peers."
+    },
+    {
+     "h": "Time, distance and shielding"
+    },
+    {
+     "p": "For anyone standing near the beam, distance is the most powerful protection available. Dose falls with the square of the distance, so stepping back from 1 m to 2 m cuts it to a quarter. Time comes next: the shorter the screening run, the lower the dose to patient and staff alike. Shielding is the last line, not the first, and a lead apron of about 0.35 mm lead equivalent is the usual standard for staff in a fluoroscopy room."
+    },
+    {
+     "p": "Collimation is the habit that improves the image and reduces the dose at the same time. Tight collimation cuts the volume of tissue irradiated and the amount of scatter that reaches the detector, so contrast improves while dose falls."
+    },
+    {
+     "h": "The patient in front of you"
+    },
+    {
+     "p": "Children are not small adults. Their tissues are dividing faster, and they have decades in which a stochastic effect could appear, so the same examination carries a higher lifetime risk. Pregnancy changes the conversation: ultrasound and MRI, where appropriate, avoid ionising radiation altogether, and an abdominal CT in a pregnant patient is a decision to make with the clinical team rather than by default."
+    },
+    {
+     "p": "Repeated imaging is the other quiet risk. A patient with a chronic problem may collect a dozen CTs over a few years, each justified on its own, and nobody looks at the total. Asking whether the old study answers the new question is one of the cheapest protections available."
+    },
+    {
+     "h": "What you can do at the console"
+    },
+    {
+     "list": [
+      "Read the request and check it against the clinical question, not against the examination name.",
+      "Ask whether the previous film or scan exists and still answers the question.",
+      "Choose the lowest-dose protocol that meets the indication, and say so if the request asks for more.",
+      "Collimate to the region of interest, and position well enough that the repeat never happens.",
+      "In CT, question every extra phase; in fluoroscopy, use pulsed screening and last-image hold.",
+      "Record the dose you gave, so the next clinician can see the total rather than guessing."
+     ]
+    },
+    {
+     "p": "None of this makes a needed scan optional. It makes the scan defensible: the right examination, at a dose you can explain, with an image good enough to answer the question the patient came with."
+    },
+    {
+     "h": "Practise it in RadiEye"
+    },
+    {
+     "p": "The Hounsfield units and windowing article explains why a window setting is a dose decision as much as a display decision, and the contrast phases article shows why one phase is often enough. The thyroid page is a reminder that a small organ in the neck has one of the highest sensitivities to radiation in the body, and the hand and cervical spine pages show how much information a plain film still gives at a fraction of the dose of CT."
+    }
+   ],
+   "refs": [
+    {
+     "label": "Principles of radiological protection and application of ALARA, ALADA, and ALADAIP: a critical review. Brazilian Oral Research, 2025. CC BY.",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11808696/"
+    },
+    {
+     "label": "Radiation Dose Optimization in Radiology: A Comprehensive Review of Safeguarding Patients and Preserving Image Fidelity. Cureus, 2024. CC BY.",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11191847/"
+    },
+    {
+     "label": "Tafti D, et al. Radiation Exposure Of Medical Imaging. StatPearls, NCBI Bookshelf NBK565909 (CC BY-NC-ND 4.0, cited for facts).",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK565909/"
+    },
+    {
+     "label": "Radiation Safety in Medical Imaging. StatPearls, NCBI Bookshelf NBK557499 (CC BY-NC-ND 4.0, cited for facts).",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK557499/"
+    }
+   ]
+  },
+  {
+   "id": "ultrasound-physics-artefacts",
+   "status": "approved",
+   "title": "Ultrasound physics at the bedside: frequency, depth and the artefacts that fool you",
+   "topic": "Physics",
+   "topic_ar": "الفيزياء",
+   "date": "2026-12-21",
+   "reading_minutes": 8,
+   "summary_en": "An ultrasound image is a map of echoes, and almost every artefact that misleads a beginner comes from the physics of how those echoes are made. This article covers frequency and penetration, impedance and reflection, attenuation, and the artefacts you should recognise before you call a finding.",
+   "summary_ar": "صورة الموجات فوق الصوتية خريطة لصدى الأمواج، ومعظم الأخطاء التي تُضلّل المبتدئ تأتي من فيزياء تكوّن هذا الصدى. يشرح المقال العلاقة بين التردد والعمق، ومعاوقة الأنسجة وانعكاس الصوت، وتوهين الموجة، والأخطاء التصويرية التي يجب أن تعرفها قبل أن تُسمّي أي نتيجة.",
+   "licence": "original",
+   "source": "RadiEye",
+   "review": "pending",
+   "organs": [
+    "gallbladder",
+    "liver",
+    "kidneys",
+    "bladder",
+    "thyroid",
+    "appendix"
+   ],
+   "cases": [
+    "Acute Cholecystitis",
+    "Acute Appendicitis"
+   ],
+   "body": [
+    {
+     "p": "The probe emits a short pulse of sound, then listens. Every bright dot on the screen is an interface that sent part of that pulse back, and the machine works out how deep the interface is from how long the echo took to return. Everything else in ultrasound, including every artefact, follows from that simple arrangement."
+    },
+    {
+     "h": "Frequency decides two things at once"
+    },
+    {
+     "p": "A higher frequency means a shorter wavelength and better resolution, but the sound is absorbed faster and the beam dies sooner. That trade-off is why the probe you pick is a clinical decision. A linear probe at 7 to 15 MHz gives a sharp picture of the thyroid, a testis, a tendon or a superficial vein, and it is useless for an adult aorta. A curvilinear probe at 2 to 5 MHz penetrates the abdomen, at the cost of fine detail."
+    },
+    {
+     "p": "Depth and focus follow the same logic. The machine assumes a speed of sound of about 1540 m/s in soft tissue to convert time into distance, so an interface that reflects from a different medium is placed at a slightly wrong depth. Focus the beam at the level of the structure you care about, because that is where the beam is narrowest and the image sharpest."
+    },
+    {
+     "h": "Impedance, reflection and what blocks the beam"
+    },
+    {
+     "p": "Reflection happens where acoustic impedance changes. Impedance is the product of tissue density and the speed of sound in it, and the bigger the jump at an interface, the more of the beam comes back. Soft tissue interfaces differ a little, so most of the beam travels on. Bone and gas differ enormously, so almost all of it is reflected, and nothing is left to image what lies behind."
+    },
+    {
+     "p": "That single fact explains three everyday appearances. A gallstone reflects strongly and casts a clean black shadow behind it. Gas in bowel scatters the beam and leaves a dirty, ill-defined shadow. Fluid transmits sound well, so the tissues behind a full bladder or a cyst look brighter than their neighbours, an appearance called posterior acoustic enhancement."
+    },
+    {
+     "p": "Attenuation is the slow loss of energy with distance, from absorption and scatter together. In soft tissue it is roughly 1 dB per centimetre per megahertz, which is why a 5 MHz beam loses about half its energy every few centimetres and why the machine needs time gain compensation: amplification that increases with depth to keep the far field visible."
+    },
+    {
+     "h": "The artefacts worth knowing"
+    },
+    {
+     "list": [
+      "Shadowing: a dark band behind a strong reflector such as a stone, bone or gas. Clean shadowing suggests a solid, smooth reflector; dirty shadowing suggests gas.",
+      "Enhancement: a bright band behind fluid, because the sound was not attenuated on the way through.",
+      "Reverberation and comet tail: repeated echoes from a strong reflector, seen as evenly spaced lines or a tapering tail. Cholesterol crystals in adenomyomatosis produce a comet tail; air produces a messier version.",
+      "Mirror image: a structure duplicated across a strong reflector, classically the liver seen through the diaphragm.",
+      "Edge artefact: a thin dark line at the edge of a curved structure such as a cyst, which should not be called a wall.",
+      "Anisotropy: tendons and nerves change brightness with the angle of the beam, so a tendon that looks dark may simply be off-axis."
+     ]
+    },
+    {
+     "img": {
+      "alt": "Ultrasound of the gallbladder showing echogenic stones with posterior acoustic shadowing",
+      "caption": "Gallstones on ultrasound: echogenic foci in the dependent part of the gallbladder, each with a dark band of posterior acoustic shadowing behind it, and low-level sludge layering above. The shadow is the physics, not a separate lesion.",
+      "credit": "Mikael Häggström, M.D.",
+      "licence": "CC0 1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "page": "https://commons.wikimedia.org/wiki/File:Ultrasonography_of_sludge_and_gallstones.jpg",
+      "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Ultrasonography_of_sludge_and_gallstones.jpg?width=1000"
+     }
+    },
+    {
+     "h": "Doppler in one paragraph"
+    },
+    {
+     "p": "Doppler measures the shift in frequency from moving reflectors, mostly red cells. The shift is proportional to the velocity and to the cosine of the angle between the beam and the vessel, which is why an angle of 60 degrees or less is needed for a quantitative velocity and why a vessel imaged at 90 degrees shows no flow at all. Aliasing, the wrap-around of a velocity that exceeds the scale, is fixed by raising the scale or the angle, not by turning the gain up."
+    },
+    {
+     "h": "Knobology that changes the diagnosis"
+    },
+    {
+     "p": "Gain should be set so that fluid is black and the far wall of a structure is still visible. Depth should put the structure of interest in the middle of the screen, not at the bottom. Focus should sit at the level of the question. And the patient should be positioned so that the organ is not behind bowel gas, which is why a gallbladder is scanned in the left lateral decubitus position as well as supine."
+    },
+    {
+     "h": "Practise it in RadiEye"
+    },
+    {
+     "p": "The Acute Cholecystitis case is the picture to keep in mind: stones, shadowing, a thick wall and pericholecystic fluid in one image. The appendix page shows why graded compression works, since pressure displaces gas and brings the appendix closer to the probe. The gallbladder and kidney pages show the same physics at work in two very different organs."
+    },
+    {
+     "p": "An artefact is only a problem when it is mistaken for anatomy. Learn to name it, and it stops being a trap."
+    }
+   ],
+   "refs": [
+    {
+     "label": "Ultrasound: Waves and Sound. College Physics 2e, OpenStax, section 17.7 (CC BY 4.0).",
+     "url": "https://openstax.org/books/college-physics-2e/pages/17-7-ultrasound"
+    },
+    {
+     "label": "Ultrasound Physics and Instrumentation. StatPearls, NCBI Bookshelf NBK570593 (CC BY-NC-ND 4.0, cited for facts).",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK570593/"
+    },
+    {
+     "label": "Lung Ultrasound Artifacts Interpreted as Pathology Footprints. Diagnostics, 2023. CC BY.",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10047655/"
+    }
+   ]
+  },
+  {
    "id": "erect-chest-radiograph-order",
    "status": "approved",
    "title": "Reading the erect chest radiograph in a fixed order",
