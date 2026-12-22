@@ -1,8 +1,18 @@
-# RadiEye v134: Anatomy & Medical Imaging
+# RadiEye v135: Anatomy & Medical Imaging
 
 Educational anatomy and radiology website. Not for diagnosis.
 
-## What changed in v134
+## What changed in v135
+
+- The Layers sheet no longer opens under the bottom tab bar: it carries the bar's height plus the safe-area inset as bottom padding, and scrolls.
+- The tab bar is hidden on the intro screen, so the welcome reads as an entrance instead of a screen you are already inside.
+- The "Each point opens one organ" line is plain hint text with no border, so it no longer looks tappable.
+- The systems legend and the Cases filter row fade at their right edge, so it is visible that they scroll. The Cases filters are one row instead of four.
+- The active tab follows the actual destination: the intro clears it, and a section page lights Progress or Learn rather than defaulting to one of them.
+- My Progress shows a bar under each system next to the count, not just numbers.
+- The render path marks the frame dirty on context restore, on resume from hidden and on start, and the X-Ray path redraws when the frame is dirty rather than only when its signature changes.
+- Carried from v134: the drawing buffer is marked dirty after every resize, so closing the sheet no longer leaves a black plate, and a boot shell paints before the document finishes, taking first contentful paint from about 4.8 s to about 1.3 s on Fast 3G.
+
 
 The black plate after the Layers sheet is fixed: resizing the plate clears the WebGL drawing buffer, and nothing marked the frame dirty, so the on-demand loop never redrew. A boot shell now paints as the document streams instead of leaving four seconds of blank screen. Everything in v133 is included. Not for live. Details in `CHANGELOG.md`.
 

@@ -20,7 +20,7 @@
   document.documentElement.setAttribute("data-theme-choice", stored);
 })();
 </script>
-<title>RadiEye v134 — Anatomy &amp; Medical Imaging</title>
+<title>RadiEye v135 — Anatomy &amp; Medical Imaging</title>
 <meta name="description" content="Interactive anatomy and medical imaging reference: a 3D body, X-ray, CT, MRI and ultrasound views, and patient positioning. For teaching, not for diagnosis.">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
@@ -946,6 +946,22 @@ html[data-theme="night"] .mpanel { background: var(--bg2); }
       box-shadow: 0 -20px 50px rgba(0, 0, 0, .6); background: #0b161c; }
     #viewer.active .vpanel::before { content: ""; display: block; width: 40px; height: 4px; border-radius: 3px;
       background: #31474f; margin: 9px auto 6px; }
+    /* v132 UX polish: keep Layers sheet controls clear of #tabbar */
+    #viewer.active .vpanel {
+      box-sizing: border-box !important;
+      padding-bottom: calc(82px + env(safe-area-inset-bottom, 0px)) !important;
+      overflow-y: auto !important;
+    }
+  }
+  /* v132 UX polish: hide bottom tabbar on intro splash, soften hint-pill, fade masks, single-row case filters */
+  body.on-intro { padding-bottom: 0 !important; }
+  body.on-intro #tabbar { display: none !important; }
+  .hint-pill { border: 0 !important; background: transparent !important; pointer-events: none !important; opacity: .82; padding: 2px 4px !important; }
+  #sys-legend { -webkit-mask-image: linear-gradient(to right, #000 84%, transparent 100%); mask-image: linear-gradient(to right, #000 84%, transparent 100%); padding-right: 28px; }
+  .cases-filter-row { flex-wrap: nowrap !important; overflow-x: auto !important; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-bottom: 4px; -webkit-mask-image: linear-gradient(to right, #000 90%, transparent 100%); mask-image: linear-gradient(to right, #000 90%, transparent 100%); }
+  .cases-filter-row::-webkit-scrollbar { display: none; }
+  .cases-filter-row .chip { flex: 0 0 auto; white-space: nowrap; }
+  @media (max-width: 899px) {
 
     /* v108 moved every joint row into region groups, so these chips no longer switch anything */
     #viewer.active #pose-tabs { display: none !important; }
@@ -1974,7 +1990,7 @@ document.addEventListener("DOMContentLoaded", function () {
   document.querySelectorAll("[data-open]").forEach((b) => b.addEventListener("click", () => go(b.dataset.open)));
 
   /* ---------- v80: sharing, contact, and the visible error state ---------- */
-  const APP_VERSION = "v134";
+  const APP_VERSION = "v135";
   /* v107: share links follow the page they are made on, so a preview build shares preview links
      and the live site shares live links. Falls back to the published URL if the origin is odd. */
   const SITE_URL = (function () {
@@ -3171,10 +3187,15 @@ document.addEventListener("DOMContentLoaded", function () {
     }, false);
     renderer.domElement.addEventListener("webglcontextrestored", () => {
       running = true;
+      drrSig = "";
+      xrAccSig = "";
+      dirty = true;
       last = performance.now();
       const st = document.getElementById("viewer-status");
       if (st) st.textContent = "3D graphics context restored.";
-      try { renderer.render(scene, camera); } catch (_) {}
+      try { drawFrame(); } catch (_) { try { renderer.render(scene, camera); } catch (_2) {} }
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(tick);
     }, false);
     const cutPlane = new THREE.Plane(new THREE.Vector3(0, -1, 0), 10);
     const cutLocal = new THREE.Vector3(0, -1, 0);
@@ -4328,7 +4349,7 @@ document.addEventListener("DOMContentLoaded", function () {
           return;
         }
         if (blendOn()) { drawBlend(sig); return; }
-        if (sig !== drrSig) { drrSig = sig; renderXR({ sig }); }
+        if (sig !== drrSig || dirty) { drrSig = sig; renderXR({ sig }); }
         return;
       }
       drrSig = "";
@@ -4894,8 +4915,8 @@ document.addEventListener("DOMContentLoaded", function () {
       },
       isVisible(cat) { return !hidden.has(cat); },
       pauseForHidden() { if (running) { running = false; cancelAnimationFrame(raf); } },
-      resumeFromHidden() { if (!running && stack[stack.length - 1] === "viewer") { running = true; last = performance.now(); raf = requestAnimationFrame(tick); } },
-      start() { if (running) return; running = true; ftAvg = 16; ftN = 0; last = performance.now(); raf = requestAnimationFrame(tick); },
+      resumeFromHidden() { if (!running && stack[stack.length - 1] === "viewer") { running = true; drrSig = ""; xrAccSig = ""; dirty = true; last = performance.now(); raf = requestAnimationFrame(tick); } },
+      start() { drrSig = ""; xrAccSig = ""; dirty = true; if (running) { drawFrame(); return; } running = true; ftAvg = 16; ftN = 0; last = performance.now(); raf = requestAnimationFrame(tick); },
       stop() { running = false; cancelAnimationFrame(raf); },
       destroy() {
         this.stop();
@@ -5105,7 +5126,10 @@ document.addEventListener("DOMContentLoaded", function () {
       });
       const mark = () => {
         const top = (document.querySelector(".layer.active") || {}).id || "";
-        const want = top === "viewer" || top === "map" ? "body" : top === "section" ? (lastSection && /Cases/i.test(lastSection) ? "cases" : "progress") : "";
+        document.body.classList.toggle("on-intro", top === "intro");
+        const want = top === "viewer" || top === "map" ? "body"
+          : top === "section" ? (lastSection && /Cases/i.test(lastSection) ? "cases" : (lastSection && /progress/i.test(lastSection) ? "progress" : "learn"))
+          : "";
         nav.querySelectorAll("[data-go]").forEach((b) => {
           if (b.dataset.go === want) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
         });
@@ -7175,7 +7199,7 @@ document.addEventListener("DOMContentLoaded", function () {
       const caseSys = (c) => (c.organ && DATA.SYS[c.organ]) ? DATA.SYS[c.organ] : "General";
       const sysSet = ["All", ...new Set(DATA.CASES.map(caseSys))];
       eyebrow.textContent = "Cases"; title.textContent = `Reading the image · ${casesDone.size}/${DATA.CASES.length} reviewed`;
-      html += `<div class="chips" style="margin:0 0 8px"><button class="chip" type="button" onclick="window.refreshRadiEyeFeed && window.refreshRadiEyeFeed()">Refresh live feed</button>${sysSet.map((s) => `<button class="chip${s === "All" ? " on" : ""}" type="button" data-case-filter="${esc(s)}">${esc(s)}</button>`).join("")}</div>`;
+      html += `<div class="chips cases-filter-row" style="margin:0 0 8px"><button class="chip" type="button" onclick="window.refreshRadiEyeFeed && window.refreshRadiEyeFeed()">Refresh live feed</button>${sysSet.map((s) => `<button class="chip${s === "All" ? " on" : ""}" type="button" data-case-filter="${esc(s)}">${esc(s)}</button>`).join("")}</div>`;
       DATA.CASES.forEach((c, idx) => {
         const sysName = caseSys(c);
         if (c.disc) {
@@ -7320,7 +7344,9 @@ document.addEventListener("DOMContentLoaded", function () {
       html += `<div class="stat-row rise" style="--i:0"><span>Clinical cases reviewed</span><span>${casesDoneP.size} / ${totalCasesP}</span></div>`;
       html += `<div class="progress rise" style="--i:0"><i style="width:${totalCasesP ? (casesDoneP.size / totalCasesP) * 100 : 0}%"></i></div>`;
       Object.entries(bySys).forEach(([s, v], k) => {
-        html += `<div class="stat-row rise" style="--i:${k + 1}"><span>${esc(s)}</span><span>${v.seen} / ${v.n}</span></div>`;
+        const pct = v.n ? Math.round((v.seen / v.n) * 100) : 0;
+        html += `<div class="stat-row rise" style="--i:${k + 1}"><span>${esc(s)}</span><span>${v.seen} / ${v.n} (${pct}%)</span></div>`;
+        html += `<div class="progress rise" style="--i:${k + 1};margin:-2px 0 8px;height:5px"><i style="width:${pct}%"></i></div>`;
       });
       {
         const sk = window.RadiEyeStreak ? window.RadiEyeStreak.get() : null;

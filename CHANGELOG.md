@@ -1,5 +1,17 @@
 # RadiEye Changelog
 
+## v135 (the sheet stops hiding, and the screen is never blank)
+
+Base: v134. Carries a UX patch supplied by the owner.
+
+- The Layers sheet gets bottom padding of the tab bar height plus the safe-area inset, and scrolls, so its controls are no longer cut off behind the bottom bar.
+- The bottom tab bar is hidden while the intro is the active layer.
+- The "Each point opens one organ" hint loses its border and background, so it does not read as a button.
+- The systems legend and the Cases filter row carry a right-edge fade mask, and the Cases filters are a single scrollable row instead of four stacked rows.
+- The active tab is driven by the destination: the intro clears it, and a section page lights Progress or Learn according to where it actually is.
+- My Progress draws a bar per system beside the count.
+- The render path marks the frame dirty on webglcontextrestored, on resumeFromHidden and on start, and the X-Ray branch redraws on a dirty frame instead of only on a signature change.
+
 ## v134 (Black plate after the Layers sheet, blank first paint)
 
 Base: v133.
