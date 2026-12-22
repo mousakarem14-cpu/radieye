@@ -1,5 +1,17 @@
 # RadiEye Changelog
 
+## v152 (Two labels that read as the same thing)
+
+Base: v151.
+
+- **"Quick review (10 Qs)" is now "10-question quiz"**, and the Arabic with it. It sat next to
+  "Review due" in the same menu and the two read as the same feature: one is spaced repetition, the
+  other is a random ten questions from the bank. The name now says which.
+- **"Guess the diagnosis" says "Needs a connection for new pictures"** instead of "for pictures".
+  Pictures already opened are cached and work offline, so the old line was wrong about the cases the
+  reader is most likely to have seen.
+- No other change.
+
 ## v151 (Channel items link only, and the feed jobs go manual)
 
 Base: v150.

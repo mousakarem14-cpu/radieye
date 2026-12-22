@@ -20,7 +20,7 @@
   document.documentElement.setAttribute("data-theme-choice", stored);
 })();
 </script>
-<title>RadiEye v151 — Anatomy &amp; Medical Imaging</title>
+<title>RadiEye v152 — Anatomy &amp; Medical Imaging</title>
 <meta name="description" content="Interactive anatomy and medical imaging reference: a 3D body, X-ray, CT, MRI and ultrasound views, and patient positioning. For teaching, not for diagnosis.">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
@@ -1749,7 +1749,7 @@ document.addEventListener("DOMContentLoaded", function () {
     ["topics", "Topics", "Short explainers on imaging and safety"],
     ["articles", "Articles", "Teaching articles, pending clinical review"],
     ["dicom", "DICOM Viewer (local)", "Open local .dcm files with WW/WL, HU & measure"],
-    ["quickquiz", "Quick review (10 Qs)", "Random 10-question quiz from all 100 organ questions"],
+    ["quickquiz", "10-question quiz", "Random 10-question quiz from all 100 organ questions"],
     ["sources", "Sources & review", "Where content and images come from, and who has reviewed it"],
     ["effects", "Effects & motion", "Tap ring, vibration, press effects and the slow turntable: switch on or off"],
     ["appearance", "Appearance", "Light, dark, night, or follow the device"],
@@ -1765,7 +1765,7 @@ document.addEventListener("DOMContentLoaded", function () {
     progress: ["تقدّمي", "ما تم استكشافه ونتائج المراجعة"],
     viewer: ["التشريح ثلاثي الأبعاد", "تدوير وعزل وتحريك الجسم"],
     dicom: ["عارض DICOM المحلي", "فتح ملفات .dcm محليًا مع WW/WL وHU"],
-    quickquiz: ["مراجعة سريعة (10 أسئلة)", "اختبار عشوائي من بنك الـ 100 سؤال"],
+    quickquiz: ["اختبار 10 أسئلة", "اختبار عشوائي من بنك الـ 100 سؤال"],
     sources: ["المصادر والمراجعة", "من أين يأتي المحتوى والصور، ومن راجعه"],
     effects: ["المؤثرات والحركة", "حلقة اللمس والاهتزاز وتأثيرات الضغط والدوران البطيء: تشغيل أو إيقاف"],
     privacy: ["الخصوصية والبيانات", "التخزين المحلي وحذف بياناتك"]
@@ -2119,7 +2119,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const rank = (k) => (order.indexOf(k) + 1) || 99;
     let lastGroup = -1;
     const items = MENU_ITEMS.some((i) => i[0] === "cases") ? MENU_ITEMS : [["cases", "Cases", "Teaching imaging cases with questions"], ...MENU_ITEMS];
-    const all = [["guess", "Guess the diagnosis", "See the image first, then choose. Needs a connection for pictures."], ...items];
+    const all = [["guess", "Guess the diagnosis", "See the image first, then choose. Needs a connection for new pictures."], ...items];
     all.sort((a, b) => rank(a[0]) - rank(b[0])).forEach(([k, t, d]) => {
       const gi = GROUPS.findIndex((g) => g[1].includes(k));
       if (gi > lastGroup) {
@@ -2180,7 +2180,7 @@ document.addEventListener("DOMContentLoaded", function () {
   document.querySelectorAll("[data-open]").forEach((b) => b.addEventListener("click", () => go(b.dataset.open)));
 
   /* ---------- v80: sharing, contact, and the visible error state ---------- */
-  const APP_VERSION = "v151";
+  const APP_VERSION = "v152";
   /* v107: share links follow the page they are made on, so a preview build shares preview links
      and the live site shares live links. Falls back to the published URL if the origin is odd. */
   const SITE_URL = (function () {

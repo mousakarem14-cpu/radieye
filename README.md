@@ -1,8 +1,11 @@
-# RadiEye v151: Anatomy & Medical Imaging
+# RadiEye v152: Anatomy & Medical Imaging
 
 Educational anatomy and radiology website. Not for diagnosis.
 
-## What changed in v151
+## What changed in v152
+
+**v152 renames one menu item and corrects one line of copy.** No functional change.
+
 
 **v151 is content and CI.** The channel items link to the owner's posts instead of reproducing them,
 the publishing workflows are manual, and the source gate is at 213 clean and 2 open. No rig, layout
