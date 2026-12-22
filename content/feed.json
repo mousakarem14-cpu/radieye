@@ -5321,6 +5321,40 @@
      "url": "https://www.health.tas.gov.au/sites/default/files/2021-12/Recommended_Quality_Assurance_Programme_for_X-ray_Apparatus_DoHTasmania2021.pdf"
     }
    ]
+  },
+  {
+   "id": "yt-IN2GAuI9egQ",
+   "status": "approved",
+   "kind": "lecture",
+   "title": "Ultrasound Equipment Techniques/ Lec5",
+   "title_ar": "Ultrasound Equipment Techniques/ Lec5",
+   "topic": "Lectures",
+   "topic_ar": "محاضرات",
+   "date": "2026-12-22",
+   "reading_minutes": 1,
+   "summary_en": "A lecture from the author's YouTube channel, added automatically when it was published. Watch it here; the video stays on YouTube.",
+   "summary_ar": "Ultrasound Equipment Techniques/ Lec5",
+   "licence": "author permission",
+   "source": "YouTube — التقني زهراء جمال",
+   "journal": "YouTube — التقني زهراء جمال",
+   "url": "https://www.youtube.com/watch?v=IN2GAuI9egQ",
+   "source_url": "https://www.youtube.com/watch?v=IN2GAuI9egQ",
+   "author": "Zahraa Jamal",
+   "author_ar": "التقني زهراء جمال",
+   "author_url": "https://youtube.com/@zahraajamal9678",
+   "series": "",
+   "review": "pending",
+   "organs": [],
+   "cases": [],
+   "body": [
+    {
+     "video": {
+      "id": "IN2GAuI9egQ",
+      "title": "Ultrasound Equipment Techniques/ Lec5"
+     }
+    }
+   ],
+   "refs": []
   }
  ]
 }
