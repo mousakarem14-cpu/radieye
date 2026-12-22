@@ -1,5 +1,26 @@
 # RadiEye Changelog
 
+## v121 (Inline data rebuilt from data.json, two article paragraphs, provenance checked)
+
+Base: v120. No new features.
+
+- **The inline copy of the data is regenerated from data.json** with `tools/build.py`, the tool that
+  exists for exactly this and had not been run. `[OK] index.html inline DATA matches data.json` now
+  passes in `tools/audit_app.py` for the first time since v108; the FAIL line is gone. Every list the
+  app reads (ORGANS 50, CASES 16, IMAGES 62, EX 15) is now the one in data.json.
+- **Two article paragraphs reworded**, verbatim from the owner: eq-mammography's opening sentence and
+  eq-fluoroscopy's opening paragraph. Reference lists untouched. Verified by fetching content/feed.json
+  in the browser: 80 articles, both new sentences present.
+- **BodyParts3D provenance: checked, unresolved, credit left conservative.** No BodyParts3D OBJ files and
+  no download bundle are in the tree, and there is no git history to read, so the OBJ headers that would
+  settle the release are not available. The GLBs carry no licence record of their own: `asset` holds only
+  `generator: glTF-Transform v4.5.1`, with no `copyright` and no `extras`.
+  `models/v86/spine_manifest.json` lists each vertebra's source as a BodyParts3D part ID (C1 FJ3176,
+  C2 FJ3177, C3 FJ3161, ...) with its FMA ID, which proves the parts came from BodyParts3D OBJ files and
+  not an Anatomography export, but a part ID is stable across releases and does not date one.
+  ATTRIBUTION.md records this. Nothing rebuilt.
+- Cache name is `radieye-v121`.
+
 ## v120 (Every image shows the licence it is used under)
 
 Base: v119. No new features.

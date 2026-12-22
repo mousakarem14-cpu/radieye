@@ -1,6 +1,10 @@
-# RadiEye v120: Anatomy & Medical Imaging
+# RadiEye v121: Anatomy & Medical Imaging
 
 Educational anatomy and radiology website. Not for diagnosis.
+
+## What changed in v121
+
+Two article paragraphs reworded, the inline copy of the data rebuilt from `data.json` so the audit passes, and the BodyParts3D provenance question answered as far as the files allow. Details in `CHANGELOG.md`.
 
 ## What changed in v120
 

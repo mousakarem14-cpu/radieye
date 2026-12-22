@@ -12,6 +12,15 @@ Open Anatomy 3D, adapted from BodyParts3D (DBCLS), Human Reference Atlas (HuBMAP
 - A notice dated 2026-11-26 (https://dbarchive.biosciencedbc.jp/update_histories/180) says the download data have been updated to CC BY 4.0, that **some OBJ files still contain header comments stating CC BY-SA 2.1 Japan**, and that the currently effective licence is CC BY 4.0.
 - Attribution wording required by the CC BY 4.0 page: "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International".
 
+**What the files in this tree say (checked 2026-12-22):** nothing that dates the release. There are no
+BodyParts3D OBJ files and no download bundle anywhere in the tree, and no git history to check, so the
+OBJ headers that would settle it are not available here. The GLB files carry no licence record of their
+own: their `asset` block holds only `generator: glTF-Transform v4.5.1`, with no `copyright` and no
+`extras`. `models/v86/spine_manifest.json` records each vertebra's `source_files` as BodyParts3D part
+IDs (C1 FJ3176, C2 FJ3177, C3 FJ3161, ...) with their FMA IDs, which proves the parts came from
+BodyParts3D OBJ files rather than an Anatomography export, but a part ID is stable across releases and
+does not date the one used. The licence of the model file therefore stays documented, not proven.
+
 **Still unverified for this package:** which BodyParts3D release and which OBJ files the GLB model was built from. If any of those files carry the old CC BY-SA 2.1 JP header, that file's terms apply to it. The owner has to confirm the provenance of the model file; until then the licence of the model itself is documented, not proven.
 
 **MakeHuman (3D).** The bundled assets (base mesh and proxies, targets and modifiers, textures, clothes, poses and expressions) are released under **CC0 1.0 Universal** (LICENSE.md, section C). Section D states that the MakeHuman project "makes no claim whatsoever" over output such as exports to files, saved model files, renderings and screenshots, and regards them as the user's own data. The MakeHuman *source code* is **AGPL** (section B); that covers the program, not the output used here. Source: https://github.com/makehumancommunity/makehuman/blob/master/LICENSE.md
