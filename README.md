@@ -1,6 +1,18 @@
-# RadiEye v131: Anatomy & Medical Imaging
+# RadiEye v134: Anatomy & Medical Imaging
 
 Educational anatomy and radiology website. Not for diagnosis.
+
+## What changed in v134
+
+The black plate after the Layers sheet is fixed: resizing the plate clears the WebGL drawing buffer, and nothing marked the frame dirty, so the on-demand loop never redrew. A boot shell now paints as the document streams instead of leaving four seconds of blank screen. Everything in v133 is included. Not for live. Details in `CHANGELOG.md`.
+
+## What changed in v133
+
+The map's legend row is out of the tab order. It scrolls horizontally, so Chrome made it a Tab stop while it is aria-hidden, which is a stop that announces nothing. Everything in v132 (roving tabindex on the 53 organ points, the failure panel clearing the status line) is included. Not for live. Details in `CHANGELOG.md`.
+
+## What changed in v132
+
+Two follow-ups on v131. The 53 organ points are one tab stop with arrow-key movement inside the group, so the map screen goes from 57 tab stops to the dock down to 5. The total-failure panel now also clears the status line, so it no longer advertises progress behind a load that has stopped. Not for live. Details in `CHANGELOG.md`.
 
 ## What changed in v131
 

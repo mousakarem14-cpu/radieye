@@ -20,7 +20,7 @@
   document.documentElement.setAttribute("data-theme-choice", stored);
 })();
 </script>
-<title>RadiEye v131 — Anatomy &amp; Medical Imaging</title>
+<title>RadiEye v134 — Anatomy &amp; Medical Imaging</title>
 <meta name="description" content="Interactive anatomy and medical imaging reference: a 3D body, X-ray, CT, MRI and ultrasound views, and patient positioning. For teaching, not for diagnosis.">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
@@ -162,6 +162,8 @@
   .map-stage[data-mod="sys"] .organ:not(.seen) { fill: var(--sc) !important; stroke: var(--sc) !important; fill-opacity: .4; }
   .map-stage[data-mod="sys"] .organ.seen { fill: var(--sc) !important; stroke: var(--sc) !important; }
   /* v129: two rows of legend sat under the dock and were clipped by it. One row, above the dock. */
+  /* v133: the row scrolls, so Chrome made it a Tab stop while it is aria-hidden - a stop that says
+     nothing. It stays scrollable by pointer and by script, and out of the sequential order. */
   #sys-legend { position: absolute; left: 10px; right: 10px; bottom: 84px; display: flex; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 4px 10px; justify-content: flex-start; white-space: nowrap; font-size: 10.5px; color: var(--mut); pointer-events: none; z-index: 2; }
   #sys-legend i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 4px; vertical-align: baseline; }
   .map-stage:not([data-mod="sys"]) #sys-legend { display: none; }
@@ -986,6 +988,33 @@ html[data-theme="night"] .mpanel { background: var(--bg2); }
 </head>
 <body>
 <a class="skip-link" id="skip-link" href="#stage">Skip to main content</a>
+<!-- v134: the document is 735 KB and takes about four seconds to arrive on a slow connection, so the
+     screen was blank until it landed. This shell is the first thing in the document and paints as the
+     bytes stream, then removes itself once the document has parsed. -->
+<div id="boot-shell" aria-hidden="true">
+  <div class="bs-mark">R</div>
+  <div class="bs-name">RadiEye</div>
+  <div class="bs-line"><i></i></div>
+  <div class="bs-note">Anatomy &amp; medical imaging reference</div>
+</div>
+<style>
+  #boot-shell { position: fixed; inset: 0; z-index: 5000; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; background: #0a1116; color: #e6eef1; font: 15px/1.5 "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  #boot-shell .bs-mark { width: 54px; height: 54px; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 26px; color: #05191b; background: #4fd1c5; }
+  #boot-shell .bs-name { font-weight: 800; font-size: 22px; letter-spacing: .01em; }
+  #boot-shell .bs-line { width: 168px; height: 3px; border-radius: 99px; background: rgba(79, 209, 197, .18); overflow: hidden; }
+  #boot-shell .bs-line i { display: block; width: 40%; height: 100%; border-radius: 99px; background: #4fd1c5; animation: bsRun 1.1s cubic-bezier(.2, .8, .2, 1) infinite; }
+  #boot-shell .bs-note { font-size: 12.5px; color: #8ea3ac; }
+  @keyframes bsRun { 0% { transform: translateX(-110%); } 100% { transform: translateX(300%); } }
+  @media (prefers-reduced-motion: reduce) { #boot-shell .bs-line i { animation: none; width: 100%; } }
+</style>
+<script>
+  (function () {
+    var kill = function () { var s = document.getElementById("boot-shell"); if (s && s.parentNode) s.parentNode.removeChild(s); };
+    var drop = function () { requestAnimationFrame(function () { requestAnimationFrame(kill); }); };
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", drop); else drop();
+    setTimeout(kill, 8000);
+  })();
+</script>
 <script>
 /* v131: accessibility strings live in one table with an en side and an ar side. arabicUI is off in
    this build, so the toggle cannot reach them yet; the ar side is where the Arabic layer fills the
@@ -1050,7 +1079,7 @@ document.addEventListener("DOMContentLoaded", function () {
     </div>
     <div class="map-stage" id="map-stage" data-mod="sys">
       <span class="scan-tag" id="scan-tag">Colour by system</span>
-      <div id="sys-legend" aria-hidden="true"></div>
+      <div id="sys-legend" aria-hidden="true" tabindex="-1"></div>
       <span class="hint-pill">Each point opens one organ</span>
       <svg id="body" viewBox="0 0 200 480" role="group" aria-label="Body map">
         <ellipse class="sil" cx="100" cy="42" rx="26" ry="31"></ellipse>
@@ -1945,7 +1974,7 @@ document.addEventListener("DOMContentLoaded", function () {
   document.querySelectorAll("[data-open]").forEach((b) => b.addEventListener("click", () => go(b.dataset.open)));
 
   /* ---------- v80: sharing, contact, and the visible error state ---------- */
-  const APP_VERSION = "v131";
+  const APP_VERSION = "v134";
   /* v107: share links follow the page they are made on, so a preview build shares preview links
      and the live site shares live links. Falls back to the published URL if the origin is odd. */
   const SITE_URL = (function () {
@@ -3495,6 +3524,10 @@ document.addEventListener("DOMContentLoaded", function () {
       const w = host.clientWidth, h = host.clientHeight;
       if (!w || !h) return;
       renderer.setSize(w, h, false);
+      /* v134: setSize clears the drawing buffer. Nothing marked the frame dirty, so on the on-demand
+         loop the plate stayed cleared after the sheet resized it: a black plate over a live, correctly
+         sized, connected canvas, with no error and no status change. This is that one line. */
+      markDirty();
       drrSig = "";
       applyPlate();
       /* v129: a new plate size changes the aspect the camera framed against, so the frame is taken
@@ -4856,6 +4889,8 @@ document.addEventListener("DOMContentLoaded", function () {
            the body came back cut off at the head with the skin over the muscle the reader came in
            for. Put the camera back on what is visible now. */
         if (wasIsolated) refitCurrent();
+        /* v131: clearing a selection is a meaningful change, so the description follows it too */
+        announce();
       },
       isVisible(cat) { return !hidden.has(cat); },
       pauseForHidden() { if (running) { running = false; cancelAnimationFrame(raf); } },
@@ -5294,6 +5329,15 @@ document.addEventListener("DOMContentLoaded", function () {
       const btn = document.getElementById("model-retry");
       if (btn && window.a11y) btn.textContent = window.a11y("model_retry");
       box.classList.remove("hide");
+      /* v132: the line behind the panel kept showing "Loading skin · 29%" after the load had stopped.
+         It now carries the failure instead of progress that is not happening. */
+      LOAD.onPaint = null;
+      const vs = document.getElementById("viewer-status");
+      if (vs) {
+        vs.classList.remove("loading");
+        vs.classList.add("err");
+        vs.textContent = window.a11y ? window.a11y("model_fail") : "The 3D model could not be loaded.";
+      }
     } else box.classList.add("hide");
   }
   (function wireModelRetry() {
@@ -6317,6 +6361,10 @@ document.addEventListener("DOMContentLoaded", function () {
   let seen = seenFromMeta(meta);
   const organsG = $("organs");
   const organEls = {};
+  /* v132: the 53 organ points were 53 tab stops, which put the dock 57 presses away. One stop for
+     the group now: the first shape of each organ is the stop, arrows move between organs, Home and
+     End go to the ends. Enter and Space are unchanged. */
+  const organStops = [];
   ORGANS.forEach((o, i) => {
     const shapes = Array.isArray(o.s) ? o.s : [o.s];
     const sysKey = { Nervous: "nerves", Cardiovascular: "vessels" }[DATA.SYS[o.id]] || "organs";
@@ -6329,7 +6377,7 @@ document.addEventListener("DOMContentLoaded", function () {
       el.setAttribute("fill", col);
       el.setAttribute("stroke", col);
       el.style.setProperty("--i", String(i));
-      el.setAttribute("tabindex", "0");
+      el.setAttribute("tabindex", "-1");
       el.setAttribute("role", "button");
       el.setAttribute("aria-label", o.en);
       el.addEventListener("click", () => openOrgan(o.id));
@@ -6337,6 +6385,10 @@ document.addEventListener("DOMContentLoaded", function () {
       organsG.appendChild(el);
       return el;
     });
+    if (els[0]) {
+      els[0].setAttribute("tabindex", organStops.length === 0 ? "0" : "-1");
+      organStops.push(els[0]);
+    }
     organEls[o.id] = {
       els,
       classList: {
@@ -6353,6 +6405,22 @@ document.addEventListener("DOMContentLoaded", function () {
     };
   });
 
+  /* v132: arrow keys move between organs inside the group; Home and End go to the ends. The stop
+     moves with the focus, so Tab leaves the group from wherever the reader is. */
+  organsG.addEventListener("keydown", (e) => {
+    const here = organStops.indexOf(document.activeElement);
+    if (here < 0) return;
+    let next = -1;
+    if (e.key === "ArrowRight" || e.key === "ArrowDown") next = (here + 1) % organStops.length;
+    else if (e.key === "ArrowLeft" || e.key === "ArrowUp") next = (here - 1 + organStops.length) % organStops.length;
+    else if (e.key === "Home") next = 0;
+    else if (e.key === "End") next = organStops.length - 1;
+    if (next < 0) return;
+    e.preventDefault();
+    organStops[here].setAttribute("tabindex", "-1");
+    organStops[next].setAttribute("tabindex", "0");
+    organStops[next].focus();
+  });
   // Draw the largest shapes first so small organs (heart, kidneys, adrenal) stay tappable on top of them.
   /* v110: the boxes are measured once, here, and kept. The label pass used to measure every organ
      again and append a node between measurements, which forces a fresh layout of the whole SVG on

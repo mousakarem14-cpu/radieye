@@ -1,5 +1,39 @@
 # RadiEye Changelog
 
+## v134 (Black plate after the Layers sheet, blank first paint)
+
+Base: v133.
+
+- **The plate no longer goes black after the Layers sheet.** `resize()` called `renderer.setSize()`,
+  which clears the drawing buffer, and nothing marked the frame dirty, so the on-demand loop never
+  redrew. Measured on the plate's own pixels: 0.2716 non-dark before the sheet, 0.0103 after it,
+  and it stayed black. With `markDirty()` in the resize path it is 0.2716 before and after. The
+  canvas was never context-lost, never zero-sized and never detached, which is why nothing reported
+  an error.
+- **A boot shell paints while the document arrives.** The document is 735 KB; on Fast 3G with 4x CPU
+  throttling the response finished at 4022 ms and first contentful paint was 4836 ms, so the screen
+  was blank for about four seconds. The shell is the first element in the document, carries the app
+  name and a progress line in inline CSS, and removes itself once the document has parsed.
+
+## v133 (Legend row out of the tab order)
+
+Base: v132.
+
+- **#sys-legend is out of the sequential tab order** (`tabindex="-1"`). It is `aria-hidden="true"` and
+  scrolls horizontally, so Chrome made it a Tab stop that announced nothing. It stays scrollable by
+  pointer and by script. The map screen is now 5 Tab stops to the dock including the skip link.
+
+## v132 (Roving tabindex on the organ group, failure status line)
+
+Base: v131.
+
+- **The 53 organ points are one tab stop.** Tab enters the group on the first organ, arrow keys move
+  between organs, Home and End go to the first and last, and the tabindex moves with the focus so Tab
+  leaves the group from wherever the reader is. Enter and Space are unchanged. Measured on the map
+  screen: 5 tab stops to the dock (menu, credits, legend, organ group, dock) against 57 before.
+- **The failure panel clears the status line.** It used to keep showing "Loading skin · 29% · 2 layer
+  failed" behind the panel after the load had stopped. It now carries the failure message instead.
+
 ## v131 (Accessibility: skip link, main landmark, described canvas, live reduced motion)
 
 Base: v130. **Preview, not for live.**
