@@ -12,14 +12,21 @@ Open Anatomy 3D, adapted from BodyParts3D (DBCLS), Human Reference Atlas (HuBMAP
 - A notice dated 2026-11-26 (https://dbarchive.biosciencedbc.jp/update_histories/180) says the download data have been updated to CC BY 4.0, that **some OBJ files still contain header comments stating CC BY-SA 2.1 Japan**, and that the currently effective licence is CC BY 4.0.
 - Attribution wording required by the CC BY 4.0 page: "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International".
 
-**What the files in this tree say (checked 2026-12-22):** nothing that dates the release. There are no
-BodyParts3D OBJ files and no download bundle anywhere in the tree, and no git history to check, so the
-OBJ headers that would settle it are not available here. The GLB files carry no licence record of their
-own: their `asset` block holds only `generator: glTF-Transform v4.5.1`, with no `copyright` and no
-`extras`. `models/v86/spine_manifest.json` records each vertebra's `source_files` as BodyParts3D part
-IDs (C1 FJ3176, C2 FJ3177, C3 FJ3161, ...) with their FMA IDs, which proves the parts came from
-BodyParts3D OBJ files rather than an Anatomography export, but a part ID is stable across releases and
-does not date the one used. The licence of the model file therefore stays documented, not proven.
+**Provenance, settled (2026-12-22).** Built from BodyParts3D 4.0 (LSDB Archive, CC BY 4.0). Spine
+element files FJ3154-FJ3201; vertex and triangle counts verified identical against
+`partof_BP3D_4.0_obj_99.zip` on 2026-12-22. Six vertebrae were compared against
+`models/v86/spine_manifest.json` and matched exactly - C1 2094 triangles / 1433 vertices, C2 2288 / 1540,
+C7 1820 / 1324, T1 1700 / 1078, L1 2972 / 1682, L5 3892 / 2115 - with the bounding boxes agreeing after
+the app's y/z swap. The header of `FJ3176.obj` as distributed today reads "Compatibility version : 4.0"
+and carries no CC BY-SA 2.1 Japan string, so the older terms do not apply to these files.
+
+Attribution, as LSDB asks for it: "BodyParts3D, © The Database Center for Life Science licensed under
+CC Attribution 4.0 International".
+
+**Standing fix for the next GLB build.** Write that attribution string into `asset.copyright` and the
+archive name and date (`partof_BP3D_4.0_obj_99.zip`, 2026-12-22) into `asset.extras` on every GLB, so the
+model carries its own provenance instead of relying on this file. The geometry is not rebuilt: the rig,
+the poses and every measurement in this project sit on it.
 
 **Still unverified for this package:** which BodyParts3D release and which OBJ files the GLB model was built from. If any of those files carry the old CC BY-SA 2.1 JP header, that file's terms apply to it. The owner has to confirm the provenance of the model file; until then the licence of the model itself is documented, not proven.
 

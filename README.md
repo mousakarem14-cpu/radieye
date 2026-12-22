@@ -1,6 +1,10 @@
-# RadiEye v122: Anatomy & Medical Imaging
+# RadiEye v123: Anatomy & Medical Imaging
 
 Educational anatomy and radiology website. Not for diagnosis.
+
+## What changed in v123
+
+The pose group chips wrap on a phone so all ten are visible, and the BodyParts3D provenance is settled in `ATTRIBUTION.md`. Details in `CHANGELOG.md`.
 
 ## What changed in v122
 

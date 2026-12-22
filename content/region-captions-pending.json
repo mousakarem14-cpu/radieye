@@ -1,0 +1,97 @@
+[
+ {
+  "organ": "lungs",
+  "modality": "CT",
+  "caption": "Axial CT through the chest: both lungs black either side of the heart, with the bronchi and vessels inside them. A chest study, so the lungs are shown in context, not on their own."
+ },
+ {
+  "organ": "pancreas",
+  "modality": "CT",
+  "caption": "Axial CT of the upper abdomen at the level of the pancreas, which crosses in front of the splenic vein between the stomach and the aorta. A regional study; the gland is shown in context, not on its own."
+ },
+ {
+  "organ": "bladder",
+  "modality": "CT",
+  "caption": "Axial CT through the pelvis, where the bladder sits behind the pubic bone as a fluid-filled sac. A regional study; the bladder is shown in context, not on its own."
+ },
+ {
+  "organ": "appendix",
+  "modality": "CT",
+  "caption": "Axial CT through the lower right abdomen, where the appendix lies at the base of the caecum. A small structure in a busy region, so this is a regional view, not an appendix-only image."
+ },
+ {
+  "organ": "cervical_spine",
+  "modality": "MRI",
+  "caption": "Sagittal MRI of the cervical spine: vertebral bodies, discs and cord from the skull base to the upper chest. A spine study, so the cervical spine is shown along its length, not isolated."
+ },
+ {
+  "organ": "thoracic_spine",
+  "modality": "MRI",
+  "caption": "Sagittal MRI of the thoracic spine: vertebral bodies, discs and cord against the lungs. A spine study, not an isolated view of the thoracic vertebrae."
+ },
+ {
+  "organ": "lumbar_spine",
+  "modality": "CT",
+  "caption": "Axial CT through the lower abdomen: a lumbar vertebra in soft-tissue window, with the canal and the muscles either side. A regional study; the vertebra is shown as part of the abdomen."
+ },
+ {
+  "organ": "lumbar_spine",
+  "modality": "MRI",
+  "caption": "Sagittal MRI of the lumbar spine: vertebrae, discs, canal and the roots of the cauda equina. A spine study, shown along its length rather than isolated."
+ },
+ {
+  "organ": "pelvis",
+  "modality": "CT",
+  "caption": "Axial CT through the pelvis: the pelvic ring, the bladder and the muscles that line it. A regional study; the pelvis is shown as a whole, not as a single bone."
+ },
+ {
+  "organ": "pelvis",
+  "modality": "MRI",
+  "caption": "Coronal MRI of the pelvis: the bones of the pelvic ring and the organs inside it. A regional study, not an isolated view of the pelvis."
+ },
+ {
+  "organ": "femur",
+  "modality": "MRI",
+  "caption": "MRI through the thigh, with the femur inside the muscle compartment. A limb study; the bone is shown in its soft-tissue bed, not on its own."
+ },
+ {
+  "organ": "knee_leg",
+  "modality": "CT",
+  "caption": "Axial CT through the knee: the femoral condyles, the tibial plateau and the joint space between them. A study of the joint rather than an isolated bone."
+ },
+ {
+  "organ": "knee_leg",
+  "modality": "MRI",
+  "caption": "Sagittal MRI of the knee: femur, tibia, patella, the cruciate ligaments and the menisci. A joint study, with the knee shown as a whole and the organ highlighted in the 3D model."
+ },
+ {
+  "organ": "diaphragm",
+  "modality": "CT",
+  "caption": "Axial CT at the level of the diaphragm: the crura either side of the aorta, liver to the right and stomach to the left. A regional view; the diaphragm is a thin sheet seen in context."
+ },
+ {
+  "organ": "gluteal",
+  "modality": "CT",
+  "caption": "Axial CT through the pelvis, where the gluteal muscles form the bulk behind the hip. A regional study; the muscles are shown in context, not isolated."
+ },
+ {
+  "organ": "calf",
+  "modality": "MRI",
+  "caption": "Axial MRI through the calf: tibia and fibula, the calf muscles, and the Achilles tendon behind. A limb study; the calf is shown in cross-section, not on its own."
+ },
+ {
+  "organ": "back_muscles",
+  "modality": "CT",
+  "caption": "Axial CT of the abdomen: the paraspinal muscles lie either side of the spine, behind the kidneys. A regional study; the back muscles are shown in context."
+ },
+ {
+  "organ": "pulmonary_vessels",
+  "modality": "CT",
+  "caption": "Axial CT of the chest at the level of the pulmonary trunk, where it divides into the left and right pulmonary arteries. A chest study; the vessels are shown within it."
+ },
+ {
+  "organ": "esophagus",
+  "modality": "CT",
+  "caption": "Axial CT of the lower chest: the oesophagus sits behind the trachea and the left atrium, in front of the spine. A regional study; the oesophagus is a collapsed tube seen in context."
+ }
+]

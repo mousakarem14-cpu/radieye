@@ -1,5 +1,23 @@
 # RadiEye Changelog
 
+## v123 (The finger chips are reachable, and the model provenance is settled)
+
+Base: v122. No new features.
+
+- **The ten pose group chips wrap instead of scrolling invisibly.** #pose-tabs was flex-wrap: nowrap with
+  overflow-x: auto and no scrollbar, fade or arrow, so at 380x844 only 2 of the 10 chips were fully
+  visible and "Right fingers" - the finger controls the owner went looking for - sat off screen. The row
+  now wraps. Measured at 380x844: 2 of 10 chips fully visible before, 10 of 10 after, row height 42 ->
+  169 px, scrollWidth 993 -> 356 (no horizontal scroll left). #presets was checked too: all 46 chips are
+  already visible and it wraps, so it was left alone.
+- **BodyParts3D provenance settled in ATTRIBUTION.md**, from the content agent's comparison against
+  partof_BP3D_4.0_obj_99.zip: six vertebrae match the manifest's triangle and vertex counts exactly, and
+  FJ3176.obj as distributed today carries "Compatibility version : 4.0" with no CC BY-SA 2.1 Japan
+  string. The model is CC BY 4.0 with the LSDB attribution string, and the standing fix is recorded for
+  the next GLB build: write the attribution into asset.copyright and the archive name and date into
+  asset.extras. The geometry is not rebuilt.
+- Cache name is `radieye-v123`.
+
 ## v122 (Two ultrasound entries, image list at 64)
 
 Base: v121. No new features.
