@@ -1,5 +1,21 @@
 # RadiEye Changelog
 
+## v122 (Two ultrasound entries, image list at 64)
+
+Base: v121. No new features.
+
+- **The two new ultrasound studies are in.** The content agent's data.json (64 entries) was merged onto the
+  live one (62) rather than replacing it, after checking it was a strict superset: 2 entries added, 0
+  removed, 0 reworded, and every other top-level key (ORGANS, CASES, EX, REVIEW, REGIONS, ...) byte-identical.
+  The two added entries are `aorta / US` ("Abdominal aorta in long axis on ultrasound", Wikimedia Commons,
+  CC BY-SA 4.0) and `kidneys / US` ("Kidney in long axis on ultrasound", Nevit Dilmen, CC BY-SA 3.0).
+- `tools/build.py` regenerated the inline DATA from data.json, so `[OK] index.html inline DATA matches
+  data.json` still passes and the audit stays clean.
+- Verified in the browser: the Kidney sheet now renders the Ultrasound figure with its source and licence
+  links (Nevit Dilmen · Wikimedia Commons (CC BY-SA 3.0), deed at
+  https://creativecommons.org/licenses/by-sa/3.0/), and the Aorta sheet carries its MRI, CT and US figures.
+- Cache name is `radieye-v122`.
+
 ## v121 (Inline data rebuilt from data.json, two article paragraphs, provenance checked)
 
 Base: v120. No new features.

@@ -1,6 +1,10 @@
-# RadiEye v121: Anatomy & Medical Imaging
+# RadiEye v122: Anatomy & Medical Imaging
 
 Educational anatomy and radiology website. Not for diagnosis.
+
+## What changed in v122
+
+Two ultrasound entries added: the abdominal aorta in long axis and the kidney in long axis, bringing the image list to 64. Details in `CHANGELOG.md`.
 
 ## What changed in v121
 

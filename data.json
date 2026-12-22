@@ -4460,6 +4460,34 @@
    "yMax": 144,
    "license_status": "verified_in_source_text",
    "reviewed_on": null
+  },
+  {
+   "organ": "aorta",
+   "modality": "US",
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Abdominal_aorta_ultrasound.jpg?width=960",
+   "page": "https://commons.wikimedia.org/wiki/File:Abdominal_aorta_ultrasound.jpg",
+   "caption": "Abdominal aorta in long axis on ultrasound: a tubular structure with parallel echogenic walls, measured against the depth scale.",
+   "source": "Ptrump16 · Wikimedia Commons (CC BY-SA 4.0)",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "yMin": 176,
+   "yMax": 250,
+   "license_status": "verified_in_source_text",
+   "reviewed_on": null
+  },
+  {
+   "organ": "kidneys",
+   "modality": "US",
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Kidney_ultrasound_110302094823_0955330.jpg?width=960",
+   "page": "https://commons.wikimedia.org/wiki/File:Kidney_ultrasound_110302094823_0955330.jpg",
+   "caption": "Kidney in long axis on ultrasound: the darker cortex around the bright central sinus, with the liver above it.",
+   "source": "Nevit Dilmen · Wikimedia Commons (CC BY-SA 3.0)",
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "yMin": 190,
+   "yMax": 238,
+   "license_status": "verified_in_source_text",
+   "reviewed_on": null
   }
  ],
  "REVIEW": {
