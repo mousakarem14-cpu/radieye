@@ -1,6 +1,6 @@
 {
  "_instructions": "Only items with status 'approved' are shown by the app. Cases and organ lesson links must use https:// URLs. Weekly articles also need a 2-3 sentence Arabic summary (summary_ar) and a free licence (CC BY, CC0 or Public domain); anything else is ignored by index.html even if it is marked approved. Pending and rejected items stay invisible. The weekly job writes candidates here with status 'pending' and opens a pull request; nothing goes live until the owner approves and merges.",
- "updatedAt": "2026-12-21",
+ "updatedAt": "2026-12-22",
  "cases": [],
  "organLessons": {},
  "references": [],
@@ -2211,6 +2211,2944 @@
     {
      "label": "D'Angelo T, Bucolo GM, Yel I, et al. Dual-energy CT late arterial phase iodine maps for the diagnosis of acute non-occlusive mesenteric ischemia. La Radiologia Medica, 2024. CC BY.",
      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11554692/"
+    }
+   ]
+  },
+  {
+   "id": "yt-brain-imaging-1",
+   "status": "approved",
+   "kind": "lecture",
+   "title": "Brain imaging — lecture 1",
+   "title_ar": "فحوصات محاضرة ٢ / تشريح الدماغ",
+   "topic": "Lectures",
+   "topic_ar": "محاضرات",
+   "date": "2026-11-19",
+   "reading_minutes": 37,
+   "summary_en": "Lecture 1 of the brain imaging series, 37 minutes, on the author's YouTube channel.",
+   "summary_ar": "فحوصات محاضرة ٢ / تشريح الدماغ",
+   "licence": "author permission",
+   "source": "YouTube",
+   "journal": "YouTube — التقني زهراء جمال",
+   "url": "https://www.youtube.com/watch?v=OxT-ZD0RhnI",
+   "source_url": "https://www.youtube.com/watch?v=OxT-ZD0RhnI",
+   "author": "Zahraa Jamal",
+   "author_ar": "التقني زهراء جمال",
+   "author_url": "https://youtube.com/@zahraajamal9678",
+   "series": "Brain imaging",
+   "review": "pending",
+   "organs": [],
+   "cases": [],
+   "body": [
+    {
+     "video": {
+      "id": "OxT-ZD0RhnI",
+      "title": "فحوصات محاضرة ٢ / تشريح الدماغ",
+      "duration": 2223
+     }
+    }
+   ],
+   "refs": []
+  },
+  {
+   "id": "yt-brain-imaging-2",
+   "status": "approved",
+   "kind": "lecture",
+   "title": "Brain imaging — lecture 2",
+   "title_ar": "فحوصات محاضرة ٢ / رنين الدماغ",
+   "topic": "Lectures",
+   "topic_ar": "محاضرات",
+   "date": "2026-11-19",
+   "reading_minutes": 48,
+   "summary_en": "Lecture 2 of the brain imaging series, 47 minutes, on the author's YouTube channel.",
+   "summary_ar": "فحوصات محاضرة ٢ / رنين الدماغ",
+   "licence": "author permission",
+   "source": "YouTube",
+   "journal": "YouTube — التقني زهراء جمال",
+   "url": "https://www.youtube.com/watch?v=Ql7p3SUmhHI",
+   "source_url": "https://www.youtube.com/watch?v=Ql7p3SUmhHI",
+   "author": "Zahraa Jamal",
+   "author_ar": "التقني زهراء جمال",
+   "author_url": "https://youtube.com/@zahraajamal9678",
+   "series": "Brain imaging",
+   "review": "pending",
+   "organs": [],
+   "cases": [],
+   "body": [
+    {
+     "video": {
+      "id": "Ql7p3SUmhHI",
+      "title": "فحوصات محاضرة ٢ / رنين الدماغ",
+      "duration": 2874
+     }
+    }
+   ],
+   "refs": []
+  },
+  {
+   "id": "yt-radiation-safety-2",
+   "status": "approved",
+   "kind": "lecture",
+   "title": "Radiation risks — lecture 2",
+   "title_ar": "مخاطر الإشعاع محاضرة 2+3",
+   "topic": "Lectures",
+   "topic_ar": "محاضرات",
+   "date": "2026-11-16",
+   "reading_minutes": 27,
+   "summary_en": "Lecture 2 of the radiation risks series, 27 minutes, on the author's YouTube channel.",
+   "summary_ar": "مخاطر الإشعاع محاضرة 2+3",
+   "licence": "author permission",
+   "source": "YouTube",
+   "journal": "YouTube — التقني زهراء جمال",
+   "url": "https://www.youtube.com/watch?v=3yqWs3s53Ag",
+   "source_url": "https://www.youtube.com/watch?v=3yqWs3s53Ag",
+   "author": "Zahraa Jamal",
+   "author_ar": "التقني زهراء جمال",
+   "author_url": "https://youtube.com/@zahraajamal9678",
+   "series": "Radiation risks",
+   "review": "pending",
+   "organs": [],
+   "cases": [],
+   "body": [
+    {
+     "video": {
+      "id": "3yqWs3s53Ag",
+      "title": "مخاطر الإشعاع محاضرة 2+3",
+      "duration": 1624
+     }
+    }
+   ],
+   "refs": []
+  },
+  {
+   "id": "yt-radiation-safety-4",
+   "status": "approved",
+   "kind": "lecture",
+   "title": "Radiation risks — lecture 4",
+   "title_ar": "مخاطر الإشعاع محاضرة 4",
+   "topic": "Lectures",
+   "topic_ar": "محاضرات",
+   "date": "2026-11-16",
+   "reading_minutes": 13,
+   "summary_en": "Lecture 4 of the radiation risks series, 12 minutes, on the author's YouTube channel.",
+   "summary_ar": "مخاطر الإشعاع محاضرة 4 (Radiation risks)",
+   "licence": "author permission",
+   "source": "YouTube",
+   "journal": "YouTube — التقني زهراء جمال",
+   "url": "https://www.youtube.com/watch?v=-C_nwNkajo8",
+   "source_url": "https://www.youtube.com/watch?v=-C_nwNkajo8",
+   "author": "Zahraa Jamal",
+   "author_ar": "التقني زهراء جمال",
+   "author_url": "https://youtube.com/@zahraajamal9678",
+   "series": "Radiation risks",
+   "review": "pending",
+   "organs": [],
+   "cases": [],
+   "body": [
+    {
+     "video": {
+      "id": "-C_nwNkajo8",
+      "title": "مخاطر الإشعاع محاضرة 4",
+      "duration": 766
+     }
+    }
+   ],
+   "refs": []
+  },
+  {
+   "id": "yt-salivary-glands-6",
+   "status": "approved",
+   "kind": "lecture",
+   "title": "Salivary glands — lecture 6",
+   "title_ar": "Lec6 / Salivary Glands",
+   "topic": "Lectures",
+   "topic_ar": "محاضرات",
+   "date": "2026-12-18",
+   "reading_minutes": 43,
+   "summary_en": "Lecture 6 of the salivary glands series, 43 minutes, on the author's YouTube channel.",
+   "summary_ar": "Lec6 / Salivary Glands (Salivary glands)",
+   "licence": "author permission",
+   "source": "YouTube",
+   "journal": "YouTube — التقني زهراء جمال",
+   "url": "https://www.youtube.com/watch?v=VNjtA8-X740",
+   "source_url": "https://www.youtube.com/watch?v=VNjtA8-X740",
+   "author": "Zahraa Jamal",
+   "author_ar": "التقني زهراء جمال",
+   "author_url": "https://youtube.com/@zahraajamal9678",
+   "series": "Salivary glands",
+   "review": "pending",
+   "organs": [],
+   "cases": [],
+   "body": [
+    {
+     "video": {
+      "id": "VNjtA8-X740",
+      "title": "Lec6 / Salivary Glands",
+      "duration": 2586
+     }
+    }
+   ],
+   "refs": []
+  },
+  {
+   "id": "yt-skull-radiography-1",
+   "status": "approved",
+   "kind": "lecture",
+   "title": "Radiography of the skull — lecture 1",
+   "title_ar": "Radiography of Skull, Lec1",
+   "topic": "Lectures",
+   "topic_ar": "محاضرات",
+   "date": "2026-12-02",
+   "reading_minutes": 36,
+   "summary_en": "Lecture 1 of the radiography of the skull series, 36 minutes, on the author's YouTube channel.",
+   "summary_ar": "Radiography of Skull, Lec1",
+   "licence": "author permission",
+   "source": "YouTube",
+   "journal": "YouTube — التقني زهراء جمال",
+   "url": "https://www.youtube.com/watch?v=nqgyp7umBuo",
+   "source_url": "https://www.youtube.com/watch?v=nqgyp7umBuo",
+   "author": "Zahraa Jamal",
+   "author_ar": "التقني زهراء جمال",
+   "author_url": "https://youtube.com/@zahraajamal9678",
+   "series": "Radiography of the skull",
+   "review": "pending",
+   "organs": [],
+   "cases": [],
+   "body": [
+    {
+     "video": {
+      "id": "nqgyp7umBuo",
+      "title": "Radiography of Skull, Lec1",
+      "duration": 2180
+     }
+    }
+   ],
+   "refs": []
+  },
+  {
+   "id": "yt-skull-radiography-2",
+   "status": "approved",
+   "kind": "lecture",
+   "title": "Radiography of the skull — lecture 2",
+   "title_ar": "Radiography of Skull, Lec2",
+   "topic": "Lectures",
+   "topic_ar": "محاضرات",
+   "date": "2026-12-03",
+   "reading_minutes": 50,
+   "summary_en": "Lecture 2 of the radiography of the skull series, 50 minutes, on the author's YouTube channel.",
+   "summary_ar": "Radiography of Skull, Lec2",
+   "licence": "author permission",
+   "source": "YouTube",
+   "journal": "YouTube — التقني زهراء جمال",
+   "url": "https://www.youtube.com/watch?v=jnAECoZ9LwY",
+   "source_url": "https://www.youtube.com/watch?v=jnAECoZ9LwY",
+   "author": "Zahraa Jamal",
+   "author_ar": "التقني زهراء جمال",
+   "author_url": "https://youtube.com/@zahraajamal9678",
+   "series": "Radiography of the skull",
+   "review": "pending",
+   "organs": [],
+   "cases": [],
+   "body": [
+    {
+     "video": {
+      "id": "jnAECoZ9LwY",
+      "title": "Radiography of Skull, Lec2",
+      "duration": 3029
+     }
+    }
+   ],
+   "refs": []
+  },
+  {
+   "id": "yt-skull-radiography-3",
+   "status": "approved",
+   "kind": "lecture",
+   "title": "Radiography of the skull — lecture 3",
+   "title_ar": "Radiography of Skull, Lec3",
+   "topic": "Lectures",
+   "topic_ar": "محاضرات",
+   "date": "2026-12-04",
+   "reading_minutes": 38,
+   "summary_en": "Lecture 3 of the radiography of the skull series, 37 minutes, on the author's YouTube channel.",
+   "summary_ar": "Radiography of Skull, Lec3",
+   "licence": "author permission",
+   "source": "YouTube",
+   "journal": "YouTube — التقني زهراء جمال",
+   "url": "https://www.youtube.com/watch?v=SqsdUoKyGt8",
+   "source_url": "https://www.youtube.com/watch?v=SqsdUoKyGt8",
+   "author": "Zahraa Jamal",
+   "author_ar": "التقني زهراء جمال",
+   "author_url": "https://youtube.com/@zahraajamal9678",
+   "series": "Radiography of the skull",
+   "review": "pending",
+   "organs": [],
+   "cases": [],
+   "body": [
+    {
+     "video": {
+      "id": "SqsdUoKyGt8",
+      "title": "Radiography of Skull, Lec3",
+      "duration": 2252
+     }
+    }
+   ],
+   "refs": []
+  },
+  {
+   "id": "yt-skull-radiography-5",
+   "status": "approved",
+   "kind": "lecture",
+   "title": "Radiography of the skull — lecture 5",
+   "title_ar": "Radiography of Skull, Lec5",
+   "topic": "Lectures",
+   "topic_ar": "محاضرات",
+   "date": "2026-12-05",
+   "reading_minutes": 32,
+   "summary_en": "Lecture 5 of the radiography of the skull series, 32 minutes, on the author's YouTube channel.",
+   "summary_ar": "Radiography of Skull, Lec5",
+   "licence": "author permission",
+   "source": "YouTube",
+   "journal": "YouTube — التقني زهراء جمال",
+   "url": "https://www.youtube.com/watch?v=4KLGFuoTrKU",
+   "source_url": "https://www.youtube.com/watch?v=4KLGFuoTrKU",
+   "author": "Zahraa Jamal",
+   "author_ar": "التقني زهراء جمال",
+   "author_url": "https://youtube.com/@zahraajamal9678",
+   "series": "Radiography of the skull",
+   "review": "pending",
+   "organs": [],
+   "cases": [],
+   "body": [
+    {
+     "video": {
+      "id": "4KLGFuoTrKU",
+      "title": "Radiography of Skull, Lec5",
+      "duration": 1920
+     }
+    }
+   ],
+   "refs": []
+  },
+  {
+   "id": "yt-special-exams-1",
+   "status": "approved",
+   "kind": "lecture",
+   "title": "Special radiographic examinations — lecture 1",
+   "title_ar": "فحوصات شعاعية خاصة / محاضرة 1",
+   "topic": "Lectures",
+   "topic_ar": "محاضرات",
+   "date": "2026-11-17",
+   "reading_minutes": 26,
+   "summary_en": "Lecture 1 of the special radiographic examinations series, 26 minutes, on the author's YouTube channel.",
+   "summary_ar": "فحوصات شعاعية خاصة / محاضرة 1",
+   "licence": "author permission",
+   "source": "YouTube",
+   "journal": "YouTube — التقني زهراء جمال",
+   "url": "https://www.youtube.com/watch?v=i6Jz9qz9LsY",
+   "source_url": "https://www.youtube.com/watch?v=i6Jz9qz9LsY",
+   "author": "Zahraa Jamal",
+   "author_ar": "التقني زهراء جمال",
+   "author_url": "https://youtube.com/@zahraajamal9678",
+   "series": "Special radiographic examinations",
+   "review": "pending",
+   "organs": [],
+   "cases": [],
+   "body": [
+    {
+     "video": {
+      "id": "i6Jz9qz9LsY",
+      "title": "فحوصات شعاعية خاصة / محاضرة 1",
+      "duration": 1573
+     }
+    }
+   ],
+   "refs": []
+  },
+  {
+   "id": "yt-spine-3",
+   "status": "approved",
+   "kind": "lecture",
+   "title": "Spine imaging — lecture 3",
+   "title_ar": "Myelography / Lec3",
+   "topic": "Lectures",
+   "topic_ar": "محاضرات",
+   "date": "2026-11-20",
+   "reading_minutes": 47,
+   "summary_en": "Lecture 3 of the spine imaging series, 46 minutes, on the author's YouTube channel.",
+   "summary_ar": "Myelography / Lec3 (Spine imaging)",
+   "licence": "author permission",
+   "source": "YouTube",
+   "journal": "YouTube — التقني زهراء جمال",
+   "url": "https://www.youtube.com/watch?v=vpokfjEhJw8",
+   "source_url": "https://www.youtube.com/watch?v=vpokfjEhJw8",
+   "author": "Zahraa Jamal",
+   "author_ar": "التقني زهراء جمال",
+   "author_url": "https://youtube.com/@zahraajamal9678",
+   "series": "Spine imaging",
+   "review": "pending",
+   "organs": [],
+   "cases": [],
+   "body": [
+    {
+     "video": {
+      "id": "vpokfjEhJw8",
+      "title": "Myelography / Lec3",
+      "duration": 2795
+     }
+    }
+   ],
+   "refs": []
+  },
+  {
+   "id": "yt-spine-4",
+   "status": "approved",
+   "kind": "lecture",
+   "title": "Spine imaging — lecture 4",
+   "title_ar": "X-ray and CT Spine / Lec4",
+   "topic": "Lectures",
+   "topic_ar": "محاضرات",
+   "date": "2026-11-21",
+   "reading_minutes": 50,
+   "summary_en": "Lecture 4 of the spine imaging series, 50 minutes, on the author's YouTube channel.",
+   "summary_ar": "X-ray and CT Spine / Lec4",
+   "licence": "author permission",
+   "source": "YouTube",
+   "journal": "YouTube — التقني زهراء جمال",
+   "url": "https://www.youtube.com/watch?v=RYvOeRzEKLg",
+   "source_url": "https://www.youtube.com/watch?v=RYvOeRzEKLg",
+   "author": "Zahraa Jamal",
+   "author_ar": "التقني زهراء جمال",
+   "author_url": "https://youtube.com/@zahraajamal9678",
+   "series": "Spine imaging",
+   "review": "pending",
+   "organs": [],
+   "cases": [],
+   "body": [
+    {
+     "video": {
+      "id": "RYvOeRzEKLg",
+      "title": "X-ray and CT Spine / Lec4",
+      "duration": 3030
+     }
+    }
+   ],
+   "refs": []
+  },
+  {
+   "id": "yt-spine-5",
+   "status": "approved",
+   "kind": "lecture",
+   "title": "Spine imaging — lecture 5",
+   "title_ar": "MRI of Cervical and Lumbar Spine / Lec5",
+   "topic": "Lectures",
+   "topic_ar": "محاضرات",
+   "date": "2026-12-17",
+   "reading_minutes": 56,
+   "summary_en": "Lecture 5 of the spine imaging series, 56 minutes, on the author's YouTube channel.",
+   "summary_ar": "MRI of Cervical and Lumbar Spine / Lec5",
+   "licence": "author permission",
+   "source": "YouTube",
+   "journal": "YouTube — التقني زهراء جمال",
+   "url": "https://www.youtube.com/watch?v=sK_nrNhauNw",
+   "source_url": "https://www.youtube.com/watch?v=sK_nrNhauNw",
+   "author": "Zahraa Jamal",
+   "author_ar": "التقني زهراء جمال",
+   "author_url": "https://youtube.com/@zahraajamal9678",
+   "series": "Spine imaging",
+   "review": "pending",
+   "organs": [],
+   "cases": [],
+   "body": [
+    {
+     "video": {
+      "id": "sK_nrNhauNw",
+      "title": "MRI of Cervical and Lumbar Spine / Lec5",
+      "duration": 3380
+     }
+    }
+   ],
+   "refs": []
+  },
+  {
+   "id": "yt-ultrasound-equipment-1",
+   "status": "approved",
+   "kind": "lecture",
+   "title": "Ultrasound equipment — lecture 1",
+   "title_ar": "Ultrasound Equipment / Lec1",
+   "topic": "Equipment",
+   "topic_ar": "الأجهزة",
+   "date": "",
+   "reading_minutes": 39,
+   "summary_en": "Lecture 1 of the ultrasound equipment series, 39 minutes, on the author's YouTube channel.",
+   "summary_ar": "Ultrasound Equipment / Lec1",
+   "licence": "author permission",
+   "source": "YouTube",
+   "journal": "YouTube — التقني زهراء جمال",
+   "url": "https://www.youtube.com/watch?v=tx07hA_qqWM",
+   "source_url": "https://www.youtube.com/watch?v=tx07hA_qqWM",
+   "author": "Zahraa Jamal",
+   "author_ar": "التقني زهراء جمال",
+   "author_url": "https://youtube.com/@zahraajamal9678",
+   "series": "Ultrasound equipment",
+   "review": "pending",
+   "organs": [],
+   "cases": [],
+   "body": [
+    {
+     "video": {
+      "id": "tx07hA_qqWM",
+      "title": "Ultrasound Equipment / Lec1",
+      "duration": 2360
+     }
+    }
+   ],
+   "refs": []
+  },
+  {
+   "id": "yt-ultrasound-equipment-2",
+   "status": "approved",
+   "kind": "lecture",
+   "title": "Ultrasound equipment — lecture 2",
+   "title_ar": "Ultrasound Equipment / Lec2",
+   "topic": "Equipment",
+   "topic_ar": "الأجهزة",
+   "date": "",
+   "reading_minutes": 46,
+   "summary_en": "Lecture 2 of the ultrasound equipment series, 45 minutes, on the author's YouTube channel.",
+   "summary_ar": "Ultrasound Equipment / Lec2",
+   "licence": "author permission",
+   "source": "YouTube",
+   "journal": "YouTube — التقني زهراء جمال",
+   "url": "https://www.youtube.com/watch?v=V3O3ymCh9es",
+   "source_url": "https://www.youtube.com/watch?v=V3O3ymCh9es",
+   "author": "Zahraa Jamal",
+   "author_ar": "التقني زهراء جمال",
+   "author_url": "https://youtube.com/@zahraajamal9678",
+   "series": "Ultrasound equipment",
+   "review": "pending",
+   "organs": [],
+   "cases": [],
+   "body": [
+    {
+     "video": {
+      "id": "V3O3ymCh9es",
+      "title": "Ultrasound Equipment / Lec2",
+      "duration": 2758
+     }
+    }
+   ],
+   "refs": []
+  },
+  {
+   "id": "yt-ultrasound-equipment-3",
+   "status": "approved",
+   "kind": "lecture",
+   "title": "Ultrasound equipment — lecture 3",
+   "title_ar": "Ultrasound Equipment / Lec3",
+   "topic": "Equipment",
+   "topic_ar": "الأجهزة",
+   "date": "",
+   "reading_minutes": 39,
+   "summary_en": "Lecture 3 of the ultrasound equipment series, 39 minutes, on the author's YouTube channel.",
+   "summary_ar": "Ultrasound Equipment / Lec3",
+   "licence": "author permission",
+   "source": "YouTube",
+   "journal": "YouTube — التقني زهراء جمال",
+   "url": "https://www.youtube.com/watch?v=PLqRB7OXzFw",
+   "source_url": "https://www.youtube.com/watch?v=PLqRB7OXzFw",
+   "author": "Zahraa Jamal",
+   "author_ar": "التقني زهراء جمال",
+   "author_url": "https://youtube.com/@zahraajamal9678",
+   "series": "Ultrasound equipment",
+   "review": "pending",
+   "organs": [],
+   "cases": [],
+   "body": [
+    {
+     "video": {
+      "id": "PLqRB7OXzFw",
+      "title": "Ultrasound Equipment / Lec3",
+      "duration": 2347
+     }
+    }
+   ],
+   "refs": []
+  },
+  {
+   "id": "yt-ultrasound-equipment-4",
+   "status": "approved",
+   "kind": "lecture",
+   "title": "Ultrasound equipment — lecture 4",
+   "title_ar": "Ultrasound Equipment / Lec4",
+   "topic": "Equipment",
+   "topic_ar": "الأجهزة",
+   "date": "",
+   "reading_minutes": 38,
+   "summary_en": "Lecture 4 of the ultrasound equipment series, 37 minutes, on the author's YouTube channel.",
+   "summary_ar": "Ultrasound Equipment / Lec4",
+   "licence": "author permission",
+   "source": "YouTube",
+   "journal": "YouTube — التقني زهراء جمال",
+   "url": "https://www.youtube.com/watch?v=Qh3v6tAEKAc",
+   "source_url": "https://www.youtube.com/watch?v=Qh3v6tAEKAc",
+   "author": "Zahraa Jamal",
+   "author_ar": "التقني زهراء جمال",
+   "author_url": "https://youtube.com/@zahraajamal9678",
+   "series": "Ultrasound equipment",
+   "review": "pending",
+   "organs": [],
+   "cases": [],
+   "body": [
+    {
+     "video": {
+      "id": "Qh3v6tAEKAc",
+      "title": "Ultrasound Equipment / Lec4",
+      "duration": 2251
+     }
+    }
+   ],
+   "refs": []
+  },
+  {
+   "id": "yt-ultrasound-physics-1",
+   "status": "approved",
+   "kind": "lecture",
+   "title": "Ultrasound physics review — lecture 1",
+   "title_ar": "مراجعة وأسئلة محاضرة 1 فيزياء السونار",
+   "topic": "Equipment",
+   "topic_ar": "الأجهزة",
+   "date": "2026-11-27",
+   "reading_minutes": 29,
+   "summary_en": "Lecture 1 of the ultrasound physics review series, 29 minutes, on the author's YouTube channel.",
+   "summary_ar": "مراجعة وأسئلة محاضرة 1 فيزياء السونار",
+   "licence": "author permission",
+   "source": "YouTube",
+   "journal": "YouTube — التقني زهراء جمال",
+   "url": "https://www.youtube.com/watch?v=h4x24GPgQmI",
+   "source_url": "https://www.youtube.com/watch?v=h4x24GPgQmI",
+   "author": "Zahraa Jamal",
+   "author_ar": "التقني زهراء جمال",
+   "author_url": "https://youtube.com/@zahraajamal9678",
+   "series": "Ultrasound physics review",
+   "review": "pending",
+   "organs": [],
+   "cases": [],
+   "body": [
+    {
+     "video": {
+      "id": "h4x24GPgQmI",
+      "title": "مراجعة وأسئلة محاضرة 1 فيزياء السونار",
+      "duration": 1752
+     }
+    }
+   ],
+   "refs": []
+  },
+  {
+   "id": "yt-ultrasound-physics-2",
+   "status": "approved",
+   "kind": "lecture",
+   "title": "Ultrasound physics review — lecture 2",
+   "title_ar": "مراجعة وأسئلة محاضرة 2 فيزياء السونار",
+   "topic": "Equipment",
+   "topic_ar": "الأجهزة",
+   "date": "2026-11-28",
+   "reading_minutes": 57,
+   "summary_en": "Lecture 2 of the ultrasound physics review series, 56 minutes, on the author's YouTube channel.",
+   "summary_ar": "مراجعة وأسئلة محاضرة 2 فيزياء السونار",
+   "licence": "author permission",
+   "source": "YouTube",
+   "journal": "YouTube — التقني زهراء جمال",
+   "url": "https://www.youtube.com/watch?v=pRscG6gjsQs",
+   "source_url": "https://www.youtube.com/watch?v=pRscG6gjsQs",
+   "author": "Zahraa Jamal",
+   "author_ar": "التقني زهراء جمال",
+   "author_url": "https://youtube.com/@zahraajamal9678",
+   "series": "Ultrasound physics review",
+   "review": "pending",
+   "organs": [],
+   "cases": [],
+   "body": [
+    {
+     "video": {
+      "id": "pRscG6gjsQs",
+      "title": "مراجعة وأسئلة محاضرة 2 فيزياء السونار",
+      "duration": 3392
+     }
+    }
+   ],
+   "refs": []
+  },
+  {
+   "id": "tg-lower-limb-01",
+   "status": "approved",
+   "kind": "lesson",
+   "title": "Lower limb, lecture 1: Pelvis bone",
+   "title_ar": "الأطراف السفلى، محاضرة 1: Pelvis bone",
+   "topic": "Lower limb",
+   "topic_ar": "الأطراف السفلى",
+   "date": "2025-10-11",
+   "reading_minutes": 5,
+   "summary_en": "Lower limb, lecture 1: Pelvis bone. 71 posts in the sequence, in the author's own words; the rest stays on Telegram.",
+   "summary_ar": "حزام الحوض \"Pelvic girdle\" أو عظام الحوض \"Bony pelvis\" . · عظام الحوض هي 3 عظام رئيسية؛ 1_ Hip bone 2_ Sacrum 3_ Coccyx · Hip bone: 1_ ilium 2_ Pubis 3_ Ischium · بعدما عرفنا العظام التلاثة المكونة للHip bone، هسه لازم نعرف المفاصل وهم…",
+   "licence": "author permission",
+   "source": "Telegram — RadiEye Anatomy",
+   "journal": "Telegram — RadiEye Anatomy",
+   "url": "https://t.me/anatomybyzhr/12",
+   "source_url": "https://t.me/anatomybyzhr/12",
+   "author": "Zahraa Jamal",
+   "author_ar": "التقني زهراء جمال",
+   "author_url": "https://t.me/anatomybyzhr",
+   "series": "Lower limb — radiographic anatomy, course 1",
+   "review": "pending",
+   "organs": [],
+   "cases": [],
+   "body": [
+    {
+     "telegram": 12
+    },
+    {
+     "h": "The rest of this lesson on Telegram"
+    },
+    {
+     "links": [
+      {
+       "label": "Post 13",
+       "url": "https://t.me/anatomybyzhr/13"
+      },
+      {
+       "label": "Post 14",
+       "url": "https://t.me/anatomybyzhr/14"
+      },
+      {
+       "label": "Post 15",
+       "url": "https://t.me/anatomybyzhr/15"
+      },
+      {
+       "label": "Post 16",
+       "url": "https://t.me/anatomybyzhr/16"
+      },
+      {
+       "label": "Post 17",
+       "url": "https://t.me/anatomybyzhr/17"
+      },
+      {
+       "label": "Post 18",
+       "url": "https://t.me/anatomybyzhr/18"
+      },
+      {
+       "label": "Post 19",
+       "url": "https://t.me/anatomybyzhr/19"
+      },
+      {
+       "label": "Post 20",
+       "url": "https://t.me/anatomybyzhr/20"
+      },
+      {
+       "label": "Post 21",
+       "url": "https://t.me/anatomybyzhr/21"
+      },
+      {
+       "label": "Post 22",
+       "url": "https://t.me/anatomybyzhr/22"
+      },
+      {
+       "label": "Post 23",
+       "url": "https://t.me/anatomybyzhr/23"
+      },
+      {
+       "label": "Post 26",
+       "url": "https://t.me/anatomybyzhr/26"
+      },
+      {
+       "label": "Post 27",
+       "url": "https://t.me/anatomybyzhr/27"
+      },
+      {
+       "label": "Post 28",
+       "url": "https://t.me/anatomybyzhr/28"
+      },
+      {
+       "label": "Post 29",
+       "url": "https://t.me/anatomybyzhr/29"
+      },
+      {
+       "label": "Post 30",
+       "url": "https://t.me/anatomybyzhr/30"
+      },
+      {
+       "label": "Post 31",
+       "url": "https://t.me/anatomybyzhr/31"
+      },
+      {
+       "label": "Post 32",
+       "url": "https://t.me/anatomybyzhr/32"
+      },
+      {
+       "label": "Post 33",
+       "url": "https://t.me/anatomybyzhr/33"
+      },
+      {
+       "label": "Post 34",
+       "url": "https://t.me/anatomybyzhr/34"
+      },
+      {
+       "label": "Post 35",
+       "url": "https://t.me/anatomybyzhr/35"
+      },
+      {
+       "label": "Post 36",
+       "url": "https://t.me/anatomybyzhr/36"
+      },
+      {
+       "label": "Post 37",
+       "url": "https://t.me/anatomybyzhr/37"
+      },
+      {
+       "label": "Post 38",
+       "url": "https://t.me/anatomybyzhr/38"
+      },
+      {
+       "label": "Post 39",
+       "url": "https://t.me/anatomybyzhr/39"
+      },
+      {
+       "label": "Post 40",
+       "url": "https://t.me/anatomybyzhr/40"
+      },
+      {
+       "label": "Post 41",
+       "url": "https://t.me/anatomybyzhr/41"
+      },
+      {
+       "label": "Post 42",
+       "url": "https://t.me/anatomybyzhr/42"
+      },
+      {
+       "label": "Post 44",
+       "url": "https://t.me/anatomybyzhr/44"
+      },
+      {
+       "label": "Post 49",
+       "url": "https://t.me/anatomybyzhr/49"
+      }
+     ]
+    }
+   ],
+   "refs": []
+  },
+  {
+   "id": "tg-lower-limb-02",
+   "status": "approved",
+   "kind": "lesson",
+   "title": "Lower limb, lecture 2: Femur",
+   "title_ar": "الأطراف السفلى، محاضرة 2: Femur",
+   "topic": "Lower limb",
+   "topic_ar": "الأطراف السفلى",
+   "date": "2025-10-16",
+   "reading_minutes": 1,
+   "summary_en": "Lower limb, lecture 2: Femur. 26 posts in the sequence, in the author's own words; the rest stays on Telegram.",
+   "summary_ar": "Proximal of femur 👆 · Shaft of femur 👆 · Distal of femur 👆 · رح ابلش انغر 🤣 🥳 · مرحبا أصدقائي بالنسبة لطلاب الجامعات( عدا جامعة العين ) بالنسبة للتشريح كورس أول اللي هو (Lower limb) أني دا اشرحه حسب منهج الدكتور مالتنا، بس أكيد تكدرون…",
+   "licence": "author permission",
+   "source": "Telegram — RadiEye Anatomy",
+   "journal": "Telegram — RadiEye Anatomy",
+   "url": "https://t.me/anatomybyzhr/83",
+   "source_url": "https://t.me/anatomybyzhr/83",
+   "author": "Zahraa Jamal",
+   "author_ar": "التقني زهراء جمال",
+   "author_url": "https://t.me/anatomybyzhr",
+   "series": "Lower limb — radiographic anatomy, course 1",
+   "review": "pending",
+   "organs": [],
+   "cases": [],
+   "body": [
+    {
+     "postlink": 83
+    },
+    {
+     "h": "The rest of this lesson on Telegram"
+    },
+    {
+     "links": [
+      {
+       "label": "Post 84",
+       "url": "https://t.me/anatomybyzhr/84"
+      },
+      {
+       "label": "Post 85",
+       "url": "https://t.me/anatomybyzhr/85"
+      },
+      {
+       "label": "Post 86",
+       "url": "https://t.me/anatomybyzhr/86"
+      },
+      {
+       "label": "Post 87",
+       "url": "https://t.me/anatomybyzhr/87"
+      },
+      {
+       "label": "Post 88",
+       "url": "https://t.me/anatomybyzhr/88"
+      },
+      {
+       "label": "Post 89",
+       "url": "https://t.me/anatomybyzhr/89"
+      },
+      {
+       "label": "Post 90",
+       "url": "https://t.me/anatomybyzhr/90"
+      },
+      {
+       "label": "Post 91",
+       "url": "https://t.me/anatomybyzhr/91"
+      },
+      {
+       "label": "Post 92",
+       "url": "https://t.me/anatomybyzhr/92"
+      },
+      {
+       "label": "Post 93",
+       "url": "https://t.me/anatomybyzhr/93"
+      },
+      {
+       "label": "Post 94",
+       "url": "https://t.me/anatomybyzhr/94"
+      },
+      {
+       "label": "Post 95",
+       "url": "https://t.me/anatomybyzhr/95"
+      },
+      {
+       "label": "Post 96",
+       "url": "https://t.me/anatomybyzhr/96"
+      },
+      {
+       "label": "Post 97",
+       "url": "https://t.me/anatomybyzhr/97"
+      },
+      {
+       "label": "Post 98",
+       "url": "https://t.me/anatomybyzhr/98"
+      },
+      {
+       "label": "Post 100",
+       "url": "https://t.me/anatomybyzhr/100"
+      },
+      {
+       "label": "Post 103",
+       "url": "https://t.me/anatomybyzhr/103"
+      },
+      {
+       "label": "Post 106",
+       "url": "https://t.me/anatomybyzhr/106"
+      },
+      {
+       "label": "Post 108",
+       "url": "https://t.me/anatomybyzhr/108"
+      }
+     ]
+    }
+   ],
+   "refs": []
+  },
+  {
+   "id": "tg-lower-limb-03",
+   "status": "approved",
+   "kind": "lesson",
+   "title": "Lower limb, lecture 3: Tibia, fibula and patella",
+   "title_ar": "الأطراف السفلى، محاضرة 3: Tibia, fibula and patella",
+   "topic": "Lower limb",
+   "topic_ar": "الأطراف السفلى",
+   "date": "2025-10-22",
+   "reading_minutes": 1,
+   "summary_en": "Lower limb, lecture 3: Tibia, fibula and patella. 73 posts in the sequence, in the author's own words; the rest stays on Telegram.",
+   "summary_ar": "اليوم رح نشرح عن ال Tibia Fibula Patella · proximal of tibia 👆 · shaft of tibia 👆 · distal of tibia 👆 · fractures and ossification of fibula 👆 · Osteoblastoma · Osteoblastoma · Osteoblastoma 680 views 18:36 · بالتوفيق جميعاً ❤️ · ضروري…",
+   "licence": "author permission",
+   "source": "Telegram — RadiEye Anatomy",
+   "journal": "Telegram — RadiEye Anatomy",
+   "url": "https://t.me/anatomybyzhr/109",
+   "source_url": "https://t.me/anatomybyzhr/109",
+   "author": "Zahraa Jamal",
+   "author_ar": "التقني زهراء جمال",
+   "author_url": "https://t.me/anatomybyzhr",
+   "series": "Lower limb — radiographic anatomy, course 1",
+   "review": "pending",
+   "organs": [],
+   "cases": [],
+   "body": [
+    {
+     "telegram": 109
+    },
+    {
+     "h": "The rest of this lesson on Telegram"
+    },
+    {
+     "links": [
+      {
+       "label": "Post 111",
+       "url": "https://t.me/anatomybyzhr/111"
+      },
+      {
+       "label": "Post 112",
+       "url": "https://t.me/anatomybyzhr/112"
+      },
+      {
+       "label": "Post 113",
+       "url": "https://t.me/anatomybyzhr/113"
+      },
+      {
+       "label": "Post 114",
+       "url": "https://t.me/anatomybyzhr/114"
+      },
+      {
+       "label": "Post 115",
+       "url": "https://t.me/anatomybyzhr/115"
+      },
+      {
+       "label": "Post 116",
+       "url": "https://t.me/anatomybyzhr/116"
+      },
+      {
+       "label": "Post 117",
+       "url": "https://t.me/anatomybyzhr/117"
+      },
+      {
+       "label": "Post 118",
+       "url": "https://t.me/anatomybyzhr/118"
+      },
+      {
+       "label": "Post 122",
+       "url": "https://t.me/anatomybyzhr/122"
+      },
+      {
+       "label": "Post 128",
+       "url": "https://t.me/anatomybyzhr/128"
+      },
+      {
+       "label": "Post 129",
+       "url": "https://t.me/anatomybyzhr/129"
+      },
+      {
+       "label": "Post 130",
+       "url": "https://t.me/anatomybyzhr/130"
+      },
+      {
+       "label": "Post 131",
+       "url": "https://t.me/anatomybyzhr/131"
+      },
+      {
+       "label": "Post 132",
+       "url": "https://t.me/anatomybyzhr/132"
+      },
+      {
+       "label": "Post 133",
+       "url": "https://t.me/anatomybyzhr/133"
+      },
+      {
+       "label": "Post 134",
+       "url": "https://t.me/anatomybyzhr/134"
+      },
+      {
+       "label": "Post 135",
+       "url": "https://t.me/anatomybyzhr/135"
+      },
+      {
+       "label": "Post 148",
+       "url": "https://t.me/anatomybyzhr/148"
+      },
+      {
+       "label": "Post 149",
+       "url": "https://t.me/anatomybyzhr/149"
+      },
+      {
+       "label": "Post 150",
+       "url": "https://t.me/anatomybyzhr/150"
+      },
+      {
+       "label": "Post 151",
+       "url": "https://t.me/anatomybyzhr/151"
+      },
+      {
+       "label": "Post 152",
+       "url": "https://t.me/anatomybyzhr/152"
+      },
+      {
+       "label": "Post 153",
+       "url": "https://t.me/anatomybyzhr/153"
+      },
+      {
+       "label": "Post 154",
+       "url": "https://t.me/anatomybyzhr/154"
+      },
+      {
+       "label": "Post 155",
+       "url": "https://t.me/anatomybyzhr/155"
+      },
+      {
+       "label": "Post 156",
+       "url": "https://t.me/anatomybyzhr/156"
+      },
+      {
+       "label": "Post 157",
+       "url": "https://t.me/anatomybyzhr/157"
+      },
+      {
+       "label": "Post 158",
+       "url": "https://t.me/anatomybyzhr/158"
+      },
+      {
+       "label": "Post 159",
+       "url": "https://t.me/anatomybyzhr/159"
+      },
+      {
+       "label": "Post 160",
+       "url": "https://t.me/anatomybyzhr/160"
+      }
+     ]
+    }
+   ],
+   "refs": []
+  },
+  {
+   "id": "tg-lower-limb-04",
+   "status": "approved",
+   "kind": "lesson",
+   "title": "Lower limb, lecture 4: Foot",
+   "title_ar": "الأطراف السفلى، محاضرة 4: Foot",
+   "topic": "Lower limb",
+   "topic_ar": "الأطراف السفلى",
+   "date": "2025-10-29",
+   "reading_minutes": 1,
+   "summary_en": "Lower limb, lecture 4: Foot. 182 posts in the sequence, in the author's own words; the rest stays on Telegram.",
+   "summary_ar": "صباح الخير أصدقائي اليوم رح نشرح الFoot · بيشنت فيميل عمرها 55 تعاني من سمنة خفيفة وضغط دم، وعندها الم شديد بكعب القدم اليسرى · التشخيص مالتها \"double supr\" وهاي الحالة تعتبر قليلة أو نادرة · أن يكون عنده بدل الheel supr الوحدة تكون ثنين…",
+   "licence": "author permission",
+   "source": "Telegram — RadiEye Anatomy",
+   "journal": "Telegram — RadiEye Anatomy",
+   "url": "https://t.me/anatomybyzhr/182",
+   "source_url": "https://t.me/anatomybyzhr/182",
+   "author": "Zahraa Jamal",
+   "author_ar": "التقني زهراء جمال",
+   "author_url": "https://t.me/anatomybyzhr",
+   "series": "Lower limb — radiographic anatomy, course 1",
+   "review": "pending",
+   "organs": [],
+   "cases": [],
+   "body": [
+    {
+     "telegram": 182
+    },
+    {
+     "h": "The rest of this lesson on Telegram"
+    },
+    {
+     "links": [
+      {
+       "label": "Post 183",
+       "url": "https://t.me/anatomybyzhr/183"
+      },
+      {
+       "label": "Post 184",
+       "url": "https://t.me/anatomybyzhr/184"
+      },
+      {
+       "label": "Post 185",
+       "url": "https://t.me/anatomybyzhr/185"
+      },
+      {
+       "label": "Post 186",
+       "url": "https://t.me/anatomybyzhr/186"
+      },
+      {
+       "label": "Post 187",
+       "url": "https://t.me/anatomybyzhr/187"
+      },
+      {
+       "label": "Post 188",
+       "url": "https://t.me/anatomybyzhr/188"
+      },
+      {
+       "label": "Post 189",
+       "url": "https://t.me/anatomybyzhr/189"
+      },
+      {
+       "label": "Post 191",
+       "url": "https://t.me/anatomybyzhr/191"
+      },
+      {
+       "label": "Post 192",
+       "url": "https://t.me/anatomybyzhr/192"
+      },
+      {
+       "label": "Post 193",
+       "url": "https://t.me/anatomybyzhr/193"
+      },
+      {
+       "label": "Post 194",
+       "url": "https://t.me/anatomybyzhr/194"
+      },
+      {
+       "label": "Post 196",
+       "url": "https://t.me/anatomybyzhr/196"
+      },
+      {
+       "label": "Post 197",
+       "url": "https://t.me/anatomybyzhr/197"
+      },
+      {
+       "label": "Post 198",
+       "url": "https://t.me/anatomybyzhr/198"
+      },
+      {
+       "label": "Post 199",
+       "url": "https://t.me/anatomybyzhr/199"
+      },
+      {
+       "label": "Post 200",
+       "url": "https://t.me/anatomybyzhr/200"
+      },
+      {
+       "label": "Post 201",
+       "url": "https://t.me/anatomybyzhr/201"
+      },
+      {
+       "label": "Post 202",
+       "url": "https://t.me/anatomybyzhr/202"
+      },
+      {
+       "label": "Post 203",
+       "url": "https://t.me/anatomybyzhr/203"
+      },
+      {
+       "label": "Post 204",
+       "url": "https://t.me/anatomybyzhr/204"
+      },
+      {
+       "label": "Post 206",
+       "url": "https://t.me/anatomybyzhr/206"
+      },
+      {
+       "label": "Post 226",
+       "url": "https://t.me/anatomybyzhr/226"
+      },
+      {
+       "label": "Post 227",
+       "url": "https://t.me/anatomybyzhr/227"
+      },
+      {
+       "label": "Post 228",
+       "url": "https://t.me/anatomybyzhr/228"
+      },
+      {
+       "label": "Post 229",
+       "url": "https://t.me/anatomybyzhr/229"
+      },
+      {
+       "label": "Post 230",
+       "url": "https://t.me/anatomybyzhr/230"
+      },
+      {
+       "label": "Post 231",
+       "url": "https://t.me/anatomybyzhr/231"
+      },
+      {
+       "label": "Post 232",
+       "url": "https://t.me/anatomybyzhr/232"
+      },
+      {
+       "label": "Post 233",
+       "url": "https://t.me/anatomybyzhr/233"
+      },
+      {
+       "label": "Post 234",
+       "url": "https://t.me/anatomybyzhr/234"
+      }
+     ]
+    }
+   ],
+   "refs": []
+  },
+  {
+   "id": "tg-lower-limb-05",
+   "status": "approved",
+   "kind": "lesson",
+   "title": "Lower limb, lecture 5: Hip joint",
+   "title_ar": "الأطراف السفلى، محاضرة 5: Hip joint",
+   "topic": "Lower limb",
+   "topic_ar": "الأطراف السفلى",
+   "date": "2025-11-11",
+   "reading_minutes": 2,
+   "summary_en": "Lower limb, lecture 5: Hip joint. 126 posts in the sequence, in the author's own words; the rest stays on Telegram.",
+   "summary_ar": "شنو البوزشن؟ ودتشوفون فدشي مو طبيعي لو لا؟ · ذني السسمويد بون وجودهم طبيعي · Fracture شوفوا الفرق بين الكسر وبين الالتحام اللي لسه ما صير عنده لأنه طفل فلسه الShaft ما مسوي fusion ويه ال Distal · وحدة من عجائب الدنيا اللي شفتها اليوم: 🤣 😭",
+   "licence": "author permission",
+   "source": "Telegram — RadiEye Anatomy",
+   "journal": "Telegram — RadiEye Anatomy",
+   "url": "https://t.me/anatomybyzhr/364",
+   "source_url": "https://t.me/anatomybyzhr/364",
+   "author": "Zahraa Jamal",
+   "author_ar": "التقني زهراء جمال",
+   "author_url": "https://t.me/anatomybyzhr",
+   "series": "Lower limb — radiographic anatomy, course 1",
+   "review": "pending",
+   "organs": [],
+   "cases": [],
+   "body": [
+    {
+     "postlink": 364
+    },
+    {
+     "h": "The rest of this lesson on Telegram"
+    },
+    {
+     "links": [
+      {
+       "label": "Post 365",
+       "url": "https://t.me/anatomybyzhr/365"
+      },
+      {
+       "label": "Post 366",
+       "url": "https://t.me/anatomybyzhr/366"
+      },
+      {
+       "label": "Post 367",
+       "url": "https://t.me/anatomybyzhr/367"
+      },
+      {
+       "label": "Post 368",
+       "url": "https://t.me/anatomybyzhr/368"
+      },
+      {
+       "label": "Post 369",
+       "url": "https://t.me/anatomybyzhr/369"
+      },
+      {
+       "label": "Post 370",
+       "url": "https://t.me/anatomybyzhr/370"
+      },
+      {
+       "label": "Post 371",
+       "url": "https://t.me/anatomybyzhr/371"
+      },
+      {
+       "label": "Post 372",
+       "url": "https://t.me/anatomybyzhr/372"
+      },
+      {
+       "label": "Post 373",
+       "url": "https://t.me/anatomybyzhr/373"
+      },
+      {
+       "label": "Post 374",
+       "url": "https://t.me/anatomybyzhr/374"
+      },
+      {
+       "label": "Post 376",
+       "url": "https://t.me/anatomybyzhr/376"
+      },
+      {
+       "label": "Post 380",
+       "url": "https://t.me/anatomybyzhr/380"
+      },
+      {
+       "label": "Post 381",
+       "url": "https://t.me/anatomybyzhr/381"
+      },
+      {
+       "label": "Post 382",
+       "url": "https://t.me/anatomybyzhr/382"
+      },
+      {
+       "label": "Post 383",
+       "url": "https://t.me/anatomybyzhr/383"
+      },
+      {
+       "label": "Post 386",
+       "url": "https://t.me/anatomybyzhr/386"
+      },
+      {
+       "label": "Post 391",
+       "url": "https://t.me/anatomybyzhr/391"
+      },
+      {
+       "label": "Post 392",
+       "url": "https://t.me/anatomybyzhr/392"
+      },
+      {
+       "label": "Post 394",
+       "url": "https://t.me/anatomybyzhr/394"
+      },
+      {
+       "label": "Post 397",
+       "url": "https://t.me/anatomybyzhr/397"
+      },
+      {
+       "label": "Post 419",
+       "url": "https://t.me/anatomybyzhr/419"
+      },
+      {
+       "label": "Post 420",
+       "url": "https://t.me/anatomybyzhr/420"
+      },
+      {
+       "label": "Post 421",
+       "url": "https://t.me/anatomybyzhr/421"
+      },
+      {
+       "label": "Post 422",
+       "url": "https://t.me/anatomybyzhr/422"
+      },
+      {
+       "label": "Post 423",
+       "url": "https://t.me/anatomybyzhr/423"
+      },
+      {
+       "label": "Post 424",
+       "url": "https://t.me/anatomybyzhr/424"
+      },
+      {
+       "label": "Post 425",
+       "url": "https://t.me/anatomybyzhr/425"
+      },
+      {
+       "label": "Post 426",
+       "url": "https://t.me/anatomybyzhr/426"
+      },
+      {
+       "label": "Post 427",
+       "url": "https://t.me/anatomybyzhr/427"
+      },
+      {
+       "label": "Post 428",
+       "url": "https://t.me/anatomybyzhr/428"
+      }
+     ]
+    }
+   ],
+   "refs": []
+  },
+  {
+   "id": "tg-lower-limb-06",
+   "status": "approved",
+   "kind": "lesson",
+   "title": "Lower limb, lecture 6: Knee joint",
+   "title_ar": "الأطراف السفلى، محاضرة 6: Knee joint",
+   "topic": "Lower limb",
+   "topic_ar": "الأطراف السفلى",
+   "date": "2025-12-09",
+   "reading_minutes": 1,
+   "summary_en": "Lower limb, lecture 6: Knee joint. 35 posts in the sequence, in the author's own words; the rest stays on Telegram.",
+   "summary_ar": "المحاضرة السادسة · MRI sagittal plan",
+   "licence": "author permission",
+   "source": "Telegram — RadiEye Anatomy",
+   "journal": "Telegram — RadiEye Anatomy",
+   "url": "https://t.me/anatomybyzhr/490",
+   "source_url": "https://t.me/anatomybyzhr/490",
+   "author": "Zahraa Jamal",
+   "author_ar": "التقني زهراء جمال",
+   "author_url": "https://t.me/anatomybyzhr",
+   "series": "Lower limb — radiographic anatomy, course 1",
+   "review": "pending",
+   "organs": [],
+   "cases": [],
+   "body": [
+    {
+     "postlink": 490
+    },
+    {
+     "h": "The rest of this lesson on Telegram"
+    },
+    {
+     "links": [
+      {
+       "label": "Post 491",
+       "url": "https://t.me/anatomybyzhr/491"
+      },
+      {
+       "label": "Post 492",
+       "url": "https://t.me/anatomybyzhr/492"
+      },
+      {
+       "label": "Post 493",
+       "url": "https://t.me/anatomybyzhr/493"
+      },
+      {
+       "label": "Post 495",
+       "url": "https://t.me/anatomybyzhr/495"
+      },
+      {
+       "label": "Post 496",
+       "url": "https://t.me/anatomybyzhr/496"
+      },
+      {
+       "label": "Post 497",
+       "url": "https://t.me/anatomybyzhr/497"
+      },
+      {
+       "label": "Post 498",
+       "url": "https://t.me/anatomybyzhr/498"
+      },
+      {
+       "label": "Post 499",
+       "url": "https://t.me/anatomybyzhr/499"
+      },
+      {
+       "label": "Post 501",
+       "url": "https://t.me/anatomybyzhr/501"
+      },
+      {
+       "label": "Post 502",
+       "url": "https://t.me/anatomybyzhr/502"
+      },
+      {
+       "label": "Post 503",
+       "url": "https://t.me/anatomybyzhr/503"
+      },
+      {
+       "label": "Post 504",
+       "url": "https://t.me/anatomybyzhr/504"
+      },
+      {
+       "label": "Post 505",
+       "url": "https://t.me/anatomybyzhr/505"
+      },
+      {
+       "label": "Post 506",
+       "url": "https://t.me/anatomybyzhr/506"
+      },
+      {
+       "label": "Post 507",
+       "url": "https://t.me/anatomybyzhr/507"
+      },
+      {
+       "label": "Post 508",
+       "url": "https://t.me/anatomybyzhr/508"
+      },
+      {
+       "label": "Post 509",
+       "url": "https://t.me/anatomybyzhr/509"
+      },
+      {
+       "label": "Post 510",
+       "url": "https://t.me/anatomybyzhr/510"
+      },
+      {
+       "label": "Post 511",
+       "url": "https://t.me/anatomybyzhr/511"
+      },
+      {
+       "label": "Post 512",
+       "url": "https://t.me/anatomybyzhr/512"
+      }
+     ]
+    }
+   ],
+   "refs": []
+  },
+  {
+   "id": "tg-lower-limb-07",
+   "status": "approved",
+   "kind": "lesson",
+   "title": "Lower limb, lecture 7: Ankle joint",
+   "title_ar": "الأطراف السفلى، محاضرة 7: Ankle joint",
+   "topic": "Lower limb",
+   "topic_ar": "الأطراف السفلى",
+   "date": "2025-12-10",
+   "reading_minutes": 1,
+   "summary_en": "Lower limb, lecture 7: Ankle joint. 17 posts in the sequence, in the author's own words; the rest stays on Telegram.",
+   "summary_ar": "المحاضرة السابعة 👆 · صباح الخير طلاب",
+   "licence": "author permission",
+   "source": "Telegram — RadiEye Anatomy",
+   "journal": "Telegram — RadiEye Anatomy",
+   "url": "https://t.me/anatomybyzhr/525",
+   "source_url": "https://t.me/anatomybyzhr/525",
+   "author": "Zahraa Jamal",
+   "author_ar": "التقني زهراء جمال",
+   "author_url": "https://t.me/anatomybyzhr",
+   "series": "Lower limb — radiographic anatomy, course 1",
+   "review": "pending",
+   "organs": [],
+   "cases": [],
+   "body": [
+    {
+     "postlink": 525
+    },
+    {
+     "h": "The rest of this lesson on Telegram"
+    },
+    {
+     "links": [
+      {
+       "label": "Post 526",
+       "url": "https://t.me/anatomybyzhr/526"
+      },
+      {
+       "label": "Post 527",
+       "url": "https://t.me/anatomybyzhr/527"
+      },
+      {
+       "label": "Post 528",
+       "url": "https://t.me/anatomybyzhr/528"
+      },
+      {
+       "label": "Post 529",
+       "url": "https://t.me/anatomybyzhr/529"
+      },
+      {
+       "label": "Post 538",
+       "url": "https://t.me/anatomybyzhr/538"
+      },
+      {
+       "label": "Post 540",
+       "url": "https://t.me/anatomybyzhr/540"
+      }
+     ]
+    }
+   ],
+   "refs": []
+  },
+  {
+   "id": "tg-lower-limb-08",
+   "status": "approved",
+   "kind": "lesson",
+   "title": "Lower limb, lecture 8: Arteries and veins of the lower limb",
+   "title_ar": "الأطراف السفلى، محاضرة 8: Arteries and veins of the lower limb",
+   "topic": "Lower limb",
+   "topic_ar": "الأطراف السفلى",
+   "date": "2025-12-12",
+   "reading_minutes": 1,
+   "summary_en": "Lower limb, lecture 8: Arteries and veins of the lower limb. 14 posts in the sequence, in the author's own words; the rest stays on Telegram.",
+   "summary_ar": "Artery of femur 👆🏻 · Artery of knee 👆🏻 · هذا المنظر الطبيعي لشرايين القدم ركزوا فقط على اختصاراتهن · Artery of leg 👆🏻 · Artery of foot 👆🏻",
+   "licence": "author permission",
+   "source": "Telegram — RadiEye Anatomy",
+   "journal": "Telegram — RadiEye Anatomy",
+   "url": "https://t.me/anatomybyzhr/542",
+   "source_url": "https://t.me/anatomybyzhr/542",
+   "author": "Zahraa Jamal",
+   "author_ar": "التقني زهراء جمال",
+   "author_url": "https://t.me/anatomybyzhr",
+   "series": "Lower limb — radiographic anatomy, course 1",
+   "review": "pending",
+   "organs": [],
+   "cases": [],
+   "body": [
+    {
+     "postlink": 542
+    },
+    {
+     "h": "The rest of this lesson on Telegram"
+    },
+    {
+     "links": [
+      {
+       "label": "Post 543",
+       "url": "https://t.me/anatomybyzhr/543"
+      },
+      {
+       "label": "Post 544",
+       "url": "https://t.me/anatomybyzhr/544"
+      },
+      {
+       "label": "Post 545",
+       "url": "https://t.me/anatomybyzhr/545"
+      },
+      {
+       "label": "Post 546",
+       "url": "https://t.me/anatomybyzhr/546"
+      },
+      {
+       "label": "Post 547",
+       "url": "https://t.me/anatomybyzhr/547"
+      },
+      {
+       "label": "Post 548",
+       "url": "https://t.me/anatomybyzhr/548"
+      },
+      {
+       "label": "Post 549",
+       "url": "https://t.me/anatomybyzhr/549"
+      },
+      {
+       "label": "Post 550",
+       "url": "https://t.me/anatomybyzhr/550"
+      },
+      {
+       "label": "Post 551",
+       "url": "https://t.me/anatomybyzhr/551"
+      },
+      {
+       "label": "Post 552",
+       "url": "https://t.me/anatomybyzhr/552"
+      },
+      {
+       "label": "Post 553",
+       "url": "https://t.me/anatomybyzhr/553"
+      },
+      {
+       "label": "Post 554",
+       "url": "https://t.me/anatomybyzhr/554"
+      },
+      {
+       "label": "Post 555",
+       "url": "https://t.me/anatomybyzhr/555"
+      }
+     ]
+    }
+   ],
+   "refs": []
+  },
+  {
+   "id": "tg-topic-01",
+   "status": "approved",
+   "kind": "lesson",
+   "title": "Knee ligaments on MRI: the ligament of Humphrey",
+   "title_ar": "",
+   "topic": "Knee",
+   "topic_ar": "الركبة",
+   "date": "2025-12-19",
+   "reading_minutes": 2,
+   "summary_en": "Knee ligaments on MRI: the ligament of Humphrey. 23 posts in the sequence, in the author's own words; the rest stays on Telegram.",
+   "summary_ar": "خلي اسولفلكم سالفة مهمة وحلوة اللي يحب الرنين ويحب يطور نفسه بيه خلي يركز بيها · تتذكرون تشريح الأربطة الموجودة بالركبة والرباط الصليبي اللي حجينه عليه وشفنه شلون يصير بيه تمزق وشفناها بالرنين · منو يكدر يكولي هنا اكو تمزق لو لا؟ وليش؟ ·…",
+   "licence": "author permission",
+   "source": "Telegram — RadiEye Anatomy",
+   "journal": "Telegram — RadiEye Anatomy",
+   "url": "https://t.me/anatomybyzhr/609",
+   "source_url": "https://t.me/anatomybyzhr/609",
+   "author": "Zahraa Jamal",
+   "author_ar": "التقني زهراء جمال",
+   "author_url": "https://t.me/anatomybyzhr",
+   "series": "",
+   "review": "pending",
+   "organs": [],
+   "cases": [],
+   "body": [
+    {
+     "telegram": 609
+    },
+    {
+     "h": "The rest of this lesson on Telegram"
+    },
+    {
+     "links": [
+      {
+       "label": "Post 610",
+       "url": "https://t.me/anatomybyzhr/610"
+      },
+      {
+       "label": "Post 614",
+       "url": "https://t.me/anatomybyzhr/614"
+      },
+      {
+       "label": "Post 615",
+       "url": "https://t.me/anatomybyzhr/615"
+      },
+      {
+       "label": "Post 616",
+       "url": "https://t.me/anatomybyzhr/616"
+      },
+      {
+       "label": "Post 617",
+       "url": "https://t.me/anatomybyzhr/617"
+      },
+      {
+       "label": "Post 618",
+       "url": "https://t.me/anatomybyzhr/618"
+      },
+      {
+       "label": "Post 619",
+       "url": "https://t.me/anatomybyzhr/619"
+      },
+      {
+       "label": "Post 620",
+       "url": "https://t.me/anatomybyzhr/620"
+      },
+      {
+       "label": "Post 621",
+       "url": "https://t.me/anatomybyzhr/621"
+      },
+      {
+       "label": "Post 622",
+       "url": "https://t.me/anatomybyzhr/622"
+      },
+      {
+       "label": "Post 623",
+       "url": "https://t.me/anatomybyzhr/623"
+      },
+      {
+       "label": "Post 624",
+       "url": "https://t.me/anatomybyzhr/624"
+      },
+      {
+       "label": "Post 625",
+       "url": "https://t.me/anatomybyzhr/625"
+      },
+      {
+       "label": "Post 626",
+       "url": "https://t.me/anatomybyzhr/626"
+      },
+      {
+       "label": "Post 627",
+       "url": "https://t.me/anatomybyzhr/627"
+      },
+      {
+       "label": "Post 628",
+       "url": "https://t.me/anatomybyzhr/628"
+      },
+      {
+       "label": "Post 629",
+       "url": "https://t.me/anatomybyzhr/629"
+      },
+      {
+       "label": "Post 630",
+       "url": "https://t.me/anatomybyzhr/630"
+      },
+      {
+       "label": "Post 631",
+       "url": "https://t.me/anatomybyzhr/631"
+      }
+     ]
+    }
+   ],
+   "refs": []
+  },
+  {
+   "id": "tg-topic-02",
+   "status": "approved",
+   "kind": "lesson",
+   "title": "Bipartite patella, and how it differs from a fracture",
+   "title_ar": "",
+   "topic": "Knee",
+   "topic_ar": "الركبة",
+   "date": "2026-01-07",
+   "reading_minutes": 1,
+   "summary_en": "Bipartite patella, and how it differs from a fracture. 14 posts in the sequence, in the author's own words; the rest stays on Telegram.",
+   "summary_ar": "Normal Or Fracture? Why? · Normal Or Fracture? Why? · Normal Or Fracture? Why? هذا الكيس عبارة عن (Bipartite Patella) تكون يعني الباتلا ثنائية الاجزاء بيها أكثر من جزء وهلشي يكون ولادي وتنوع تشريحي اخذناها ضمن ال Ossification مابيها ألم…",
+   "licence": "author permission",
+   "source": "Telegram — RadiEye Anatomy",
+   "journal": "Telegram — RadiEye Anatomy",
+   "url": "https://t.me/anatomybyzhr/817",
+   "source_url": "https://t.me/anatomybyzhr/817",
+   "author": "Zahraa Jamal",
+   "author_ar": "التقني زهراء جمال",
+   "author_url": "https://t.me/anatomybyzhr",
+   "series": "",
+   "review": "pending",
+   "organs": [],
+   "cases": [],
+   "body": [
+    {
+     "telegram": 817
+    },
+    {
+     "h": "The rest of this lesson on Telegram"
+    },
+    {
+     "links": [
+      {
+       "label": "Post 818",
+       "url": "https://t.me/anatomybyzhr/818"
+      },
+      {
+       "label": "Post 821",
+       "url": "https://t.me/anatomybyzhr/821"
+      },
+      {
+       "label": "Post 822",
+       "url": "https://t.me/anatomybyzhr/822"
+      },
+      {
+       "label": "Post 823",
+       "url": "https://t.me/anatomybyzhr/823"
+      },
+      {
+       "label": "Post 824",
+       "url": "https://t.me/anatomybyzhr/824"
+      },
+      {
+       "label": "Post 825",
+       "url": "https://t.me/anatomybyzhr/825"
+      },
+      {
+       "label": "Post 827",
+       "url": "https://t.me/anatomybyzhr/827"
+      },
+      {
+       "label": "Post 828",
+       "url": "https://t.me/anatomybyzhr/828"
+      },
+      {
+       "label": "Post 829",
+       "url": "https://t.me/anatomybyzhr/829"
+      },
+      {
+       "label": "Post 830",
+       "url": "https://t.me/anatomybyzhr/830"
+      }
+     ]
+    }
+   ],
+   "refs": []
+  },
+  {
+   "id": "tg-topic-03",
+   "status": "approved",
+   "kind": "lesson",
+   "title": "Spondylolysis, spondylolisthesis and the slipped disc",
+   "title_ar": "",
+   "topic": "Spine",
+   "topic_ar": "العمود الفقري",
+   "date": "2026-01-20",
+   "reading_minutes": 1,
+   "summary_en": "Spondylolysis, spondylolisthesis and the slipped disc. 15 posts in the sequence, in the author's own words; the rest stays on Telegram.",
+   "summary_ar": "عدنا هاي الحالة واضح عدنا انزلاق بالفقرةL1 هذا الانزلاق راح يؤدي الى إختلاف بأستقامة العمود الفقري إسمها Spondylolysis الي يكون بسبب عيب في ال pars interarticularis (جزء عظمي صغير يربط المفاصل الفقرية ) طبعاً هذا الانزلاق يسبب النا تضيق…",
+   "licence": "author permission",
+   "source": "Telegram — RadiEye Anatomy",
+   "journal": "Telegram — RadiEye Anatomy",
+   "url": "https://t.me/anatomybyzhr/877",
+   "source_url": "https://t.me/anatomybyzhr/877",
+   "author": "Zahraa Jamal",
+   "author_ar": "التقني زهراء جمال",
+   "author_url": "https://t.me/anatomybyzhr",
+   "series": "",
+   "review": "pending",
+   "organs": [],
+   "cases": [],
+   "body": [
+    {
+     "telegram": 877
+    },
+    {
+     "h": "The rest of this lesson on Telegram"
+    },
+    {
+     "links": [
+      {
+       "label": "Post 878",
+       "url": "https://t.me/anatomybyzhr/878"
+      },
+      {
+       "label": "Post 879",
+       "url": "https://t.me/anatomybyzhr/879"
+      },
+      {
+       "label": "Post 880",
+       "url": "https://t.me/anatomybyzhr/880"
+      },
+      {
+       "label": "Post 881",
+       "url": "https://t.me/anatomybyzhr/881"
+      },
+      {
+       "label": "Post 882",
+       "url": "https://t.me/anatomybyzhr/882"
+      },
+      {
+       "label": "Post 883",
+       "url": "https://t.me/anatomybyzhr/883"
+      },
+      {
+       "label": "Post 884",
+       "url": "https://t.me/anatomybyzhr/884"
+      },
+      {
+       "label": "Post 885",
+       "url": "https://t.me/anatomybyzhr/885"
+      },
+      {
+       "label": "Post 886",
+       "url": "https://t.me/anatomybyzhr/886"
+      },
+      {
+       "label": "Post 887",
+       "url": "https://t.me/anatomybyzhr/887"
+      },
+      {
+       "label": "Post 888",
+       "url": "https://t.me/anatomybyzhr/888"
+      },
+      {
+       "label": "Post 889",
+       "url": "https://t.me/anatomybyzhr/889"
+      },
+      {
+       "label": "Post 890",
+       "url": "https://t.me/anatomybyzhr/890"
+      },
+      {
+       "label": "Post 891",
+       "url": "https://t.me/anatomybyzhr/891"
+      }
+     ]
+    }
+   ],
+   "refs": []
+  },
+  {
+   "id": "tg-topic-04",
+   "status": "approved",
+   "kind": "lesson",
+   "title": "Talocalcaneal coalition",
+   "title_ar": "",
+   "topic": "Foot",
+   "topic_ar": "القدم",
+   "date": "2026-01-21",
+   "reading_minutes": 1,
+   "summary_en": "Talocalcaneal coalition. 10 posts in the sequence, in the author's own words; the rest stays on Telegram.",
+   "summary_ar": "Normal Or not? · Normal Or not? · Talocalcaneal coalition case ال coalition هو عبارة عن التحام غير طبيعي بين عظمتين او اكثر وبهذا الكيس صاير بين talus و calcaneus و يظهر على شكل حرف c بالمقلوب بالمنطقة الخلفية لعظمة ال talus وغالبًا تكون…",
+   "licence": "author permission",
+   "source": "Telegram — RadiEye Anatomy",
+   "journal": "Telegram — RadiEye Anatomy",
+   "url": "https://t.me/anatomybyzhr/900",
+   "source_url": "https://t.me/anatomybyzhr/900",
+   "author": "Zahraa Jamal",
+   "author_ar": "التقني زهراء جمال",
+   "author_url": "https://t.me/anatomybyzhr",
+   "series": "",
+   "review": "pending",
+   "organs": [],
+   "cases": [],
+   "body": [
+    {
+     "telegram": 900
+    },
+    {
+     "h": "The rest of this lesson on Telegram"
+    },
+    {
+     "links": [
+      {
+       "label": "Post 901",
+       "url": "https://t.me/anatomybyzhr/901"
+      },
+      {
+       "label": "Post 903",
+       "url": "https://t.me/anatomybyzhr/903"
+      },
+      {
+       "label": "Post 904",
+       "url": "https://t.me/anatomybyzhr/904"
+      },
+      {
+       "label": "Post 905",
+       "url": "https://t.me/anatomybyzhr/905"
+      },
+      {
+       "label": "Post 906",
+       "url": "https://t.me/anatomybyzhr/906"
+      },
+      {
+       "label": "Post 907",
+       "url": "https://t.me/anatomybyzhr/907"
+      },
+      {
+       "label": "Post 908",
+       "url": "https://t.me/anatomybyzhr/908"
+      },
+      {
+       "label": "Post 909",
+       "url": "https://t.me/anatomybyzhr/909"
+      }
+     ]
+    }
+   ],
+   "refs": []
+  },
+  {
+   "id": "tg-topic-05",
+   "status": "approved",
+   "kind": "lesson",
+   "title": "Gorham-Stout disease (vanishing bone disease)",
+   "title_ar": "",
+   "topic": "Bone",
+   "topic_ar": "العظام",
+   "date": "2026-01-24",
+   "reading_minutes": 2,
+   "summary_en": "Gorham-Stout disease (vanishing bone disease). 8 posts in the sequence, in the author's own words; the rest stays on Telegram.",
+   "summary_ar": "Normal? هنا نحجي عن مرض شوية غريب اسمة Gorham-Stout Disease اسمة الطبي (مرض غورهام - ستوت) او Vanishing Bone Disease هذا المرض اضطراب نادر جداً وغير مفهوم الأسباب بشكل كامل ، راح يصير نمو غير طبيعي للأوعية اللمفاوية أو الدموية داخل العظمة…",
+   "licence": "author permission",
+   "source": "Telegram — RadiEye Anatomy",
+   "journal": "Telegram — RadiEye Anatomy",
+   "url": "https://t.me/anatomybyzhr/911",
+   "source_url": "https://t.me/anatomybyzhr/911",
+   "author": "Zahraa Jamal",
+   "author_ar": "التقني زهراء جمال",
+   "author_url": "https://t.me/anatomybyzhr",
+   "series": "",
+   "review": "pending",
+   "organs": [],
+   "cases": [],
+   "body": [
+    {
+     "telegram": 911
+    },
+    {
+     "h": "The rest of this lesson on Telegram"
+    },
+    {
+     "links": [
+      {
+       "label": "Post 912",
+       "url": "https://t.me/anatomybyzhr/912"
+      },
+      {
+       "label": "Post 915",
+       "url": "https://t.me/anatomybyzhr/915"
+      },
+      {
+       "label": "Post 916",
+       "url": "https://t.me/anatomybyzhr/916"
+      },
+      {
+       "label": "Post 917",
+       "url": "https://t.me/anatomybyzhr/917"
+      },
+      {
+       "label": "Post 918",
+       "url": "https://t.me/anatomybyzhr/918"
+      }
+     ]
+    }
+   ],
+   "refs": []
+  },
+  {
+   "id": "tg-post-959",
+   "status": "approved",
+   "kind": "post",
+   "title": "Apophysis of the proximal 5th metatarsal — from the channel, 2026-02-10",
+   "title_ar": "",
+   "topic": "From the channel",
+   "topic_ar": "من القناة",
+   "date": "2026-02-10",
+   "reading_minutes": 1,
+   "summary_en": "A post from the Telegram channel, 440 characters, in the author's own words. The full post stays on Telegram.",
+   "summary_ar": "Apophysis of the proximal 5th metatarsal نتوء طبيعي يمثل مركز تعظم ثانوي يظهر في الاشعة العادية عند الاطفال والمراهقين بعمر يتراوح تقريبًا بين 9 الى 15 سنة ويحتاج من سنتين الى أربع سنوات حتى يندمج مع العظم ومن المهم عدم الخلط بينه وبين…",
+   "licence": "author permission",
+   "source": "Telegram — RadiEye Anatomy",
+   "journal": "Telegram — RadiEye Anatomy",
+   "url": "https://t.me/anatomybyzhr/959",
+   "source_url": "https://t.me/anatomybyzhr/959",
+   "author": "Zahraa Jamal",
+   "author_ar": "التقني زهراء جمال",
+   "author_url": "https://t.me/anatomybyzhr",
+   "series": "",
+   "review": "pending",
+   "organs": [],
+   "cases": [],
+   "body": [
+    {
+     "telegram": 959
+    }
+   ],
+   "refs": []
+  },
+  {
+   "id": "tg-post-991",
+   "status": "approved",
+   "kind": "post",
+   "title": "Hepatic Artery — from the channel, 2026-03-22",
+   "title_ar": "",
+   "topic": "From the channel",
+   "topic_ar": "من القناة",
+   "date": "2026-03-22",
+   "reading_minutes": 1,
+   "summary_en": "A post from the Telegram channel, 1009 characters, in the author's own words. The full post stays on Telegram.",
+   "summary_ar": "1. Hepatic Artery (The Oxygen Highway) • Source: Directly from the heart (Aorta). • Function: It provides about 25% of the liver's blood. Its main job is to deliver high-oxygen blood to keep the liver cells alive and healthy. 2. Portal…",
+   "licence": "author permission",
+   "source": "Telegram — RadiEye Anatomy",
+   "journal": "Telegram — RadiEye Anatomy",
+   "url": "https://t.me/anatomybyzhr/991",
+   "source_url": "https://t.me/anatomybyzhr/991",
+   "author": "Zahraa Jamal",
+   "author_ar": "التقني زهراء جمال",
+   "author_url": "https://t.me/anatomybyzhr",
+   "series": "",
+   "review": "pending",
+   "organs": [],
+   "cases": [],
+   "body": [
+    {
+     "telegram": 991
+    }
+   ],
+   "refs": []
+  },
+  {
+   "id": "tg-post-998",
+   "status": "approved",
+   "kind": "post",
+   "title": "Post Operative pseudomeningocele — from the channel, 2026-04-02",
+   "title_ar": "",
+   "topic": "From the channel",
+   "topic_ar": "من القناة",
+   "date": "2026-04-02",
+   "reading_minutes": 1,
+   "summary_en": "A post from the Telegram channel, 835 characters, in the author's own words. The full post stays on Telegram.",
+   "summary_ar": "Post Operative pseudomeningocele (Cerebrospinal Fluid Leak),(CSF Leak) تسرب السائل النخاعي بعد العمليات الجراحية للفقرات. احد اهم مضاعفات عمليات: (Laminectomy, Discectomy, Spinal Tumour Resection, Scoliosi) الخاصة بالفقرات. السبب الرئيسي…",
+   "licence": "author permission",
+   "source": "Telegram — RadiEye Anatomy",
+   "journal": "Telegram — RadiEye Anatomy",
+   "url": "https://t.me/anatomybyzhr/998",
+   "source_url": "https://t.me/anatomybyzhr/998",
+   "author": "Zahraa Jamal",
+   "author_ar": "التقني زهراء جمال",
+   "author_url": "https://t.me/anatomybyzhr",
+   "series": "",
+   "review": "pending",
+   "organs": [],
+   "cases": [],
+   "body": [
+    {
+     "telegram": 998
+    }
+   ],
+   "refs": []
+  },
+  {
+   "id": "tg-post-1000",
+   "status": "approved",
+   "kind": "post",
+   "title": "CT myelogram — from the channel, 2026-04-02",
+   "title_ar": "",
+   "topic": "From the channel",
+   "topic_ar": "من القناة",
+   "date": "2026-04-02",
+   "reading_minutes": 1,
+   "summary_en": "A post from the Telegram channel, 496 characters, in the author's own words. The full post stays on Telegram.",
+   "summary_ar": "وممكن هالتسرب يبين بفحص مهم جدا هو CT myelogram من خلال حقن صبغة contrast داخل الغلاف النخاعي ف إذا كان اكو ثقب رح تخرج الصبغة مع السائل وممكن تبين كبقع كثيفة بلون ساطع. فحص معقد ما اريد أدوخكم بالتفاصيل بس حبيت اذكر هالموضوع لانه خطرت على…",
+   "licence": "author permission",
+   "source": "Telegram — RadiEye Anatomy",
+   "journal": "Telegram — RadiEye Anatomy",
+   "url": "https://t.me/anatomybyzhr/1000",
+   "source_url": "https://t.me/anatomybyzhr/1000",
+   "author": "Zahraa Jamal",
+   "author_ar": "التقني زهراء جمال",
+   "author_url": "https://t.me/anatomybyzhr",
+   "series": "",
+   "review": "pending",
+   "organs": [],
+   "cases": [],
+   "body": [
+    {
+     "telegram": 1000
+    }
+   ],
+   "refs": []
+  },
+  {
+   "id": "tg-post-1155",
+   "status": "approved",
+   "kind": "post",
+   "title": "bone — from the channel, 2026-06-07",
+   "title_ar": "",
+   "topic": "From the channel",
+   "topic_ar": "من القناة",
+   "date": "2026-06-07",
+   "reading_minutes": 1,
+   "summary_en": "A post from the Telegram channel, 933 characters, in the author's own words. The full post stays on Telegram.",
+   "summary_ar": "هنا عظمة المفراس تتكلم بعيدا عن الفكرة النمطية CT=bone المفراس دقيق جدا بتصوير القلب والشرايين مثل اللي بالفيديو ويه صبغة طبعا فحوصات مهم جدا نعرفها CTCA,CTPA اضافة لهذا فالمفراس Step 1 بحالات إصابة الرأس والجمجمة بس هنا بدون صبغة لانه…",
+   "licence": "author permission",
+   "source": "Telegram — RadiEye Anatomy",
+   "journal": "Telegram — RadiEye Anatomy",
+   "url": "https://t.me/anatomybyzhr/1155",
+   "source_url": "https://t.me/anatomybyzhr/1155",
+   "author": "Zahraa Jamal",
+   "author_ar": "التقني زهراء جمال",
+   "author_url": "https://t.me/anatomybyzhr",
+   "series": "",
+   "review": "pending",
+   "organs": [],
+   "cases": [],
+   "body": [
+    {
+     "postlink": 1155
+    }
+   ],
+   "refs": []
+  },
+  {
+   "id": "tg-post-1168",
+   "status": "approved",
+   "kind": "post",
+   "title": "Slice Thickness — from the channel, 2026-06-10",
+   "title_ar": "",
+   "topic": "From the channel",
+   "topic_ar": "من القناة",
+   "date": "2026-06-10",
+   "reading_minutes": 1,
+   "summary_en": "A post from the Telegram channel, 1005 characters, in the author's own words. The full post stays on Telegram.",
+   "summary_ar": "خنحجيلكم شوي عن هالموضوع جدا مهم احد البارميتر اللي احنا كتقنيين نختارها بفحص المفراس هي Slice Thickness نختارها بعد اختيار نوع الفحص تظهر النا بمربع صغير نتحكم بيه من (1/0.625mm _10mm) زين شنو فائدته؟ إذا اختارينا رقم سمك السلايس (كبير )…",
+   "licence": "author permission",
+   "source": "Telegram — RadiEye Anatomy",
+   "journal": "Telegram — RadiEye Anatomy",
+   "url": "https://t.me/anatomybyzhr/1168",
+   "source_url": "https://t.me/anatomybyzhr/1168",
+   "author": "Zahraa Jamal",
+   "author_ar": "التقني زهراء جمال",
+   "author_url": "https://t.me/anatomybyzhr",
+   "series": "",
+   "review": "pending",
+   "organs": [],
+   "cases": [],
+   "body": [
+    {
+     "telegram": 1168
+    }
+   ],
+   "refs": []
+  },
+  {
+   "id": "tg-post-1174",
+   "status": "approved",
+   "kind": "post",
+   "title": "Field of view — from the channel, 2026-06-12",
+   "title_ar": "",
+   "topic": "From the channel",
+   "topic_ar": "من القناة",
+   "date": "2026-06-12",
+   "reading_minutes": 1,
+   "summary_en": "A post from the Telegram channel, 762 characters, in the author's own words. The full post stays on Telegram.",
+   "summary_ar": "وصلنا لهنا ال FOV او Field of view او بالعربي يعني منطقة الرؤية احنا بالأشعة نحدد منطقة الفحص من خلال الكاسيت وين نخلي الكاسيت والتيوب حتتكون عدنا صورة بالرنين من خلال الكويل غالبا لكن المفراس وضعه مختلف لانه يعتمد على Scan او المسح دوران…",
+   "licence": "author permission",
+   "source": "Telegram — RadiEye Anatomy",
+   "journal": "Telegram — RadiEye Anatomy",
+   "url": "https://t.me/anatomybyzhr/1174",
+   "source_url": "https://t.me/anatomybyzhr/1174",
+   "author": "Zahraa Jamal",
+   "author_ar": "التقني زهراء جمال",
+   "author_url": "https://t.me/anatomybyzhr",
+   "series": "",
+   "review": "pending",
+   "organs": [],
+   "cases": [],
+   "body": [
+    {
+     "telegram": 1174
+    }
+   ],
+   "refs": []
+  },
+  {
+   "id": "tg-post-1242",
+   "status": "approved",
+   "kind": "post",
+   "title": "peristalsis — from the channel, 2026-07-03",
+   "title_ar": "",
+   "topic": "From the channel",
+   "topic_ar": "من القناة",
+   "date": "2026-07-03",
+   "reading_minutes": 1,
+   "summary_en": "A post from the Telegram channel, 662 characters, in the author's own words. The full post stays on Telegram.",
+   "summary_ar": "منو يتذكر بشنو يفيدنا الباسكوبان كتقنيين وشوكت نستخدمه 🤨 ؟ فائدة الباسكوبان بفحوصاتنا كتقنيين عظيمة، بصفته مرخي للعضلات فيقلل حركة الأمعاء (peristalsis) لانه هذه الحركة ممكن تسويلنا ارتفاكت بالصورة بالتالي لما نستخدمه تطلع الصورة افضل…",
+   "licence": "author permission",
+   "source": "Telegram — RadiEye Anatomy",
+   "journal": "Telegram — RadiEye Anatomy",
+   "url": "https://t.me/anatomybyzhr/1242",
+   "source_url": "https://t.me/anatomybyzhr/1242",
+   "author": "Zahraa Jamal",
+   "author_ar": "التقني زهراء جمال",
+   "author_url": "https://t.me/anatomybyzhr",
+   "series": "",
+   "review": "pending",
+   "organs": [],
+   "cases": [],
+   "body": [
+    {
+     "telegram": 1242
+    }
+   ],
+   "refs": []
+  },
+  {
+   "id": "tg-post-1244",
+   "status": "approved",
+   "kind": "post",
+   "title": "Both hands — from the channel, 2026-07-03",
+   "title_ar": "",
+   "topic": "From the channel",
+   "topic_ar": "من القناة",
+   "date": "2026-07-03",
+   "reading_minutes": 1,
+   "summary_en": "A post from the Telegram channel, 427 characters, in the author's own words. The full post stays on Telegram.",
+   "summary_ar": "كره عظيم للروماتيد 🤨 🤨 🤨 🤨 *غالبا لما نشك اكو روماتيد نصور Both hands حتى نشوف الفروقات بينهم \"الروماتيد او التهاب المفاصل الروماتويدي\" Rheumatoid arthritis هو مرض مزمن يصير لما الجهاز المناعي للجسم يهاجم الغشاء الزلالي للمفصل فيسبب التهاب…",
+   "licence": "author permission",
+   "source": "Telegram — RadiEye Anatomy",
+   "journal": "Telegram — RadiEye Anatomy",
+   "url": "https://t.me/anatomybyzhr/1244",
+   "source_url": "https://t.me/anatomybyzhr/1244",
+   "author": "Zahraa Jamal",
+   "author_ar": "التقني زهراء جمال",
+   "author_url": "https://t.me/anatomybyzhr",
+   "series": "",
+   "review": "pending",
+   "organs": [],
+   "cases": [],
+   "body": [
+    {
+     "telegram": 1244
+    }
+   ],
+   "refs": []
+  },
+  {
+   "id": "tg-post-1258",
+   "status": "approved",
+   "kind": "post",
+   "title": "United imaging — from the channel, 2026-07-06",
+   "title_ar": "",
+   "topic": "From the channel",
+   "topic_ar": "من القناة",
+   "date": "2026-07-06",
+   "reading_minutes": 1,
+   "summary_en": "A post from the Telegram channel, 1071 characters, in the author's own words. The full post stays on Telegram.",
+   "summary_ar": "نحجي عنه اليوم؟ هذا النوع الحديث من اجهزة المفراس CT من سلسلة اجهزة “United imaging” هذا الجهاز هو نقلة نوعية بعالم التصوير الطبي لانه يعتمد بشكل مباشر على تقنيات الذكاء الاصطناعي uAI نحجي شوي عن اهم مميزاته 1-Detector الكواشف تعتمد على…",
+   "licence": "author permission",
+   "source": "Telegram — RadiEye Anatomy",
+   "journal": "Telegram — RadiEye Anatomy",
+   "url": "https://t.me/anatomybyzhr/1258",
+   "source_url": "https://t.me/anatomybyzhr/1258",
+   "author": "Zahraa Jamal",
+   "author_ar": "التقني زهراء جمال",
+   "author_url": "https://t.me/anatomybyzhr",
+   "series": "",
+   "review": "pending",
+   "organs": [],
+   "cases": [],
+   "body": [
+    {
+     "telegram": 1258
+    }
+   ],
+   "refs": []
+  },
+  {
+   "id": "tg-post-1271",
+   "status": "approved",
+   "kind": "post",
+   "title": "Extravasation — from the channel, 2026-07-09",
+   "title_ar": "",
+   "topic": "From the channel",
+   "topic_ar": "من القناة",
+   "date": "2026-07-09",
+   "reading_minutes": 1,
+   "summary_en": "A post from the Telegram channel, 434 characters, in the author's own words. The full post stays on Telegram.",
+   "summary_ar": "👀 ؟ هذه الصورة هي Extravasation (تسرب الصبغة) لما تخرج الصبغة من الوريد للأنسجة العضلية او تحت الجلد يعتبر من الأخطاء التقنية الخطرة، ممكن يسببب تسمم او التهاب وشعور بالألم وتورم بالمنطقة وكذلك تصلبها وممكن خدر شنو نسوي إذا صار هيج؟ اولاً…",
+   "licence": "author permission",
+   "source": "Telegram — RadiEye Anatomy",
+   "journal": "Telegram — RadiEye Anatomy",
+   "url": "https://t.me/anatomybyzhr/1271",
+   "source_url": "https://t.me/anatomybyzhr/1271",
+   "author": "Zahraa Jamal",
+   "author_ar": "التقني زهراء جمال",
+   "author_url": "https://t.me/anatomybyzhr",
+   "series": "",
+   "review": "pending",
+   "organs": [],
+   "cases": [],
+   "body": [
+    {
+     "telegram": 1271
+    }
+   ],
+   "refs": []
+  },
+  {
+   "id": "tg-post-1312",
+   "status": "approved",
+   "kind": "post",
+   "title": "CT scan/ elbow joint — from the channel, 2026-08-07",
+   "title_ar": "",
+   "topic": "From the channel",
+   "topic_ar": "من القناة",
+   "date": "2026-08-07",
+   "reading_minutes": 1,
+   "summary_en": "A post from the Telegram channel, 784 characters, in the author's own words. The full post stays on Telegram.",
+   "summary_ar": "تعرفون بهذه الصورة شنو نوع الفحص والمودالتي؟ واي جزء دنفحص؟ الفحص هنا: CT scan/ elbow joint (arthrogram) فحص خاص بتصوير المفصل ومحتوياته ويتم عن طريق حقن صبغة contrast) medium) اللي هي Iodinate واحياناً نحقن هواء ايضاً حتى تتوزع الصبغة…",
+   "licence": "author permission",
+   "source": "Telegram — RadiEye Anatomy",
+   "journal": "Telegram — RadiEye Anatomy",
+   "url": "https://t.me/anatomybyzhr/1312",
+   "source_url": "https://t.me/anatomybyzhr/1312",
+   "author": "Zahraa Jamal",
+   "author_ar": "التقني زهراء جمال",
+   "author_url": "https://t.me/anatomybyzhr",
+   "series": "",
+   "review": "pending",
+   "organs": [],
+   "cases": [],
+   "body": [
+    {
+     "telegram": 1312
+    }
+   ],
+   "refs": []
+  },
+  {
+   "id": "tg-post-1318",
+   "status": "approved",
+   "kind": "post",
+   "title": "Digital Fibrosis — from the channel, 2026-08-15",
+   "title_ar": "",
+   "topic": "From the channel",
+   "topic_ar": "من القناة",
+   "date": "2026-08-15",
+   "reading_minutes": 1,
+   "summary_en": "A post from the Telegram channel, 400 characters, in the author's own words. The full post stays on Telegram.",
+   "summary_ar": "حالة تليف بأصابع القدم (Digital Fibrosis) *نتيجة التقدم في السن والتهابات المفاصل المتكررة، باختصار التليف(هو تحول النسيج الطبيعي بالمفصل إلى فايبروز صلبة فيصير المفصل متيبس ويتشوه شكله)، بالتالي رح تصير تظهر نتواءات عظمية مثل اللي بالصورة…",
+   "licence": "author permission",
+   "source": "Telegram — RadiEye Anatomy",
+   "journal": "Telegram — RadiEye Anatomy",
+   "url": "https://t.me/anatomybyzhr/1318",
+   "source_url": "https://t.me/anatomybyzhr/1318",
+   "author": "Zahraa Jamal",
+   "author_ar": "التقني زهراء جمال",
+   "author_url": "https://t.me/anatomybyzhr",
+   "series": "",
+   "review": "pending",
+   "organs": [],
+   "cases": [],
+   "body": [
+    {
+     "telegram": 1318
+    }
+   ],
+   "refs": []
+  },
+  {
+   "id": "tg-post-1321",
+   "status": "approved",
+   "kind": "post",
+   "title": "CT-guided Lung Biopsy — from the channel, 2026-08-22",
+   "title_ar": "",
+   "topic": "From the channel",
+   "topic_ar": "من القناة",
+   "date": "2026-08-22",
+   "reading_minutes": 1,
+   "summary_en": "A post from the Telegram channel, 1005 characters, in the author's own words. The full post stays on Telegram.",
+   "summary_ar": "مساء الخير مدام مزاجي حلو خلي نحجي شوية، بالصورة فحص مهم من فحوصاتنا كتقنيين واللي هو ( CT-guided Lung Biopsy) استخدام المفراس گايد(دليل) بأخذ خزعة من ورم او كتلة بالجسم وهنا تحديداً الرئة بهذا النوع من الإجراءات كتقنيين نكون مسؤولين بصورة…",
+   "licence": "author permission",
+   "source": "Telegram — RadiEye Anatomy",
+   "journal": "Telegram — RadiEye Anatomy",
+   "url": "https://t.me/anatomybyzhr/1321",
+   "source_url": "https://t.me/anatomybyzhr/1321",
+   "author": "Zahraa Jamal",
+   "author_ar": "التقني زهراء جمال",
+   "author_url": "https://t.me/anatomybyzhr",
+   "series": "",
+   "review": "pending",
+   "organs": [],
+   "cases": [],
+   "body": [
+    {
+     "telegram": 1321
+    }
+   ],
+   "refs": []
+  },
+  {
+   "id": "tg-post-1330",
+   "status": "approved",
+   "kind": "post",
+   "title": "Tube — from the channel, 2026-08-29",
+   "title_ar": "",
+   "topic": "From the channel",
+   "topic_ar": "من القناة",
+   "date": "2026-08-29",
+   "reading_minutes": 1,
+   "summary_en": "A post from the Telegram channel, 574 characters, in the author's own words. The full post stays on Telegram.",
+   "summary_ar": "مساء الخير اليوم نحجي عن احد الفحوصات الصعبة والقديمة نوعاً ما فحص T-Tube) Cholangiogram) للقنوات الصفراوية من خلال T تيوب بعد الإجراءات الجراحية، وبأستخدام صبغة اليود من خلال حقنها مباشرةً من خلال التيوب المثبت داخل القنوات الصفراوية…",
+   "licence": "author permission",
+   "source": "Telegram — RadiEye Anatomy",
+   "journal": "Telegram — RadiEye Anatomy",
+   "url": "https://t.me/anatomybyzhr/1330",
+   "source_url": "https://t.me/anatomybyzhr/1330",
+   "author": "Zahraa Jamal",
+   "author_ar": "التقني زهراء جمال",
+   "author_url": "https://t.me/anatomybyzhr",
+   "series": "",
+   "review": "pending",
+   "organs": [],
+   "cases": [],
+   "body": [
+    {
+     "telegram": 1330
+    }
+   ],
+   "refs": []
+  },
+  {
+   "id": "tg-post-1339",
+   "status": "approved",
+   "kind": "post",
+   "title": "Dual Injector — from the channel, 2026-09-14",
+   "title_ar": "",
+   "topic": "From the channel",
+   "topic_ar": "من القناة",
+   "date": "2026-09-14",
+   "reading_minutes": 1,
+   "summary_en": "A post from the Telegram channel, 967 characters, in the author's own words. The full post stays on Telegram.",
+   "summary_ar": "مساء الخير نحجي شوي عن جهاز الانجكتر او الحاقن، اللي بالصورة هو نوع Dual Injector : (يكون ثنائي الجهة اللي معلمة بلون اصفر هي للصبغة والجهة الثانية باللون الأحمر هي للنورمل سلاين) الانجكتر يتكون من جهاز الدفع الواضح بالصورة وجهاز صغير…",
+   "licence": "author permission",
+   "source": "Telegram — RadiEye Anatomy",
+   "journal": "Telegram — RadiEye Anatomy",
+   "url": "https://t.me/anatomybyzhr/1339",
+   "source_url": "https://t.me/anatomybyzhr/1339",
+   "author": "Zahraa Jamal",
+   "author_ar": "التقني زهراء جمال",
+   "author_url": "https://t.me/anatomybyzhr",
+   "series": "",
+   "review": "pending",
+   "organs": [],
+   "cases": [],
+   "body": [
+    {
+     "telegram": 1339
+    }
+   ],
+   "refs": []
+  },
+  {
+   "id": "tg-post-1347",
+   "status": "approved",
+   "kind": "post",
+   "title": "MRI of pelvis — from the channel, 2026-09-18",
+   "title_ar": "",
+   "topic": "From the channel",
+   "topic_ar": "من القناة",
+   "date": "2026-09-18",
+   "reading_minutes": 1,
+   "summary_en": "A post from the Telegram channel, 774 characters, in the author's own words. The full post stays on Telegram.",
+   "summary_ar": "مساء الخير، الفحص هذا MRI of pelvis، التشخيص هو درمويد سست، عبارة عن ورم حميد يكون كتلة تكون Heterogeneous ومحتواياتها متعددة دهون وسوائل وممكن شعر او أسنان، يتكون بسبب خلل جيني عند الأنثى لكن ما يظهر في السنين الاولى من حياتها إنما يتحفز…",
+   "licence": "author permission",
+   "source": "Telegram — RadiEye Anatomy",
+   "journal": "Telegram — RadiEye Anatomy",
+   "url": "https://t.me/anatomybyzhr/1347",
+   "source_url": "https://t.me/anatomybyzhr/1347",
+   "author": "Zahraa Jamal",
+   "author_ar": "التقني زهراء جمال",
+   "author_url": "https://t.me/anatomybyzhr",
+   "series": "",
+   "review": "pending",
+   "organs": [],
+   "cases": [],
+   "body": [
+    {
+     "telegram": 1347
+    }
+   ],
+   "refs": []
+  },
+  {
+   "id": "tg-post-1363",
+   "status": "approved",
+   "kind": "post",
+   "title": "Brain MRI — from the channel, 2026-10-05",
+   "title_ar": "",
+   "topic": "From the channel",
+   "topic_ar": "من القناة",
+   "date": "2026-10-05",
+   "reading_minutes": 1,
+   "summary_en": "A post from the Telegram channel, 907 characters, in the author's own words. The full post stays on Telegram.",
+   "summary_ar": "مساء الخير بما انه البارحة كان اول يوم ناخذ باثو وجان ممتع للأمانة فخلي أتفلسف شوي مدام اني صرت اربط كلشي بالرنين 🤣 😌 ، هذه الصور هي Brain MRI (DWI) و واضح بيها جلطة صغيرة بلون ابيض Hyperintense، وبما انهDWI يعتمد على حركة جزيئات الماء…",
+   "licence": "author permission",
+   "source": "Telegram — RadiEye Anatomy",
+   "journal": "Telegram — RadiEye Anatomy",
+   "url": "https://t.me/anatomybyzhr/1363",
+   "source_url": "https://t.me/anatomybyzhr/1363",
+   "author": "Zahraa Jamal",
+   "author_ar": "التقني زهراء جمال",
+   "author_url": "https://t.me/anatomybyzhr",
+   "series": "",
+   "review": "pending",
+   "organs": [],
+   "cases": [],
+   "body": [
+    {
+     "telegram": 1363
+    }
+   ],
+   "refs": []
+  },
+  {
+   "id": "tg-post-1392",
+   "status": "approved",
+   "kind": "post",
+   "title": "Blood- Brain-Barrier — from the channel, 2026-10-21",
+   "title_ar": "",
+   "topic": "From the channel",
+   "topic_ar": "من القناة",
+   "date": "2026-10-21",
+   "reading_minutes": 1,
+   "summary_en": "A post from the Telegram channel, 1194 characters, in the author's own words. The full post stays on Telegram.",
+   "summary_ar": "مساء الخير بما انه بعدنا بسوالف البرين فخلي احجيلكم عن موضوع حلو، تعرفون انه نسيج البرين لما ننطي صبغة ما يتلون أبداً إلا إذا كان عدنا فدشي باثولوجي؟ شلون وليش؟ البرين النورمل يحتوي على فدشي اسمه Blood- Brain-Barrier مختصره BBB وهو الحاجز…",
+   "licence": "author permission",
+   "source": "Telegram — RadiEye Anatomy",
+   "journal": "Telegram — RadiEye Anatomy",
+   "url": "https://t.me/anatomybyzhr/1392",
+   "source_url": "https://t.me/anatomybyzhr/1392",
+   "author": "Zahraa Jamal",
+   "author_ar": "التقني زهراء جمال",
+   "author_url": "https://t.me/anatomybyzhr",
+   "series": "",
+   "review": "pending",
+   "organs": [],
+   "cases": [],
+   "body": [
+    {
+     "telegram": 1392
+    }
+   ],
+   "refs": []
+  },
+  {
+   "id": "tg-doc-1078",
+   "title": "Practical Anatomy — 11 lectures (PDF, 110 MB)",
+   "title_ar": "عملي تشريح شامل 11 محاضرة",
+   "date": "2026-05-15",
+   "summary_ar": "عملي تشريح شامل 11 محاضرة",
+   "pid": 1078,
+   "summary_en": "Her practical anatomy course in one PDF, 110 MB, uploaded to the Telegram channel. The file stays on Telegram; this is a link to it.",
+   "status": "approved",
+   "kind": "document",
+   "topic": "Documents",
+   "topic_ar": "ملفات",
+   "reading_minutes": 1,
+   "licence": "author permission",
+   "source": "Telegram — RadiEye Anatomy",
+   "journal": "Telegram — RadiEye Anatomy",
+   "url": "https://t.me/anatomybyzhr/1078",
+   "source_url": "https://t.me/anatomybyzhr/1078",
+   "author": "Zahraa Jamal",
+   "author_ar": "التقني زهراء جمال",
+   "author_url": "https://t.me/anatomybyzhr",
+   "series": "",
+   "review": "pending",
+   "organs": [],
+   "cases": [],
+   "body": [
+    {
+     "postlink": 1078
+    }
+   ],
+   "refs": []
+  },
+  {
+   "id": "tg-doc-1379",
+   "title": "CT stroke — her own case file (PDF, 2.4 MB)",
+   "title_ar": "CT stroke",
+   "date": "2026-10-16",
+   "summary_ar": "الفضول وين يقودني.. عقموا نظركم بأبداعي",
+   "pid": 1379,
+   "summary_en": "A CT stroke file she posted as her own work, 2.4 MB. The file stays on Telegram; this is a link to it.",
+   "status": "approved",
+   "kind": "document",
+   "topic": "Documents",
+   "topic_ar": "ملفات",
+   "reading_minutes": 1,
+   "licence": "author permission",
+   "source": "Telegram — RadiEye Anatomy",
+   "journal": "Telegram — RadiEye Anatomy",
+   "url": "https://t.me/anatomybyzhr/1379",
+   "source_url": "https://t.me/anatomybyzhr/1379",
+   "author": "Zahraa Jamal",
+   "author_ar": "التقني زهراء جمال",
+   "author_url": "https://t.me/anatomybyzhr",
+   "series": "",
+   "review": "pending",
+   "organs": [],
+   "cases": [],
+   "body": [
+    {
+     "postlink": 1379
+    }
+   ],
+   "refs": []
+  },
+  {
+   "id": "eq-xray-tube",
+   "status": "approved",
+   "kind": "equipment",
+   "title": "The X-ray tube: what is inside it, and where the energy goes",
+   "title_ar": "أنبوب الأشعة السينية: مكوناته وأين تذهب الطاقة",
+   "topic": "Equipment",
+   "topic_ar": "الأجهزة",
+   "date": "2026-12-22",
+   "reading_minutes": 5,
+   "summary_en": "A tube turns electrical energy into x-rays and heat, and almost all of it becomes heat. What the cathode, the anode and the focal spot actually do, why the beam is not uniform across the field, and what that means when you position a patient.",
+   "summary_ar": "يحوّل أنبوب الأشعة الطاقة الكهربائية إلى أشعة سينية وحرارة، والحرارة هي الناتج الأكبر. يشرح المقال عمل المهبط والمصعد والبؤرة، ولماذا لا يكون الشعاع متساويًا عبر المجال، وماذا يعني ذلك عند توجيه المريض.",
+   "licence": "original",
+   "source": "RadiEye",
+   "journal": "RadiEye",
+   "url": "",
+   "author": "RadiEye",
+   "author_ar": "",
+   "author_url": "",
+   "series": "Equipment",
+   "review": "pending",
+   "organs": [],
+   "cases": [],
+   "body": [
+    {
+     "p": "An x-ray tube receives electrical energy and converts it into two forms: x-radiation and heat. The x-radiation is about 1% of the energy; the rest, about 99%, is heat, which is why every tube is really a thermal design problem with an imaging side effect."
+    },
+    {
+     "h": "The two electrodes"
+    },
+    {
+     "p": "The cathode carries a filament that boils off electrons by thermionic emission. The electrons are accelerated across the vacuum to the target on the anode, and x-rays are produced where they strike."
+    },
+    {
+     "p": "The focal spot is where the electrons land. It enlarges as current rises, because adjacent electrons repel each other, so a tube cannot be pushed to any current without losing sharpness."
+    },
+    {
+     "h": "Focal spot size is a trade"
+    },
+    {
+     "p": "A small focal spot gives a sharper image but cannot take much heat; a large one takes the heat and gives away resolution. The sizes in common use are 0.3 mm and 0.6 mm for mammography, and 1.0 mm and 1.2 mm for general radiography."
+    },
+    {
+     "p": "The effective focal length is the actual focal length multiplied by the sine of the anode angle, which is how a line focus is projected into a small square spot."
+    },
+    {
+     "h": "The beam is not uniform"
+    },
+    {
+     "p": "Field intensity is lower towards the anode than towards the cathode: x-rays are produced inside the target, not at its surface, so emission at shallow angles has more target material to escape. This is the anode heel effect, and it is why the thicker part of a patient is placed towards the cathode end of the field."
+    },
+    {
+     "h": "What this does not cover"
+    },
+    {
+     "p": "Housing, filtration, tube rating charts and the ageing of the anode are not covered here. Nor are generator waveforms, which are a separate article. No numbers in this article are specific to a particular manufacturer's tube."
+    }
+   ],
+   "refs": [
+    {
+     "label": "Nadrljanski M, Mudgal P. X-ray tube. Radiopaedia.org (rID-8177)",
+     "url": "https://radiopaedia.org/articles/x-ray-tube-1"
+    },
+    {
+     "label": "Shetty A. Focal spot. Radiopaedia.org (rID-29771)",
+     "url": "https://radiopaedia.org/articles/focal-spot"
+    },
+    {
+     "label": "Shetty A. Anode heel effect. Radiopaedia.org (rID-29775)",
+     "url": "https://radiopaedia.org/articles/anode-heel-effect"
+    }
+   ]
+  },
+  {
+   "id": "eq-generators",
+   "status": "approved",
+   "kind": "equipment",
+   "title": "Generators and rectification: from mains supply to a kilovoltage",
+   "title_ar": "المولدات والتقويم: من التيار الكهربائي إلى الكيلوفولت",
+   "topic": "Equipment",
+   "topic_ar": "الأجهزة",
+   "date": "2026-12-22",
+   "reading_minutes": 5,
+   "summary_en": "An x-ray generator turns alternating mains supply into the direct voltage that drives the tube. Single-phase, three-phase and constant-potential designs differ in how much the voltage sags between pulses, and that ripple is why old units were rated in kVp and modern ones in kV.",
+   "summary_ar": "يحوّل مولد الأشعة التيار المتردد إلى جهد مستمر يشغّل الأنبوب. تختلف تصاميم الطور الواحد والثلاثة أطوار والجهد الثابت في مقدار تذبذب الجهد بين النبضات، ولهذا كانت الأجهزة القديمة تُقاس بالكيلوفولت الذروي والحديثة بالكيلوفولت.",
+   "licence": "original",
+   "source": "RadiEye",
+   "journal": "RadiEye",
+   "url": "",
+   "author": "RadiEye",
+   "author_ar": "",
+   "author_url": "",
+   "series": "Equipment",
+   "review": "pending",
+   "organs": [],
+   "cases": [],
+   "body": [
+    {
+     "p": "A generator's job is to turn the alternating mains supply into a voltage high enough to accelerate electrons across the tube, and steady enough that the exposure is what the settings say it is."
+    },
+    {
+     "h": "Three generations of design"
+    },
+    {
+     "p": "Single-phase generators rectify the mains into pulses that fall to zero between peaks. Three-phase generators overlap those pulses and leave a much smaller dip. Constant-potential generators smooth the output to a continuous voltage with no ripple at all."
+    },
+    {
+     "p": "That history explains a piece of vocabulary that still confuses people: a unit with ripple is specified by its peak voltage, kVp, because the peak is what the waveform reaches; a modern constant-potential unit has no ripple, so the peak and the average are the same and the unit is simply specified in kV."
+    },
+    {
+     "h": "Why ripple matters at the console"
+    },
+    {
+     "p": "Ripple means the beam's quality changes through the exposure, and the average energy is lower than the peak suggests. It also means an exposure set in milliampere-seconds is not delivering the same output as the same number on a constant-potential unit. That is a machine-to-machine difference, not a patient-to-patient one."
+    },
+    {
+     "h": "What this does not cover"
+    },
+    {
+     "p": "Automatic exposure control, high-frequency inverter design, calibration tolerances and the electrical safety standards for generators are not covered here."
+    }
+   ],
+   "refs": [
+    {
+     "label": "X-ray generator. Radiopaedia.org",
+     "url": "https://radiopaedia.org/articles/high-voltage-generator"
+    },
+    {
+     "label": "Ripple. Radiopaedia.org",
+     "url": "https://radiopaedia.org/articles/ripple"
+    }
+   ]
+  },
+  {
+   "id": "eq-ct-gantry",
+   "status": "approved",
+   "kind": "equipment",
+   "title": "The CT scanner: gantry, tube, detectors and the slip ring",
+   "title_ar": "جهاز المفراس: الحلقة والدوران والكاشفات والحلقة المنزلقة",
+   "topic": "Equipment",
+   "topic_ar": "الأجهزة",
+   "date": "2026-12-22",
+   "reading_minutes": 5,
+   "summary_en": "A CT scanner is a rotating x-ray tube and a detector array that measure how much of the beam got through, not what it looked like. What the gantry contains, why the slip ring exists, and what the numbers on the console are actually setting.",
+   "summary_ar": "المفراس أنبوب أشعة سينية يدور مع صف من الكاشفات يقيس مقدار ما نفذ من الشعاع لا صورته. يشرح المقال ما تحتويه الحلقة، ولماذا توجد الحلقة المنزلقة، وما الذي تضبطه الأرقام على وحدة التحكم.",
+   "licence": "original",
+   "source": "RadiEye",
+   "journal": "RadiEye",
+   "url": "",
+   "author": "RadiEye",
+   "author_ar": "",
+   "author_url": "",
+   "series": "Equipment",
+   "review": "pending",
+   "organs": [],
+   "cases": [],
+   "body": [
+    {
+     "p": "Computed tomography builds cross-sectional images from measurements of how much an x-ray beam was attenuated as it passed through the body. The tube rotates around the patient and the detector, on the opposite side, records the transmitted beam."
+    },
+    {
+     "p": "The detectors do not produce an image. They measure transmission, and the image is reconstructed from those measurements, which is the difference between CT and radiography in one sentence."
+    },
+    {
+     "h": "What is inside the gantry"
+    },
+    {
+     "p": "An x-ray tube with energy levels typically between 20 and 150 keV, a detector array opposite it, and the mechanics that spin both around the patient. Everything that has to reach the rotating side - power for the tube, control data in, measurement data out - has to cross a moving joint."
+    },
+    {
+     "p": "That joint is the slip ring: a rotating conductor with a stationary brush, which keeps the circuit closed while the gantry turns. It is what allows a helical acquisition to run continuously instead of winding a cable tighter with every rotation."
+    },
+    {
+     "h": "What this does not cover"
+    },
+    {
+     "p": "Reconstruction algorithms, dose indices, pitch and collimation, detector materials and the differences between scanner generations are not covered here. This article describes the hardware, not the protocols."
+    }
+   ],
+   "refs": [
+    {
+     "label": "Computed tomography. Radiopaedia.org",
+     "url": "https://radiopaedia.org/articles/computed-tomography"
+    },
+    {
+     "label": "Slip ring. Radiopaedia.org",
+     "url": "https://radiopaedia.org/articles/slip-ring-ct"
     }
    ]
   }

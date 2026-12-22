@@ -1,5 +1,118 @@
 # RadiEye Changelog
 
+## v103 (An Equipment section)
+
+Base: v102. The site now has equipment material in the Articles section, in two halves: what the author already recorded, and what was written for the site.
+
+- **An Equipment filter.** The four ultrasound equipment lectures and the two ultrasound physics review lectures are retagged from "Lectures" to "Equipment", so the chip holds her equipment teaching as its own group, by her own series naming. Lectures keeps the other 13.
+- **Three equipment articles written for RadiEye**, licence "original", still carrying the pending-clinical-review badge: the X-ray tube (cathode, anode, focal spot sizes, heel effect, and the 1% radiation / 99% heat split), generators and rectification (single-phase, three-phase, constant potential, why kVp became kV), and the CT scanner (gantry, tube energy range, detectors measuring transmission rather than imaging, the slip ring). Each one ends with a "what this does not cover" paragraph and a reference list of the sources it was written from, all linked.
+- **No invented numbers.** Every figure in the three articles is one of the cited sources' own: 1% x-rays and 99% heat, focal spot sizes 0.3/0.6 mm and 1.0/1.2 mm, 20-150 keV tube energies. Nothing is quoted from a manufacturer or a standard that was not read.
+- **Not written, and why.** Mammography units, fluoroscopy units, and quality assurance and testing are named in the request but not in this release: I did not have sources read and checked for them, and padding them with uncited prose would be worse than leaving them out.
+- **The sync gate is unchanged and cannot publish these.** `sync-channels.mjs` only ever creates lecture, post or document items from the two channels; it never creates an "original" article, so nothing written for the site can be auto-published by a scheduled run.
+- Cache name is `radieye-v103`.
+
+## v102 (Documents, and what could not be built)
+
+Base: v101. Small release: a Documents topic for the channel's files, and one honest stop.
+
+- **Two documents, linked not hosted.** Her practical anatomy PDF (11 lectures, 110 MB) and her own CT stroke file are now items in the Articles section under a "Documents" filter. Both are link cards to the original Telegram post; the files stay on Telegram and nothing is re-hosted.
+- **One document held.** The third file, "الأشعة 100%.pdf" (59.8 MB), is in the review queue with its reason: she posted it as "this book about radiology", which reads as a book she uploaded rather than wrote, so it is not published until the owner confirms it is hers to publish.
+- **Quizzes are not in this release, deliberately.** The public Telegram preview publishes a poll's question and its options, but not which option is correct and not whether the poll is quiz-type or plain: checked on the live embed of post 227, which carries the question, four options, no percentages and no answer key. A scored quiz cannot be built from that without the answer key.
+- **The answer-key sheet.** `tools/poll-answer-key.csv` and `tools/poll-answer-key.html` list all 59 polls: post id, date, the question and the options exactly as she wrote them, and an empty column for the correct option. All 59 carry a question and at least two options, so none were left out. It is the input the scored quizzes need, since the public preview publishes no answer key.
+- **The repo's own e2e covers the new surfaces.** `tools/e2e_smoke.mjs` now also checks the Imaging tab's AP axial C-spine projection, the blend slider (enabled with a plate, moves the render, reads 50%), the density probe (a tap returns structures), the Articles section (cards render, the Lectures filter shows only lectures, a card carries the author and source exactly once) and that a lecture article embeds the original video.
+- **The Commons links are not duplicates.** 54 `File:` page links and 54 `Special:FilePath` image links, one of each per figure: the page link is the source credit, the FilePath link is the image itself. Verified against data.json; nothing to normalise, and nothing was changed.
+- Cache name is `radieye-v102`.
+
+## v101 (The two channels come into the site: 19 lectures and 32 items from Telegram)
+
+Base: v100. The Articles section now carries the author's own teaching from her two channels. Nothing is re-hosted: every video is an embedded player pointing at YouTube, every Telegram item is Telegram's own post embed, and every item carries a visible author and source line.
+
+- **19 video lectures, as a "Lectures" filter.** All of Zahraa Jamal's public YouTube videos, 12:46 to 56:32, published 16 Nov to 18 Dec 2026, grouped by the series she numbered them in (ultrasound equipment 1-4, ultrasound physics review 1-2, radiation risks, special radiographic examinations, brain imaging, spine imaging 3-5, skull radiography 1-3 and 5, salivary glands). The player is `youtube-nocookie`, the caption says "Watch the lecture" and links the original video. Where the channel's own numbering has gaps (no skull lecture 4, the spine series starts at 3), the site shows the numbers she used rather than closing the gap.
+- **13 lessons from the Telegram channel.** The eight lectures of her lower-limb radiographic anatomy course, built from the course index she posted (#556), each anchored on the post her own index points at, plus five topic threads she opened herself and continued in consecutive posts: knee ligaments on MRI, bipartite patella, spondylolysis and the slipped disc, talocalcaneal coalition, Gorham-Stout disease. A lesson quotes its opening posts verbatim as the Arabic excerpt, embeds the first post, and links the rest of the sequence; the posts themselves stay on Telegram.
+- **19 standalone posts.** Substantial posts that belong to no run, each as one article with the post's own opening as the excerpt and its Telegram embed.
+- **A visible source on every item.** `author`, `author_ar`, `author_url` and `source` are per-item fields, rendered under the title on the card and in the reader. The default wording lives in one constant (`CREDIT` in `articles.js`): "Zahraa Jamal · التقني زهراء جمال", with the YouTube and Telegram channel URLs.
+- **A new licence value, "author permission".** The author's own work used with her permission. It is deliberately not "original", which means text written for RadiEye itself, and it is now on the allow-list in `articles.js` and `scripts/validate-feed.mjs`.
+- **Two new block types** in the article body: `video` (YouTube embed) and `telegram` (post embed), plus `links` for the rest of a lesson's sequence. The list cap rises from 60 to 200 items.
+- **A daily sync with a review gate.** `scripts/sync-channels.mjs` pulls new items from the YouTube channel RSS and the Telegram public preview, matches everything on its url (never a date), and commits only when the feed actually changed. Explicit rules decide what publishes on its own: a video from her channel, and a Telegram post with a real body and a subject. Everything else waits in `content/pending.json` with a written reason (no text, poll, voice note, under 400 characters, a question with no answer, an announcement, a bare link, or unclear). `scripts/channels-queue.mjs` prints the queue by reason. If a fetch or a parse fails, or the new feed fails validation, the job exits non-zero and leaves the data file untouched. `CHANNELS.md` documents it, including how to add a third channel.
+- **Deferred to v102, deliberately:** the 59 Telegram polls as interactive quizzes (only the quiz-type polls carry a correct answer), and the review/exam section with the 3 documents. The queue already labels polls as quiz candidates.
+- **What was left out, and why.** 225 posts carry no text at all, 59 are polls and 63 are voice notes: none can carry a title or a source line, and none can be embedded as text. 64 posts are one-line questions that mean nothing without their photo and answer. Seven substantial posts were dropped as ungroupable without guessing (training advice, a two-part answer with no heading of its own, and one post whose opening is a link). The index post itself (#556) is the source of the course structure, not an article.
+- Cache name is `radieye-v101`.
+
+## v100 (One tree: the 3D/X-ray blend, the density probe and the weekly feed together)
+
+Base: the v99 handover tree (21 Dec, 22:48, the one carrying the v99a and v99b fixes) with the v99x blend feature ported onto it from the `radieye-xray-blend` branch. The weekly feed was already in the v99 trunk, so nothing from the v64 feed branch was re-applied. Geometry, data and layer files are unchanged; Arabic is kept.
+
+- **Blend: the 3D model to the X-ray estimate, on one slider.** In the Imaging panel, above the honesty line, a slider fades between the shaded 3D surface model and the thickness estimate. Both ends are drawn through the same camera into the same plate rectangle, so the structures stay in register while the slider moves; nothing is cross-faded between two differently framed pictures. At the film end the result is the v99 plate untouched, and at the model end the 3D view untouched. The slider is disabled while there is no plate, and says why (no projection, another modality, or no WebGL2 float targets). A drag sets the picture directly; a jump eases, but only while **Effects & motion** is on. Reduced motion never disables the slider, it only removes the ease.
+- **Density probe.** Arm "Probe a point on the plate" and tap the plate: the app sends one ray through the same camera the estimate is drawn from and lists the structures the beam crosses, nearest first, with each one's thickness in model units, its attenuation coefficient, its share of the total attenuation, and how much brighter the film would read if that structure were not there. Thickness comes from the same front-to-back span the thickness pass integrates, so the numbers are the numbers the film was made from.
+- **The plate keeps a gap at its bottom edge.** A plate that ended flush against the controls row read as a broken picture, so the plate rect now leaves 10 CSS pixels below it. The aspect is unchanged and both ends of the blend use the same rect.
+- **The selection bar moves out of the way while a plate is on.** With a projection active the chips sit in the empty canvas beside the plate instead of over the lower chest, and at the film end of the slider they are hidden, because there is nothing on a film to select. Below 760 px they stay hidden, as before.
+- **Kept from the v99 trunk, not taken from the branch.** The branch was forked before the v99a and v99b fixes, so the port takes only the blend and the probe: the inside-out winding fix for the fitted vertebrae, the chord thickness (|back − front|), skin and uncategorised meshes in the soft-tissue pass, the full-target viewport reset in the depth passes, the press-shrink de-duplication, the AP axial mandible exclusion, the joint frame floor, and the verification hooks (`audit`, `probe`, `sceneDump`, `setBeam`, `xrReport`, `xrRead`, `xrBand`, `plateRect`, `snap`, `isSettled`, `catDump`, `arSamples`) all remain exactly as the trunk has them.
+- **The weekly feed needed no port.** The v99 trunk already carries the feed: `sources/news.json`, `content/feed.json`, the three scripts, both workflows, the Articles section and `articles.js` with its topic filter. Every one of those files is newer in the trunk than in the v64 branch, and `WEEKLY-FEED.md` already documents the `content/feed.json` layout.
+- Cache name is `radieye-v100`.
+
+## v99 (Game feel, phase 3: a reason to come back tomorrow)
+
+Base: v98. Small script, a few lines in the viewer and the progress screen; geometry, data and layer files are unchanged. Arabic is kept.
+
+- **Slow turntable for an isolated structure.** Picking a structure in the Structures panel turns the body slowly (0.18 rad/s, about half the speed of the existing auto-rotate) until it is cleared. Touching the 3D canvas stops it and it resumes after 4 s of rest. It is switched off when a projection is applied, so a view that was turned to a beam direction is not spun away, and the Rotate button's own state is restored when the structure is cleared. `viewer.setAuto(on, speed)` takes an optional speed; the default stays 0.35.
+- **Study streak.** A day counts when an organ sheet was opened. Opening one on the day after a counted day extends the streak, a missed day starts it again at 1, and the best streak is kept. Stored as `radieye.streak`; a small message appears from day 2.
+- **System badges.** Finishing every organ of a system shows "complete" once (kept in `radieye.badges`); the progress screen lists earned badges and names the next closest one. A reset of progress clears the earned list at the next opened organ.
+- **Progress bars fill** from zero when the screen opens (CSS only).
+- **Effects & motion** now also covers the turntable and the badge vibration. Reduced motion still wins.
+- **Privacy**: the delete button also removes the streak and the badges; the privacy text names the streak. The effects setting is a preference and is kept.
+- Cache name is `radieye-v99`.
+
+## v98 (Game feel, phase 2: the sheet follows your finger)
+
+Base: v97. CSS, one small script and one menu entry; geometry, data, layer files and the 3D code are unchanged. Arabic is kept (the new menu entry and its messages have Arabic text for the Arabic UI).
+
+- **Swipe the organ sheet down to close it.** Drag the handle: the sheet follows the finger, the backdrop fades with it, a short vibration marks the point of no return, and it either closes (past about 110 px, or a quick flick) or springs back. Dragging up is damped. The handle's touch area is larger than the pill itself. Closing runs through the existing scrim button, so history and the hash behave as before; if the app does not close the sheet, it is brought back rather than left off screen.
+- **Quicker close**: the sheet leaves in 0.32 s with an accelerating curve; opening is unchanged.
+- **Scroll shadow**: once the sheet's content is scrolled, a soft shadow appears under the handle.
+- **Effects & motion** menu entry switches the tap ring and vibration on or off (stored as `radieye.fx`) and confirms with a small message; it says so when the device's reduced-motion setting keeps effects off anyway. Swiping is not an effect and always works.
+- Cache name is `radieye-v98`.
+
+## v97 (Game feel, phase 1: every tap answers)
+
+Base: v96. CSS and one small script only; geometry, data, layer files and the 3D code are unchanged. Arabic is kept as it is.
+
+- **Press feedback**: buttons, chips, tabs and `summary` shrink to 96% while pressed and spring back (`scale`, so any existing `transform` is untouched). Organ shapes on the map brighten and shrink slightly while pressed.
+- **Tap ring**: a thin ring expands from the touch point on interactive elements. It is not drawn on the 3D canvas, so rotating the model does not spawn rings. At most six at once.
+- **Light haptics**: 8 ms vibration on touch where the browser supports it (not iOS Safari).
+- **Off switches**: `prefers-reduced-motion` turns the ring and the vibration off; `localStorage "radieye.fx" = "off"` does the same. A visible settings toggle is not added yet.
+- **`touch-action: manipulation`** on controls, which removes the double-tap-zoom delay on taps.
+- Motion tokens `--dur-fast`, `--dur-med`, `--ease-spring` added for the next phases.
+- Cache name is `radieye-v97`.
+
+## v96 (The projection is a plate: its own shape, its own structures, its own window)
+
+Base: v95, which was built but never pushed. No new section, no redesign, geometry and layer files unchanged.
+
+- **Plate viewport**: `plateRect()`/`applyPlate()`/`setPlate()`; renderer viewport and scissor set to a centred plate of the projection's aspect for both `drawFrame()` and `renderXR()`, camera aspect matched. `PROJ_PLATE` holds the fifteen aspects. Scoped to an active projection; `reset()` clears it. A 1px `#plate-edge` marks the plate.
+- **Show list wired**: applying a projection calls `setIsolate(p.show filtered to existing structures)`. Isolation wins over the layer chips while a projection is active; `body.proj-plate` dims the chips and shows `#proj-lock-note`.
+- **Imaging layout**: `body.tab-img` hides `.vtools` and sets `#viewer-host` to 62vh, with a resize dispatch so the renderer follows.
+- **Per-projection window**: `XR_OUT_FS` now converts the accumulated attenuation to transmission (`exp(-a)`) and windows that. `PROJ_WINDOW` holds lo/hi/gamma per projection; `setWindow()` stores the request and `applyWindow()` applies it when the shader exists (before this, the window was dropped if it was asked for before the first x-ray frame).
+- **Visibility fix**: the depth pass restores the visibility it found; `setIsolate()` bumps `sceneVer` so the cached estimate is recomputed for the isolated scene.
+- **Chest show list**: liver, stomach, spleen and colon added so the diaphragm dome comes from real density; the trachea and bronchi stay in the air group and read dark.
+- **`viewer.probe(keys)`**: ray-casts the camera ray through a structure and reports hit count and span, so the thickness integral can be checked as a number. Measured on the male model: heart 10 hits, span 0.194; sternum 2 hits, span 0.032; skin 4 hits, span 0.311.
+- Cache name is `radieye-v96`.
+
+
+## v95 (Projection framing: joints that collapsed, chest that filled the frame)
+
+Base: v91. Framing, two case-card fixes and one stale number. No new section, no redesign, geometry and layer files unchanged.
+
+- **Degenerate joint frames replaced by a cube.** `frameNames()` takes the two bones' overlap; when that overlap is thinner than 12% of the thinner bone it is replaced by a cube around the joint centre, side = the thinner bone's middle cross-axis x 1.6 (floor 0.06). Measured: PA Wrist 104x11 -> 228x228, Lateral Knee 144x10 -> 227x227, AP Elbow 76x84 -> 227x227.
+- **Joint distance floor 0.7 -> 0.28** so a small joint can fill the canvas; region frames keep 0.7.
+- **`frame.pad`** multiplies the frame distance. PA Chest 194x243 -> 153x191, Lateral Chest 185x250 -> 145x195 (pad 1.28).
+- **AP Axial C-Spine frame target** was spine_cervical + skull + mandible + larynx; the skull's 0.99-unit depth made a wide flat target. Now spine_cervical only: 250x108 -> 202x122.
+- **Case highlight buttons** read the case's level ("Highlight the L4-L5 level in the model"); a case with no level still names the region.
+- **`setViewerStatus()`** gives the status line one owner: picking a structure replaces the case-highlight sentence, clearing the selection restores the hint.
+- **Unchanged to the pixel**: AP Shoulder 250x163, AP Pelvis 220x111, AP Knee 144x109 (was 227x227 in an earlier attempt, see below), AP Ankle 128x112, AP Lumbar Spine 250x106, Lateral Lumbar Spine 106x250, AP Clavicle 227x125, Erect Abdomen 143x250. PA Oblique Hand 137x250 is unchanged and still the wrong aspect for a wide canvas; see the report.
+- **A rejected attempt, kept in the record:** growing each bone's box along its long axis by a third of its length fixed nothing and regressed AP Shoulder from 250x163 to 250x48, because a flat bone's long axis is far bigger than the joint. Reverted before anything shipped.
+- Cache name is `radieye-v95`.
+
+
 ## v91 (A real spine: 48 fitted nodes replace the three block meshes)
 
 Base: v94. Geometry only: no new section, no content change, no redesign, and the layer files are unchanged.

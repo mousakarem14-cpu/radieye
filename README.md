@@ -1,6 +1,63 @@
-# RadiEye v94: Anatomy & Medical Imaging
+# RadiEye v103: Anatomy & Medical Imaging
 
 Educational anatomy and radiology website. Not for diagnosis.
+
+## What changed in v103
+
+An Equipment section in the Articles section: the author's six ultrasound equipment and physics lectures grouped under an Equipment filter, plus three equipment articles written for RadiEye with their sources listed (X-ray tube, generators and rectification, CT scanner hardware). Details in `CHANGELOG.md`.
+
+## What changed in v102
+
+A Documents topic for the channel's files: two PDFs linked to their original Telegram posts, one held in the review queue because its provenance is unclear. Details in `CHANGELOG.md`.
+
+## What changed in v101
+
+The Articles section now carries the author's own teaching from her two channels: 19 embedded YouTube lectures with a "Lectures" filter, 13 lessons assembled from the Telegram channel's own course index and topic threads, and 19 substantial standalone posts. Nothing is re-hosted: videos are YouTube players, Telegram items are Telegram post embeds, and every item shows its author and source. A new licence value, "author permission", marks the author's own work used with permission. Details in `CHANGELOG.md`.
+
+## What changed in v100
+
+One tree instead of three. The 3D-to-X-ray blend and the density probe from the `radieye-xray-blend` branch are ported onto the v99 handover tree, and the weekly feed that the v99 trunk already carried stays where it is. The blend is one slider in the Imaging panel: the model and the thickness estimate are drawn from the same camera into the same plate, so they stay in register, and the probe reports what the beam crossed at a tapped point. The v99a and v99b fixes (winding, chord thickness, soft-tissue grouping, viewport reset) are kept rather than replaced by the branch's older code. `MERGE-NOTES.md` records what came from where. Details in `CHANGELOG.md`.
+
+## What changed in v99
+
+- **Game feel, phase 3**: study streak, system badges, animated progress bars, and a slow turntable for an isolated structure. Details in `CHANGELOG.md`.
+
+## What changed in v98
+
+- **Game feel, phase 2**: swipe the organ sheet down to close it, quicker close, scroll shadow under the handle, and an **Effects & motion** switch in the menu. Details in `CHANGELOG.md`.
+
+## What changed in v97
+
+- **Game feel, phase 1**: press feedback on controls, a tap ring, light haptics, no double-tap delay. Reduced motion switches the ring and vibration off. Arabic kept. Details in `CHANGELOG.md`.
+
+## What changed in v96
+
+Built on v95 (which was never pushed). The projection view is rebuilt: it is drawn on a plate with the shape of the region, it shows the structures that projection is for, and it is displayed with a window of its own. No new section, no redesign, geometry and layer files unchanged.
+
+- **A projection is drawn on a plate, not across the canvas.** The canvas is 3.8 times wider than it is tall, so a wrist framed correctly still had a pelvis beside it. A projection now renders into a centred plate of its own aspect (chest 0.78, lateral chest 0.80, C-spine 0.70, shoulder 0.90, oblique hand 0.80, wrist 0.80, lumbar 0.72, abdomen 0.85, pelvis 0.88, knee 0.85, ankle 0.80, elbow 0.85, lateral lumbar 0.58, clavicle 0.90, lateral knee 0.85), for both the colour view and the thickness estimate, with the camera's aspect set to the plate. The plate has a visible edge so it reads as a plate. Plain explore mode keeps the full canvas.
+- **The show list reaches the scene.** "Structures this view should show" was only building chips; the render drew whatever the layers allowed. Applying a projection now shows exactly the structures it lists. The projection wins over the layer chips while it is active, and that is visible: the chips dim and a line under them says so.
+- **Imaging mode gives the viewer the height.** The pose and orientation row is hidden and the viewer takes 62vh, so a plate is 430x560 instead of 256x328 in a 328 px strip.
+- **Each projection has its own display window**, applied to the transmission, not the raw sum: `exp(-sum of mu x thickness)`, then a window and a gamma. One global curve either crushed the soft tissue (a chest read as a skeleton diagram) or went milky (joints).
+- **Chest and abdomen are read wide, joints narrow.** A chest plate now has a white mediastinum, grey ribs, black lung fields and a dark trachea. A joint plate has white bone and dark soft tissue.
+- **The diaphragm is not faked.** There is no usable diaphragm mesh, so the chest's show list includes the organs under it (liver, stomach, spleen, colon) and the dome comes from their density.
+- **Two rendering defects fixed on the way.** The display window was silently ignored until the first x-ray frame had built the shader, so every window looked identical. And isolation did not invalidate the cached estimate, so a plate could be drawn from the pre-isolation scene.
+- **Arabic in the status line is its own directional run**, wrapped in Unicode isolates, so a right-to-left name inside an English sentence cannot reorder the brackets and the full stop.
+- **`viewer.audit()` carries a note** that its pxW is `max(sx,sz)` and that on a lying projection that axis is the body's long axis, not the width.
+- Cache name is `radieye-v96`.
+
+## What changed in v95
+
+Built on v91. Three fixes in the projection framing, two in the case cards, and one stale number. No new section, no redesign, geometry and layer files unchanged.
+
+- **A joint close-up can no longer collapse to a sliver.** Where two bones only touch, their overlap is a wafer, and a joint framed by that overlap came out as a strip a few pixels thick: PA Wrist was 104x11 px, Lateral Knee 144x10, AP Elbow 76x84. A degenerate overlap is now replaced by a cube around the joint, sized from the thinner bone's cross-section, so the frame holds the joint and a little of both bones. Wrist 228x228, Lateral Knee 227x227, AP Elbow 227x227 at 1254x328.
+- **A joint may frame nearer than a whole region.** The 0.7 distance floor held every joint close-up at a fixed distance, which is why a 0.14-unit joint filled a sixth of the canvas. Joint frames now go down to 0.28; region frames keep the old floor.
+- **A projection can ask for margin.** PA Chest and Lateral Chest were filling 74-76% of the canvas height, edge to edge. Both now carry a 1.28 pad and fill 47% and 48%, which is what a chest radiograph looks like on a plate.
+- **AP Axial C-Spine framed the skull with the neck.** The frame included the skull, whose 0.99 units of depth made a wide, flat target that had nothing to do with a cervical spine. The target is the cervical spine now.
+- **A joint whose overlap is already a real box is left exactly as it was.** AP Shoulder (250x163), AP Knee, AP Ankle, AP Pelvis, AP Lumbar Spine, Lateral Lumbar Spine, AP Clavicle and Erect Abdomen are unchanged to the pixel.
+- **The case buttons say the level, not the region.** They read "Highlight the L4-L5 level in the model", not "Highlight the lumbar region in the model", because the case knows its level. A case with no level still says the region, which is then true.
+- **The status line has one owner.** Picking a structure from the search, or from a layer list, replaces the line with what was isolated; clearing the selection restores the hint. The last case-highlight sentence can no longer sit there describing a structure the user has since picked.
+- **The structure count in the README is current.** It said 135 in the v83 section; the table now holds 183.
+- Cache name is `radieye-v95`.
 
 ## What changed in v91
 
@@ -54,7 +111,7 @@ Built on v88. No section added, no redesign, the geometry, the layer files and t
 
 Built on v87. No section added, no redesign, the geometry and the 3D performance profile are untouched.
 
-- **Every named structure is now selectable.** All 183 meshes in the model (deltoid, rotator cuff, quadriceps, intercostals, iliopsoas, trapezius, kidney, liver, spleen, pancreas, adrenal, pituitary, gallbladder, coronary arteries, arteries of the head, vena cava, ureters, prostate, and the rest) are listed in the Layers panel with a search box that matches English or Arabic. Choosing one isolates it, frames the camera on it, and shows a card with its name in both languages, its layer, and one line on what it does. The six layer chips still decide what is visible; picking a structure whose layer is off turns that layer on first. Left and right stay separate.
+- **Every named structure is now selectable.** All 183 structures in the model (deltoid, rotator cuff, quadriceps, intercostals, iliopsoas, trapezius, kidney, liver, spleen, pancreas, adrenal, pituitary, gallbladder, coronary arteries, arteries of the head, vena cava, ureters, prostate, and the rest) are listed in the Layers panel with a search box that matches English or Arabic. Choosing one isolates it, frames the camera on it, and shows a card with its name in both languages, its layer, and one line on what it does. The six layer chips still decide what is visible; picking a structure whose layer is off turns that layer on first. Left and right stay separate.
 - **The camera follows what is visible.** When one layer is left on its own, the view animates to that layer's bounds instead of leaving a full-body frame with a thin line in it; the zoom has a floor so a large layer is not over-zoomed, and turning another layer back on returns to the whole body.
 - **The status line no longer claims the pose tools are missing** when a layer is isolated. That message now appears only if the pose tools are opened and the model really cannot be rigged.
 - **Preset categories are reconciled against the presets themselves** at load: a name that is not a preset is dropped, a preset that no category mentions joins Functional with a console warning, and each chip's count is computed from the same list it filters. (The live grouping was already correct when checked: Radiology shows exactly its nine positions.)
@@ -161,8 +218,13 @@ python3 -m http.server 8080
 - `data.json`: the editable source for all content (organs, quizzes, exams, cases, images, physiology). Edit this file, then run the build step below.
 - `tools/build.py`: copies `data.json` into `index.html`.
 - `models/`: two meshopt-compressed GLB models (about 16 MB together), loaded on demand.
+- `content/feed.json`: every article the site shows, including the 19 YouTube lectures and the 32 Telegram items imported in v101, each with its author, source and licence.
+- `scripts/sync-channels.mjs` and `.github/workflows/channels-sync.yml`: the daily pull from the author's YouTube and Telegram channels, with the review gate. `CHANNELS.md` explains it; `scripts/channels-queue.mjs` prints what is waiting.
+- `content/pending.json`: the review queue. Nothing in it is on the site.
 - `articles.js`: the Weekly articles section. It renders only approved items and drops anything without an Arabic summary, an `https` link or an allow-listed licence.
 - `scripts/`: the weekly feed job (`fetch-feed.mjs`, `pending-review.mjs`, `validate-feed.mjs`) and `sources/news.json` for hand-added agency news. See `WEEKLY-FEED.md`.
+- `BLEND.md`: the 3D-to-X-ray blend and the density probe, how the two render paths share one camera and one plate, and what the probe's numbers mean.
+- `MERGE-NOTES.md`: what the v100 build was merged from, what was hand-ported, and what did not survive the merge.
 - `sw.js`: offline cache. Bump `CACHE` in this file whenever you change `index.html`, `vendor/` or `models/`.
 - `firestore.rules`: security rules for cloud progress (see Firebase setup).
 - `tools/check_model.mjs`: checks a GLB model against the names the viewer uses.

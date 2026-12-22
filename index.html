@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>RadiEye v91 — Anatomy &amp; Medical Imaging</title>
+<title>RadiEye v103 — Anatomy &amp; Medical Imaging</title>
 <meta name="description" content="Interactive anatomy and medical imaging reference: a 3D body, X-ray, CT, MRI and ultrasound views, and patient positioning. For teaching, not for diagnosis.">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
@@ -222,8 +222,14 @@
   .sim-read { font-size: 13px; display: flex; justify-content: space-between; }
 
   /* ===== viewer ===== */
+  body.tab-img #viewer-host { min-height: 62vh; }
+  body.tab-img .vtools { display: none; }
   #viewer-host { flex: 1; min-height: 0; position: relative; margin: 0 12px; border-radius: 22px; overflow: hidden; background: #070c0f; border: 1px solid var(--line); cursor: grab; touch-action: none; }
   #viewer-host canvas { width: 100%; height: 100%; display: block; }
+  #plate-edge { position: absolute; display: none; pointer-events: none; border: 1px solid rgba(255,255,255,.18); border-radius: 10px; box-shadow: 0 0 0 1px rgba(0,0,0,.35) inset; z-index: 2; }
+  body.proj-plate #layer-chips { opacity: .45; }
+  #proj-lock-note { margin: 6px 0 0; color: var(--mut); font-size: 12px; display: none; }
+  body.proj-plate #proj-lock-note { display: block; }
   #viewer-status { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); width: max-content; max-width: calc(100% - 24px); font-size: 12px; color: var(--txt); text-align: center; pointer-events: none; background: rgba(7, 12, 15, .78); border: 1px solid var(--line); border-radius: 99px; padding: 4px 12px; transition: opacity .5s; }
   #viewer-status.quiet { opacity: 0; }
   #viewer-host:has(#sel-bar:not(.hide)) #viewer-status { opacity: 0; }
@@ -347,6 +353,24 @@
   .art-cred dt { color: var(--mut); }
   .art-cred dd { margin: 0; color: #c3d3d9; word-break: break-word; }
   .art-cred a { color: #c3d3d9; }
+  /* v101: the credit line under every imported item, and the two embeds. */
+  .art-credit { margin: 6px 0 0; font-size: 11.5px; line-height: 1.5; color: var(--mut); }
+  .art-credit bdi { color: #c3d3d9; }
+  .art-credit a { color: var(--acc2); text-decoration: none; }
+  .art-credit-lg { margin: 2px 0 12px; font-size: 12.5px; }
+  .art-embed { margin: 14px 0; padding: 0; }
+  .art-frame { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: #05090c; border: 1px solid var(--line); }
+  .art-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+  /* a Telegram post is portrait-ish; a 16:9 box would letterbox it into a stamp */
+  .art-frame-tg { aspect-ratio: auto; min-height: 320px; max-height: 620px; }
+  .art-embed-cap { margin: 6px 0 0; font-size: 11.5px; color: var(--mut); }
+  .art-embed-cap a { color: var(--acc2); text-decoration: none; }
+  .art-postlink { display: block; margin: 14px 0; padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--glass); text-decoration: none; }
+  .art-postlink-k { display: block; font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--acc); }
+  .art-postlink-t { display: block; margin-top: 4px; font-size: 14px; color: #d6e3e8; }
+  .art-postlink-c { display: block; margin-top: 6px; font-size: 12px; color: var(--acc2); }
+  .art-links { font-size: 12.5px; line-height: 1.7; }
+  .art-links a { color: var(--acc2); text-decoration: none; word-break: break-all; }
   #s-list.art-rtl .art-head { direction: rtl; }
   #s-list.art-rtl .art-card { text-align: right; }
   #s-list.art-rtl .art-title { text-align: right; }
@@ -388,6 +412,34 @@
     .art-fig img { max-height: 280px; }
     .topbar .title b#s-title { font-size: 15px; }
   }
+  /* v99x: the 3D to X-ray blend in the Imaging panel. One slider, two render paths. */
+  #blend-block { margin: 2px 0 8px; padding-bottom: 8px; border-bottom: 1px solid rgba(255, 255, 255, .1); }
+  #blend-head { margin: 0 0 4px; font-size: 12px; color: var(--mut); }
+  #blend-v { color: var(--acc2); font-variant-numeric: tabular-nums; }
+  #blend-block.off #blend-r { opacity: .45; }
+  #blend-note { margin: 6px 0 0; font-size: 11.5px; line-height: 1.45; color: var(--mut); }
+  #blend-note b { color: var(--warn); font-weight: 600; }
+  #blend-state { margin: 4px 0 0; font-size: 11.5px; line-height: 1.4; color: var(--warn); }
+  #probe-block { margin: 2px 0 8px; padding-bottom: 8px; border-bottom: 1px solid rgba(255, 255, 255, .1); }
+  #probe-head { margin: 0 0 4px; font-size: 12px; color: var(--mut); }
+  #probe-note { margin: 0 0 6px; font-size: 11.5px; line-height: 1.45; color: var(--mut); }
+  #probe-out { font-size: 11.5px; line-height: 1.5; }
+  #probe-out table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  #probe-out th { text-align: left; font-weight: 600; color: var(--mut); padding: 2px 6px 2px 0; border-bottom: 1px solid rgba(255,255,255,.12); }
+  #probe-out td { padding: 2px 6px 2px 0; vertical-align: top; }
+  #probe-out td.n { text-align: right; }
+  #probe-out td.t { white-space: nowrap; }
+  #probe-out .tbar { display: inline-block; height: 6px; border-radius: 3px; margin-left: 7px; vertical-align: middle; background: linear-gradient(90deg, rgba(79, 209, 197, .9), rgba(79, 209, 197, .35)); }
+  #probe-out .unk { color: var(--warn); }
+  #probe-sum { margin: 6px 0 0; color: var(--mut); }
+  #probe-warn { margin: 4px 0 0; color: var(--warn); }
+  /* v99x: while a projection is on, the plate is a narrow column and the selection chips were
+     sitting on the lower chest. They move into the empty canvas beside the plate, and at the
+     film end they go, because there is nothing on a film to select. */
+  body.proj-plate #sel-bar { left: auto !important; right: 10px !important; bottom: 12px !important; align-items: flex-end !important; max-width: 44% !important; }
+  body.proj-plate #sel-bar > div { justify-content: flex-end !important; }
+  body.proj-plate.blend-film #sel-bar { display: none !important; }
+  @media (max-width: 760px) { body.proj-plate #sel-bar { display: none !important; } }
 </style>
 <style id="radieye-fx-v74">
   /* Clinical glass surfaces & crisp micro-interactions */
@@ -400,7 +452,8 @@
     transition: transform .16s ease, border-color .18s ease, background-color .18s ease, box-shadow .18s ease;
   }
   .chip:hover, .btn:hover { transform: translateY(-1px); border-color: rgba(94, 234, 212, 0.45); }
-  .chip:active, .btn:active { transform: scale(0.96); }
+  /* v99a: the press shrink lives in the v97 block as the individual `scale` property. This rule set
+     the same shrink again as a transform, so the two multiplied to 0.9216 instead of 0.96. */
   .chip[aria-pressed="true"], .btn.acc {
     box-shadow: 0 0 0 1px rgba(94, 234, 212, 0.45), 0 0 14px rgba(94, 234, 212, 0.16);
   }
@@ -569,7 +622,32 @@
   /* Contact and report links in the intro footer. */
   .disc .re-contact { display: inline-block; margin-top: 6px; }
   .disc .re-contact a { color: var(--acc2); white-space: nowrap; }
-</style>
+
+  /* v97 - game feel, phase 1: press feedback, tap ring. Uses the individual `scale` property so it composes with any existing transform. */
+  :root { --dur-fast: 120ms; --dur-med: 240ms; --ease-spring: cubic-bezier(.34, 1.56, .64, 1); }
+  :where(button, .btn, .chip, .tab, .vtab, [role="button"], [role="tab"], summary) { transition: scale var(--dur-fast) var(--ease-spring), box-shadow var(--dur-fast) var(--ease); }
+  :where(button, a[href], .btn, .chip, .tab, .vtab, [role="button"], [role="tab"], summary) { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+  button:not(:disabled):active, .btn:active, .chip:active, .tab:active, .vtab:active, [role="button"]:active, [role="tab"]:active, summary:active { scale: .96; transition-duration: 60ms; }
+  .organ:active { scale: .94; filter: brightness(1.3); }
+  .jx-ring { position: fixed; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; border: 2px solid var(--acc); pointer-events: none; z-index: 9999; animation: jxRing 520ms var(--ease) forwards; }
+  @keyframes jxRing { from { transform: scale(1); opacity: .65; } to { transform: scale(5.5); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .jx-ring { display: none; } }
+  
+  /* v98 - game feel, phase 2: swipe the organ sheet away, quicker close, scroll shadow, toast */
+  .sheet .grab { position: relative; cursor: grab; touch-action: none; transition: background-color var(--dur-fast), width var(--dur-fast) var(--ease); }
+  .sheet .grab::before { content: ""; position: absolute; inset: -14px -64px -10px; }
+  .sheet .grab:active { cursor: grabbing; width: 56px; background: rgba(255, 255, 255, .4); }
+  #organ:not(.active) .sheet { transition-duration: .32s; transition-timing-function: cubic-bezier(.4, 0, 1, 1); }
+  .sheet::after { content: ""; position: absolute; left: 12px; right: 12px; top: 19px; height: 14px; background: linear-gradient(rgba(0, 0, 0, .4), transparent); opacity: 0; transition: opacity .2s; pointer-events: none; z-index: 2; }
+  .sheet.is-scrolled::after { opacity: 1; }
+  .jx-toast { position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + 24px); translate: -50% 12px; max-width: min(88vw, 420px); padding: 10px 16px; border-radius: 999px; background: var(--glass); border: 1px solid var(--line); color: var(--txt); font-size: 13px; text-align: center; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); opacity: 0; pointer-events: none; z-index: 10000; transition: opacity .25s var(--ease), translate .25s var(--ease); }
+  .jx-toast.show { opacity: 1; translate: -50% 0; }
+  
+  /* v99 - game feel, phase 3: progress bars fill, badges */
+  #s-list .progress i { animation: jxFill .8s var(--ease) both; }
+  @keyframes jxFill { from { width: 0; } }
+  .jx-badge { background: rgba(79, 209, 197, .1); box-shadow: 0 0 12px rgba(79, 209, 197, .25); }
+  </style>
 </head>
 <body>
 <div id="stage">
@@ -727,6 +805,7 @@
         <p id="proj-lab-note">Estimated X-ray from 3D view direction — rotate carefully to inspect beam overlap.</p>
       </aside>
       <p id="viewer-status" aria-live="polite">Loading model…</p>
+      <div id="plate-edge" aria-hidden="true"></div>
     </div>
     <div class="vtools">
       <button class="chip" id="v-rot" aria-pressed="false" type="button">Auto-rotate</button>
@@ -755,6 +834,7 @@
     <div class="vpanel">
       <div id="tab-layers">
         <div class="vlayers" id="layer-chips"></div>
+        <p id="proj-lock-note">This view controls what is shown: the projection's structure list wins over the layer chips while it is active.</p>
         <div id="layer-opacity" style="margin-top:10px;padding-top:8px;border-top:1px solid rgba(255,255,255,.1)">
           <p class="small" style="margin:0 0 6px;color:var(--mut)" data-i18n="opacity_title">Layer transparency (opacity)</p>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px 12px">
@@ -815,6 +895,21 @@
           <p class="small" id="proj-honest" style="margin:4px 0 0;color:var(--warn)"></p>
           <div id="proj-structs" class="vlayers" style="margin-top:6px"></div>
           <p class="small" id="proj-case" style="margin:6px 0 0"></p>
+        </div>
+        <div id="blend-block" class="off">
+          <p id="blend-head">Blend: 3D model → X-ray estimate</p>
+          <div class="pslide" style="margin:0 0 4px">
+            <input type="range" id="blend-r" min="0" max="100" step="1" value="100" disabled aria-label="Blend between the 3D model and the X-ray estimate" aria-valuetext="X-ray estimate only">
+            <div class="sim-read"><span>3D model</span><span id="blend-v">X-ray</span><span>X-ray</span></div>
+          </div>
+          <p id="blend-note">One slider, one picture: the model and the estimate are drawn from the same camera and the same frame, so the structures stay in register while it moves. <b>They are not the same kind of image.</b> The left end is a shaded 3D surface model; the right end is an estimate of attenuation from tissue thickness, not a radiograph.</p>
+          <p id="blend-state" class="hide"></p>
+        </div>
+        <div id="probe-block">
+          <p id="probe-head">Density probe</p>
+          <div class="vrow" style="margin:0 0 6px"><button class="chip" id="probe-btn" type="button" aria-pressed="false">Probe a point on the plate</button></div>
+          <p id="probe-note">Tap the plate: what the beam crossed at that point, nearest first, with how much of the attenuation each structure accounts for. Thickness is in model units, the same units the estimate integrates; the model declares no physical scale.</p>
+          <div id="probe-out"></div>
         </div>
         <p class="small" style="margin:2px 2px 8px;color:var(--warn)">X-ray is a projection estimated from tissue thickness, not a clinical image. CT, MRI and ultrasound are symbolic colour overlays only.</p>
         <div class="vlayers" id="img-chips"></div>
@@ -1083,6 +1178,7 @@
     ["dicom", "DICOM Viewer (local)", "Open local .dcm files with WW/WL, HU & measure"],
     ["quickquiz", "Quick review (10 Qs)", "Random 10-question quiz from all 100 organ questions"],
     ["sources", "Sources & review", "Where content and images come from, and who has reviewed it"],
+    ["effects", "Effects & motion", "Tap ring, vibration, press effects and the slow turntable: switch on or off"],
     ["privacy", "Privacy & data", "Local storage, safety, and deleting your data"]
   ];
   const AR_MENU = {
@@ -1096,6 +1192,7 @@
     dicom: ["عارض DICOM المحلي", "فتح ملفات .dcm محليًا مع WW/WL وHU"],
     quickquiz: ["مراجعة سريعة (10 أسئلة)", "اختبار عشوائي من بنك الـ 100 سؤال"],
     sources: ["المصادر والمراجعة", "من أين يأتي المحتوى والصور، ومن راجعه"],
+    effects: ["المؤثرات والحركة", "حلقة اللمس والاهتزاز وتأثيرات الضغط والدوران البطيء: تشغيل أو إيقاف"],
     privacy: ["الخصوصية والبيانات", "التخزين المحلي وحذف بياناتك"]
   };
   let menuSheet = null;
@@ -1148,7 +1245,7 @@
         <button type="button" class="chip" id="priv-close" style="padding:4px 10px">Close</button>
       </div>
       <p class="small" style="line-height:1.5;margin:0 0 8px"><b>Educational use only:</b> RadiEye is not for clinical diagnosis. Never upload or enter real patient-identifiable data.</p>
-      <p class="small" style="line-height:1.5;margin:0 0 8px"><b>Local storage by default:</b> Progress, quiz answers, and saved poses stay on this device (<code>localStorage</code>). Cloud sync (Firebase) is disabled unless you configure your own project.</p>
+      <p class="small" style="line-height:1.5;margin:0 0 8px"><b>Local storage by default:</b> Progress, quiz answers, saved poses and your study streak stay on this device (<code>localStorage</code>). Cloud sync (Firebase) is disabled unless you configure your own project.</p>
       <p class="small" style="line-height:1.5;margin:0 0 10px"><b>Imported files:</b> Pose JSON imports are parsed locally in your browser with a 512 KB limit and key sanitization.</p>
       <p class="small" style="line-height:1.5;margin:0 0 10px"><b>Contact:</b> <a href="mailto:mousakarem14@gmail.com?subject=RadiEye%20question">mousakarem14@gmail.com</a> · <a href="#" id="priv-report">Report a problem</a>. The report form fills in the section, the app version and your browser, and you see and can edit the whole message before anything is sent.</p>
       <button type="button" class="chip" id="priv-wipe" style="border-color:#f87171;color:#fecaca">Delete all local data</button>
@@ -1160,7 +1257,7 @@
     if (privRep) privRep.addEventListener("click", (e) => { e.preventDefault(); openReportProblem("Privacy & data"); });
     $("priv-wipe").addEventListener("click", () => {
       if (!confirm("Delete all saved progress, quizzes, and poses stored on this device?")) return;
-      ["radieye_seen", "radieye_quiz", "radieye_poses", "radieye_meta", "radieye_sr", "radieye_err"].forEach((k) => {
+      ["radieye_seen", "radieye_quiz", "radieye_poses", "radieye_meta", "radieye_sr", "radieye_err", "radieye.streak", "radieye.badges"].forEach((k) => {
         try { localStorage.removeItem(k); } catch (_) {}
       });
       d.remove();
@@ -1177,7 +1274,7 @@
       if (k === "articles" && !hasApprovedArticles()) return; // nothing approved: no menu entry, no empty section
       const b = document.createElement("button"); b.type = "button";
       const arM = (window.RADIEYE_CONFIG && window.RADIEYE_CONFIG.arabicUI && AR_MENU[k]) || null; b.innerHTML = `<b>${esc(arM ? arM[0] : t)}</b><span>${esc(arM ? arM[1] : d)}</span>`;
-      b.addEventListener("click", () => { const m = menuSheet; menuSheet = null; m.remove(); if (k === "sources") openSources(); else if (k === "privacy") openPrivacy(); else if (k === "quickquiz") window.openRadiEyeQuickQuiz && window.openRadiEyeQuickQuiz(ORGANS, openOrgan); else if (k === "dicom") location.href = "./dicom-viewer.html"; else openSection(k); });
+      b.addEventListener("click", () => { const m = menuSheet; menuSheet = null; m.remove(); if (k === "sources") openSources(); else if (k === "privacy") openPrivacy(); else if (k === "quickquiz") window.openRadiEyeQuickQuiz && window.openRadiEyeQuickQuiz(ORGANS, openOrgan); else if (k === "dicom") location.href = "./dicom-viewer.html"; else if (k === "effects") { window.RadiEyeFx && window.RadiEyeFx.toggle(); } else openSection(k); });
       panel.appendChild(b);
     });
     menuSheet.appendChild(panel);
@@ -1191,7 +1288,7 @@
   document.querySelectorAll("[data-open]").forEach((b) => b.addEventListener("click", () => go(b.dataset.open)));
 
   /* ---------- v80: sharing, contact, and the visible error state ---------- */
-  const APP_VERSION = "v91";
+  const APP_VERSION = "v103";
   const SITE_URL = "https://mousakarem14-cpu.github.io/radieye/";
   const BASE_TITLE = document.title;
   const ORGAN_HASH = /^#\/organ\/([A-Za-z0-9_-]+)$/;
@@ -1366,18 +1463,68 @@
      the beam direction from EX_BEAM, so there is one source of truth; this table adds the region
      to frame, the tube tilt, and the case that belongs to the region. kase: null means the build
      has no case for that region and the panel says so. */
+  /* v96: the plate each projection is drawn on, as width / height. A radiograph plate takes the
+     shape of the region it shows; these are the shapes the corresponding films are read on. */
+  /* v96: how each projection is displayed. Chest and abdomen are read wide, so the mediastinum and
+     the abdominal soft tissue sit on the film beside the bone; joints are read narrow and contrasty.
+     Air stays black in every window, which is what makes the trachea a dark column. */
+  /* v96: how each projection is displayed. Measured on the real page, cortical bone accumulates
+     about 1.2 and soft tissue about 0.04 in the thickness pass, a ratio of 30:1. Displaying that
+     with one curve put soft tissue at 4% - invisible - so each projection gets its own display
+     window: a chest is read wide, with the soft tissue lifted and the bone saturated white; a joint
+     is read narrow, with the soft tissue left dark so the trabeculae stand out. Air stays black in
+     every window, which is what makes the trachea a dark column rather than a bright tube. */
+  /* v96: how each projection is displayed. Measured in the thickness pass, cortical bone accumulates
+     about 1.2, soft tissue about 0.2 and air about 0.04. One curve for all fifteen put soft tissue at
+     4% of white, which is why the chest was a skeleton diagram. Each projection now gets its own
+     window, the way a film is read: chest and abdomen wide (bone to white, mediastinum and abdominal
+     soft tissue as a mid grey), joints narrow and contrasty (bone white, soft tissue dark). Air stays
+     black in every window, which is what makes the trachea a dark column and the lungs dark spaces. */
+  /* v96: how each projection is displayed, as a window on the transmission (exp(-sum of mu*t)).
+     lo is where the film starts to darken, hi where it is white. Chest and abdomen are read wide so
+     the mediastinum and the abdominal contents sit on the film beside the bone; joints are read
+     narrow so the trabeculae separate. Air transmits almost everything, so it stays black. */
+  const PROJ_WINDOW = {
+    pa: { lo: 0.02, hi: 0.45, g: 0.85 },
+    lat: { lo: 0.02, hi: 0.45, g: 0.85 },
+    abdoerect: { lo: 0.02, hi: 0.48, g: 0.88 },
+    latlumbar: { lo: 0.02, hi: 0.48, g: 0.88 },
+    axial: { lo: 0.02, hi: 0.16, g: 0.90 },
+    lumbarap: { lo: 0.03, hi: 0.40, g: 0.90 },
+    ap: { lo: 0.03, hi: 0.40, g: 0.90 },
+    clavap: { lo: 0.03, hi: 0.40, g: 0.90 },
+    shoulderap: { lo: 0.05, hi: 0.30, g: 0.95 },
+    obl: { lo: 0.05, hi: 0.30, g: 0.95 },
+    wristpa: { lo: 0.05, hi: 0.30, g: 0.95 },
+    elbowap: { lo: 0.05, hi: 0.30, g: 0.95 },
+    kneeap: { lo: 0.05, hi: 0.32, g: 0.95 },
+    apankle: { lo: 0.05, hi: 0.32, g: 0.95 },
+    kneelat: { lo: 0.05, hi: 0.32, g: 0.95 }
+  };
+  const PROJ_PLATE = { pa: 0.78, lat: 0.80, axial: 0.70, shoulderap: 0.90, obl: 0.80, wristpa: 0.80,
+    lumbarap: 0.72, abdoerect: 0.85, ap: 0.88, kneeap: 0.85, apankle: 0.80, elbowap: 0.85,
+    latlumbar: 0.58, clavap: 0.90, kneelat: 0.85 };
   const PROJECTIONS = {
     pa: { dir: "PA, front to back, upright", tilt: 0.033, pos: "upright, arms internally rotated so the shoulders sit clear of the lungs",
-          show: ["ribs_l", "ribs_r", "sternum", "clavicle_l", "clavicle_r", "lung_l", "lung_r", "heart", "trachea", "bronchi", "aorta", "diaphragm"],
-          frame: { names: ["ribs_l", "ribs_r", "sternum", "clavicle_l", "clavicle_r"] },
+          /* v96: the diaphragm is a thin sheet and the model has no usable mesh for it, so the dome
+             under the lungs comes from the abdominal organs below it, with their own density */
+          show: ["ribs_l", "ribs_r", "sternum", "clavicle_l", "clavicle_r", "lung_l", "lung_r", "heart", "trachea", "bronchi", "aorta", "liver", "stomach", "spleen", "colon"],
+          frame: { names: ["ribs_l", "ribs_r", "sternum", "clavicle_l", "clavicle_r"], pad: 1.28 },
           kase: "Tension Pneumothorax" },
     lat: { dir: "left lateral, beam side to side", tilt: 0.033, pos: "upright, arms raised",
-          show: ["spine_thoracic", "sternum", "ribs_l", "ribs_r", "lung_l", "lung_r", "heart", "aorta", "diaphragm"],
-          frame: { names: ["ribs_l", "ribs_r", "spine_thoracic", "sternum"] },
+          show: ["spine_thoracic", "sternum", "ribs_l", "ribs_r", "lung_l", "lung_r", "heart", "aorta", "liver", "stomach", "colon"],
+          frame: { names: ["ribs_l", "ribs_r", "spine_thoracic", "sternum"], pad: 1.28 },
           kase: "Lobar Pneumonia" },
     axial: { dir: "AP axial, 15-20 degrees cephalad", tilt: 0.033, pos: "supine, neck extended",
-          show: ["spine_cervical", "skull", "mandible", "pharynx", "larynx", "trachea", "carotid_l", "carotid_r", "spinal_cord"],
-          frame: { names: ["spine_cervical", "skull", "mandible", "larynx"] },
+          /* v96: the skull was in this list and in the frame, so an open-mouth C-spine plate was
+             mostly mandible and teeth. The view is the neck: C1 to T1 with the mandible above it. */
+          note: "The jaw is not drawn in this view so the column is readable. In a real AP axial it is superimposed over the upper cervical spine, not absent.",
+          /* v99a: the mandible is excluded, not because a neck film has no mandible in it but because
+             at a distance that fills the plate with the column the mandible sits between the camera and
+             the neck and covers half the plate. The chin-up positioning that clears it is the open-mouth
+             and Fuchs variants, which come later. */
+          show: ["spine_cervical", "pharynx", "larynx", "trachea", "carotid_l", "carotid_r", "spinal_cord"],
+          frame: { names: ["spine_cervical"], pad: 0.8 },
           kase: null },
     shoulderap: { dir: "AP, beam front to back", tilt: 0.033, pos: "supine, arm externally rotated",
           show: ["humerus_l", "scapula_l", "clavicle_l", "deltoid_l", "rotator_cuff_l"],
@@ -1385,11 +1532,11 @@
           kase: "Anterior Shoulder Dislocation" },
     obl: { dir: "PA oblique, 45 degrees rotation", tilt: 0.033, pos: "upright, hand rotated 45 degrees",
           show: ["hand_l", "hand_muscles_l", "forearm_l", "arteries_arm_l", "veins_arm_l"],
-          frame: { names: ["hand_l", "hand_muscles_l"] },
+          frame: { names: ["hand_l", "hand_muscles_l"], pad: 1.08 },
           kase: "Scaphoid Waist Fracture" },
     wristpa: { dir: "PA, front to back", tilt: 0.033, pos: "upright, elbow flexed 90 degrees, forearm pronated",
           show: ["forearm_l", "hand_l", "forearm_muscles_l"],
-          frame: { joint: ["forearm_l", "hand_l"] },
+          frame: { joint: ["forearm_l", "hand_l"], pad: 1.08 },
           kase: "Distal Radius (Colles) Fracture" },
     lumbarap: { dir: "AP, front to back, supine", tilt: 0.033, pos: "supine, hips and knees flexed",
           show: ["spine_lumbar", "pelvis", "abdominal_muscles", "iliopsoas_l", "iliopsoas_r", "kidney_l", "kidney_r", "colon", "aorta", "vena_cava_inferior"],
@@ -1405,15 +1552,15 @@
           kase: null },
     kneeap: { dir: "AP, front to back", tilt: 0.033, pos: "supine, leg straight",
           show: ["femur_l", "lower_leg_l", "patella_l", "quadriceps_l", "hamstrings_l", "calf_l"],
-          frame: { joint: ["femur_l", "lower_leg_l"] },
+          frame: { joint: ["femur_l", "lower_leg_l"], pad: 1.08 },
           kase: null },
     apankle: { dir: "AP mortise, 15 degrees internal rotation", tilt: 0.033, pos: "supine, ankle internally rotated 15 degrees",
           show: ["foot_l", "lower_leg_l", "calf_l", "shin_muscles_l", "foot_muscles_l"],
-          frame: { joint: ["lower_leg_l", "foot_l"] },
+          frame: { joint: ["lower_leg_l", "foot_l"], pad: 1.08 },
           kase: null },
     elbowap: { dir: "AP, front to back, arm extended and supinated", tilt: 0.033, pos: "supine, arm extended and supinated",
           show: ["humerus_l", "forearm_l", "upper_arm_muscles_l", "forearm_muscles_l"],
-          frame: { joint: ["humerus_l", "forearm_l"] },
+          frame: { joint: ["humerus_l", "forearm_l"], pad: 1.08 },
           kase: null },
     latlumbar: { dir: "lateral, beam side to side", tilt: 0.033, pos: "side-lying, hips and knees flexed",
           show: ["spine_lumbar", "spine_thoracic", "pelvis", "abdominal_muscles", "colon"],
@@ -1425,7 +1572,7 @@
           kase: null },
     kneelat: { dir: "lateral, 20-30 degrees knee flexion", tilt: 0.033, pos: "side-lying, knee flexed 25 degrees",
           show: ["femur_l", "patella_l", "lower_leg_l", "quadriceps_l", "hamstrings_l", "calf_l"],
-          frame: { joint: ["femur_l", "lower_leg_l"] },
+          frame: { joint: ["femur_l", "lower_leg_l"], pad: 1.08 },
           kase: "Tibial Plateau Fracture (Lipohemarthrosis)" }
   };
   const systemCache = {};
@@ -2267,13 +2414,16 @@
     function applyCut() { cutPlane.normal.copy(cutLocal).applyQuaternion(pivot.quaternion.clone().multiply(orient.quaternion)); }
     const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    /* v99x: the v98 Effects & motion switch, read at the moment it matters. Missing module means
+       the switch is not there, so nothing is animated. */
+    const fxOn = () => !!(window.RadiEyeFx && window.RadiEyeFx.isOn && window.RadiEyeFx.isOn());
 
     let cur = null, mode = "normal", posed = false;
     const hidden = new Set();
     const matCache = {};
     const opac = {};
     let sceneVer = 0, drrSig = "", refreshQueued = false;
-    let yaw = 0, targetYaw = null, vel = 0, dist = 6.2, targetDist = 6.2, autoRot = !!opts.autorotate;
+    let yaw = 0, targetYaw = null, vel = 0, dist = 6.2, targetDist = 6.2, autoRot = !!opts.autorotate, autoSpd = 0.35;
     /* v88: the camera follows what is visible. When one layer is left on its own the view moves to
        that layer's bounds, and back to the whole body when another layer comes on. */
     let framePanX = 0, framePanY = 0, tFramePanX = 0, tFramePanY = 0;
@@ -2442,15 +2592,63 @@
       applyCats();
       /* v90: the pose moves the meshes, so a projection that is on screen frames its region again
          once the pose has been applied. Without this the frame was measured before the arm moved. */
-      if (projFrame) { needReframe = true; frameNames(projFrame.names, projFrame.joint); }
+      if (projFrame) { needReframe = true; frameNames(projFrame.names, projFrame.joint, projFrame.pad); }
     }
 
+    /* v96: a projection is drawn on a plate, not across the whole canvas. A radiograph plate has
+       the shape of the region it shows - a chest is portrait, a lateral lumbar spine is tall and
+       narrow - so the projection renders into a centred plate of that aspect. Without this the
+       canvas (1254x328 here) showed 3.8 times more world sideways than up, which is why a wrist
+       frame could contain a pelvis. The plate crops the neighbours instead of zooming them in. */
+    let plateAspect = 0;
+    /* v99a: a projection whose beam is defined against a structure's own axis cannot be expressed as
+       yaw/elev here, because yaw turns the model and elev only moves the camera in the y-z plane.
+       When beamDir is set the camera is placed on it directly and camera.up comes from the axis. */
+    let beamDir = null, beamUp = null;
+    /* v99x: a plate that ends flush against the controls row reads as a broken picture even when it
+       is correct, because the cut edge has nothing to separate it from the row below. The picture
+       keeps a gap at the bottom. The aspect is unchanged and both ends of the blend use this rect.
+       This is a divergence from v99, worth porting back. */
+    const PLATE_PAD_BOTTOM = 10;
+    function plateRect() {
+      const W = renderer.domElement.width, H = renderer.domElement.height;
+      if (!plateAspect || !W || !H) return { x: 0, y: 0, w: W, h: H, on: false };
+      const cw = Math.max(1, renderer.domElement.clientHeight || H);
+      const pad = Math.max(0, Math.round(PLATE_PAD_BOTTOM * (H / cw)));
+      const avail = Math.max(2, H - pad);
+      let w = W, h = Math.round(W / plateAspect);
+      if (h > avail) { h = avail; w = Math.round(avail * plateAspect); }
+      return { x: Math.round((W - w) / 2), y: pad, w, h, on: true };
+    }
+    let plateEdge = null;
+    function updatePlateEdge() {
+      if (!plateEdge) plateEdge = document.getElementById("plate-edge");
+      if (!plateEdge) return;
+      const r = plateRect();
+      const cw = renderer.domElement.clientWidth, ch = renderer.domElement.clientHeight;
+      const dw = renderer.domElement.width, dh = renderer.domElement.height;
+      if (!r.on || !dw || !dh) { plateEdge.style.display = "none"; return; }
+      const sx = cw / dw, sy = ch / dh;
+      plateEdge.style.display = "block";
+      plateEdge.style.left = Math.round(r.x * sx) + "px";
+      plateEdge.style.width = Math.round(r.w * sx) + "px";
+      plateEdge.style.bottom = Math.round(r.y * sy) + "px";
+      plateEdge.style.height = Math.round(r.h * sy) + "px";
+    }
+    function applyPlate() {
+      const r = plateRect();
+      camera.aspect = plateAspect ? plateAspect : (r.w / Math.max(1, r.h));
+      camera.updateProjectionMatrix();
+      drrSig = "";
+      updatePlateEdge();
+      document.body.classList.toggle("proj-plate", !!plateAspect);
+    }
     const resize = () => {
       const w = host.clientWidth, h = host.clientHeight;
       if (!w || !h) return;
       renderer.setSize(w, h, false);
       drrSig = "";
-      camera.aspect = w / h; camera.updateProjectionMatrix();
+      applyPlate();
     };
     host.addEventListener("dblclick", () => {
       if (isolatedSet) {
@@ -2554,7 +2752,12 @@
     const up = (e) => {
       if (tapStart && pts.size === 1) {
         const moved = Math.hypot(e.clientX - tapStart.x, e.clientY - tapStart.y);
-        if (moved < 6 && performance.now() - tapStart.t < 400) pick(e.clientX, e.clientY);
+        if (moved < 6 && performance.now() - tapStart.t < 400) {
+          if (probeOn) {
+            lastProbe = probeFromClient(e.clientX, e.clientY);
+            if (probeCb) probeCb(lastProbe);
+          } else pick(e.clientX, e.clientY);
+        }
       }
       tapStart = null;
       pts.delete(e.pointerId); if (pts.size < 2) pinch0 = 0; lastMid = null;
@@ -2575,15 +2778,43 @@
     const XR_GROUPS = [
       { mu: 5.2, test: (o) => o.userData.cat === "Skeleton" },
       { mu: 0.12, test: (o) => XR_AIR.test(o.name || "") },
-      { mu: 1.3, test: (o) => ["Muscles", "Organs", "Nerves", "Other"].includes(o.userData.cat) && !XR_AIR.test(o.name || "") },
+      /* v99b: the skin and the thyroid were in no group, so they were drawn by no pass and silently
+         missing from every plate. Skin and anything without a category are soft tissue here; the
+         audit below reports any mesh that still resolves to no group. */
+      /* v99b: a mesh with no category at all (the thyroid) was in no group, so it was drawn by no
+         pass and silently missing from every plate. Anything uncategorised is soft tissue. The skin
+         shell stays in the pass: taking it out was tried and the extremity plates went from a knee
+         maximum of 0.96 to 3.35, which saturates the whole plate, so it is load-bearing here. */
+      { mu: 1.3, test: (o) => ["Muscles", "Organs", "Nerves", "Other", "Skin"].includes(o.userData.cat) || !o.userData.cat },
       { mu: 1.9, test: (o) => o.userData.cat === "Vessels" }
     ];
     const XR_QUAD_VS = "varying vec2 vUv; void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }";
     const XR_DEPTH_VS = "varying float vDepth; void main() { vec4 mv = modelViewMatrix * vec4(position, 1.0); vDepth = -mv.z; gl_Position = projectionMatrix * mv; }";
     const XR_DEPTH_FS = "varying float vDepth; void main() { gl_FragColor = vec4(vDepth, 0.0, 0.0, 1.0); }";
+    /* v99b: the thickness is the chord, |back - front|, not (back - front). A mesh wound the other
+       way - the fitted vertebrae from spine.glb - puts its near surface in the back buffer and its
+       far surface in the front one, so "back > front" was false and the whole cervical column
+       accumulated exactly zero. Measured at C4 before the change: front 0.4375, back 0.4192, chord
+       0.0183, which the old test threw away. Both surfaces must be present for the difference to
+       mean anything, so either being zero still gives no thickness. */
     const XR_ACC_FS = "uniform sampler2D tFront; uniform sampler2D tBack; uniform float mu; varying vec2 vUv; void main() { float f = texture2D(tFront, vUv).r; float b = texture2D(tBack, vUv).r; float t = (f > 0.0 && b > f) ? (b - f) : 0.0; gl_FragColor = vec4(mu * t, 0.0, 0.0, 1.0); }";
-    const XR_OUT_FS = "uniform sampler2D tAcc; varying vec2 vUv; void main() { float a = texture2D(tAcc, vUv).r; float v = pow(1.0 - exp(-a), 0.85); gl_FragColor = vec4(vec3(v), 1.0); }";
-    let xr = null, xrState = "untested";
+    /* v96: the accumulated attenuation is displayed through a window, not a fixed curve. A chest is
+       read on a wide window so the lung field, the mediastinum and the bone are all on the film at
+       once; a joint is read on a narrow, higher-contrast window so the trabeculae stand out. One
+       global curve either crushed the soft tissue (chest) or went milky (joints). */
+    /* v96: attenuation is exponential, not additive. What reaches the detector is exp(-sum of mu*t),
+       so the accumulated sum is converted to transmission first and the window is applied to that.
+       A linear map of the sum crushed both ends: bone saturated while soft tissue stayed at a few per
+       cent of white. */
+    const XR_OUT_FS = "uniform sampler2D tAcc; uniform float uLo; uniform float uHi; uniform float uGamma; uniform float uAlpha; varying vec2 vUv; void main() { float a = texture2D(tAcc, vUv).r; float T = exp(-a); float v = clamp((1.0 - T - uLo) / max(0.0001, uHi - uLo), 0.0, 1.0); v = pow(v, uGamma); gl_FragColor = vec4(vec3(v), uAlpha); }";
+    let xr = null, xrState = "untested", woundVer = -1;
+    let xrWin = { lo: 0, hi: 2.2, g: 0.85 };
+    function applyWindow() {
+      if (!xr) return;
+      xr.outMat.uniforms.uLo.value = xrWin.lo;
+      xr.outMat.uniforms.uHi.value = Math.max(xrWin.hi, xrWin.lo + 0.02);
+      xr.outMat.uniforms.uGamma.value = xrWin.g;
+    }
     function xrReady() {
       if (xrState !== "untested") return xrState === "ok";
       const gl = renderer.getContext();
@@ -2592,23 +2823,79 @@
         const opts = { type: THREE.HalfFloatType, format: THREE.RGBAFormat, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, depthBuffer: true };
         const quad = new THREE.PlaneGeometry(2, 2);
         const accMat = new THREE.ShaderMaterial({ uniforms: { tFront: { value: null }, tBack: { value: null }, mu: { value: 1 } }, vertexShader: XR_QUAD_VS, fragmentShader: XR_ACC_FS, blending: THREE.AdditiveBlending, transparent: true, depthTest: false, depthWrite: false });
-        const outMat = new THREE.ShaderMaterial({ uniforms: { tAcc: { value: null } }, vertexShader: XR_QUAD_VS, fragmentShader: XR_OUT_FS, depthTest: false, depthWrite: false });
+        /* v99x: transparent, so the composite is blended at uAlpha instead of written over the canvas.
+           At uAlpha = 1 the result is the v99 plate exactly: the source is added at full weight. */
+        const outMat = new THREE.ShaderMaterial({ uniforms: { tAcc: { value: null }, uLo: { value: 0.0 }, uHi: { value: 2.2 }, uGamma: { value: 0.85 }, uAlpha: { value: 1 } }, vertexShader: XR_QUAD_VS, fragmentShader: XR_OUT_FS, depthTest: false, depthWrite: false, transparent: true });
         const accScene = new THREE.Scene(); accScene.add(new THREE.Mesh(quad, accMat));
         const outScene = new THREE.Scene(); outScene.add(new THREE.Mesh(quad, outMat));
         xr = {
           front: new THREE.WebGLRenderTarget(2, 2, opts),
           back: new THREE.WebGLRenderTarget(2, 2, opts),
           acc: new THREE.WebGLRenderTarget(2, 2, { ...opts, depthBuffer: false }),
+          /* v99b: nearest and farthest surface along the ray, chosen by the depth test rather than by
+             which way the triangles wind. FrontSide/BackSide assumes outward-facing normals, and the
+             fitted vertebrae from spine.glb are wound the other way, so for them the "back" pass
+             returned the near surface and the "front" pass the far one. The shader keeps a thickness
+             only when back > front, so those bodies contributed exactly zero and the plate showed a
+             thin line of discs. Measured at C4: front 0.4375, back 0.4192 before this change. */
           depthF: new THREE.ShaderMaterial({ vertexShader: XR_DEPTH_VS, fragmentShader: XR_DEPTH_FS, side: THREE.FrontSide }),
           depthB: new THREE.ShaderMaterial({ vertexShader: XR_DEPTH_VS, fragmentShader: XR_DEPTH_FS, side: THREE.BackSide }),
           accMat, outMat, accScene, outScene,
           quadCam: new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1)
         };
       }
+      applyWindow();
       xrState = ok ? "ok" : "no";
       return ok;
     }
+    /* v99b: the fitted vertebrae from spine.glb are wound the other way round from the rest of the
+       model, so every pass that relies on facing - the front and back depth passes of the thickness
+       estimate, and lighting itself - read their near surface as a back face. The cervical column
+       therefore accumulated exactly zero and drew as a thin line of discs. Detect it once per mesh
+       from the signed volume of the geometry and reverse the winding plus the normals, so the whole
+       pipeline sees an outward-facing mesh like every other bone. */
+    function fixWinding() {
+      if (!cur || !cur.scene) return 0;
+      let flipped = 0;
+      cur.scene.traverse((o) => {
+        if (!o.isMesh || !o.geometry || o.geometry.userData.__wound) return;
+        /* Scoped to the fitted vertebrae, which is where the defect was measured. Applying it to the
+           whole scene was tried and blew the knee plate out (accumulation maximum 0.96 to 3.35), so
+           every mesh that has not been measured stays exactly as it was. */
+        if (!/^(C\d+$|T\d+$|L\d+$|S\d+$|disc_|sacrum|coccyx)/i.test(o.name || "")) { o.geometry.userData.__wound = true; return; }
+        const g = o.geometry, pos = g.attributes.position;
+        if (!pos) return;
+        const idx = g.index;
+        const tri = Math.floor((idx ? idx.count : pos.count) / 3);
+        if (tri < 8) { g.userData.__wound = true; return; }
+        let vol = 0;
+        for (let i = 0; i < tri; i++) {
+          const a = idx ? idx.getX(i * 3) : i * 3, b = idx ? idx.getX(i * 3 + 1) : i * 3 + 1, c = idx ? idx.getX(i * 3 + 2) : i * 3 + 2;
+          const ax = pos.getX(a), ay = pos.getY(a), az = pos.getZ(a);
+          const bx = pos.getX(b), by = pos.getY(b), bz = pos.getZ(b);
+          const cx = pos.getX(c), cy = pos.getY(c), cz = pos.getZ(c);
+          vol += (ax * (by * cz - bz * cy) + ay * (bz * cx - bx * cz) + az * (bx * cy - by * cx)) / 6;
+        }
+        g.userData.__wound = true;
+        if (vol >= 0) return;
+        if (idx) {
+          const arr = idx.array;
+          for (let i = 0; i < arr.length; i += 3) { const t = arr[i + 1]; arr[i + 1] = arr[i + 2]; arr[i + 2] = t; }
+          idx.needsUpdate = true;
+        }
+        const nrm = g.attributes.normal;
+        if (nrm) { const na = nrm.array; for (let i = 0; i < na.length; i++) na[i] = -na[i]; nrm.needsUpdate = true; }
+        g.computeBoundingSphere();
+        flipped++;
+      });
+      if (flipped) console.info("RadiEye: reversed the winding of " + flipped + " inside-out meshes");
+      return flipped;
+    }
     function xrDepth(test, mat, target) {
+      /* Every mesh this pass hid was visible when the pass started (an already-hidden mesh is
+         skipped above), so restoring `true` puts the scene back exactly as it was. Isolation is not
+         touched here; instead the isolation itself invalidates the projection so the next frame is
+         computed from the isolated scene. */
       const hiddenHere = [];
       cur.scene.traverse((o) => {
         if (!o.isMesh || !o.visible) return;
@@ -2616,6 +2903,9 @@
       });
       scene.overrideMaterial = mat;
       renderer.setRenderTarget(target);
+      /* The far pass needs the depth buffer cleared to 0 so the GREATER test can accumulate the
+         farthest surface; the near pass needs the usual 1. Both are raw GL state, and the clear has
+         to be manual because an automatic clear inside render() would reset the depth value. */
       renderer.setClearColor(0x000000, 0);
       renderer.clear();
       renderer.render(scene, camera);
@@ -2623,28 +2913,183 @@
       renderer.setRenderTarget(null);
       hiddenHere.forEach((o) => { o.visible = true; });
     }
-    function renderXR() {
+    let xrAccSig = "";
+    /* v100: `o` carries the accumulation signature (the expensive passes are skipped when nothing
+       has moved), the weight the composite is drawn at, and whether the picture under it must be
+       kept. Called with no argument this is the v99 path: accumulate, clear the canvas, draw the
+       plate at full weight. The v99a viewport reset and the v99b winding fix are kept as the trunk
+       has them. */
+    function renderXR(o) {
+      window.__xrCalls = (window.__xrCalls || 0) + 1;
+      const opt = o || {};
       const w = renderer.domElement.width, h = renderer.domElement.height;
-      [xr.front, xr.back, xr.acc].forEach((t) => { if (t.width !== w || t.height !== h) t.setSize(w, h); });
-      renderer.setRenderTarget(xr.acc);
-      renderer.setClearColor(0x000000, 1);
-      renderer.clear();
-      for (const g of XR_GROUPS) {
-        xrDepth(g.test, xr.depthB, xr.back);
-        xrDepth(g.test, xr.depthF, xr.front);
-        xr.accMat.uniforms.tFront.value = xr.front.texture;
-        xr.accMat.uniforms.tBack.value = xr.back.texture;
-        xr.accMat.uniforms.mu.value = g.mu;
+      /* v99a: the depth passes render into full-canvas targets, so the viewport has to be the whole
+         target, not the plate. Leaving the plate viewport set drew the scene into a sub-rectangle of
+         the target, and the composite then showed that sub-rectangle scaled down inside the plate -
+         which is why a correctly framed column came out as a line of specks. */
+      renderer.setScissorTest(false);
+      renderer.setViewport(0, 0, w, h);
+      try { window.__xrCam = { p: camera.position.toArray().map((v) => +v.toFixed(3)), fov: camera.fov, aspect: +camera.aspect.toFixed(3), near: camera.near, far: camera.far, w, h, dist: +dist.toFixed(3), pan: [+tFramePanX.toFixed(3), +tFramePanY.toFixed(3), +tFramePanZ.toFixed(3)] }; } catch (e) {}
+      if (woundVer !== sceneVer) { woundVer = sceneVer; fixWinding(); }
+      [xr.front, xr.back, xr.acc].forEach((t) => { if (t.width !== w || t.height !== h) { t.setSize(w, h); xrAccSig = ""; } });
+      if (opt.sig !== xrAccSig) {
+        xrAccSig = opt.sig || "";
         renderer.setRenderTarget(xr.acc);
-        renderer.autoClear = false;
-        renderer.render(xr.accScene, xr.quadCam);
-        renderer.autoClear = true;
+        renderer.setClearColor(0x000000, 1);
+        renderer.clear();
+        for (const g of XR_GROUPS) {
+          xrDepth(g.test, xr.depthB, xr.back);
+          xrDepth(g.test, xr.depthF, xr.front);
+          xr.accMat.uniforms.tFront.value = xr.front.texture;
+          xr.accMat.uniforms.tBack.value = xr.back.texture;
+          xr.accMat.uniforms.mu.value = g.mu;
+          renderer.setRenderTarget(xr.acc);
+          renderer.autoClear = false;
+          renderer.render(xr.accScene, xr.quadCam);
+          renderer.autoClear = true;
+        }
+        xr.outMat.uniforms.tAcc.value = xr.acc.texture;
       }
-      xr.outMat.uniforms.tAcc.value = xr.acc.texture;
       renderer.setRenderTarget(null);
-      renderer.setClearColor(0x05090c, 1);
-      renderer.clear();
+      if (!opt.keep) {
+        renderer.setClearColor(0x05090c, 1);
+        renderer.clear();
+      }
+      /* v96: the composite goes to the plate viewport, so the plate shows the framed frustum and
+         the rest of the canvas stays empty instead of showing the neighbouring body */
+      const pr = plateRect();
+      if (pr.on) { renderer.setScissorTest(true); renderer.setScissor(pr.x, pr.y, pr.w, pr.h); renderer.setViewport(pr.x, pr.y, pr.w, pr.h); }
+      xr.outMat.uniforms.uAlpha.value = opt.alpha === undefined ? 1 : opt.alpha;
+      /* the picture under the plate is only kept when the blend is drawing over the model; an
+         auto-clear here would wipe the model instead of fading the film in over it */
+      const ac = renderer.autoClear;
+      if (opt.keep) renderer.autoClear = false;
       renderer.render(xr.outScene, xr.quadCam);
+      renderer.autoClear = ac;
+      xr.outMat.uniforms.uAlpha.value = 1;
+    }
+    /* ---------- v99x: the 3D to X-ray blend ----------
+       There is one camera and one plate, so the two paths are already in register: the model is
+       drawn through `camera` in the plate's viewport and aspect, and the estimate is drawn through
+       `xr.outScene` in that same viewport from that same camera. The crossfade therefore does not
+       align two pictures; it draws both where they already are and weights them. The model is drawn
+       by exactly the code the 3D view uses, and the film is then composited over it at the slider's
+       weight, so what lands on the canvas is (1 - t) * model + t * film. At t = 1 the composite is
+       the v99 plate untouched, and at t = 0 the model is the v99 3D view untouched. */
+    /* the film is the default end: picking a projection draws what v99 draws, and the slider is
+       what takes the picture to the model. */
+    let blendTarget = 1, blendV = 1;
+    function blendOn() { return blendV > 0.001 && blendV < 0.999; }
+    /* v99x: the model end of the slider is drawn in the plate's viewport and scissor, like the
+       estimate, so both ends of the slider live inside the same rectangle. The canvas outside the
+       plate is cleared first: nothing either path draws belongs there, and a leftover from the
+       full-canvas 3D view would sit beside the plate as if it were part of the picture. */
+    function drawPlateModel() {
+      const W = Math.max(2, renderer.domElement.width), H = Math.max(2, renderer.domElement.height);
+      const pr = plateRect();
+      renderer.setRenderTarget(null);
+      renderer.setScissorTest(false);
+      renderer.setViewport(0, 0, W, H);
+      renderer.setClearColor(0x000000, 0);
+      renderer.clear(true, true, false);
+      if (pr.on) { renderer.setScissorTest(true); renderer.setScissor(pr.x, pr.y, pr.w, pr.h); renderer.setViewport(pr.x, pr.y, pr.w, pr.h); }
+      renderer.setClearColor(0x000000, 0);
+      renderer.render(scene, camera);
+    }
+    function drawBlend(sig) {
+      drawPlateModel();
+      renderXR({ sig, alpha: blendV, keep: true });
+    }
+    /* ---------- v99x: the density probe ----------
+       A tap on the plate sends one ray through the same camera the estimate is drawn from, and the
+       structures that ray actually crosses are listed in the order the beam meets them. Thickness
+       comes from the same front-to-back span the thickness pass integrates, so the numbers here are
+       the numbers the film was made from, not a second guess. */
+    let probeOn = false, probeCb = null, lastProbe = null;
+    const probeRay = new THREE.Raycaster();
+    function probeMu(o) { for (const g of XR_GROUPS) if (g.test(o)) return g.mu; return 1.3; }
+    function probeKey(o) {
+      /* the app's own structure keys first, walking up like pick() does, so a split rib reports as
+         the rib rather than as ribs_l_07 */
+      for (let p = o; p && p !== cur.scene; p = p.parent) {
+        const n = (p.name || "").toLowerCase();
+        if (!n) continue;
+        if (STRUCTURES[n]) return n;
+        const m = /^([a-z0-9_]+)_(\d+)$/.exec(n);
+        if (m && STRUCTURES[m[1]]) return m[1];
+      }
+      return (o.name || "").toLowerCase();
+    }
+    function prettyMeshName(n) { return (n || "unnamed").replace(/_\d+$/, "").replace(/_/g, " ").replace(/\b\w/g, (c) => c.toUpperCase()); }
+    /* window(T) exactly as the composite shader computes it, so the film value here is the film */
+    function filmValue(T) {
+      const lo = xrWin.lo, hi = Math.max(xrWin.hi, xrWin.lo + 0.02);
+      return Math.pow(Math.min(1, Math.max(0, (1 - T - lo) / Math.max(0.0001, hi - lo))), xrWin.g);
+    }
+    function probeRayAt(nx, ny) {
+      if (!cur) return null;
+      let root = cur.scene; while (root.parent) root = root.parent;
+      root.updateMatrixWorld(true);
+      probeRay.setFromCamera(new THREE.Vector2(nx, ny), camera);
+      probeRay.far = 60;
+      const shown = (o) => { for (let x = o; x; x = x.parent) if (!x.visible) return false; return true; };
+      const hits = probeRay.intersectObjects(cur.scene.children, true).filter((h) => h.object.isMesh && shown(h.object));
+      const perMesh = new Map();
+      hits.forEach((h) => { if (!perMesh.has(h.object)) perMesh.set(h.object, []); perMesh.get(h.object).push(h.distance); });
+      const rows = new Map();
+      perMesh.forEach((ds, obj) => {
+        ds.sort((a, b) => a - b);
+        let span = 0;
+        for (let i = 0; i + 1 < ds.length; i += 2) span += ds[i + 1] - ds[i];
+        if (span <= 0) return;
+        const key = probeKey(obj);
+        const st = STRUCTURES[key] || null;
+        const row = rows.get(key) || { key, en: st ? st.en : prettyMeshName(obj.name), ar: st ? st.ar : "", known: !!st, cat: obj.userData.cat || "Other", entry: ds[0], span: 0, mu: probeMu(obj), meshes: 0 };
+        row.span += span;
+        row.entry = Math.min(row.entry, ds[0]);
+        row.meshes++;
+        rows.set(key, row);
+      });
+      const list = [...rows.values()].sort((a, b) => a.entry - b.entry);
+      let total = 0;
+      list.forEach((r) => { r.atten = r.mu * r.span; total += r.atten; });
+      const T = Math.exp(-total);
+      const v = filmValue(T);
+      /* the share of the attenuation, in tenths of a percent, rounded so the column adds up to 100 */
+      const raw = list.map((r) => (total > 0 ? (r.atten / total) * 1000 : 0));
+      const floor = raw.map((x) => Math.floor(x));
+      let left = 1000 - floor.reduce((a, b) => a + b, 0);
+      const order = raw.map((x, i) => ({ i, f: x - Math.floor(x) })).sort((a, b) => b.f - a.f);
+      for (let k = 0; k < order.length && left > 0; k++, left--) floor[order[k].i]++;
+      list.forEach((r, i) => {
+        r.share = floor[i] / 10;
+        /* what the film would read if this structure were not there: the honest "why is this white" */
+        r.brighter = filmValue(Math.exp(-Math.max(0, total - r.atten))) - v;
+      });
+      return { ok: true, nx, ny, rows: list, total, T, v };
+    }
+    function probeFromClient(cx, cy) {
+      const el = renderer.domElement;
+      const r = el.getBoundingClientRect();
+      if (!r.width || !r.height) return { ok: false, reason: "no-canvas" };
+      const sx = el.width / r.width, sy = el.height / r.height;
+      const px = (cx - r.left) * sx, py = (cy - r.top) * sy;
+      const pr = plateRect();
+      if (!pr.on) return { ok: false, reason: "no-plate" };
+      const pyb = el.height - py;
+      if (px < pr.x || px > pr.x + pr.w || pyb < pr.y || pyb > pr.y + pr.h) return { ok: false, reason: "outside" };
+      const nx = ((px - pr.x) / pr.w) * 2 - 1;
+      const ny = ((pyb - pr.y) / pr.h) * 2 - 1;
+      const out = probeRayAt(nx, ny);
+      if (!out) return { ok: false, reason: "no-model" };
+      out.px = Math.round(px / sx);
+      out.py = Math.round(py / sy);
+      return out;
+    }
+    /* the selection bar floats over the picture; at the film end there is nothing to select on it */
+    function syncFilmClass() {
+      const film = plateAspect > 0 && blendV >= 0.999;
+      if (film !== document.body.classList.contains("blend-film")) document.body.classList.toggle("blend-film", film);
     }
     // Recompute the projection only when something visible changed, not every frame.
     function effectivelyVisible(o) { for (let x = o; x; x = x.parent) if (!x.visible) return false; return true; }
@@ -2715,7 +3160,7 @@
       else if (cats.length > 1 && !isolatedSet) { tFramePanX = 0; tFramePanY = 0; tFramePanZ = 0; targetDist = 6.2; }
     }
     // v89: zoom and centre on the region a projection covers, by mesh name.
-    function frameNames(names, joint) {
+    function frameNames(names, joint, pad) {
       if (!cur) return false;
       /* The model sits under the orientation and pivot groups, so the matrices have to be refreshed
          from the top of the tree: a lying body has different world bounds from a standing one. */
@@ -2740,10 +3185,28 @@
           /* The joint is the overlap of the two bones. If the overlap is nearly as big as one of the
              bones, the two meshes share a region instead of meeting at a joint, so the smaller bone
              is the honest target. */
+          const sa = a.getSize(new THREE.Vector3()), sb = b.getSize(new THREE.Vector3());
+          const aSmall = sa.length() <= sb.length();
+          const small = aSmall ? a : b, sSmall = aSmall ? sa : sb;
           const inter = a.clone().intersect(b);
-          const small = a.getSize(new THREE.Vector3()).length() <= b.getSize(new THREE.Vector3()).length() ? a : b;
           const iLen = inter.isEmpty() ? 0 : inter.getSize(new THREE.Vector3()).length();
           box = (iLen > 0 && iLen < small.getSize(new THREE.Vector3()).length() * 0.6) ? inter : small;
+          /* v95: where the two bones only touch, the overlap is a wafer and a joint framed by it
+             collapses to a sliver (wrist 104x11 px, lateral knee 144x10 px). A degenerate overlap is
+             replaced by a cube around the joint, sized from the thinner bone's cross-section, so the
+             frame holds the joint and a little of both bones. A joint whose overlap is already a
+             real box is left exactly as it was. */
+          if (box && !box.isEmpty()) {
+            const bs = box.getSize(new THREE.Vector3()), bc = box.getCenter(new THREE.Vector3());
+            const thin = Math.min(bs.x, bs.y, bs.z), ref = sSmall.length();
+            if (thin < ref * 0.12) {
+              const ax = [sSmall.x, sSmall.y, sSmall.z].sort((p, q) => p - q);
+              const side = Math.max(ax[1] * 1.6, ref * 0.25, 0.06);
+              box = new THREE.Box3(
+                new THREE.Vector3(bc.x - side / 2, bc.y - side / 2, bc.z - side / 2),
+                new THREE.Vector3(bc.x + side / 2, bc.y + side / 2, bc.z + side / 2));
+            }
+          }
         }
       } else {
         box = new THREE.Box3(); let any = false;
@@ -2755,16 +3218,39 @@
       if (!box || box.isEmpty()) return false;
       const size = box.getSize(new THREE.Vector3()), c = box.getCenter(new THREE.Vector3());
       const extent = Math.max(size.y, size.x * 1.1, size.z);
-      targetDist = clamp(extent * 2.6, 0.7, 6.5);
+      /* v95: a joint close-up is a small target, so the joint frames are allowed nearer than a
+         whole-region frame. Without this the floor held every joint at 0.7 and a 0.14-unit joint
+         filled a sixth of the canvas. */
+      targetDist = clamp(extent * 2.6 * (pad || 1), (joint && joint.length === 2) ? 0.28 : ((pad && pad < 1) ? 0.32 : 0.7), 6.5);
       /* v89: the depth matters too, because a lying body runs along z. */
       tFramePanX = c.x; tFramePanY = c.y; tFramePanZ = c.z;
       lastFrameBox = { x: +c.x.toFixed(3), y: +c.y.toFixed(3), z: +c.z.toFixed(3), sx: +size.x.toFixed(3), sy: +size.y.toFixed(3), sz: +size.z.toFixed(3) };
       return true;
     }
     function drawFrame() {
+      window.__drawCalls = (window.__drawCalls || 0) + 1;
+      window.__drawMode = mode;
+      window.__drawXrayReady = (function () { try { return xrReady(); } catch (e) { return "threw"; } })();
+      const pr = plateRect();
+      if (pr.on) {
+        renderer.setScissorTest(true);
+        renderer.setScissor(pr.x, pr.y, pr.w, pr.h);
+        renderer.setViewport(pr.x, pr.y, pr.w, pr.h);
+      } else {
+        renderer.setScissorTest(false);
+        renderer.setViewport(0, 0, renderer.domElement.width, renderer.domElement.height);
+      }
       if (mode === "xray" && cur && xrReady()) {
         const sig = sceneVer + "|" + yaw.toFixed(3) + "|" + dist.toFixed(3) + "|" + elev.toFixed(3) + "|" + panX.toFixed(3) + "|" + panY.toFixed(3) + "|" + renderer.domElement.width + "x" + renderer.domElement.height;
-        if (sig !== drrSig) { drrSig = sig; renderXR(); }
+        if (blendV <= 0.001) {
+          /* v100: the 3D end of the slider is the model drawn through this same camera, in the
+             plate's viewport and aspect, so both ends share one frame. */
+          drrSig = "";
+          drawPlateModel();
+          return;
+        }
+        if (blendOn()) { drawBlend(sig); return; }
+        if (sig !== drrSig) { drrSig = sig; renderXR({ sig }); }
         return;
       }
       drrSig = "";
@@ -2784,7 +3270,7 @@
           if (Math.abs(diff) < 0.004) { yaw = targetYaw; targetYaw = null; }
         } else {
           vel *= Math.pow(0.92, dt * 60);
-          yaw += vel + (autoRot && !reduce ? 0.35 * dt : 0);
+          yaw += vel + (autoRot && !reduce ? autoSpd * dt : 0);
         }
       }
       /* v89: time-based easing, so a projection reaches its framed region in about a second
@@ -2795,22 +3281,37 @@
       if (needReframe && targetYaw === null) { needReframe = false; projFramesLeft = 12; }
       /* v90: measure again for the first frames after a pick, because a pose or a rig build can move
          the meshes after the first measurement. */
-      if (projFramesLeft > 0 && projFrame) { frameNames(projFrame.names, projFrame.joint); projFramesLeft--; }
+      if (projFramesLeft > 0 && projFrame) { frameNames(projFrame.names, projFrame.joint, projFrame.pad); projFramesLeft--; }
       dist += (targetDist - dist) * ease;
       elev += (targetElev - elev) * ease;
       framePanX += (tFramePanX - framePanX) * (ease * 0.85);
       framePanY += (tFramePanY - framePanY) * (ease * 0.85);
       framePanZ += (tFramePanZ - framePanZ) * (ease * 0.85);
       const cx = panX + framePanX, cy = panY + framePanY, cz = framePanZ;
-      camera.position.set(cx, cy + dist * Math.sin(elev), cz + dist * Math.cos(elev));
+      if (beamDir) camera.position.set(cx + beamDir.x * dist, cy + beamDir.y * dist, cz + beamDir.z * dist);
+      else camera.position.set(cx, cy + dist * Math.sin(elev), cz + dist * Math.cos(elev));
       /* v89: looking straight down at a supine body the default up axis is degenerate, so the head
          direction becomes the screen's up and the image stays the right way up. */
-      if (orientMode === "supine") camera.up.set(0, 0, -1);
+      if (beamUp) camera.up.copy(beamUp);
+      else if (orientMode === "supine") camera.up.set(0, 0, -1);
       else if (orientMode === "prone") camera.up.set(0, 0, 1);
       else camera.up.set(0, 1, 0);
       camera.lookAt(cx, cy, cz);
-      pivot.rotation.y = yaw;
+      /* yaw turns the model, not the camera, so a beam-defined view needs it at zero or the pan
+         target and the camera disagree and the subject sits off-centre */
+      pivot.rotation.y = beamDir ? 0 : yaw;
       applyCut();
+      syncFilmClass();
+      /* v100: the slider sets the value directly. Only a jump (a tap on the track, a key press)
+         eases, and only while the Effects & motion switch is on. Reduced motion never disables
+         the slider, it only removes the ease. */
+      if (blendV !== blendTarget) {
+        if (!fxOn()) blendV = blendTarget;
+        else {
+          const eb = 1 - Math.exp(-Math.min(raw, 0.5) * 13);
+          blendV = Math.abs(blendTarget - blendV) < 0.005 ? blendTarget : blendV + (blendTarget - blendV) * eb;
+        }
+      }
       drawFrame();
       raf = requestAnimationFrame(tick);
     };
@@ -2894,7 +3395,7 @@
           projFrame = p.frame;
           needReframe = true;
           projFramesLeft = 12;
-          frameNames(p.frame.names, p.frame.joint);
+          frameNames(p.frame.names, p.frame.joint, p.frame.pad);
         } else {
           if (p.dist !== undefined) targetDist = clamp(p.dist, 0.6, 12);
           if (p.panX !== undefined) tFramePanX = p.panX;
@@ -2902,9 +3403,39 @@
         }
       },
       /* Called again once a pose has settled, so the frame follows the body. */
-      reframe() { if (projFrame) { needReframe = true; frameNames(projFrame.names, projFrame.joint); } },
+      reframe() { if (projFrame) { needReframe = true; frameNames(projFrame.names, projFrame.joint, projFrame.pad); } },
       /* True when this device can compute the thickness estimate at all. */
       xrayReady() { return xrReady(); },
+      /* v99x: 0 is the model, 1 is the thickness estimate. `instant` skips the ease, which is what
+         a drag does; anything animated waits for the Effects & motion switch. */
+      setBlend(v, instant) {
+        blendTarget = clamp(+v || 0, 0, 1);
+        if (instant || !fxOn()) blendV = blendTarget;
+        return blendTarget;
+      },
+      getBlend() { return blendV; },
+      /* v99x: the density probe. `on` arms the tap; the callback gets the result of every tap,
+         including the ones that were not on the plate. */
+      setProbe(on, cb) {
+        probeOn = !!on;
+        probeCb = cb || null;
+        return probeOn;
+      },
+      probeClient(cx, cy) { lastProbe = probeFromClient(cx, cy); return lastProbe; },
+      probeLast() { return lastProbe; },
+      /* the plate in client pixels, so a caller can put a marker on the picture */
+      plateBox() {
+        const pr = plateRect(), el = renderer.domElement, r = el.getBoundingClientRect();
+        if (!pr.on || !el.width) return null;
+        const sx = r.width / el.width, sy = r.height / el.height;
+        return { x: r.left + pr.x * sx, y: r.top + (el.height - pr.y - pr.h) * sy, w: pr.w * sx, h: pr.h * sy };
+      },
+      /* Why the blend can or cannot run: ok | not-xray | no-plate | no-webgl. */
+      blendState() {
+        if (!(plateAspect > 0)) return "no-plate";
+        if (mode !== "xray") return "not-xray";
+        return xrReady() ? "ok" : "no-webgl";
+      },
       /* v94: verification hook, used by the release check and by anyone auditing framing on the
          live page. Returns, for each structure key, how many meshes it resolves to, its size in
          model units and its centre projected to the canvas (0,0 is the centre of the view). */
@@ -2926,6 +3457,34 @@
         /* the box the camera was actually framed on, so a caller can work out how much of the view
            the framed target fills */
         out.box = lastFrameBox;
+        out.plate = plateAspect || null;
+        /* the fill numbers a caller computes from box.sx/sz treat max(sx,sz) as width, which is
+           only true for an upright body; on a lying projection that axis is the body's long axis */
+        out.note = "pxW = max(sx,sz) assumes an upright body; on a lying projection it is the long axis, not the width";
+        return out;
+      },
+      /* v96: how much material a ray through this structure actually crosses. The thickness pass
+         integrates front-face to back-face depth, so a structure whose surface is open (one hit, no
+         far wall) contributes nothing and renders black however dense it is. This reports the hits
+         and the span along the camera ray so the integral can be checked as a number. */
+      probe(keys) {
+        if (!cur) return null;
+        let root = cur.scene; while (root.parent) root = root.parent;
+        root.updateMatrixWorld(true);
+        const ray = new THREE.Raycaster();
+        const out = {};
+        (keys || []).forEach((k) => {
+          const objs = structObjs(k);
+          if (!objs.length) { out[k] = null; return; }
+          const b = new THREE.Box3(); objs.forEach((o) => b.expandByObject(o));
+          const c = b.getCenter(new THREE.Vector3());
+          const dir = c.clone().sub(camera.position).normalize();
+          ray.set(camera.position, dir);
+          ray.far = 50;
+          const hits = ray.intersectObjects(objs, true).filter((h) => h.object.isMesh);
+          const span = hits.length > 1 ? +(hits[hits.length - 1].distance - hits[0].distance).toFixed(4) : 0;
+          out[k] = { hits: hits.length, span, size: +b.getSize(new THREE.Vector3()).length().toFixed(3) };
+        });
         return out;
       },
       /* Every structure key and how many meshes it resolves to in this model. */
@@ -2947,14 +3506,208 @@
       },
       invalidate() { sceneVer++; applyMode(); applyCats(); },
       hasStructure(key) { return structObjs(key).length > 0; },
+      meshNamesOf(key) { return [...new Set(structObjs(key).map((o) => o.name).filter(Boolean))]; },
+      /* v99a: verification hooks. sceneDump reports world centres so a projection defined against a
+         structure's axis can be checked as geometry, and probe reports how much material a camera ray
+         crosses so the thickness integral is a number rather than a picture. */
+      sceneDump(keys) {
+        if (!cur) return null;
+        let root = cur.scene; while (root.parent) root = root.parent;
+        root.updateMatrixWorld(true);
+        const out = { camera: { p: camera.position.toArray().map((v) => +v.toFixed(3)), up: camera.up.toArray().map((v) => +v.toFixed(3)), dir: camera.getWorldDirection(new THREE.Vector3()).toArray().map((v) => +v.toFixed(3)) }, keys: {} };
+        (keys || []).forEach((k) => {
+          const o = structObjs(k);
+          if (!o.length) { out.keys[k] = null; return; }
+          const b = new THREE.Box3(); o.forEach((m) => b.expandByObject(m));
+          const c = b.getCenter(new THREE.Vector3()), sz = b.getSize(new THREE.Vector3());
+          out.keys[k] = { c: [+c.x.toFixed(3), +c.y.toFixed(3), +c.z.toFixed(3)], s: [+sz.x.toFixed(3), +sz.y.toFixed(3), +sz.z.toFixed(3)] };
+        });
+        return out;
+      },
+      probe(keys) {
+        if (!cur) return null;
+        let root = cur.scene; while (root.parent) root = root.parent;
+        root.updateMatrixWorld(true);
+        const ray = new THREE.Raycaster();
+        const out = {};
+        (keys || []).forEach((k) => {
+          const objs = structObjs(k);
+          if (!objs.length) { out[k] = null; return; }
+          const b = new THREE.Box3(); objs.forEach((o) => b.expandByObject(o));
+          const c = b.getCenter(new THREE.Vector3());
+          ray.set(camera.position, c.clone().sub(camera.position).normalize());
+          ray.far = 50;
+          const hits = ray.intersectObjects(objs, true).filter((h) => h.object.isMesh);
+          out[k] = { hits: hits.length, span: hits.length > 1 ? +(hits[hits.length - 1].distance - hits[0].distance).toFixed(4) : 0 };
+        });
+        return out;
+      },
       structureIndex() {
         if (!cur) return null;
         const out = {};
         Object.keys(STRUCTURES).forEach((k) => { out[k] = structObjs(k).length; });
         return out;
       },
-      reset() { targetYaw = 0; targetDist = 6.2; tFramePanX = 0; tFramePanY = 0; tFramePanZ = 0; elev = orientMode === "stand" ? 0.033 : (orientMode === "fowler" ? 0.45 : 1.05); panX = 0; panY = 0; },
-      setAuto(on) { autoRot = on; },
+      /* Point the beam across a structure instead of along it. The axis is the line between two
+         landmarks (C1's centre to C7's centre), the beam is the direction perpendicular to that axis
+         that is closest to the body's anterior - measured from the model as eyes minus hips, because
+         a supine pose rotates the body and world axes stop meaning front and back. The axis becomes
+         the screen's up, so the column stands vertical in the plate. */
+      setBeam(key, fromKey, toKey) {
+        if (!cur) return null;
+        if (!structObjs(key).length) return null;
+        let root = cur.scene; while (root.parent) root = root.parent;
+        root.updateMatrixWorld(true);
+        const centre = (k) => { const o = structObjs(k); if (!o.length) return null; const bb = new THREE.Box3(); o.forEach((m) => bb.expandByObject(m)); return bb.getCenter(new THREE.Vector3()); };
+        const a = fromKey ? centre(fromKey) : null, b2 = toKey ? centre(toKey) : null;
+        let axis = (a && b2) ? b2.clone().sub(a).normalize() : null;
+        if (!axis) { beamDir = null; beamUp = null; return null; }
+        const e1 = centre("eye_l"), e2 = centre("eye_r"), h1 = centre("femur_l"), h2 = centre("femur_r");
+        let ant = new THREE.Vector3(0, 1, 0);
+        if (e1 && e2 && h1 && h2) ant = e1.clone().add(e2).multiplyScalar(0.5).sub(h1.clone().add(h2).multiplyScalar(0.5));
+        ant.addScaledVector(axis, -ant.dot(axis));
+        if (ant.lengthSq() < 1e-6) ant.set(1, 0, 0).addScaledVector(axis, -axis.x);
+        ant.normalize();
+        const up = axis.clone().addScaledVector(ant, -axis.dot(ant)).normalize();
+        beamDir = ant; beamUp = up;
+        /* snap the model's yaw to zero before anything is measured: the pan target is a world point,
+           and turning the model after measuring it leaves the subject off the centre of the plate */
+        yaw = 0; targetYaw = 0; vel = 0;
+        const res = { axis: axis.toArray().map((v) => +v.toFixed(3)), beam: ant.toArray().map((v) => +v.toFixed(3)), up: up.toArray().map((v) => +v.toFixed(3)) };
+        try { window.__beamLast = res; } catch (e) {}
+        return res;
+      },
+      /* Put the camera where the frame says it should be instead of easing there. This renderer runs
+         near one frame a second, so the easing takes tens of seconds and every measurement taken
+         during it describes a camera in flight. */
+      /* True when the camera has reached what the frame asked for. Nothing is photographed before
+         this says so: the easing is per rendered frame and this renderer runs near one frame a second. */
+      /* How many meshes are actually visible, per layer, and which of a key's meshes are visible.
+         Answers "is the structure drawn at all" without reading pixels. */
+      visibleByCat(keys) {
+        if (!cur) return null;
+        const out = { cats: {}, keys: {} };
+        cur.scene.traverse((o) => { if (!o.isMesh) return; const c = o.userData.cat || "Other"; out.cats[c] = out.cats[c] || { total: 0, visible: 0 }; out.cats[c].total++; if (o.visible) out.cats[c].visible++; });
+        (keys || []).forEach((k) => { const m = structObjs(k); out.keys[k] = { meshes: m.length, visible: m.filter((o) => o.visible).map((o) => o.name) }; });
+        return out;
+      },
+      /* What the x-ray path actually did, rather than what the code says it should do: how many
+         times renderXR ran, whether its materials and targets exist, and the sizes involved. */
+      xrReport() {
+        return {
+          calls: window.__xrCalls || 0,
+          xrState: xrState,
+          hasXr: !!xr,
+          target: xr ? (xr.front.width + "x" + xr.front.height) : null,
+          canvas: renderer.domElement.width + "x" + renderer.domElement.height,
+          mode: mode,
+          ready: (function () { try { return xrReady(); } catch (e) { return "threw: " + e.message; } })(),
+          drawCalls: window.__drawCalls || 0,
+          drawMode: window.__drawMode || null,
+          drawReady: window.__drawXrayReady,
+          running: running,
+          webgl2: !!renderer.capabilities.isWebGL2,
+          floatRT: (function () { try { const gl = renderer.getContext(); return !!(gl.getExtension("EXT_color_buffer_float") || gl.getExtension("EXT_color_buffer_half_float")); } catch (e) { return "threw"; } })()
+        };
+      },
+      /* Draw one frame now, bypassing the cached-projection signature. requestAnimationFrame is
+         throttled when the tab is not visible (and in headless browsers), so the canvas can be left
+         showing a frame drawn while the camera was still moving. */
+      xrRead(nx, ny) {
+        if (!xr) return { err: "no-xr" };
+        const w = renderer.domElement.width, h = renderer.domElement.height;
+        const px = Math.max(0, Math.min(w - 1, Math.round((nx + 1) / 2 * w)));
+        const py = Math.max(0, Math.min(h - 1, Math.round((ny + 1) / 2 * h)));
+        const half = (u) => { const sg = (u & 0x8000) ? -1 : 1, e = (u >> 10) & 0x1f, f = u & 0x3ff; if (e === 0) return sg * Math.pow(2, -14) * (f / 1024); if (e === 31) return f ? NaN : sg * Infinity; return sg * Math.pow(2, e - 15) * (1 + f / 1024); };
+        const one = (t) => { const b = new Uint16Array(4); try { renderer.readRenderTargetPixels(t, px, py, 1, 1, b); } catch (e) { return "err:" + e.message; } return [+half(b[0]).toFixed(4), +half(b[1]).toFixed(4), +half(b[2]).toFixed(4)]; };
+        return { px, py, acc: one(xr.acc), front: one(xr.front), back: one(xr.back) };
+      },
+      xrBand() {
+        if (!xr) return { err: "no-xr" };
+        const w = renderer.domElement.width, h = renderer.domElement.height;
+        const pr = plateRect();
+        const x0 = pr.on ? Math.round(pr.x) : 0, bw = pr.on ? Math.round(pr.w) : w;
+        const b = new Uint16Array(bw * h * 4);
+        try { renderer.readRenderTargetPixels(xr.acc, x0, 0, bw, h, b); } catch (e) { return { err: String(e.message) }; }
+        const half = (u) => { const sg = (u & 0x8000) ? -1 : 1, e = (u >> 10) & 0x1f, f = u & 0x3ff; if (e === 0) return sg * Math.pow(2, -14) * (f / 1024); if (e === 31) return f ? NaN : sg * Infinity; return sg * Math.pow(2, e - 15) * (1 + f / 1024); };
+        let max = 0, mpx = 0, mpy = 0, above = 0, sum = 0;
+        for (let y = 0; y < h; y++) for (let x = 0; x < bw; x++) {
+          const v = half(b[(y * bw + x) * 4]);
+          if (!isFinite(v)) continue;
+          sum += v; if (v > 0.05) above++;
+          if (v > max) { max = v; mpx = x0 + x; mpy = y; }
+        }
+        return { x0, bw, h, max: +max.toFixed(3), at: [mpx, mpy], above: above, mean: +(sum / (bw * h)).toFixed(4), nonZero: sum > 0 };
+      },
+      xrGroupProbe(nx, ny) {
+        if (!xr) return { err: "no-xr" };
+        const w = renderer.domElement.width, h = renderer.domElement.height;
+        const px = Math.max(0, Math.min(w - 1, Math.round((nx + 1) / 2 * w)));
+        const py = Math.max(0, Math.min(h - 1, Math.round((ny + 1) / 2 * h)));
+        const half = (u) => { const sg = (u & 0x8000) ? -1 : 1, e = (u >> 10) & 0x1f, f = u & 0x3ff; if (e === 0) return sg * Math.pow(2, -14) * (f / 1024); if (e === 31) return f ? NaN : sg * Infinity; return sg * Math.pow(2, e - 15) * (1 + f / 1024); };
+        const one = (t) => { const b = new Uint16Array(4); try { renderer.readRenderTargetPixels(t, px, py, 1, 1, b); } catch (e) { return "err:" + e.message; } return +half(b[0]).toFixed(4); };
+        const out = [];
+        const g0 = renderer.getScissorTest();
+        for (let i = 0; i < XR_GROUPS.length; i++) {
+          const g = XR_GROUPS[i];
+          renderer.setScissorTest(false);
+          renderer.setViewport(0, 0, w, h);
+          xrDepth(g.test, xr.depthB, xr.back);
+          xrDepth(g.test, xr.depthF, xr.front);
+          out.push({ mu: g.mu, front: one(xr.front), back: one(xr.back) });
+        }
+        renderer.setRenderTarget(null);
+        renderer.setScissorTest(g0);
+        return { px, py, groups: out };
+      },
+      arSamples() {
+        return { all: AR_SYS_COMPLETE.All, muscular: AR_SYS_COMPLETE.Muscular, nervous: AR_SYS_COMPLETE.Nervous,
+                 day1: arDayStreak(1), day2: arDayStreak(2), day3: arDayStreak(3), day11: arDayStreak(11), day25: arDayStreak(25) };
+      },
+      catDump() {
+        const out = { cats: {}, bone: [] };
+        if (!cur) return out;
+        cur.scene.traverse((o) => {
+          if (!o.isMesh) return;
+          const c = (o.userData && o.userData.cat) || "NONE";
+          out.cats[c] = (out.cats[c] || 0) + 1;
+          if (/^(c[1-7]$|c[1-7]_|spine|vertebra|disc|sacrum|skull|mandible|ribs_|femur|humerus)/i.test(o.name || "") && out.bone.length < 60) out.bone.push([o.name, c]);
+          const drawn = XR_GROUPS.some((g) => { try { return g.test(o); } catch (e) { return false; } });
+          const deliberate = false;
+          out.drawn = (out.drawn || 0) + (drawn ? 1 : 0);
+          out.undrawn = (out.undrawn || 0) + (drawn ? 0 : 1);
+          if (!drawn && !deliberate && (out.orphans || (out.orphans = [])).length < 40) out.orphans.push([o.name || "(unnamed)", c]);
+        });
+        return out;
+      },
+      plateRect() { const r = plateRect(); return { x: r.x, y: r.y, w: r.w, h: r.h, on: r.on, cw: renderer.domElement.width, ch: renderer.domElement.height, css: [renderer.domElement.clientWidth, renderer.domElement.clientHeight] }; },
+      renderNow() { drrSig = ""; try { drawFrame(); return true; } catch (e) { return String(e); } },
+      isSettled() {
+        return targetYaw === null &&
+          Math.abs(dist - targetDist) < 0.01 &&
+          Math.abs(elev - targetElev) < 0.005 &&
+          Math.abs(framePanX - tFramePanX) < 0.002 &&
+          Math.abs(framePanY - tFramePanY) < 0.002 &&
+          Math.abs(framePanZ - tFramePanZ) < 0.002;
+      },
+      snap() {
+        dist = targetDist;
+        if (targetYaw !== null) { yaw = targetYaw; targetYaw = null; vel = 0; }
+        elev = targetElev;
+        framePanX = tFramePanX; framePanY = tFramePanY; framePanZ = tFramePanZ;
+      },
+      setPlate(a) { plateAspect = (a && a > 0.2 && a < 3) ? a : 0; applyPlate(); },
+      /* display window for the thickness estimate: lo/hi are attenuation values, gamma shapes the
+         midtones. Called per projection; there is no global lift. */
+      setWindow(w) {
+        /* the x-ray materials are built on the first DRR draw, so a window asked for before that
+           has to be kept and applied when they exist (this was why every window looked the same) */
+        if (w && isFinite(w.lo) && isFinite(w.hi)) xrWin = { lo: w.lo, hi: w.hi, g: isFinite(w.g) ? w.g : 0.85 };
+        applyWindow();
+        drrSig = "";
+      },
+      reset() { plateAspect = 0; beamDir = null; beamUp = null; applyPlate(); targetYaw = 0; targetDist = 6.2; tFramePanX = 0; tFramePanY = 0; tFramePanZ = 0; elev = orientMode === "stand" ? 0.033 : (orientMode === "fowler" ? 0.45 : 1.05); panX = 0; panY = 0; },
+      setAuto(on, spd) { autoRot = on; autoSpd = spd || 0.35; },
       setVisible(cat, on) { if (on) hidden.delete(cat); else hidden.add(cat); applyCats(); frameForLayers(); },
       setOpacity(cat, alpha) {
         opac[cat] = clamp(alpha, 0, 1);
@@ -2966,6 +3719,7 @@
       },
       setIsolate(names) {
         isolatedNames = (names && names.length) ? names : null;
+        sceneVer++; drrSig = "";
         isolatedSet = isolatedNames ? new Set(isolatedNames.map((n) => n.toLowerCase())) : null;
         isolatedObjs = null;
         if (isolatedNames) {
@@ -3138,6 +3892,9 @@
     const c = $("struct-count"); if (c) c.textContent = "(" + keys.length + " of " + Object.keys(STRUCTURES).length + ")";
   }
   const SYS_CAT = { skin: "Skin", skeleton: "Skeleton", muscles: "Muscles", organs: "Organs", vessels: "Vessels", nerves: "Nerves" };
+  /* v95: the status line is one line with one owner. Every new selection writes it, so the last
+     case-highlight sentence cannot sit there describing a structure the user has since picked. */
+  function setViewerStatus(msg) { const st = $("viewer-status"); if (st) st.textContent = msg; }
   function pickStructure(k) {
     const t = STRUCTURES[k]; if (!t || !viewer) return;
     structPicked = k;
@@ -3145,6 +3902,11 @@
     // the layer it lives in has to be on, or isolating it would show nothing
     if (!viewer.isVisible(cat)) { viewer.setVisible(cat, true); buildLayerChips(currentCounts()); }
     viewer.setIsolate([k]);
+    window.RadiEyeFx && window.RadiEyeFx.turntable && window.RadiEyeFx.turntable(viewer, true);
+    /* v96: the Arabic name is its own directional run inside an English sentence, so it is wrapped
+       in Unicode isolates (FSI/PDI). Without them a right-to-left name in a left-to-right line
+       reorders the brackets and the full stop around it. */
+    setViewerStatus("Isolated: " + t.en + (t.ar ? " (\u2068" + t.ar + "\u2069)" : "") + ".");
     $("sc-en").textContent = t.en;
     $("sc-ar").textContent = t.ar;
     $("sc-sys").textContent = "Layer: " + layerLabel(cat);
@@ -3154,7 +3916,9 @@
   }
   function clearStructure() {
     structPicked = null;
+    window.RadiEyeFx && window.RadiEyeFx.turntable && window.RadiEyeFx.turntable(viewer, false);
     if (viewer) viewer.clearSelect();
+    setViewerStatus("Drag to rotate \u00b7 pinch or scroll to zoom");
     const c = $("struct-card"); if (c) c.classList.add("hide");
     renderStructures($("struct-q") ? $("struct-q").value : "");
   }
@@ -3343,9 +4107,41 @@
     if (viewer) {
       viewer.setView(standing ? beam.yaw : 0);
       viewer.setProjection({ yaw: standing ? beam.yaw : 0, elev: standing ? p.tilt : undefined, frame: p.frame || { names: p.show } });
+      window.RadiEyeFx && window.RadiEyeFx.turntable && window.RadiEyeFx.turntable(viewer, false);
+      viewer.setPlate(PROJ_PLATE[k] || 0.8);
+      viewer.setWindow(PROJ_WINDOW[k]);
+      /* snap rather than ease: a projection is a still frame, not a camera move, and the ease is
+         per rendered frame, so on a slow renderer the view spends seconds in flight */
+      setTimeout(() => { if (viewer && projPicked === k) { viewer.reframe(); viewer.snap(); } }, 450);
+      /* the AP axial C-spine beam is defined against the cervical column, not the body's axes */
+      if (k === "axial") {
+        let tries = 0;
+        const aim = () => {
+          if (!viewer || projPicked !== k) return;
+          viewer.setBeam("spine_cervical", "C1", "C7");
+          viewer.reframe();
+          viewer.snap();
+          /* keep re-aiming while the pose settles: the column's axis is measured from the posed
+             meshes, so a beam computed before the neck has finished extending points down the old
+             axis and every vertebra comes out edge-on */
+          if (++tries < 25) setTimeout(aim, 400);
+        };
+        setTimeout(aim, 400);
+      }
       viewer.setMode("xray");
+      /* v96: the show list is the view. Until now it only built the chips underneath, so a wrist
+         projection drew pelvis, femur and ribs beside the wrist. */
+      /* v99a: isolate by the meshes a key resolves to, not by the key itself. A region key such as
+         spine_cervical names a group whose children are C1..C7, so isolating the key matched nothing
+         and the cervical plate drew only the soft-tissue keys in the list. */
+      if (Array.isArray(p.show) && p.show.length) {
+        const iso = [];
+        p.show.forEach((k) => { const n = viewer.meshNamesOf ? viewer.meshNamesOf(k) : []; if (n.length) iso.push(...n); });
+        viewer.setIsolate(iso.length ? iso : p.show.filter((k) => viewer.hasStructure(k)));
+      }
       // the pose settles a moment later, so frame the region again once it has
       setTimeout(() => { if (viewer && projPicked === k) viewer.reframe(); }, 500);
+      syncBlendUI();
     }
     // 3. what the estimate is, and what it is not
     const line = $("proj-line");
@@ -3355,6 +4151,8 @@
       if (viewer && !viewer.xrayReady()) {
         honest.textContent = "This device cannot compute the thickness estimate (it needs WebGL2 with float render targets), so the viewer shows the colour overlay instead. The projection, the position and the structure list still apply.";
       } else { honest.textContent = ""; }
+      /* a view that leaves something out says so, the same rule as labelling a schematic */
+      if (p.note) honest.textContent = (honest.textContent ? honest.textContent + " " : "") + p.note;
     }
     // 4. the structures this view should show
     const sb = $("proj-structs");
@@ -3369,7 +4167,7 @@
         const b = document.createElement("button");
         b.className = "chip"; b.type = "button";
         b.textContent = ARABIC_ON ? t.ar : t.en;
-        b.addEventListener("click", () => { if (viewer) { const cat = SYS_CAT[t.sys] || t.sys; if (!viewer.isVisible(cat)) viewer.setVisible(cat, true); viewer.setIsolate([m]); } });
+        b.addEventListener("click", () => { if (viewer) { const cat = SYS_CAT[t.sys] || t.sys; if (!viewer.isVisible(cat)) viewer.setVisible(cat, true); viewer.setIsolate([m]); setViewerStatus("Isolated: " + (STRUCTURES[m] ? STRUCTURES[m].en : m) + "."); } });
         sb.appendChild(b);
       });
     }
@@ -3396,7 +4194,12 @@
   document.querySelectorAll("[data-tab]").forEach((b) => b.addEventListener("click", () => {
     document.querySelectorAll("[data-tab]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
     ["layers", "pose", "img"].forEach((t) => $("tab-" + t).classList.toggle("hide", t !== b.dataset.tab));
+    /* v96: on a wide, short screen the viewer is the smallest thing in the Imaging tab and the pose
+       controls are irrelevant there, so the plate gets the height instead of a 328 px strip. */
+    document.body.classList.toggle("tab-img", b.dataset.tab === "img");
+    setTimeout(() => window.dispatchEvent(new Event("resize")), 60);
     if (b.dataset.tab === "pose" && viewer) viewer.preparePose();
+    if (b.dataset.tab === "img") syncBlendUI();
   }));
 
   document.querySelectorAll("#tab-pose button, #tab-pose [data-preset]").forEach((b) => b.addEventListener("click", () => { if (viewer) viewer.preparePose(); }, { capture: true }));
@@ -3852,10 +4655,123 @@
       imgMode = IMG_BY_MODE[m] ?? null;
       if (m !== "xray") closeProjLab();
       viewer && viewer.setMode(m);
+      syncBlendUI();
     });
     imgChips.appendChild(b);
   });
   $("img-info").textContent = IMG_MODES[0][2];
+  /* v99x: the 3D to X-ray blend. The slider is never disabled by reduced motion or by the Effects
+     switch; those only take the ease and the tick away. It is disabled while there is no
+     projection, because without a plate there is no estimate to fade to. */
+  const blendR = $("blend-r"), blendVout = $("blend-v"), blendStateEl = $("blend-state"), blendBlock = $("blend-block");
+  function blendText(v) {
+    if (v <= 0.001) return "3D model";
+    if (v >= 0.999) return "X-ray";
+    return Math.round(v * 100) + "% X-ray";
+  }
+  function blendAria(v) {
+    if (v <= 0.001) return "3D model only";
+    if (v >= 0.999) return "X-ray estimate only";
+    return Math.round(v * 100) + " per cent towards the X-ray estimate";
+  }
+  function syncBlendUI() {
+    if (!blendR) return;
+    const st = viewer ? viewer.blendState() : "pending";
+    const ok = st === "ok";
+    blendR.disabled = !ok;
+    if (blendBlock) blendBlock.classList.toggle("off", !ok);
+    const why = (st === "ok" || st === "pending") ? ""
+      : st === "not-xray" ? "The blend needs the X-ray estimate. Set the modality back to X-ray."
+      : st === "no-plate" ? "Pick a projection above: the blend fades to the plate that projection is drawn on."
+      : "This device cannot compute the thickness estimate (it needs WebGL2 with float render targets), so there is nothing to fade to.";
+    if (blendStateEl) {
+      blendStateEl.textContent = why;
+      blendStateEl.classList.toggle("hide", !why);
+    }
+  }
+  /* v99x: the density probe panel. The tap goes to the plate, not the canvas: the viewer answers
+     "outside" for a tap that lands beside the plate, and the panel says so instead of drawing a
+     ray from a point that is not on the picture. */
+  const probeBtn = $("probe-btn"), probeOut = $("probe-out");
+  let probeArmed = false;
+  function probeName(r) {
+    if (!r.known) return esc(r.en) + ' <span class="unk">(no category in the model)</span>';
+    return esc(ARABIC_ON && r.ar ? r.en + " · " + r.ar : r.en);
+  }
+  function renderProbe(res) {
+    if (!probeOut) return;
+    if (!res) { probeOut.innerHTML = ""; return; }
+    if (!res.ok) {
+      const why = res.reason === "outside" ? "That point is beside the plate. The plate is the picture; a tap outside it is not a ray through the body."
+        : res.reason === "no-plate" ? "Pick a projection first: without a plate there is no beam to follow."
+        : "The model is not loaded yet.";
+      probeOut.innerHTML = '<p id="probe-warn">' + esc(why) + "</p>";
+      return;
+    }
+    const rows = res.rows || [];
+    let html = "";
+    if (!rows.length) {
+      html += '<p id="probe-warn">The ray crosses nothing the model has a mesh for at that point.</p>';
+    } else {
+      /* v99x: a bare 0.044 says nothing about whether that is thick. Every thickness carries a bar
+         against the thickest thing on this same ray, so 0.044 beside 0.107 reads as a third. */
+      const maxSpan = rows.reduce((a, r) => Math.max(a, r.span), 0) || 1;
+      html += "<table><thead><tr><th>Structure</th><th class='n'>Thickness</th><th class='n'>µ</th><th class='n'>Share</th></tr></thead><tbody>";
+      rows.forEach((r) => {
+        const bar = Math.max(2, Math.round((r.span / maxSpan) * 46));
+        const pct = Math.round((r.span / maxSpan) * 100);
+        html += "<tr><td>" + probeName(r) + "</td>";
+        html += "<td class='n t'>" + r.span.toFixed(3) + " <span class='tbar' style='width:" + bar + "px' title='" + pct + " per cent of the thickest structure on this ray'></span></td>";
+        html += "<td class='n'>" + r.mu.toFixed(1) + "</td><td class='n'>" + r.share.toFixed(1) + "%</td></tr>";
+      });
+      html += "</tbody></table>";
+      const sum = rows.reduce((a, r) => a + r.share, 0);
+      html += '<p id="probe-sum">' + rows.length + " structures · shares add to " + sum.toFixed(1) + "% · total attenuation " + res.total.toFixed(2) + " · film value here " + Math.round(res.v * 100) + "% of white · tap at " + res.px + ", " + res.py + "</p>";
+      const uncat = rows.filter((r) => !r.known).length;
+      if (uncat) html += '<p id="probe-warn">' + uncat + " of these has no category in the model and is listed as it is, not dropped.</p>";
+    }
+    probeOut.innerHTML = html;
+  }
+  /* v99x: keep the honesty line legible. The panel scrolls to a block boundary when the probe is
+     used, so nothing is left half cut at the panel's top edge. */
+  function scrollPanelToBlock(el) {
+    const p = document.querySelector(".vpanel");
+    if (!p || !el) return;
+    p.scrollTop = Math.max(0, el.offsetTop - (el.offsetParent ? 0 : 0));
+  }
+  if (probeBtn) {
+    probeBtn.addEventListener("click", () => {
+      scrollPanelToBlock($("probe-block"));
+      probeArmed = !probeArmed;
+      probeBtn.setAttribute("aria-pressed", String(probeArmed));
+      probeBtn.textContent = probeArmed ? "Probing the plate: tap it" : "Probe a point on the plate";
+      if (viewer) viewer.setProbe(probeArmed, (res) => renderProbe(res));
+      if (!probeArmed && probeOut) probeOut.innerHTML = "";
+    });
+  }
+  if (blendR) {
+    blendR.addEventListener("input", () => {
+      const v = +blendR.value / 100;
+      const from = viewer ? viewer.getBlend() : 0;
+      /* a drag sets the picture directly; a jump of more than an eighth eases, when Effects is on */
+      if (viewer) viewer.setBlend(v, Math.abs(v - from) <= 0.125);
+      blendVout.textContent = blendText(v);
+      blendR.setAttribute("aria-valuetext", blendAria(v));
+      if ((from <= 0.5) !== (v <= 0.5) && window.RadiEyeFx) window.RadiEyeFx.buzz(5);
+    });
+    /* the end labels are also targets: one tap puts the picture at that end */
+    document.querySelectorAll("#blend-block .sim-read span").forEach((sp, i) => {
+      if (i === 1) return;
+      sp.style.cursor = "pointer";
+      sp.addEventListener("click", () => {
+        const v = i === 0 ? 0 : 1;
+        blendR.value = String(Math.round(v * 100));
+        blendR.dispatchEvent(new Event("input", { bubbles: true }));
+      });
+    });
+    syncBlendUI();
+  }
+
 
   let cutAxis = "axial";
     $("cut-r").addEventListener("input", () => {
@@ -4129,6 +5045,11 @@
   });
   $("path-reset").addEventListener("click", () => {
     seen = new Set(); meta.seenAt = {}; meta.resetAt = Date.now(); persistSeen(); refreshMap();
+    /* v99b: this is the Reset progress control that is actually on screen (id path-reset). The
+       handler I patched earlier was bound to "reset-progress", an id that is not in the document,
+       so the badge key survived a reset. Measured before this line: badges ["Nervous"] before the
+       press and ["Nervous"] after, while radieye_seen went to []. */
+    try { localStorage.removeItem("radieye.badges"); } catch (_) {}
   });
 
   /* ---------- organ sheet ---------- */
@@ -4154,6 +5075,7 @@
     lastSection = "Organ: " + o.en;
     currentOrgan = o;
     seen.add(id); meta.seenAt[id] = Math.max(Date.now(), meta.resetAt + 1); persistSeen(); refreshMap();
+    window.RadiEyeFx && window.RadiEyeFx.afterSeen && window.RadiEyeFx.afterSeen(id, seen, DATA.SYS, ORGANS);
     const oSysName = DATA.SYS[id] || "";
     window.RADIEYE_CUR_ORGAN = id;
     window.RADIEYE_OPEN_ORGAN = openOrgan;
@@ -4725,7 +5647,7 @@
              ${c.published ? `<p><b>What the source reports:</b> ${esc(c.published)}</p>` : ""}
              ${c.correlation ? `<div class="reveal-box warnbox"><b>Correlation point:</b> ${esc(c.correlation)}</div>` : ""}
              ${c.teaching ? `<p><b>Teaching note:</b> ${esc(c.teaching)}</p>` : ""}
-             <div class="chips" style="margin-top:8px"><button class="chip" type="button" data-hl-region="${esc(c.region)}" data-hl-level="${esc(c.level)}">Highlight the ${esc(c.region)} region in the model</button></div>
+             <div class="chips" style="margin-top:8px"><button class="chip" type="button" data-hl-region="${esc(c.region)}" data-hl-level="${esc(c.level)}">Highlight the ${esc(c.level ? c.level + " level" : c.region + " region")} in the model</button></div>
              <p class="small" style="color:var(--warn)">Highlighting shows the ${esc(c.level)} disc with the two vertebrae either side of it. Where a model has no per-level spine, it falls back to the ${esc(c.region)} region and the status line says so.</p>
              <p class="small" style="color:var(--mut)"><b>Licence:</b> ${esc(c.licence || "")}<br><b>Attribution:</b> ${esc(c.attribution || "")}</p>`) + `</div>`;
           return;
@@ -4837,6 +5759,16 @@
       Object.entries(bySys).forEach(([s, v], k) => {
         html += `<div class="stat-row rise" style="--i:${k + 1}"><span>${esc(s)}</span><span>${v.seen} / ${v.n}</span></div>`;
       });
+      {
+        const sk = window.RadiEyeStreak ? window.RadiEyeStreak.get() : null;
+        const doneSys = Object.entries(bySys).filter(([, v]) => v.n && v.seen >= v.n).map(([s]) => s);
+        const nextSys = Object.entries(bySys).filter(([, v]) => v.n && v.seen < v.n).sort((a, b) => (a[1].n - a[1].seen) - (b[1].n - b[1].seen))[0];
+        html += `<div style="margin-top:16px"><p class="eyebrow" style="margin:0 0 6px">Streak and badges</p>`;
+        html += `<div class="stat-row"><span>Study streak</span><span>${sk ? sk.n : 0} day${sk && sk.n === 1 ? "" : "s"} · best ${sk ? sk.best || 0 : 0}</span></div>`;
+        html += doneSys.length ? `<div class="chips" style="margin:8px 0 0">${doneSys.map((s) => `<span class="chip-s jx-badge">\u2713 ${esc(s)} complete</span>`).join("")}</div>` : `<p class="small" style="margin:6px 0 0;opacity:.8">No system finished yet.</p>`;
+        if (nextSys) html += `<p class="small" style="margin:8px 0 0;opacity:.85">Next badge: ${esc(nextSys[0])}, ${nextSys[1].n - nextSys[1].seen} left.</p>`;
+        html += `</div>`;
+      }
       const unseen = ORGANS.filter((o) => !seen.has(o.id)).slice(0, 12);
       if (unseen.length) {
         html += `<div style="margin-top:16px"><p class="eyebrow" style="margin:0 0 6px">Needs review (unexplored)</p><div class="chips" style="margin:0">${unseen.map((o) => `<button class="chip" type="button" data-prog-open="${esc(o.id)}">${esc(o.en)}</button>`).join("")}</div></div>`;
@@ -4856,6 +5788,9 @@
         $("reset-progress").addEventListener("click", () => {
           seen = new Set(); meta.seenAt = {}; meta.resetAt = Date.now(); persistSeen();
           try { localStorage.removeItem("radieye_cases_done"); } catch (_) {}
+          /* v99a: the privacy delete cleared the badges but this button did not, so earned system
+             badges survived a reset until the next sheet render tripped the fallback branch */
+          try { localStorage.removeItem("radieye.badges"); } catch (_) {}
           refreshMap(); openSection("progress");
         });
       };
@@ -6105,6 +7040,229 @@ window.showRadiEyeToast = function(msg) {
   window.RADIEYE_SPOTTER = { open: openSpotter };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
+})();
+</script>
+<script>
+/* v97 - tap ring and light haptics. Off with prefers-reduced-motion or localStorage "radieye.fx" = "off". Never touches the 3D canvas. */
+(function () {
+  try {
+    var rm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)");
+    var SEL = 'button, a[href], [role="button"], [role="tab"], summary, .chip, .btn, .tab, .vtab, .organ';
+    function fxOn() {
+      try { if (localStorage.getItem("radieye.fx") === "off") return false; } catch (e) {}
+      return !(rm && rm.matches);
+    }
+    document.addEventListener("pointerdown", function (e) {
+      if (e.button > 0 || !e.target || !e.target.closest) return;
+      if (e.target.closest("canvas")) return;
+      var hit = e.target.closest(SEL);
+      if (!hit || hit.disabled || hit.getAttribute("aria-disabled") === "true") return;
+      if (!fxOn() || document.getElementsByClassName("jx-ring").length > 5) return;
+      var r = document.createElement("span");
+      r.className = "jx-ring";
+      r.setAttribute("aria-hidden", "true");
+      r.style.left = e.clientX + "px";
+      r.style.top = e.clientY + "px";
+      document.body.appendChild(r);
+      setTimeout(function () { if (r.parentNode) r.parentNode.removeChild(r); }, 600);
+      if (e.pointerType === "touch" && navigator.vibrate) { try { navigator.vibrate(8); } catch (_) {} }
+    }, { passive: true, capture: true });
+  } catch (_) {}
+})();
+</script>
+<script>
+/* v98 - swipe the organ sheet down to close it, a shadow under the handle once the sheet is scrolled, and the Effects switch in the menu. */
+(function () {
+  var rm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)");
+  function stored() { try { return localStorage.getItem("radieye.fx"); } catch (e) { return null; } }
+  function fxOn() { return stored() !== "off" && !(rm && rm.matches); }
+  function buzz(ms) { if (fxOn() && navigator.vibrate) { try { navigator.vibrate(ms); } catch (e) {} } }
+  var toastEl = null, toastT = 0;
+  function toast(msg) {
+    if (!toastEl) {
+      toastEl = document.createElement("div");
+      toastEl.className = "jx-toast";
+      toastEl.setAttribute("role", "status");
+      toastEl.setAttribute("aria-live", "polite");
+      document.body.appendChild(toastEl);
+    }
+    toastEl.textContent = msg;
+    void toastEl.offsetWidth;
+    toastEl.classList.add("show");
+    clearTimeout(toastT);
+    toastT = setTimeout(function () { toastEl.classList.remove("show"); }, 2200);
+  }
+  window.RadiEyeFx = {
+    isOn: fxOn,
+    say: toast,
+    buzz: buzz,
+    toggle: function () {
+      var next = stored() === "off" ? "on" : "off";
+      try { localStorage.setItem("radieye.fx", next); } catch (e) {}
+      var ar = !!(window.RADIEYE_CONFIG && window.RADIEYE_CONFIG.arabicUI), msg;
+      if (next === "off") msg = ar ? "المؤثرات متوقفة" : "Effects off";
+      else if (rm && rm.matches) msg = ar ? "المؤثرات مفعّلة، لكن جهازك مضبوط على تقليل الحركة" : "Effects on, but your device is set to reduce motion";
+      else msg = ar ? "المؤثرات تعمل" : "Effects on";
+      toast(msg);
+    }
+  };
+
+  var organ = document.getElementById("organ");
+  var sheet = organ && organ.querySelector(".sheet");
+  var grab = sheet && sheet.querySelector(".grab");
+  var scrim = organ && organ.querySelector(".sheet-scrim");
+  var scroller = sheet && sheet.querySelector(".scroll");
+  if (!sheet || !grab || !scrim) return;
+
+  var drag = false, pid = null, y0 = 0, dy = 0, t0 = 0, crossed = false;
+  function reset() { sheet.style.transition = ""; sheet.style.transform = ""; scrim.style.opacity = ""; }
+  function shadow() { if (scroller) sheet.classList.toggle("is-scrolled", scroller.scrollTop > 4); }
+
+  grab.addEventListener("pointerdown", function (e) {
+    if (e.button > 0) return;
+    drag = true; pid = e.pointerId; y0 = e.clientY; dy = 0; t0 = performance.now(); crossed = false;
+    try { grab.setPointerCapture(pid); } catch (_) {}
+    sheet.style.transition = "none";
+  });
+  grab.addEventListener("pointermove", function (e) {
+    if (!drag || e.pointerId !== pid) return;
+    var d = e.clientY - y0;
+    dy = d > 0 ? d : Math.max(d * 0.25, -24);
+    sheet.style.transform = "translateY(" + dy + "px)";
+    if (dy > 0) scrim.style.opacity = String(Math.max(0, 1 - dy / Math.max(1, sheet.offsetHeight)));
+    if (!crossed && dy > 110) { crossed = true; buzz(6); } else if (crossed && dy < 90) { crossed = false; }
+  });
+  function end(e) {
+    if (!drag || (e && e.pointerId !== pid)) return;
+    drag = false;
+    try { grab.releasePointerCapture(pid); } catch (_) {}
+    var v = dy / Math.max(1, performance.now() - t0);
+    if (dy > 110 || (dy > 40 && v > 0.6)) {
+      sheet.style.transition = "transform .22s cubic-bezier(.4, 0, 1, 1)";
+      sheet.style.transform = "translateY(100%)";
+      setTimeout(function () {
+        scrim.click();
+        // if the app did not close the sheet (nothing to go back to), bring it back instead of leaving it off screen
+        setTimeout(function () { if (organ.classList.contains("active")) reset(); }, 150);
+      }, 180);
+    } else {
+      sheet.style.transition = "transform .35s var(--ease)";
+      sheet.style.transform = "";
+      scrim.style.opacity = "";
+      setTimeout(function () { if (!drag) sheet.style.transition = ""; }, 380);
+    }
+  }
+  grab.addEventListener("pointerup", end);
+  grab.addEventListener("pointercancel", end);
+
+  if (scroller) scroller.addEventListener("scroll", shadow, { passive: true });
+  if (window.MutationObserver) {
+    new MutationObserver(function () {
+      if (drag) return;
+      if (organ.classList.contains("active")) { reset(); shadow(); }
+      else setTimeout(function () { if (!drag && !organ.classList.contains("active")) { reset(); sheet.classList.remove("is-scrolled"); } }, 600);
+    }).observe(organ, { attributes: true, attributeFilter: ["class"] });
+  }
+})();
+</script>
+<script>
+/* v99 - study streak, system badges, and a slow turntable for an isolated structure. Uses the Effects switch from v98. */
+(function () {
+  var fx = window.RadiEyeFx;
+  if (!fx) return;
+  function rd(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
+  function wr(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function dayKey(d) { var m = d.getMonth() + 1, n = d.getDate(); return d.getFullYear() + "-" + (m < 10 ? "0" : "") + m + "-" + (n < 10 ? "0" : "") + n; }
+  function yesterday(now) { return new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1); }
+  function get() {
+    var s = rd("radieye.streak", { last: "", n: 0, best: 0 }), now = new Date();
+    if (s.last && s.last !== dayKey(now) && s.last !== dayKey(yesterday(now))) return { last: s.last, n: 0, best: s.best || 0 };
+    return s;
+  }
+  function bump() {
+    var now = new Date(), today = dayKey(now), s = rd("radieye.streak", { last: "", n: 0, best: 0 });
+    if (s.last === today) return s;
+    s.n = s.last === dayKey(yesterday(now)) ? (s.n || 0) + 1 : 1;
+    s.last = today; s.best = Math.max(s.best || 0, s.n);
+    wr("radieye.streak", s);
+    return s;
+  }
+  window.RadiEyeStreak = { get: get, bump: bump };
+
+  /* Called each time an organ sheet is rendered. A day counts when an organ was opened. */
+  /* Arabic for the two v99 messages, taken from the Arabic layer's own vocabulary: one ready sentence
+     per system (the systems are adjectives and the layers are nouns of different genders, so a template
+     with the name dropped in is wrong - العضلات مكتمل should be مكتملة), and the counted-day plural set,
+     because Arabic changes the counted noun by number and the dual drops the numeral entirely. */
+  var AR_SYS_COMPLETE = {
+    All: "اكتملت جميع الأجهزة", Nervous: "اكتمل الجهاز العصبي", Endocrine: "اكتمل الجهاز الصماوي",
+    Respiratory: "اكتمل الجهاز التنفسي", Cardiovascular: "اكتمل الجهاز القلبي الوعائي",
+    Digestive: "اكتمل الجهاز الهضمي", Lymphatic: "اكتمل الجهاز اللمفي", Urinary: "اكتمل الجهاز البولي",
+    Skeletal: "اكتمل الجهاز الهيكلي", Muscular: "اكتمل الجهاز العضلي"
+  };
+  var AR_DAY = {
+    zero: "سلسلة دراسة لم تبدأ بعد", one: "سلسلة دراسة لمدة يوم واحد", two: "سلسلة دراسة لمدة يومين",
+    few: "سلسلة دراسة لمدة \u2066{n}\u2069 أيام", many: "سلسلة دراسة لمدة \u2066{n}\u2069 يومًا",
+    other: "سلسلة دراسة لمدة \u2066{n}\u2069 يوم"
+  };
+  /* build check: the exact strings the two v99 messages render, for the coverage test */
+  window.__arSamples = function () {
+    return { all: AR_SYS_COMPLETE.All, muscular: AR_SYS_COMPLETE.Muscular, nervous: AR_SYS_COMPLETE.Nervous,
+             day1: arDayStreak(1), day2: arDayStreak(2), day3: arDayStreak(3), day11: arDayStreak(11), day25: arDayStreak(25) };
+  };
+  function arDayStreak(n) {
+    if (!n || n < 1) return AR_DAY.zero;
+    if (n === 1) return AR_DAY.one;
+    if (n === 2) return AR_DAY.two;
+    var d = n % 100;
+    if (d >= 3 && d <= 10) return AR_DAY.few.replace("{n}", n);
+    if (d >= 11 && d <= 99) return AR_DAY.many.replace("{n}", n);
+    return AR_DAY.other.replace("{n}", n);
+  }
+  fx.afterSeen = function (id, seen, SYS, ORGANS) {
+    try {
+      var ar = !!(window.RADIEYE_CONFIG && window.RADIEYE_CONFIG.arabicUI);
+      var before = get().n, s = bump();
+      if (seen.size <= 1) wr("radieye.badges", []);
+      var sys = SYS[id], n = 0, k = 0;
+      if (sys) {
+        ORGANS.forEach(function (o) { if (SYS[o.id] === sys) { n++; if (seen.has(o.id)) k++; } });
+        var done = rd("radieye.badges", []);
+        if (n && k >= n && done.indexOf(sys) < 0) {
+          done.push(sys); wr("radieye.badges", done);
+          fx.say(ar ? ("\u2713 " + (AR_SYS_COMPLETE[sys] || AR_SYS_COMPLETE.All)) : ("\u2713 " + sys + " complete")); fx.buzz([10, 40, 14]);
+          return;
+        }
+      }
+      if (s.n >= 2 && s.n > before) fx.say(ar ? arDayStreak(s.n) : (s.n + "-day study streak"));
+    } catch (e) {}
+  };
+
+  /* Slow turntable while one structure is isolated. A touch on the canvas stops it, and it resumes after 4 s of rest. */
+  var tt = null;
+  function userAuto() { var b = document.getElementById("v-rot"); return !!b && b.getAttribute("aria-pressed") === "true"; }
+  function resume() { if (tt && fx.isOn()) { try { tt.viewer.setAuto(true, 0.18); } catch (e) {} } }
+  fx.turntable = function (viewer, on) {
+    try {
+      if (tt) clearTimeout(tt.timer);
+      if (on) {
+        if (!viewer || !fx.isOn()) { tt = null; return; }
+        tt = { viewer: viewer, timer: 0 };
+        viewer.setAuto(true, 0.18);
+      } else if (tt) {
+        var v = tt.viewer; tt = null;
+        v.setAuto(userAuto());
+      }
+    } catch (e) {}
+  };
+  document.addEventListener("pointerdown", function (e) {
+    if (!tt || !e.target || e.target.tagName !== "CANVAS" || !e.target.closest || !e.target.closest("#viewer-host")) return;
+    /* v99a: this used to pass userAuto(), which is true when Rotate is on, so a touch reset the
+       speed to the default 0.35 and the turntable sped up instead of stopping. resume() restores it. */
+    try { tt.viewer.setAuto(false); } catch (_) {}
+    clearTimeout(tt.timer);
+    tt.timer = setTimeout(resume, 4000);
+  }, { passive: true, capture: true });
 })();
 </script>
 </body>

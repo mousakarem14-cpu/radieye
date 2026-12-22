@@ -1,0 +1,45 @@
+name: Channels sync
+
+# v101: pull new items from the two public channels into content/feed.json.
+# Nothing secret: both sources are public pages.
+on:
+  schedule:
+    - cron: "0 6 * * *"      # daily, 06:00 UTC
+  workflow_dispatch:          # and by hand, from the Actions tab
+
+permissions:
+  contents: write
+
+concurrency:
+  group: channels-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      # The script fetches, skips anything already in the file, validates the result in a temp
+      # file, and only then writes content/feed.json. A fetch or parse failure exits non-zero
+      # and leaves the file alone, so this step fails loudly instead of committing a partial feed.
+      - name: Pull new items from YouTube and Telegram
+        run: node scripts/sync-channels.mjs
+
+      - name: Commit only when something changed
+        run: |
+          if git diff --quiet -- content/feed.json; then
+            echo "No new items; nothing to commit."
+            exit 0
+          fi
+          git config user.name "radieye-sync"
+          git config user.email "actions@users.noreply.github.com"
+          git add content/feed.json
+          git commit -m "channels: new items from YouTube and Telegram"
+          # A weekly-feed PR may have merged while this ran; rebase once and retry rather than force.
+          git push || (git pull --rebase --autostash && git push)

@@ -1,4 +1,4 @@
-/* RadiEye v91 — Articles section.
+/* RadiEye v101 — Articles section.
  *
  * Renders ONLY items the owner has approved in feed.json. Every guard below is
  * deliberate: if an item is not approved, has no Arabic summary, carries a
@@ -33,10 +33,19 @@
   // Free licences only, plus "original" for text written for RadiEye itself.
   // Share-alike (CC BY-SA), non-commercial and no-derivatives licences are
   // refused on purpose: they would bind the site's own content.
-  var ALLOWED_LICENCE = /^(cc by( \d\.\d)?|cc0|public domain|original)$/i;
+  var ALLOWED_LICENCE = /^(cc by( \d\.\d)?|cc0|public domain|original|author permission)$/i;
   var ORIGINAL = /^original$/i;
-  var MAX_ITEMS = 60;
+  var MAX_ITEMS = 200;
   var LANG_KEY = "radieye_articles_lang";
+  /* v101: the one place the channel credit is written. Every item carries its own source and
+     author fields; this is the default an item falls back to, so changing the wording is one
+     edit here and nothing else. */
+  var CREDIT = {
+    author: "Zahraa Jamal",
+    author_ar: "\u0627\u0644\u062a\u0642\u0646\u064a \u0632\u0647\u0631\u0627\u0621 \u062c\u0645\u0627\u0644",
+    youtube: "https://youtube.com/@zahraajamal9678",
+    telegram: "https://t.me/anatomybyzhr"
+  };
 
   var LABELS = {
     en: {
@@ -126,6 +135,31 @@
       if (!b || typeof b !== "object") return;
       if (text(b.h)) { out.push({ h: text(b.h) }); return; }
       if (text(b.p)) { out.push({ p: text(b.p) }); return; }
+      /* v101: the two embeds and the sequence links. The video id and the post id are the only
+         values that reach an iframe, and both are constrained here: an id of the wrong shape is
+         dropped, so nothing else can be injected into the src. */
+      if (b.video && typeof b.video === "object") {
+        var vid = text(b.video.id);
+        if (/^[\w-]{6,20}$/.test(vid)) out.push({ video: { id: vid, title: text(b.video.title) } });
+        return;
+      }
+      if (b.postlink !== undefined) {
+        var lid2 = parseInt(b.postlink, 10);
+        if (lid2 > 0) out.push({ postlink: lid2 });
+        return;
+      }
+      if (b.telegram !== undefined) {
+        var pid = parseInt(b.telegram, 10);
+        if (pid > 0) out.push({ telegram: pid });
+        return;
+      }
+      if (Array.isArray(b.links)) {
+        var lk = b.links.map(function (x) {
+          return x && isHttps(x.url) ? { label: text(x.label), url: text(x.url) } : null;
+        }).filter(Boolean);
+        if (lk.length) out.push({ links: lk });
+        return;
+      }
       if (Array.isArray(b.list)) {
         var ls = b.list.map(text).filter(function (x) { return x; });
         if (ls.length) out.push({ list: ls });
@@ -186,6 +220,14 @@
       summary_ar: summary,
       authors: text(raw.authors),
       source: text(raw.source) || "Europe PMC",
+      kind: text(raw.kind),
+      title_ar: text(raw.title_ar),
+      author: text(raw.author) || CREDIT.author,
+      /* an item that names its own author keeps that name alone; only an item with no author at
+         all falls back to the channel credit, Arabic name included */
+      author_ar: text(raw.author_ar) || (text(raw.author) ? "" : CREDIT.author_ar),
+      author_url: isHttps(raw.author_url) ? text(raw.author_url) : "",
+      series: text(raw.series),
       licence: licence,
       licence_url: isHttps(raw.licence_url) ? text(raw.licence_url) : "",
       retrieved: isDate(raw.retrieved) ? text(raw.retrieved) : "",
@@ -232,7 +274,19 @@
     try { localStorage.setItem(LANG_KEY, lang); } catch (e) {}
     return lang;
   }
-  function labels(l) { return LABELS[l === "ar" ? "ar" : "en"]; }
+  var EXTRA_LABELS = {
+    en: { creditBy: "By", watch: "Watch the lecture", telegramPost: "The original post on Telegram", openOnTelegram: "Open on Telegram" },
+    ar: { creditBy: "\u0628\u0642\u0644\u0645", watch: "\u0634\u0627\u0647\u062f \u0627\u0644\u0645\u062d\u0627\u0636\u0631\u0629", telegramPost: "\u0627\u0644\u0645\u0646\u0634\u0648\u0631 \u0627\u0644\u0623\u0635\u0644\u064a \u0639\u0644\u0649 \u062a\u064a\u0644\u064a\u062c\u0631\u0627\u0645", openOnTelegram: "\u0627\u0641\u062a\u062d \u0639\u0644\u0649 \u062a\u064a\u0644\u064a\u062c\u0631\u0627\u0645" }
+  };
+  var LABELS_MERGED = false;
+  function mergeLabels() {
+    if (LABELS_MERGED) return;
+    LABELS_MERGED = true;
+    Object.keys(EXTRA_LABELS).forEach(function (k) {
+      Object.keys(EXTRA_LABELS[k]).forEach(function (x) { if (!LABELS[k][x]) LABELS[k][x] = EXTRA_LABELS[k][x]; });
+    });
+  }
+  function labels(l) { mergeLabels(); return LABELS[l === "ar" ? "ar" : "en"]; }
   function open(id) { view = { mode: "article", id: id }; }
   function close() { view = { mode: "list", id: "" }; }
   function currentView() { return view; }
@@ -260,6 +314,39 @@
         return;
       }
       if (b.img) out.push(figureHtml(b.img, L));
+      /* v101: an embedded player pointing at the original video. Nothing is re-hosted: the
+         iframe is YouTube's own player on the nocookie host, and the caption names the channel. */
+      if (b.video && b.video.id && /^[\w-]{6,20}$/.test(b.video.id)) {
+        out.push('<figure class="art-embed"><div class="art-frame"><iframe src="https://www.youtube-nocookie.com/embed/' +
+          esc(b.video.id) + '" title="' + esc(b.video.title || L.watch) + '" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>' +
+          '<figcaption class="art-embed-cap">' + esc(L.watch) + ' \u00b7 <a href="https://www.youtube.com/watch?v=' + esc(b.video.id) + '" target="_blank" rel="noopener noreferrer">YouTube</a></figcaption></figure>');
+        return;
+      }
+      /* v101: the original Telegram post, rendered by Telegram's own embed widget. The text and
+         the media stay on Telegram; this page only frames them. */
+      /* v101: a post whose media is a video or a document is not embedded. Telegram answers such
+         an embed with a blurred card reading "Media is too big", which reads as broken here, so
+         those become a plain link card to the original post instead. */
+      if (b.postlink) {
+        var lid = parseInt(b.postlink, 10);
+        if (lid > 0) out.push('<a class="art-postlink" href="https://t.me/anatomybyzhr/' + lid + '" target="_blank" rel="noopener noreferrer">' +
+          '<span class="art-postlink-k">' + esc(L.telegramPost) + '</span>' +
+          '<span class="art-postlink-t">t.me/anatomybyzhr/' + lid + '</span>' +
+          '<span class="art-postlink-c">' + esc(L.openOnTelegram) + ' \u2197</span></a>');
+        return;
+      }
+      if (b.telegram) {
+        var pid = parseInt(b.telegram, 10);
+        if (pid > 0) out.push('<figure class="art-embed art-embed-tg"><div class="art-frame art-frame-tg"><iframe src="https://t.me/anatomybyzhr/' + pid + '?embed=1&discussion=0" title="' + esc(L.telegramPost) + '" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>' +
+          '<figcaption class="art-embed-cap">' + esc(L.telegramPost) + ' \u00b7 <a href="https://t.me/anatomybyzhr/' + pid + '" target="_blank" rel="noopener noreferrer">Telegram</a></figcaption></figure>');
+        return;
+      }
+      if (Array.isArray(b.links)) {
+        out.push('<ul class="art-ul art-links">' + b.links.map(function (x) {
+          return x && isHttps(x.url) ? '<li><a href="' + esc(x.url) + '" target="_blank" rel="noopener noreferrer">' + esc(text(x.label) || x.url) + "</a></li>" : "";
+        }).join("") + "</ul>");
+        return;
+      }
     });
     return out.join("");
   }
@@ -302,6 +389,18 @@
       "</div>";
   }
 
+  /* v101: one identity, one source. The author is named once in each script; the source is the
+     platform, so nothing is said twice. */
+  function creditHtml(it, L, extraClass) {
+    var name = esc(it.author) + (it.author_ar ? ' \u00b7 <bdi lang="ar">' + esc(it.author_ar) + "</bdi>" : "");
+    var label = isHttps(it.url)
+      ? '<a href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer">' + esc(it.source) + "</a>"
+      : esc(it.source);
+    /* the site's own articles name RadiEye as both author and source; say it once */
+    if (it.source === it.author) return '<p class="art-credit' + (extraClass || "") + '">' + esc(L.creditBy) + " " + name + "</p>";
+    return '<p class="art-credit' + (extraClass || "") + '">' + esc(L.creditBy) + " " + name + " \u00b7 " + label + "</p>";
+  }
+
   function listCard(it, idx, L) {
     var meta = [];
     if (it.topic) meta.push(esc(it.topic));
@@ -310,15 +409,18 @@
     var note = it.summary_en && it.summary_ar
       ? '<p class="art-sum-ar" dir="rtl" lang="ar">' + esc(it.summary_ar) + "</p>"
       : "";
-    var link = it.is_original
+    var openable = it.is_original || (it.body && it.body.length);
+    var link = openable
       ? '<button class="art-open" type="button" data-art-open="' + esc(it.id) + '">' + esc(L.read) + " →</button>"
       : '<a class="art-link" href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer">' + esc(L.read) + " ↗</a>";
+    /* v101: every imported item says who wrote it and where it came from, on the card itself. */
+    var credit = it.author ? creditHtml(it, L, "") : "";
     return '<article class="art-card rise' + (matchesFilter(it) ? "" : " art-off") + '" data-art-topic="' + esc(it.topic) + '" style="--i:' + Math.min(idx + 1, 10) + '">' +
       '<div class="art-top"><span class="art-journal">' + (meta.length ? meta.join(" · ") : esc(it.source)) + "</span>" +
       '<time class="art-date" datetime="' + esc(it.date) + '">' + esc(it.date || L.noDate) + "</time></div>" +
       '<h3 class="art-title">' + esc(it.title) + "</h3>" +
       '<p class="art-pending-badge">' + esc(L.pending) + "</p>" +
-      '<p class="art-sum">' + esc(sum) + "</p>" + note + link +
+      '<p class="art-sum">' + esc(sum) + "</p>" + note + credit + link +
       "</article>";
   }
 
@@ -360,6 +462,7 @@
       '<article class="art-article">' +
         '<p class="art-journal art-kicker">' + meta.join(" · ") + "</p>" +
         '<h3 class="art-title art-title-lg">' + esc(it.title) + "</h3>" +
+        (it.author ? creditHtml(it, L, " art-credit-lg") : "") +
         '<p class="art-pending-box">' + esc(L.pendingLong) + "</p>" +
         '<div class="art-body">' + bodyHtml(it.body, L) + "</div>" +
         rel + refs +

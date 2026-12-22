@@ -84,6 +84,71 @@ async function onlineChecks(browser) {
   await src.click("#src-close");
   await src.close();
 
+  /* v102: the surfaces the v99-v101 work added, which this file did not cover: the blend, the
+     density probe, and the Articles section with its filter and its embeds. */
+  const v101 = await browser.newPage({ viewport: { width: 1400, height: 900 } });
+  v101.setDefaultTimeout(300000);
+  v101.on("pageerror", (e) => pageErrors.push(e.message));
+  await openApp(v101);
+  await v101.evaluate(() => { window.RADIEYE_OPEN_SECTION && window.RADIEYE_OPEN_SECTION("viewer"); });
+  await v101.waitForFunction(() => /Drag to rotate|could not|not available/i.test((document.getElementById("viewer-status") || {}).textContent || ""), null, { timeout: 300000 });
+  await v101.evaluate(() => { const b = document.querySelector('[data-tab="img"]'); if (b) b.click(); });
+  await v101.waitForTimeout(600);
+  const projOk = await v101.evaluate(() => {
+    const chips = [...document.querySelectorAll("#proj-list button")];
+    const axial = chips.find((b) => /axial/i.test(b.textContent || ""));
+    if (axial) axial.click();
+    return !!axial;
+  });
+  check("the Imaging tab lists the AP axial C-spine projection", projOk);
+  await v101.waitForFunction(() => { try { return window.viewer && window.viewer.blendState() === "ok"; } catch (e) { return false; } }, null, { timeout: 300000 });
+  await v101.waitForTimeout(4000);
+
+  const blendUi = await v101.evaluate(() => {
+    const r = document.getElementById("blend-r");
+    if (!r) return null;
+    r.value = "50"; r.dispatchEvent(new Event("input", { bubbles: true }));
+    return { disabled: r.disabled, label: (document.getElementById("blend-v") || {}).textContent };
+  });
+  check("the blend slider is enabled with a plate and reads 50% after a drag", !!blendUi && !blendUi.disabled && /50/.test(blendUi.label || ""), JSON.stringify(blendUi));
+  check("the blend actually moved the render", await v101.evaluate(() => Math.abs(window.viewer.getBlend() - 0.5) < 0.06), String(await v101.evaluate(() => window.viewer.getBlend())));
+
+  await v101.evaluate(() => { const b = document.getElementById("probe-btn"); if (b) b.click(); });
+  const probeRows = await v101.evaluate(() => {
+    const box = window.viewer.plateBox();
+    if (!box) return -1;
+    window.viewer.probeClient(box.x + box.w / 2, box.y + box.h * 0.42);
+    return document.querySelectorAll("#probe-out tbody tr").length;
+  });
+  check("the density probe reports the structures a ray crosses", probeRows > 0, "rows: " + probeRows);
+
+  await v101.evaluate(() => { window.RADIEYE_OPEN_SECTION && window.RADIEYE_OPEN_SECTION("articles"); });
+  await v101.waitForTimeout(1200);
+  const list = await v101.evaluate(() => ({
+    cards: document.querySelectorAll(".art-card").length,
+    chips: [...document.querySelectorAll("[data-art-filter-topic]")].map((b) => b.dataset.artFilterTopic),
+    credit: (document.querySelector(".art-card .art-credit") || {}).innerText || ""
+  }));
+  check("the Articles section renders approved items", list.cards > 0, "cards: " + list.cards);
+  check("the filter offers Lectures", list.chips.includes("Lectures"), list.chips.join(","));
+  check("every card carries the author and source once", /Zahraa Jamal/.test(list.credit) && (list.credit.match(/Zahraa Jamal/g) || []).length === 1, list.credit);
+  await v101.evaluate(() => { const b = [...document.querySelectorAll("[data-art-filter-topic]")].find((x) => x.dataset.artFilterTopic === "Lectures"); if (b) b.click(); });
+  await v101.waitForTimeout(500);
+  const filtered = await v101.evaluate(() => {
+    const vis = [...document.querySelectorAll(".art-card")].filter((c) => !c.classList.contains("art-off"));
+    return { n: vis.length, allLectures: vis.every((c) => c.dataset.artTopic === "Lectures") };
+  });
+  check("the Lectures filter shows only lectures", filtered.n > 0 && filtered.allLectures, "visible: " + filtered.n);
+  const embed = await v101.evaluate(() => {
+    const open = document.querySelector(".art-card:not(.art-off) [data-art-open]");
+    if (open) open.click();
+    return true;
+  });
+  await v101.waitForTimeout(3000);
+  const iframe = await v101.evaluate(() => { const f = document.querySelector(".art-frame iframe"); return f ? f.getAttribute("src") : null; });
+  check("a lecture article embeds the original video", !!iframe && /youtube-nocookie\.com\/embed\//.test(iframe), String(iframe));
+  await v101.close();
+
   const dicom = await browser.newPage({ viewport: { width: 390, height: 844 } });
   const dErr = []; dicom.on("pageerror", (e) => dErr.push(e.message));
   await dicom.goto(base + "dicom-viewer.html", { waitUntil: "load" });
