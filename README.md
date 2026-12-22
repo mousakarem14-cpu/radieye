@@ -1,4 +1,14 @@
-# RadiEye v146: Anatomy & Medical Imaging
+# RadiEye v147: Anatomy & Medical Imaging
+
+Educational anatomy and radiology website. Not for diagnosis.
+
+## What changed in v147
+
+The four primary controls (Layers, Poses, Imaging, DICOM) are back inside the 3D plate, the remaining
+controls are a muted row under it, and every panel opens as a strip below the plate instead of a sheet over
+the model. The plate measures 1138 device px at rest and 778 device px with a strip open at 380x844. The
+scan slider moved from a floating panel to a strip under the body diagram. Details in `CHANGELOG.md`.
+
 
 Educational anatomy and radiology website. Not for diagnosis.
 

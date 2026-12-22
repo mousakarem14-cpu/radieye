@@ -1,5 +1,35 @@
 # RadiEye Changelog
 
+## v147 (dock inside the plate, panels as strips)
+
+Base: v146.
+
+- **The dock is back inside the plate with four primary items**: Layers, Poses, Imaging, DICOM, at 80x61 px
+  with 22 px icons and 12.5 px labels (v146 had six items at 9.5 px). Views and X-Ray left the dock because
+  their handlers already exist elsewhere: view presets are the Front / Side / Back chips and Reset view in
+  the tool row, and X-Ray is the Imaging tab's own mode. Positions and Injury moved from the dock to the
+  secondary row, so both v146 tools are still one tap away.
+- **The remaining controls are a muted secondary row under the dock**, 36 px tall, chips at 11 px. Four loud
+  primary items and one quiet row, instead of eleven chips at the same weight.
+- **Panels are strips in the viewer's own flow, not sheets over the model.** A strip sits under the plate,
+  capped at 180 CSS px, with a 30 px "Controls" band and the sheet body as the only scroller. The 34 percent
+  plate floor and the sheet are retired: nothing covers the model any more, so the floor is not needed.
+  Measured at 380x844, device pixel ratio 2: plate 1138 device px (67.4 percent) with nothing open, and
+  778 device px (46.1 percent) with a strip open. The strip cap is 180 and not 200 because 200 leaves the
+  plate at 44.0 percent, under the 45 percent floor.
+- **Pose controls stay in the strip**: the region chips, the joint groups and the presets are v146's own
+  controls, unchanged. Opening a joint group does not move the plate: 778 device px before and after.
+- **The scan slider is a strip under the body diagram, not a panel over it.** The diagram ends at 498 CSS px
+  and the strip starts at 532, so nothing is covered while the slider is dragged. It was a floating panel
+  whose top edge sat at 479 against a stage running to 686.
+- **Two map-screen fixes after the first review.** The two map pills were stacked on the same point (both
+  measured at top 84, left 26, so "Each point opens one organ" was drawn over "Colour by system"); the tag
+  keeps the top-left corner and the hint now takes its own line at top 46, left 14. The scan strip's organ
+  list was sliced at the strip's bottom edge; the strip scrolls, the list is clamped to three lines with an
+  ellipsis and the bottom edge fades, so no glyph is half-drawn.
+- Not changed: the shell, the boot behaviour, the black-plate redraw fix, the update bar, the rig and the
+  skinning, the joint matrices, and the full slider range (no clamping).
+
 ## v138 (Sheet header band)
 
 Base: v137.

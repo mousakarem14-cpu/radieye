@@ -20,7 +20,7 @@
   document.documentElement.setAttribute("data-theme-choice", stored);
 })();
 </script>
-<title>RadiEye v146 — Anatomy &amp; Medical Imaging</title>
+<title>RadiEye v147 — Anatomy &amp; Medical Imaging</title>
 <meta name="description" content="Interactive anatomy and medical imaging reference: a 3D body, X-ray, CT, MRI and ultrasound views, and patient positioning. For teaching, not for diagnosis.">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
@@ -1064,6 +1064,66 @@ html[data-theme="night"] .mpanel { background: var(--bg2); }
 <script>if(/[?&]perf=1\b/.test(location.search)){var _ps=document.createElement("script");_ps.src="./perf.js";_ps.defer=true;document.head.appendChild(_ps);}</script>
 <script src="./v107-modes.js" defer></script>
 <script src="./v108-joints.js" defer></script>
+
+<style id="radieye-v147">
+/* v147: the dock lives inside the plate with four primary items, the rest are a muted secondary row
+   under it, and every panel is a strip in the viewer's own flow. Plate arithmetic at 380x844:
+   832 px of layer - 104 topbar - 41 section bar - 34 secondary row - 76 tab-bar clearance = 577 CSS px
+   (1154 device) at rest; with the strip open at its 180 px cap the plate keeps 397 CSS px (794 device),
+   47 percent of the viewport, above the 45 percent floor. The strip cap is 180 rather than 200 for
+   exactly that reason. */
+@media (max-width: 899px) {
+  #viewer.active { display: flex !important; flex-direction: column !important;
+    padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)) !important; }
+  #viewer.active #viewer-host { flex: 1 1 auto !important; min-height: 0 !important; margin-bottom: 0 !important; }
+  #vdock { left: 10px !important; right: 10px !important; bottom: 10px !important; padding: 6px !important; }
+  #vdock button { font-size: 12.5px !important; gap: 4px !important; padding: 8px 0 !important; }
+  #vdock svg { width: 22px !important; height: 22px !important; }
+  #viewer.active .vtabs { position: static !important; display: flex !important; flex: 0 0 36px !important;
+    height: 36px !important; min-height: 36px !important; max-height: 36px !important; align-items: center !important;
+    flex-wrap: nowrap !important; overflow-x: auto !important; overflow-y: hidden !important; gap: 6px !important;
+    padding: 0 12px !important; margin: 0 !important; border-bottom: 1px solid rgba(255,255,255,.05);
+    -webkit-mask-image: none !important; mask-image: none !important; scrollbar-width: none; }
+  #viewer.active .vtabs .chip { font-size: 11px !important; padding: 4px 9px !important; flex: 0 0 auto !important;
+    color: #9fb4bd !important; background: rgba(255,255,255,.03) !important; border-color: rgba(148,180,193,.14) !important; }
+  #viewer.active .vtabs .chip { height: 26px !important; max-height: 26px !important; padding: 0 9px !important;
+    align-items: center !important; gap: 4px !important; line-height: 1 !important; }
+  #viewer.active .vtabs .chip svg { width: 14px !important; height: 14px !important; }
+  #viewer.active .vpanel { position: static !important; left: auto !important; right: auto !important; bottom: auto !important;
+    width: auto !important; flex: 0 0 auto !important; height: auto !important; min-height: 0 !important;
+    max-height: 180px !important; display: flex !important; flex-direction: column !important; overflow: hidden !important;
+    border-radius: 0 !important; border-top: 1px solid rgba(94,234,212,.22) !important; background: #0b161c;
+    box-shadow: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+    padding: 0 12px calc(8px + env(safe-area-inset-bottom, 0px)) !important; }
+  #viewer.active .vpanel::before { display: none !important; }
+  #viewer.active .vpanel.collapsed { display: none !important; }
+  #viewer.active #sheet-head { position: sticky !important; top: 0; z-index: 9; display: flex !important;
+    align-items: center; justify-content: space-between; height: 30px; min-height: 30px; margin: 0 -12px 4px !important;
+    padding: 0 12px !important; background: #0b161c; border-bottom: 1px solid rgba(255,255,255,.06); }
+  #viewer.active #sheet-head::before { content: "Controls"; font-size: 11px; letter-spacing: .07em;
+    text-transform: uppercase; color: #8ea6b2; }
+  #viewer.active #sheet-body { flex: 1 1 auto !important; min-height: 0 !important; max-height: none !important;
+    overflow-y: auto !important; overscroll-behavior: contain; }
+  #viewer.active #viewer-status { bottom: 78px !important; }
+}
+/* v147: the scan slider is a strip under the body diagram, not a panel over it. */
+/* v147b: the two map pills were stacked on the same point (both measured at top 84, left 26).
+   The tag keeps the top-left corner; the hint takes its own line below it. */
+#map .scan-tag { top: 12px !important; left: 14px !important; right: auto !important; }
+#map .hint-pill { top: 46px !important; left: 14px !important; right: auto !important; max-width: 220px !important; }
+/* v147b: the scan strip scrolls, and its bottom edge fades so a line never looks sliced. */
+#map #p-scan { position: static !important; left: auto !important; right: auto !important; bottom: auto !important;
+  margin: 0 12px 8px !important; max-height: 150px !important; overflow: auto !important; display: none;
+  opacity: 1 !important; transform: none !important; box-shadow: none !important; }
+#map #p-scan.open { display: block !important; pointer-events: auto !important; }
+#map #p-scan h3 { margin: 0 0 4px !important; font-size: 12.5px !important; }
+#map #p-scan .small { display: none; }
+#map #p-scan .scan-row { display: flex; gap: 8px; align-items: center; }
+#map #p-scan .scan-row input[type="range"] { flex: 1; }
+#map #p-scan { -webkit-mask-image: linear-gradient(#000 calc(100% - 16px), transparent); mask-image: linear-gradient(#000 calc(100% - 16px), transparent); }
+#map #p-scan .scan-out { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; margin-top: 6px; }
+#map #p-scan #scan-img { margin-top: 6px; }
+</style>
 </head>
 <body>
 <a class="skip-link" id="skip-link" href="#stage">Skip to main content</a>
@@ -2120,7 +2180,7 @@ document.addEventListener("DOMContentLoaded", function () {
   document.querySelectorAll("[data-open]").forEach((b) => b.addEventListener("click", () => go(b.dataset.open)));
 
   /* ---------- v80: sharing, contact, and the visible error state ---------- */
-  const APP_VERSION = "v146";
+  const APP_VERSION = "v147";
   /* v107: share links follow the page they are made on, so a preview build shares preview links
      and the live site shares live links. Falls back to the published URL if the origin is odd. */
   const SITE_URL = (function () {
@@ -5231,6 +5291,8 @@ document.addEventListener("DOMContentLoaded", function () {
       layers: '<path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/>',
       poses: '<circle cx="12" cy="4.5" r="2.2"/><path d="M12 7v7M12 14l-2.5 7M12 14l2.5 7M7 10.5l4-1 4 1"/>',
       views: '<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/>',
+      img: '<rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="12" cy="10" r="2.4"/><path d="M6.5 17.5c1.4-2.4 3.2-3.6 5.5-3.6s4.1 1.2 5.5 3.6"/>',
+      dicom: '<rect x="3" y="4" width="18" height="12.5" rx="2"/><path d="M8 20.5h8M12 16.5v4"/>',
       xray: '<circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/>',
       body: '<circle cx="12" cy="5" r="2.6"/><path d="M12 8v6M12 14l-3 7M12 14l3 7M7 11h10"/>',
       cases: '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12h8M12 8v8"/>',
@@ -5264,12 +5326,13 @@ document.addEventListener("DOMContentLoaded", function () {
         moving.forEach((n) => body.appendChild(n));
         sheetEl.appendChild(body);
       }
-      dock.innerHTML = [["layers", "Layers"], ["poses", "Poses"], ["views", "Views"], ["xray", "X-Ray"]]
+      dock.innerHTML = [["layers", "Layers"], ["poses", "Poses"], ["img", "Imaging"], ["dicom", "DICOM"]]
         .map(([k, label]) => `<button type="button" data-dock="${k}">${ico(k)}${label}</button>`).join("");
       host.appendChild(dock);
       /* v142: imaging positions and joint ranges, reachable from the model itself. */
-      const pb = document.createElement("button"); pb.type = "button"; pb.id = "dock-positions"; pb.innerHTML = ico("poses") + "Positions";
-      dock.appendChild(pb);
+      const pb = document.createElement("button"); pb.type = "button"; pb.id = "dock-positions"; pb.className = "chip"; pb.innerHTML = ico("poses") + "Positions";
+      const vsec = document.querySelector("#viewer .vtabs");
+      if (vsec) vsec.appendChild(pb); else dock.appendChild(pb);
       pb.addEventListener("click", () => {
         const ov = document.createElement("div"); ov.className = "msheet"; ov.id = "pos-sheet"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-label", "Positions and movement");
         const esc2 = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -5299,8 +5362,8 @@ document.addEventListener("DOMContentLoaded", function () {
         }, 50);
       }
       /* v143: fracture and disease button on the model. */
-      const lb = document.createElement("button"); lb.type = "button"; lb.id = "dock-lesion"; lb.innerHTML = ico("xray") + "Injury";
-      dock.appendChild(lb);
+      const lb = document.createElement("button"); lb.type = "button"; lb.id = "dock-lesion"; lb.className = "chip"; lb.innerHTML = ico("xray") + "Injury";
+      if (vsec) vsec.appendChild(lb); else dock.appendChild(lb);
       const note = document.createElement("div"); note.id = "lesion-note"; note.hidden = true; host.appendChild(note);
       const LESIONS = [
         ["femur", "Femur shaft fracture", "Transverse, displaced: a lucent line, broken cortex and shifted distal fragment. Image two views at 90°, including hip and knee."],
@@ -5362,8 +5425,8 @@ document.addEventListener("DOMContentLoaded", function () {
         const k = b.dataset.dock;
         if (k === "layers") openTab("layers");
         else if (k === "poses") openTab("pose");
-        else if (k === "views") { openTab("layers"); const v = document.querySelector(".vtools"); if (v) v.scrollIntoView({ block: "nearest" }); }
-        else if (k === "xray") { if (window.viewer) { window.viewer.setMode("xray"); } openTab("img"); }
+        else if (k === "img") openTab("img");
+        else if (k === "dicom") { const d = document.getElementById("v-dicom-dock"); if (d) d.click(); }
         dock.querySelectorAll("[data-dock]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
       });
       /* v129: the dock only ever opened a tab, so a reader had no way to close the sheet again. Done
@@ -5373,7 +5436,7 @@ document.addEventListener("DOMContentLoaded", function () {
          the row no longer offers them twice. */
       document.querySelectorAll(".vtabs button").forEach((b) => {
         const t = (b.textContent || "").trim().toLowerCase();
-        if (t === "layers" || t === "poses" || t === "hide tools") b.style.display = "none";
+        if (t === "layers" || t === "poses" || t === "hide tools" || t === "imaging" || t === "dicom") b.style.display = "none";
       });
       window.__closeDock = () => {
         const panel = document.querySelector("#viewer .vpanel");
@@ -5387,6 +5450,12 @@ document.addEventListener("DOMContentLoaded", function () {
         if (b.dataset.vseg === "map") go("map"); else go("viewer");
       });
     }
+    /* v147: the scan panel leaves the dock and becomes a strip under the body diagram. */
+    (function () {
+      const st = document.querySelector("#map .map-stage");
+      const sc = document.getElementById("p-scan");
+      if (st && sc && st.parentNode) st.parentNode.insertBefore(sc, st.nextSibling);
+    })();
     if (!document.getElementById("update-bar")) {
       /* v136: a new build used to need a hard refresh. The bar appears when the service worker has a
          new version waiting and reloads into it; it is not a network-first index.html, which would
