@@ -1,5 +1,26 @@
 # RadiEye Changelog
 
+## v117 (Leaving 3D stops opening a quiz, and Show all ends the isolation)
+
+Base: v116. No new features.
+
+- **Entering Practice no longer opens a random organ and presses Test yourself.** `v107-modes.js` clicked
+  `#sr-review` ("Review due") whenever the Practice mode was selected with a hidden panel, and that
+  handler opens a random organ and clicks "Test yourself" 180 ms later. Leaving the 3D screen therefore
+  landed the reader on an organ sheet they never asked for, with the question already expanded.
+  Reproduced on v116: tap Practice, press back, and the app lands on the organ layer with "Pancreas"
+  open. After the fix the same steps land on the map with no sheet.
+- **"Show all" ends an isolation and says so.** The control turned the layers back on under an
+  isolation that was still in force, which put the skin back over the muscle the reader had isolated,
+  left the status line reading "Isolated: Hamstrings (left)" under a whole body, and left the camera
+  where it was: the body came back cut off at the head. It now clears the isolation, restores the hint
+  line, resets the isolate button to "Isolate" and refits the camera. Measured on the plate (667x566
+  device px): before, the body filled 78.4% of the height with 8 px of gap at the top and 114 px at the
+  bottom, i.e. cut off; after, 89.0% with 60 px at the top and 2 px at the bottom, the whole body.
+- **An organ sheet opens at the top.** The sheet is one element, so opening another organ kept the
+  previous scroll position and the name and description stayed off screen.
+- Cache name is `radieye-v117`.
+
 ## v116 (The camera refits when the body turns)
 
 Base: v115. No new features.

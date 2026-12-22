@@ -95,9 +95,14 @@
       var target = viewer.querySelector('.vtabs .chip[data-tab="' + wanted + '"]');
       if (target) target.click();
     }
+    /* v117: entering Practice used to click "Review due", which opened a random organ and pressed
+       "Test yourself" 180 ms later, so leaving the 3D screen dropped the reader into a quiz they did
+       not ask for. Practice now opens the tab that holds those buttons and stops there. */
     if (id === "practice" && open && open.style.display === "none") {
-      var first = viewer.querySelector("#sr-review");
-      if (first) first.click();
+      var due = viewer.querySelector("#sr-review");
+      var panel = due ? due.closest(".tabpane, .vpanel, [data-panel]") : null;
+      var chip = panel && panel.id ? viewer.querySelector('.vtabs .chip[data-tab="' + panel.id.replace(/^tab-/, "") + '"]') : null;
+      if (chip && chip.style.display !== "none") chip.click();
     }
   }
 

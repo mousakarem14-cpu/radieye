@@ -1,6 +1,10 @@
-# RadiEye v116: Anatomy & Medical Imaging
+# RadiEye v117: Anatomy & Medical Imaging
 
 Educational anatomy and radiology website. Not for diagnosis.
+
+## What changed in v117
+
+Three fixes from the phone review: leaving the 3D screen no longer drops the reader into a quiz they did not ask for, "Show all" now ends an isolation and says so (and the camera goes back to the whole body), and an organ sheet opens at the top. Details in `CHANGELOG.md`.
 
 ## What changed in v116
 

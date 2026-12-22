@@ -20,7 +20,7 @@
   document.documentElement.setAttribute("data-theme-choice", stored);
 })();
 </script>
-<title>RadiEye v116 — Anatomy &amp; Medical Imaging</title>
+<title>RadiEye v117 — Anatomy &amp; Medical Imaging</title>
 <meta name="description" content="Interactive anatomy and medical imaging reference: a 3D body, X-ray, CT, MRI and ultrasound views, and patient positioning. For teaching, not for diagnosis.">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
@@ -4328,15 +4328,22 @@ html[data-theme="night"] .mpanel { background: var(--bg2); }
           isolatedNames.forEach((n) => { const sys = MESH_SYSTEM[String(n).toLowerCase()]; if (sys && !cur.systems.has(sys)) cur.want.add(sys); });
         }
         applyCats();
-        if (isolatedSet) frameVisible(); else { targetDist = 6.2; panX = 0; panY = 0; }
+        if (isolatedSet) frameVisible(); else { targetDist = 6.2; panX = 0; panY = 0; tFramePanX = 0; tFramePanY = 0; tFramePanZ = 0; }
         const sIso = document.getElementById("sel-isolate");
         if (sIso) sIso.textContent = isolatedSet ? "Show all" : "Isolate";
       },
       clearSelect() {
+        const wasIsolated = !!isolatedSet;
         isolatedSet = null; isolatedNames = null; selectedMeshName = null; selectedOrganId = null;
         const bar = document.getElementById("sel-bar");
         if (bar) bar.classList.add("hide");
+        const sIso = document.getElementById("sel-isolate");
+        if (sIso) sIso.textContent = "Isolate";
         applyCats();
+        /* v117: showing everything again used to leave the camera on the muscle that was isolated, so
+           the body came back cut off at the head with the skin over the muscle the reader came in
+           for. Put the camera back on what is visible now. */
+        if (wasIsolated) refitCurrent();
       },
       isVisible(cat) { return !hidden.has(cat); },
       pauseForHidden() { if (running) { running = false; cancelAnimationFrame(raf); } },
@@ -4546,6 +4553,11 @@ html[data-theme="night"] .mpanel { background: var(--bg2); }
     renderStructures($("struct-q") ? $("struct-q").value : "");
   }
   function clearStructure() {
+    /* v117: "Show all" is a request to see everything, so it also ends an isolation. Before this it
+       turned the layers back on under an isolation that was still in force, which put the skin back
+       over the muscle the reader had isolated and said nothing about it. */
+    const iso = document.getElementById("sel-isolate");
+    if (iso && iso.textContent.trim() === "Show all") iso.textContent = "Isolate";
     structPicked = null;
     window.RadiEyeFx && window.RadiEyeFx.turntable && window.RadiEyeFx.turntable(viewer, false);
     if (viewer) viewer.clearSelect();
@@ -5264,7 +5276,12 @@ html[data-theme="night"] .mpanel { background: var(--bg2); }
   const selIsoBtn = $("sel-isolate");
   if (selIsoBtn) selIsoBtn.addEventListener("click", () => {
     if (!viewer) return;
-    if (isolatedSet) viewer.setIsolate(null);
+    if (isolatedSet) {
+      viewer.setIsolate(null);
+      /* v117: ending an isolation puts the skin back, so say so instead of leaving the old
+         "Isolated: ..." line under a whole body. */
+      setViewerStatus("Drag to rotate \u00b7 pinch or scroll to zoom");
+    }
     else if (selectedOrganId && ORGAN_TO_MESHES[selectedOrganId]) viewer.setIsolate(ORGAN_TO_MESHES[selectedOrganId]);
     else if (selectedMeshName) viewer.setIsolate([selectedMeshName]);
   });
@@ -5757,6 +5774,9 @@ html[data-theme="night"] .mpanel { background: var(--bg2); }
   function openOrgan(id) {
     const o = ORGANS.find((x) => x.id === id);
     if (!o) return;
+    /* v117: the sheet is one element, so opening another organ kept the previous scroll position and
+       the name and description stayed off screen. Every open starts at the top. */
+    requestAnimationFrame(() => { const sh = document.querySelector(".msheet"); if (sh) sh.scrollTop = 0; });
     try { renderOrgan(id); clearAppError(); }
     catch (err) { showAppError("Organ: " + o.en, err, () => openOrgan(id)); }
     // v85: opening another organ from inside the sheet (related chips, previous/next,
