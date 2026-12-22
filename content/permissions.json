@@ -25,16 +25,16 @@
   },
   "summary": {
     "total": 215,
-    "clean": 181,
+    "clean": 213,
     "attribution missing": 0,
-    "permission unverified": 34,
+    "permission unverified": 2,
     "must come out": 0,
     "by_type": {
       "channel content": {
         "total": 51,
-        "clean": 19,
+        "clean": 51,
         "attribution missing": 0,
-        "permission unverified": 32,
+        "permission unverified": 0,
         "must come out": 0
       },
       "document": {
@@ -898,11 +898,11 @@
       "licence": "author permission (no written record on file)",
       "licence_url": "",
       "licence_verified": "not documented",
-      "use": "embeds + reproduces",
+      "use": "embeds",
       "attribution_required": "Author name and a link to the original post",
       "attribution_shown": "By Zahraa Jamal, Telegram link under the title",
-      "status": "permission unverified",
-      "action": "the Arabic summary line on this item is a 236-character verbatim excerpt of her post; record her written permission or replace it with a link only",
+      "status": "clean",
+      "action": "resolved 2026-12-23: the reproduced Arabic excerpt was replaced with a neutral line; the site now links to and embeds the owner's own Telegram posts only, with author and link shown",
       "note": "the post itself is embedded from Telegram, not hosted"
     },
     {
@@ -915,11 +915,11 @@
       "licence": "author permission (no written record on file)",
       "licence_url": "",
       "licence_verified": "not documented",
-      "use": "links + reproduces",
+      "use": "embeds",
       "attribution_required": "Author name and a link to the original post",
       "attribution_shown": "By Zahraa Jamal, Telegram link under the title",
-      "status": "permission unverified",
-      "action": "the Arabic summary line on this item is a 236-character verbatim excerpt of her post; record her written permission or replace it with a link only",
+      "status": "clean",
+      "action": "resolved 2026-12-23: the reproduced Arabic excerpt was replaced with a neutral line; the site now links to and embeds the owner's own Telegram posts only, with author and link shown",
       "note": "the post itself is embedded from Telegram, not hosted"
     },
     {
@@ -932,11 +932,11 @@
       "licence": "author permission (no written record on file)",
       "licence_url": "",
       "licence_verified": "not documented",
-      "use": "embeds + reproduces",
+      "use": "embeds",
       "attribution_required": "Author name and a link to the original post",
       "attribution_shown": "By Zahraa Jamal, Telegram link under the title",
-      "status": "permission unverified",
-      "action": "the Arabic summary line on this item is a 236-character verbatim excerpt of her post; record her written permission or replace it with a link only",
+      "status": "clean",
+      "action": "resolved 2026-12-23: the reproduced Arabic excerpt was replaced with a neutral line; the site now links to and embeds the owner's own Telegram posts only, with author and link shown",
       "note": "the post itself is embedded from Telegram, not hosted"
     },
     {
@@ -949,11 +949,11 @@
       "licence": "author permission (no written record on file)",
       "licence_url": "",
       "licence_verified": "not documented",
-      "use": "embeds + reproduces",
+      "use": "embeds",
       "attribution_required": "Author name and a link to the original post",
       "attribution_shown": "By Zahraa Jamal, Telegram link under the title",
-      "status": "permission unverified",
-      "action": "the Arabic summary line on this item is a 236-character verbatim excerpt of her post; record her written permission or replace it with a link only",
+      "status": "clean",
+      "action": "resolved 2026-12-23: the reproduced Arabic excerpt was replaced with a neutral line; the site now links to and embeds the owner's own Telegram posts only, with author and link shown",
       "note": "the post itself is embedded from Telegram, not hosted"
     },
     {
@@ -966,11 +966,11 @@
       "licence": "author permission (no written record on file)",
       "licence_url": "",
       "licence_verified": "not documented",
-      "use": "links + reproduces",
+      "use": "embeds",
       "attribution_required": "Author name and a link to the original post",
       "attribution_shown": "By Zahraa Jamal, Telegram link under the title",
-      "status": "permission unverified",
-      "action": "the Arabic summary line on this item is a 236-character verbatim excerpt of her post; record her written permission or replace it with a link only",
+      "status": "clean",
+      "action": "resolved 2026-12-23: the reproduced Arabic excerpt was replaced with a neutral line; the site now links to and embeds the owner's own Telegram posts only, with author and link shown",
       "note": "the post itself is embedded from Telegram, not hosted"
     },
     {
@@ -983,11 +983,11 @@
       "licence": "author permission (no written record on file)",
       "licence_url": "",
       "licence_verified": "not documented",
-      "use": "links + reproduces",
+      "use": "embeds",
       "attribution_required": "Author name and a link to the original post",
       "attribution_shown": "By Zahraa Jamal, Telegram link under the title",
-      "status": "permission unverified",
-      "action": "the Arabic summary line on this item is a 236-character verbatim excerpt of her post; record her written permission or replace it with a link only",
+      "status": "clean",
+      "action": "resolved 2026-12-23: the reproduced Arabic excerpt was replaced with a neutral line; the site now links to and embeds the owner's own Telegram posts only, with author and link shown",
       "note": "the post itself is embedded from Telegram, not hosted"
     },
     {
@@ -1000,11 +1000,11 @@
       "licence": "author permission (no written record on file)",
       "licence_url": "",
       "licence_verified": "not documented",
-      "use": "links + reproduces",
+      "use": "embeds",
       "attribution_required": "Author name and a link to the original post",
       "attribution_shown": "By Zahraa Jamal, Telegram link under the title",
-      "status": "permission unverified",
-      "action": "the Arabic summary line on this item is a 236-character verbatim excerpt of her post; record her written permission or replace it with a link only",
+      "status": "clean",
+      "action": "resolved 2026-12-23: the reproduced Arabic excerpt was replaced with a neutral line; the site now links to and embeds the owner's own Telegram posts only, with author and link shown",
       "note": "the post itself is embedded from Telegram, not hosted"
     },
     {
@@ -1017,11 +1017,11 @@
       "licence": "author permission (no written record on file)",
       "licence_url": "",
       "licence_verified": "not documented",
-      "use": "links + reproduces",
+      "use": "embeds",
       "attribution_required": "Author name and a link to the original post",
       "attribution_shown": "By Zahraa Jamal, Telegram link under the title",
-      "status": "permission unverified",
-      "action": "the Arabic summary line on this item is a 236-character verbatim excerpt of her post; record her written permission or replace it with a link only",
+      "status": "clean",
+      "action": "resolved 2026-12-23: the reproduced Arabic excerpt was replaced with a neutral line; the site now links to and embeds the owner's own Telegram posts only, with author and link shown",
       "note": "the post itself is embedded from Telegram, not hosted"
     },
     {
@@ -1034,11 +1034,11 @@
       "licence": "author permission (no written record on file)",
       "licence_url": "",
       "licence_verified": "not documented",
-      "use": "embeds + reproduces",
+      "use": "embeds",
       "attribution_required": "Author name and a link to the original post",
       "attribution_shown": "By Zahraa Jamal, Telegram link under the title",
-      "status": "permission unverified",
-      "action": "the Arabic summary line on this item is a 236-character verbatim excerpt of her post; record her written permission or replace it with a link only",
+      "status": "clean",
+      "action": "resolved 2026-12-23: the reproduced Arabic excerpt was replaced with a neutral line; the site now links to and embeds the owner's own Telegram posts only, with author and link shown",
       "note": "the post itself is embedded from Telegram, not hosted"
     },
     {
@@ -1051,11 +1051,11 @@
       "licence": "author permission (no written record on file)",
       "licence_url": "",
       "licence_verified": "not documented",
-      "use": "embeds + reproduces",
+      "use": "embeds",
       "attribution_required": "Author name and a link to the original post",
       "attribution_shown": "By Zahraa Jamal, Telegram link under the title",
-      "status": "permission unverified",
-      "action": "the Arabic summary line on this item is a 236-character verbatim excerpt of her post; record her written permission or replace it with a link only",
+      "status": "clean",
+      "action": "resolved 2026-12-23: the reproduced Arabic excerpt was replaced with a neutral line; the site now links to and embeds the owner's own Telegram posts only, with author and link shown",
       "note": "the post itself is embedded from Telegram, not hosted"
     },
     {
@@ -1068,11 +1068,11 @@
       "licence": "author permission (no written record on file)",
       "licence_url": "",
       "licence_verified": "not documented",
-      "use": "embeds + reproduces",
+      "use": "embeds",
       "attribution_required": "Author name and a link to the original post",
       "attribution_shown": "By Zahraa Jamal, Telegram link under the title",
-      "status": "permission unverified",
-      "action": "the Arabic summary line on this item is a 236-character verbatim excerpt of her post; record her written permission or replace it with a link only",
+      "status": "clean",
+      "action": "resolved 2026-12-23: the reproduced Arabic excerpt was replaced with a neutral line; the site now links to and embeds the owner's own Telegram posts only, with author and link shown",
       "note": "the post itself is embedded from Telegram, not hosted"
     },
     {
@@ -1085,11 +1085,11 @@
       "licence": "author permission (no written record on file)",
       "licence_url": "",
       "licence_verified": "not documented",
-      "use": "embeds + reproduces",
+      "use": "embeds",
       "attribution_required": "Author name and a link to the original post",
       "attribution_shown": "By Zahraa Jamal, Telegram link under the title",
-      "status": "permission unverified",
-      "action": "the Arabic summary line on this item is a 236-character verbatim excerpt of her post; record her written permission or replace it with a link only",
+      "status": "clean",
+      "action": "resolved 2026-12-23: the reproduced Arabic excerpt was replaced with a neutral line; the site now links to and embeds the owner's own Telegram posts only, with author and link shown",
       "note": "the post itself is embedded from Telegram, not hosted"
     },
     {
@@ -1102,11 +1102,11 @@
       "licence": "author permission (no written record on file)",
       "licence_url": "",
       "licence_verified": "not documented",
-      "use": "embeds + reproduces",
+      "use": "embeds",
       "attribution_required": "Author name and a link to the original post",
       "attribution_shown": "By Zahraa Jamal, Telegram link under the title",
-      "status": "permission unverified",
-      "action": "the Arabic summary line on this item is a 236-character verbatim excerpt of her post; record her written permission or replace it with a link only",
+      "status": "clean",
+      "action": "resolved 2026-12-23: the reproduced Arabic excerpt was replaced with a neutral line; the site now links to and embeds the owner's own Telegram posts only, with author and link shown",
       "note": "the post itself is embedded from Telegram, not hosted"
     },
     {
@@ -1119,11 +1119,11 @@
       "licence": "author permission (no written record on file)",
       "licence_url": "",
       "licence_verified": "not documented",
-      "use": "embeds + reproduces",
+      "use": "embeds",
       "attribution_required": "Author name and a link to the original post",
       "attribution_shown": "By Zahraa Jamal, Telegram link under the title",
-      "status": "permission unverified",
-      "action": "the Arabic summary line on this item is a 236-character verbatim excerpt of her post; record her written permission or replace it with a link only",
+      "status": "clean",
+      "action": "resolved 2026-12-23: the reproduced Arabic excerpt was replaced with a neutral line; the site now links to and embeds the owner's own Telegram posts only, with author and link shown",
       "note": "the post itself is embedded from Telegram, not hosted"
     },
     {
@@ -1136,11 +1136,11 @@
       "licence": "author permission (no written record on file)",
       "licence_url": "",
       "licence_verified": "not documented",
-      "use": "embeds + reproduces",
+      "use": "embeds",
       "attribution_required": "Author name and a link to the original post",
       "attribution_shown": "By Zahraa Jamal, Telegram link under the title",
-      "status": "permission unverified",
-      "action": "the Arabic summary line on this item is a 236-character verbatim excerpt of her post; record her written permission or replace it with a link only",
+      "status": "clean",
+      "action": "resolved 2026-12-23: the reproduced Arabic excerpt was replaced with a neutral line; the site now links to and embeds the owner's own Telegram posts only, with author and link shown",
       "note": "the post itself is embedded from Telegram, not hosted"
     },
     {
@@ -1153,11 +1153,11 @@
       "licence": "author permission (no written record on file)",
       "licence_url": "",
       "licence_verified": "not documented",
-      "use": "embeds + reproduces",
+      "use": "embeds",
       "attribution_required": "Author name and a link to the original post",
       "attribution_shown": "By Zahraa Jamal, Telegram link under the title",
-      "status": "permission unverified",
-      "action": "the Arabic summary line on this item is a 236-character verbatim excerpt of her post; record her written permission or replace it with a link only",
+      "status": "clean",
+      "action": "resolved 2026-12-23: the reproduced Arabic excerpt was replaced with a neutral line; the site now links to and embeds the owner's own Telegram posts only, with author and link shown",
       "note": "the post itself is embedded from Telegram, not hosted"
     },
     {
@@ -1170,11 +1170,11 @@
       "licence": "author permission (no written record on file)",
       "licence_url": "",
       "licence_verified": "not documented",
-      "use": "embeds + reproduces",
+      "use": "embeds",
       "attribution_required": "Author name and a link to the original post",
       "attribution_shown": "By Zahraa Jamal, Telegram link under the title",
-      "status": "permission unverified",
-      "action": "the Arabic summary line on this item is a 236-character verbatim excerpt of her post; record her written permission or replace it with a link only",
+      "status": "clean",
+      "action": "resolved 2026-12-23: the reproduced Arabic excerpt was replaced with a neutral line; the site now links to and embeds the owner's own Telegram posts only, with author and link shown",
       "note": "the post itself is embedded from Telegram, not hosted"
     },
     {
@@ -1187,11 +1187,11 @@
       "licence": "author permission (no written record on file)",
       "licence_url": "",
       "licence_verified": "not documented",
-      "use": "links + reproduces",
+      "use": "embeds",
       "attribution_required": "Author name and a link to the original post",
       "attribution_shown": "By Zahraa Jamal, Telegram link under the title",
-      "status": "permission unverified",
-      "action": "the Arabic summary line on this item is a 236-character verbatim excerpt of her post; record her written permission or replace it with a link only",
+      "status": "clean",
+      "action": "resolved 2026-12-23: the reproduced Arabic excerpt was replaced with a neutral line; the site now links to and embeds the owner's own Telegram posts only, with author and link shown",
       "note": "the post itself is embedded from Telegram, not hosted"
     },
     {
@@ -1204,11 +1204,11 @@
       "licence": "author permission (no written record on file)",
       "licence_url": "",
       "licence_verified": "not documented",
-      "use": "embeds + reproduces",
+      "use": "embeds",
       "attribution_required": "Author name and a link to the original post",
       "attribution_shown": "By Zahraa Jamal, Telegram link under the title",
-      "status": "permission unverified",
-      "action": "the Arabic summary line on this item is a 236-character verbatim excerpt of her post; record her written permission or replace it with a link only",
+      "status": "clean",
+      "action": "resolved 2026-12-23: the reproduced Arabic excerpt was replaced with a neutral line; the site now links to and embeds the owner's own Telegram posts only, with author and link shown",
       "note": "the post itself is embedded from Telegram, not hosted"
     },
     {
@@ -1221,11 +1221,11 @@
       "licence": "author permission (no written record on file)",
       "licence_url": "",
       "licence_verified": "not documented",
-      "use": "embeds + reproduces",
+      "use": "embeds",
       "attribution_required": "Author name and a link to the original post",
       "attribution_shown": "By Zahraa Jamal, Telegram link under the title",
-      "status": "permission unverified",
-      "action": "the Arabic summary line on this item is a 236-character verbatim excerpt of her post; record her written permission or replace it with a link only",
+      "status": "clean",
+      "action": "resolved 2026-12-23: the reproduced Arabic excerpt was replaced with a neutral line; the site now links to and embeds the owner's own Telegram posts only, with author and link shown",
       "note": "the post itself is embedded from Telegram, not hosted"
     },
     {
@@ -1238,11 +1238,11 @@
       "licence": "author permission (no written record on file)",
       "licence_url": "",
       "licence_verified": "not documented",
-      "use": "embeds + reproduces",
+      "use": "embeds",
       "attribution_required": "Author name and a link to the original post",
       "attribution_shown": "By Zahraa Jamal, Telegram link under the title",
-      "status": "permission unverified",
-      "action": "the Arabic summary line on this item is a 236-character verbatim excerpt of her post; record her written permission or replace it with a link only",
+      "status": "clean",
+      "action": "resolved 2026-12-23: the reproduced Arabic excerpt was replaced with a neutral line; the site now links to and embeds the owner's own Telegram posts only, with author and link shown",
       "note": "the post itself is embedded from Telegram, not hosted"
     },
     {
@@ -1255,11 +1255,11 @@
       "licence": "author permission (no written record on file)",
       "licence_url": "",
       "licence_verified": "not documented",
-      "use": "embeds + reproduces",
+      "use": "embeds",
       "attribution_required": "Author name and a link to the original post",
       "attribution_shown": "By Zahraa Jamal, Telegram link under the title",
-      "status": "permission unverified",
-      "action": "the Arabic summary line on this item is a 236-character verbatim excerpt of her post; record her written permission or replace it with a link only",
+      "status": "clean",
+      "action": "resolved 2026-12-23: the reproduced Arabic excerpt was replaced with a neutral line; the site now links to and embeds the owner's own Telegram posts only, with author and link shown",
       "note": "the post itself is embedded from Telegram, not hosted"
     },
     {
@@ -1272,11 +1272,11 @@
       "licence": "author permission (no written record on file)",
       "licence_url": "",
       "licence_verified": "not documented",
-      "use": "embeds + reproduces",
+      "use": "embeds",
       "attribution_required": "Author name and a link to the original post",
       "attribution_shown": "By Zahraa Jamal, Telegram link under the title",
-      "status": "permission unverified",
-      "action": "the Arabic summary line on this item is a 236-character verbatim excerpt of her post; record her written permission or replace it with a link only",
+      "status": "clean",
+      "action": "resolved 2026-12-23: the reproduced Arabic excerpt was replaced with a neutral line; the site now links to and embeds the owner's own Telegram posts only, with author and link shown",
       "note": "the post itself is embedded from Telegram, not hosted"
     },
     {
@@ -1289,11 +1289,11 @@
       "licence": "author permission (no written record on file)",
       "licence_url": "",
       "licence_verified": "not documented",
-      "use": "embeds + reproduces",
+      "use": "embeds",
       "attribution_required": "Author name and a link to the original post",
       "attribution_shown": "By Zahraa Jamal, Telegram link under the title",
-      "status": "permission unverified",
-      "action": "the Arabic summary line on this item is a 236-character verbatim excerpt of her post; record her written permission or replace it with a link only",
+      "status": "clean",
+      "action": "resolved 2026-12-23: the reproduced Arabic excerpt was replaced with a neutral line; the site now links to and embeds the owner's own Telegram posts only, with author and link shown",
       "note": "the post itself is embedded from Telegram, not hosted"
     },
     {
@@ -1306,11 +1306,11 @@
       "licence": "author permission (no written record on file)",
       "licence_url": "",
       "licence_verified": "not documented",
-      "use": "embeds + reproduces",
+      "use": "embeds",
       "attribution_required": "Author name and a link to the original post",
       "attribution_shown": "By Zahraa Jamal, Telegram link under the title",
-      "status": "permission unverified",
-      "action": "the Arabic summary line on this item is a 236-character verbatim excerpt of her post; record her written permission or replace it with a link only",
+      "status": "clean",
+      "action": "resolved 2026-12-23: the reproduced Arabic excerpt was replaced with a neutral line; the site now links to and embeds the owner's own Telegram posts only, with author and link shown",
       "note": "the post itself is embedded from Telegram, not hosted"
     },
     {
@@ -1323,11 +1323,11 @@
       "licence": "author permission (no written record on file)",
       "licence_url": "",
       "licence_verified": "not documented",
-      "use": "embeds + reproduces",
+      "use": "embeds",
       "attribution_required": "Author name and a link to the original post",
       "attribution_shown": "By Zahraa Jamal, Telegram link under the title",
-      "status": "permission unverified",
-      "action": "the Arabic summary line on this item is a 236-character verbatim excerpt of her post; record her written permission or replace it with a link only",
+      "status": "clean",
+      "action": "resolved 2026-12-23: the reproduced Arabic excerpt was replaced with a neutral line; the site now links to and embeds the owner's own Telegram posts only, with author and link shown",
       "note": "the post itself is embedded from Telegram, not hosted"
     },
     {
@@ -1340,11 +1340,11 @@
       "licence": "author permission (no written record on file)",
       "licence_url": "",
       "licence_verified": "not documented",
-      "use": "embeds + reproduces",
+      "use": "embeds",
       "attribution_required": "Author name and a link to the original post",
       "attribution_shown": "By Zahraa Jamal, Telegram link under the title",
-      "status": "permission unverified",
-      "action": "the Arabic summary line on this item is a 236-character verbatim excerpt of her post; record her written permission or replace it with a link only",
+      "status": "clean",
+      "action": "resolved 2026-12-23: the reproduced Arabic excerpt was replaced with a neutral line; the site now links to and embeds the owner's own Telegram posts only, with author and link shown",
       "note": "the post itself is embedded from Telegram, not hosted"
     },
     {
@@ -1357,11 +1357,11 @@
       "licence": "author permission (no written record on file)",
       "licence_url": "",
       "licence_verified": "not documented",
-      "use": "embeds + reproduces",
+      "use": "embeds",
       "attribution_required": "Author name and a link to the original post",
       "attribution_shown": "By Zahraa Jamal, Telegram link under the title",
-      "status": "permission unverified",
-      "action": "the Arabic summary line on this item is a 236-character verbatim excerpt of her post; record her written permission or replace it with a link only",
+      "status": "clean",
+      "action": "resolved 2026-12-23: the reproduced Arabic excerpt was replaced with a neutral line; the site now links to and embeds the owner's own Telegram posts only, with author and link shown",
       "note": "the post itself is embedded from Telegram, not hosted"
     },
     {
@@ -1374,11 +1374,11 @@
       "licence": "author permission (no written record on file)",
       "licence_url": "",
       "licence_verified": "not documented",
-      "use": "embeds + reproduces",
+      "use": "embeds",
       "attribution_required": "Author name and a link to the original post",
       "attribution_shown": "By Zahraa Jamal, Telegram link under the title",
-      "status": "permission unverified",
-      "action": "the Arabic summary line on this item is a 236-character verbatim excerpt of her post; record her written permission or replace it with a link only",
+      "status": "clean",
+      "action": "resolved 2026-12-23: the reproduced Arabic excerpt was replaced with a neutral line; the site now links to and embeds the owner's own Telegram posts only, with author and link shown",
       "note": "the post itself is embedded from Telegram, not hosted"
     },
     {
@@ -1391,11 +1391,11 @@
       "licence": "author permission (no written record on file)",
       "licence_url": "",
       "licence_verified": "not documented",
-      "use": "embeds + reproduces",
+      "use": "embeds",
       "attribution_required": "Author name and a link to the original post",
       "attribution_shown": "By Zahraa Jamal, Telegram link under the title",
-      "status": "permission unverified",
-      "action": "the Arabic summary line on this item is a 236-character verbatim excerpt of her post; record her written permission or replace it with a link only",
+      "status": "clean",
+      "action": "resolved 2026-12-23: the reproduced Arabic excerpt was replaced with a neutral line; the site now links to and embeds the owner's own Telegram posts only, with author and link shown",
       "note": "the post itself is embedded from Telegram, not hosted"
     },
     {
@@ -1408,11 +1408,11 @@
       "licence": "author permission (no written record on file)",
       "licence_url": "",
       "licence_verified": "not documented",
-      "use": "embeds + reproduces",
+      "use": "embeds",
       "attribution_required": "Author name and a link to the original post",
       "attribution_shown": "By Zahraa Jamal, Telegram link under the title",
-      "status": "permission unverified",
-      "action": "the Arabic summary line on this item is a 236-character verbatim excerpt of her post; record her written permission or replace it with a link only",
+      "status": "clean",
+      "action": "resolved 2026-12-23: the reproduced Arabic excerpt was replaced with a neutral line; the site now links to and embeds the owner's own Telegram posts only, with author and link shown",
       "note": "the post itself is embedded from Telegram, not hosted"
     },
     {
@@ -1425,11 +1425,11 @@
       "licence": "author permission (no written record on file)",
       "licence_url": "",
       "licence_verified": "not documented",
-      "use": "embeds + reproduces",
+      "use": "embeds",
       "attribution_required": "Author name and a link to the original post",
       "attribution_shown": "By Zahraa Jamal, Telegram link under the title",
-      "status": "permission unverified",
-      "action": "the Arabic summary line on this item is a 236-character verbatim excerpt of her post; record her written permission or replace it with a link only",
+      "status": "clean",
+      "action": "resolved 2026-12-23: the reproduced Arabic excerpt was replaced with a neutral line; the site now links to and embeds the owner's own Telegram posts only, with author and link shown",
       "note": "the post itself is embedded from Telegram, not hosted"
     },
     {

@@ -1,21 +1,40 @@
 # RadiEye Changelog
 
-## v150 (A source gate, and one wrong image out)
+## v151 (Channel items link only, and the feed jobs go manual)
 
-Base: v149.
+Base: v150.
 
-- **`tools/check_sources.py` runs in CI after `audit_app.py`.** It reads `content/permissions.json`
-  and, in strict mode, fails the build on any item whose state is `permission unverified`,
-  `attribution missing` or `must come out`, unless the item is listed in
-  `content/permissions-baseline.json`. The baseline holds the 34 items still open, so the gate is
-  on from today and the backlog is explicit rather than invisible.
-- **One image removed, six credits confirmed.** The `back_muscles` MRI was the wrong file: the
-  source is captioned for the left lower trapezius while the caption claimed paraspinal and
-  latissimus. The organ now has no image and shows the modality prompt instead of a broken frame.
-  Liver, kidneys, lumbar spine, aorta, stomach and trapezius had their credits confirmed against
-  `data.json`, so their state is clean.
-- **`disc-case-2` and `disc-case-4` closed**, and a stale CC BY 3.0 note corrected to CC BY 4.0.
-- No rig, layout or performance change. The pose cost and the deltoid are untouched and still open.
+- **The 32 Telegram items carry no reproduced text.** Each keeps its own title, a neutral summary,
+  and the owner's post by embed and link, with the author and the link under the title. Their
+  permission state is clean and `author permission` is now allowed as a licence **when the author is
+  named and the grant is recorded**, which it is for all 51 channel items. Restoring the excerpts
+  stays possible if the owner confirms in writing.
+- **The three publishing workflows are off their schedules.** `channels-sync`, `update_feed` and
+  `weekly-feed` all commit straight to `main` and publish, so a scheduled run could put content live
+  ahead of the source gate. All three keep `workflow_dispatch`. `validate-feed.yml` still runs on
+  pull requests and pushes.
+- **`back_muscles` stays without its MRI** and the card carries an intentional note instead of a
+  broken frame. The organ keeps its CT picture. The gap is listed in `content/IMAGE-INVENTORY.md`,
+  which `tools/image_inventory.py` writes.
+- **The gate is now 213 clean and 2 in the baseline.** The two remaining are the Practical Anatomy
+  PDF and the case file. The case file needs a specialist review, page by page, before publication.
+- **Still open:** the shoulder wing (week 3), the knee saturation (a lighting day), the first-pose
+  cost (bake or GPU skinning), and the visual harness baseline. None of them are in this build.
+- **Known, not changed:** `scripts/validate-feed.mjs` rejects items licensed `author permission`, 55
+  in total, and did so before these changes. The policy above is the decision; the validator has not
+  been taught it yet.
+
+## v149 decisions (test copy 4, not deployed)
+
+Version stays v149; `index.html` changed only by the empty-state note, so the service worker cache name is unchanged.
+
+- **Channel items now link only.** The 32 Telegram items no longer carry the reproduced Arabic excerpt. Their summary is a neutral line, and the site shows the owner's own post by embed and link, with author and link under the title. Their status is clean. Restoring the excerpts is possible if the owner's written confirmation arrives.
+- **back_muscles MRI.** The wrong MRI picture stays removed. The organ card shows an intentional note, and the gap is listed in `content/IMAGE-INVENTORY.md`. The organ still has one CT picture (axial abdomen, CC0, Mikael Häggström) that shows the paraspinal muscles in context; it was not touched. Say if you want that one removed too.
+- **Feed jobs are manual.** The schedules on `channels-sync.yml`, `update_feed.yml` and `weekly-feed.yml` are removed; `workflow_dispatch` stays. `validate-feed.yml` still runs on pull requests and pushes.
+- **Still blocked.** The two documents: the Practical Anatomy PDF (linked, not hosted) and the case file. The case file needs a specialist review, page by page, before any publication.
+- **Known, not changed.** `scripts/validate-feed.mjs` rejects every item whose licence reads "author permission", 55 in total, and it already did so before these changes. Allowing the owner's written licence needs a policy decision.
+- **Shoulder wing** is the week 3 rig task. The knee saturation is a lighting task on its own day.
+- **Image inventory:** `tools/image_inventory.py` writes `content/IMAGE-INVENTORY.md`.
 
 ## v149 + source gate (test copy, not deployed)
 

@@ -1,11 +1,12 @@
-# RadiEye v150: Anatomy & Medical Imaging
+# RadiEye v151: Anatomy & Medical Imaging
 
 Educational anatomy and radiology website. Not for diagnosis.
 
-## What changed in v150
+## What changed in v151
 
-**v150 is content and CI only.** A source gate in the build, six image credits confirmed, one wrong
-image removed. No rig, layout or performance change.
+**v151 is content and CI.** The channel items link to the owner's posts instead of reproducing them,
+the publishing workflows are manual, and the source gate is at 213 clean and 2 open. No rig, layout
+or performance change.
 
 
 Skin weights now take a vertex's body region from the joint centres instead of from its nearest bone, so a

@@ -20,7 +20,7 @@
   document.documentElement.setAttribute("data-theme-choice", stored);
 })();
 </script>
-<title>RadiEye v150 — Anatomy &amp; Medical Imaging</title>
+<title>RadiEye v151 — Anatomy &amp; Medical Imaging</title>
 <meta name="description" content="Interactive anatomy and medical imaging reference: a 3D body, X-ray, CT, MRI and ultrasound views, and patient positioning. For teaching, not for diagnosis.">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
@@ -2180,7 +2180,7 @@ document.addEventListener("DOMContentLoaded", function () {
   document.querySelectorAll("[data-open]").forEach((b) => b.addEventListener("click", () => go(b.dataset.open)));
 
   /* ---------- v80: sharing, contact, and the visible error state ---------- */
-  const APP_VERSION = "v150";
+  const APP_VERSION = "v151";
   /* v107: share links follow the page they are made on, so a preview build shares preview links
      and the live site shares live links. Falls back to the published URL if the origin is odd. */
   const SITE_URL = (function () {
@@ -5348,6 +5348,7 @@ document.addEventListener("DOMContentLoaded", function () {
      reading like a missing file. */
   const EMPTY_MOD_NOTE = {
     "knee_leg|CT": "CT is not the examination that shows the knee. The knee is examined by X-ray and by MRI, and both are in this app.",
+    "back_muscles|MRI": "No verified MRI of the deep back muscles has been added yet. The text above describes what they look like.",
     "esophagus|CT": "CT is not the examination that shows the oesophagus. It is examined by barium swallow, which is in this app.",
   };
   function imgCards(list, container, emptyNote) {

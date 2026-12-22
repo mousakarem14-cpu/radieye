@@ -4,11 +4,7 @@ name: Weekly feed (pending articles only)
 # April to late October the run lands at 08:00 local time. Everything else about
 # the job is unchanged by that.
 on:
-  # v151: the scheduled run is off until the source gate is clean. This job commits to main
-  # and publishes, so an automatic run can put unvetted content live ahead of check_sources.py.
-  # Restore the two lines below once content/permissions-baseline.json is empty.
-  # schedule:
-  #    - cron: "0 5 * * 1"
+  # Scheduled runs removed 2026-12-23: feed jobs are manual until the source gate is clean.
   workflow_dispatch:
 
 # These job-level permissions are all the job needs: push one branch, open one
