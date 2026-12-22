@@ -27,6 +27,11 @@ jobs:
       - name: Run static audit & parity checks
         run: python3 tools/audit_app.py
 
+      # Source gate: blocks any NEW item whose permission is unverified or whose attribution is missing.
+      # The 43 items already blocking when the gate was added are in content/permissions-baseline.json.
+      - name: Source gate (new unlicensed or unattributed items fail)
+        run: python3 tools/check_sources.py . --strict --baseline content/permissions-baseline.json
+
       # v109: the body ships as six layer files per gender plus the fitted spine (v86 onwards).
       # The old step still pointed at the pre-v86 single files, models/anatomy-male.glb and
       # models/anatomy-female.glb, which no longer exist, so this step failed on every push.

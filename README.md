@@ -1,8 +1,12 @@
-# RadiEye v149: Anatomy & Medical Imaging
+# RadiEye v150: Anatomy & Medical Imaging
 
 Educational anatomy and radiology website. Not for diagnosis.
 
-## What changed in v149
+## What changed in v150
+
+**v150 is content and CI only.** A source gate in the build, six image credits confirmed, one wrong
+image removed. No rig, layout or performance change.
+
 
 Skin weights now take a vertex's body region from the joint centres instead of from its nearest bone, so a
 buttock vertex no longer follows the raised arm: 806 and 791 arm-dominant gluteal vertices became 0, and the

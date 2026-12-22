@@ -1,5 +1,38 @@
 # RadiEye Changelog
 
+## v150 (A source gate, and one wrong image out)
+
+Base: v149.
+
+- **`tools/check_sources.py` runs in CI after `audit_app.py`.** It reads `content/permissions.json`
+  and, in strict mode, fails the build on any item whose state is `permission unverified`,
+  `attribution missing` or `must come out`, unless the item is listed in
+  `content/permissions-baseline.json`. The baseline holds the 34 items still open, so the gate is
+  on from today and the backlog is explicit rather than invisible.
+- **One image removed, six credits confirmed.** The `back_muscles` MRI was the wrong file: the
+  source is captioned for the left lower trapezius while the caption claimed paraspinal and
+  latissimus. The organ now has no image and shows the modality prompt instead of a broken frame.
+  Liver, kidneys, lumbar spine, aorta, stomach and trapezius had their credits confirmed against
+  `data.json`, so their state is clean.
+- **`disc-case-2` and `disc-case-4` closed**, and a stale CC BY 3.0 note corrected to CC BY 4.0.
+- No rig, layout or performance change. The pose cost and the deltoid are untouched and still open.
+
+## v149 + source gate (test copy, not deployed)
+
+No change to the app: index.html, the service worker cache name and the models are unchanged.
+
+- **Source gate.** `tools/check_sources.py` reads `content/permissions.json` and fails CI on any entry whose status is `permission unverified`, `attribution missing` or `must come out`. The 43 entries already blocking when the gate was added are listed in `content/permissions-baseline.json`, so only new ones fail. Clearing an entry means removing its id from the baseline; the gate names ids that are now clean.
+- **CI.** New step after `audit_app.py`: `python3 tools/check_sources.py . --strict --baseline content/permissions-baseline.json`.
+- **Tested here.** Report mode, strict with baseline (pass), strict without baseline (fail, 43), a new blocking entry in a copy (fail), a cleared entry (pass with the cleanup note), and `tools/audit_app.py` (exit 0).
+- **Not tested here.** The browser suites (`e2e_smoke`, `e2e_transitions`) and the GLB check need Chromium and the network, neither of which was available when this copy was made.
+- **Image credits checked against the code.** The credit line for each image is rendered from `data.json` (author, licence name and deed link), so six of the nine image entries are now clean: liver, kidneys, lumbar_spine, aorta, stomach and trapezius. The author names are the ones in `data.json` and were not re-checked on Commons.
+- **back_muscles image removed.** That record pointed at the lower trapezius MRI file, whose caption and title describe paraspinal and latissimus muscles. The record and its permission entry are gone, so the organ shows no picture until a correct one is chosen.
+- **Two items cleared earlier.** disc-case-2 and disc-case-4: the case panel renders the author, the article and a CC BY 4.0 link, so the old 'CC BY 3.0' note was stale.
+- **Service worker cache** left at `radieye-v149`. `tools/audit_app.py` requires the CACHE name to carry the same number as the title and README, so the cache name can only change together with a version bump, which is the maintainer's call. The worker's network-first handling of `index.html` means the new data is still fetched when online.
+- **Known tool risk.** `tools/make_attribution.py` overwrites ATTRIBUTION.md and drops the hand-written 3D model sections (BodyParts3D provenance, MakeHuman licence). Do not run it until it keeps those sections.
+- **Still open.** The 32 channel items and two documents, pending the owner's written confirmation. The gate is at 34 baseline ids.
+- **Open, not in this copy.** The shoulder wing rig, the pose speed (bake or GPU skinning), the visual harness baseline, and the case-file PDF review. All need a browser or a person.
+
 ## v149 (skin weights: a vertex's region comes from where it is)
 
 Base: v147 code, version strings moved to v149.
