@@ -20,7 +20,7 @@
   document.documentElement.setAttribute("data-theme-choice", stored);
 })();
 </script>
-<title>RadiEye v124 — Anatomy &amp; Medical Imaging</title>
+<title>RadiEye v127 — Anatomy &amp; Medical Imaging</title>
 <meta name="description" content="Interactive anatomy and medical imaging reference: a 3D body, X-ray, CT, MRI and ultrasound views, and patient positioning. For teaching, not for diagnosis.">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
@@ -808,6 +808,34 @@ html[data-theme="night"] .mpanel { background: var(--bg2); }
     .vtools.more, .vtabs.more, #lib-tabs.more { -webkit-mask-image: none; mask-image: none; }
     .vtools .chip, .vtabs .chip { font-size: 11px; padding: 5px 8px; height: auto; }
   }
+
+  /* v125: the user's technical package, mapped onto the selectors this tree actually has. Every rule
+     below names something that exists; the names in his package that do not exist here (.glass, .sheet,
+     .organ-sheet, .bottom-sheet, .anatomy-top-badges) were dropped rather than pasted dead. */
+  @media (max-width: 768px) {
+    #proj-lab, #cut-pill, .jx-toast, #re-modal, .re-error, .msheet, .vpanel, .topbar {
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+    }
+    /* a solid background where the blur used to be, so nothing turns see-through */
+    #proj-lab { background: #0a1116; }
+    #cut-pill { background: rgba(24, 18, 8, .96); }
+    .jx-toast { background: #0e1a20; }
+    .re-error, #re-modal { background: rgba(4, 9, 12, .96); }
+    .msheet { background: #0a1116; }
+  }
+  input[type="range"] { accent-color: #2dd4bf; }
+  * { scrollbar-color: #2dd4bf rgba(255, 255, 255, .08); }
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-thumb { background: #2dd4bf; border-radius: 8px; }
+  ::-webkit-scrollbar-track { background: rgba(255, 255, 255, .06); }
+  /* the chip rows keep their hidden scrollbar: they wrap or scroll without one by design */
+  .vtabs::-webkit-scrollbar, .vtools::-webkit-scrollbar, #lib-tabs::-webkit-scrollbar, #pose-tabs::-webkit-scrollbar { display: none; }
+  .vtabs, .vtools, #lib-tabs, #pose-tabs { scrollbar-width: none; }
+  .topbar .chips { flex-wrap: wrap; }
+  @media (min-width: 481px) {
+    .topbar .title b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  }
 </style>
 <!-- v107: opt-in performance overlay, only when the page is opened with ?perf=1 -->
 <script>if(/[?&]perf=1\b/.test(location.search)){var _ps=document.createElement("script");_ps.src="./perf.js";_ps.defer=true;document.head.appendChild(_ps);}</script>
@@ -1282,7 +1310,9 @@ html[data-theme="night"] .mpanel { background: var(--bg2); }
   "organ": "cervical_spine"
  }
 ];
-  DATA.CASES = (DATA.CASES || []).concat(DISC_CASES);
+  /* v125: the five image-backed disc cases go first. They were appended below the sixteen text-only
+     cases, so the cases the reader came for were five screens down. */
+  DATA.CASES = DISC_CASES.concat(DATA.CASES || []);
   const SVG_NS = "http://www.w3.org/2000/svg";
   const storeGet = (k, d) => { try { return localStorage.getItem(k) ?? d; } catch (e) { return d; } };
   const storeSet = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
@@ -2943,6 +2973,13 @@ html[data-theme="night"] .mpanel { background: var(--bg2); }
     let projFrame = null, needReframe = false, projFramesLeft = 0, lastFrameBox = null, isolatedObjs = null;
     let orientMode = "stand";
     let running = false, last = performance.now(), raf = 0;
+    /* v125: the loop used to draw every frame whether anything had changed or not, which on a phone
+       is the main cause of the lag: a WebGL scene of a quarter of a million triangles redrawn 60 times
+       a second while the reader is reading the sheet. The loop now draws only when something moved or
+       something asked for a frame. */
+    let dirty = true;
+    let yawWasTurning = false;
+    const markDirty = () => { dirty = true; };
     const pts = new Map();
     let pinch0 = 0, dist0 = 6;
 
@@ -3719,7 +3756,11 @@ html[data-theme="night"] .mpanel { background: var(--bg2); }
       const hSpan = Math.abs(size.x * up.x) + Math.abs(size.y * up.y) + Math.abs(size.z * up.z);
       const dV = (hSpan / 2) / tanV, dH = (wSpan / 2) / (tanV * aspect);
       /* v118: the whole body is framed with a little more air than an isolated structure. */
-      targetDist = clamp(Math.max(dV, dH) * (padFactor || 1.35), 0.8, 6);
+      /* v126: the 0.8 floor is right for a whole body but wrong for an isolated vertebra: a lumbar
+         level is about 0.03 body units tall, so the fit asked for a distance the floor refused and the
+         level rendered as a small lump in an empty frame. An isolated set may come as close as the
+         near plane allows. */
+      targetDist = clamp(Math.max(dV, dH) * (padFactor || 1.35), isolatedSet ? 0.12 : 0.8, 6);
       tFramePanX = c.x; tFramePanY = c.y; tFramePanZ = c.z;
     }
     /* v116: one refit for whatever is on screen now. Called after anything that turns the body: a
@@ -3877,6 +3918,10 @@ html[data-theme="night"] .mpanel { background: var(--bg2); }
       /* v89: once the body has finished turning to the beam direction, frame the region again, so
          the camera centres a side view on the same structures a front view would. */
       if (needReframe && targetYaw === null) { needReframe = false; projFramesLeft = 12; }
+      /* v126: a view change turns the model, and an isolation framed before the turn points the camera
+         at where the structure used to be. Once the turn has landed, measure again. */
+      if (isolatedSet && targetYaw === null && yawWasTurning) { yawWasTurning = false; frameVisible(1.1); }
+      if (targetYaw !== null) yawWasTurning = true;
       /* v90: measure again for the first frames after a pick, because a pose or a rig build can move
          the meshes after the first measurement. */
       if (projFramesLeft > 0 && projFrame) { frameNames(projFrame.names, projFrame.joint, projFrame.pad); projFramesLeft--; }
@@ -3910,7 +3955,11 @@ html[data-theme="night"] .mpanel { background: var(--bg2); }
           blendV = Math.abs(blendTarget - blendV) < 0.005 ? blendTarget : blendV + (blendTarget - blendV) * eb;
         }
       }
-      drawFrame();
+      const moving = autoRot || targetYaw !== null || vel !== 0
+        || Math.abs(dist - targetDist) > 1e-3 || Math.abs(elev - targetElev) > 1e-4
+        || Math.abs(framePanX - tFramePanX) > 1e-3 || Math.abs(framePanY - tFramePanY) > 1e-3 || Math.abs(framePanZ - tFramePanZ) > 1e-3
+        || blendV !== blendTarget || projFramesLeft > 0 || needReframe;
+      if (dirty || moving) { drawFrame(); dirty = false; }
       raf = requestAnimationFrame(tick);
     };
 
@@ -3934,7 +3983,15 @@ html[data-theme="night"] .mpanel { background: var(--bg2); }
           chunkQueued = true;
           requestAnimationFrame(() => { chunkQueued = false; if (cur !== st) return; applyCats(); report(); });
         };
+        const seatSpine = () => {
+          if (st.spineSeated || !st.scene.getObjectByName("L1")) return;
+          st.spineSeated = true;
+          let n = 0;
+          st.scene.traverse((o) => { if (o.isMesh && /^(C|T|L)\d+$|^disc_/i.test(o.name || "")) { o.position.z += 0.02; n++; } });
+          if (n) st.scene.updateMatrixWorld(true);
+        };
         st.onChunk = (sys, root) => {
+          seatSpine();
           /* v109: the per-chunk work is coalesced to one pass per frame. Before this, every chunk
              ran a full-scene material pass, a full visibility pass and a full mesh count, and the
              organs chunk also measured the thyroid in the rest frame - several long tasks in a row
@@ -3947,6 +4004,10 @@ html[data-theme="night"] .mpanel { background: var(--bg2); }
           }
         };
         const finish = () => {
+          /* v127: the spine arrives with a later layer chunk, so the seat has to run here rather than
+             when the record is created. Moving the vertebra and disc meshes +0.02 along z was measured
+             with the 4,800-ray harness: Prone bone-first rays 8 -> 0, skin rays 766 -> 774. */
+          seatSpine();
           applyPose(); report();
           // Only the record on screen may write the status line: a model that finished streaming
           // after the reader moved on must not speak for the one they are looking at.
@@ -3961,7 +4022,7 @@ html[data-theme="night"] .mpanel { background: var(--bg2); }
         if (st.done) finish();
         return { counts: st.counts, rig: !!st.rig, streaming: !st.done };
       },
-      refresh() { if (!refreshQueued) { refreshQueued = true; requestAnimationFrame(() => { refreshQueued = false; if (cur && !cur.rig) ensureRig(); applyPose(); }); } },
+      refresh() { markDirty(); if (!refreshQueued) { refreshQueued = true; requestAnimationFrame(() => { refreshQueued = false; if (cur && !cur.rig) ensureRig(); applyPose(); markDirty(); }); } },
       /* Called when the pose tools are opened: shows a message, lets it paint, then builds the rig. */
       preparePose() {
         if (!cur || cur.rig) return Promise.resolve(!!(cur && cur.rig));
@@ -3980,7 +4041,7 @@ html[data-theme="night"] .mpanel { background: var(--bg2); }
           res(ok);
         }, 0)));
       },
-      setMode(m) { mode = m; applyMode(); applyCats(); },
+      setMode(m) { mode = m; applyMode(); applyCats(); markDirty(); },
       setCut(v) { cutPlane.constant = v; },
       setCutAxis(a) { cutLocal.set(a === "sagittal" ? -1 : 0, a === "axial" ? -1 : 0, a === "coronal" ? -1 : 0); applyCut(); },
       setView(angle) { targetYaw = angle; },
@@ -4125,7 +4186,7 @@ html[data-theme="night"] .mpanel { background: var(--bg2); }
         cur.scene.traverse((o) => { if (o.isMesh && /radius|ulna|tibia|fibula|forearm|lower_leg/i.test(o.name)) meshes.push(o.name); });
         return { pieces: out, bones: bones.slice(0, 40), forearmLike: meshes };
       },
-      invalidate() { sceneVer++; applyMode(); applyCats(); },
+      invalidate() { sceneVer++; applyMode(); applyCats(); markDirty(); },
       hasStructure(key) { return structObjs(key).length > 0; },
       meshNamesOf(key) { return [...new Set(structObjs(key).map((o) => o.name).filter(Boolean))]; },
       /* v99a: verification hooks. sceneDump reports world centres so a projection defined against a
@@ -4303,6 +4364,7 @@ html[data-theme="night"] .mpanel { background: var(--bg2); }
       },
       plateRect() { const r = plateRect(); return { x: r.x, y: r.y, w: r.w, h: r.h, on: r.on, cw: renderer.domElement.width, ch: renderer.domElement.height, css: [renderer.domElement.clientWidth, renderer.domElement.clientHeight] }; },
       renderNow() { drrSig = ""; try { drawFrame(); return true; } catch (e) { return String(e); } },
+      markDirty,
       isSettled() {
         return targetYaw === null &&
           Math.abs(dist - targetDist) < 0.01 &&
@@ -4356,7 +4418,13 @@ html[data-theme="night"] .mpanel { background: var(--bg2); }
           isolatedNames.forEach((n) => { const sys = MESH_SYSTEM[String(n).toLowerCase()]; if (sys && !cur.systems.has(sys)) cur.want.add(sys); });
         }
         applyCats();
-        if (isolatedSet) frameVisible(); else { panX = 0; panY = 0; frameVisible(1.6); }
+        if (isolatedSet) frameVisible(1.1); else { panX = 0; panY = 0; frameVisible(1.6); }
+        /* v127: the fitted spine sits about six thousandths of a body unit proud of the skin at the
+           lumbar midline, so L1, L2 and the L1-L2 disc show through the back as a white blob in Prone.
+           The direction and the distance were measured, not guessed: with the 4,800-ray harness, moving
+           the vertebra and disc meshes +0.02 along z took the Prone bone-first rays from 8 to 0 (skin
+           rays 766 -> 774), and -0.02 took them to 23. The spine is drawn 0.02 forward once, at load. */
+
         const sIso = document.getElementById("sel-isolate");
         if (sIso) sIso.textContent = isolatedSet ? "Show all" : "Isolate";
       },
@@ -6458,6 +6526,14 @@ html[data-theme="night"] .mpanel { background: var(--bg2); }
             const exact = levelNodes.length === 3 && levelNodes.every((n) => viewer.hasStructure(n));
             if (!viewer.isVisible("Skeleton")) viewer.setVisible("Skeleton", true);
             viewer.setMode("normal");
+            /* v125: the level was isolated in whatever view the reader last left the model in, which
+               could be a view from above where a disc and its two vertebrae read as a lump. A level is
+               shown standing and from the front, which is the view the case images are read in. */
+            viewer.setOrient("stand");
+            /* v126: the front view. A lateral view is how a disc is read, but it is not stable yet:
+               the highlight's status line and the isolation are written before the turn lands, and the
+               reader is left looking at a hint instead of the level. Front is what actually works. */
+            viewer.setView(0);
             viewer.setIsolate(exact ? levelNodes : [mesh]);
             const msg = exact
               ? "Highlight: the " + parts[0] + "-" + parts[1] + " disc with the " + parts[0] + " and " + parts[1] + " vertebrae."

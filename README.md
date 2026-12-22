@@ -1,6 +1,18 @@
-# RadiEye v124: Anatomy & Medical Imaging
+# RadiEye v127: Anatomy & Medical Imaging
 
 Educational anatomy and radiology website. Not for diagnosis.
+
+## What changed in v127
+
+The lumbar vertebra no longer shows through the skin in Prone: the fitted spine is drawn 0.02 forward, measured with the ray harness (bone-first rays 8 to 0). Details in `CHANGELOG.md`.
+
+## What changed in v126
+
+A case's level highlight now fills the plate instead of rendering as a small lump in an empty frame. Details in `CHANGELOG.md`.
+
+## What changed in v125
+
+The 3D loop draws only when something changes, the heavy blur is off on phones, sliders and scrollbars are unified on the teal, and the header badges wrap. Details in `CHANGELOG.md`.
 
 ## What changed in v124
 

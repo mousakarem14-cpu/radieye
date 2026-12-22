@@ -1,5 +1,58 @@
 # RadiEye Changelog
 
+## v127 (The lumbar spine stops showing through the back)
+
+Base: v126. No new features.
+
+- **The white blob on the back in Prone is gone.** A raycast at the blob showed L1, L2 and the L1-L2 disc
+  as the first hit at 5.7897 against the skin at 5.7955: the fitted spine sat about six thousandths of a
+  body unit proud of the skin surface at the lumbar midline. The direction and the distance were measured
+  with the 4,800-ray harness rather than guessed: moving the vertebra and disc meshes +0.02 along z took
+  the Prone bone-first rays from 8 to 0 (skin-first rays 766 -> 774), while -0.02 took them to 23.
+- The seat runs when the spine's layer chunk arrives, not when the model record is created: the first
+  two attempts applied it before the spine had streamed in and changed nothing, which the harness caught
+  (8 rays before and after, twice).
+- The level highlight keeps the front view. A lateral view reads better for a disc, but it is not stable
+  yet: the highlight's isolation and its status line are written before the turn lands, and the reader is
+  left looking at the ready hint instead of the level. Recorded here rather than shipped.
+- Cache name is `radieye-v127`.
+
+## v126 (A highlighted level fills the plate)
+
+Base: v125. No new features.
+
+- **The isolation frame no longer floors the camera at 0.8 body units.** That floor is right for a whole
+  body and wrong for an isolated vertebra: a lumbar level is about 0.03 units tall, so the fit asked for
+  a much nearer camera than the floor allowed and the level rendered as a small lump in an empty frame.
+  An isolated set may now come as close as 0.12, and its frame uses a tighter pad (1.1 rather than 1.35).
+  Measured on the L4-L5 case highlight at 380x844: the two vertebrae and the disc went from about a third
+  of the plate width to 600 of 667 px wide and 470 of 566 px tall, centred.
+- **A view turn reframes an isolated set once it lands.** A view change rotates the model, so a frame
+  measured before the turn points at where the structure used to be; the case highlight showed the level
+  sliding to the edge of the plate. The loop now measures again when the turn settles.
+- The level highlight sets a standing front view rather than inheriting whatever view the reader left.
+  A lateral view reads better anatomically but is not honest yet: the frame is measured before the turn
+  lands, and until that is solved the front view is what actually fills the plate.
+- Cache name is `radieye-v126`.
+
+## v125 (The loop draws only when something changed)
+
+Base: v124. No new features.
+
+- **The render loop is on demand.** It redrew the whole scene every frame whether or not anything had
+  changed. It now draws only when something moved (rotation, easing, zoom, pan, blend, a pending frame)
+  or when a mutator asked for a frame. Measured with the draw counter: 0 draws in 2.5 s while idle, 2
+  during 1.2 s of rotation, 3 on a layer toggle, 0 while the organ sheet is open over the model. Frames
+  still update: the same screenshots differ by 1,673 pixels after a rotation and 11,326 after a layer
+  toggle, so nothing is left stale.
+- **No backdrop blur on a phone.** Six places used it, all of them over or near the WebGL canvas. Below
+  768 px the blur is off and each surface has a solid background instead.
+- **Sliders and scrollbars on one colour** (#2dd4bf). The chip rows keep their hidden scrollbars.
+- **The header badges wrap and long titles ellipsise** above 480 px.
+- The user's package named five selectors that do not exist in this tree (.glass, .sheet,
+  .organ-sheet, .bottom-sheet, .anatomy-top-badges); those rules were dropped rather than pasted dead.
+- Cache name is `radieye-v125`.
+
 ## v124 (Eleven region-level studies, and two empty cards that teach)
 
 Base: v123. No new features.
