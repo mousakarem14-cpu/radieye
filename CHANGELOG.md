@@ -1,5 +1,29 @@
 # RadiEye Changelog
 
+## v115 (Documentation only: the axilla work is parked, with its numbers)
+
+Base: v114. No code change.
+
+- **Parked: the shoulder/axilla "wing".** With the arm abducted the skin between the armpit and the
+  elbow stretches into a sheet. Two attempts were built, measured and reverted; neither is in this
+  tree. (1) Two extra segments in the body-skin weight field, clavicle-medial to shoulder and
+  axilla-chest to the mid upper-arm, weighted by the same function as every other segment. At 40
+  degrees abduction the sheet is unchanged from v114. (2) The same, plus one level of triangle
+  subdivision over the shoulder and hip regions before weighting (skin mesh 10,566 vertices, 4,480
+  triangles subdivided in that band, midpoints shared so the surface stays welded). At 40 degrees the
+  result differs from v114 by 2.7% of sampled pixels (2,884 of 106,908, every second pixel, threshold
+  sum > 18) with a difference bounding box over the whole figure, which is shading from the new vertex
+  normals, not shape: the sheet outline is the same.
+- **Why it is parked rather than tuned further.** The wing is not a weight resolution problem and not a
+  missing-bone problem: it is the rest pose not containing the surface the arm needs when it lifts.
+  The next step is a corrective shape driven by the abduction angle (a sculpted shoulder/axilla target
+  blended in by joint angle, and the same for hip flexion). That is a new mechanism in the rig, not a
+  tuning change, and it is hand-modelling against a reference. Estimate: 3 to 5 days, with a real
+  chance it lands approximate.
+- The defect itself is unchanged from v113 and stays recorded there: rest gate zero in all three
+  views, and the 90 degree pixel table for the muscle-through-skin count is in the v113 entry.
+- Cache name is `radieye-v115`.
+
 ## v114 (The organ sheet covers what it is opened over)
 
 Base: v113.
