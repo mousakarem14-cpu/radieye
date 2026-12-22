@@ -1,5 +1,217 @@
 # RadiEye Changelog
 
+## v114 (The organ sheet covers what it is opened over)
+
+Base: v113.
+
+- **The organ sheet is opaque when it opens over the 3D screen.** Every layer is an absolutely
+  positioned sibling, so paint order followed the document: the layer marked "under" comes after the
+  organ layer in the markup and was painted on top of it, which is why the model, the "Drag to rotate"
+  hint, the mode row and the practice chips showed through the sheet and collided with its text.
+  z-index now follows the stack (deep 0, under 1, active 2) instead of the document order. Verified with
+  the sheet open over the 3D screen from Practice and over the map: the panel is solid in both, and the
+  screen underneath is dimmed behind the scrim rather than showing through.
+- Cache name is `radieye-v114`.
+
+## v113 (The view row wraps instead of being cut)
+
+Base: v112. No new features.
+
+- **The view row no longer cuts its last chip.** At 380 px the row (Auto-rotate, Zoom in, Zoom out,
+  Front, Side, Back, the seven orientation chips, Quality, Reset view) scrolled sideways and "Side" was
+  half visible at the right edge, which reads as a broken control rather than a scrollable row. Below
+  560 px both control rows now wrap onto as many lines as they need, and the fade that signalled the
+  scroll is removed because nothing is hidden any more. Measured at 380x844, with the sheet closed:
+  Explore .vtools scrollWidth 1364 -> 380 with clientWidth 380, height 141 px over four lines; Imaging
+  .vtabs 380/380; Practice .vtabs 604 -> 380, height 75 px. Chips whose box sits outside the viewport:
+  none in any of the three modes (before: "Side" in Explore, "Spotter" and "Hide tools" in Practice).
+- **Penetration measurement: attempted twice, not shipped.** A nearest-skin-vertex projection and then a
+  nearest-skin-triangle signed distance both reported about 80% of sampled muscle vertices outside the
+  skin at rest, which cannot be true because the rest pose renders clean. A parity raycast (odd number
+  of skin crossings = inside) failed its own rest gate as well: 7,298 of 10,743 sampled vertices read
+  outside at rest, with the eye at zero crossings - the skin mesh does not enclose the head, so a ray
+  through it never meets the surface and parity has nothing to count. No penetration numbers are quoted
+  anywhere because none of the three metrics passed the gate, and the muscle and vessel penetration fix
+  is not started.
+- Cache name is `radieye-v113`.
+
+## v112 (The pose rig built in chunks, with progress)
+
+Base: v111. No new features. The defect: the first opening of the Poses panel built the whole pose rig
+in one synchronous task, 11.5 s at 2 CPU on this machine.
+
+- **The rig is now built in two stages.** The stage that needs the scene in its rest space (per-mesh
+  bounds, the node list with its captured matrices, the digit pivots) still runs synchronously; everything
+  that only needs captured matrices and geometry - the segment-distance table, the weight pairs, the
+  nearest-skin transfer for muscles, vessels and nerves, the hand and foot muscle weights - now runs
+  afterwards, outside rest space, in blocks of 3,072 vertices with a yield between blocks.
+- **Measured, same page, same viewport, 2 CPU, the same script wrapping viewer.preparePose():**
+  longest single long task 11,498 ms -> 206 ms. Total build 11,498 ms -> 14,537 ms: 26% longer in wall
+  time, because every yield waits for a frame and in this software-rendered harness a frame of the whole
+  body costs about 1.2 s (12 frames were drawn during the build). On a phone whose frames cost 20-35 ms
+  that overhead is under two seconds, so the build should read as a progress bar rather than a freeze.
+  This harness cannot prove that last sentence; it is arithmetic from his own 29-60 fps figures.
+- **Progress is painted in two places.** The in-plate status line shows "Preparing the pose tools… N%" with
+  the existing progress bar, and the Poses panel carries a line of its own. Captured during a build:
+  0, 1, 8, 15, 16, 19, 20, 21, 23, 24, 25, 26% ...
+- **The rig is cached on the model record**, so it is paid once per model and a second opening of the
+  panel returns immediately.
+- **Nothing changed in the result.** The digit test is identical to v111: import
+  {"finger test":{"pose":{"rF2a":45,"rF2b":60,"rF3a":45,"rF3b":60}}}, right hand isolated, turntable off -
+  index distal phalanx 0.026 -> 0.037, middle phalanx 0.038 -> 0.047, untouched little finger unchanged,
+  reset exact at (0,0,0), console clean. A raised-arm pose (rsFlex 80, rElbow 90) audited on v111 and v112
+  gives identical numbers to four decimals for hand, forearm and skin, and the two screenshots differ in
+  0.02% of PNG bytes. No chunk boundary changes a result.
+- **Still blocking, and named:** one synchronous stage remains, about 3.7 s of the build, and it is the
+  rest-space pass (per-mesh bounds over every mesh plus the digit world points). That is the next thing to
+  chunk.
+- Cache name is `radieye-v112`.
+
+## v111 (The pose rig: profiled, made cheaper, still blocking - chunking not done)
+
+Base: v110. No new features.
+
+- **The first opening of the Poses panel blocks the main thread for about 11 s at 2 CPU**, and that is a
+  section entry that freezes, which fits what the owner described. Measured with the CDP CPU profiler around
+  `viewer.preparePose()`: 12,514 ms before this build. The profile named the cost precisely -
+  `nearestSkinVertex` 24%, the per-vertex loop that fills the segment-distance table 20%, garbage collection
+  22%, `segD` 5%. So it is the body-skin weighting in buildRig, not the model parse and not the viewer.
+- **Two hot spots made cheaper, same result.** `Math.hypot` in the per-vertex segment distance became
+  `Math.sqrt` of the sum of squares; `Math.pow(s + e, 6)` in the weight loop became a multiplication chain;
+  and `nearestSkinVertex` no longer returns a fresh object per call (that object was the largest single
+  source of garbage), it leaves the distance in a module variable. Measured the same way: 11,498 ms. That is
+  8% off a blocking task, which is not the fix.
+- **The rig is not built on a structure pick, and never was.** I reported the opposite after the sweep; it
+  was wrong. `preparePose()` still had to build the rig from scratch after a pick in both v108 and v110,
+  which proves the pick never paid for it. The 1.0-3.6 s stalls the sweep recorded on the viewer screen are
+  the sweep's own reveal step, which clicks the Poses tab to find hidden elements and therefore builds the
+  rig. The chip under test was not the cause.
+- **The digit rig is unchanged and still verified.** Same test as v109: import `{"finger test":{"pose":
+  {"rF2a":45,"rF2b":60,"rF3a":45,"rF3b":60}}}`, isolate the right hand, stop the turntable. Index distal
+  phalanx 0.026 -> 0.037, middle phalanx 0.038 -> 0.047, the untouched little finger identical, reset exact
+  at (0,0,0), console clean.
+- **Still to do, and not claimed:** buildRig needs to be split across frames so the panel paints progress
+  while it builds. That means capturing the rest-space positions first, restoring the scene transform, and
+  then running the weighting in chunks, which is a real refactor of the function that just proved it works.
+  It did not fit in this pass.
+- Cache name is `radieye-v111`.
+
+## v110 (The map-screen stall, and five defects from the phone)
+
+Base: v109. Driven from a phone recording on Android (Mali-G57, 380 px, dpr 2): map screen 12 fps, worst
+gap since load 10,366 ms, heap 10 MB, quality already low/low, viewer 29-60 fps. Heap at 10 MB and the
+quality tier having no effect both point away from memory and away from the 3D renderer.
+
+- **The map screen was animating 53 SVG organ paths continuously.** `.organ` carried
+  `animation: pulse 2.6s ease-in-out infinite` (a stroke-opacity keyframe, staggered per element), so every
+  frame repainted all 53 paths, with 50 label nodes and blurred panels over them. Measured on this machine
+  at 1 CPU with the same page and the same viewport, alternating the rule on and off four times:
+  pulse ON 16.0 and 50.5 frames per 4 s (median 33.3 fps), pulse OFF 99.8 and 232.3 (median 166.0 fps).
+  The resting state is now static; only the organ under the pointer or focus pulses, so at most one element
+  animates instead of 53.
+- **The boot-time layout thrash on the map is gone.** The label pass measured every organ's box with
+  getBBox() and appended a node to the document between measurements, which forces a fresh layout of the
+  whole SVG on each iteration - 50 forced layouts in a row. The boxes are now measured once in the sort pass
+  that already needed them, the labels are built into a fragment and appended once. I could NOT reproduce a
+  10 s stall here, so I cannot show a before/after for that number; what I can show is that the pattern
+  capable of producing it is gone.
+- **The attribution and the modality label moved off the anatomy.** Both sat at the top of the plate, over
+  the head. They are now a bottom row: modality badge bottom-left, "Model: BodyParts3D (DBCLS) CC BY 4.0 -
+  MakeHuman CC0 - credits" bottom-right, with the status pill and the X-ray badge moved up to clear it.
+  Measured: credit box 398-428 px inside a plate that runs 106-437 px.
+- **The X-ray warning no longer shows while the model loads.** applyMode() wrote the modality badge and the
+  X-ray note after `if (!cur) return`, so before the model existed nothing set them and the note showed on
+  Explore. It now runs first. Measured: display none 250 ms after the viewer opens, block only in X-ray.
+- **The performance overlay is invisible without ?perf=1.** perf.js now refuses to build itself unless the
+  flag is in the URL and removes any element left behind by an earlier visit. Measured: no #radieye-perf on a
+  plain load.
+- **Browser auto-translation is blocked.** translate="no" on <html> plus the notranslate metas. The Arabic he
+  saw was Chrome's translation, not ours (Skin rendered as مظهر), which is also why the Poses panel looked
+  crowded: translated English labels became long Arabic strings.
+- **The Poses panel at 380 px.** Chips may now wrap their own text, the panel and its rows are capped at the
+  panel width, and the rows follow the page direction. Measured at 380 px: no button's own text is clipped
+  and the panel's scrollWidth equals its clientWidth (380). Our own Arabic is a name-beside-English toggle,
+  not an RTL switch, so there is no RTL page to check; that is stated rather than implied.
+- Cache name is `radieye-v110`.
+
+## v109 (Stability pass: digits verified, loading, modalities, categories, licences, sweep keys)
+
+Base: v108. No new features. Every change below was driven in headless Chrome at 390x844 over http.
+
+- **The finger and toe rig was tested, and it bends.** The rig defines 39 digit keys and the interface still
+  exposes none of them, so the test went through the existing Poses > Import control: a JSON pose set
+  `{"finger test":{"pose":{"rF2a":45,"rF2b":60,"rF3a":45,"rF3b":60}}}`, injected into the real file input,
+  then applied from its saved-pose chip. With the right hand isolated and auto-rotate stopped, the index
+  distal phalanx world box goes 0.026 to 0.037 high and the middle phalanx 0.038 to 0.047; the little finger,
+  which the JSON does not touch, is unchanged at 0.027/0.025. The hand's box height drops 0.295 to 0.273 and
+  its centre moves 11 mm in y and 11 mm in z. Reset returns every number to the zero-pose value exactly
+  (0,0,0). Screenshots: zero pose and bent pose of the same view.
+- **Real loading progress, and a named failure.** Each layer file reports its own download progress, and the
+  status line reads e.g. `Loading skeleton · 29%` -> `Loading organs · 43%` -> `Loading the fitted spine · 47%`
+  -> `Loading muscles · 100%` (a full captured sequence is in the release notes). A layer that fails is named
+  in the status line instead of the model silently missing a system.
+- **CT, MRI and ultrasound look different, not just differently coloured.** CT is flat-shaded, so the density
+  steps read as a slice stack, with a scan-line and vignette overlay. MRI keeps a smooth surface with bright
+  soft tissue against dark bone and a soft blue wash. Ultrasound is unlit cyan with the probe's fan and echo
+  speckle. The plate carries a badge naming the look and saying it is an overlay: "CT look - overlay, not an
+  acquisition". The v107 "Estimated X-ray - not a radiograph" badge now appears only in the X-ray look; it
+  used to stay on the plate in every modality. Fixed on the way: the skin inflate shader hook is skipped for
+  the unlit ultrasound material, which had failed to compile.
+- **Structures are grouped, not truncated.** The list is now Skeleton (76), Muscles (41), Organs (41),
+  Vessels (22), Nerves (2), Skin (1) - 183 in 6 collapsible groups, every one reachable. "123 more: keep
+  typing to narrow it" is gone. Search is unchanged and shows one flat list of the matches with a count.
+- **Licence and creator at the point of use.** The plate carries "Model: BodyParts3D (DBCLS) CC BY 4.0 -
+  MakeHuman CC0 - credits", with the word credits opening the credits page. The structure card states the
+  geometry source and licence under the structure it describes. Images already carried their creator and
+  licence in the caption at the point of use and were left as they are.
+- **The credits licence filter works.** Chips built from the data: Every licence, CC BY (60), owner's own work
+  (53), CC BY-SA (44), CC0 / public domain (28), CC BY-NC (27), not stated (27), other (4). Clicking CC BY
+  narrows 243 items to 60; adding the search word "wikimedia" narrows to 17; clearing both returns 243. The
+  search used to overwrite the filter; owner, type, licence and search now compose in one pass. The fragile
+  index-based assignment of each item's licence was replaced by the value being written when the item renders.
+- **Interaction sweep: key resolution fixed.** Elements are now identified by their position in the active
+  layer's DOM (written on the element as data-sw) instead of a key built from tag, class and text, which two
+  organ regions share. A region whose centre is covered is tapped at the first point inside its own geometry
+  that hits it, so overlapping SVG organs are tested instead of reported untestable, and a genuine script
+  click is recorded as one. On the map screen, elements 34-48 (Stomach, Rotator Cuff, Mandible, Thyroid,
+  Pancreas, Bladder and the rest) now all come back ok; they were among the 22 untestable before.
+- **CI: the model check points at the files that exist.** The "Verify 3D GLB model node names" step still ran
+  `models/anatomy-male.glb`, which has not existed since the body was split into layer files in v86, so the
+  step failed on every push. It now checks the six layers and the fitted spine for both genders. The
+  assertion is unchanged and passes: every organ name the viewer uses is in the model.
+- **Freeze work, with numbers only for what was measured.** Three long tasks on the main thread were removed:
+  the per-chunk handler no longer re-dresses the whole scene (only the meshes that arrived), the thyroid
+  measurement now runs after a painted frame instead of inside the organs chunk, the 48-vertebra spine fit
+  yields every 6 nodes instead of computing all normals in one loop, and the layer streamer yields between
+  layers. Measured on this machine with one CPU throttled, not on a phone. The reported phone freeze is NOT
+  claimed as fixed: the ?perf=1 numbers from the device are still the evidence that settles it.
+- Cache name is `radieye-v109`.
+
+## v108 (Joint sliders grouped, and the credits page filtered by type)
+
+Base: v107.
+
+- **Joint sliders grouped by region.** The pose panel's 104 sliders are now in collapsible sections: Upper limb (24), Lower limb (40), Spine and trunk (10), Other joints (30). Counted before and after the change: 104 sliders in, 104 out, so nothing was dropped. The first section is open and the rest collapsed, so the panel opens short.
+- **Credits filtered by type.** Chips built from the data: article source, channel content, code, document, image, model, other, site asset. Verified: choosing "model" narrows 243 items to 3. The licence filter was removed rather than shipped half-working.
+- **MakeHuman attribution** quoted from the project's LICENSE.md: assets CC0 1.0 (section C), output unclaimed (section D), source code AGPL and stated as covering the program only.
+- **"Explored" defined in the interface** on the map counter and on My progress, stating the rule the app actually honours: an organ counts once its page has been opened; answering a question does not count yet.
+- Cache name is `radieye-v108`.
+
+## v107 (Stability and the 3D screen, work in progress)
+
+Base: v106. Scope agreed with the owner: no new features; make what exists professional and stable.
+
+- **The 3D screen now has three modes: Explore, Imaging, Practice.** A mode bar above the tool row decides which controls are shown; every control still works and anything not named belongs to Explore, so nothing can be orphaned. The last mode is remembered (`radieye_vmode`).
+- **The X-ray estimate is stated inside the plate**, not only below it: a small persistent badge reads "Estimated X-ray · not a radiograph", positioned so it cannot cover the anatomy.
+- **The two counts explain themselves.** Under "Showing 50 of 50" a line states what an organ is and what a structure is, so 183 structures and 50 organs no longer look contradictory.
+- **Share links follow the page they are made on.** `SITE_URL` is derived from `location`, so a preview build shares preview links instead of the live path.
+- **Quality follows measured frame time.** The viewer keeps a rolling average of real frame time; when auto is on and the average stays above 42 ms for 45 frames, it steps the tier down once. It does not step back up automatically, to avoid oscillating.
+- **A hidden tab stops the 3D draw loop** and resumes only if the viewer is on screen.
+- **An opt-in performance overlay** behind `?perf=1` shows live fps, the worst gap in the last five seconds, the worst gap since load, heap, quality tier, core count, device memory, pixel ratio and the GPU string. It is not loaded at all without the flag.
+- Cache name is `radieye-v107`.
+
+Still open in this build: the grouped joint sliders, the defined "explored" wording, real loading progress, a stronger visual difference between the modalities, categories instead of "123 more", the BodyParts3D attribution correction, licence and creator at the point of use, credits filters by type and licence, and the remaining screens in the interaction sweep.
+
 ## v105 (The unaudited Arabic comes off the page)
 
 Base: v104. A content decision, not a feature: the Arabic summary lines written for the site are no longer rendered, while the author's own Arabic stays.

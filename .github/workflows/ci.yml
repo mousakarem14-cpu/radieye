@@ -27,10 +27,18 @@ jobs:
       - name: Run static audit & parity checks
         run: python3 tools/audit_app.py
 
+      # v109: the body ships as six layer files per gender plus the fitted spine (v86 onwards).
+      # The old step still pointed at the pre-v86 single files, models/anatomy-male.glb and
+      # models/anatomy-female.glb, which no longer exist, so this step failed on every push.
+      # The assertion itself is unchanged: every organ name the viewer uses must be in the model.
       - name: Verify 3D GLB model node names
         run: |
-          node tools/check_model.mjs models/anatomy-male.glb
-          node tools/check_model.mjs models/anatomy-female.glb
+          for g in male female; do
+            node tools/check_model.mjs \
+              models/v86/$g-skin.glb models/v86/$g-skeleton.glb models/v86/$g-organs.glb \
+              models/v86/$g-vessels.glb models/v86/$g-nerves.glb models/v86/$g-muscles.glb \
+              models/v86/spine.glb
+          done
 
       - name: Syntax-check test & codec scripts
         run: |

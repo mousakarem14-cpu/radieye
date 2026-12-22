@@ -31,7 +31,7 @@ const AUTHOR = "Zahraa Jamal";
 const AUTHOR_AR = "التقني زهراء جمال";
 const YT_CHANNEL = "https://youtube.com/@zahraajamal9678";
 const TG_CHANNEL = "https://t.me/anatomybyzhr";
-const LICENCE = "author permission";
+const LICENCE = "owner's own work";
 const QUEUE = process.env.QUEUE_PATH || "content/pending.json";
 const UA = "RadiEye-channel-sync/1.0 (+https://github.com/mousakarem14-cpu/radieye)";
 

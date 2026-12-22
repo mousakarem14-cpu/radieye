@@ -33,7 +33,7 @@
   // Free licences only, plus "original" for text written for RadiEye itself.
   // Share-alike (CC BY-SA), non-commercial and no-derivatives licences are
   // refused on purpose: they would bind the site's own content.
-  var ALLOWED_LICENCE = /^(cc by( \d\.\d)?|cc0|public domain|original|author permission)$/i;
+  var ALLOWED_LICENCE = /^(cc by( \d\.\d)?|cc0|public domain|original|owner's own work)$/i;
   var ORIGINAL = /^original$/i;
   var MAX_ITEMS = 200;
   var LANG_KEY = "radieye_articles_lang";
@@ -411,7 +411,7 @@
     /* v105: the Arabic line is shown only when the Arabic is the author's own words - her
        Telegram lessons and quoted posts, which carry licence "author permission". Arabic written
        for the site is kept in the data but is not rendered until it has been reviewed. */
-    var hersAr = it.licence === "author permission";
+    var hersAr = it.licence === "owner's own work";
     var note = hersAr && it.summary_en && it.summary_ar
       ? '<p class="art-sum-ar" dir="rtl" lang="ar">' + esc(it.summary_ar) + "</p>"
       : "";

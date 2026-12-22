@@ -16,7 +16,7 @@ const STATUSES = ["pending", "approved", "rejected"];
 /* v101: "author permission" is the author's own work used with her permission - the YouTube
    lectures and the Telegram lessons. It is not a Creative Commons licence and must not be
    labelled "original", which means text written for RadiEye itself. */
-const LICENCES = [/^cc by( \d(\.\d)?)?$/i, /^cc0( \d(\.\d)?)?$/i, /^public domain$/i, /^original$/i, /^author permission$/i];
+const LICENCES = [/^cc by( \d(\.\d)?)?$/i, /^cc0( \d(\.\d)?)?$/i, /^public domain$/i, /^original$/i, /^owner's own work$/i];
 const ORIGINAL = /^original$/i;
 const HTTPS = /^https:\/\//i;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;

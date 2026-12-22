@@ -14,6 +14,8 @@ Open Anatomy 3D, adapted from BodyParts3D (DBCLS), Human Reference Atlas (HuBMAP
 
 **Still unverified for this package:** which BodyParts3D release and which OBJ files the GLB model was built from. If any of those files carry the old CC BY-SA 2.1 JP header, that file's terms apply to it. The owner has to confirm the provenance of the model file; until then the licence of the model itself is documented, not proven.
 
+**MakeHuman (3D).** The bundled assets (base mesh and proxies, targets and modifiers, textures, clothes, poses and expressions) are released under **CC0 1.0 Universal** (LICENSE.md, section C). Section D states that the MakeHuman project "makes no claim whatsoever" over output such as exports to files, saved model files, renderings and screenshots, and regards them as the user's own data. The MakeHuman *source code* is **AGPL** (section B); that covers the program, not the output used here. Source: https://github.com/makehumancommunity/makehuman/blob/master/LICENSE.md
+
 **Spinal cord (3D, added in v87).** The spinal cord in the nerves layer is not part of the body model. It is the Human Reference Atlas reference organ "Spinal Cord, Male" / "Spinal Cord, Female" from NIH 3D, built from the Visible Human data of the U.S. National Library of Medicine.
 
 - Source: https://3d.nih.gov/entries/3DPX-021018 (male) and https://3d.nih.gov/entries/3DPX-020988 (female), Human Reference Atlas (HuBMAP).
