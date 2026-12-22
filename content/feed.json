@@ -5355,6 +5355,34 @@
     }
    ],
    "refs": []
+  },
+  {
+   "id": "tg-doc-1260",
+   "title": "Radiology 100% — a book she shared (PDF, 59.8 MB)",
+   "title_ar": "الأشعة 100% — كتاب منشور على قناتها (PDF، 59.8 ميجا)",
+   "date": "2026-07-06",
+   "summary_ar": "كتاب أشعة بحجم 59.8 ميجا نشرته على القناة كمرجع مبسط لكل المستويات. الكتاب منشور ومشارك من طرفها وليس من تأليفها، والموقع لا يستضيف الملف: الرابط يؤدي إلى البوست.",
+   "pid": 1260,
+   "summary_en": "A 59.8 MB radiology book she posted to the channel as a simplified reference for all levels. It is a book she shared, not one she wrote, and the site does not host the file: this links to her post.",
+   "status": "approved",
+   "kind": "document",
+   "topic": "Documents",
+   "topic_ar": "ملفات",
+   "reading_minutes": 1,
+   "licence": "author permission",
+   "source": "Telegram — RadiEye Anatomy",
+   "journal": "Telegram — RadiEye Anatomy",
+   "url": "https://t.me/anatomybyzhr/1260",
+   "source_url": "https://t.me/anatomybyzhr/1260",
+   "author": "Zahraa Jamal",
+   "author_ar": "التقني زهراء جمال",
+   "author_url": "https://t.me/anatomybyzhr",
+   "series": "",
+   "review": "pending",
+   "organs": [],
+   "cases": [],
+   "body": [{"postlink": 1260}],
+   "refs": []
   }
  ]
 }
