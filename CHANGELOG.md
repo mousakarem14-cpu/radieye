@@ -1,16 +1,20 @@
 # RadiEye Changelog
 
-## v135 (the sheet stops hiding, and the screen is never blank)
+## v136 (Status strip, dock readiness, menu duplication, update bar)
 
-Base: v134. Carries a UX patch supplied by the owner.
+Base: v135 (live).
 
-- The Layers sheet gets bottom padding of the tab bar height plus the safe-area inset, and scrolls, so its controls are no longer cut off behind the bottom bar.
-- The bottom tab bar is hidden while the intro is the active layer.
-- The "Each point opens one organ" hint loses its border and background, so it does not read as a button.
-- The systems legend and the Cases filter row carry a right-edge fade mask, and the Cases filters are a single scrollable row instead of four stacked rows.
-- The active tab is driven by the destination: the intro clears it, and a section page lights Progress or Learn according to where it actually is.
-- My Progress draws a bar per system beside the count.
-- The render path marks the frame dirty on webglcontextrestored, on resumeFromHidden and on start, and the X-Ray branch redraws on a dirty frame instead of only on a signature change.
+- **The status line has its own strip.** It was a floating pill across the model. It is now a bar at
+  the foot of the plate, and `resize()` sizes the canvas to end above it, so nothing is drawn behind
+  it. Measured: canvas height = plate height minus the strip.
+- **Layers and Poses are disabled until the model is ready** (`#vdock[data-ready="false"]` at 38%
+  opacity, real `disabled` and `aria-disabled`), and the pose path no longer writes "Pose tools are
+  not available for this model" before the model is up; it says "Preparing the model…" instead.
+- **The sections menu no longer repeats the bottom bar.** Cases, My progress and 3D anatomy were in
+  both; they are gone from the menu, which now holds tools only.
+- **An in-app update bar.** When the service worker has a new version waiting, a bar above the tab
+  bar says so and reloads into it. `sw.js` gained a SKIP_WAITING message handler. The cache strategy
+  is unchanged, so offline behaviour is unaffected.
 
 ## v134 (Black plate after the Layers sheet, blank first paint)
 

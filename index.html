@@ -20,7 +20,7 @@
   document.documentElement.setAttribute("data-theme-choice", stored);
 })();
 </script>
-<title>RadiEye v135 — Anatomy &amp; Medical Imaging</title>
+<title>RadiEye v136 — Anatomy &amp; Medical Imaging</title>
 <meta name="description" content="Interactive anatomy and medical imaging reference: a 3D body, X-ray, CT, MRI and ultrasound views, and patient positioning. For teaching, not for diagnosis.">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
@@ -279,7 +279,9 @@
   body.proj-plate #layer-chips { opacity: .45; }
   #proj-lock-note { margin: 6px 0 0; color: var(--mut); font-size: 12px; display: none; }
   body.proj-plate #proj-lock-note { display: block; }
-  #viewer-status { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); width: max-content; max-width: calc(100% - 24px); font-size: 12px; color: var(--txt); text-align: center; pointer-events: none; background: rgba(7, 12, 15, .78); border: 1px solid var(--line); border-radius: 99px; padding: 4px 12px; transition: opacity .5s; }
+  /* v136: the line used to float across the model. It now owns a reserved strip at the foot of the
+     plate, and the canvas is sized to end above it (see resize()). */
+  #viewer-status { position: absolute; left: 0; right: 0; bottom: 0; width: auto; max-width: none; font-size: 12px; color: var(--txt); text-align: center; pointer-events: none; background: #0b1519; border-top: 1px solid var(--line); border-radius: 0; padding: 6px 12px; transition: opacity .5s; z-index: 4; }
   #viewer-status.quiet { opacity: 0; }
   #viewer-host:has(#sel-bar:not(.hide)) #viewer-status { opacity: 0; }
   #viewer-status.err { color: var(--warn); }
@@ -303,7 +305,7 @@
   #plate-credit button { all: unset; cursor: pointer; color: var(--acc); text-decoration: underline; font: inherit; }
   #plate-credit.hide { display: none; }
   /* v110: the status pill and the X-ray badge sit above that bottom row */
-  #viewer-status { bottom: 38px; }
+  #viewer-status { bottom: 0; }
   #re-xray-note { bottom: 68px !important; }
 
   .olabel { font-size: 7px; font-weight: 700; fill: #f2fbfa; stroke: #05191b; stroke-width: 2.4px; paint-order: stroke; opacity: 0; transition: opacity .35s; pointer-events: none; }
@@ -875,6 +877,10 @@ html[data-theme="night"] .mpanel { background: var(--bg2); }
     background: none; border: 0; color: #6b8492; font: 500 10px/1 -apple-system, "Segoe UI", Roboto, sans-serif; letter-spacing: .02em; }
   #tabbar button svg { width: 19px; height: 19px; }
   #tabbar button[aria-current="page"] { color: #5eead4; }
+  /* v136: the update bar sits directly above the tab bar, opaque, so it reads as chrome and not as content */
+  #update-bar { position: fixed; left: 0; right: 0; bottom: calc(62px + env(safe-area-inset-bottom, 0px)); z-index: 70; display: flex; align-items: center; justify-content: center; gap: 12px; padding: 9px 12px; background: #0e1a21; border-top: 1px solid var(--line); box-shadow: 0 -8px 22px rgba(0, 0, 0, .45); font-size: 12.5px; color: var(--txt); }
+  #update-bar.hide { display: none; }
+  #update-bar button { background: var(--acc); color: #05191b; border: 0; border-radius: 999px; padding: 6px 14px; font-weight: 700; font-size: 12.5px; }
   body { padding-bottom: calc(62px + env(safe-area-inset-bottom, 0px)); }
   @media (max-width: 899px) {
     #viewer.active .vtools, #viewer.active .vtabs { display: none; }
@@ -891,8 +897,10 @@ html[data-theme="night"] .mpanel { background: var(--bg2); }
       color: #a9bfc8; background: none; border: 0; padding: 6px 0; border-radius: 11px; letter-spacing: .02em; }
     #vdock button[aria-pressed="true"] { color: #5eead4; background: rgba(94, 234, 212, .1); }
     #vdock svg { width: 17px; height: 17px; }
+  /* v136: a control that needs the model is visibly off until the model is there */
+  #vdock[data-ready="false"] [data-dock="layers"], #vdock[data-ready="false"] [data-dock="poses"] { opacity: .38; cursor: default; }
     /* the dock owns the bottom of the plate: the hint and the credit sit above it, not under it */
-    #viewer.active #viewer-status { bottom: 96px; }
+    #viewer.active #viewer-status { bottom: 0; }
     /* the plate stays clean: the credit now lives in the Layers sheet */
 
   }
@@ -930,6 +938,8 @@ html[data-theme="night"] .mpanel { background: var(--bg2); }
     color: #a9bfc8; background: none; border: 0; padding: 6px 0; border-radius: 11px; letter-spacing: .02em; }
   #vdock button[aria-pressed="true"] { color: #5eead4; background: rgba(94, 234, 212, .1); }
   #vdock svg { width: 17px; height: 17px; }
+  /* v136: a control that needs the model is visibly off until the model is there */
+  #vdock[data-ready="false"] [data-dock="layers"], #vdock[data-ready="false"] [data-dock="poses"] { opacity: .38; cursor: default; }
   #viewer.active #viewer-status { bottom: 86px; }
   /* v129: the screen that is not showing kept its layout, so the map's filter chips sat under the dock
      and were clipped by it on the 3D screen. Hidden without collapsing the box, so the canvas keeps
@@ -944,13 +954,32 @@ html[data-theme="night"] .mpanel { background: var(--bg2); }
        the sheet at 71% of the screen */
     #viewer.active .vpanel { flex: 0 0 71vh; min-height: 71vh; height: 71vh; max-height: 71vh; border-radius: 22px 22px 0 0; border-top: 1px solid rgba(94, 234, 212, .2);
       box-shadow: 0 -20px 50px rgba(0, 0, 0, .6); background: #0b161c; }
+    #viewer.active #sheet-close { position: sticky; top: 6px; float: right; z-index: 8; font-size: 11px; padding: 4px 10px; height: auto; }
     #viewer.active .vpanel::before { content: ""; display: block; width: 40px; height: 4px; border-radius: 3px;
       background: #31474f; margin: 9px auto 6px; }
     /* v132 UX polish: keep Layers sheet controls clear of #tabbar */
     #viewer.active .vpanel {
       box-sizing: border-box !important;
-      padding-bottom: calc(82px + env(safe-area-inset-bottom, 0px)) !important;
+      padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px)) !important;
       overflow-y: auto !important;
+    }
+    /* v136: the sheet was 71vh as a flex item and there was no room for it, so its box started at
+       547 px on an 844 px screen and ended at 1146 - 302 px below the viewport, under the tab bar.
+       The column now ends above the bar and the sheet is capped to what is left between the plate
+       and the bar, so its bottom edge is on screen and its last row is reachable by scrolling the
+       panel itself. */
+    #viewer.active { padding-bottom: calc(62px + env(safe-area-inset-bottom, 0px)); }
+    #viewer.active .vpanel {
+      /* the sheet is pinned to the space above the tab bar instead of being a flex item that overflows */
+      position: absolute !important;
+      left: 12px; right: 12px;
+      bottom: calc(62px + env(safe-area-inset-bottom, 0px) + 8px);
+      flex: 0 0 auto !important;
+      height: auto !important;
+      min-height: 0 !important;
+      max-height: calc(100vh - 62px - env(safe-area-inset-bottom, 0px) - 240px) !important;
+      z-index: 6;
+      margin-bottom: 0;
     }
   }
   /* v132 UX polish: hide bottom tabbar on intro splash, soften hint-pill, fade masks, single-row case filters */
@@ -1046,7 +1075,9 @@ window.RADIEYE_A11Y = {
     scene_hidden: "hidden layers: {list}",
     scene_posed: "pose applied",
     model_fail: "The 3D model could not be loaded. A still image stands in for it.",
-    model_retry: "Try again"
+    model_retry: "Try again",
+    update_ready: "A new version of RadiEye is ready.",
+    update_go: "Update"
   },
   ar: {}
 };
@@ -1622,10 +1653,7 @@ document.addEventListener("DOMContentLoaded", function () {
     ["positioning", "Imaging positions", "How to position the patient for common projections"],
     ["physio", "Physiology", "Joint movement and normal ranges"],
     ["topics", "Topics", "Short explainers on imaging and safety"],
-    ["cases", "Cases", "Worked imaging cases with questions"],
     ["articles", "Articles", "Teaching articles, pending clinical review"],
-    ["progress", "My progress", "What you have explored and your quiz results"],
-    ["viewer", "3D anatomy", "Rotate, isolate and pose the body"],
     ["dicom", "DICOM Viewer (local)", "Open local .dcm files with WW/WL, HU & measure"],
     ["quickquiz", "Quick review (10 Qs)", "Random 10-question quiz from all 100 organ questions"],
     ["sources", "Sources & review", "Where content and images come from, and who has reviewed it"],
@@ -1990,7 +2018,7 @@ document.addEventListener("DOMContentLoaded", function () {
   document.querySelectorAll("[data-open]").forEach((b) => b.addEventListener("click", () => go(b.dataset.open)));
 
   /* ---------- v80: sharing, contact, and the visible error state ---------- */
-  const APP_VERSION = "v135";
+  const APP_VERSION = "v136";
   /* v107: share links follow the page they are made on, so a preview build shares preview links
      and the live site shares live links. Falls back to the published URL if the origin is odd. */
   const SITE_URL = (function () {
@@ -3542,9 +3570,16 @@ document.addEventListener("DOMContentLoaded", function () {
       document.body.classList.toggle("proj-plate", !!plateAspect);
     }
     const resize = () => {
-      const w = host.clientWidth, h = host.clientHeight;
+      const w = host.clientWidth;
+      const vs = document.getElementById("viewer-status");
+      /* v136: the status line has its own strip at the foot of the plate, so the model is sized to
+         end above it instead of being drawn behind it. */
+      const strip = vs && vs.offsetHeight ? vs.offsetHeight : 0;
+      const full = host.clientHeight;
+      const h = Math.max(80, full - strip);
       if (!w || !h) return;
       renderer.setSize(w, h, false);
+      renderer.domElement.style.height = h + "px";
       /* v134: setSize clears the drawing buffer. Nothing marked the frame dirty, so on the on-demand
          loop the plate stayed cleared after the sheet resized it: a black plate over a live, correctly
          sized, connected canvas, with no error and no status change. This is that one line. */
@@ -4502,7 +4537,12 @@ document.addEventListener("DOMContentLoaded", function () {
         paint(0);
         return new Promise((res) => requestAnimationFrame(() => setTimeout(async () => {
           const ok = await ensureRig(paint);
-          if (msg) { msg.classList.remove("loading"); msg.style.removeProperty("--p"); msg.textContent = ok ? "Drag to rotate · pinch or scroll to zoom" : "Pose tools are not available for this model."; }
+          if (msg) {
+            msg.classList.remove("loading"); msg.style.removeProperty("--p");
+            /* v136: only the model can say whether the pose tools work, so nothing is claimed before it is up */
+            msg.textContent = ok ? "Drag to rotate · pinch or scroll to zoom"
+              : (window.__modelReady ? "Pose tools are not available for this model." : "Preparing the model…");
+          }
           if (bar) { bar.hidden = true; bar.textContent = ""; }
           res(ok);
         }, 0)));
@@ -5047,6 +5087,16 @@ document.addEventListener("DOMContentLoaded", function () {
     if (host && !document.getElementById("vdock")) {
       const dock = document.createElement("div");
       dock.id = "vdock";
+      dock.dataset.ready = "false";
+      /* v136: the sheet is pinned above the tab bar and covers the dock, so it needs its own way out */
+      const sheetEl = document.querySelector("#viewer .vpanel");
+      if (sheetEl && !document.getElementById("sheet-close")) {
+        const cb = document.createElement("button");
+        cb.id = "sheet-close"; cb.type = "button"; cb.className = "chip"; cb.textContent = "Close";
+        cb.setAttribute("aria-label", "Close the sheet");
+        cb.addEventListener("click", () => { if (window.__closeDock) window.__closeDock(); });
+        sheetEl.insertBefore(cb, sheetEl.firstChild);
+      }
       dock.innerHTML = [["layers", "Layers"], ["poses", "Poses"], ["views", "Views"], ["xray", "X-Ray"]]
         .map(([k, label]) => `<button type="button" data-dock="${k}">${ico(k)}${label}</button>`).join("");
       host.appendChild(dock);
@@ -5107,6 +5157,25 @@ document.addEventListener("DOMContentLoaded", function () {
         const b = e.target.closest("[data-vseg]"); if (!b) return;
         seg.querySelectorAll("[data-vseg]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
         if (b.dataset.vseg === "map") go("map"); else go("viewer");
+      });
+    }
+    if (!document.getElementById("update-bar")) {
+      /* v136: a new build used to need a hard refresh. The bar appears when the service worker has a
+         new version waiting and reloads into it; it is not a network-first index.html, which would
+         fight the offline cache that already works. */
+      const ub = document.createElement("div");
+      ub.id = "update-bar";
+      ub.className = "hide";
+      ub.setAttribute("role", "status");
+      ub.innerHTML = '<span id="update-msg">A new version of RadiEye is ready.</span><button id="update-go" type="button">Update</button>';
+      document.body.appendChild(ub);
+      ub.querySelector("#update-go").addEventListener("click", () => {
+        ub.classList.add("hide");
+        const reg = navigator.serviceWorker && navigator.serviceWorker.getRegistration ? navigator.serviceWorker.getRegistration() : Promise.resolve(null);
+        let done = false;
+        navigator.serviceWorker.addEventListener("controllerchange", () => { if (!done) { done = true; location.reload(); } });
+        Promise.resolve(reg).then((r) => { if (r && r.waiting) r.waiting.postMessage({ type: "SKIP_WAITING" }); }).catch(() => {});
+        setTimeout(() => { if (!done) location.reload(); }, 1800);
       });
     }
     if (!document.getElementById("tabbar")) {
@@ -5344,6 +5413,18 @@ document.addEventListener("DOMContentLoaded", function () {
   /* v131: a total load failure used to leave an empty black plate with a message on it and no way
      forward. The panel below stands in only when nothing at all was drawn; the partial-failure path
      in finishModelStatus is untouched. No percentage and no spinner were added. */
+  /* v136: Layers and Poses are disabled, and say so, until the model is ready. The pose message is
+     not written before then either, so a control cannot claim a state about a model that is not up. */
+  function setDockReady(on) {
+    window.__modelReady = !!on;
+    const dock = document.getElementById("vdock");
+    if (!dock) return;
+    dock.dataset.ready = on ? "true" : "false";
+    ["layers", "poses"].forEach((k) => {
+      const b = dock.querySelector('[data-dock="' + k + '"]');
+      if (b) { b.disabled = !on; b.setAttribute("aria-disabled", String(!on)); }
+    });
+  }
   function showModelFail(on) {
     const box = document.getElementById("model-fail");
     if (!box) return;
@@ -5376,6 +5457,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   })();
   async function loadViewerModel() {
+    setDockReady(false);
     showModelFail(false);
     vStatus.textContent = "Loading model…"; vStatus.className = ""; vStatus.classList.remove("quiet");
     try {
@@ -5393,6 +5475,7 @@ document.addEventListener("DOMContentLoaded", function () {
       });
       buildLayerChips(info.counts);
       if (!info.counts || !Object.keys(info.counts).length) { showModelFail(true); return; }
+      setDockReady(true);
       if (info.streaming) { vStatus.classList.add("loading"); vStatus.textContent = "Loading the inner layers · " + Math.round(((LOAD.done + LOAD.pct) / Math.max(1, LOAD.total)) * 100) + "%"; }
       else finishModelStatus(!!info.rig);
     } catch (err) {
@@ -7569,7 +7652,28 @@ document.addEventListener("DOMContentLoaded", function () {
 </script>
 <script>
 if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
-  navigator.serviceWorker.register("./sw.js").catch(() => {});
+  const showUpdate = () => {
+    const b = document.getElementById("update-bar");
+    if (!b) return;
+    if (window.a11y) {
+      const m = document.getElementById("update-msg"); if (m) m.textContent = window.a11y("update_ready");
+      const g = document.getElementById("update-go"); if (g) g.textContent = window.a11y("update_go");
+    }
+    b.classList.remove("hide");
+  };
+  window.__showUpdateBar = showUpdate;
+  navigator.serviceWorker.register("./sw.js").then((reg) => {
+    reg.addEventListener("updatefound", () => {
+      const w = reg.installing;
+      if (!w) return;
+      w.addEventListener("statechange", () => {
+        if (w.state === "installed" && navigator.serviceWorker.controller) showUpdate();
+      });
+    });
+    /* a tab left open all day still notices: check when it comes back into focus */
+    addEventListener("focus", () => { try { reg.update(); } catch (e) {} });
+    if (reg.waiting && navigator.serviceWorker.controller) showUpdate();
+  }).catch(() => {});
 }
 </script>
 

@@ -1,5 +1,5 @@
 // RadiEye service worker. Bump CACHE whenever index.html, vendor files or models change.
-const CACHE = "radieye-v135";
+const CACHE = "radieye-v136";
 const IMG_CACHE = "radieye-img-v1";   // pictures from Wikimedia Commons that the user has already opened
 const IMG_MAX = 60;
 const CORE = [
@@ -120,4 +120,9 @@ self.addEventListener("fetch", (e) => {
   }
   // Models and vendor files: cache first, fill the cache on the first visit.
   e.respondWith(caches.match(req).then((hit) => hit || fetch(req).then((res) => remember(req, res))));
+});
+
+// v136: the in-app update bar asks the waiting worker to take over, then reloads.
+self.addEventListener("message", (e) => {
+  if (e.data && e.data.type === "SKIP_WAITING") self.skipWaiting();
 });
