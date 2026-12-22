@@ -3,8 +3,11 @@ name: Channels sync
 # v101: pull new items from the two public channels into content/feed.json.
 # Nothing secret: both sources are public pages.
 on:
-  schedule:
-    - cron: "0 6 * * *"      # daily, 06:00 UTC
+  # v151: the scheduled run is off until the source gate is clean. This job commits to main
+  # and publishes, so an automatic run can put unvetted content live ahead of check_sources.py.
+  # Restore the two lines below once content/permissions-baseline.json is empty.
+  # schedule:
+  #    - cron: "0 6 * * *"      # daily, 06:00 UTC
   workflow_dispatch:          # and by hand, from the Actions tab
 
 permissions:

@@ -1,7 +1,10 @@
 name: Update RadiEye Draft Feed
 on:
-  schedule:
-    - cron: '0 6 * * 1' # Mondays 06:00 UTC
+  # v151: the scheduled run is off until the source gate is clean. This job commits to main
+  # and publishes, so an automatic run can put unvetted content live ahead of check_sources.py.
+  # Restore the two lines below once content/permissions-baseline.json is empty.
+  # schedule:
+  #    - cron: '0 6 * * 1' # Mondays 06:00 UTC
   workflow_dispatch:
 permissions:
   contents: write
