@@ -86,7 +86,9 @@ const seen = new Set();
   }
   if (str(a.licence_url) && !isHttps(a.licence_url)) bad(`${at}: licence_url must be https`);
   if (status === "approved") {
-    if (str(a.summary_ar).length < 20) bad(`${at}: an approved article needs a 2-3 sentence Arabic summary in summary_ar`);
+    /* v105: summary_ar is optional. An item without Arabic publishes with its English summary;
+       Arabic written for the site is held back from rendering, not required. */
+    if (str(a.summary_ar) && str(a.summary_ar).length < 20) bad(`${at}: summary_ar, when present, must be a whole sentence`);
     if (!str(a.journal) && !isOriginal) bad(`${at}: an approved article needs a journal or publisher`);
     if (isOriginal && !(Array.isArray(a.body) && a.body.some((b) => b && (str(b.p) || str(b.h) || (Array.isArray(b.list) && b.list.length))))) {
       bad(`${at}: an original article needs a body of text blocks`);

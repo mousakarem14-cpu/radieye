@@ -1,5 +1,15 @@
 # RadiEye Changelog
 
+## v105 (The unaudited Arabic comes off the page)
+
+Base: v104. A content decision, not a feature: the Arabic summary lines written for the site are no longer rendered, while the author's own Arabic stays.
+
+- **The site's own Arabic is not rendered.** 27 items carried an Arabic summary written for RadiEye (the 21 original articles and the 6 equipment articles). Those lines are no longer shown on the card or in the reader. The text is still in `content/feed.json`, untouched, so it can come back after review.
+- **Her Arabic stays.** 40 items carry Arabic that is hers - the Telegram lessons and the quoted posts. Those keep their Arabic excerpt, with the credit line above it, because that is her original text and stripping it would gut the lessons.
+- **`summary_ar` is now optional, not required.** The renderer used to drop any item without it, so removing the text would have emptied the section; now only the title is required and an item without Arabic publishes with its English summary. `scripts/validate-feed.mjs` was relaxed to match.
+- **The Arabic label switch is gone from the Articles section.** With no site Arabic left to show, the switch would have led to Arabic labels over English content, which is worse than not offering it. The Arabic layer remains a separate open item, and the app-wide `arabicUI` flag is still off.
+- Cache name is `radieye-v105`.
+
 ## v104 (The equipment section finished, and the final file)
 
 Base: v103. The three remaining equipment articles, so the section is complete as it was specified. Everything from v101, v102 and v103 is in this tree.

@@ -200,8 +200,10 @@
     var original = ORIGINAL.test(licence);
     var url = text(raw.url);
     var title = text(raw.title);
+    /* v105: summary_ar is optional. Only the title is required, so an item without Arabic is
+       published with its English summary instead of being dropped from the section. */
     var summary = text(raw.summary_ar);
-    if (!title || summary.length < 20) return null;
+    if (!title) return null;
     var body = cleanBlocks(raw.body);
     if (original) {
       if (!body.length) return null;            // an original article must have text
@@ -276,7 +278,7 @@
   }
   var EXTRA_LABELS = {
     en: { creditBy: "By", watch: "Watch the lecture", telegramPost: "The original post on Telegram", openOnTelegram: "Open on Telegram" },
-    ar: { creditBy: "\u0628\u0642\u0644\u0645", watch: "\u0634\u0627\u0647\u062f \u0627\u0644\u0645\u062d\u0627\u0636\u0631\u0629", telegramPost: "\u0627\u0644\u0645\u0646\u0634\u0648\u0631 \u0627\u0644\u0623\u0635\u0644\u064a \u0639\u0644\u0649 \u062a\u064a\u0644\u064a\u062c\u0631\u0627\u0645", openOnTelegram: "\u0627\u0641\u062a\u062d \u0639\u0644\u0649 \u062a\u064a\u0644\u064a\u062c\u0631\u0627\u0645" }
+    ar: { }
   };
   var LABELS_MERGED = false;
   function mergeLabels() {
@@ -406,7 +408,11 @@
     if (it.topic) meta.push(esc(it.topic));
     if (it.reading_minutes) meta.push(it.reading_minutes + " " + esc(L.minutes));
     var sum = it.summary_en || it.summary_ar;
-    var note = it.summary_en && it.summary_ar
+    /* v105: the Arabic line is shown only when the Arabic is the author's own words - her
+       Telegram lessons and quoted posts, which carry licence "author permission". Arabic written
+       for the site is kept in the data but is not rendered until it has been reviewed. */
+    var hersAr = it.licence === "author permission";
+    var note = hersAr && it.summary_en && it.summary_ar
       ? '<p class="art-sum-ar" dir="rtl" lang="ar">' + esc(it.summary_ar) + "</p>"
       : "";
     var openable = it.is_original || (it.body && it.body.length);
@@ -425,8 +431,10 @@
   }
 
   function renderList(list, L, l) {
-    var out = ['<div class="art-head"><p class="art-intro">' + esc(L.intro) + "</p>" +
-      '<button class="chip" id="art-lang" type="button" aria-label="' + esc(L.toggleLabel) + '">' + esc(L.toggle) + "</button></div>"];
+    /* v105: the Arabic label switch is removed. With the site's own Arabic no longer rendered, it
+       would have led to a page of Arabic labels over English content, which is worse than not
+       offering it. The Arabic layer is a separate open item. */
+    var out = ['<div class="art-head"><p class="art-intro">' + esc(L.intro) + "</p></div>"];
     out.push(filterHtml(L, l));
     list.forEach(function (it, idx) { out.push(listCard(it, idx, L)); });
     return out.join("");

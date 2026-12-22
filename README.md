@@ -1,6 +1,10 @@
-# RadiEye v104: Anatomy & Medical Imaging
+# RadiEye v105: Anatomy & Medical Imaging
 
 Educational anatomy and radiology website. Not for diagnosis.
+
+## What changed in v105
+
+Arabic written for the site is no longer rendered on article cards or in the reader; the author's own Arabic, in the Telegram lessons, stays. `summary_ar` is now optional so nothing is dropped. Details in `CHANGELOG.md`.
 
 ## What changed in v104
 
