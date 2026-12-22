@@ -1,4 +1,13 @@
-# RadiEye v153: Anatomy & Medical Imaging
+# RadiEye v154: Anatomy & Medical Imaging
+
+Educational anatomy and radiology website. Not for diagnosis.
+
+## What changed in v154
+
+A pose pressed while the pose rig is still building is now queued and applied when the rig lands, and the
+canvas is marked dirty afterwards so the posed model is actually drawn. Before this, a press inside that
+window could leave the model looking unposed. Details in `CHANGELOG.md`.
+
 
 Educational anatomy and radiology website. Not for diagnosis.
 

@@ -1,5 +1,21 @@
 # RadiEye Changelog
 
+## v154 (a pose pressed while the rig is building now lands, and is painted)
+
+Base: v153.
+
+- **The pose is queued, not dropped.** Pressing a preset or moving a slider while the pose rig is still being
+  built stores the pose, says "Preparing the pose tools… your pose will apply when they are ready" in the
+  status line, and applies it when the rig lands.
+- **And it is painted.** The pose was written into the geometry but the canvas is only redrawn when the loop
+  is told it is dirty. With the baked weights the build finishes while the loop is idle, so a pose queued
+  during the build was applied to the mesh and never drawn: the model looked unposed while the bounding
+  boxes said otherwise. `markDirty()` now runs once the rig is ready.
+- Measured at 390x844: press "Arms up" at 200 ms with no rig (status reads "Preparing the pose tools… 15
+  percent"), settle, and the frame shows both arms raised with the muscle meshes following: skin_1 y extent
+  1.6 to 2.34, upper_arm_muscles_r 0.33-1.04 to 0.94-1.72. Rig build 1,486 ms.
+- Nothing else changed from v153.
+
 ## v153 (the first pose loads its weights instead of computing them)
 
 Base: v152.

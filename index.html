@@ -20,7 +20,7 @@
   document.documentElement.setAttribute("data-theme-choice", stored);
 })();
 </script>
-<title>RadiEye v153 — Anatomy &amp; Medical Imaging</title>
+<title>RadiEye v154 — Anatomy &amp; Medical Imaging</title>
 <meta name="description" content="Interactive anatomy and medical imaging reference: a 3D body, X-ray, CT, MRI and ultrasound views, and patient positioning. For teaching, not for diagnosis.">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
@@ -2180,7 +2180,7 @@ document.addEventListener("DOMContentLoaded", function () {
   document.querySelectorAll("[data-open]").forEach((b) => b.addEventListener("click", () => go(b.dataset.open)));
 
   /* ---------- v80: sharing, contact, and the visible error state ---------- */
-  const APP_VERSION = "v153";
+  const APP_VERSION = "v154";
   /* v107: share links follow the page they are made on, so a preview build shares preview links
      and the live site shares live links. Falls back to the published URL if the origin is odd. */
   const SITE_URL = (function () {
@@ -3000,6 +3000,7 @@ document.addEventListener("DOMContentLoaded", function () {
       await yieldUI();
     }
     window.__rigMs = (window.performance || Date).now() - __rigT0;
+    if (window.__poseQueued) { window.__poseQueued = false; }
     __L("build:end");
   }
   /* v148: instrumentation. Rig-build cost is measured on the device under throttling, not estimated. */
@@ -3736,6 +3737,10 @@ document.addEventListener("DOMContentLoaded", function () {
         return false;
       } finally { rigBusy = false; }
       applyPose();
+      /* v154: the pose is written into the geometry, but the canvas is only redrawn when the loop is told it
+         is dirty. With the baked weights the build finishes while the loop is idle, so a pose queued during
+         the build was applied to the mesh and never painted. */
+      if (typeof markDirty === "function") markDirty();
       return !!(cur && cur.rig);
     }
     function applyPose() {
@@ -6356,6 +6361,14 @@ document.addEventListener("DOMContentLoaded", function () {
     Object.keys(POSE).forEach((k) => (POSE[k] = 0));
     Object.assign(POSE, obj || {});
     syncSliders();
+    /* v154: a pose pressed while the rig is still building is queued, not dropped. The pose lives in POSE,
+       so it is applied by applyPose() the moment the rig lands; this only tells the reader what is
+       happening instead of leaving a chip that appears to do nothing. */
+    if (!window.__rigMs) {
+      const st = document.getElementById("viewer-status");
+      if (st) st.textContent = "Preparing the pose tools… your pose will apply when they are ready";
+      window.__poseQueued = true;
+    }
     viewer && viewer.refresh();
     /* v131: a pose is a meaningful state change, so the scene description follows it */
     if (viewer && viewer.announce) viewer.announce();
