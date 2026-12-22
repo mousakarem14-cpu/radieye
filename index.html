@@ -20,7 +20,7 @@
   document.documentElement.setAttribute("data-theme-choice", stored);
 })();
 </script>
-<title>RadiEye v147 — Anatomy &amp; Medical Imaging</title>
+<title>RadiEye v148 — Anatomy &amp; Medical Imaging</title>
 <meta name="description" content="Interactive anatomy and medical imaging reference: a 3D body, X-ray, CT, MRI and ultrasound views, and patient positioning. For teaching, not for diagnosis.">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
@@ -1065,7 +1065,7 @@ html[data-theme="night"] .mpanel { background: var(--bg2); }
 <script src="./v107-modes.js" defer></script>
 <script src="./v108-joints.js" defer></script>
 
-<style id="radieye-v147">
+<style id="radieye-v148">
 /* v147: the dock lives inside the plate with four primary items, the rest are a muted secondary row
    under it, and every panel is a strip in the viewer's own flow. Plate arithmetic at 380x844:
    832 px of layer - 104 topbar - 41 section bar - 34 secondary row - 76 tab-bar clearance = 577 CSS px
@@ -2180,7 +2180,7 @@ document.addEventListener("DOMContentLoaded", function () {
   document.querySelectorAll("[data-open]").forEach((b) => b.addEventListener("click", () => go(b.dataset.open)));
 
   /* ---------- v80: sharing, contact, and the visible error state ---------- */
-  const APP_VERSION = "v147";
+  const APP_VERSION = "v148";
   /* v107: share links follow the page they are made on, so a preview build shares preview links
      and the live site shares live links. Falls back to the published URL if the origin is odd. */
   const SITE_URL = (function () {

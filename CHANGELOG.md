@@ -1,5 +1,18 @@
 # RadiEye Changelog
 
+## v148 (The regression script enters the repo)
+
+Base: v147.
+
+- **No app changes.** The shell, the plate, the dock, the strips, the rig and the content are v147
+  exactly. The version string, the cache name and the title move to v148 so the service worker
+  picks the deploy up.
+- **`tools/e2e_phase1.mjs` is in the repo for the first time.** It checks three things in a real
+  browser: the map dock clears the tab bar at 1440x900, a collapsed sheet is hidden at 390x844,
+  and the three late scripts are network-first in `sw.js`. Run it with `node tools/e2e_phase1.mjs
+  <url>` after a deploy.
+- Still open and not in this build: the pose cost (9,406 ms at 1x) and the shoulder weights.
+
 ## v147 (dock inside the plate, panels as strips)
 
 Base: v146.

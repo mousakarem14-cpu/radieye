@@ -1,8 +1,14 @@
-# RadiEye v147: Anatomy & Medical Imaging
+# RadiEye v148: Anatomy & Medical Imaging
 
 Educational anatomy and radiology website. Not for diagnosis.
 
-## What changed in v147
+## What changed in v148
+
+**v148 has no app changes.** The shell, the plate, the dock, the strips, the rig and the content are
+v147 exactly; only the version strings, the cache name and the title move, so the service worker
+picks the deploy up. `tools/e2e_phase1.mjs` enters the repo in this version. Everything below is the
+v147 work it sits on.
+
 
 The four primary controls (Layers, Poses, Imaging, DICOM) are back inside the 3D plate, the remaining
 controls are a muted row under it, and every panel opens as a strip below the plate instead of a sheet over
