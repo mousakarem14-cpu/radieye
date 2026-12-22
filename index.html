@@ -20,7 +20,7 @@
   document.documentElement.setAttribute("data-theme-choice", stored);
 })();
 </script>
-<title>RadiEye v152 — Anatomy &amp; Medical Imaging</title>
+<title>RadiEye v153 — Anatomy &amp; Medical Imaging</title>
 <meta name="description" content="Interactive anatomy and medical imaging reference: a 3D body, X-ray, CT, MRI and ultrasound views, and patient positioning. For teaching, not for diagnosis.">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
@@ -2180,7 +2180,7 @@ document.addEventListener("DOMContentLoaded", function () {
   document.querySelectorAll("[data-open]").forEach((b) => b.addEventListener("click", () => go(b.dataset.open)));
 
   /* ---------- v80: sharing, contact, and the visible error state ---------- */
-  const APP_VERSION = "v152";
+  const APP_VERSION = "v153";
   /* v107: share links follow the page they are made on, so a preview build shares preview links
      and the live site shares live links. Falls back to the published URL if the origin is odd. */
   const SITE_URL = (function () {
@@ -2730,6 +2730,8 @@ document.addEventListener("DOMContentLoaded", function () {
       const { mn, boxes } = list[li];
       const groups = [...boxes.keys()], gb = groups.map((g) => boxes.get(g));
       const geo = mn.obj.geometry, pos = geo.attributes.position, nor = geo.attributes.normal, n = pos.count;
+      const BAKED = (window.__BAKED && window.__BAKED[mn.obj.name || ""] && window.__BAKED[mn.obj.name || ""].n === pos.count) ? window.__BAKED[mn.obj.name || ""] : null;
+      __L("mesh " + (mn.obj.name || "?") + " baked=" + !!BAKED);
       const rest = mn.pWorld.clone().multiply(mn.base), Q = rest.clone().invert();
       const pl = new Float32Array(n * 3), nl = nor ? new Float32Array(n * 3) : null;
       const pw = new Float32Array(n * 3), nw = nor ? new Float32Array(n * 3) : null;
@@ -2860,8 +2862,25 @@ document.addEventListener("DOMContentLoaded", function () {
       return "torso";
     };
   }
+  const __L = (t) => { (window.__log || (window.__log = [])).push([t, Math.round(performance.now())]); };
   async function buildBodySkin(nodes, c, onProgress) {
     const __rigT0 = (window.performance || Date).now();
+    __L("build:start");
+    if (!window.__BAKED) {
+      try {
+        const r = await fetch("./models/v86/weights-v148.json", { cache: "force-cache" });
+        __L("fetch " + r.status);
+        if (r.ok) {
+          const raw = await r.json();
+          const dec = {};
+          const unb64 = (b2) => { const s2 = atob(b2), u = new Uint8Array(s2.length); for (let i = 0; i < s2.length; i++) u[i] = s2.charCodeAt(i); return u; };
+          Object.keys(raw).forEach((k2) => { dec[k2] = { n: raw[k2].n, j: unb64(raw[k2].j), w: unb64(raw[k2].w) }; });
+          window.__BAKED = dec;
+          __L("decode " + Object.keys(dec).length);
+        }
+      } catch (e2) { window.__BAKED = null; __L("fetch-err " + (e2 && e2.message)); }
+    }
+    __L("after-fetch");
     const REGION_AT = makeRegionFn(c);
     window.__latBound = +(Math.abs(c.sh.l.x) * 0.86).toFixed(3);
     const V = (x, y, z) => new THREE.Vector3(x, y, z);
@@ -2900,12 +2919,14 @@ document.addEventListener("DOMContentLoaded", function () {
       const pl = new Float32Array(n * 3), nl = nor ? new Float32Array(n * 3) : null;
       const pw = new Float32Array(n * 3), nw = nor ? new Float32Array(n * 3) : null;
       const v = new THREE.Vector3(), nm = new THREE.Vector3();
+      const BAKED = (window.__BAKED && window.__BAKED[mn.obj.name || ""] && window.__BAKED[mn.obj.name || ""].n === pos.count) ? window.__BAKED[mn.obj.name || ""] : null;
+      __L("body-mesh " + (mn.obj.name || "?") + " baked=" + !!BAKED);
       const D = new Float32Array(n * ns);
       for (let i = 0; i < n; i++) {
         v.fromBufferAttribute(pos, i); pl[3 * i] = v.x; pl[3 * i + 1] = v.y; pl[3 * i + 2] = v.z;
         v.applyMatrix4(rest); pw[3 * i] = v.x; pw[3 * i + 1] = v.y; pw[3 * i + 2] = v.z;
         if (nor) { nm.fromBufferAttribute(nor, i); nl[3 * i] = nm.x; nl[3 * i + 1] = nm.y; nl[3 * i + 2] = nm.z; nm.applyMatrix3(r3).normalize(); nw[3 * i] = nm.x; nw[3 * i + 1] = nm.y; nw[3 * i + 2] = nm.z; }
-        for (let k = 0; k < ns; k++) D[i * ns + k] = segD(v, segs[k]);
+        if (!BAKED) for (let k = 0; k < ns; k++) D[i * ns + k] = segD(v, segs[k]);
         if ((i & 3071) === 3071) { if (onProgress) onProgress(((mi + i / n) / meshes.length)); await yieldUI(); }
       }
       if (/^gluteal_[lr]$/.test(mn.obj.name || "")) {
@@ -2928,7 +2949,8 @@ document.addEventListener("DOMContentLoaded", function () {
       }
 
       const idx = new Uint8Array(n * SKIN_K), wt = new Float32Array(n * SKIN_K), dom = new Uint8Array(n), e = 0.006, ord = new Array(ns), w = new Float32Array(ns);
-      for (let i = 0; i < n; i++) {
+      if (BAKED) { for (let q2 = 0; q2 < n * SKIN_K; q2++) { idx[q2] = BAKED.j[q2]; wt[q2] = BAKED.w[q2] / 255; } for (let q2 = 0; q2 < n; q2++) dom[q2] = idx[q2 * SKIN_K]; }
+      for (let i = 0; i < n && !BAKED; i++) {
         /* s^6 by multiplication; Math.pow in this loop was called once per vertex per segment. */
         let clamped = 0;
         for (let k = 0; k < ns; k++) { const q = Math.max(0, D[i * ns + k] - segs[k].r) + e; if (q <= e * 1.0001) clamped++; const q2 = q * q, q3 = q2 * q; w[k] = 1 / (q3 * q3); ord[k] = k; }
@@ -2942,7 +2964,7 @@ document.addEventListener("DOMContentLoaded", function () {
       geo.setAttribute("position", new THREE.BufferAttribute(pl, 3).setUsage(THREE.DynamicDrawUsage));
       if (nor) geo.setAttribute("normal", new THREE.BufferAttribute(nl, 3).setUsage(THREE.DynamicDrawUsage));
       mn.obj.frustumCulled = false;
-      if (mn.obj.userData.cat === "Skin") skinRef = { grid: buildSkinGrid(pw, n), pw, idx, wt, dom };
+      if (BAKED) { } else if (mn.obj.userData.cat === "Skin") skinRef = { buildSkinGrid: null, grid: buildSkinGrid(pw, n), pw, idx, wt, dom };
       else if (skinRef) {
         // Muscles, vessels and nerves take the weights of the nearest skin vertex in the same body region,
         // so they move with the skin over them and not with whatever skin happens to be closest (v148).
@@ -2973,26 +2995,12 @@ document.addEventListener("DOMContentLoaded", function () {
           if ((i & 3071) === 3071) { if (onProgress) onProgress(((mi + 0.9 + 0.1 * i / n) / meshes.length)); await yieldUI(); }
         }
       }
-      /* v148 diagnostic: how many vertices of this mesh carry any influence from an arm segment. */
-      if (mn.obj.userData.cat !== "Skin") {
-        const st2 = (window.__armStats || (window.__armStats = {}));
-        const nm2 = mn.obj.name || "?";
-        let withArm = 0, domArm = 0;
-        for (let i = 0; i < n; i++) {
-          let has = false, best = 0, bw = -1;
-          for (let j = 0; j < SKIN_K; j++) { const k = idx[i * SKIN_K + j]; if (wt[i * SKIN_K + j] > bw) { bw = wt[i * SKIN_K + j]; best = k; } if (REGION_OF(segs[k].grp) === "arm") has = true; }
-          if (has) withArm++;
-          if (REGION_OF(segs[best].grp) === "arm") domArm++;
-        }
-        const rc = { arm: 0, leg: 0, torso: 0, head: 0 };
-        for (let i = 0; i < n; i++) rc[REGION_AT(pw[3 * i], pw[3 * i + 1], pw[3 * i + 2])]++;
-        st2[nm2] = { verts: n, withArmInfluence: withArm, armDominant: domArm, regions: rc };
-      }
       mn.bskin = { segs: segs.map((s2) => ({ side: s2.side, grp: s2.grp })), idx, wt, pw, nw, Q, count: n };
       if (onProgress) onProgress((mi + 1) / meshes.length);
       await yieldUI();
     }
     window.__rigMs = (window.performance || Date).now() - __rigT0;
+    __L("build:end");
   }
   /* v148: instrumentation. Rig-build cost is measured on the device under throttling, not estimated. */
   window.__rigMs = null;
@@ -3701,6 +3709,8 @@ document.addEventListener("DOMContentLoaded", function () {
        progress, so the panel can paint while it works. The finished rig is cached on the record,
        so it is paid once per model. */
     async function ensureRig(onProgress) {
+      const __t0 = (window.performance || Date).now();
+      __L("ensureRig:entry rig=" + (cur && cur.rig ? 1 : 0) + " prereq=" + (rigPrereqs ? rigPrereqs() : "?"));
       if (!cur || cur.rig) return !!cur;
       if (rigBusy || !rigPrereqs()) return false;
       rigBusy = true;
@@ -3720,6 +3730,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
         if (cur !== rec) return false;
         rec.rig = parts.rig;
+        __L("rig:set after " + Math.round((window.performance || Date).now() - __t0) + "ms");
       } catch (e) {
         console.warn("RadiEye: the pose rig could not be built.", e);
         return false;

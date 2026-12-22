@@ -1,4 +1,13 @@
-# RadiEye v152: Anatomy & Medical Imaging
+# RadiEye v153: Anatomy & Medical Imaging
+
+Educational anatomy and radiology website. Not for diagnosis.
+
+## What changed in v153
+
+The first pose used to compute every vertex's skin weights on the device. Those weights are now baked at
+build time and loaded, which took the rig build from 9,326 ms to 1,622 ms on the test harness. If the baked
+file is missing the old path still runs. Details in `CHANGELOG.md`.
+
 
 Educational anatomy and radiology website. Not for diagnosis.
 

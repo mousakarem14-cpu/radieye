@@ -1,5 +1,25 @@
 # RadiEye Changelog
 
+## v153 (the first pose loads its weights instead of computing them)
+
+Base: v152.
+
+- **The pose rig no longer computes skin weights on the phone.** Every vertex's four bone influences were
+  recomputed at runtime: a distance to all 18 bone segments, a sort, and a skin transfer, for the skin, 41
+  muscle meshes, 22 vessels, 2 nerves and the organs. They are now baked at build time into
+  `models/v86/weights-v148.json` (62 meshes, joint indices and quantised weights) and read instead.
+- **Measured on the same harness, same page, one variable: the rig build went from 9,326 ms to 1,622 ms**
+  (1,408 ms on a second run). The remaining cost is the rest-space position and normal transform per vertex,
+  which still has to run because the rig needs those to deform anything.
+- **Fallback kept**: if the file is missing or fails to load, the old computation runs unchanged, which is
+  why the 9,326 ms control still exists in the same build.
+- The debug-only arm-influence pass that walked every vertex of every skinned mesh has been removed; it
+  existed to answer the gluteal question, which v149 answered.
+- Geometry unchanged: the 90-degree right arm, skin off, flank band 616 red pixels against v149's 658, and
+  the shoulder band with skin on 0 against 0.
+- Known limitation carried forward: the deltoid follows the arm at 11.9 percent, and the first pose still
+  costs about 1.6 seconds rather than nothing.
+
 ## v152 (Two labels that read as the same thing)
 
 Base: v151.
