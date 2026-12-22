@@ -1,5 +1,128 @@
 # RadiEye Changelog
 
+## v131 (Accessibility: skip link, main landmark, described canvas, live reduced motion)
+
+Base: v130. **Preview, not for live.**
+
+- **Skip link and a real main landmark.** The first focusable element is "Skip to main content"; it
+  jumps to `#stage`, which now carries `role="main"` and `tabindex="-1"` so focus actually lands
+  there. Styled from the app's own tokens (`--bg2`, `--txt`, `--acc`), shown only while focused.
+- **An sr-only utility class** (`.sr-only`), used by the new live region.
+- **The 3D canvas is described.** three.js creates the canvas inside `#viewer`, so `role="img"` and an
+  `aria-label` are set where it is created, and a `#scene-live` `aria-live="polite"` element carries
+  the same sentence. It updates on four meaningful changes only - organ picked or cleared, view
+  changed, pose applied, layer toggled - and never on rotate, pan or zoom.
+- **The 53 map organ points are a labelled group.** `#organs` is `role="group"` with an aria-label.
+  `#body` changed from `role="img"` to `role="group"` because `role="img"` prunes its children from
+  the accessibility tree, which would have hidden both the group and the 53 buttons inside it.
+- **Reduced motion is live.** The media query was read once at module init, so changing the OS setting
+  while the page was open did nothing until a reload. A `change` listener now updates the flag the
+  auto-rotate check reads. The render loop is untouched, and there is no static-frame path.
+- **A total model failure says so instead of leaving an empty plate.** When nothing at all was drawn
+  (or the load threw), the plate is replaced by a panel with the still `screenshots/full-body-with-thyroid.png`,
+  the failure message and a Try again button that re-runs the existing load path. The partial-failure
+  path in `finishModelStatus` is untouched, the percentage is untouched, and no spinner was added.
+- **One JSON-LD block in the head.** `@type` is `WebApplication`, not `EducationalApplication`: that
+  name is a supported `applicationCategory` value, not a schema.org type, and `MedicalApplication` is
+  not a supported value at all (Google's list has `HealthApplication`). `inLanguage` is `["en"]`
+  because the Arabic interface is switched off in this build. `isAccessibleForFree` is true and the
+  description says "for teaching and not for diagnosis", matching the rest of the app.
+- **axe-core, wcag2a + wcag2aa, three screens.** The live v127 build reports 2 rules: `label` (critical,
+  `#scan-r` had no label) and `nested-interactive` (serious, `#body` was `role="img"` with 53 focusable
+  children). This build reports 0 on the intro, map and 3D screens. Two real findings were fixed here:
+  the scan slider got an aria-label, and the inactive tab-bar labels went from #5f7681 (3.95:1) to
+  #6b8492 (4.8:1) on #0a1217. The `nested-interactive` finding is what the `#body` role change fixes.
+- **Keyboard measurement.** On the map screen it takes 57 Tab presses to reach the dock, 53 of them
+  the organ points. Not changed in this build: a roving tabindex is the fix and it is proposed, not
+  implemented.
+- **Strings follow the language toggle.** They live in one `RADIEYE_A11Y` table with an `en` side and
+  an `ar` side; `arabicUI` is off in this build, so the English side is what is spoken, and the `ar`
+  keys are where the Arabic layer fills in. No second i18n mechanism was added.
+
+## v130 (Isolation fit from a target, opaque organ bar)
+
+Base: v129. **Preview, not for live.**
+
+- **The isolated structure is sized from the target, not a constant.** The old fit multiplied a fixed
+  pad (1.35) by the structure's projected span, which left the heart at 199 px in a 354 px-wide plate.
+  The distance is now solved directly: `d = largestScreenSpan * plateHeight / (2 * tan(fov/2) * target)`,
+  with the target at 65% of the plate's shorter side, then measured and corrected once if the
+  projection disagrees by more than 3%. A hard minimum of half the box's depth plus three near planes
+  keeps the camera out of the structure and no corner behind the near plane.
+  Measured on a 380 x 844 phone, plate 354 x 599 px: projected bounding box **234 px** against a
+  **230 px** target (65% of 354), distance 1.219, minimum 0.530, centre offset 0.000 / 0.000.
+- **The organ action bar is opaque.** `#sel-bar` is `#0b1519` at z-index 9, so the dock's buttons no
+  longer show through the bar that names the picked structure.
+- **A resize re-fits and re-centres an isolated set.** The fit runs from `refitCurrent()`, so closing
+  the sheet (plate 354 x 302 during the sheet, 354 x 599 after it) re-solves the distance instead of
+  keeping the number the small plate produced.
+- **The whole body keeps a wider default frame** (`padFactor` 1.85), so the dock strip covers the
+  feet rather than the body filling the plate edge to edge.
+
+## v129 (Redesign preview: organ bar, map fade, 71% sheet, tablet panel)
+
+Base: v128. **Preview, not for live.** Steps 1, 2, 3, 5 and 6 built; step 4 partly built.
+
+- **The plate is clean.** The credit line and the "3D model · not an image" badge moved into the Layers
+  sheet as a credit row at the bottom. The badge wording follows the modality (X-ray, CT, MRI,
+  ultrasound), so hiding it from the plate loses no disclaimer.
+- **The old mode row is hidden on a phone** (`#viewer.active .chips .vmode`), so it cannot appear at the
+  same time as the new navigation. Every control it held is reachable from the dock tabs, the sections
+  menu, Cases or Progress.
+- **One-row organ bar.** Picking a structure from the Layers list now shows the name, its layer, and
+  Open sheet, in one row above the dock; before, the structure was isolated with nothing naming it.
+- **Map fade instead of a hide.** With a system filter on, the other systems stay on the map at 15%
+  opacity, and their labels at 15% too. Measured: 53 organ points, 47 at 0.15 with Cardiovascular on.
+- **Sheet at 71%** of a phone screen with a grab handle, and the joint controls laid out as cells, two
+  to a row, each with its own value and its slider. The slider range is unchanged at -180..180.
+- **Done** closes the sheet by pressing the open dock tab. **Reset pose** is relabelled **Reset to
+  standing**; the behaviour is unchanged.
+- **Tablet:** above 900 px the sheet becomes a permanent right-hand panel, measured 330 px wide.
+- **Review pass on the five defects.** The map labels are a policy now, not an opacity: with a
+  filter on only the selected system's labels draw (5 of 50 on Cardiovascular), and any label that
+  would overlap one already placed is dropped (23 of 50 draw with no filter). The legend is one row
+  above the dock instead of two rows under it. The screen that is not showing no longer keeps its
+  layout, so the map's chips stop peeking out under the dock on the 3D screen. The organ bar's own
+  controls are drawn in full-contrast text over their own background instead of the muted grey. The
+  renderer was sized once before the plate had its final height (354x302 for a 354x679 plate); it now
+  follows the plate with a ResizeObserver and reframes when the aspect changes, and an isolated
+  structure is framed at 2.6x rather than 1.3x, which is why the heart reads as a heart from outside
+  instead of filling the plate with its inner surface. On a tablet the dock and the Map/3D switch were
+  styled only inside the phone media query and rendered as bare browser buttons in the plate's
+  top-left corner; both are styled at every width now, the plate stays clean of the credit and the
+  modality badge at every width, and the old tab row keeps only the language toggle.
+- **Last defect pass.** The band of clipped rounded shapes above the section bar was the plate and the
+  map's own dock running underneath it: both now end above the bar, so nothing is cut. The organ bar is
+  shown only while a structure is selected, which is why an untouched 3D screen has no bar. An isolated
+  structure is centred by projecting its box into screen space and moving the aim by the difference,
+  repeated until it is within 4% of the plate centre, rather than by guessing at a bias. The tablet's
+  right panel scrolls to the end of its last block (scrollHeight 690 against 605, and the credit's last
+  line fully inside the panel once scrolled), and the whole body is framed with the dock's strip as
+  margin so the feet are not hidden behind it.
+- Cache name is `radieye-v129`.
+
+## v128 (Redesign preview: the four destinations and the 3D dock)
+
+Base: v127. **Preview, not for live.** Steps 1 and 2 of the approved redesign only.
+
+- **Four destinations instead of screen modes.** A 62 px bar at the bottom: Body, Cases, Learn, Progress.
+  Body is the 3D screen, Cases is the existing cases section, Learn opens the sections menu, Progress is
+  the progress section. Explore, Imaging and Practice are no longer screen modes; the mode row is still
+  in the tree for the moment because the sheet that replaces it (step 4) is not built yet.
+- **The 3D screen: Map/3D switch and one floating dock.** A segmented Map/3D control under the top bar,
+  and a dock at the bottom of the plate with Layers, Poses, Views and X-Ray. The dock opens the same
+  panel tabs that the old rows did, and the rows it replaces are hidden on a phone rather than removed,
+  so no control has been dropped. X-Ray sets the imaging mode and opens the imaging tab.
+- **The plate grew to 644 px** of the 844 px viewport (from 509) because the two control rows are gone.
+  The hint line and the model credit sit above the dock.
+- Every dock and switch action calls the viewer's markDirty, so the on-demand loop from v125 still
+  draws: verified by opening Poses from the dock and watching the rig build and the plate update.
+- **Not built yet, and the reason this is a preview:** the 46 px top bar with "Body" and "Male · 50 organs"
+  (step 2's bar), the organ-selected row (step 3), the 71% sheet with the ten joint cells (step 4), the
+  map's three filter chips and 0.15 fade (step 5), and the tablet panel (step 6). The old mode row and
+  the old top bar are still on screen until those land.
+- Cache name is `radieye-v128`.
+
 ## v127 (The lumbar spine stops showing through the back)
 
 Base: v126. No new features.

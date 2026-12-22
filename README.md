@@ -1,6 +1,22 @@
-# RadiEye v127: Anatomy & Medical Imaging
+# RadiEye v131: Anatomy & Medical Imaging
 
 Educational anatomy and radiology website. Not for diagnosis.
+
+## What changed in v131
+
+Accessibility: a skip link to a real main landmark, an sr-only utility, a described 3D canvas with a polite live region that updates only on meaningful state changes, a labelled group for the 53 map organ points, and a reduced-motion flag that now follows the OS setting while the page is open instead of being fixed at load. A total model-load failure now replaces the empty plate with a still, a message and a Try again button. One JSON-LD block describes the app as a free WebApplication in the EducationalApplication category. The organ fit and the opaque organ bar from v130 are unchanged. Not for live. Details in `CHANGELOG.md`.
+
+## What changed in v130
+
+Two fixes from the 20:37 review, on top of v129. An isolated structure is now sized from a measured target instead of a constant pad: its largest dimension is solved to span 65% of the plate's shorter side, with a hard minimum distance so nothing clips, and the resulting bounding box is measured in pixels. On a 354 x 599 px phone plate the heart measures 234 px against a 230 px target, centred to 0.000 in both axes. The organ action bar is opaque (`#0b1519`, z-index 9) instead of letting the dock show through. A resize now re-fits and re-centres an isolated set. Not for live. Details in `CHANGELOG.md`.
+
+## What changed in v129
+
+Preview of the approved redesign: steps 1, 2, 3, 5 and 6 of the six-step plan are built, step 4 is partly built. The four-destination navigation, the 3D screen with the Map/3D switch and the floating dock, the one-row organ bar, the map's 15% fade on the systems that are not selected, and the 330 px right panel above 900 px. The Poses sheet is 71% of a phone screen and its joint controls are cells in two columns, but the mini body and the per-joint search from step 4 are not built. The model credit and the "3D model · not an image" line now live in the Layers sheet, not on the plate. Not for live. Details in `CHANGELOG.md`.
+
+## What changed in v128
+
+Preview of the approved redesign, first two steps only: the four-destination navigation and the 3D screen's Map/3D switch and dock. Not for live until the remaining steps are built. Details in `CHANGELOG.md`.
 
 ## What changed in v127
 
