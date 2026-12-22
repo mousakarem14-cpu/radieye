@@ -154,17 +154,30 @@ try {
   for (let k = start; k < Math.min(list.length, start + limit); k++) {
     const item = list[k];
     // fresh load when the screen changed; otherwise keep the page so the sweep stays fast
+    /* v116: the screen name and the layer id are not the same string: the organ screen lives in the
+       map layer. Comparing them directly reloaded the page for every single element. */
+    const wantLayer = ({ organ: 'map', section: 'section', map: 'map', viewer: 'viewer' })[screenName] || screenName;
     const st0 = await ev(`window.__sweepState()`);
-    if (!st0 || st0.__err || st0.layer !== screenName || st0.sheets > 0) await boot();
+    if (!st0 || st0.__err || st0.layer !== wantLayer || st0.sheets > 0) await boot();
     const now = await ev(`window.__sweepList()`);
-    const cur = now && !now.__err ? now.find((e) => e.key === item.key) : null;
-    /* the key is the element's DOM position, so a fresh load gives the same key back */
+    /* v116: the key is the element's DOM position, so a navigation or a sheet opening can shift it.
+       When the key is missing, reload the screen and then fall back to the element's own tag and
+       label before calling it untestable: otherwise one aborted navigation reports the next forty
+       controls as missing, which is a harness fault, not a site result. */
     const label = `${item.tag} "${item.label}"`;
+    const byLabel = (l) => (l && !l.__err ? (l.find((e) => e.key === item.key) || l.find((e) => e.label === item.label && e.tag === item.tag)) : null);
+    let cur = byLabel(now);
+    if (!cur) {
+      await boot();
+      cur = byLabel(await ev(`window.__sweepList()`));
+      if (cur) say('re-found after reload ' + item.label + ' as ' + cur.key);
+    }
     if (!cur) {
       const revealed = await ev(`window.__sweepReveal(${JSON.stringify(item.key)})`);
       const after = revealed ? await ev(`window.__sweepList()`) : null;
-      const found = after && !after.__err ? after.find((e) => e.key === item.key) : null;
+      const found = byLabel(after);
       if (!found) { record({ screen: screenName, index: k, element: label, result: 'untestable', reason: 'not present after a fresh load, and not revealed by any panel tab' }); continue; }
+      cur = found;
       say('revealed ' + item.label + ' via ' + revealed);
     }
     const origin = new URL(url).origin;

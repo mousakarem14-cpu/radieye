@@ -1,6 +1,14 @@
-# RadiEye v114: Anatomy & Medical Imaging
+# RadiEye v116: Anatomy & Medical Imaging
 
 Educational anatomy and radiology website. Not for diagnosis.
+
+## What changed in v116
+
+The camera now refits after anything that turns the body: a position chip (Standing, Supine, Prone, lateral) and an isolation both measure the visible set again and put the camera on it. A prone isolated muscle used to sit as a 132x22 px sliver at the bottom edge of the plate; it now fills 344x288 px of a 667x566 plate. Details in `CHANGELOG.md`.
+
+## What changed in v115
+
+Documentation only: no code changed. The axilla/shoulder work is parked here so it is not lost, with the measurements behind it and an estimate. Details in `CHANGELOG.md` and `HANDOVER-2026-12-21.md`.
 
 ## What changed in v105
 

@@ -20,7 +20,7 @@
   document.documentElement.setAttribute("data-theme-choice", stored);
 })();
 </script>
-<title>RadiEye v114 — Anatomy &amp; Medical Imaging</title>
+<title>RadiEye v116 — Anatomy &amp; Medical Imaging</title>
 <meta name="description" content="Interactive anatomy and medical imaging reference: a 3D body, X-ray, CT, MRI and ultrasound views, and patient positioning. For teaching, not for diagnosis.">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
@@ -3669,14 +3669,45 @@ html[data-theme="night"] .mpanel { background: var(--bg2); }
     }
     function frameVisible() {
       if (!cur) return;
-      cur.scene.updateMatrixWorld(true);
+      /* v116: refresh from the top of the tree. The model sits under the pivot and orientation groups,
+         so a body that has been laid down has different world bounds, and updating only cur.scene
+         left those groups' matrices stale. */
+      let root = cur.scene; while (root.parent) root = root.parent;
+      root.updateMatrixWorld(true);
       const box = new THREE.Box3(); let any = false;
       cur.scene.traverse((o) => { if (o.isMesh && effectivelyVisible(o)) { box.expandByObject(o); any = true; } });
       if (!any || box.isEmpty()) return;
       const size = box.getSize(new THREE.Vector3()), c = box.getCenter(new THREE.Vector3());
-      const extent = Math.max(size.y, size.x * 1.1, size.z);
-      targetDist = clamp(extent * 2.6, 0.8, 6);
-      tFramePanX = c.x; tFramePanY = c.y;
+      /* v116: fit what the camera can actually see. The old rule took the largest of the three world
+         dimensions times 2.6, which over-zooms anything whose long axis runs into the screen: an
+         isolated hamstring filled 56% of the plate height and 11% of its width. The plate's own
+         aspect now decides which dimension binds, and the depth centre is set too, so the target is
+         the middle of the structure rather than a point on the old camera plane. */
+      const pr = plateRect();
+      const aspect = pr.on && pr.h ? (pr.w / pr.h) : (renderer.domElement.width / Math.max(1, renderer.domElement.height));
+      const tanV = Math.tan((camera.fov * Math.PI / 180) / 2);
+      const right = new THREE.Vector3(Math.cos(yaw), 0, -Math.sin(yaw));
+      const up = new THREE.Vector3(0, Math.cos(elev), -Math.sin(elev));
+      const wSpan = Math.abs(size.x * right.x) + Math.abs(size.y * right.y) + Math.abs(size.z * right.z);
+      const hSpan = Math.abs(size.x * up.x) + Math.abs(size.y * up.y) + Math.abs(size.z * up.z);
+      const dV = (hSpan / 2) / tanV, dH = (wSpan / 2) / (tanV * aspect);
+      targetDist = clamp(Math.max(dV, dH) * 1.35, 0.8, 6);
+      tFramePanX = c.x; tFramePanY = c.y; tFramePanZ = c.z;
+    }
+    /* v116: one refit for whatever is on screen now. Called after anything that turns the body: a
+       position change, an isolation, a layer change. Before this, the position chips moved the model
+       and left the camera pointing at where it used to be, which is why a prone body sat across the
+       bottom edge of the plate. */
+    function refitCurrent() {
+      if (!cur) return false;
+      let root = cur.scene; while (root.parent) root = root.parent;
+      root.updateMatrixWorld(true);
+      if (isolatedSet) { frameVisible(); return true; }
+      if (projFrame) return frameNames(projFrame.names, projFrame.joint, projFrame.pad);
+      const cats = visibleCats();
+      if (cats.length === 1) { frameVisible(); return true; }
+      if (cats.length > 1) { tFramePanX = 0; tFramePanY = 0; tFramePanZ = 0; targetDist = 6.2; return true; }
+      return false;
     }
     // Which categories still have something visible.
     function visibleCats() {
@@ -3944,6 +3975,8 @@ html[data-theme="night"] .mpanel { background: var(--bg2); }
         targetElev = elev;
         panX = 0; panY = 0;
         applyCut();
+        /* v116: the body has just been turned, so measure again and put the camera on it. */
+        refitCurrent();
       },
       zoom(f) { targetDist = clamp(targetDist * f, 3, 12); },
       /* v89: one call puts the camera where a projection is taken from. Everything animates. */

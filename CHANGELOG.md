@@ -1,5 +1,30 @@
 # RadiEye Changelog
 
+## v116 (The camera refits when the body turns)
+
+Base: v115. No new features.
+
+- **A position change refits the camera.** Choosing Standing, Supine, Prone, Right side, Left side, Fowler's
+  or Trendelenburg rotates the model but used to leave the camera framed on where the body was standing.
+  An isolated Hamstrings (left) in Prone came out as a 132x22 px sliver at the bottom edge of the
+  667x566 plate, 130 px right and 240 px below the plate centre, with the credit line drawn across it.
+  A position change now measures the visible set again from the top of the scene graph and puts the
+  camera on it: the same structure in Prone fills 344x288 px, 51.6% of the plate width and 50.9% of its
+  height, and is wholly inside the plate.
+- **The isolation reframe fits the plate instead of the largest world dimension.** frameVisible() took
+  the largest of the structure's three world dimensions times 2.6, which over-zooms anything whose long
+  axis runs into the screen. It now fits the projected width and height to the plate's own aspect and
+  sets the depth centre as well as the lateral one. Isolated Hamstrings (left), standing: 72x318 px
+  (10.8% x 56.2% of the plate) before, 90x434 px (13.5% x 76.7%) after.
+- **Cause, in one line:** the frame was computed from world bounds measured once, and neither the
+  isolation nor the position chips recomputed it, so the camera kept pointing at the standing pose.
+  frameVisible() also refreshed only cur.scene's matrices, not the pivot and orientation groups above
+  it, so after a rotation it measured a stale world box.
+- The residual offset that is left is the shape of the structure, not the framing: a diagonal muscle
+  sheet's pixel bounding box does not sit on the projection of its 3D box centre. Its extent, not its
+  symmetry, is what the camera now fits.
+- Cache name is `radieye-v116`.
+
 ## v115 (Documentation only: the axilla work is parked, with its numbers)
 
 Base: v114. No code change.
