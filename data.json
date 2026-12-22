@@ -3603,7 +3603,9 @@
    "source": "Aaron G. Filler, MD, PhD · Wikimedia Commons (CC BY-SA 3.0)",
    "page": "https://commons.wikimedia.org/wiki/File:MRI_T2_Brain_axial_image.jpg",
    "license_status": "verified_in_source_text",
-   "reviewed_on": null
+   "reviewed_on": null,
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
   },
   {
    "organ": "lungs",
@@ -3615,7 +3617,9 @@
    "source": "Mikael Häggström · Wikimedia Commons (CC0)",
    "page": "https://commons.wikimedia.org/wiki/File:Normal_posteroanterior_(PA)_chest_radiograph_(X-ray).jpg",
    "license_status": "verified_in_source_text",
-   "reviewed_on": null
+   "reviewed_on": null,
+   "licence": "CC0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
   },
   {
    "organ": "heart",
@@ -3627,7 +3631,9 @@
    "source": "Mikael Häggström · Wikimedia Commons (CC0)",
    "page": "https://commons.wikimedia.org/wiki/File:Normal_posteroanterior_(PA)_chest_radiograph_(X-ray).jpg",
    "license_status": "verified_in_source_text",
-   "reviewed_on": null
+   "reviewed_on": null,
+   "licence": "CC0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
   },
   {
    "organ": "ribs_sternum",
@@ -3639,7 +3645,9 @@
    "source": "Mikael Häggström · Wikimedia Commons (CC0)",
    "page": "https://commons.wikimedia.org/wiki/File:Normal_posteroanterior_(PA)_chest_radiograph_(X-ray).jpg",
    "license_status": "verified_in_source_text",
-   "reviewed_on": null
+   "reviewed_on": null,
+   "licence": "CC0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
   },
   {
    "organ": "thoracic_spine",
@@ -3651,7 +3659,9 @@
    "source": "Mikael Häggström · Wikimedia Commons (CC0)",
    "page": "https://commons.wikimedia.org/wiki/File:Normal_lateral_chest_radiograph_(X-ray).jpg",
    "license_status": "verified_in_source_text",
-   "reviewed_on": null
+   "reviewed_on": null,
+   "licence": "CC0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
   },
   {
    "organ": "diaphragm",
@@ -3663,7 +3673,9 @@
    "source": "Mikael Häggström · Wikimedia Commons (CC0)",
    "page": "https://commons.wikimedia.org/wiki/File:Normal_lateral_chest_radiograph_(X-ray).jpg",
    "license_status": "verified_in_source_text",
-   "reviewed_on": null
+   "reviewed_on": null,
+   "licence": "CC0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
   },
   {
    "organ": "liver",
@@ -3674,8 +3686,10 @@
    "caption": "Contrast-enhanced Abdominal CT (CECT) showing normal liver and kidneys.",
    "source": "Goleisureintl · Wikimedia Commons (CC BY 4.0)",
    "page": "https://commons.wikimedia.org/wiki/File:CT_Scan_of_Liver_and_Kidneys_(CECT_Abdomen_and_Pelvis).jpg",
-   "license_status": "needs_license_verification",
-   "reviewed_on": null
+   "license_status": "verified_in_source_text",
+   "reviewed_on": null,
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/"
   },
   {
    "organ": "kidneys",
@@ -3686,8 +3700,10 @@
    "caption": "Contrast-enhanced Abdominal CT (CECT) showing bilateral renal enhancement.",
    "source": "Goleisureintl · Wikimedia Commons (CC BY 4.0)",
    "page": "https://commons.wikimedia.org/wiki/File:CT_Scan_of_Liver_and_Kidneys_(CECT_Abdomen_and_Pelvis).jpg",
-   "license_status": "needs_license_verification",
-   "reviewed_on": null
+   "license_status": "verified_in_source_text",
+   "reviewed_on": null,
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/"
   },
   {
    "organ": "cervical_spine",
@@ -3699,7 +3715,9 @@
    "source": "UC San Diego Health · Wikimedia Commons (Public Domain)",
    "page": "https://commons.wikimedia.org/wiki/File:X-ray_of_the_cervical_spine_of_a_20_year_old_male_-_lateral.jpg",
    "license_status": "verified_in_source_text",
-   "reviewed_on": null
+   "reviewed_on": null,
+   "licence": "Public domain",
+   "licence_url": ""
   },
   {
    "organ": "pelvis",
@@ -3711,7 +3729,9 @@
    "source": "UC San Diego Health · Wikimedia Commons (Public Domain)",
    "page": "https://commons.wikimedia.org/wiki/File:X-ray_of_the_pelvis_of_a_3_year_old_male_-_case_2_-_anteroposterior.jpg",
    "license_status": "verified_in_source_text",
-   "reviewed_on": null
+   "reviewed_on": null,
+   "licence": "Public domain",
+   "licence_url": ""
   },
   {
    "organ": "knee_leg",
@@ -3720,10 +3740,12 @@
    "yMax": 430,
    "src": "https://commons.wikimedia.org/wiki/Special:FilePath/X-ray_of_a_normal_knee_by_anteroposterior_projection.jpg?width=960",
    "caption": "Normal knee radiograph — anteroposterior (AP) projection.",
-   "source": "Wikimedia Commons",
+   "source": "Wikimedia Commons (CC0 1.0)",
    "page": "https://commons.wikimedia.org/wiki/File:X-ray_of_a_normal_knee_by_anteroposterior_projection.jpg",
-   "license_status": "needs_license_verification",
-   "reviewed_on": null
+   "license_status": "verified_in_source_text",
+   "reviewed_on": null,
+   "licence": "CC0 1.0",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
   },
   {
    "organ": "femur",
@@ -3732,10 +3754,12 @@
    "yMax": 352,
    "src": "https://commons.wikimedia.org/wiki/Special:FilePath/X-ray_of_a_normal_knee_by_lateral_projection.jpg?width=960",
    "caption": "Normal knee radiograph — lateral projection showing distal femur, patella, and proximal tibia.",
-   "source": "Wikimedia Commons",
+   "source": "Wikimedia Commons (CC0 1.0)",
    "page": "https://commons.wikimedia.org/wiki/File:X-ray_of_a_normal_knee_by_lateral_projection.jpg",
-   "license_status": "needs_license_verification",
-   "reviewed_on": null
+   "license_status": "verified_in_source_text",
+   "reviewed_on": null,
+   "licence": "CC0 1.0",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
   },
   {
    "organ": "lumbar_spine",
@@ -3746,8 +3770,10 @@
    "caption": "AP radiograph of a normal lumbar spine",
    "source": "FitBro · Wikimedia Commons (CC BY-SA 4.0)",
    "page": "https://commons.wikimedia.org/wiki/File:AP_lumbar_xray.jpg",
-   "license_status": "needs_license_verification",
-   "reviewed_on": null
+   "license_status": "verified_in_source_text",
+   "reviewed_on": null,
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/"
   },
   {
    "organ": "hand_bones",
@@ -3759,7 +3785,9 @@
    "yMin": 260,
    "yMax": 298,
    "license_status": "verified_in_source_text",
-   "reviewed_on": null
+   "reviewed_on": null,
+   "licence": "CC0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
   },
   {
    "organ": "skull",
@@ -3771,7 +3799,9 @@
    "yMin": 12,
    "yMax": 68,
    "license_status": "verified_in_source_text",
-   "reviewed_on": null
+   "reviewed_on": null,
+   "licence": "CC0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
   },
   {
    "organ": "gallbladder",
@@ -3783,7 +3813,9 @@
    "yMin": 188,
    "yMax": 206,
    "license_status": "verified_in_source_text",
-   "reviewed_on": null
+   "reviewed_on": null,
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
   },
   {
    "organ": "scapula",
@@ -3795,7 +3827,9 @@
    "yMin": 102,
    "yMax": 152,
    "license_status": "verified_in_source_text",
-   "reviewed_on": null
+   "reviewed_on": null,
+   "licence": "CC0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
   },
   {
    "organ": "forearm",
@@ -3807,7 +3841,9 @@
    "yMin": 192,
    "yMax": 265,
    "license_status": "verified_in_source_text",
-   "reviewed_on": null
+   "reviewed_on": null,
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
   },
   {
    "organ": "spleen",
@@ -3819,7 +3855,9 @@
    "yMin": 178,
    "yMax": 199,
    "license_status": "verified_in_source_text",
-   "reviewed_on": null
+   "reviewed_on": null,
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
   },
   {
    "organ": "aorta",
@@ -3830,20 +3868,24 @@
    "page": "https://commons.wikimedia.org/wiki/File:Abdominal_aorta.jpg",
    "yMin": 176,
    "yMax": 250,
-   "license_status": "needs_license_verification",
-   "reviewed_on": null
+   "license_status": "verified_in_source_text",
+   "reviewed_on": null,
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/"
   },
   {
    "organ": "trachea",
    "modality": "CT",
    "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Drawing_and_CT_Scan_of_Normal_Epiglottis_and_Surrounding_Structures.png?width=960",
    "caption": "Sagittal CT and labeled anatomy of normal pharynx, epiglottis, trachea, and esophagus",
-   "source": "Carl Ernest Bock and Mikael Häggström · Wikimedia Commons (public domain)",
+   "source": "Wikimedia Commons (Public domain)",
    "page": "https://commons.wikimedia.org/wiki/File:Drawing_and_CT_Scan_of_Normal_Epiglottis_and_Surrounding_Structures.png",
    "yMin": 72,
    "yMax": 120,
    "license_status": "verified_in_source_text",
-   "reviewed_on": null
+   "reviewed_on": null,
+   "licence": "Public domain",
+   "licence_url": ""
   },
   {
    "organ": "carotid",
@@ -3855,7 +3897,9 @@
    "source": "Cerevisae · Wikimedia Commons (CC BY-SA 4.0)",
    "page": "https://commons.wikimedia.org/wiki/File:Left_proximal_internal_carotid_artery_normal_spectral_doppler.jpg",
    "license_status": "verified_in_source_text",
-   "reviewed_on": null
+   "reviewed_on": null,
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
   },
   {
    "organ": "esophagus",
@@ -3867,7 +3911,9 @@
    "source": "Hellerhoff / Anka Friedrich · Wikimedia Commons (CC BY 4.0)",
    "page": "https://commons.wikimedia.org/wiki/File:Normal_barium_swallow_animation.gif",
    "license_status": "verified_in_source_text",
-   "reviewed_on": null
+   "reviewed_on": null,
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0"
   },
   {
    "organ": "coronary_arteries",
@@ -3879,7 +3925,9 @@
    "source": "Scheffel H et al. · Wikimedia Commons (CC BY 2.5)",
    "page": "https://commons.wikimedia.org/wiki/File:Ct-angiography.png",
    "license_status": "verified_in_source_text",
-   "reviewed_on": null
+   "reviewed_on": null,
+   "licence": "CC BY 2.5",
+   "licence_url": "https://creativecommons.org/licenses/by/2.5"
   },
   {
    "organ": "spinal_cord",
@@ -3891,7 +3939,9 @@
    "source": "Stillwaterising · Wikimedia Commons (CC0)",
    "page": "https://commons.wikimedia.org/wiki/File:Lumbar_MRI_t2-tse-rst-sagittal_10.jpg",
    "license_status": "verified_in_source_text",
-   "reviewed_on": null
+   "reviewed_on": null,
+   "licence": "CC0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
   },
   {
    "organ": "appendix",
@@ -3903,7 +3953,9 @@
    "source": "Mikael Häggström · Wikimedia Commons (CC0)",
    "page": "https://commons.wikimedia.org/wiki/File:Ultrasonography_of_a_normal_appendix_without_and_with_compression.jpg",
    "license_status": "verified_in_source_text",
-   "reviewed_on": null
+   "reviewed_on": null,
+   "licence": "CC0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
   },
   {
    "organ": "bladder",
@@ -3915,7 +3967,9 @@
    "source": "Mikael Häggström · Wikimedia Commons (CC0)",
    "page": "https://commons.wikimedia.org/wiki/File:Normal_hysterosonography.png",
    "license_status": "verified_in_source_text",
-   "reviewed_on": null
+   "reviewed_on": null,
+   "licence": "CC0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
   },
   {
    "organ": "pancreas",
@@ -3927,7 +3981,9 @@
    "source": "ChocChocsugarsugar · Wikimedia Commons (CC BY-SA 4.0)",
    "page": "https://commons.wikimedia.org/wiki/File:Normal_Pancreas_VS_Pancreatic_Agenesis.png",
    "license_status": "verified_in_source_text",
-   "reviewed_on": null
+   "reviewed_on": null,
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
   },
   {
    "organ": "mandible",
@@ -3939,7 +3995,9 @@
    "source": "Farhang Amini · Wikimedia Commons (CC BY 4.0)",
    "page": "https://commons.wikimedia.org/wiki/File:Dental_Panorama_X-ray.jpg",
    "license_status": "verified_in_source_text",
-   "reviewed_on": null
+   "reviewed_on": null,
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0"
   },
   {
    "organ": "vena_cava",
@@ -3951,7 +4009,9 @@
    "source": "Tinss · Wikimedia Commons (CC BY-SA 4.0)",
    "page": "https://commons.wikimedia.org/wiki/File:Inferior_vena_cava_ultrasound.gif",
    "license_status": "verified_in_source_text",
-   "reviewed_on": null
+   "reviewed_on": null,
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
   },
   {
    "organ": "pancreas",
@@ -3963,7 +4023,9 @@
    "source": "Ptrump16 · Wikimedia Commons (CC BY-SA 4.0)",
    "page": "https://commons.wikimedia.org/wiki/File:Pancreas_ultrasound_normal.jpg",
    "license_status": "verified_in_source_text",
-   "reviewed_on": null
+   "reviewed_on": null,
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
   },
   {
    "organ": "clavicle",
@@ -3975,7 +4037,9 @@
    "source": "Jto410 · Wikimedia Commons (CC BY-SA 3.0)",
    "page": "https://commons.wikimedia.org/wiki/File:AP_radiograph_demonstrating_companion_shadow_of_the_clavicle.jpg",
    "license_status": "verified_in_source_text",
-   "reviewed_on": null
+   "reviewed_on": null,
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
   },
   {
    "organ": "pulmonary_vessels",
@@ -3987,7 +4051,9 @@
    "source": "Aung Myat & Arif Ahsan · Wikimedia Commons (CC BY 2.0)",
    "page": "https://commons.wikimedia.org/wiki/File:Pulmonary_embolism_CTPA.JPEG",
    "license_status": "verified_in_source_text",
-   "reviewed_on": null
+   "reviewed_on": null,
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0"
   },
   {
    "organ": "thyroid",
@@ -3999,7 +4065,9 @@
    "source": "Nevit Dilmen · Wikimedia Commons (CC BY-SA 3.0)",
    "page": "https://commons.wikimedia.org/wiki/File:Thyroid_ultrasound_110316083054_0832120.jpg",
    "license_status": "verified_in_source_text",
-   "reviewed_on": null
+   "reviewed_on": null,
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
   },
   {
    "organ": "adrenal",
@@ -4011,7 +4079,9 @@
    "source": "Guerrisi et al., 2013 · Wikimedia Commons (CC BY 4.0)",
    "page": "https://commons.wikimedia.org/wiki/File:CT_of_adrenal_adenoma.jpg",
    "license_status": "verified_in_source_text",
-   "reviewed_on": null
+   "reviewed_on": null,
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0"
   },
   {
    "organ": "bowel",
@@ -4023,7 +4093,9 @@
    "source": "Doc James · Wikimedia Commons (CC BY-SA 3.0)",
    "page": "https://commons.wikimedia.org/wiki/File:Upright_abdominal_X-ray_demonstrating_a_bowel_obstruction.jpg",
    "license_status": "verified_in_source_text",
-   "reviewed_on": null
+   "reviewed_on": null,
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
   },
   {
    "organ": "cerebellum",
@@ -4035,7 +4107,9 @@
    "source": "Wikimedia Commons (CC BY-SA 2.0)",
    "page": "https://commons.wikimedia.org/wiki/File:MRI_brain_sagittal_section.jpg",
    "license_status": "verified_in_source_text",
-   "reviewed_on": null
+   "reviewed_on": null,
+   "licence": "CC BY-SA 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/2.0"
   },
   {
    "organ": "humerus",
@@ -4047,7 +4121,9 @@
    "source": "Kilborn et al., 2015 · Wikimedia Commons (CC BY-SA 4.0)",
    "page": "https://commons.wikimedia.org/wiki/File:Radiocapitellar_line_-_normal.jpg",
    "license_status": "verified_in_source_text",
-   "reviewed_on": null
+   "reviewed_on": null,
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
   },
   {
    "organ": "stomach",
@@ -4058,8 +4134,10 @@
    "caption": "Double-contrast radiograph of the stomach using barium sulfate (positive contrast) and CO2 (negative contrast).",
    "source": "Lucien Monfils · Wikimedia Commons (CC BY-SA 3.0)",
    "page": "https://commons.wikimedia.org/wiki/File:Maag.jpg",
-   "license_status": "needs_license_verification",
-   "reviewed_on": null
+   "license_status": "verified_in_source_text",
+   "reviewed_on": null,
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/"
   },
   {
    "organ": "rotator_cuff",
@@ -4071,7 +4149,9 @@
    "source": "Wikimedia Commons (CC BY-SA 4.0)",
    "page": "https://commons.wikimedia.org/wiki/File:Subacromial_Impingement_with_Supraspinatus_Rupture.jpg",
    "license_status": "verified_in_source_text",
-   "reviewed_on": null
+   "reviewed_on": null,
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
   },
   {
    "organ": "calf",
@@ -4083,7 +4163,9 @@
    "source": "Hellerhoff · Wikimedia Commons (CC BY-SA 3.0)",
    "page": "https://commons.wikimedia.org/wiki/File:Achillessehnenruptur_Sono.jpg",
    "license_status": "verified_in_source_text",
-   "reviewed_on": null
+   "reviewed_on": null,
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
   },
   {
    "organ": "pectorals",
@@ -4095,7 +4177,9 @@
    "source": "Jto410 · Wikimedia Commons (CC BY-SA 3.0)",
    "page": "https://commons.wikimedia.org/wiki/File:CT_pyomyositis.jpg",
    "license_status": "verified_in_source_text",
-   "reviewed_on": null
+   "reviewed_on": null,
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
   },
   {
    "organ": "upper_arm_muscles",
@@ -4107,7 +4191,9 @@
    "source": "RSatUSZ · Wikimedia Commons (CC BY-SA 3.0)",
    "page": "https://commons.wikimedia.org/wiki/File:MRI._rupture_of_the_distal_biceps_tendon..jpg",
    "license_status": "verified_in_source_text",
-   "reviewed_on": null
+   "reviewed_on": null,
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
   },
   {
    "organ": "abdominal_muscles",
@@ -4119,7 +4205,9 @@
    "source": "Mikael Häggström · Wikimedia Commons (CC0)",
    "page": "https://commons.wikimedia.org/wiki/File:CT_of_rectus_sheath_hematomas.png",
    "license_status": "verified_in_source_text",
-   "reviewed_on": null
+   "reviewed_on": null,
+   "licence": "CC0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
   },
   {
    "organ": "gluteal",
@@ -4131,7 +4219,9 @@
    "source": "Kamal et al., 2008 · Wikimedia Commons (CC BY 2.0)",
    "page": "https://commons.wikimedia.org/wiki/File:Pyomyositis_MRI.jpg",
    "license_status": "verified_in_source_text",
-   "reviewed_on": null
+   "reviewed_on": null,
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0"
   },
   {
    "organ": "deltoid",
@@ -4143,7 +4233,9 @@
    "source": "Wikimedia Commons (CC BY-SA 4.0)",
    "page": "https://commons.wikimedia.org/wiki/File:Subacromial_Impingement_with_Supraspinatus_Rupture.jpg",
    "license_status": "verified_in_source_text",
-   "reviewed_on": null
+   "reviewed_on": null,
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
   },
   {
    "organ": "trapezius",
@@ -4154,8 +4246,10 @@
    "caption": "Axial T1-weighted thoracic MRI at T8 demonstrating the lower trapezius muscle (teaching example showing left/right asymmetry).",
    "source": "Lukelahood · Wikimedia Commons (CC BY-SA 4.0)",
    "page": "https://commons.wikimedia.org/wiki/File:T1-Weighted_MRI_FSHD_left_lower_trapezius.jpg",
-   "license_status": "needs_license_verification",
-   "reviewed_on": null
+   "license_status": "verified_in_source_text",
+   "reviewed_on": null,
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/"
   },
   {
    "organ": "back_muscles",
@@ -4166,8 +4260,10 @@
    "caption": "Axial T1-weighted thoracic MRI showing the paraspinal (erector spinae) and latissimus dorsi muscles.",
    "source": "Lukelahood · Wikimedia Commons (CC BY-SA 4.0)",
    "page": "https://commons.wikimedia.org/wiki/File:T1-Weighted_MRI_FSHD_left_lower_trapezius.jpg",
-   "license_status": "needs_license_verification",
-   "reviewed_on": null
+   "license_status": "verified_in_source_text",
+   "reviewed_on": null,
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/"
   },
   {
    "organ": "forearm_muscles",
@@ -4179,7 +4275,9 @@
    "source": "Dr. Harry Gouvas · Wikimedia Commons (CC BY-SA 3.0)",
    "page": "https://commons.wikimedia.org/wiki/File:Epicondylitis_in_MRI.JPG",
    "license_status": "verified_in_source_text",
-   "reviewed_on": null
+   "reviewed_on": null,
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
   },
   {
    "organ": "quadriceps",
@@ -4191,7 +4289,9 @@
    "source": "Jto410 · Wikimedia Commons (CC BY-SA 3.0)",
    "page": "https://commons.wikimedia.org/wiki/File:Diabetic_Myonecrosis_Ax_T2_MRI.JPG",
    "license_status": "verified_in_source_text",
-   "reviewed_on": null
+   "reviewed_on": null,
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
   },
   {
    "organ": "hamstrings",
@@ -4202,6 +4302,162 @@
    "caption": "Coronal STIR MRI demonstrating a proximal hamstring avulsion at the ischial tuberosity with tendon retraction (teaching example).",
    "source": "Hellerhoff · Wikimedia Commons (CC BY-SA 3.0)",
    "page": "https://commons.wikimedia.org/wiki/File:Hamstring_tear_STIR_cor_annotatios.jpg",
+   "license_status": "verified_in_source_text",
+   "reviewed_on": null,
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  {
+   "organ": "heart",
+   "modality": "CT",
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/CT_of_a_normal_abdomen_and_pelvis,_axial_plane_1.png?width=960",
+   "page": "https://commons.wikimedia.org/wiki/File:CT_of_a_normal_abdomen_and_pelvis,_axial_plane_1.png",
+   "caption": "Normal axial CT at the level of the heart: both lungs, the four cardiac chambers, descending aorta and vertebral body.",
+   "source": "Mikael Häggström, M.D. · Wikimedia Commons (CC0 1.0)",
+   "licence": "CC0 1.0",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "yMin": 124,
+   "yMax": 176,
+   "license_status": "verified_in_source_text",
+   "reviewed_on": null
+  },
+  {
+   "organ": "stomach",
+   "modality": "CT",
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/CT_of_a_normal_abdomen_and_pelvis,_axial_plane_60.png?width=960",
+   "page": "https://commons.wikimedia.org/wiki/File:CT_of_a_normal_abdomen_and_pelvis,_axial_plane_60.png",
+   "caption": "Normal axial CT at the level of the stomach: the stomach with gas and fluid on the left, liver to the right, spleen behind.",
+   "source": "Mikael Häggström, M.D. · Wikimedia Commons (CC0 1.0)",
+   "licence": "CC0 1.0",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "yMin": 176,
+   "yMax": 205,
+   "license_status": "verified_in_source_text",
+   "reviewed_on": null
+  },
+  {
+   "organ": "spleen",
+   "modality": "CT",
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/CT_of_a_normal_abdomen_and_pelvis,_axial_plane_60.png?width=960",
+   "page": "https://commons.wikimedia.org/wiki/File:CT_of_a_normal_abdomen_and_pelvis,_axial_plane_60.png",
+   "caption": "Normal axial CT at the level of the spleen: the spleen sits posterior and to the left, behind the stomach.",
+   "source": "Mikael Häggström, M.D. · Wikimedia Commons (CC0 1.0)",
+   "licence": "CC0 1.0",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "yMin": 178,
+   "yMax": 199,
+   "license_status": "verified_in_source_text",
+   "reviewed_on": null
+  },
+  {
+   "organ": "aorta",
+   "modality": "CT",
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/CT_of_a_normal_abdomen_and_pelvis,_axial_plane_120.png?width=960",
+   "page": "https://commons.wikimedia.org/wiki/File:CT_of_a_normal_abdomen_and_pelvis,_axial_plane_120.png",
+   "caption": "Normal axial CT at the level of the kidneys: the abdominal aorta in front of the spine, with the inferior vena cava to its right.",
+   "source": "Mikael Häggström, M.D. · Wikimedia Commons (CC0 1.0)",
+   "licence": "CC0 1.0",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "yMin": 176,
+   "yMax": 250,
+   "license_status": "verified_in_source_text",
+   "reviewed_on": null
+  },
+  {
+   "organ": "vena_cava",
+   "modality": "CT",
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/CT_of_a_normal_abdomen_and_pelvis,_axial_plane_120.png?width=960",
+   "page": "https://commons.wikimedia.org/wiki/File:CT_of_a_normal_abdomen_and_pelvis,_axial_plane_120.png",
+   "caption": "Normal axial CT at the level of the kidneys: the inferior vena cava lies to the right of the aorta, in front of the spine.",
+   "source": "Mikael Häggström, M.D. · Wikimedia Commons (CC0 1.0)",
+   "licence": "CC0 1.0",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "yMin": 124,
+   "yMax": 240,
+   "license_status": "verified_in_source_text",
+   "reviewed_on": null
+  },
+  {
+   "organ": "bowel",
+   "modality": "CT",
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/CT_of_a_normal_abdomen_and_pelvis,_axial_plane_120.png?width=960",
+   "page": "https://commons.wikimedia.org/wiki/File:CT_of_a_normal_abdomen_and_pelvis,_axial_plane_120.png",
+   "caption": "Normal axial CT at the level of the kidneys: small bowel loops with gas and fluid, and colon laterally.",
+   "source": "Mikael Häggström, M.D. · Wikimedia Commons (CC0 1.0)",
+   "licence": "CC0 1.0",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "yMin": 210,
+   "yMax": 250,
+   "license_status": "verified_in_source_text",
+   "reviewed_on": null
+  },
+  {
+   "organ": "brain",
+   "modality": "CT",
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Computed_tomography_of_human_brain_(14).png?width=960",
+   "page": "https://commons.wikimedia.org/wiki/File:Computed_tomography_of_human_brain_(14).png",
+   "caption": "Normal non-contrast head CT at the level of the lateral ventricles: grey and white matter, ventricles, falx and skull vault.",
+   "source": "Mikael Häggström, M.D. · Wikimedia Commons (CC0 1.0)",
+   "licence": "CC0 1.0",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "yMin": 16,
+   "yMax": 65,
+   "license_status": "verified_in_source_text",
+   "reviewed_on": null
+  },
+  {
+   "organ": "cerebellum",
+   "modality": "CT",
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Computed_tomography_of_human_brain_(8).png?width=960",
+   "page": "https://commons.wikimedia.org/wiki/File:Computed_tomography_of_human_brain_(8).png",
+   "caption": "Normal non-contrast head CT through the posterior fossa: both cerebellar hemispheres and the brainstem, with the orbits in front.",
+   "source": "Mikael Häggström, M.D. · Wikimedia Commons (CC0 1.0)",
+   "licence": "CC0 1.0",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "yMin": 42,
+   "yMax": 66,
+   "license_status": "verified_in_source_text",
+   "reviewed_on": null
+  },
+  {
+   "organ": "coronary_arteries",
+   "modality": "CT",
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Coronary_CT_Angiography_Scan.jpg?width=960",
+   "page": "https://commons.wikimedia.org/wiki/File:Coronary_CT_Angiography_Scan.jpg",
+   "caption": "Coronary CT angiography, 3D volume rendering: the coronary arteries running on the surface of the heart, in two views.",
+   "source": "Goleisureintl · Wikimedia Commons (CC BY 4.0)",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "yMin": 134,
+   "yMax": 160,
+   "license_status": "verified_in_source_text",
+   "reviewed_on": null
+  },
+  {
+   "organ": "thyroid",
+   "modality": "CT",
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Thyroid_CT_with_non-Hodgkin%E2%80%99s_large_B-cell_lymphoma.jpg?width=960",
+   "page": "https://commons.wikimedia.org/wiki/File:Thyroid_CT_with_non-Hodgkin’s_large_B-cell_lymphoma.jpg",
+   "caption": "Axial neck CT: (a) an enlarged thyroid with a mass, arrowed, and (b) a normal thyroid either side of the trachea.",
+   "source": "Mnahi Bin Saeedan et al. · Wikimedia Commons (CC BY 4.0)",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "yMin": 72,
+   "yMax": 95,
+   "license_status": "verified_in_source_text",
+   "reviewed_on": null
+  },
+  {
+   "organ": "rotator_cuff",
+   "modality": "X-ray",
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Supraspinatus_outlet_view_X-rays_of_type_III_acromion_before_and_after_decompression.jpg?width=960",
+   "page": "https://commons.wikimedia.org/wiki/File:Supraspinatus_outlet_view_X-rays_of_type_III_acromion_before_and_after_decompression.jpg",
+   "caption": "Supraspinatus outlet views of the shoulder: a type III acromion with a subacromial spur (left) and after decompression (right). The cuff itself is not visible on a radiograph.",
+   "source": "Yung Han, Janet Lee, Sung Park, Eugene Suh · Wikimedia Commons (CC BY 4.0)",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "yMin": 104,
+   "yMax": 144,
    "license_status": "verified_in_source_text",
    "reviewed_on": null
   }
