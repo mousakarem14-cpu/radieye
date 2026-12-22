@@ -1,5 +1,25 @@
 # RadiEye Changelog
 
+## v124 (Eleven region-level studies, and two empty cards that teach)
+
+Base: v123. No new features.
+
+- **Eleven region-level image entries added**, merged onto the live 64 rather than replacing it: 75 entries,
+  11 added, 0 removed, every other top-level key byte-identical. Lungs, lumbar spine, pelvis, diaphragm,
+  gluteal muscles, back muscles, pulmonary vessels, lumbar spine MRI, pelvis MRI, femur MRI and knee MRI.
+  `tools/build.py` ran afterwards, so `[OK] index.html inline DATA matches data.json` still passes.
+- **Three captions end with why the study was taken**, because those three show disease rather than normal
+  anatomy: pulmonary_vessels/CT (a CTPA taken for a suspected clot that found a saddle embolus),
+  pelvis/MRI (taken for pyomyositis, the bright collection in the left gluteus), femur/MRI (taken for
+  diabetic muscle infarction, the femoral shaft normal and incidental). The other eight captions are
+  unchanged.
+- **Two empty cards now name the examination that does show the organ.** knee_leg/CT and esophagus/CT
+  were empty for an anatomy reason, not a sourcing one, and read like missing files. They now say the
+  knee is examined by X-ray and MRI and the oesophagus by barium swallow, both of which the app has.
+  Verified in a browser: both cards show the new text and zero figures, and pulmonary_vessels/CT shows
+  its figure.
+- Cache name is `radieye-v124`.
+
 ## v123 (The finger chips are reachable, and the model provenance is settled)
 
 Base: v122. No new features.

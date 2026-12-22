@@ -1,6 +1,10 @@
-# RadiEye v123: Anatomy & Medical Imaging
+# RadiEye v124: Anatomy & Medical Imaging
 
 Educational anatomy and radiology website. Not for diagnosis.
+
+## What changed in v124
+
+Eleven region-level studies added (75 images), the three disease studies carry a line saying why they were taken, and two empty cards now name the examination that does show the organ. Details in `CHANGELOG.md`.
 
 ## What changed in v123
 
