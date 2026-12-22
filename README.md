@@ -1,14 +1,18 @@
-# RadiEye v148: Anatomy & Medical Imaging
+# RadiEye v149: Anatomy & Medical Imaging
 
 Educational anatomy and radiology website. Not for diagnosis.
 
-## What changed in v148
+## What changed in v149
 
-**v148 has no app changes.** The shell, the plate, the dock, the strips, the rig and the content are
-v147 exactly; only the version strings, the cache name and the title move, so the service worker
-picks the deploy up. `tools/e2e_phase1.mjs` enters the repo in this version. Everything below is the
-v147 work it sits on.
+Skin weights now take a vertex's body region from the joint centres instead of from its nearest bone, so a
+buttock vertex no longer follows the raised arm: 806 and 791 arm-dominant gluteal vertices became 0, and the
+same correction removed 33,730 and 33,175 from the two ribcage meshes. The arm meshes keep their weights.
+Known limitation: the deltoid follows the arm at 11.9 percent. Details in `CHANGELOG.md`.
 
+
+Educational anatomy and radiology website. Not for diagnosis.
+
+## What changed in v147
 
 The four primary controls (Layers, Poses, Imaging, DICOM) are back inside the 3D plate, the remaining
 controls are a muted row under it, and every panel opens as a strip below the plate instead of a sheet over

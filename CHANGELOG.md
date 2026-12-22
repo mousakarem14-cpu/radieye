@@ -1,17 +1,25 @@
 # RadiEye Changelog
 
-## v148 (The regression script enters the repo)
+## v149 (skin weights: a vertex's region comes from where it is)
 
-Base: v147.
+Base: v147 code, version strings moved to v149.
 
-- **No app changes.** The shell, the plate, the dock, the strips, the rig and the content are v147
-  exactly. The version string, the cache name and the title move to v148 so the service worker
-  picks the deploy up.
-- **`tools/e2e_phase1.mjs` is in the repo for the first time.** It checks three things in a real
-  browser: the map dock clears the tab bar at 1440x900, a collapsed sheet is hidden at 390x844,
-  and the three late scripts are network-first in `sw.js`. Run it with `node tools/e2e_phase1.mjs
-  <url>` after a deploy.
-- Still open and not in this build: the pose cost (9,406 ms at 1x) and the shoulder weights.
+- **A hip vertex no longer follows the arm.** Muscles, vessels and nerves take their weights from the skin
+  over them, and the skin vertex they were allowed to copy was chosen by body region. That region came from
+  the vertex's nearest bone, and in anatomical position the hanging hand passes closer to a buttock than the
+  medial leg line does, so buttock vertices were labelled "arm" and then faithfully kept on the arm. When the
+  arm went up they stretched into a sheet down the flank.
+- **The region now comes from the joint centres**: head above the neck point, arm outside a lateral bound
+  above the hip line, leg below the hip line, torso the rest. Measured, arm-dominant vertices before and
+  after: gluteal_r 806 to 0, gluteal_l 791 to 0, intercostals_l 33,730 to 0, intercostals_r 33,175 to 0,
+  iliopsoas, diaphragm and the thoracic and abdominal vessels to 0.
+- **The arm meshes keep their weights**: forearm 100 percent arm-dominant, upper arm 83.4, arm arteries 95.2,
+  arm veins 89.8, deltoid 11.9. The deltoid under-following the arm is a known limitation of this build.
+- Same 90-degree pose, same camera, a band over the shoulder and armpit: 314 red pixels in v147, 0 in this
+  build with the skin on; 1,041 against 784 with the skin off; and 269 pixels of body present in v147 are
+  absent here, against 1 the other way.
+- Nothing else changed: same dock, same strips, same plate heights, same rig, and the first pose still costs
+  about nine seconds.
 
 ## v147 (dock inside the plate, panels as strips)
 

@@ -20,7 +20,7 @@
   document.documentElement.setAttribute("data-theme-choice", stored);
 })();
 </script>
-<title>RadiEye v148 — Anatomy &amp; Medical Imaging</title>
+<title>RadiEye v149 — Anatomy &amp; Medical Imaging</title>
 <meta name="description" content="Interactive anatomy and medical imaging reference: a 3D body, X-ray, CT, MRI and ultrasound views, and patient positioning. For teaching, not for diagnosis.">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
@@ -1065,7 +1065,7 @@ html[data-theme="night"] .mpanel { background: var(--bg2); }
 <script src="./v107-modes.js" defer></script>
 <script src="./v108-joints.js" defer></script>
 
-<style id="radieye-v148">
+<style id="radieye-v147">
 /* v147: the dock lives inside the plate with four primary items, the rest are a muted secondary row
    under it, and every panel is a strip in the viewer's own flow. Plate arithmetic at 380x844:
    832 px of layer - 104 topbar - 41 section bar - 34 secondary row - 76 tab-bar clearance = 577 CSS px
@@ -2180,7 +2180,7 @@ document.addEventListener("DOMContentLoaded", function () {
   document.querySelectorAll("[data-open]").forEach((b) => b.addEventListener("click", () => go(b.dataset.open)));
 
   /* ---------- v80: sharing, contact, and the visible error state ---------- */
-  const APP_VERSION = "v148";
+  const APP_VERSION = "v149";
   /* v107: share links follow the page they are made on, so a preview build shares preview links
      and the live site shares live links. Falls back to the published URL if the origin is odd. */
   const SITE_URL = (function () {
@@ -2814,10 +2814,56 @@ document.addEventListener("DOMContentLoaded", function () {
     NEAREST_D = Math.sqrt(bd);
     return best;
   }
+  /* v148b: the same search, but only vertices accepted by the predicate count as a candidate, and the
+     neighbourhood grows one ring at a time when the 3x3x3 cell holds no accepted vertex. The region match
+     still decides which skin a muscle follows; the ring only decides whether a candidate exists. */
+  function nearestSkinVertexIn(g, pw, x, y, z, accept) {
+    const cx = Math.floor(x / SKIN_CELL), cy = Math.floor(y / SKIN_CELL), cz = Math.floor(z / SKIN_CELL);
+    let best = -1, bd = Infinity;
+    for (let rad = 1; rad <= 3; rad++) {
+      for (let dx = -rad; dx <= rad; dx++) for (let dy = -rad; dy <= rad; dy++) for (let dz = -rad; dz <= rad; dz++) {
+        if (rad > 1 && Math.max(Math.abs(dx), Math.abs(dy), Math.abs(dz)) !== rad) continue;
+        const a = g.get((cx + dx) + "," + (cy + dy) + "," + (cz + dz)); if (!a) continue;
+        for (let j = 0; j < a.length; j++) {
+          const k = a[j]; if (!accept(k)) continue;
+          const ex = pw[3 * k] - x, ey = pw[3 * k + 1] - y, ez = pw[3 * k + 2] - z, d = ex * ex + ey * ey + ez * ez;
+          if (d < bd) { bd = d; best = k; }
+        }
+      }
+      if (best >= 0) { NEAREST_D = Math.sqrt(bd); return best; }
+    }
+    NEAREST_D = Math.sqrt(bd);
+    return best;
+  }
   /* v112: chunked. This is the expensive half of the rig: a segment-distance table and a weight pair
      for every vertex of the skin, muscles, vessels and nerves, plus the nearest-skin transfer. Each
      loop yields every 1500 vertices and reports progress; the arithmetic is unchanged. */
+  /* v148: the nearest-skin transfer below is only correct when the skin vertex it picks belongs to the same
+     body region as the vertex being weighted. At the armpit the flank skin is nearer to the shoulder muscles
+     than the arm skin over them is, so those muscles took torso weights and stayed behind when the arm rose.
+     These two helpers let the transfer reject a cross-region candidate and keep the vertex's own weights. */
+  const REGION_OF = (grp) => (grp === "arm_upper" || grp === "arm_lower" || grp === "hand") ? "arm"
+    : (grp === "leg_upper" || grp === "leg_lower" || grp === "foot") ? "leg"
+      : grp === "head" ? "head" : "torso";
+  /* v148d: a vertex's region comes from where it IS, not from its nearest bone. The nearest-bone label
+     put a hip vertex on the arm whenever the hanging hand passed closer than the medial leg line, and the
+     region-matched transfer then faithfully kept it there. These planes use the joint centres directly. */
+  function makeRegionFn(c) {
+    const hy = c.hi.l ? c.hi.l.y : 0.91;
+    const sy = (c.sh.l.y + c.sh.r.y) / 2;
+    const ny = c.neckP ? c.neckP.y : sy;
+    const latBound = Math.abs(c.sh.l.x) * 0.86;
+    return function (x, y, z) {
+      if (y > ny) return "head";
+      if (Math.abs(x) > latBound && y > hy - 0.30) return "arm";
+      if (y < hy) return "leg";
+      return "torso";
+    };
+  }
   async function buildBodySkin(nodes, c, onProgress) {
+    const __rigT0 = (window.performance || Date).now();
+    const REGION_AT = makeRegionFn(c);
+    window.__latBound = +(Math.abs(c.sh.l.x) * 0.86).toFixed(3);
     const V = (x, y, z) => new THREE.Vector3(x, y, z);
     const segs = []; // { a, b, key:[side|null, group] }
     const add = (a, b, side, grp) => { if (a && b && a.distanceTo(b) > 1e-4) segs.push({ a, b, side, grp, r: 0 }); };
@@ -2862,37 +2908,94 @@ document.addEventListener("DOMContentLoaded", function () {
         for (let k = 0; k < ns; k++) D[i * ns + k] = segD(v, segs[k]);
         if ((i & 3071) === 3071) { if (onProgress) onProgress(((mi + i / n) / meshes.length)); await yieldUI(); }
       }
+      if (/^gluteal_[lr]$/.test(mn.obj.name || "")) {
+        const cc = (window.__cent || (window.__cent = {}));
+        let sx = 0, sy = 0, sz = 0;
+        for (let i = 0; i < n; i++) { sx += pw[3 * i]; sy += pw[3 * i + 1]; sz += pw[3 * i + 2]; }
+        cc[mn.obj.name] = { n, centroid: [ +(sx / n).toFixed(3), +(sy / n).toFixed(3), +(sz / n).toFixed(3) ], restT: mn.obj.matrixWorld.elements.slice(12, 15).map((v) => +v.toFixed(3)) };
+      }
       // Segment radius = median distance of the vertices that are nearest to it.
       const buckets = segs.map(() => []);
       for (let i = 0; i < n; i++) { let b = 0; for (let k = 1; k < ns; k++) if (D[i * ns + k] < D[i * ns + b]) b = k; buckets[b].push(D[i * ns + b]); }
-      segs.forEach((s2, k) => { const a = buckets[k].sort((x, y) => x - y); s2.r = a.length ? a[a.length >> 1] : 0; });
-      const idx = new Uint8Array(n * SKIN_K), wt = new Float32Array(n * SKIN_K), e = 0.006, ord = new Array(ns), w = new Float32Array(ns);
+      segs.forEach((s2, k) => { const a = buckets[k].sort((x, y) => x - y); s2.r = a.length ? a[a.length >> 1] : 0; s2.n = buckets[k].length; });
+      if (mn.obj.userData.cat === "Skin") {
+        window.__segs = segs.map((s2, i) => ({ i, n: s2.n, grp: s2.grp, side: s2.side, a: [s2.a.x, s2.a.y, s2.a.z].map((v) => +v.toFixed(3)), b: [s2.b.x, s2.b.y, s2.b.z].map((v) => +v.toFixed(3)), r: +s2.r.toFixed(4) }));
+        window.__joints = {};
+        ["hipC", "lumP", "thoP", "neckP", "headTop"].forEach((k) => { if (c[k]) window.__joints[k] = [c[k].x, c[k].y, c[k].z].map((v) => +v.toFixed(3)); });
+        window.__joints.sh = { l: [c.sh.l.x, c.sh.l.y, c.sh.l.z].map((v) => +v.toFixed(3)), r: [c.sh.r.x, c.sh.r.y, c.sh.r.z].map((v) => +v.toFixed(3)) };
+        window.__joints.el = { l: [c.el.l.x, c.el.l.y, c.el.l.z].map((v) => +v.toFixed(3)), r: [c.el.r.x, c.el.r.y, c.el.r.z].map((v) => +v.toFixed(3)) };
+        window.__joints.hi = { l: [c.hi.l.x, c.hi.l.y, c.hi.l.z].map((v) => +v.toFixed(3)), r: [c.hi.r.x, c.hi.r.y, c.hi.r.z].map((v) => +v.toFixed(3)) };
+      }
+
+      const idx = new Uint8Array(n * SKIN_K), wt = new Float32Array(n * SKIN_K), dom = new Uint8Array(n), e = 0.006, ord = new Array(ns), w = new Float32Array(ns);
       for (let i = 0; i < n; i++) {
         /* s^6 by multiplication; Math.pow in this loop was called once per vertex per segment. */
-        for (let k = 0; k < ns; k++) { const q = Math.max(0, D[i * ns + k] - segs[k].r) + e; const q2 = q * q, q3 = q2 * q; w[k] = 1 / (q3 * q3); ord[k] = k; }
+        let clamped = 0;
+        for (let k = 0; k < ns; k++) { const q = Math.max(0, D[i * ns + k] - segs[k].r) + e; if (q <= e * 1.0001) clamped++; const q2 = q * q, q3 = q2 * q; w[k] = 1 / (q3 * q3); ord[k] = k; }
+        if (mn.obj.userData.cat === "Skin") { const T = (window.__tie || (window.__tie = { verts: 0, multi: 0, hist: {} })); T.verts++; if (clamped > 1) T.multi++; T.hist[clamped] = (T.hist[clamped] || 0) + 1; }
         ord.sort((a, b) => w[b] - w[a]);
         let sum = 0; for (let j = 0; j < SKIN_K; j++) sum += w[ord[j]];
         for (let j = 0; j < SKIN_K; j++) { idx[i * SKIN_K + j] = ord[j]; wt[i * SKIN_K + j] = w[ord[j]] / sum; }
+        dom[i] = ord[0];
         if ((i & 3071) === 3071) { if (onProgress) onProgress(((mi + 0.5 + 0.4 * i / n) / meshes.length)); await yieldUI(); }
       }
       geo.setAttribute("position", new THREE.BufferAttribute(pl, 3).setUsage(THREE.DynamicDrawUsage));
       if (nor) geo.setAttribute("normal", new THREE.BufferAttribute(nl, 3).setUsage(THREE.DynamicDrawUsage));
       mn.obj.frustumCulled = false;
-      if (mn.obj.userData.cat === "Skin") skinRef = { grid: buildSkinGrid(pw, n), pw, idx, wt };
+      if (mn.obj.userData.cat === "Skin") skinRef = { grid: buildSkinGrid(pw, n), pw, idx, wt, dom };
       else if (skinRef) {
-        // Muscles, vessels and nerves take the weights of the nearest skin vertex, so they move with the skin over them.
+        // Muscles, vessels and nerves take the weights of the nearest skin vertex in the same body region,
+        // so they move with the skin over them and not with whatever skin happens to be closest (v148).
+        const stats = window.__weightStats || (window.__weightStats = { transferred: 0, rejected: 0, byMesh: {} });
+        const mkey = mn.obj.userData.cat || "?";
+        const st = stats.byMesh[mkey] || (stats.byMesh[mkey] = { transferred: 0, rejected: 0, crossRegion: 0, armToTorso: 0 });
         for (let i = 0; i < n; i++) {
-          const q = nearestSkinVertex(skinRef.grid, skinRef.pw, pw[3 * i], pw[3 * i + 1], pw[3 * i + 2]);
-          if (q < 0 || NEAREST_D > 0.15) continue; // very far from any skin: keep their own segment weights
+          const mine = segs[dom[i]];
+          const rMine = REGION_AT(pw[3 * i], pw[3 * i + 1], pw[3 * i + 2]);
+          const accept = (k) => {
+            const th = segs[skinRef.dom[k]];
+            if (REGION_OF(th.grp) !== rMine) return false;
+            return !mine.side || !th.side || mine.side === th.side;
+          };
+          const q = nearestSkinVertexIn(skinRef.grid, skinRef.pw, pw[3 * i], pw[3 * i + 1], pw[3 * i + 2], accept);
+          if (q < 0 || NEAREST_D > 0.15) {
+            /* v148: no skin vertex in this region within reach, so the vertex keeps its own four
+               segment influences instead of following whatever skin happened to be closest. */
+            st.rejected++; stats.rejected++; continue;
+          }
+          st.transferred++; stats.transferred++;
+          { const q0 = nearestSkinVertex(skinRef.grid, skinRef.pw, pw[3 * i], pw[3 * i + 1], pw[3 * i + 2]);
+            if (q0 >= 0) { const t0 = segs[skinRef.dom[q0]]; const r0 = REGION_OF(t0.grp);
+              const side0 = !mine.side || !t0.side || mine.side === t0.side;
+              if (r0 !== rMine || !side0) { st.crossRegion++; stats.crossRegion = (stats.crossRegion || 0) + 1;
+                if (rMine === "arm" && r0 === "torso") { st.armToTorso++; stats.armToTorso = (stats.armToTorso || 0) + 1; } } } }
           for (let j = 0; j < SKIN_K; j++) { idx[i * SKIN_K + j] = skinRef.idx[q * SKIN_K + j]; wt[i * SKIN_K + j] = skinRef.wt[q * SKIN_K + j]; }
           if ((i & 3071) === 3071) { if (onProgress) onProgress(((mi + 0.9 + 0.1 * i / n) / meshes.length)); await yieldUI(); }
         }
+      }
+      /* v148 diagnostic: how many vertices of this mesh carry any influence from an arm segment. */
+      if (mn.obj.userData.cat !== "Skin") {
+        const st2 = (window.__armStats || (window.__armStats = {}));
+        const nm2 = mn.obj.name || "?";
+        let withArm = 0, domArm = 0;
+        for (let i = 0; i < n; i++) {
+          let has = false, best = 0, bw = -1;
+          for (let j = 0; j < SKIN_K; j++) { const k = idx[i * SKIN_K + j]; if (wt[i * SKIN_K + j] > bw) { bw = wt[i * SKIN_K + j]; best = k; } if (REGION_OF(segs[k].grp) === "arm") has = true; }
+          if (has) withArm++;
+          if (REGION_OF(segs[best].grp) === "arm") domArm++;
+        }
+        const rc = { arm: 0, leg: 0, torso: 0, head: 0 };
+        for (let i = 0; i < n; i++) rc[REGION_AT(pw[3 * i], pw[3 * i + 1], pw[3 * i + 2])]++;
+        st2[nm2] = { verts: n, withArmInfluence: withArm, armDominant: domArm, regions: rc };
       }
       mn.bskin = { segs: segs.map((s2) => ({ side: s2.side, grp: s2.grp })), idx, wt, pw, nw, Q, count: n };
       if (onProgress) onProgress((mi + 1) / meshes.length);
       await yieldUI();
     }
+    window.__rigMs = (window.performance || Date).now() - __rigT0;
   }
+  /* v148: instrumentation. Rig-build cost is measured on the device under throttling, not estimated. */
+  window.__rigMs = null;
   function updateBodySkin(n, W) {
     const sk = n.bskin, geo = n.obj.geometry;
     const E = sk.segs.map((s) => {
@@ -5084,6 +5187,30 @@ document.addEventListener("DOMContentLoaded", function () {
       reset() { plateAspect = 0; beamDir = null; beamUp = null; applyPlate(); targetYaw = 0; targetDist = 6.2; tFramePanX = 0; tFramePanY = 0; tFramePanZ = 0; elev = orientMode === "stand" ? 0.033 : (orientMode === "fowler" ? 0.45 : 1.05); panX = 0; panY = 0; },
       setAuto(on, spd) { autoRot = on; autoSpd = spd || 0.35; },
       setVisible(cat, on) { if (on) hidden.delete(cat); else hidden.add(cat); applyCats(); frameForLayers(); announce(); },
+      /* v148 diagnostic: the uncategorised meshes, by name, so the render artefact can be identified. */
+      meshBoxes() {
+        const out = [];
+        if (cur && cur.scene) cur.scene.traverse((o) => {
+          if (!o.isMesh || !o.geometry || !o.geometry.attributes.position) return;
+          o.geometry.computeBoundingBox();
+          const bb = o.geometry.boundingBox.clone().applyMatrix4(o.matrixWorld);
+          out.push({ name: o.name || "", cat: o.userData.cat || "", verts: o.geometry.attributes.position.count, skinned: !!o.isSkinnedMesh, min: [bb.min.x, bb.min.y, bb.min.z].map((v) => +v.toFixed(2)), max: [bb.max.x, bb.max.y, bb.max.z].map((v) => +v.toFixed(2)) });
+        });
+        return out;
+      },
+      hideMeshByName(name, on) {
+        let n = 0;
+        if (cur && cur.scene) cur.scene.traverse((o) => { if (o.isMesh && o.name === name) { o.visible = on !== false; n++; } });
+        if (typeof markDirty === "function") markDirty();
+        return n;
+      },
+      otherMeshes() {
+        const out = [];
+        if (cur && cur.scene) cur.scene.traverse((o) => {
+          if (o.isMesh && !o.userData.cat) out.push({ name: o.name || "", verts: (o.geometry && o.geometry.attributes.position) ? o.geometry.attributes.position.count : 0, parent: (o.parent && o.parent.name) || "", skinned: !!o.isSkinnedMesh, mat: (o.material && o.material.name) || "" });
+        });
+        return out;
+      },
       setOpacity(cat, alpha) {
         opac[cat] = clamp(alpha, 0, 1);
         Object.keys(matCache).forEach((key) => {
