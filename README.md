@@ -1,6 +1,14 @@
-# RadiEye v118: Anatomy & Medical Imaging
+# RadiEye v120: Anatomy & Medical Imaging
 
 Educational anatomy and radiology website. Not for diagnosis.
+
+## What changed in v120
+
+Every image card now carries its licence, linked to the deed, and the 11 new organ images the content agent added are in the build. Details in `CHANGELOG.md`.
+
+## What changed in v119
+
+On a wide screen the tool panel sits beside the plate instead of under it, so the plate takes the full height and the model is nearly twice the size it was. Details in `CHANGELOG.md`.
 
 ## What changed in v118
 

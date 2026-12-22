@@ -1,5 +1,39 @@
 # RadiEye Changelog
 
+## v120 (Every image shows the licence it is used under)
+
+Base: v119. No new features.
+
+- **The licence link.** Each image caption showed the source and its page link but not the licence the
+  file is used under. The caption now ends with the licence name linked to its deed, in the same style
+  as the source link, and the link is left out when an entry has no deed to point at (three entries).
+  Verified on the Heart sheet: X-ray caption now reads "X-ray · Normal PA Chest Radiograph ... · Mikael
+  Häggström · Wikimedia Commons (CC0) · CC0", the last CC0 linking to
+  http://creativecommons.org/publicdomain/zero/1.0/deed.en; the CT caption links "CC0 1.0" to
+  https://creativecommons.org/publicdomain/zero/1.0/.
+- **The image list in the build is the live one.** The build's inline IMAGES list had 51 entries and no
+  licence fields; the live data.json has 62 with licence and licence_url (59 with a deed). Both the
+  inline list and data.json in this tree now carry the live 62, so the 11 new organ images are in and
+  every one of them renders its licence.
+- Still open from before: the inline DATA and data.json still disagree on CASES, which is the audit's
+  FAIL line, and that is the separate single-source item.
+- Cache name is `radieye-v120`.
+
+## v119 (The panel sits beside the plate on a wide screen)
+
+Base: v118. No new features.
+
+- **Desktop layout.** At 1280x800 the plate was a 1256x299 band with a 256 px panel under it, and the
+  model rendered 96 CSS px wide in a plate 1256 px wide: the width was there and unused. Above 900 px
+  the viewer is a two-column grid, top bar across the top, plate in the left column with the control
+  rows under it, tool panel in a 380 px right column. Measured at 1280x800: plate 876x531 (66.4% of the
+  viewport height, was 299 px and 37.4%), panel 678 px tall beside it, model 173x444 CSS px (was
+  96x249), 84% of the plate height and wholly inside it. Row boxes: top bar 0-72, plate 72-603, view
+  controls 611-695, mode row 701-745, all inside the 800 px viewport.
+- The phone layout is untouched: below 900 px the grid does not apply and the panel still starts
+  collapsed behind "Show tools".
+- Cache name is `radieye-v119`.
+
 ## v118 (The plate owns the phone screen)
 
 Base: v117. No new features.
