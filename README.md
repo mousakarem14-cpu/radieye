@@ -1,6 +1,20 @@
-# RadiEye v138: Anatomy & Medical Imaging
+# RadiEye v146: Anatomy & Medical Imaging
 
 Educational anatomy and radiology website. Not for diagnosis.
+
+## What changed in v146
+
+Sourced from the build's own code comments; this entry records what shipped, not a claim that each item was independently measured.
+
+- The closed sheet now stays closed: the v138 flex rule outranked `.vpanel.collapsed`, so a collapsed tool panel could still display. Fixed for widths under 900px.
+- The map dock clears the fixed tab bar at every width, not only where the old media query applied.
+- The hint pill moves to the left edge under 440px instead of sitting over the model.
+- Learn becomes a full screen, the menu sheet runs full height, and every control answers a press.
+- A new "Positions and movement" sheet for imaging positions and joint movement.
+- Adds a lesion note, an angle tag, a tool grid, a low-power mode, and a "Guess the diagnosis" quiz.
+- Carries forward everything in v138.
+
+The two defects this build arrived with were corrected before deploy: the version strings disagreed (title and README said 138 while sw.js said 146) and `content/feed.json` held 80 articles against 82 live, missing `tg-doc-1260` and `yt-IN2GAuI9egQ`. Both were restored from the live tree before publishing.
 
 ## What changed in v138
 

@@ -20,7 +20,7 @@
   document.documentElement.setAttribute("data-theme-choice", stored);
 })();
 </script>
-<title>RadiEye v138 — Anatomy &amp; Medical Imaging</title>
+<title>RadiEye v146 — Anatomy &amp; Medical Imaging</title>
 <meta name="description" content="Interactive anatomy and medical imaging reference: a 3D body, X-ray, CT, MRI and ultrasound views, and patient positioning. For teaching, not for diagnosis.">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
@@ -167,7 +167,7 @@
   #sys-legend { position: absolute; left: 10px; right: 10px; bottom: 84px; display: flex; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 4px 10px; justify-content: flex-start; white-space: nowrap; font-size: 10.5px; color: var(--mut); pointer-events: none; z-index: 2; }
   #sys-legend i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 4px; vertical-align: baseline; }
   .map-stage:not([data-mod="sys"]) #sys-legend { display: none; }
-  @media (max-width: 440px) { .hint-pill { top: 46px; right: 14px; } }
+  @media (max-width: 440px) { .hint-pill { top: 46px; left: 14px; right: auto; max-width: 110px; } }
   .msheet { position: fixed; inset: 0; z-index: 60; background: rgba(3, 8, 12, .62); display: flex; align-items: flex-start; justify-content: flex-end; padding: calc(env(safe-area-inset-top, 0px) + 64px) 12px 12px; }
   .mpanel { width: min(360px, 100%); background: #0d1a21; border: 1px solid var(--line); border-radius: 18px; padding: 8px; display: grid; gap: 4px; box-shadow: 0 18px 50px rgba(0, 0, 0, .5); }
   .mpanel button { display: grid; gap: 2px; text-align: left; background: transparent; border: 0; border-radius: 12px; padding: 10px 12px; color: var(--txt); cursor: pointer; font: inherit; }
@@ -928,8 +928,9 @@ html[data-theme="night"] .mpanel { background: var(--bg2); }
     /* The plate and the map's own dock both ran under the section bar, so their bottom edges were cut
        by it: that is the band of clipped rounded shapes. Both now end above the bar. */
     #viewer.active #viewer-host { margin-bottom: 80px; }
-    #map .dock { margin-bottom: 76px; }
   }
+  /* v139: the tab bar is fixed at every width, so the map dock clears it at every width. */
+  #map .dock { margin-bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
   /* v129: the dock was styled only inside the phone media query, so on a tablet its four buttons
      rendered as bare browser buttons in the plate's top-left corner. Same rules, all widths. */
   #vdock { position: absolute; left: 14px; right: 14px; bottom: 14px; display: flex; z-index: 5;
@@ -1037,6 +1038,27 @@ html[data-theme="night"] .mpanel { background: var(--bg2); }
     #viewer.active #sel-bar { z-index: 9 !important; }
     #viewer.active #sel-bar #sel-clear { order: 3; }
   }
+  /* v139: a closed sheet stays closed; the v138 flex rule outranked .vpanel.collapsed. */
+  @media (max-width: 899px) { #viewer.active .vpanel.collapsed { display: none; } }
+  /* v140 */
+  .msheet { bottom: calc(62px + env(safe-area-inset-bottom, 0px)); }
+  /* v141: Learn is a full screen; every control answers a press; the legend sits under the figure. */
+  .msheet { padding: 0; background: #0a1116; }
+  .msheet .mpanel { width: 100%; max-width: 640px; max-height: 100%; height: 100%; margin: 0 auto; overflow-y: auto; border: 0; border-radius: 0; }
+  .mgroup { margin: 14px 6px 4px; font-size: 13px; color: #5eead4; }
+  #menu-close { align-self: flex-end; min-height: 44px; }
+  button, .chip { transition: transform 120ms ease-out, filter 120ms ease-out; -webkit-tap-highlight-color: transparent; }
+  button:not(:disabled):active, .chip:active { transform: scale(.95); filter: brightness(1.3); }
+  .msheet .mpanel { animation: rise 220ms ease-out; }
+  @keyframes rise { from { transform: translateY(16px); opacity: 0; } }
+  #map .map-stage #sys-legend { bottom: 8px; }
+  #map .map-stage { padding-bottom: 34px; }
+  @media (prefers-reduced-motion: reduce) { .msheet .mpanel { animation: none; } button, .chip { transition: none; } }
+  #lesion-note { position: absolute; top: 8px; left: 8px; right: 8px; z-index: 5; padding: 8px 10px; font-size: 12px; line-height: 1.5; background: rgba(10, 17, 22, .92); color: #e9f3f6; border: 1px solid var(--line); border-radius: 10px; }
+  #angle-tag { position: absolute; left: 8px; top: 8px; z-index: 6; padding: 6px 12px; border-radius: 999px; background: #0a1116; color: #5eead4; font-weight: 700; }
+  #tool-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; flex: none; }
+  #tool-grid button { min-height: 48px; text-align: center; border: 1px solid var(--line); border-radius: 12px; }
+  body.low-end * { animation: none !important; transition: none !important; backdrop-filter: none !important; box-shadow: none !important; }
 </style>
 <!-- v107: opt-in performance overlay, only when the page is opened with ?perf=1 -->
 <script>if(/[?&]perf=1\b/.test(location.search)){var _ps=document.createElement("script");_ps.src="./perf.js";_ps.defer=true;document.head.appendChild(_ps);}</script>
@@ -1999,17 +2021,80 @@ document.addEventListener("DOMContentLoaded", function () {
       location.reload();
     });
   }
+  function openGuess() {
+    const list = Object.values(DATA.CASES).filter((c) => c.src).sort(() => Math.random() - 0.5);
+    let n = 0, score = 0;
+    const ov = document.createElement("div"); ov.className = "msheet"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-label", "Guess the diagnosis");
+    const panel = document.createElement("div"); panel.className = "mpanel"; ov.appendChild(panel); document.body.appendChild(ov);
+    const btn = (label, fn) => { const b = document.createElement("button"); b.type = "button"; b.textContent = label; b.addEventListener("click", fn); panel.appendChild(b); return b; };
+    const text = (t) => { const p = document.createElement("p"); p.textContent = t; panel.appendChild(p); };
+    const show = () => {
+      panel.textContent = ""; btn("✕ Close", () => ov.remove());
+      const c = list[n];
+      if (!c) { text("Finished: " + score + " / " + list.length); return; }
+      text("Case " + (n + 1) + " of " + list.length + " · score " + score);
+      const img = document.createElement("img"); img.src = c.src; img.alt = "Case image"; img.style.cssText = "width:100%;max-height:45vh;object-fit:contain;background:#000"; panel.appendChild(img);
+      const opts = [c, ...list.filter((o) => o !== c).sort(() => Math.random() - 0.5).slice(0, 3)].sort(() => Math.random() - 0.5);
+      const bs = opts.map((o) => btn(o.title, () => {
+        if (o === c) score++;
+        bs.forEach((b, i) => { b.disabled = true; if (opts[i] === c) b.textContent = "✓ " + c.title; });
+        text((o === c ? "Correct. " : "Not quite. ") + c.finding + " " + (c.pearl || ""));
+        text(c.source || "");
+        btn("Next case", () => { n++; show(); }).scrollIntoView({ block: "nearest" });
+      }));
+    };
+    show();
+  }
   function openMenu() {
     if (menuSheet) { closeMenu(); return; }
     menuSheet = document.createElement("div");
     menuSheet.className = "msheet"; menuSheet.setAttribute("role", "dialog"); menuSheet.setAttribute("aria-label", "Sections");
     const panel = document.createElement("div"); panel.className = "mpanel";
-    MENU_ITEMS.forEach(([k, t, d]) => {
+    const x = document.createElement("button"); x.type = "button"; x.id = "menu-close"; x.textContent = "✕ Close";
+    x.addEventListener("click", closeMenu); panel.appendChild(x);
+    /* v141: Cases lives in Learn, and the list is grouped by what the reader came to do. */
+    const GROUPS = [["Cases and practice", ["guess", "cases", "quickquiz"]], ["Read", ["positioning", "physio", "topics", "articles"]], ["Tools", ["viewer", "dicom"]], ["Settings and about", ["appearance", "effects", "sources", "credits", "privacy"]]];
+    const AR_GROUP = ["الحالات والتدريب", "اقرأ", "الأدوات", "الإعدادات"];
+    const order = GROUPS.flatMap((g) => g[1]);
+    const rank = (k) => (order.indexOf(k) + 1) || 99;
+    let lastGroup = -1;
+    const items = MENU_ITEMS.some((i) => i[0] === "cases") ? MENU_ITEMS : [["cases", "Cases", "Teaching imaging cases with questions"], ...MENU_ITEMS];
+    const all = [["guess", "Guess the diagnosis", "See the image first, then choose. Needs a connection for pictures."], ...items];
+    all.sort((a, b) => rank(a[0]) - rank(b[0])).forEach(([k, t, d]) => {
+      const gi = GROUPS.findIndex((g) => g[1].includes(k));
+      if (gi > lastGroup) {
+        lastGroup = gi;
+        const head = document.createElement("h3"); head.className = "mgroup";
+        head.textContent = (window.RADIEYE_CONFIG && window.RADIEYE_CONFIG.arabicUI) ? AR_GROUP[gi] : GROUPS[gi][0];
+        panel.appendChild(head);
+      }
       if (k === "articles" && !hasApprovedArticles()) return; // nothing approved: no menu entry, no empty section
       const b = document.createElement("button"); b.type = "button";
       const arM = (window.RADIEYE_CONFIG && window.RADIEYE_CONFIG.arabicUI && AR_MENU[k]) || null; b.innerHTML = `<b>${esc(arM ? arM[0] : t)}</b><span>${esc(arM ? arM[1] : d)}</span>`;
-      b.addEventListener("click", () => { const m = menuSheet; menuSheet = null; m.remove(); if (k === "appearance") openAppearance(); else if (k === "credits") openCredits(); else if (k === "sources") openSources(); else if (k === "privacy") openPrivacy(); else if (k === "quickquiz") window.openRadiEyeQuickQuiz && window.openRadiEyeQuickQuiz(ORGANS, openOrgan); else if (k === "dicom") location.href = "./dicom-viewer.html"; else if (k === "effects") { window.RadiEyeFx && window.RadiEyeFx.toggle(); } else openSection(k); });
+      b.addEventListener("click", () => { const m = menuSheet; menuSheet = null; m.remove(); if (k === "guess") openGuess(); else if (k === "appearance") openAppearance(); else if (k === "credits") openCredits(); else if (k === "sources") openSources(); else if (k === "privacy") openPrivacy(); else if (k === "quickquiz") window.openRadiEyeQuickQuiz && window.openRadiEyeQuickQuiz(ORGANS, openOrgan); else if (k === "dicom") location.href = "./dicom-viewer.html"; else if (k === "effects") { window.RadiEyeFx && window.RadiEyeFx.toggle(); } else openSection(k); });
       panel.appendChild(b);
+    });
+    /* v146: every tool in one place. Each entry presses the tool's own button. */
+    const TOOLS = [["Learning Lab", "#v-learning-lab"], ["Spotter", "#v-spotter-btn"], ["Review due", "#sr-review"], ["Quick search", "#q-search-btn"], ["Heartbeat", "#re-heart-btn", "layers"], ["X-ray beam effect", "#re-beam-btn", "xray"], ["Probe a point", "#probe-btn", "xray"], ["Auto-scan slices", "#cut-autoscan", "views"], ["Auto-rotate", "#v-rot", "views"], ["Graphics quality", "#v-quality", "views"], ["English + Arabic", "#v-bilingual-btn"]];
+    const th = document.createElement("h3"); th.className = "mgroup"; th.textContent = "All tools"; panel.appendChild(th);
+    const grid = document.createElement("div"); grid.id = "tool-grid"; panel.appendChild(grid);
+    x.after(th, grid);
+    TOOLS.forEach(([label, sel, tab]) => {
+      const t = document.createElement("button"); t.type = "button"; t.textContent = label; grid.appendChild(t);
+      t.addEventListener("click", () => {
+        closeMenu();
+        if (tab) go("viewer");
+        let tries = 0;
+        const run = () => {
+          const el = document.querySelector(sel);
+          if (el && (!tab || (window.viewer && window.viewer.setIsolate))) {
+            const d = tab && document.querySelector('#vdock [data-dock="' + tab + '"]');
+            if (d) d.click();
+            el.click(); if (tab) el.scrollIntoView({ block: "center" });
+          } else if (++tries < 60) setTimeout(run, 500);
+        };
+        run();
+      });
     });
     const credFoot = document.createElement("p");
     credFoot.className = "small";
@@ -2019,10 +2104,15 @@ document.addEventListener("DOMContentLoaded", function () {
     menuSheet.appendChild(panel);
     menuSheet.addEventListener("click", (e) => { if (e.target === menuSheet) closeMenu(); });
     document.body.appendChild(menuSheet);
-    panel.querySelector("button").focus();
+    x.focus();
   }
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && menuSheet) closeMenu(); });
   $("open-menu").addEventListener("click", openMenu);
+  /* v140: a visible way from the map to the 3D body. */
+  const to3d = document.createElement("button"); to3d.type = "button"; to3d.className = "dock-btn"; to3d.id = "map-to-3d";
+  to3d.innerHTML = '<span aria-hidden="true" style="font-weight:800;font-size:16px">3D</span>3D view';
+  to3d.addEventListener("click", () => go("viewer"));
+  document.querySelector("#map .dock").appendChild(to3d);
   /* v109: the model's licence sits on the model, and the word "credits" there opens the full page. */
   const plateCreditOpen = document.getElementById("plate-credit-open");
   if (plateCreditOpen) plateCreditOpen.addEventListener("click", (e) => { e.stopPropagation(); openCredits(); });
@@ -2030,7 +2120,7 @@ document.addEventListener("DOMContentLoaded", function () {
   document.querySelectorAll("[data-open]").forEach((b) => b.addEventListener("click", () => go(b.dataset.open)));
 
   /* ---------- v80: sharing, contact, and the visible error state ---------- */
-  const APP_VERSION = "v138";
+  const APP_VERSION = "v146";
   /* v107: share links follow the page they are made on, so a preview build shares preview links
      and the live site shares live links. Falls back to the published URL if the origin is odd. */
   const SITE_URL = (function () {
@@ -3246,9 +3336,9 @@ document.addEventListener("DOMContentLoaded", function () {
     host.appendChild(renderer.domElement);
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 100);
-    scene.add(new THREE.AmbientLight(0xffffff, 0.8));
+    scene.add(new THREE.AmbientLight(0xffffff, 0.45));
     scene.add(new THREE.HemisphereLight(0xdbeafe, 0x2a1c18, 0.35));
-    const key = new THREE.DirectionalLight(0xffffff, 1.2); key.position.set(3, 4, 5); scene.add(key);
+    const key = new THREE.DirectionalLight(0xffffff, 1.6); key.position.set(3, 4, 5); scene.add(key);
     const rim = new THREE.DirectionalLight(0x4fd1c5, 0.8); rim.position.set(-4, 2, -3); scene.add(rim);
     const pivot = new THREE.Group(); scene.add(pivot);
     const orient = new THREE.Group(); pivot.add(orient);
@@ -4080,6 +4170,24 @@ document.addEventListener("DOMContentLoaded", function () {
       });
       if (empty.length) console.info("RadiEye: structures with no mesh in this model: " + empty.join(", "));
     }
+    /* v139: the isolated meshes are resolved again whenever a layer arrives. */
+    function resolveIsolated() {
+      isolatedObjs = null;
+      if (!isolatedNames) return;
+      isolatedObjs = new Set();
+      isolatedNames.forEach((n) => {
+        const objs = structObjs(n);
+        if (!objs.length && cur && cur.done) console.warn("RadiEye: nothing to isolate for " + n + " in this model.");
+        objs.forEach((o) => isolatedObjs.add(o));
+      });
+    }
+    function refreshIsolation() {
+      if (!isolatedNames) return;
+      sceneVer++; drrSig = "";
+      resolveIsolated();
+      applyCats();
+      if (isolatedObjs.size) { frameVisible(1.35); centreIsolated(); }
+    }
     function structObjs(key) {
       if (!cur) return [];
       if (structIdxVer !== sceneVer || !structIdx) buildStructIndex();
@@ -4497,7 +4605,7 @@ document.addEventListener("DOMContentLoaded", function () {
         const chunkWorkQueued = () => {
           if (chunkQueued) return;
           chunkQueued = true;
-          requestAnimationFrame(() => { chunkQueued = false; if (cur !== st) return; applyCats(); report(); });
+          requestAnimationFrame(() => { chunkQueued = false; if (cur !== st) return; applyCats(); refreshIsolation(); report(); });
         };
         const seatSpine = () => {
           if (st.spineSeated || !st.scene.getObjectByName("L1")) return;
@@ -4524,7 +4632,7 @@ document.addEventListener("DOMContentLoaded", function () {
              when the record is created. Moving the vertebra and disc meshes +0.02 along z was measured
              with the 4,800-ray harness: Prone bone-first rays 8 -> 0, skin rays 766 -> 774. */
           seatSpine();
-          applyPose(); report();
+          applyPose(); if (st === cur) refreshIsolation(); report();
           // Only the record on screen may write the status line: a model that finished streaming
           // after the reader moved on must not speak for the one they are looking at.
           if (st.onReady && st === cur) st.onReady(rigPrereqs(st));
@@ -4533,7 +4641,7 @@ document.addEventListener("DOMContentLoaded", function () {
         applyMode();
         applyPose();
         applyCats();
-        if (isolatedSet) frameVisible();
+        refreshIsolation();
         report();
         if (st.done) finish();
         return { counts: st.counts, rig: !!st.rig, streaming: !st.done };
@@ -4924,19 +5032,51 @@ document.addEventListener("DOMContentLoaded", function () {
         });
         applyCats();
       },
+      /* v143: illustrative lesions. The geometry is changed, so the estimated X-ray shows it too. */
+      setLesion(kind) {
+        if (!cur) return null;
+        (cur.lesion || []).forEach(([m, g]) => { m.geometry.dispose(); m.geometry = g; });
+        cur.lesion = [];
+        this.setIsolate(null);
+        if (!kind) { this.invalidate(); return null; }
+        const re = { femur: /femur/i, humerus: /humerus/i, heart: /^heart/i }[kind];
+        let hits = []; cur.scene.traverse((o) => { if (o.isMesh && re.test(o.name)) hits.push(o); });
+        if (!hits.length) return null;
+        if (kind !== "heart") hits = [hits[0]];
+        hits.forEach((m) => {
+          const old = m.geometry, g = old.clone(), p = old.attributes.position;
+          const a = new Float32Array(p.count * 3);
+          for (let i = 0; i < p.count; i++) a.set([p.getX(i), p.getY(i), p.getZ(i)], i * 3);
+          g.setAttribute("position", new THREE.BufferAttribute(a, 3));
+          g.computeBoundingBox();
+          const bb = g.boundingBox, c = bb.getCenter(new THREE.Vector3()), size = bb.getSize(new THREE.Vector3()).toArray();
+          const long = size.indexOf(Math.max(...size)), side = (long + 1) % 3, mid = c.getComponent(long);
+          if (kind === "heart") {
+            for (let i = 0; i < a.length; i++) a[i] = c.getComponent(i % 3) + (a[i] - c.getComponent(i % 3)) * 1.3;
+          } else {
+            const idx = old.index ? Array.from(old.index.array) : [...Array(p.count).keys()];
+            const low = (i) => a[i * 3 + long] < mid;
+            const keep = [];
+            for (let t = 0; t < idx.length; t += 3) {
+              const n = low(idx[t]) + low(idx[t + 1]) + low(idx[t + 2]);
+              if (n === 0 || n === 3) keep.push(idx[t], idx[t + 1], idx[t + 2]);
+            }
+            const shift = size[side] * 0.25;
+            for (let i = 0; i < p.count; i++) if (low(i)) { a[i * 3 + side] += shift; a[i * 3 + long] += size[long] * 0.012; }
+            g.setIndex(keep);
+          }
+          g.computeBoundingBox(); g.computeBoundingSphere();
+          cur.lesion.push([m, old]); m.geometry = g;
+        });
+        this.setIsolate([...new Set(hits.map((m) => m.name))]);
+        this.invalidate();
+        return hits.map((m) => m.name);
+      },
       setIsolate(names) {
         isolatedNames = (names && names.length) ? names : null;
         sceneVer++; drrSig = "";
         isolatedSet = isolatedNames ? new Set(isolatedNames.map((n) => n.toLowerCase())) : null;
-        isolatedObjs = null;
-        if (isolatedNames) {
-          isolatedObjs = new Set();
-          isolatedNames.forEach((n) => {
-            const objs = structObjs(n);
-            if (!objs.length) console.warn("RadiEye: nothing to isolate for " + n + " in this model.");
-            objs.forEach((o) => isolatedObjs.add(o));
-          });
-        }
+        resolveIsolated();
         // v86: if the organ sits in a layer that has not arrived yet, fetch that layer next.
         if (isolatedSet && cur && cur.want && !cur.done) {
           isolatedNames.forEach((n) => { const sys = MESH_SYSTEM[String(n).toLowerCase()]; if (sys && !cur.systems.has(sys)) cur.want.add(sys); });
@@ -5127,6 +5267,67 @@ document.addEventListener("DOMContentLoaded", function () {
       dock.innerHTML = [["layers", "Layers"], ["poses", "Poses"], ["views", "Views"], ["xray", "X-Ray"]]
         .map(([k, label]) => `<button type="button" data-dock="${k}">${ico(k)}${label}</button>`).join("");
       host.appendChild(dock);
+      /* v142: imaging positions and joint ranges, reachable from the model itself. */
+      const pb = document.createElement("button"); pb.type = "button"; pb.id = "dock-positions"; pb.innerHTML = ico("poses") + "Positions";
+      dock.appendChild(pb);
+      pb.addEventListener("click", () => {
+        const ov = document.createElement("div"); ov.className = "msheet"; ov.id = "pos-sheet"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-label", "Positions and movement");
+        const esc2 = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+        ov.innerHTML = '<div class="mpanel"><button type="button" id="pos-close">✕ Close</button><h3 class="mgroup">Imaging positions</h3>'
+          + Object.entries(DATA.EX).map(([k, p]) => `<button type="button" data-pose="${k}"><b>${esc2(p.title || k)}</b></button>`).join("")
+          + '<h3 class="mgroup">Joint movement</h3>'
+          + [["nFlex", "Neck flexion", 50], ["rElbow", "Right elbow flexion", 140], ["rsAbd", "Right shoulder abduction", 170], ["rhFlex", "Right hip flexion", 110], ["rKnee", "Right knee flexion", 135]].map((m) => `<button type="button" data-move="${m[0]}" data-max="${m[2]}"><b>▶ ${m[1]}</b><span>0–${m[2]}°</span></button>`).join("")
+          + "</div>";
+        ov.addEventListener("click", (e) => {
+          const b = e.target.closest("button"); if (!b) return;
+          ov.remove();
+          if (b.dataset.move) playMove(b.dataset.move, +b.dataset.max, b.querySelector("b").textContent.slice(2));
+        });
+        document.body.appendChild(ov);
+      });
+      const angle = document.createElement("div"); angle.id = "angle-tag"; angle.hidden = true; host.appendChild(angle);
+      let moveTimer = 0;
+      async function playMove(key, max, name) {
+        clearInterval(moveTimer); if (!window.viewer) return;
+        angle.hidden = false; angle.textContent = "Preparing " + name + "…";
+        await window.viewer.preparePose();
+        let t = 0;
+        moveTimer = setInterval(() => {
+          t += 1; const v = Math.round(max * (1 - Math.cos(t / 30 * Math.PI)) / 2);
+          POSE[key] = v; window.viewer.refresh(); angle.textContent = name + " " + v + "°";
+          if (t >= 120) { clearInterval(moveTimer); angle.hidden = true; }
+        }, 50);
+      }
+      /* v143: fracture and disease button on the model. */
+      const lb = document.createElement("button"); lb.type = "button"; lb.id = "dock-lesion"; lb.innerHTML = ico("xray") + "Injury";
+      dock.appendChild(lb);
+      const note = document.createElement("div"); note.id = "lesion-note"; note.hidden = true; host.appendChild(note);
+      const LESIONS = [
+        ["femur", "Femur shaft fracture", "Transverse, displaced: a lucent line, broken cortex and shifted distal fragment. Image two views at 90°, including hip and knee."],
+        ["humerus", "Humerus shaft fracture", "Transverse, displaced. Image AP and lateral including shoulder and elbow; do not rotate the injured limb."],
+        ["heart", "Enlarged heart (cardiomegaly)", "On a PA chest film the heart is wider than half the thorax (cardiothoracic ratio above 0.5). AP views magnify it."]];
+      lb.addEventListener("click", () => {
+        const ov = document.createElement("div"); ov.className = "msheet"; ov.id = "lesion-sheet"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-label", "Injuries and disease");
+        ov.innerHTML = '<div class="mpanel"><button type="button">✕ Close</button><h3 class="mgroup">Show on the model</h3>'
+          + LESIONS.map((l) => `<button type="button" data-lesion="${l[0]}"><b>${l[1]}</b></button>`).join("")
+          + '<button type="button" data-lesion=""><b>Back to normal</b></button></div>';
+        ov.addEventListener("click", (e) => {
+          const b = e.target.closest("button"); if (!b) return;
+          ov.remove();
+          if (!b.hasAttribute("data-lesion") || !window.viewer) return;
+          const k = b.dataset.lesion, ok = window.viewer.setLesion(k || null), l = LESIONS.find((x) => x[0] === k);
+          note.hidden = !l;
+          if (!l) return;
+          note.textContent = ok ? l[1] + " (illustration, not a real case). " + l[2] : "This part is still loading. Try again in a moment.";
+          if (!ok) return;
+          let injured = true, xray = false;
+          const add = (label, fn) => { const x = document.createElement("button"); x.type = "button"; x.className = "chip"; x.textContent = label; x.style.margin = "6px 6px 0 0"; x.addEventListener("click", () => fn(x)); note.appendChild(x); };
+          note.appendChild(document.createElement("br"));
+          add("Show normal", (x) => { injured = !injured; if (injured) window.viewer.setLesion(k); else { window.viewer.setLesion(null); window.viewer.setIsolate(ok); } x.textContent = injured ? "Show normal" : "Show injured"; });
+          add("X-ray view", (x) => { xray = !xray; window.viewer.setMode(xray ? "xray" : "normal"); x.textContent = xray ? "Solid view" : "X-ray view"; });
+        });
+        document.body.appendChild(ov);
+      });
       const seg = document.createElement("div");
       seg.id = "vseg";
       seg.innerHTML = '<button type="button" data-vseg="map">Map</button><button type="button" data-vseg="3d" aria-pressed="true">3D</button>';
@@ -5209,14 +5410,13 @@ document.addEventListener("DOMContentLoaded", function () {
       const nav = document.createElement("nav");
       nav.id = "tabbar";
       nav.setAttribute("aria-label", "Sections");
-      nav.innerHTML = [["body", "Body"], ["cases", "Cases"], ["learn", "Learn"], ["progress", "Progress"]]
+      nav.innerHTML = [["body", "Body"], ["learn", "Learn"], ["progress", "Progress"]]
         .map(([k, label]) => `<button type="button" data-go="${k}">${ico(k)}${label}</button>`).join("");
       document.body.appendChild(nav);
       nav.addEventListener("click", (e) => {
         const b = e.target.closest("[data-go]"); if (!b) return;
         const t = b.dataset.go;
         if (t === "body") go("viewer");
-        else if (t === "cases") openSection("cases");
         else if (t === "learn") { const m = [...document.querySelectorAll("#open-menu")].find((x) => x.getBoundingClientRect().width > 0); if (m) m.click(); }
         else openSection("progress");
       });
@@ -5224,7 +5424,7 @@ document.addEventListener("DOMContentLoaded", function () {
         const top = (document.querySelector(".layer.active") || {}).id || "";
         document.body.classList.toggle("on-intro", top === "intro");
         const want = top === "viewer" || top === "map" ? "body"
-          : top === "section" ? (lastSection && /Cases/i.test(lastSection) ? "cases" : (lastSection && /progress/i.test(lastSection) ? "progress" : "learn"))
+          : top === "section" ? (lastSection && /progress/i.test(lastSection) ? "progress" : "learn")
           : "";
         nav.querySelectorAll("[data-go]").forEach((b) => {
           if (b.dataset.go === want) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
@@ -6489,6 +6689,8 @@ document.addEventListener("DOMContentLoaded", function () {
   /* ---------- body map ---------- */
   const SYS_COLOR = { Nervous: "#f2c94c", Endocrine: "#f08fc0", Respiratory: "#6cc8ff", Cardiovascular: "#ff6b6b", Digestive: "#ffa24d", Lymphatic: "#5fe3a1", Urinary: "#b59cff", Skeletal: "#e8e2d5", Muscular: "#d9786a" };
   const ORGANS = DATA.ORGANS;
+  /* v146: the Spotter needs these before any organ sheet has been opened. */
+  window.RADIEYE_ORGANS = ORGANS; window.RADIEYE_SYS = DATA.SYS; window.RADIEYE_CASES = DATA.CASES || [];
   const ORDER = ORGANS.map((o) => o.id);
   let meta = readMeta();
   readArray("radieye_seen").forEach((id) => { if (!(id in meta.seenAt)) meta.seenAt[id] = 1; });
@@ -6664,7 +6866,7 @@ document.addEventListener("DOMContentLoaded", function () {
   setMod("sys");
 
   /* dock panels */
-  document.querySelectorAll(".dock-btn").forEach((b) => b.addEventListener("click", () => {
+  document.querySelectorAll(".dock-btn[data-panel]").forEach((b) => b.addEventListener("click", () => {
     const panel = $(b.dataset.panel);
     const open = !panel.classList.contains("open");
     document.querySelectorAll(".panel").forEach((p) => p.classList.remove("open"));
@@ -8991,5 +9193,15 @@ window.showRadiEyeToast = function(msg) {
   }, { passive: true, capture: true });
 })();
 </script>
+<script>
+/* v145: a returning reader goes straight past the splash. */
+(function () {
+  var btn = document.getElementById("enter"); if (!btn) return;
+  var seen = false; try { seen = localStorage.getItem("radieye_seen") === "1"; } catch (_) {}
+  btn.addEventListener("click", function () { try { localStorage.setItem("radieye_seen", "1"); } catch (_) {} });
+  if (seen) window.addEventListener("load", function () { setTimeout(function () { btn.click(); }, 300); });
+})();
+</script>
+<script>if ((navigator.deviceMemory && navigator.deviceMemory <= 4) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4)) document.body.classList.add("low-end");</script>
 </body>
 </html>

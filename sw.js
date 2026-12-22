@@ -1,5 +1,5 @@
 // RadiEye service worker. Bump CACHE whenever index.html, vendor files or models change.
-const CACHE = "radieye-v138";
+const CACHE = "radieye-v146";
 const IMG_CACHE = "radieye-img-v1";   // pictures from Wikimedia Commons that the user has already opened
 const IMG_MAX = 60;
 const CORE = [
@@ -47,7 +47,7 @@ self.addEventListener("activate", (e) => {
 
 // Files that change with every release. Everything else this app ships (models, vendor
 // libraries, icons) is versionless, so it stays cache first.
-const APP_FILES = ["", "index.html", "dicom-viewer.html", "articles.js", "content/feed.json", "manifest.webmanifest", "sw.js"];
+const APP_FILES = ["", "index.html", "dicom-viewer.html", "articles.js", "perf.js", "v107-modes.js", "v108-joints.js", "content/feed.json", "manifest.webmanifest", "sw.js"];
 
 function appPath(url) {
   const scope = new URL(self.registration.scope);
