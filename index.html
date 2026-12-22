@@ -20,7 +20,7 @@
   document.documentElement.setAttribute("data-theme-choice", stored);
 })();
 </script>
-<title>RadiEye v117 — Anatomy &amp; Medical Imaging</title>
+<title>RadiEye v118 — Anatomy &amp; Medical Imaging</title>
 <meta name="description" content="Interactive anatomy and medical imaging reference: a 3D body, X-ray, CT, MRI and ultrasound views, and patient positioning. For teaching, not for diagnosis.">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
@@ -3667,7 +3667,7 @@ html[data-theme="night"] .mpanel { background: var(--bg2); }
       o.traverse((c) => { if (c.isMesh) out.push(c); });
       return out;
     }
-    function frameVisible() {
+    function frameVisible(padFactor) {
       if (!cur) return;
       /* v116: refresh from the top of the tree. The model sits under the pivot and orientation groups,
          so a body that has been laid down has different world bounds, and updating only cur.scene
@@ -3691,7 +3691,8 @@ html[data-theme="night"] .mpanel { background: var(--bg2); }
       const wSpan = Math.abs(size.x * right.x) + Math.abs(size.y * right.y) + Math.abs(size.z * right.z);
       const hSpan = Math.abs(size.x * up.x) + Math.abs(size.y * up.y) + Math.abs(size.z * up.z);
       const dV = (hSpan / 2) / tanV, dH = (wSpan / 2) / (tanV * aspect);
-      targetDist = clamp(Math.max(dV, dH) * 1.35, 0.8, 6);
+      /* v118: the whole body is framed with a little more air than an isolated structure. */
+      targetDist = clamp(Math.max(dV, dH) * (padFactor || 1.35), 0.8, 6);
       tFramePanX = c.x; tFramePanY = c.y; tFramePanZ = c.z;
     }
     /* v116: one refit for whatever is on screen now. Called after anything that turns the body: a
@@ -3721,7 +3722,7 @@ html[data-theme="night"] .mpanel { background: var(--bg2); }
       if (!cur) return;
       const cats = visibleCats();
       if (cats.length === 1 && !isolatedSet) frameVisible();
-      else if (cats.length > 1 && !isolatedSet) { tFramePanX = 0; tFramePanY = 0; tFramePanZ = 0; targetDist = 6.2; }
+      else if (cats.length > 1 && !isolatedSet) { frameVisible(1.6); }
     }
     // v89: zoom and centre on the region a projection covers, by mesh name.
     function frameNames(names, joint, pad) {
@@ -4328,7 +4329,7 @@ html[data-theme="night"] .mpanel { background: var(--bg2); }
           isolatedNames.forEach((n) => { const sys = MESH_SYSTEM[String(n).toLowerCase()]; if (sys && !cur.systems.has(sys)) cur.want.add(sys); });
         }
         applyCats();
-        if (isolatedSet) frameVisible(); else { targetDist = 6.2; panX = 0; panY = 0; tFramePanX = 0; tFramePanY = 0; tFramePanZ = 0; }
+        if (isolatedSet) frameVisible(); else { panX = 0; panY = 0; frameVisible(1.6); }
         const sIso = document.getElementById("sel-isolate");
         if (sIso) sIso.textContent = isolatedSet ? "Show all" : "Isolate";
       },
@@ -4880,6 +4881,14 @@ html[data-theme="night"] .mpanel { background: var(--bg2); }
   document.querySelectorAll("#tab-pose button, #tab-pose [data-preset]").forEach((b) => b.addEventListener("click", () => { if (viewer) viewer.preparePose(); }, { capture: true }));
   document.querySelectorAll("#tab-pose input[type=range]").forEach((r) => r.addEventListener("pointerdown", () => { if (viewer) viewer.preparePose(); }, { capture: true, passive: true }));
 
+  /* v118: on a phone the tool panel took a quarter of the screen under a plate that only had a third
+     of it. The panel starts collapsed on a small screen; one tap on "Show tools" brings it back. */
+  if (window.matchMedia("(max-width: 560px)").matches) {
+    const vp = document.querySelector(".vpanel");
+    if (vp) vp.classList.add("collapsed");
+    const vb = $("v-panel");
+    if (vb) vb.textContent = "Show tools";
+  }
   $("v-panel").addEventListener("click", () => {
     const panel = document.querySelector(".vpanel");
     const hidden = panel.classList.toggle("collapsed");

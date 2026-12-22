@@ -1,5 +1,22 @@
 # RadiEye Changelog
 
+## v118 (The plate owns the phone screen)
+
+Base: v117. No new features.
+
+- **The tool panel starts collapsed on a small screen.** At 380x844 the plate had 304 px of an 844 px
+  viewport (36.0%) while the panel under it took 205 px (24.3%) and the rest went to the top bar and the
+  control rows. Below 560 px the panel now starts collapsed behind the existing "Show tools" chip, one
+  tap away, and every control is still reachable in one tap. Measured: plate 304 -> 509 px, 36.0% ->
+  60.3% of the viewport; tapping "Show tools" restores the panel exactly as before (205 px, plate 304).
+- **The whole body is framed to the plate instead of a fixed camera distance.** The default frame was
+  targetDist = 6.2 regardless of the plate's shape, so a tall phone plate got the same distance as a
+  wide desktop one and the model sat small in the middle. The default and "Show all" frames now use the
+  same fit-to-plate-aspect measurement the isolation frame uses, with a little more air (factor 1.6).
+  Measured at 380x844: the model goes from 196x506 px to 332x852 px, 84% of the plate height, wholly
+  inside it.
+- Cache name is `radieye-v118`.
+
 ## v117 (Leaving 3D stops opening a quiz, and Show all ends the isolation)
 
 Base: v116. No new features.

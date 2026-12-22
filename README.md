@@ -1,6 +1,10 @@
-# RadiEye v117: Anatomy & Medical Imaging
+# RadiEye v118: Anatomy & Medical Imaging
 
 Educational anatomy and radiology website. Not for diagnosis.
+
+## What changed in v118
+
+On a phone the 3D plate now gets most of the screen: the tool panel starts collapsed behind "Show tools" and the whole body is framed to the plate instead of at a fixed distance. The plate goes from 36.0% of the viewport to 60.3%, and the model from 196x506 px to 332x852 px. Details in `CHANGELOG.md`.
 
 ## What changed in v117
 
