@@ -1,5 +1,16 @@
 # RadiEye Changelog
 
+## v104 (The equipment section finished, and the final file)
+
+Base: v103. The three remaining equipment articles, so the section is complete as it was specified. Everything from v101, v102 and v103 is in this tree.
+
+- **Mammography units.** Dedicated technique rather than a small radiography room: the two standard screening views (craniocaudal and mediolateral oblique), the additional diagnostic views, screening with double reading against diagnostic work with a radiologist present, and the one hardware difference the sources actually support - focal spots of 0.3 and 0.6 mm against 1.0 and 1.2 mm in general radiography.
+- **Fluoroscopy units.** Real-time viewing as the design constraint: 0.5-5 mA with continuous or near-continuous exposure, the chain from generator through tube, table, image intensifier, optical distributor and camera to the display, and flat panel detectors replacing the intensifier.
+- **Quality assurance and testing.** The tests in a published programme, named as it names them: detector calibration, image plate erasure for CR, image display quality, mechanical inspection, x-ray to light field and detector alignment, exposure index consistency - each with a procedure, a performance criterion and a corrective action.
+- **Honest gaps, stated in the articles themselves.** Mammography's target and filter materials, AEC, grids, compression force and dose are not covered, because no source was read for them in this pass. QA tolerances and frequencies are not reproduced, because they differ by jurisdiction and modality.
+- **Equipment now holds 12 items**: the six lectures from her channel and six written articles.
+- Cache name is `radieye-v104`.
+
 ## v103 (An Equipment section)
 
 Base: v102. The site now has equipment material in the Articles section, in two halves: what the author already recorded, and what was written for the site.

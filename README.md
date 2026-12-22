@@ -1,6 +1,10 @@
-# RadiEye v103: Anatomy & Medical Imaging
+# RadiEye v104: Anatomy & Medical Imaging
 
 Educational anatomy and radiology website. Not for diagnosis.
+
+## What changed in v104
+
+The equipment section is complete: six equipment articles written for RadiEye with their sources listed (X-ray tube, generators and rectification, CT scanner hardware, mammography units, fluoroscopy units, quality assurance and testing), plus the author's six equipment and physics lectures, all under one Equipment filter. Details in `CHANGELOG.md`.
 
 ## What changed in v103
 

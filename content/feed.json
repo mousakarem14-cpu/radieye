@@ -5151,6 +5151,176 @@
      "url": "https://radiopaedia.org/articles/slip-ring-ct"
     }
    ]
+  },
+  {
+   "id": "eq-mammography",
+   "status": "approved",
+   "kind": "equipment",
+   "title": "Mammography units: a dedicated machine, not a small X-ray room",
+   "title_ar": "",
+   "topic": "Equipment",
+   "topic_ar": "الأجهزة",
+   "date": "2026-12-22",
+   "reading_minutes": 5,
+   "summary_en": "Mammography is its own radiographic technique with its own machine, its own two standard views and its own reading routine. What makes the unit different, and what this article does not cover about the hardware.",
+   "summary_ar": "التصوير الشعاعي للثدي تقنية مستقلة بجهازها ووضعيتيها القياسيتين وطريقة قراءتها. يشرح المقال ما يميز الجهاز، وما لا يغطيه المقال من تفاصيل العتاد.",
+   "licence": "original",
+   "source": "RadiEye",
+   "journal": "RadiEye",
+   "url": "",
+   "author": "RadiEye",
+   "author_ar": "",
+   "author_url": "",
+   "series": "Equipment",
+   "review": "pending",
+   "organs": [],
+   "cases": [],
+   "body": [
+    {
+     "p": "Mammography is a dedicated radiographic technique for imaging the breast, and it differs significantly from the rest of diagnostic imaging rather than being a small version of it."
+    },
+    {
+     "h": "Two standard views, and then some"
+    },
+    {
+     "p": "The standard screening study is two projections of each breast: craniocaudal and mediolateral oblique. A diagnostic study adds views to work up an abnormality - coned views, a cleavage view, a compression view, a lateral view, a mediolateral view."
+    },
+    {
+     "p": "Screening is performed on asymptomatic people to find disease early, and in many countries the images are double-read: two independent readers, with any disagreement going to a third. Diagnostic work is done with a radiologist on site, involved at every step."
+    },
+    {
+     "h": "What makes the machine different"
+    },
+    {
+     "p": "The focal spot is the clearest hardware difference: mammography uses the smallest spots in radiography, 0.3 mm and 0.6 mm, where general radiography uses 1.0 mm and 1.2 mm. A smaller spot resolves finer structure, and the price is heat capacity, which is why a mammography tube is built for many short exposures rather than a few large ones."
+    },
+    {
+     "h": "What this does not cover"
+    },
+    {
+     "p": "Target and filter materials, automatic exposure control, anti-scatter grids, compression force and breast dose are not covered here: I did not read a source for them in this pass, so I am not writing numbers about them."
+    }
+   ],
+   "refs": [
+    {
+     "label": "Mammography. Radiopaedia.org (rID-1644)",
+     "url": "https://radiopaedia.org/articles/mammography"
+    },
+    {
+     "label": "Shetty A. Focal spot. Radiopaedia.org (rID-29771)",
+     "url": "https://radiopaedia.org/articles/focal-spot"
+    }
+   ]
+  },
+  {
+   "id": "eq-fluoroscopy",
+   "status": "approved",
+   "kind": "equipment",
+   "title": "Fluoroscopy units: an X-ray system built to be watched",
+   "title_ar": "",
+   "topic": "Equipment",
+   "topic_ar": "الأجهزة",
+   "date": "2026-12-22",
+   "reading_minutes": 5,
+   "summary_en": "Fluoroscopy is the only radiographic modality where the image is watched while it is made. Low current, a detector that converts the beam into an optical image, and a chain that ends at a monitor rather than a film.",
+   "summary_ar": "التنظير التألقي هو الوسيلة الوحيدة التي تُشاهد صورتها أثناء تكوينها. تيار منخفض، وكاشف يحوّل الشعاع إلى صورة ضوئية، وسلسلة تنتهي عند شاشة لا عند فيلم.",
+   "licence": "original",
+   "source": "RadiEye",
+   "journal": "RadiEye",
+   "url": "",
+   "author": "RadiEye",
+   "author_ar": "",
+   "author_url": "",
+   "series": "Equipment",
+   "review": "pending",
+   "organs": [],
+   "cases": [],
+   "body": [
+    {
+     "p": "Fluoroscopy allows real-time x-ray viewing of a patient with high temporal resolution. That single requirement - a picture now, and another one immediately after - is what shapes the whole machine."
+    },
+    {
+     "h": "Low current, continuously"
+    },
+    {
+     "p": "A fluoroscopic unit runs at low current, 0.5 to 5 mA, with continuous or near-continuous exposure. The images carry a relatively low signal-to-noise ratio, and that is an accepted trade: they are good enough for positioning and for procedures that are guided rather than diagnosed from a single still."
+    },
+    {
+     "h": "The chain from beam to screen"
+    },
+    {
+     "p": "A fluoroscopy system is a chain: generator, tube with its filtration and collimation, patient table, then an image intensifier that converts the x-rays leaving the patient into an optical image, an optical distributor that sends that image to a camera, and a display or recording device. Add a computer and the same chain produces digital subtraction angiography."
+    },
+    {
+     "p": "The image intensifier is the part that has been changing: flat panel detectors, of the kind used in direct digital radiography, have been replacing it."
+    },
+    {
+     "h": "What this does not cover"
+    },
+    {
+     "p": "Dose rates, pulsed versus continuous operation, magnification modes, last-image hold and occupational protection are not covered here. This article describes what the machine is made of, not how to run a case on it."
+    }
+   ],
+   "refs": [
+    {
+     "label": "Fluoroscopy. Radiopaedia.org",
+     "url": "https://radiopaedia.org/articles/fluoroscopy"
+    },
+    {
+     "label": "Image intensifier. Radiopaedia.org",
+     "url": "https://radiopaedia.org/articles/image-intensifier"
+    }
+   ]
+  },
+  {
+   "id": "eq-qa",
+   "status": "approved",
+   "kind": "equipment",
+   "title": "Quality assurance and testing: what gets checked, and what happens when it fails",
+   "title_ar": "",
+   "topic": "Equipment",
+   "topic_ar": "الأجهزة",
+   "date": "2026-12-22",
+   "reading_minutes": 5,
+   "summary_en": "A quality assurance programme for X-ray apparatus is a list of tests with a procedure, a performance criterion and a corrective action for each. What those tests are, taken from a published programme rather than invented.",
+   "summary_ar": "برنامج ضمان الجودة لأجهزة الأشعة قائمة اختبارات لكل منها إجراء ومعيار أداء وإجراء تصحيحي. يعرض المقال هذه الاختبارات كما وردت في برنامج منشور لا كما تُخمَّن.",
+   "licence": "original",
+   "source": "RadiEye",
+   "journal": "RadiEye",
+   "url": "",
+   "author": "RadiEye",
+   "author_ar": "",
+   "author_url": "",
+   "series": "Equipment",
+   "review": "pending",
+   "organs": [],
+   "cases": [],
+   "body": [
+    {
+     "p": "Quality assurance is not a single annual visit. A published programme for X-ray apparatus used in diagnostic imaging sets out a list of tests, and for each one a background, an equipment list, an analysis with performance criteria, and a corrective action."
+    },
+    {
+     "h": "What the tests cover"
+    },
+    {
+     "p": "The published programme covers detector calibration; image plate erasure for computed radiography systems; image display quality; mechanical inspection; alignment between the x-ray field, the light field and the detector; and consistency of the exposure index."
+    },
+    {
+     "p": "Two things are worth noticing in that list. The first is that half of it is not about the x-ray tube at all: the detector and the display are where a digital image is actually made and read, so they are where a constancy test belongs. The second is that every test has a written corrective action, because a measurement with no defined response is not a test, it is a note."
+    },
+    {
+     "h": "What this does not cover"
+    },
+    {
+     "p": "The specific tolerances, test frequencies and the regulatory framework differ by jurisdiction and by modality, and are not reproduced here. Mammography and CT have their own programmes with their own limits. For a real department, the published programme and the local regulator's requirements are the documents that apply, not this summary."
+    }
+   ],
+   "refs": [
+    {
+     "label": "Radiation Protection, Department of Health Tasmania. Recommended Quality Assurance Programme for X-ray Apparatus used in Diagnostic Imaging (2021)",
+     "url": "https://www.health.tas.gov.au/sites/default/files/2021-12/Recommended_Quality_Assurance_Programme_for_X-ray_Apparatus_DoHTasmania2021.pdf"
+    }
+   ]
   }
  ]
 }
