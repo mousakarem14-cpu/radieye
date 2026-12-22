@@ -20,7 +20,7 @@
   document.documentElement.setAttribute("data-theme-choice", stored);
 })();
 </script>
-<title>RadiEye v136 — Anatomy &amp; Medical Imaging</title>
+<title>RadiEye v138 — Anatomy &amp; Medical Imaging</title>
 <meta name="description" content="Interactive anatomy and medical imaging reference: a 3D body, X-ray, CT, MRI and ultrasound views, and patient positioning. For teaching, not for diagnosis.">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
@@ -954,7 +954,16 @@ html[data-theme="night"] .mpanel { background: var(--bg2); }
        the sheet at 71% of the screen */
     #viewer.active .vpanel { flex: 0 0 71vh; min-height: 71vh; height: 71vh; max-height: 71vh; border-radius: 22px 22px 0 0; border-top: 1px solid rgba(94, 234, 212, .2);
       box-shadow: 0 -20px 50px rgba(0, 0, 0, .6); background: #0b161c; }
-    #viewer.active #sheet-close { position: sticky; top: 6px; float: right; z-index: 8; font-size: 11px; padding: 4px 10px; height: auto; }
+    /* v138: the band does not scroll and is opaque; Close is centred in it at the right */
+    /* v138: the sheet is a column now: a fixed band, then a scroll body */
+    #viewer.active .vpanel { display: flex; flex-direction: column; overflow: hidden !important; }
+    #viewer.active #sheet-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+    /* v138: the structures list was a 170 px nested scroller inside the sheet, so an expanded group
+       ended in a sliced row and its last chip was only reachable by scrolling a second container.
+       In the sheet it grows to its full height and the sheet body is the only scroller. */
+    #viewer.active #struct-list { max-height: none !important; overflow: visible !important; }
+    #viewer.active #sheet-head { position: sticky; top: 0; z-index: 9; display: flex; align-items: center; justify-content: flex-end; height: 32px; margin: 0 -12px 6px; padding: 0 12px; background: #0b161c; border-bottom: 1px solid rgba(255, 255, 255, .06); }
+    #viewer.active #sheet-close { position: static; float: none; font-size: 11px; padding: 4px 10px; height: auto; }
     #viewer.active .vpanel::before { content: ""; display: block; width: 40px; height: 4px; border-radius: 3px;
       background: #31474f; margin: 9px auto 6px; }
     /* v132 UX polish: keep Layers sheet controls clear of #tabbar */
@@ -977,7 +986,10 @@ html[data-theme="night"] .mpanel { background: var(--bg2); }
       flex: 0 0 auto !important;
       height: auto !important;
       min-height: 0 !important;
-      max-height: calc(100vh - 62px - env(safe-area-inset-bottom, 0px) - 240px) !important;
+      /* v137: the sheet may not eat the plate. Its top edge stops at least 34vh below the top of the
+         plate, so the plate keeps a usable floor at every scroll position, and the sheet never
+         exceeds 60vh. --plate-top is written by resize() from the plate's own rect. */
+      max-height: min(60vh, calc(100vh - 62px - env(safe-area-inset-bottom, 0px) - 8px - var(--plate-top, 155px) - 34vh)) !important;
       z-index: 6;
       margin-bottom: 0;
     }
@@ -2018,7 +2030,7 @@ document.addEventListener("DOMContentLoaded", function () {
   document.querySelectorAll("[data-open]").forEach((b) => b.addEventListener("click", () => go(b.dataset.open)));
 
   /* ---------- v80: sharing, contact, and the visible error state ---------- */
-  const APP_VERSION = "v136";
+  const APP_VERSION = "v138";
   /* v107: share links follow the page they are made on, so a preview build shares preview links
      and the live site shares live links. Falls back to the published URL if the origin is odd. */
   const SITE_URL = (function () {
@@ -3580,6 +3592,9 @@ document.addEventListener("DOMContentLoaded", function () {
       if (!w || !h) return;
       renderer.setSize(w, h, false);
       renderer.domElement.style.height = h + "px";
+      /* v137: the sheet's cap is measured from the plate's own top edge, so the plate keeps its floor */
+      const hr0 = host.getBoundingClientRect();
+      if (hr0.top > 0) document.documentElement.style.setProperty("--plate-top", Math.round(hr0.top) + "px");
       /* v134: setSize clears the drawing buffer. Nothing marked the frame dirty, so on the on-demand
          loop the plate stayed cleared after the sheet resized it: a black plate over a live, correctly
          sized, connected canvas, with no error and no status change. This is that one line. */
@@ -5091,11 +5106,23 @@ document.addEventListener("DOMContentLoaded", function () {
       /* v136: the sheet is pinned above the tab bar and covers the dock, so it needs its own way out */
       const sheetEl = document.querySelector("#viewer .vpanel");
       if (sheetEl && !document.getElementById("sheet-close")) {
+        /* v138: a fixed header band at the top of the sheet. Close lives in it, centred at the right,
+           and the band is opaque, so nothing in the scroll area can render over the Close pill. */
+        const head = document.createElement("div");
+        head.id = "sheet-head";
         const cb = document.createElement("button");
         cb.id = "sheet-close"; cb.type = "button"; cb.className = "chip"; cb.textContent = "Close";
         cb.setAttribute("aria-label", "Close the sheet");
         cb.addEventListener("click", () => { if (window.__closeDock) window.__closeDock(); });
-        sheetEl.insertBefore(cb, sheetEl.firstChild);
+        head.appendChild(cb);
+        /* v138: everything else moves into its own scroll body, which starts below the band, so no
+           control in the scroll area can overlap the band or the Close pill. */
+        const body = document.createElement("div");
+        body.id = "sheet-body";
+        const moving = [...sheetEl.childNodes];
+        sheetEl.insertBefore(head, sheetEl.firstChild);
+        moving.forEach((n) => body.appendChild(n));
+        sheetEl.appendChild(body);
       }
       dock.innerHTML = [["layers", "Layers"], ["poses", "Poses"], ["views", "Views"], ["xray", "X-Ray"]]
         .map(([k, label]) => `<button type="button" data-dock="${k}">${ico(k)}${label}</button>`).join("");

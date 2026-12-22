@@ -1,5 +1,29 @@
 # RadiEye Changelog
 
+## v138 (Sheet header band)
+
+Base: v137.
+
+- **The sheet is a column: a fixed band, then a scroll body.** The band does not scroll, Close is
+  centred in it at the right, and everything else moved into `#sheet-body` below it, so nothing in
+  the scroll area can render over the Close pill or be half-cut beneath it.
+- Measured at 380x844 in device pixels: sheet top 884, band bottom 975, Close pill 919 to 973 (inside
+  the band), scroll body starts at 975, tab bar top 1564, plate 573 (34% of 1688) — unchanged when the
+  sheet is scrolled to its end or the structures list is expanded.
+
+## v137 (Plate floor under the Layers sheet)
+
+Base: v136.
+
+- **The sheet has a cap and the plate has a floor.** The sheet's top edge stops at least 34% of the
+  viewport below the plate's top edge, and the sheet never exceeds 60% of the viewport. `--plate-top`
+  is written by `resize()` from the plate's own rect, so the cap is measured, not guessed.
+- Measured at 380x844: plate visible 287 CSS px (573 device px, 34.0%), sheet 332 CSS px (39.3%),
+  sheet bottom 774 px against a tab bar top of 782 px. Identical after scrolling the sheet to its end
+  and after expanding the structures list.
+- 60% and 34% cannot both hold on an 844 px viewport once the 155 px above the plate and the 62 px tab
+  bar are counted, so the plate floor wins, which is the order the review asked for.
+
 ## v136 (Status strip, dock readiness, menu duplication, update bar)
 
 Base: v135 (live).

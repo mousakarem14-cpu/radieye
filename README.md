@@ -1,6 +1,14 @@
-# RadiEye v136: Anatomy & Medical Imaging
+# RadiEye v138: Anatomy & Medical Imaging
 
 Educational anatomy and radiology website. Not for diagnosis.
+
+## What changed in v138
+
+The Layers sheet has a fixed header band that does not scroll, with Close centred in it, and its content in a separate scroll body below the band, so no control in the scroll area can overlap the Close pill. Everything in v137 is included, including the plate floor. Not for live. Details in `CHANGELOG.md`.
+
+## What changed in v137
+
+The Layers sheet may no longer eat the 3D plate. Its top edge stops at least 34% of the viewport below the top of the plate, so the plate keeps a usable floor at every scroll position, and the sheet never exceeds 60% of the viewport. Measured at 380x844: plate 287 CSS px (573 device px, 34%), sheet 332 CSS px, 8 px clear of the tab bar, unchanged when the sheet is scrolled to its end or the structures list is expanded. Everything in v136 is included. Not for live. Details in `CHANGELOG.md`.
 
 ## What changed in v136
 
