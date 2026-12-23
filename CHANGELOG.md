@@ -1,3 +1,39 @@
+## v182 - 2026-12-23
+
+- The spine is rebuilt from the Human Reference Atlas vertebrae. Geometry only: the rig, the poses,
+  the layers, the projections and every other mesh are untouched. 124,220 triangles in 48 parts
+  becomes 144,044 in 48 parts, and the file gets smaller, 817 KB to 587 KB (gzip 720 KB to 430 KB),
+  because the new meshes are properly welded. The spine screen loads faster with more detail on it:
+  measured in the app, spine attached at 2,377 ms on v180 and 2,324 ms here, and on a 6x CPU
+  throttle, 7,998 ms against 7,476 ms, with the model ready at 5,575 ms against 4,858 ms.
+- **Why the vertebrae changed.** The old spine was 2,588 triangles a vertebra, decimated from
+  BodyParts3D, and it read as a smooth block on the one screen the teaching hangs on. The HRA male
+  vertebrae are 320,442 triangles over 24 bones (C1 16,080, L5 4,046), modelled from the Visible
+  Human, with the foramina, the articular facets and the spinous and transverse processes actually
+  present. They are CC BY 4.0 (the repository's own LICENSE file), which is inside the model-asset
+  rule; Z-Anatomy and RSU stay excluded for share-alike and non-commercial.
+- **Per-bone allocation, not one ratio.** A flat 4x cut would have taken L3 from 3,272 triangles to
+  about 1,000, because the HRA lumbar bones are already low-poly at source (about 4.1k each). That is
+  exactly backwards: the lumbar column is where the disc cases teach. So the budget is allocated per
+  bone - the five lumbar vertebrae keep 85 to 98 percent of their source (3,566 to 4,078 triangles
+  each), the cervical and thoracic take about 20 percent (2,986 to 3,602 each) - and every one of the
+  24 bones ends up above the triangle count it has today. Total 79,988 triangles over the 24 bones.
+- **Fit.** One global similarity from the 24 matching bone centroids (scale 0.948, a 165 degree yaw
+  and a 2 degree tilt: the HRA model faces the other way), then each bone placed on today's bone
+  centroid with its own uniform scale so its envelope matches today's bone. Worst bounding-box centre
+  shift 6.6 mm on a 30 mm tall bone, most 1 to 3 mm, so the ribs, the cord and the discs keep their
+  articulation. Node names are unchanged (C1..C7, T1..T12, L1..L5), so selection, search, the case
+  highlights, seatSpine()'s +0.02 z shift and the three region groups all work as before.
+- **The sacrum and the 23 discs are untouched.** They carry the same geometry as v180: same vertex
+  and triangle counts in all 24 parts, and every point within 0.008 mm of where v180 has it. The
+  residue is re-quantization, because the file is recompressed and meshopt reorders the vertex buffer,
+  so a byte match is not available; measured as nearest-point distance, not assumed. They are still
+  BodyParts3D, and the disc herniation cases depend on them. The spine carries positions only, as before, so attachSpine() still computes the normals and
+  fixWinding() still checks the winding by signed volume.
+- No weight bake is involved: the spine is cat "Skeleton", which is not in SKINNED_CATS, so it never
+  enters buildBodySkin and never reads models/v86/weights-v172-*.json. Under a pose each vertebra is
+  moved rigidly by its region group, so this change cannot touch the shoulder.
+
 ## v180 - 2026-12-23
 
 - Arabic interface, slice 1: the 3D view, the organ card and the organ sheet are Arabic, and

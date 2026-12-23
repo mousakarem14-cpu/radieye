@@ -32,6 +32,29 @@ the poses and every measurement in this project sit on it.
 
 **MakeHuman (3D).** The bundled assets (base mesh and proxies, targets and modifiers, textures, clothes, poses and expressions) are released under **CC0 1.0 Universal** (LICENSE.md, section C). Section D states that the MakeHuman project "makes no claim whatsoever" over output such as exports to files, saved model files, renderings and screenshots, and regards them as the user's own data. The MakeHuman *source code* is **AGPL** (section B); that covers the program, not the output used here. Source: https://github.com/makehumancommunity/makehuman/blob/master/LICENSE.md
 
+**Vertebrae (3D, rebuilt in v182).** The 24 vertebrae of the spine are not BodyParts3D. They are
+the Human Reference Atlas reference object "Vertebrae, Male, v1.2", modelled from the Visible Human
+data of the U.S. National Library of Medicine.
+
+- Source: https://github.com/hubmapconsortium/ccf-3d-reference-object-library, file
+  `VH_Male/v1.2/VH_M_Vertebrae.glb` (12,578,172 bytes, 24 bones, 320,442 triangles), Human Reference
+  Atlas (HuBMAP). Library page: https://humanatlas.io/3d-reference-library
+- Licence: **CC BY 4.0** (https://creativecommons.org/licenses/by/4.0/). Read from the repository's
+  own LICENSE file, which is the full CC BY 4.0 text, and stated on the library page: "All HRA 3D
+  reference objects are released under Attribution 4.0 International (CC BY 4.0)."
+- Attribution: "Vertebrae reference organ, Human Reference Atlas (HuBMAP), licensed CC BY 4.0.
+  Changes made: each vertebra was simplified, uniformly scaled and fitted to this body model, and the
+  file is re-encoded with meshopt."
+- Changes, precisely: one global similarity transform (scale 0.948, 165 degree yaw, 2 degree tilt)
+  plus a per-bone uniform scale and a per-bone translation onto this model's existing bone positions;
+  simplification to 79,988 triangles over the 24 bones, allocated per bone (lumbar 85-98 percent of
+  source, cervical and thoracic about 20 percent); UV, tangent and vertex-colour attributes dropped;
+  no textures.
+- The sacrum and the 23 intervertebral discs in the same file are **not** HRA. They are unchanged
+  BodyParts3D 4.0 geometry from v180, with the provenance recorded above. So `models/v86/spine.glb`
+  carries two sources, and `models/v86/spine_manifest.json` names the source of every one of its 48
+  parts for that reason.
+
 **Spinal cord (3D, added in v87).** The spinal cord in the nerves layer is not part of the body model. It is the Human Reference Atlas reference organ "Spinal Cord, Male" / "Spinal Cord, Female" from NIH 3D, built from the Visible Human data of the U.S. National Library of Medicine.
 
 - Source: https://3d.nih.gov/entries/3DPX-021018 (male) and https://3d.nih.gov/entries/3DPX-020988 (female), Human Reference Atlas (HuBMAP).

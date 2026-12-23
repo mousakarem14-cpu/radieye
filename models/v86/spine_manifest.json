@@ -7,21 +7,19 @@
   "fma": [
    "FMA12519"
   ],
-  "source_files": [
-   "FJ3176"
-  ],
-  "tris": 2094,
-  "verts": 1433,
+  "tris": 3202,
+  "verts": 1595,
   "bbox_min": [
-   -0.0414,
-   1.5402,
-   -0.0872
+   -0.03819,
+   1.53821,
+   -0.08607
   ],
   "bbox_max": [
-   0.0402,
-   1.5594,
-   -0.0402
-  ]
+   0.03467,
+   1.56175,
+   -0.04315
+  ],
+  "source": "Human Reference Atlas 3D Reference Object Library, VH_Male/v1.2/VH_M_Vertebrae.glb (HuBMAP), CC BY 4.0, simplified, scaled and fitted to this body model"
  },
  {
   "node": "C2",
@@ -31,21 +29,19 @@
   "fma": [
    "FMA12520"
   ],
-  "source_files": [
-   "FJ3177"
-  ],
-  "tris": 2288,
-  "verts": 1540,
+  "tris": 3190,
+  "verts": 1591,
   "bbox_min": [
-   -0.026,
-   1.5112,
-   -0.0861
+   -0.02746,
+   1.51407,
+   -0.08623
   ],
   "bbox_max": [
-   0.0246,
-   1.5563,
-   -0.0363
-  ]
+   0.02762,
+   1.5582,
+   -0.03947
+  ],
+  "source": "Human Reference Atlas 3D Reference Object Library, VH_Male/v1.2/VH_M_Vertebrae.glb (HuBMAP), CC BY 4.0, simplified, scaled and fitted to this body model"
  },
  {
   "node": "C3",
@@ -55,21 +51,19 @@
   "fma": [
    "FMA12521"
   ],
-  "source_files": [
-   "FJ3161"
-  ],
-  "tris": 2030,
-  "verts": 1323,
+  "tris": 3372,
+  "verts": 1682,
   "bbox_min": [
-   -0.0298,
-   1.495,
-   -0.0874
+   -0.02987,
+   1.49725,
+   -0.08648
   ],
   "bbox_max": [
-   0.0285,
-   1.5237,
-   -0.0377
-  ]
+   0.03266,
+   1.52514,
+   -0.03891
+  ],
+  "source": "Human Reference Atlas 3D Reference Object Library, VH_Male/v1.2/VH_M_Vertebrae.glb (HuBMAP), CC BY 4.0, simplified, scaled and fitted to this body model"
  },
  {
   "node": "C4",
@@ -79,21 +73,19 @@
   "fma": [
    "FMA12522"
   ],
-  "source_files": [
-   "FJ3164"
-  ],
-  "tris": 2410,
-  "verts": 1469,
+  "tris": 3360,
+  "verts": 1676,
   "bbox_min": [
-   -0.0278,
-   1.4826,
-   -0.0887
+   -0.02794,
+   1.48476,
+   -0.08864
   ],
   "bbox_max": [
-   0.0264,
-   1.5101,
-   -0.0403
-  ]
+   0.02901,
+   1.51279,
+   -0.04346
+  ],
+  "source": "Human Reference Atlas 3D Reference Object Library, VH_Male/v1.2/VH_M_Vertebrae.glb (HuBMAP), CC BY 4.0, simplified, scaled and fitted to this body model"
  },
  {
   "node": "C5",
@@ -103,21 +95,19 @@
   "fma": [
    "FMA12523"
   ],
-  "source_files": [
-   "FJ3167"
-  ],
-  "tris": 2196,
-  "verts": 1539,
+  "tris": 3602,
+  "verts": 1797,
   "bbox_min": [
-   -0.0297,
-   1.4718,
-   -0.0904
+   -0.02994,
+   1.47096,
+   -0.08946
   ],
   "bbox_max": [
-   0.0283,
-   1.496,
-   -0.0357
-  ]
+   0.02899,
+   1.49674,
+   -0.03899
+  ],
+  "source": "Human Reference Atlas 3D Reference Object Library, VH_Male/v1.2/VH_M_Vertebrae.glb (HuBMAP), CC BY 4.0, simplified, scaled and fitted to this body model"
  },
  {
   "node": "C6",
@@ -127,21 +117,19 @@
   "fma": [
    "FMA12524"
   ],
-  "source_files": [
-   "FJ3170"
-  ],
-  "tris": 2374,
-  "verts": 1498,
+  "tris": 3574,
+  "verts": 1783,
   "bbox_min": [
-   -0.0313,
-   1.4596,
-   -0.0913
+   -0.03117,
+   1.45769,
+   -0.08966
   ],
   "bbox_max": [
-   0.0299,
-   1.4827,
-   -0.0288
-  ]
+   0.02927,
+   1.48487,
+   -0.03579
+  ],
+  "source": "Human Reference Atlas 3D Reference Object Library, VH_Male/v1.2/VH_M_Vertebrae.glb (HuBMAP), CC BY 4.0, simplified, scaled and fitted to this body model"
  },
  {
   "node": "C7",
@@ -151,21 +139,19 @@
   "fma": [
    "FMA12525"
   ],
-  "source_files": [
-   "FJ3172"
-  ],
-  "tris": 1820,
-  "verts": 1324,
+  "tris": 2184,
+  "verts": 1088,
   "bbox_min": [
-   -0.0332,
-   1.4427,
-   -0.0896
+   -0.03165,
+   1.44148,
+   -0.0871
   ],
   "bbox_max": [
-   0.0319,
-   1.4698,
-   -0.0209
-  ]
+   0.0344,
+   1.47108,
+   -0.02507
+  ],
+  "source": "Human Reference Atlas 3D Reference Object Library, VH_Male/v1.2/VH_M_Vertebrae.glb (HuBMAP), CC BY 4.0, simplified, scaled and fitted to this body model"
  },
  {
   "node": "T1",
@@ -175,21 +161,19 @@
   "fma": [
    "FMA9165"
   ],
-  "source_files": [
-   "FJ3158"
-  ],
-  "tris": 1700,
-  "verts": 1078,
+  "tris": 2986,
+  "verts": 1493,
   "bbox_min": [
-   -0.0374,
-   1.4252,
-   -0.0865
+   -0.0397,
+   1.42244,
+   -0.08516
   ],
   "bbox_max": [
-   0.0359,
-   1.4549,
-   -0.0167
-  ]
+   0.0362,
+   1.45254,
+   -0.01873
+  ],
+  "source": "Human Reference Atlas 3D Reference Object Library, VH_Male/v1.2/VH_M_Vertebrae.glb (HuBMAP), CC BY 4.0, simplified, scaled and fitted to this body model"
  },
  {
   "node": "T2",
@@ -199,21 +183,19 @@
   "fma": [
    "FMA9187"
   ],
-  "source_files": [
-   "FJ3160"
-  ],
-  "tris": 1938,
-  "verts": 1161,
+  "tris": 3232,
+  "verts": 1616,
   "bbox_min": [
-   -0.0359,
-   1.4046,
-   -0.0823
+   -0.03513,
+   1.40532,
+   -0.0817
   ],
   "bbox_max": [
-   0.0346,
-   1.4384,
-   -0.0117
-  ]
+   0.03346,
+   1.4419,
+   -0.01487
+  ],
+  "source": "Human Reference Atlas 3D Reference Object Library, VH_Male/v1.2/VH_M_Vertebrae.glb (HuBMAP), CC BY 4.0, simplified, scaled and fitted to this body model"
  },
  {
   "node": "T3",
@@ -223,21 +205,19 @@
   "fma": [
    "FMA9209"
   ],
-  "source_files": [
-   "FJ3163"
-  ],
-  "tris": 2038,
-  "verts": 1175,
+  "tris": 3230,
+  "verts": 1615,
   "bbox_min": [
-   -0.033,
-   1.3802,
-   -0.0763
+   -0.03553,
+   1.38136,
+   -0.07743
   ],
   "bbox_max": [
-   0.0318,
-   1.4198,
-   -0.001
-  ]
+   0.03288,
+   1.42097,
+   -0.0061
+  ],
+  "source": "Human Reference Atlas 3D Reference Object Library, VH_Male/v1.2/VH_M_Vertebrae.glb (HuBMAP), CC BY 4.0, simplified, scaled and fitted to this body model"
  },
  {
   "node": "T4",
@@ -247,21 +227,19 @@
   "fma": [
    "FMA9248"
   ],
-  "source_files": [
-   "FJ3166"
-  ],
-  "tris": 2066,
-  "verts": 1210,
+  "tris": 3102,
+  "verts": 1551,
   "bbox_min": [
-   -0.0355,
-   1.3557,
-   -0.0692
+   -0.03409,
+   1.35276,
+   -0.07146
   ],
   "bbox_max": [
-   0.0343,
-   1.3994,
-   0.0002
-  ]
+   0.03102,
+   1.39796,
+   0.00018
+  ],
+  "source": "Human Reference Atlas 3D Reference Object Library, VH_Male/v1.2/VH_M_Vertebrae.glb (HuBMAP), CC BY 4.0, simplified, scaled and fitted to this body model"
  },
  {
   "node": "T5",
@@ -271,21 +249,19 @@
   "fma": [
    "FMA9922"
   ],
-  "source_files": [
-   "FJ3169"
-  ],
-  "tris": 2280,
-  "verts": 1321,
+  "tris": 3258,
+  "verts": 1629,
   "bbox_min": [
-   -0.0362,
-   1.3178,
-   -0.0656
+   -0.03953,
+   1.32639,
+   -0.06864
   ],
   "bbox_max": [
-   0.0349,
-   1.3753,
-   0.0004
-  ]
+   0.03153,
+   1.37516,
+   0.00878
+  ],
+  "source": "Human Reference Atlas 3D Reference Object Library, VH_Male/v1.2/VH_M_Vertebrae.glb (HuBMAP), CC BY 4.0, simplified, scaled and fitted to this body model"
  },
  {
   "node": "T6",
@@ -295,21 +271,19 @@
   "fma": [
    "FMA9945"
   ],
-  "source_files": [
-   "FJ3171"
-  ],
-  "tris": 2248,
-  "verts": 1353,
+  "tris": 3032,
+  "verts": 1516,
   "bbox_min": [
-   -0.0364,
-   1.2874,
-   -0.0648
+   -0.04027,
+   1.29251,
+   -0.06548
   ],
   "bbox_max": [
-   0.035,
-   1.3471,
-   -0.0008
-  ]
+   0.03001,
+   1.34433,
+   0.00932
+  ],
+  "source": "Human Reference Atlas 3D Reference Object Library, VH_Male/v1.2/VH_M_Vertebrae.glb (HuBMAP), CC BY 4.0, simplified, scaled and fitted to this body model"
  },
  {
   "node": "T7",
@@ -319,21 +293,19 @@
   "fma": [
    "FMA9968"
   ],
-  "source_files": [
-   "FJ3173"
-  ],
-  "tris": 2574,
-  "verts": 1478,
+  "tris": 3088,
+  "verts": 1544,
   "bbox_min": [
-   -0.0372,
-   1.2573,
-   -0.0666
+   -0.03555,
+   1.25856,
+   -0.0674
   ],
   "bbox_max": [
-   0.0363,
-   1.3198,
-   -0.0003
-  ]
+   0.03238,
+   1.31948,
+   0.0062
+  ],
+  "source": "Human Reference Atlas 3D Reference Object Library, VH_Male/v1.2/VH_M_Vertebrae.glb (HuBMAP), CC BY 4.0, simplified, scaled and fitted to this body model"
  },
  {
   "node": "T8",
@@ -343,21 +315,19 @@
   "fma": [
    "FMA9991"
   ],
-  "source_files": [
-   "FJ3174"
-  ],
-  "tris": 2424,
-  "verts": 1392,
+  "tris": 3146,
+  "verts": 1573,
   "bbox_min": [
-   -0.0337,
-   1.2318,
-   -0.0716
+   -0.03608,
+   1.22934,
+   -0.07218
   ],
   "bbox_max": [
-   0.0322,
-   1.291,
-   -0.0005
-  ]
+   0.03075,
+   1.28977,
+   -0.00356
+  ],
+  "source": "Human Reference Atlas 3D Reference Object Library, VH_Male/v1.2/VH_M_Vertebrae.glb (HuBMAP), CC BY 4.0, simplified, scaled and fitted to this body model"
  },
  {
   "node": "T9",
@@ -367,21 +337,19 @@
   "fma": [
    "FMA10014"
   ],
-  "source_files": [
-   "FJ3175"
-  ],
-  "tris": 2586,
-  "verts": 1443,
+  "tris": 3102,
+  "verts": 1551,
   "bbox_min": [
-   -0.0344,
-   1.2046,
-   -0.0773
+   -0.03556,
+   1.2074,
+   -0.07721
   ],
   "bbox_max": [
-   0.033,
-   1.2628,
-   -0.0058
-  ]
+   0.03254,
+   1.26506,
+   -0.00588
+  ],
+  "source": "Human Reference Atlas 3D Reference Object Library, VH_Male/v1.2/VH_M_Vertebrae.glb (HuBMAP), CC BY 4.0, simplified, scaled and fitted to this body model"
  },
  {
   "node": "T10",
@@ -391,21 +359,19 @@
   "fma": [
    "FMA10037"
   ],
-  "source_files": [
-   "FJ3154"
-  ],
-  "tris": 2790,
-  "verts": 1584,
+  "tris": 3348,
+  "verts": 1674,
   "bbox_min": [
-   -0.0337,
-   1.1778,
-   -0.0837
+   -0.03739,
+   1.17768,
+   -0.08368
   ],
   "bbox_max": [
-   0.0322,
-   1.2351,
-   -0.0074
-  ]
+   0.03083,
+   1.23371,
+   -0.00837
+  ],
+  "source": "Human Reference Atlas 3D Reference Object Library, VH_Male/v1.2/VH_M_Vertebrae.glb (HuBMAP), CC BY 4.0, simplified, scaled and fitted to this body model"
  },
  {
   "node": "T11",
@@ -415,21 +381,19 @@
   "fma": [
    "FMA10059"
   ],
-  "source_files": [
-   "FJ3155"
-  ],
-  "tris": 2674,
-  "verts": 1593,
+  "tris": 3264,
+  "verts": 1632,
   "bbox_min": [
-   -0.0268,
-   1.1537,
-   -0.0921
+   -0.03351,
+   1.15797,
+   -0.08862
   ],
   "bbox_max": [
-   0.0256,
-   1.2073,
-   -0.0126
-  ]
+   0.02922,
+   1.20714,
+   -0.01659
+  ],
+  "source": "Human Reference Atlas 3D Reference Object Library, VH_Male/v1.2/VH_M_Vertebrae.glb (HuBMAP), CC BY 4.0, simplified, scaled and fitted to this body model"
  },
  {
   "node": "T12",
@@ -439,21 +403,19 @@
   "fma": [
    "FMA10081"
   ],
-  "source_files": [
-   "FJ3156"
-  ],
-  "tris": 2772,
-  "verts": 1593,
+  "tris": 3326,
+  "verts": 1663,
   "bbox_min": [
-   -0.0224,
-   1.128,
-   -0.101
+   -0.02551,
+   1.13024,
+   -0.09728
   ],
   "bbox_max": [
-   0.0211,
-   1.1796,
-   -0.0222
-  ]
+   0.02453,
+   1.17947,
+   -0.02559
+  ],
+  "source": "Human Reference Atlas 3D Reference Object Library, VH_Male/v1.2/VH_M_Vertebrae.glb (HuBMAP), CC BY 4.0, simplified, scaled and fitted to this body model"
  },
  {
   "node": "L1",
@@ -463,21 +425,19 @@
   "fma": [
    "FMA13072"
   ],
-  "source_files": [
-   "FJ3157"
-  ],
-  "tris": 2972,
-  "verts": 1682,
+  "tris": 3566,
+  "verts": 1783,
   "bbox_min": [
-   -0.0358,
-   1.0932,
-   -0.1091
+   -0.03774,
+   1.0926,
+   -0.10923
   ],
   "bbox_max": [
-   0.0345,
-   1.15,
-   -0.0288
-  ]
+   0.03269,
+   1.15167,
+   -0.0323
+  ],
+  "source": "Human Reference Atlas 3D Reference Object Library, VH_Male/v1.2/VH_M_Vertebrae.glb (HuBMAP), CC BY 4.0, simplified, scaled and fitted to this body model"
  },
  {
   "node": "L2",
@@ -487,21 +447,19 @@
   "fma": [
    "FMA13073"
   ],
-  "source_files": [
-   "FJ3159"
-  ],
-  "tris": 3214,
-  "verts": 1875,
+  "tris": 3856,
+  "verts": 1928,
   "bbox_min": [
-   -0.0404,
-   1.0703,
-   -0.1143
+   -0.04056,
+   1.06698,
+   -0.11016
   ],
   "bbox_max": [
-   0.0391,
-   1.1178,
-   -0.0339
-  ]
+   0.03562,
+   1.12073,
+   -0.03621
+  ],
+  "source": "Human Reference Atlas 3D Reference Object Library, VH_Male/v1.2/VH_M_Vertebrae.glb (HuBMAP), CC BY 4.0, simplified, scaled and fitted to this body model"
  },
  {
   "node": "L3",
@@ -511,21 +469,19 @@
   "fma": [
    "FMA13074"
   ],
-  "source_files": [
-   "FJ3162"
-  ],
-  "tris": 3272,
-  "verts": 1849,
+  "tris": 3926,
+  "verts": 1963,
   "bbox_min": [
-   -0.0402,
-   1.0457,
-   -0.115
+   -0.04239,
+   1.04023,
+   -0.10698
   ],
   "bbox_max": [
-   0.0388,
-   1.0877,
-   -0.0291
-  ]
+   0.03582,
+   1.09129,
+   -0.03557
+  ],
+  "source": "Human Reference Atlas 3D Reference Object Library, VH_Male/v1.2/VH_M_Vertebrae.glb (HuBMAP), CC BY 4.0, simplified, scaled and fitted to this body model"
  },
  {
   "node": "L4",
@@ -535,21 +491,19 @@
   "fma": [
    "FMA13075"
   ],
-  "source_files": [
-   "FJ3165"
-  ],
-  "tris": 3512,
-  "verts": 1968,
+  "tris": 4078,
+  "verts": 2039,
   "bbox_min": [
-   -0.0428,
-   1.0167,
-   -0.11
+   -0.04259,
+   1.01432,
+   -0.10567
   ],
   "bbox_max": [
-   0.0414,
-   1.0614,
-   -0.0258
-  ]
+   0.0426,
+   1.06206,
+   -0.02764
+  ],
+  "source": "Human Reference Atlas 3D Reference Object Library, VH_Male/v1.2/VH_M_Vertebrae.glb (HuBMAP), CC BY 4.0, simplified, scaled and fitted to this body model"
  },
  {
   "node": "L5",
@@ -559,21 +513,19 @@
   "fma": [
    "FMA13076"
   ],
-  "source_files": [
-   "FJ3168"
-  ],
-  "tris": 3892,
-  "verts": 2115,
+  "tris": 3964,
+  "verts": 1982,
   "bbox_min": [
-   -0.051,
-   0.9826,
-   -0.0987
+   -0.05053,
+   0.98668,
+   -0.10052
   ],
   "bbox_max": [
-   0.0496,
-   1.0328,
-   -0.0178
-  ]
+   0.04831,
+   1.03252,
+   -0.01038
+  ],
+  "source": "Human Reference Atlas 3D Reference Object Library, VH_Male/v1.2/VH_M_Vertebrae.glb (HuBMAP), CC BY 4.0, simplified, scaled and fitted to this body model"
  },
  {
   "node": "sacrum",
@@ -583,21 +535,22 @@
   "fma": [
    "FMA16202"
   ],
-  "source_files": [
-   "FJ3393"
-  ],
   "tris": 9922,
-  "verts": 5293,
+  "verts": 4947,
   "bbox_min": [
-   -0.0596,
-   0.8608,
+   -0.05959,
+   0.86084,
    -0.081
   ],
   "bbox_max": [
    0.0582,
    1.0052,
-   0.0077
-  ]
+   0.00765
+  ],
+  "source_files": [
+   "FJ3393"
+  ],
+  "source": "BodyParts3D 4.0 (LSDB Archive), CC BY 4.0, unchanged from v180"
  },
  {
   "node": "disc_C2_C3",
@@ -607,21 +560,22 @@
   "fma": [
    "FMA25058"
   ],
+  "tris": 3712,
+  "verts": 1858,
+  "bbox_min": [
+   -0.01344,
+   1.51945,
+   -0.08685
+  ],
+  "bbox_max": [
+   0.01168,
+   1.52894,
+   -0.06882
+  ],
   "source_files": [
    "FJ3202"
   ],
-  "tris": 3712,
-  "verts": 1941,
-  "bbox_min": [
-   -0.0134,
-   1.5195,
-   -0.0869
-  ],
-  "bbox_max": [
-   0.0117,
-   1.5289,
-   -0.0688
-  ]
+  "source": "BodyParts3D 4.0 (LSDB Archive), CC BY 4.0, unchanged from v180"
  },
  {
   "node": "disc_C3_C4",
@@ -631,21 +585,22 @@
   "fma": [
    "FMA13896"
   ],
+  "tris": 770,
+  "verts": 387,
+  "bbox_min": [
+   -0.01197,
+   1.50489,
+   -0.08829
+  ],
+  "bbox_max": [
+   0.01066,
+   1.51107,
+   -0.07226
+  ],
   "source_files": [
    "FJ3213"
   ],
-  "tris": 770,
-  "verts": 608,
-  "bbox_min": [
-   -0.012,
-   1.5049,
-   -0.0883
-  ],
-  "bbox_max": [
-   0.0107,
-   1.5111,
-   -0.0723
-  ]
+  "source": "BodyParts3D 4.0 (LSDB Archive), CC BY 4.0, unchanged from v180"
  },
  {
   "node": "disc_C4_C5",
@@ -655,21 +610,22 @@
   "fma": [
    "FMA13897"
   ],
+  "tris": 926,
+  "verts": 465,
+  "bbox_min": [
+   -0.01339,
+   1.48671,
+   -0.09088
+  ],
+  "bbox_max": [
+   0.01207,
+   1.49733,
+   -0.07382
+  ],
   "source_files": [
    "FJ3218"
   ],
-  "tris": 926,
-  "verts": 676,
-  "bbox_min": [
-   -0.0134,
-   1.4867,
-   -0.0909
-  ],
-  "bbox_max": [
-   0.0121,
-   1.4973,
-   -0.0738
-  ]
+  "source": "BodyParts3D 4.0 (LSDB Archive), CC BY 4.0, unchanged from v180"
  },
  {
   "node": "disc_C5_C6",
@@ -679,21 +635,22 @@
   "fma": [
    "FMA13898"
   ],
+  "tris": 956,
+  "verts": 480,
+  "bbox_min": [
+   -0.01481,
+   1.47057,
+   -0.09158
+  ],
+  "bbox_max": [
+   0.01348,
+   1.48133,
+   -0.07512
+  ],
   "source_files": [
    "FJ3219"
   ],
-  "tris": 956,
-  "verts": 685,
-  "bbox_min": [
-   -0.0148,
-   1.4706,
-   -0.0916
-  ],
-  "bbox_max": [
-   0.0135,
-   1.4813,
-   -0.0751
-  ]
+  "source": "BodyParts3D 4.0 (LSDB Archive), CC BY 4.0, unchanged from v180"
  },
  {
   "node": "disc_C6_C7",
@@ -703,21 +660,22 @@
   "fma": [
    "FMA13899"
   ],
-  "source_files": [
-   "FJ3220"
-  ],
   "tris": 892,
-  "verts": 888,
+  "verts": 448,
   "bbox_min": [
-   -0.0148,
-   1.4552,
+   -0.01483,
+   1.45518,
    -0.0899
   ],
   "bbox_max": [
-   0.0134,
-   1.4648,
-   -0.0731
-  ]
+   0.01335,
+   1.46475,
+   -0.07312
+  ],
+  "source_files": [
+   "FJ3220"
+  ],
+  "source": "BodyParts3D 4.0 (LSDB Archive), CC BY 4.0, unchanged from v180"
  },
  {
   "node": "disc_C7_T1",
@@ -727,21 +685,22 @@
   "fma": [
    "FMA13900"
   ],
+  "tris": 1092,
+  "verts": 568,
+  "bbox_min": [
+   -0.01633,
+   1.438,
+   -0.08721
+  ],
+  "bbox_max": [
+   0.01494,
+   1.44967,
+   -0.06938
+  ],
   "source_files": [
    "FJ3221"
   ],
-  "tris": 1092,
-  "verts": 949,
-  "bbox_min": [
-   -0.0163,
-   1.438,
-   -0.0872
-  ],
-  "bbox_max": [
-   0.0149,
-   1.4497,
-   -0.0694
-  ]
+  "source": "BodyParts3D 4.0 (LSDB Archive), CC BY 4.0, unchanged from v180"
  },
  {
   "node": "disc_T12_L1",
@@ -751,21 +710,22 @@
   "fma": [
    "FMA10446"
   ],
+  "tris": 3476,
+  "verts": 1698,
+  "bbox_min": [
+   -0.02177,
+   1.1395,
+   -0.10473
+  ],
+  "bbox_max": [
+   0.02047,
+   1.15689,
+   -0.0654
+  ],
   "source_files": [
    "FJ3211"
   ],
-  "tris": 3476,
-  "verts": 4131,
-  "bbox_min": [
-   -0.0218,
-   1.1395,
-   -0.1047
-  ],
-  "bbox_max": [
-   0.0205,
-   1.1569,
-   -0.0654
-  ]
+  "source": "BodyParts3D 4.0 (LSDB Archive), CC BY 4.0, unchanged from v180"
  },
  {
   "node": "disc_T1_T2",
@@ -775,21 +735,22 @@
   "fma": [
    "FMA10458"
   ],
+  "tris": 1232,
+  "verts": 616,
+  "bbox_min": [
+   -0.01706,
+   1.4199,
+   -0.08338
+  ],
+  "bbox_max": [
+   0.01554,
+   1.43275,
+   -0.06351
+  ],
   "source_files": [
    "FJ3222"
   ],
-  "tris": 1232,
-  "verts": 1049,
-  "bbox_min": [
-   -0.0171,
-   1.4199,
-   -0.0834
-  ],
-  "bbox_max": [
-   0.0155,
-   1.4328,
-   -0.0635
-  ]
+  "source": "BodyParts3D 4.0 (LSDB Archive), CC BY 4.0, unchanged from v180"
  },
  {
   "node": "disc_T2_T3",
@@ -799,21 +760,22 @@
   "fma": [
    "FMA13495"
   ],
-  "source_files": [
-   "FJ3223"
-  ],
   "tris": 1374,
-  "verts": 1237,
+  "verts": 705,
   "bbox_min": [
-   -0.0166,
-   1.3987,
-   -0.0779
+   -0.01661,
+   1.39874,
+   -0.07787
   ],
   "bbox_max": [
    0.0153,
-   1.4136,
-   -0.055
-  ]
+   1.41362,
+   -0.05495
+  ],
+  "source_files": [
+   "FJ3223"
+  ],
+  "source": "BodyParts3D 4.0 (LSDB Archive), CC BY 4.0, unchanged from v180"
  },
  {
   "node": "disc_T3_T4",
@@ -823,21 +785,22 @@
   "fma": [
    "FMA13500"
   ],
+  "tris": 1474,
+  "verts": 759,
+  "bbox_min": [
+   -0.01554,
+   1.37773,
+   -0.07118
+  ],
+  "bbox_max": [
+   0.01421,
+   1.3924,
+   -0.04529
+  ],
   "source_files": [
    "FJ3224"
   ],
-  "tris": 1474,
-  "verts": 1495,
-  "bbox_min": [
-   -0.0155,
-   1.3777,
-   -0.0712
-  ],
-  "bbox_max": [
-   0.0142,
-   1.3924,
-   -0.0453
-  ]
+  "source": "BodyParts3D 4.0 (LSDB Archive), CC BY 4.0, unchanged from v180"
  },
  {
   "node": "disc_T4_T5",
@@ -847,21 +810,22 @@
   "fma": [
    "FMA13501"
   ],
+  "tris": 1560,
+  "verts": 794,
+  "bbox_min": [
+   -0.01549,
+   1.35603,
+   -0.06634
+  ],
+  "bbox_max": [
+   0.01423,
+   1.36933,
+   -0.03728
+  ],
   "source_files": [
    "FJ3203"
   ],
-  "tris": 1560,
-  "verts": 1164,
-  "bbox_min": [
-   -0.0155,
-   1.356,
-   -0.0663
-  ],
-  "bbox_max": [
-   0.0142,
-   1.3693,
-   -0.0373
-  ]
+  "source": "BodyParts3D 4.0 (LSDB Archive), CC BY 4.0, unchanged from v180"
  },
  {
   "node": "disc_T5_T6",
@@ -871,21 +835,22 @@
   "fma": [
    "FMA13502"
   ],
-  "source_files": [
-   "FJ3204"
-  ],
   "tris": 1836,
-  "verts": 1470,
+  "verts": 920,
   "bbox_min": [
-   -0.0159,
+   -0.01592,
    1.3325,
    -0.0649
   ],
   "bbox_max": [
-   0.0146,
+   0.01463,
    1.343,
-   -0.0332
-  ]
+   -0.03316
+  ],
+  "source_files": [
+   "FJ3204"
+  ],
+  "source": "BodyParts3D 4.0 (LSDB Archive), CC BY 4.0, unchanged from v180"
  },
  {
   "node": "disc_T6_T7",
@@ -895,21 +860,22 @@
   "fma": [
    "FMA13503"
   ],
-  "source_files": [
-   "FJ3205"
-  ],
   "tris": 2564,
-  "verts": 2106,
+  "verts": 1278,
   "bbox_min": [
-   -0.0177,
-   1.3051,
+   -0.01765,
+   1.30509,
    -0.0658
   ],
   "bbox_max": [
-   0.0164,
-   1.3171,
-   -0.0302
-  ]
+   0.01635,
+   1.31714,
+   -0.03021
+  ],
+  "source_files": [
+   "FJ3205"
+  ],
+  "source": "BodyParts3D 4.0 (LSDB Archive), CC BY 4.0, unchanged from v180"
  },
  {
   "node": "disc_T7_T8",
@@ -919,21 +885,22 @@
   "fma": [
    "FMA13504"
   ],
+  "tris": 2630,
+  "verts": 1311,
+  "bbox_min": [
+   -0.01762,
+   1.27895,
+   -0.06909
+  ],
+  "bbox_max": [
+   0.01629,
+   1.29118,
+   -0.03244
+  ],
   "source_files": [
    "FJ3206"
   ],
-  "tris": 2630,
-  "verts": 2105,
-  "bbox_min": [
-   -0.0176,
-   1.279,
-   -0.0691
-  ],
-  "bbox_max": [
-   0.0163,
-   1.2912,
-   -0.0324
-  ]
+  "source": "BodyParts3D 4.0 (LSDB Archive), CC BY 4.0, unchanged from v180"
  },
  {
   "node": "disc_T8_T9",
@@ -943,21 +910,22 @@
   "fma": [
    "FMA13505"
   ],
+  "tris": 2894,
+  "verts": 1417,
+  "bbox_min": [
+   -0.01848,
+   1.25272,
+   -0.07378
+  ],
+  "bbox_max": [
+   0.01716,
+   1.26737,
+   -0.03798
+  ],
   "source_files": [
    "FJ3207"
   ],
-  "tris": 2894,
-  "verts": 2919,
-  "bbox_min": [
-   -0.0185,
-   1.2527,
-   -0.0738
-  ],
-  "bbox_max": [
-   0.0172,
-   1.2674,
-   -0.038
-  ]
+  "source": "BodyParts3D 4.0 (LSDB Archive), CC BY 4.0, unchanged from v180"
  },
  {
   "node": "disc_T9_T10",
@@ -967,21 +935,22 @@
   "fma": [
    "FMA13506"
   ],
+  "tris": 2940,
+  "verts": 1450,
+  "bbox_min": [
+   -0.01958,
+   1.22511,
+   -0.07923
+  ],
+  "bbox_max": [
+   0.01826,
+   1.24054,
+   -0.04319
+  ],
   "source_files": [
    "FJ3208"
   ],
-  "tris": 2940,
-  "verts": 2876,
-  "bbox_min": [
-   -0.0196,
-   1.2251,
-   -0.0792
-  ],
-  "bbox_max": [
-   0.0183,
-   1.2405,
-   -0.0432
-  ]
+  "source": "BodyParts3D 4.0 (LSDB Archive), CC BY 4.0, unchanged from v180"
  },
  {
   "node": "disc_T10_T11",
@@ -991,21 +960,22 @@
   "fma": [
    "FMA13507"
   ],
+  "tris": 3102,
+  "verts": 1545,
+  "bbox_min": [
+   -0.01997,
+   1.19791,
+   -0.08739
+  ],
+  "bbox_max": [
+   0.01867,
+   1.21331,
+   -0.04928
+  ],
   "source_files": [
    "FJ3209"
   ],
-  "tris": 3102,
-  "verts": 2963,
-  "bbox_min": [
-   -0.02,
-   1.1979,
-   -0.0874
-  ],
-  "bbox_max": [
-   0.0187,
-   1.2133,
-   -0.0493
-  ]
+  "source": "BodyParts3D 4.0 (LSDB Archive), CC BY 4.0, unchanged from v180"
  },
  {
   "node": "disc_T11_T12",
@@ -1015,21 +985,22 @@
   "fma": [
    "FMA13508"
   ],
+  "tris": 3336,
+  "verts": 1654,
+  "bbox_min": [
+   -0.02077,
+   1.16961,
+   -0.09661
+  ],
+  "bbox_max": [
+   0.01943,
+   1.18624,
+   -0.05659
+  ],
   "source_files": [
    "FJ3210"
   ],
-  "tris": 3336,
-  "verts": 3353,
-  "bbox_min": [
-   -0.0208,
-   1.1696,
-   -0.0966
-  ],
-  "bbox_max": [
-   0.0194,
-   1.1862,
-   -0.0566
-  ]
+  "source": "BodyParts3D 4.0 (LSDB Archive), CC BY 4.0, unchanged from v180"
  },
  {
   "node": "disc_L1_L2",
@@ -1039,21 +1010,22 @@
   "fma": [
    "FMA16033"
   ],
-  "source_files": [
-   "FJ3212"
-  ],
   "tris": 3498,
-  "verts": 3874,
+  "verts": 1725,
   "bbox_min": [
    -0.0219,
-   1.1106,
+   1.11056,
    -0.1119
   ],
   "bbox_max": [
    0.0206,
-   1.1266,
-   -0.0741
-  ]
+   1.12657,
+   -0.07413
+  ],
+  "source_files": [
+   "FJ3212"
+  ],
+  "source": "BodyParts3D 4.0 (LSDB Archive), CC BY 4.0, unchanged from v180"
  },
  {
   "node": "disc_L2_L3",
@@ -1063,21 +1035,22 @@
   "fma": [
    "FMA16034"
   ],
+  "tris": 3406,
+  "verts": 1703,
+  "bbox_min": [
+   -0.02297,
+   1.07912,
+   -0.11559
+  ],
+  "bbox_max": [
+   0.02165,
+   1.09057,
+   -0.07773
+  ],
   "source_files": [
    "FJ3214"
   ],
-  "tris": 3406,
-  "verts": 3518,
-  "bbox_min": [
-   -0.023,
-   1.0791,
-   -0.1156
-  ],
-  "bbox_max": [
-   0.0216,
-   1.0906,
-   -0.0777
-  ]
+  "source": "BodyParts3D 4.0 (LSDB Archive), CC BY 4.0, unchanged from v180"
  },
  {
   "node": "disc_L3_L4",
@@ -1087,21 +1060,22 @@
   "fma": [
    "FMA16035"
   ],
+  "tris": 3454,
+  "verts": 1717,
+  "bbox_min": [
+   -0.02301,
+   1.04129,
+   -0.11245
+  ],
+  "bbox_max": [
+   0.02172,
+   1.05871,
+   -0.07418
+  ],
   "source_files": [
    "FJ3215"
   ],
-  "tris": 3454,
-  "verts": 4151,
-  "bbox_min": [
-   -0.023,
-   1.0413,
-   -0.1125
-  ],
-  "bbox_max": [
-   0.0217,
-   1.0587,
-   -0.0742
-  ]
+  "source": "BodyParts3D 4.0 (LSDB Archive), CC BY 4.0, unchanged from v180"
  },
  {
   "node": "disc_L4_L5",
@@ -1111,21 +1085,22 @@
   "fma": [
    "FMA16036"
   ],
-  "source_files": [
-   "FJ3216"
-  ],
   "tris": 3512,
-  "verts": 3650,
+  "verts": 1752,
   "bbox_min": [
-   -0.0253,
-   1.0086,
-   -0.1024
+   -0.02525,
+   1.00863,
+   -0.10237
   ],
   "bbox_max": [
    0.0239,
-   1.0316,
-   -0.0639
-  ]
+   1.03159,
+   -0.06385
+  ],
+  "source_files": [
+   "FJ3216"
+  ],
+  "source": "BodyParts3D 4.0 (LSDB Archive), CC BY 4.0, unchanged from v180"
  },
  {
   "node": "disc_L5_S1",
@@ -1135,20 +1110,21 @@
   "fma": [
    "FMA16037"
   ],
+  "tris": 3498,
+  "verts": 1751,
+  "bbox_min": [
+   -0.02435,
+   0.97283,
+   -0.09068
+  ],
+  "bbox_max": [
+   0.02299,
+   1.00177,
+   -0.05355
+  ],
   "source_files": [
    "FJ3217"
   ],
-  "tris": 3498,
-  "verts": 2582,
-  "bbox_min": [
-   -0.0244,
-   0.9728,
-   -0.0907
-  ],
-  "bbox_max": [
-   0.023,
-   1.0018,
-   -0.0535
-  ]
+  "source": "BodyParts3D 4.0 (LSDB Archive), CC BY 4.0, unchanged from v180"
  }
 ]
