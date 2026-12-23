@@ -1,3 +1,32 @@
+## v161 (refit on the sheet toggle; the shoulder-band experiments, measured and rejected)
+
+- The camera fit now runs when the Controls sheet opens or closes, not only when the pose changes. Measured
+  from the rendered pixels at 390x844 dpr 2, sheet closed, band 92-636: rest 104-628, Shoulder flexion at 90
+  degrees 116-610, at 180 degrees 110-627, and back at 0 degrees 104-628 - the return-to-zero frame is the rest
+  frame, so nothing drifts when the arm comes back down.
+- tools/bake-weights.mjs is in the tree: deterministic (two live runs give byte-identical payloads,
+  sha256 535a0907...), reproduces the shipped bake within 0.26 points on skin_1 and 0.00 everywhere else.
+- Shoulder-band experiments, all measured, none shipped. Per-mesh arm-dominance of the right deltoid:
+  shipped 13.14 (arm_upper 339, girdle 1424, thorax 817); with the girdle radius at 0.6x, 13.14
+  (arm 339, girdle 1005, thorax 1236 - the vertices moved to thorax, not to the arm); with the arm_upper
+  radius floored at 0.22, 13.14 (arm 339, girdle 1439, thorax 802 - no movement). Conclusion: the deltoid does
+  not take its weights from the segment radii at all. It takes them from the nearest skin vertex in its own
+  region (the v148 transfer), so the lever is the skin's binding in the deltoid band, and the region test that
+  labels those skin vertices torso is where the next attempt has to work.
+- models/v86/weights-v148.json is the shipped file, byte for byte: sha256 ee4aad6d... verified from inside the zip.
+
+## v160 (the bake generator, and the first shoulder attempt)
+
+- tools/bake-weights.mjs: the bake is reproducible from the repo alone. Self-contained (own static server and
+  headless Chrome over CDP), two passes - one reading the shipped bake, one blocking the fetch so the rig
+  computes its own weights - and it writes models/v86/weights-v148.json only when both agree within tolerance.
+  Verified: 62 meshes, worst difference 0.26 points on skin_1, everything else 0.00, gluteals/intercostals/chest
+  0.00 in both passes; two live runs produce byte-identical payloads (sha256 535a0907...).
+- First shoulder attempt: an arm_upper segment radius floor of 0.11 units. It changed the bake but did NOT move
+  the deltoid: deltoid_r 13.14 arm-dominant before and after, shoulder_muscles_r 1.30, rotator_cuff_r 16.10,
+  all identical. The floor is below the segment's median radius, so it is not a binding constraint on this rig.
+  The shipped weights are unchanged; the attempt is not in this build.
+
 ## v159 (the camera fit, closed form)
 
 - fitPosed is closed form now: posed bounding box from the geometry after the pose, distance =

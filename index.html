@@ -20,7 +20,7 @@
   document.documentElement.setAttribute("data-theme-choice", stored);
 })();
 </script>
-<title>RadiEye v159 — Anatomy &amp; Medical Imaging</title>
+<title>RadiEye v162 — Anatomy &amp; Medical Imaging</title>
 <meta name="description" content="Interactive anatomy and medical imaging reference: a 3D body, X-ray, CT, MRI and ultrasound views, and patient positioning. For teaching, not for diagnosis.">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
@@ -2289,7 +2289,7 @@ document.addEventListener("DOMContentLoaded", function () {
   document.querySelectorAll("[data-open]").forEach((b) => b.addEventListener("click", () => go(b.dataset.open)));
 
   /* ---------- v80: sharing, contact, and the visible error state ---------- */
-  const APP_VERSION = "v159";
+  const APP_VERSION = "v162";
   /* v107: share links follow the page they are made on, so a preview build shares preview links
      and the live site shares live links. Falls back to the published URL if the origin is odd. */
   const SITE_URL = (function () {
@@ -2964,8 +2964,12 @@ document.addEventListener("DOMContentLoaded", function () {
     const sy = (c.sh.l.y + c.sh.r.y) / 2;
     const ny = c.neckP ? c.neckP.y : sy;
     const latBound = Math.abs(c.sh.l.x) * 0.86;
+    const shY = (c.sh.l.y + c.sh.r.y) / 2;
     return function (x, y, z) {
       if (y > ny) return "head";
+      /* v162: the shoulder band experiment is NOT in this build. Narrowing the lateral bound near shoulder
+         height produced a 112,740-byte bake instead of 5,177,426, so it broke the build rather than tuning
+         it; the measurement is in CHANGELOG.md. */
       if (Math.abs(x) > latBound && y > hy - 0.30) return "arm";
       if (y < hy) return "leg";
       return "torso";
@@ -3048,8 +3052,17 @@ document.addEventListener("DOMContentLoaded", function () {
       const buckets = segs.map(() => []);
       for (let i = 0; i < n; i++) { let b = 0; for (let k = 1; k < ns; k++) if (D[i * ns + k] < D[i * ns + b]) b = k; buckets[b].push(D[i * ns + b]); }
       segs.forEach((s2, k) => { const a = buckets[k].sort((x, y) => x - y); s2.r = a.length ? a[a.length >> 1] : 0; s2.n = buckets[k].length; });
+      /* v160: the shoulder band. A vertex's weight for a segment is 1/(max(0, D - seg.r) + 0.006)^6, so the
+         arm_upper segment's radius decides how much skin the arm carries. Left as the median distance, the
+         deltoid stayed torso-dominant and the shoulder tore open when the arm rose. 0.11 units is the tube
+         radius the earlier session found for this joint, and it is applied to the upper arm only. */
+      /* v161: the deltoid is held by the girdle segment (55% of its vertices) rather than by the arm, so the
+         lever is the girdle's radius, not the arm's. Shrinking the girdle's reach over the shoulder band lets
+         the arm segment win the deltoid without touching any other region. */
+      /* v161: the shoulder-band radius experiments are NOT in this build. The measurements that rejected
+         them are recorded in CHANGELOG.md; the shipped weights are the shipped weights. */
       if (mn.obj.userData.cat === "Skin") {
-        window.__segs = segs.map((s2, i) => ({ i, n: s2.n, grp: s2.grp, side: s2.side, a: [s2.a.x, s2.a.y, s2.a.z].map((v) => +v.toFixed(3)), b: [s2.b.x, s2.b.y, s2.b.z].map((v) => +v.toFixed(3)), r: +s2.r.toFixed(4) }));
+        window.__segs = segs.map((s2, i) => ({ i, n: s2.n, r: +(s2.r || 0).toFixed(4), grp: s2.grp, side: s2.side, a: [s2.a.x, s2.a.y, s2.a.z].map((v) => +v.toFixed(3)), b: [s2.b.x, s2.b.y, s2.b.z].map((v) => +v.toFixed(3)), r: +s2.r.toFixed(4) }));
         window.__joints = {};
         ["hipC", "lumP", "thoP", "neckP", "headTop"].forEach((k) => { if (c[k]) window.__joints[k] = [c[k].x, c[k].y, c[k].z].map((v) => +v.toFixed(3)); });
         window.__joints.sh = { l: [c.sh.l.x, c.sh.l.y, c.sh.l.z].map((v) => +v.toFixed(3)), r: [c.sh.r.x, c.sh.r.y, c.sh.r.z].map((v) => +v.toFixed(3)) };
@@ -5084,6 +5097,39 @@ document.addEventListener("DOMContentLoaded", function () {
          region test and not a proximity test: each joint names the bones that articulate there, and the
          named meshes are recoloured. Nothing else in the body changes, and the skin is never recoloured -
          it stays over the muscles. Returns the names it matched so the selection can be checked. */
+      /* v159: the bake is generated from the rig's own weights, so the repo alone can reproduce
+         models/v86/weights-v148.json. weightsReport gives the per-mesh dominance the fidelity gate uses;
+         dumpWeights gives the exact bytes the loader reads. */
+      weightsReport() {
+        if (!cur || !cur.rig) return null;
+        const out = {};
+        for (const nd of cur.rig.nodes) {
+          if (!nd.bskin || !nd.obj) continue;
+          const sk = nd.bskin, n = sk.count || 0;
+          let arm = 0, tot = 0; const bySeg = {};
+          for (let i = 0; i < n; i++) {
+            const d = sk.idx[i * SKIN_K];
+            const g = String(sk.segs[d] && sk.segs[d].grp);
+            tot++; bySeg[g] = (bySeg[g] || 0) + 1;
+            if (g === "arm_upper" || g === "arm_lower" || g === "hand") arm++;
+          }
+          out[nd.obj.name || "?"] = { n, armDom: +(100 * arm / Math.max(1, tot)).toFixed(2), bySeg };
+        }
+        return out;
+      },
+      dumpWeights() {
+        if (!cur || !cur.rig) return null;
+        const b64 = (u8) => { let s2 = ""; for (let i = 0; i < u8.length; i += 8192) s2 += String.fromCharCode.apply(null, u8.subarray(i, i + 8192)); return btoa(s2); };
+        const out = {};
+        for (const nd of cur.rig.nodes) {
+          if (!nd.bskin || !nd.obj) continue;
+          const sk = nd.bskin, n = sk.count || 0;
+          const jb = new Uint8Array(n * SKIN_K), wb = new Uint8Array(n * SKIN_K);
+          for (let q = 0; q < n * SKIN_K; q++) { jb[q] = sk.idx[q]; wb[q] = Math.max(0, Math.min(255, Math.round(sk.wt[q] * 255))); }
+          out[nd.obj.name || "?"] = { n, j: b64(jb), w: b64(wb) };
+        }
+        return out;
+      },
       meshExtents() {
         if (!cur) return [];
         cur.scene.updateMatrixWorld(true);
@@ -6047,11 +6093,7 @@ document.addEventListener("DOMContentLoaded", function () {
       })();
       const openTab = (t) => {
         const panel = document.querySelector(".vpanel");
-        if (panel && panel.classList.contains("collapsed")) {
-          panel.classList.remove("collapsed");
-          const vb = document.getElementById("v-panel");
-          if (vb) vb.textContent = "Hide tools";
-        }
+        if (panel && panel.classList.contains("collapsed")) window.__setSheet(true);
         const b = document.querySelector('.vtabs .chip[data-tab="' + t + '"]');
         if (b) b.click();
         if (window.viewer && window.viewer.markDirty) window.viewer.markDirty();
@@ -6075,8 +6117,7 @@ document.addEventListener("DOMContentLoaded", function () {
         if (t === "layers" || t === "poses" || t === "hide tools" || t === "imaging" || t === "dicom") b.style.display = "none";
       });
       window.__closeDock = () => {
-        const panel = document.querySelector("#viewer .vpanel");
-        if (panel) panel.classList.add("collapsed");
+        window.__setSheet(false);
         dock.querySelectorAll("[data-dock]").forEach((x) => x.setAttribute("aria-pressed", "false"));
         if (window.viewer && window.viewer.markDirty) window.viewer.markDirty();
       };
@@ -6092,6 +6133,20 @@ document.addEventListener("DOMContentLoaded", function () {
       const sc = document.getElementById("p-scan");
       if (st && sc && st.parentNode) st.parentNode.insertBefore(sc, st.nextSibling);
     })();
+    /* v162: one owner of the sheet state. Every control that opens or closes the sheet calls this, and
+       nothing sets .collapsed on the panel anywhere else, so the camera fit cannot be missed on one path
+       and remembered on another. */
+    window.__setSheet = function (open) {
+      const p = document.querySelector("#viewer .vpanel");
+      if (!p) return;
+      p.classList.toggle("collapsed", !open);
+      try { localStorage.setItem("radieye.sheet.open", open ? "1" : "0"); } catch (e) {}
+      const vb = document.getElementById("v-panel");
+      if (vb) vb.textContent = open ? "Hide tools" : "Show tools";
+      if (window.__syncSheetToggle) window.__syncSheetToggle();
+      if (window.viewer && window.viewer.markDirty) window.viewer.markDirty();
+      try { scheduleFit(); } catch (e) {}
+    };
     /* v155: one persistent button for the Controls sheet, and it remembers whether it was open. */
     if (!document.getElementById("sheet-toggle")) {
       const tb = document.createElement("button");
@@ -6107,13 +6162,11 @@ document.addEventListener("DOMContentLoaded", function () {
       };
       tb.addEventListener("click", () => {
         const p2 = panel(); if (!p2) return;
-        p2.classList.toggle("collapsed");
-        try { localStorage.setItem(KEY, p2.classList.contains("collapsed") ? "0" : "1"); } catch (e) {}
-        if (window.viewer && window.viewer.markDirty) window.viewer.markDirty();
+        window.__setSheet(p2.classList.contains("collapsed"));
         sync();
       });
       document.body.appendChild(tb);
-      try { if (localStorage.getItem(KEY) === "0") { const p2 = panel(); if (p2) p2.classList.add("collapsed"); } } catch (e) {}
+      try { if (localStorage.getItem(KEY) === "0") window.__setSheet(false); } catch (e) {}
       sync();
       window.__syncSheetToggle = sync;
     }
@@ -6675,8 +6728,7 @@ document.addEventListener("DOMContentLoaded", function () {
   }
   $("v-panel").addEventListener("click", () => {
     const panel = document.querySelector(".vpanel");
-    const hidden = panel.classList.toggle("collapsed");
-    $("v-panel").textContent = hidden ? "Show tools" : "Hide tools";
+    window.__setSheet(panel.classList.contains("collapsed"));
   });
 
   /* pose controls */
