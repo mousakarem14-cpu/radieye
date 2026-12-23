@@ -1,3 +1,10 @@
+## v175 - 2026-12-23
+
+- Content: the 55 channel articles are the owner's own work, so they render. The article list goes from 27 to 82.
+- Content: organLessons carries a lesson link for all 50 organs, from the delivered sources CSV.
+- Known limit: the feed schema holds one lesson URL per organ and nothing else, so the Radiopaedia references for organs and for the 16 cases have nowhere to render. 13 of the 50 lesson links are the nearest complete lesson rather than an exact match.
+- Version bump to v175, service worker cache to radieye-v175.
+
 ## v174 - 2026-12-23
 
 - Weights: the skin over the anterior chest can no longer be arm-driven. Measured before the change, on the
