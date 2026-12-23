@@ -1,3 +1,32 @@
+## v180 - 2026-12-23
+
+- Arabic interface, slice 1: the 3D view, the organ card and the organ sheet are Arabic, and
+  RADIEYE_CONFIG.arabicUI is on for the first time since v131. Cases, ladders and the article chrome
+  are still English and sit outside the containers this release touches, so they keep their own
+  direction; the boundary is the slice, not an accident.
+  - Direction and font are set on the containers the slice owns (#viewer, #tabbar, #organ), not on
+    <html>. Arabic font stack, line-height 1.8, letter-spacing 0, no text-transform on those
+    containers.
+  - Strings come from the v127 Arabic layer (Unified Medical Dictionary 2009 via arabterm, CC BY 4.0):
+    330 UI strings, the owner's 50 organ names, and the layer's organ aliases as search-only strings.
+    One sweep per container plus a MutationObserver keeps rebuilt panels, the name bar and the dock in
+    Arabic; a click also re-sweeps, because opening a panel is a class toggle and mutates nothing.
+  - The organ card carries his term as the label and the vocalised dictionary term beneath it with its
+    source named. 30 of 50 organs have a dictionary term; the other 20 say the dictionary has no single
+    entry rather than inventing one. The Latin name stays, as the medical term.
+  - The panel header "Controls" is a CSS pseudo-element, so it is translated by its own rule; no text
+    sweep can reach it.
+  - English teaching content is not translated: the organ summary, the case titles, findings, pearls,
+    captions, credits and quiz options stay English, are set as their own LTR blocks and carry an EN
+    tag, so the boundary between Arabic chrome and English content is visible rather than looking
+    unfinished. The card's credit line uses the layer's Arabic credit instead, with no EN tag.
+  - The organ sheet's prev/next chips and related-organ chips use the Arabic organ names, and the
+    counter reads "1 من 2" rather than a slash pair whose order bidi can flip.
+  - Search: the structure field matches Arabic organ names, the dictionary term and the aliases as
+    well as English.
+  - Still English inside the slice, by decision: modality names (X-ray, CT, MRI, Ultrasound, Contrast -
+    the layer's convention keeps modality names LTR), the Latin organ names, DICOM, and the sr-only
+    scene description.
 ## v179 - 2026-12-23
 
 - Camera fit on an isolated structure: the case-to-model jump now lands on the organ instead of a

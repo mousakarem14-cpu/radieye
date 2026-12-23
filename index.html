@@ -20,7 +20,7 @@
   document.documentElement.setAttribute("data-theme-choice", stored);
 })();
 </script>
-<title>RadiEye v179 — Anatomy &amp; Medical Imaging</title>
+<title>RadiEye v180 — Anatomy &amp; Medical Imaging</title>
 <meta name="description" content="Interactive anatomy and medical imaging reference: a 3D body, X-ray, CT, MRI and ultrasound views, and patient positioning. For teaching, not for diagnosis.">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
@@ -592,6 +592,42 @@
      edge, which reads as a broken control rather than as a scrollable row. Below 560 px both rows
      wrap onto as many lines as they need. This sits at the end of the stylesheet on purpose: an
      earlier media block sets .vtabs to nowrap, and order decides between equal selectors. */
+
+  /* ---- v180: Arabic, slice 1. Direction and font are set on the containers the slice owns
+     (#viewer, #tabbar, the organ sheet), not on <html>, because the screens that stay English in
+     this slice - cases, ladders, articles - must keep their own reading direction. ---- */
+  #viewer[dir="rtl"], #tabbar[dir="rtl"], .msheet[dir="rtl"] {
+    font-family: "Noto Naskh Arabic", "Noto Sans Arabic", "Segoe UI", Tahoma, system-ui, sans-serif;
+  }
+  #viewer[dir="rtl"] *, #tabbar[dir="rtl"] *, .msheet[dir="rtl"] * {
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+  }
+  #viewer[dir="rtl"] p, #viewer[dir="rtl"] .small, #viewer[dir="rtl"] li,
+  .msheet[dir="rtl"] p, .msheet[dir="rtl"] .small, .msheet[dir="rtl"] li { line-height: 1.8; }
+  #viewer[dir="rtl"] .chip, #viewer[dir="rtl"] button, #tabbar[dir="rtl"] button,
+  .msheet[dir="rtl"] .chip, .msheet[dir="rtl"] button { white-space: nowrap; }
+  #viewer.active[dir="rtl"] #sheet-head::before { content: "أدوات التحكم"; letter-spacing: 0; text-transform: none; font-family: "Noto Naskh Arabic", "Noto Sans Arabic", "Segoe UI", Tahoma, system-ui, sans-serif; }
+  #viewer[dir="rtl"] #sel-name { white-space: normal; }
+  #viewer[dir="rtl"] #sel-bar, #viewer[dir="rtl"] #sel-bar > div { flex-wrap: wrap !important; max-width: 100%; }
+  #viewer[dir="rtl"] #sel-bar .chip, #viewer[dir="rtl"] #sel-bar button { flex: 0 1 auto; min-width: 0; }
+  #viewer[dir="rtl"] #sel-bar { left: 8px; right: 8px; }
+  [data-ltr], bdi[dir="ltr"] { unicode-bidi: isolate; }
+  .ar-ltr { display: block; direction: ltr; text-align: right; unicode-bidi: isolate; }
+  #organ .art[dir="ltr"] h3::before { content: "EN"; display: inline-block; font-size: 9px; letter-spacing: .08em; padding: 0 5px;
+    margin: 0 6px 0 0; border-radius: 6px; border: 1px solid var(--line); color: var(--mut); vertical-align: 1px; }
+  #organ .ar-ltr::before { content: "EN"; display: inline-block; font-size: 9px; letter-spacing: .08em; padding: 0 5px;
+    margin: 0 6px 0 0; border-radius: 6px; border: 1px solid var(--line); color: var(--mut); vertical-align: 1px; }
+  .en-tag { display: inline-block; font-size: 9px; letter-spacing: .08em; padding: 0 5px; border-radius: 6px; border: 1px solid var(--line); color: var(--mut); margin-inline-end: 6px; vertical-align: 1px; }
+  #sc-src { overflow-wrap: anywhere; line-height: 1.6 !important; }
+  #viewer[dir="rtl"] #struct-card { padding-bottom: 6px; }
+  #viewer[dir="rtl"] #sc-src { padding-inline-end: 46px; }
+  /* the plate's chevron floats over the panel's bottom-right corner; the scroll area keeps a floor
+     under the card so the last line can be scrolled clear of it instead of ending under it */
+  #viewer[dir="rtl"] #tab-layers { padding-bottom: 64px; }
+  #sc-dict { margin-top: 4px; font-size: 12px; line-height: 1.9; }
+  #sc-dict .ar-dict { font-size: 14px; color: var(--acc, #5eead4); unicode-bidi: isolate; }
+  #sc-dict .ar-dict-note { display: block; font-size: 10.5px; color: var(--mut); margin-top: 1px; }
 </style>
 <style id="radieye-theme-v107">
 /* v107: three palettes plus follow-the-device. Every surface the app draws reads these tokens;
@@ -1274,7 +1310,7 @@ window.RADIEYE_A11Y = {
   ar: {}
 };
 window.a11y = function (key, vars) {
-  var L = document.documentElement.lang === "ar" ? "ar" : "en";
+  var L = ((window.RADIEYE_CONFIG && window.RADIEYE_CONFIG.arabicUI) || document.documentElement.lang === "ar") ? "ar" : "en";
   var T = window.RADIEYE_A11Y;
   var str = (T[L] && T[L][key]) || (T.en && T.en[key]) || key;
   if (vars) Object.keys(vars).forEach(function (k) { str = str.split("{" + k + "}").join(vars[k]); });
@@ -1508,6 +1544,7 @@ document.addEventListener("DOMContentLoaded", function () {
               <button class="chip" type="button" id="sc-clear" style="padding:3px 9px;font-size:11px">Show all</button>
             </div>
             <div id="sc-ar" dir="rtl" style="font-size:13px;margin-top:2px;color:var(--ink)"></div>
+            <div id="sc-dict" class="hide" dir="rtl" lang="ar"></div>
             <div id="sc-sys" class="small" style="margin-top:6px;color:var(--mut)"></div>
             <div id="sc-fn" class="small" style="margin-top:4px"></div>
             <div id="sc-src" class="small" style="margin-top:6px;color:var(--mut);font-size:10.5px;line-height:1.4"></div>
@@ -1621,11 +1658,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
 <script>
   // ---- Settings ----
-  // arabicUI: the Arabic interface is paused. Set to true to bring the toggle back.
+  // arabicUI: on since v180 for slice 1, the 3D view and the organ layer. Screens that are still
+  //           English - cases, ladders, article chrome - sit outside the swept containers by design.
   // firebase: paste the firebaseConfig object from Firebase console > Project settings > Your apps.
   //           Leave it null to keep progress on this device only.
   window.RADIEYE_CONFIG = {
-    arabicUI: false,
+    arabicUI: true,
     contactEmail: "mousakarem14@gmail.com",
     firebase: null
     // firebase: { apiKey: "...", authDomain: "radieye-anatomy.firebaseapp.com", projectId: "radieye-anatomy", storageBucket: "...", messagingSenderId: "...", appId: "..." }
@@ -1819,6 +1857,174 @@ document.addEventListener("DOMContentLoaded", function () {
   const readArray = (k) => { const v = readJSON(k, []); return Array.isArray(v) ? v.filter((x) => typeof x === "string") : []; };
   const POSE_ORIENTS = ["stand", "supine", "prone", "rlat", "llat", "lateral", "fowler", "trend"];
   const ARABIC_ON = !!(window.RADIEYE_CONFIG && window.RADIEYE_CONFIG.arabicUI);
+
+  /* ---- v180: the Arabic layer, slice 1 - the 3D view and the organ layer ----
+     Strings from the v127 Arabic layer (Unified Medical Dictionary 2009, via arabterm, CC BY 4.0).
+     AR_UI is keyed by the English the app renders; AR_TERMS carries his term as the label and the
+     vocalised dictionary term that sits beside it on the organ card; AR_ALIAS is search-only. */
+  const AR_UI = {"Anatomy space":"مساحة التشريح","3D anatomy":"التشريح ثلاثي الأبعاد","Layers":"الطبقات","Poses":"الأوضاع","Imaging":"التصوير","DICOM":"DICOM","Review due":"مراجعة مستحقة","Progress":"التقدم","My progress":"تقدمي","Learning Lab":"مختبر التعلم","Spotter":"اختبار التعرف","Cases":"الحالات","Clinical Cases":"حالات سريرية","Articles":"المقالات","Sources & review":"المصادر والمراجعة","Privacy & data":"الخصوصية والبيانات","Positioning":"وضعيات التصوير","Physiology":"الفسيولوجيا","Topics":"موضوعات تعليمية","Quick review (10 Qs)":"مراجعة سريعة (10 أسئلة)","DICOM Viewer (local)":"عارض DICOM (محلي)","Account and sync":"الحساب والمزامنة","Sections":"الأقسام","Contact":"التواصل","Enter workspace":"دخول مساحة العمل","Search":"بحث","Filter":"تصفية","Scan level":"مستوى المقطع","Path":"المسار","Clear":"مسح","Next organ":"العضو التالي","Reset progress":"إعادة التقدم","Test yourself":"اختبر نفسك","Male":"ذكر","Female":"أنثى","Section cut on · clear":"القطع مفعل · مسح","Isolate":"عزل","Open sheet":"فتح البطاقة","Open organ":"فتح العضو","Auto-rotate":"دوران تلقائي","Zoom in":"تكبير","Zoom out":"تصغير","Reset view":"إعادة ضبط العرض","Hide tools":"إخفاء الأدوات","Show tools":"إظهار الأدوات","Reset pose":"إعادة الوضعية","Save pose":"حفظ الوضعية","Export":"تصدير","Import":"استيراد","Close":"إغلاق","Reset":"إعادة ضبط","Delete":"حذف","Rename":"إعادة تسمية","Copy link":"نسخ الرابط","Show all":"إظهار الكل","Refresh live feed":"تحديث التغذية الحية","Reveal the finding":"اكشف النتيجة","Start":"ابدأ","Stop":"إيقاف","Open full tab":"فتح في تبويب كامل","Split View":"عرض مقسم","Full Overlay":"تراكب كامل","Show in 3D":"إظهار في المجسم","Locate in 3D":"تحديد الموقع في المجسم","Report a problem":"الإبلاغ عن مشكلة","Report an issue with this organ":"الإبلاغ عن مشكلة في هذا العضو","Start 10-question review":"ابدأ مراجعة من 10 أسئلة","New 10 questions":"10 أسئلة جديدة","Sync slice to selected organ":"مزامنة المقطع مع العضو المحدد","Auto-Scan":"مسح تلقائي","Stop Scan":"إيقاف المسح","X-ray beam FX":"تأثير شعاع الأشعة","Mirror left and right":"عكس اليمين واليسار","Delete all local data":"حذف كل البيانات المحلية","Walk":"مشي","Raise arms":"رفع الذراعين","Breathe":"تنفس","Heartbeat":"نبض القلب","Open Local DICOM Viewer inside workspace":"فتح عارض DICOM المحلي داخل مساحة العمل","Front":"أمام","Side":"جانب","Back":"خلف","Axial":"محوري","Sagittal":"سهمي","Coronal":"إكليلي","Section cut":"القطع","No cut":"بلا قطع","Projection":"المسقط","Projection Lab":"مختبر المساقط","Projection Lab · X-ray":"مختبر المساقط · الأشعة السينية","Close Projection Lab":"إغلاق مختبر المساقط","Projection Lab: X-ray aligned to":"مختبر المساقط: الأشعة السينية موجهة إلى","Quality: Auto":"الجودة: تلقائي","Quality:":"الجودة:","Quality criteria":"معايير الجودة","Criteria":"المعايير","Collimation":"التحجيم","Position:":"الوضع:","Beam direction:":"اتجاه الشعاع:","Structures this view should show:":"البنى التي يجب أن يظهرها هذا المنظر:","Structures":"البنى","Layer transparency (opacity)":"شفافية الطبقات","Animate:":"تحريك:","Animations":"تحريكات","Layer:":"الطبقة:","Body skin disabled:":"جلد الجسم معطل:","Tap a layer to show or hide it and read what it does.":"اضغط طبقة لإظهارها أو إخفائها وقراءة وظيفتها.","Skin follows the pose (blended between joints). Lower the Skin slider in Layers to see the muscles and bones underneath.":"الجلد يتبع الوضعية (ممزوج بين المفاصل). اخفض شريط الجلد في الطبقات لرؤية العضلات والعظام تحته.","Search organs and notes":"ابحث في الأعضاء والملاحظات","Search a structure, in English or Arabic":"ابحث عن بنية، بالعربية أو الإنجليزية","Type an organ name…":"اكتب اسم عضو…","Nothing matches that.":"لا نتائج مطابقة.","Show Arabic name alongside English medical term":"إظهار الاسم العربي بجانب المصطلح الإنجليزي","RadiEye":"RadiEye","Anatomy & medical imaging reference":"مرجع في التشريح والتصوير الطبي","Tap a glowing point":"اضغط نقطة مضيئة","Colour by system":"التلوين حسب الجهاز","Each point opens one organ":"كل نقطة تفتح عضوا","Drag to explore the body":"اسحب لاستكشاف الجسم","Explore the model":"استكشف المجسم","Body map":"خريطة الجسم","Body regions":"مناطق الجسم","Core topics":"الموضوعات الأساسية","Error cases":"حالات الخطأ","Interactive physiology labs":"مختبرات الفسيولوجيا التفاعلية","Positioning quiz bank (15 projections)":"بنك أسئلة الوضعيات (15 مسقطا)","References & review status":"المراجع وحالة المراجعة","Structured learning paths":"مسارات تعلم منظمة","3-week starter study path":"مسار بداية لثلاثة أسابيع","Drag to scan from head to pelvis and see the organs at each level.":"اسحب للفحص من الرأس إلى الحوض لترى أعضاء كل مستوى.","Choose an imaging modality to see how the organ looks in it.":"اختر وسيلة تصوير لترى شكل العضو فيها.","Imaging modality":"وسيلة التصوير","System":"الجهاز","Region":"المنطقة","Learning path":"مسار التعلم","Interactive teaching reference for radiology students, radiographers and clinicians. Not for clinical diagnosis":"مرجع تعليمي تفاعلي لطلاب الأشعة وفنييها والأطباء. ليس للتشخيص السريري.","For educational use only. Check protocols with your institution.":"للاستخدام التعليمي فقط. تحقق من البروتوكولات المعتمدة في مؤسستك.","Estimated X-ray from 3D view direction — rotate carefully to inspect beam overlap.":"صورة أشعة تقديرية من اتجاه العرض ثلاثي الأبعاد — دور بعناية لفحص تراكب الشعاع.","X-ray is a projection estimated from tissue thickness, not a clinical image. CT, MRI and ultrasound are symbolic colour overlays only":"الأشعة السينية مسقط تقديري من سماكة الأنسجة وليست صورة سريرية. أما التصوير المقطعي والرنين المغناطيسي والموجات فوق الصوتية فتراكبات لونية رمزية فقط.","Drag to rotate · pinch or scroll to zoom":"اسحب للتدوير · قرب بإصبعين أو بالتمرير","Drag to rotate · pinch or scroll to zoom · loading the inner layers…":"اسحب للتدوير · قرب بإصبعين أو بالتمرير · جار تحميل الطبقات الداخلية…","Loading 3D body…":"جار تحميل الجسم ثلاثي الأبعاد…","Loading model…":"جار تحميل المجسم…","Loading the 3D engine…":"جار تحميل محرك العرض…","Preparing the pose tools…":"جار تجهيز أدوات الوضعيات…","Anatomy":"التشريح","Action":"الفعل","Innervation":"التعصيب","Common conditions":"الحالات الشائعة","When to see a doctor":"متى تراجع الطبيب","Example exercises (check with a clinician first)":"تمارين نموذجية (استشر طبيبا أولا)","Quiz accuracy":"دقة الاختبارات","Questions":"الأسئلة","Question":"سؤال","Answer":"إجابة","Score":"النتيجة","Correct!":"إجابة صحيحة!","Correct answer.":"الإجابة صحيحة.","Incorrect":"إجابة خاطئة","Not correct.":"غير صحيحة.","Perfect score!":"نتيجة كاملة!","Session complete":"انتهت الجلسة","Next Question →":"السؤال التالي ←","Bonus question (2/2)":"سؤال إضافي (2/2)","Quick check":"تحقق سريع","Quick 10-question review":"مراجعة سريعة من 10 أسئلة","Related clinical cases":"حالات سريرية ذات صلة","Open in Cases":"فتح في الحالات","No case for this region yet.":"لا توجد حالة لهذه المنطقة بعد.","Related organs in":"أعضاء ذات صلة في","Images":"الصور","What the image shows":"ما تظهره الصورة","Affected root":"الجذر المصاب","Expected findings at":"النتائج المتوقعة عند","Dermatome":"المنطقة الجلدية","Myotome":"المنطقة العضلية","Reflex":"المنعكس","Source for the expected findings:":"مصدر النتائج المتوقعة:","Think about the image before revealing the answer.":"فكر في الصورة قبل كشف الإجابة.","Highlight the":"إظهار","region in the model":"في المجسم","the textbook expectation for this level, not this case's own findings":"التوقع المرجعي لهذا المستوى، وليس نتائج هذه الحالة","the source does not name one":"المصدر لا يسميه","Compared with normal":"بالمقارنة مع الطبيعي","Comparison with normal and a tip":"المقارنة مع الطبيعي ونصيحة","Tip:":"نصيحة:","Clue":"تلميح","Review Due Now":"مستحق للمراجعة الآن","Spaced Repetition · Due Now (":"التكرار المتباعد · مستحق الآن (","Study Progress":"تقدم الدراسة","Accuracy":"الدقة","Answered":"تمت الإجابة","Reading the image":"قراءة الصورة","Progressive Quizzes (by Difficulty)":"اختبارات متدرجة (حسب الصعوبة)","Beginner (":"مبتدئ (","Intermediate (":"متوسط (","Advanced (":"متقدم (","Needs focus (quiz under 70%)":"يحتاج تركيزا (اختبار أقل من 70%)","Needs review (unexplored)":"يحتاج مراجعة (لم يستكشف)","Nothing below 70% yet":"لا شيء تحت 70% بعد","Added to Spaced Repetition queue":"أضيف إلى قائمة التكرار المتباعد","No missed organs are currently due. Answer quizzes or try the Spotter exam to build your review queue.":"لا توجد أعضاء متأخرة مستحقة الآن. أجب عن الاختبارات أو جرب اختبار التعرف لبناء قائمة المراجعة.","Interactive Spotter Exam":"اختبار التعرف التفاعلي","Interactive imaging spotter exam":"اختبار تعرف تفاعلي على الصور","Video and lessons":"فيديوهات ودروس","Clinical cases reviewed":"الحالات السريرية المراجعة","Clinical review":"المراجعة السريرية","Attribution":"الإسناد","Licence":"الترخيص","Full attribution list (ATTRIBUTION.md)":"قائمة الإسناد الكاملة (ATTRIBUTION.md)","Questions and problems":"الأسئلة والمشكلات","Local storage by default":"التخزين المحلي افتراضيا","Imported files":"ملفات مستوردة","Educational use only":"للاستخدام التعليمي فقط","RadiEye is not for clinical diagnosis":"RadiEye ليس للتشخيص السريري","RadiEye is not for clinical diagnosis. Never upload or enter real patient-identifiable data":"RadiEye ليس للتشخيص السريري. لا ترفع أو تدخل بيانات مرضى حقيقية تعرف بهم.","Arabic medical terminology reference: WHO Unified Medical Dictionary (UMD).":"مرجع المصطلحات الطبية العربية: المعجم الطبي الموحد (UMD).","Core temperature":"درجة الحرارة المركزية","Respiratory rate":"معدل التنفس","Inspired oxygen":"الأكسجين المستنشق","Inspired O₂ (FiO₂)":"الأكسجين المستنشق (FiO₂)","Serum creatinine":"كرياتينين المصل","Typical adult guideline":"الدليل النموذجي للبالغين","Normal core range is roughly 36.5–37.5 °C":"المدى الطبيعي للحرارة المركزية نحو 36.5–37.5 °م","Below typical range (can occur with lower muscle mass).":"أقل من المدى المعتاد (قد يحدث مع كتلة عضلية أقل).","Educational model only — normal adult resting rate is ~12–20 breaths/min; room air FiO₂ is 21%":"نموذج تعليمي فقط — معدل التنفس الطبيعي للبالغ في الراحة نحو 12–20 نفسا/دقيقة، وFiO₂ في هواء الغرفة 21%.","Move the slider to compare the angle with the normal range":"حرك المؤشر لمقارنة الزاوية بالمدى الطبيعي","Adjust respiratory rate and inspired oxygen":"اضبط معدل التنفس والأكسجين المستنشق","Simplified educational trend (actual eGFR depends on age, sex, muscle mass, and lab method)":"اتجاه تعليمي مبسط (معدل الترشيح الفعلي يعتمد على العمر والجنس والكتلة العضلية وطريقة المختبر)","Heart ~72 bpm":"القلب ~72 نبضة/دقيقة","Breathing ~14/min":"التنفس ~14/دقيقة","Email":"البريد الإلكتروني","Password":"كلمة المرور","Password (6 or more characters)":"كلمة المرور (6 أحرف أو أكثر)","Signed in as":"مسجل الدخول باسم","Sign in to keep progress on every device. Without an account, progress stays on this device.":"سجل الدخول لحفظ تقدمك على كل أجهزتك. بدون حساب، يبقى التقدم على هذا الجهاز.","An account with this email already exists. Sign in instead.":"يوجد حساب بهذا البريد بالفعل. سجل الدخول بدلا من ذلك.","RadiEye Local DICOM Viewer":"عارض DICOM المحلي في RadiEye","Local DICOM Viewer (Workspace Dock)":"عارض DICOM المحلي (رصيف مساحة العمل)","A file this screen needs could not be loaded. Check the connection and try again.":"تعذر تحميل ملف تحتاجه هذه الشاشة. تحقق من الاتصال وحاول مرة أخرى.","This image is not available offline. Open the source link below when you are connected.":"هذه الصورة غير متاحة دون اتصال. افتح رابط المصدر أدناه عند الاتصال.","3D graphics context restored.":"تمت استعادة سياق الرسوميات ثلاثية الأبعاد.","3D graphics context was lost (low memory or GPU reset). Waiting to restore…":"فقد سياق الرسوميات ثلاثية الأبعاد (ذاكرة منخفضة أو إعادة تهيئة كرت الرسوميات). في انتظار الاستعادة…","The 3D engine could not be loaded (":"تعذر تحميل محرك العرض ثلاثي الأبعاد (","A pose with this name already exists.":"توجد وضعية بهذا الاسم بالفعل.","This is not a valid poses file.":"هذا ليس ملف وضعيات صالحا.","File too large (max 512 KB).":"الملف كبير جدا (الحد 512 ك.ب).","Delete all saved progress, quizzes, and poses stored on this device?":"هل تريد حذف كل التقدم والاختبارات والوضعيات المحفوظة على هذا الجهاز؟","Local data deleted.":"تم حذف البيانات المحلية.","Link copied:":"تم نسخ الرابط:","Select an organ first, then tap Sync slice to selected organ.":"اختر عضوا أولا، ثم اضغط مزامنة المقطع مع العضو المحدد.","Approximate pose: the 3D model cannot show the exact positioning of every projection.":"وضعية تقريبية: لا يستطيع المجسم إظهار الوضع الدقيق لكل مسقط.","No matching pose preset in this build: the body stays where it is. Set the position with the joint sliders in Poses.":"لا توجد وضعية محفوظة مطابقة في هذه النسخة: يبقى الجسم كما هو. اضبط الموضع بمؤشرات المفاصل في الأوضاع.","Pose JSON imports are parsed locally in your browser with a 512 KB limit and key sanitization":"تقرأ ملفات الوضعيات JSON محليا في متصفحك بحد 512 ك.ب مع تنقية المفاتيح","3D model":"المجسم ثلاثي الأبعاد","Loading 3D model…":"جار تحميل المجسم ثلاثي الأبعاد…","Content status":"حالة المحتوى","Core concepts":"المفاهيم الأساسية","Imaging positions":"وضعيات التصوير","Joint ranges and body regions":"مدى المفاصل ومناطق الجسم","Projections and error cases":"المساقط وحالات الخطأ","Performance & LOD quality tier":"مستوى الأداء وتفصيل النموذج (LOD)","Open 3D Poses":"فتح الأوضاع ثلاثية الأبعاد","Learning Lab & Student Progress":"مختبر التعلم وتقدم الطالب","Disclaimer: RadiEye is for educational study only and does not replace local imaging protocols or clinical supervision":"إخلاء مسؤولية: RadiEye للدراسة التعليمية فقط، ولا يغني عن بروتوكولات التصوير المعتمدة محليا أو الإشراف السريري.","Explore Lungs, Heart, Liver, Kidneys & Bowel, then practice PA/Lateral Chest and Erect Abdomen in the Projection Lab":"استكشف الرئتين والقلب والكبد والكليتين والأمعاء، ثم تدرب على الصدر (PA وجانبي) والبطن واقفا في مختبر المساقط.","Study Cervical, Thoracic & Lumbar Spine, Pelvis, and CT Hounsfield Units; review the 6 Error Cases":"ادرس الفقرات العنقية والصدرية والقطنية والحوض ووحدات هاونسفيلد في التصوير المقطعي، وراجع حالات الخطأ الست.","Review the 13 muscular organs (Origin/Insertion/Action/Innervation), Brain/Cerebellum MRI, and complete all 15 projection quizzes":"راجع الأعضاء العضلية الثلاثة عشر (المنشأ والمدغم والفعل والتعصيب)، ورنين المخ والمخيخ، وأكمل أسئلة المساقط الخمسة عشر.","Progress, quiz answers, and saved poses stay on this device (":"يبقى التقدم وإجابات الاختبارات والوضعيات المحفوظة على هذا الجهاز (","). Cloud sync (Firebase) is disabled unless you configure your own project.":"). المزامنة السحابية (Firebase) معطلة ما لم تعد مشروعك الخاص.","The report form fills in the section, the app version and your browser, and you see and can edit the whole message before anything is sent":"يملأ نموذج الإبلاغ القسم وإصدار التطبيق ومتصفحك، وترى الرسالة كاملة وتستطيع تعديلها قبل إرسال أي شيء.","Organs at current slice":"الأعضاء عند المقطع الحالي","Progressive quizzes, weak points & functional anatomy":"اختبارات متدرجة ونقاط ضعف وتشريح وظيفي","study streak":"أيام الدراسة المتتالية","© Dr. Zahraa Jamal · د. زهراء جمال":"© د. زهراء جمال","all rights reserved. RadiEye is her site, and her lectures, lessons, posts and documents are published here as the owner's own material":"جميع الحقوق محفوظة. RadiEye موقع الدكتورة زهراء جمال، وتنشر فيه محاضراتها ودروسها ومنشوراتها ووثائقها بصفتها صاحبة الموقع.","Dr. Zahraa Jamal · د. زهراء جمال — her own work":"د. زهراء جمال · أعمالها الخاصة","Appearance":"المظهر","Every licence":"جميع التراخيص","Every type":"جميع الأنواع","How the site uses it":"كيف يستخدمه الموقع","Loading the audit…":"جارٍ تحميل سجل المصادر…","No system finished yet":"لم تكتمل دراسة أي جهاز بعد","Progress, quiz answers, saved poses and your study streak stay on this device (":"يبقى تقدمك وإجابات الاختبارات والوضعيات المحفوظة وأيام الدراسة المتتالية على هذا الجهاز (","source code":"الشفرة المصدرية","Status":"الحالة","Streak and badges":"أيام الدراسة المتتالية والشارات","Study streak":"أيام الدراسة المتتالية","The choice is kept on this device. Dark is the default":"يحفظ اختيارك على هذا الجهاز. الوضع الداكن هو الافتراضي.","Third-party sources and assets, used under their licences":"مصادر ومواد من جهات أخرى، تستخدم وفق تراخيصها","What the status and use words mean":"معاني أوصاف الحالة والاستخدام","An organ counts as explored once you have opened its page. Answering a question about it does not count yet":"يعد العضو مستكشفا عند فتح صفحته. الإجابة عن سؤال عنه لا تحتسب استكشافا حاليا.","Building the pose rig…":"جارٍ تجهيز هيكل تحريك الوضعيات…","Geometry: BodyParts3D (DBCLS), CC BY 4.0, adapted with MakeHuman (CC0). Rendering and text: RadiEye, © Dr. Zahraa Jamal.":"المجسم: BodyParts3D ‏(DBCLS) بترخيص CC BY 4.0، وعدل باستخدام MakeHuman ‏(CC0). العرض والنص: RadiEye، © د. زهراء جمال.","Loading":"جارٍ التحميل","Loading the inner layers":"جارٍ تحميل الطبقات الداخلية","Blend between the 3D model and the X-ray estimate":"المزج بين المجسم ثلاثي الأبعاد وتقدير الأشعة السينية","Blend: 3D model → X-ray estimate":"المزج: من المجسم ثلاثي الأبعاد إلى تقدير الأشعة السينية","Density probe":"مسبار الكثافة","Model: BodyParts3D (DBCLS) CC BY 4.0 · MakeHuman CC0":"المجسم: BodyParts3D ‏(DBCLS) بترخيص CC BY 4.0 · MakeHuman بترخيص CC0","One slider, one picture: the model and the estimate are drawn from the same camera and the same frame, so the structures stay in register while it moves":"مؤشر واحد وصورة واحدة: يرسم المجسم والتقدير من الكاميرا نفسها وفي الإطار نفسه، لتظل البنى متطابقة المواضع أثناء تحريك المؤشر.","Probe a point on the plate":"افحص نقطة على اللوحة","The left end is a shaded 3D surface model; the right end is an estimate of attenuation from tissue thickness, not a radiograph":"يعرض الطرف الأيسر مجسما سطحيا مظللا، ويعرض الطرف الأيمن تقديرا للتوهين من سماكة الأنسجة، لا صورة شعاعية.","They are not the same kind of image":"هاتان صورتان من نوعين مختلفين.","This view controls what is shown: the projection's structure list wins over the layer chips while it is active":"يتحكم هذا العرض في المحتوى الظاهر: ما دام مفعلا، تكون الأولوية لقائمة بنى المسقط على أزرار الطبقات.","Filter credits by licence":"تصفية الإسناد حسب الترخيص","Filter credits by owner":"تصفية الإسناد حسب المالك","Filter credits by type":"تصفية الإسناد حسب النوع","Search credits":"ابحث في الإسناد","Search titles, owners, licences, links":"ابحث في العناوين والملاك والتراخيص والروابط","Effects & motion":"المؤثرات والحركة","Credits & licences":"الإسناد والتراخيص","Light, dark, night, or follow the device":"فاتح، داكن، ليلي، أو حسب إعداد الجهاز","Every source, its licence and how the site uses it":"كل مصدر وترخيصه وطريقة استخدامه في الموقع","Isolated:":"البنية المعزولة:","What the source reports":"ما يورده المصدر","Teaching note":"ملاحظة تعليمية","Correlation point":"نقطة الربط السريري","Arabic":"العربية","Language":"اللغة","Both":"اللغتان","English":"الإنجليزية","Effects on":"المؤثرات تعمل","Effects off":"المؤثرات متوقفة","Effects on, but your device is set to reduce motion":"المؤثرات مفعلة، لكن جهازك مضبوط على تقليل الحركة","Case for this region:":"حالة لهذه المنطقة:","Light":"فاتح","Dark":"داكن","Night":"ليلي","Follow device":"حسب إعداد الجهاز"};
+  const AR_TERMS = {"brain":{"en":"Brain","label":"المخ","dict":"دِمَاغ"},"thyroid":{"en":"Thyroid Gland","label":"الغدة الدرقية","dict":"الدَّرَقِيَّة"},"lungs":{"en":"Lungs","label":"الرئتان","dict":"رِئَة"},"heart":{"en":"Heart","label":"القلب","dict":"قَلْب"},"liver":{"en":"Liver","label":"الكبد","dict":"كَبِد"},"gallbladder":{"en":"Gallbladder","label":"المرارة","dict":"مَرَارَة"},"pancreas":{"en":"Pancreas","label":"البنكرياس","dict":"بَنكرِياس"},"stomach":{"en":"Stomach","label":"المعدة","dict":"مَعِدَة"},"spleen":{"en":"Spleen","label":"الطحال","dict":"طِحَال"},"kidneys":{"en":"Kidneys","label":"الكليتان","dict":null},"bowel":{"en":"Intestines","label":"الأمعاء","dict":"مِعى"},"bladder":{"en":"Urinary Bladder","label":"المثانة البولية","dict":"مَثانَة"},"trachea":{"en":"Trachea","label":"القصبة الهوائية","dict":"الرُّغَامَى"},"aorta":{"en":"Aorta","label":"الأورطى","dict":"الأَبْهَر"},"adrenal":{"en":"Adrenal Glands","label":"الغدة الكظرية","dict":"غُدَّة الكُظْر"},"appendix":{"en":"Appendix","label":"الزائدة الدودية","dict":"زَائِدَة"},"skull":{"en":"Skull (Cranium)","label":"الجمجمة","dict":"جُمجُمة"},"mandible":{"en":"Mandible (Jaw)","label":"الفك السفلي","dict":"فَكْ"},"cerebellum":{"en":"Cerebellum","label":"المخيخ","dict":"مخّيخ"},"spinal_cord":{"en":"Spinal Cord","label":"الحبل الشوكي","dict":"النُّخَاع"},"cervical_spine":{"en":"Cervical Spine (C1–C7)","label":"الفقرات العنقية","dict":null},"thoracic_spine":{"en":"Thoracic Spine (T1–T12)","label":"الفقرات الصدرية","dict":null},"lumbar_spine":{"en":"Lumbar Spine (L1–L5)","label":"الفقرات القطنية","dict":null},"clavicle":{"en":"Clavicle (Collarbone)","label":"الترقوة","dict":"تَرْقُوة"},"scapula":{"en":"Scapula (Shoulder Blade)","label":"لوح الكتف","dict":"عَظْم الكَتِف"},"ribs_sternum":{"en":"Ribs & Sternum","label":"الأضلاع وعظمة القص","dict":null},"humerus":{"en":"Humerus","label":"عظمة العضد","dict":"عَضُدَان"},"forearm":{"en":"Radius & Ulna (Forearm)","label":"الكعبرة والزند","dict":null},"hand_bones":{"en":"Hand & Wrist Bones","label":"عظام اليد والرسغ","dict":null},"pelvis":{"en":"Pelvis (Hip Ring)","label":"الحوض","dict":"حَوضْ"},"femur":{"en":"Femur (Thigh Bone)","label":"عظمة الفخذ","dict":"عَظم الفَخْذ"},"knee_leg":{"en":"Patella, Tibia & Fibula","label":"الرضفة والقصبة والشظية","dict":null},"deltoid":{"en":"Deltoid Muscle","label":"العضلة الدالية","dict":"عَضَلَة الدَّاليَّة"},"rotator_cuff":{"en":"Rotator Cuff","label":"الكفة المدورة","dict":null},"pectorals":{"en":"Chest Muscles (Pectoralis)","label":"عضلات الصدر","dict":null},"trapezius":{"en":"Trapezius","label":"العضلة شبه المنحرفة","dict":"عَضَلَةُ شبه المُنحَرفَة"},"upper_arm_muscles":{"en":"Upper Arm Muscles","label":"عضلات العضد","dict":null},"forearm_muscles":{"en":"Forearm Muscles","label":"عضلات الساعد","dict":null},"abdominal_muscles":{"en":"Abdominal Wall Muscles","label":"عضلات جدار البطن","dict":null},"diaphragm":{"en":"Diaphragm","label":"الحجاب الحاجز","dict":"حِجاب"},"gluteal":{"en":"Gluteal Muscles","label":"عضلات الأرداف","dict":"الأَلَويَّة"},"quadriceps":{"en":"Quadriceps Femoris","label":"العضلة الرباعية","dict":null},"hamstrings":{"en":"Hamstrings","label":"عضلات الفخذ الخلفية","dict":null},"calf":{"en":"Calf Muscles","label":"عضلات السمانة","dict":null},"back_muscles":{"en":"Back Muscles (Erector Spinae)","label":"عضلات الظهر","dict":null},"carotid":{"en":"Carotid Arteries","label":"الشرايين السباتية","dict":null},"vena_cava":{"en":"Vena Cava (SVC & IVC)","label":"الوريد الأجوف العلوي والسفلي","dict":"وَريِد الأجَوْف"},"coronary_arteries":{"en":"Coronary Arteries","label":"الشرايين التاجية","dict":null},"pulmonary_vessels":{"en":"Pulmonary Vessels","label":"الأوعية الرئوية","dict":null},"esophagus":{"en":"Esophagus","label":"المريء","dict":"مريء"}};
+  const AR_ALIAS = {"brain":["الدماغ","المخ"],"pancreas":["المعثكلة"],"kidneys":["الكلوة"],"bowel":["المعى الدقيق"],"bladder":["المثانة","المثانة البولية"],"trachea":["الرغامى"],"aorta":["الأبهر","الأورطى","الشريان الأورطي"],"adrenal":["الغدة الجاركلوية","الغدة الكظرية","الغدتان الكظريتان"],"skull":["القحف"],"spinal_cord":["النخاع"],"thoracic_spine":["الفقرات الظهرية"],"scapula":["عظم الكتف","لوح الكتف"],"ribs_sternum":["الأضلاع والقص","الأضلاع وعظمة القص","الضلوع","عظم القص"],"humerus":["عظم العضد","عظمة العضد"],"forearm":["الكعبرة والزند","عظما الساعد"],"femur":["عظم الفخذ","عظمة الفخذ"],"knee_leg":["الرضفة والظنبوب والشظية","الرضفة والقصبة والشظية","الظنبوب والشظية","القصبة والشظية","رضفة الركبة"],"pectorals":["العضلة الصدرية الكبرى","عضلات الصدر"],"abdominal_muscles":["جدار البطن"],"gluteal":["العضلات الألوية","عضلات الأرداف"],"quadriceps":["العضلة الرباعية","العضلة رباعية الرؤوس"],"hamstrings":["العضلات المأبضية","المأبض","عضلات الفخذ الخلفية"],"calf":["عضلات الربلة","عضلات السمانة"],"back_muscles":["العضلات الظهرية"],"vena_cava":["الوريد الأجوف العلوي والسفلي","الوريدان الأجوفان"]};
+  const AR_EXTRA = {
+    "Body": "الجسم", "Learn": "تعلّم", "Map": "الخريطة",
+    "Positions": "وضعيات المريض", "Injury": "إصابة",
+    "CONTROLS": "أدوات التحكم", "Controls": "أدوات التحكم",
+    "Model credit": "حقوق المجسم", "credits": "الحقوق", "3D model · not an image": "مجسم ثلاثي الأبعاد · ليس صورة",
+    "Standing": "واقف", "Supine": "مستلقٍ", "Prone": "منبطح", "Right side": "الجانب الأيمن",
+    "Left side": "الجانب الأيسر", "Fowler's": "فاولر", "Trendelenburg": "ترندلنبورغ",
+    "Explore": "استكشاف", "Practice": "تدريب", "Quality: Low": "الجودة: منخفضة", "Quality: High": "الجودة: عالية", "Quality: Auto": "الجودة: تلقائي",
+    "YouTube channel": "قناة يوتيوب", "Telegram channel": "قناة تلغرام",
+    "Respiratory · Thorax": "التنفسي · الصدر",
+    "Skin": "الجلد", "Skeleton": "الهيكل العظمي", "Muscles": "العضلات",
+    "Organs": "الأعضاء", "Vessels": "الأوعية", "Nerves": "الأعصاب"
+  };
+  const AR_MOD = {"X-ray": "الأشعة السينية", "CT": "التصوير المقطعي", "MRI": "الرنين المغناطيسي", "Ultrasound": "الموجات فوق الصوتية", "Contrast": "التباين"};
+  const AR_SYS = {"All":"الكل","Nervous":"العصبي","Endocrine":"الصماوي","Respiratory":"التنفسي","Cardiovascular":"القلبي الوعائي","Digestive":"الهضمي","Lymphatic":"اللمفي","Urinary":"البولي","Skeletal":"الهيكلي","Muscular":"العضلي"};
+  const AR_KEY = (s) => String(s == null ? "" : s).replace(/\s+/g, " ").trim().replace(/[.:\u00b7\u2026]+$/, "").trim();
+  const AR_UI_MAP = (function () {
+    const m = new Map();
+    Object.keys(AR_UI).forEach((k) => { const v = AR_UI[k]; if (typeof v === "string" && v && v !== k) m.set(AR_KEY(k), v); });
+    Object.keys(AR_EXTRA).forEach((k) => { if (!m.has(AR_KEY(k))) m.set(AR_KEY(k), AR_EXTRA[k]); });
+    return m;
+  })();
+  const arText = (s) => {
+    const hit = AR_UI_MAP.get(AR_KEY(s));
+    if (hit) return hit;
+    const t = String(s == null ? "" : s).trim();
+    let m;
+    if ((m = /^Quick lesson · Modality summary \((\d+)\)$/.exec(t))) return "درس سريع · ملخص الوسيلة (" + m[1] + ")";
+    if ((m = /^Related clinical cases \((\d+)\)$/.exec(t))) return "حالات سريرية ذات صلة (" + m[1] + ")";
+    if ((m = /^(\d+) match(?:es)? for/.exec(t))) return null;
+    if ((m = /^(.*?) \(loads on tap\)$/.exec(t))) {
+      const base = AR_UI_MAP.get(AR_KEY(m[1]));
+      if (base) return base + " (يُحمَّل عند الضغط)";
+      if (/[\u0600-\u06FF]/.test(m[1])) return m[1] + " (يُحمَّل عند الضغط)";
+    }
+    if ((m = /^(.*?) \((\d+)\)$/.exec(t))) {
+      const base = AR_UI_MAP.get(AR_KEY(m[1]));
+      if (base) return base + " (" + m[2] + ")";
+    }
+    if ((m = /^\((\d+) in (\d+) groups\)$/.exec(t))) return "(" + m[1] + " في " + m[2] + " مجموعات)";
+    return null;
+  };
+  /* One sweep per container the slice owns. It skips anything marked data-ltr, so a Latin name, a
+     code or a credit line keeps its own direction inside the Arabic line. */
+  function arSweep(root) {
+    if (!ARABIC_ON || !root || root.nodeType !== 1) return 0;
+    let n = 0;
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+    const jobs = [];
+    while (walker.nextNode()) {
+      const node = walker.currentNode;
+      const p = node.parentElement;
+      if (!p || p.closest("[data-ltr]") || p.closest(".ar-ltr") || p.closest("[data-ar-done]") || p.closest("script,style,textarea")) continue;
+      const hit = arText(node.nodeValue);
+      if (hit && hit !== node.nodeValue) jobs.push([node, hit]);
+    }
+    jobs.forEach(([node, v]) => { node.nodeValue = v; n++; });
+    root.querySelectorAll("[placeholder],[title],[aria-label]").forEach((el) => {
+      if (el.closest("[data-ltr]")) return;
+      ["placeholder", "title", "aria-label"].forEach((a) => {
+        const v = el.getAttribute(a);
+        if (!v) return;
+        const hit = arText(v);
+        if (hit) { el.setAttribute(a, hit); n++; }
+      });
+    });
+    return n;
+  }
+  /* A long Latin block inside an Arabic sheet is content, not chrome: it keeps its own direction and
+     sits right-aligned in the sheet, so a sentence cannot break its full stop across the line. */
+  function arLtrContent(root) {
+    if (!ARABIC_ON || !root) return;
+    root.querySelectorAll("p, li, h2, h3, h4, div, span, button, label, dt, dd, summary, b, strong, td").forEach((el) => {
+      if (el.children.length) return;
+      if (el.closest(".ar-ltr, [data-ltr], #sc-fn, #sc-src")) return;
+      const t = (el.textContent || "").trim();
+      if (t.length < 12) return;
+      if (/[\u0600-\u06FF]/.test(t)) { el.classList.remove("ar-ltr"); return; }
+      if (/[A-Za-z]{4,}/.test(t)) el.classList.add("ar-ltr");
+    });
+  }
+  /* A credit line mixes Arabic with Latin names and licence codes. Without isolation the Latin run
+     drags the Arabic words around it: "بترخيص CC0" renders as "بترخيصCC0". Each Latin run becomes its
+     own LTR island, once. */
+  function arIsolateLatin(root) {
+    if (!ARABIC_ON || !root) return;
+    root.querySelectorAll("#credit-row, #sc-src, #plate-credit").forEach((el) => {
+      if (el.dataset.arIso === "1") return;
+      el.dataset.arIso = "1";
+      const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
+      const nodes = [];
+      while (walk.nextNode()) nodes.push(walk.currentNode);
+      nodes.forEach((n) => {
+        const t = n.nodeValue;
+        if (!t || !/[\u0600-\u06FF]/.test(t) || !/[A-Za-z]/.test(t)) return;
+        const frag = document.createDocumentFragment();
+        const parts = t.split(/([A-Za-z0-9][A-Za-z0-9 .&+\-\/]*[A-Za-z0-9]|[A-Za-z0-9])/);
+        parts.forEach((part) => {
+          if (!part) return;
+          if (/[A-Za-z]/.test(part)) {
+            const b = document.createElement("bdi");
+            b.dir = "ltr";
+            b.textContent = part;
+            frag.appendChild(b);
+          } else frag.appendChild(document.createTextNode(part));
+        });
+        n.parentNode.replaceChild(frag, n);
+      });
+    });
+  }
+  function arWatch(root) {
+    if (!ARABIC_ON || !root) return;
+    let queued = false;
+    const run = () => { queued = false; arSweep(root); arIsolateLatin(root); arLtrContent(root); };
+    run();
+    try {
+      new MutationObserver(() => { if (!queued) { queued = true; requestAnimationFrame(run); } })
+        .observe(root, { childList: true, subtree: true, characterData: true });
+    } catch (e) { console.warn("RadiEye: Arabic observer unavailable", e); }
+    /* opening the Layers panel or a tab is a class toggle, not a DOM change: the observer never fires
+       for it, so a click re-sweeps what is now on screen */
+    root.addEventListener("click", () => { if (!queued) { queued = true; requestAnimationFrame(run); } }, true);
+  }
+  /* his term is the label; the vocalised dictionary term sits beside it, and where the dictionary has
+     no single entry the card says so rather than inventing a term */
+  function arOrganName(en) {
+    if (!ARABIC_ON) return en;
+    const hit = Object.keys(AR_TERMS).find((k) => AR_TERMS[k].en === en);
+    return hit ? AR_TERMS[hit].label : en;
+  }
+  function arCardTerm(organId) {
+    const el = document.getElementById("sc-dict");
+    if (!el) return;
+    const t = organId ? AR_TERMS[organId] : null;
+    if (!ARABIC_ON || !t) { el.textContent = ""; el.classList.add("hide"); return; }
+    el.classList.remove("hide");
+    if (t.dict) el.innerHTML = '<bdi class="ar-dict">' + t.dict + '</bdi><span class="ar-dict-note">المعجم الطبي الموحد</span>';
+    else el.innerHTML = '<span class="ar-dict-note">لا مدخل مفرد لهذا العضو في المعجم الطبي الموحد</span>';
+  }
+  const arLabel = (organId, en) => (ARABIC_ON && AR_TERMS[organId] ? AR_TERMS[organId].label : en);
+  /* English teaching text inside an Arabic card is a block of its own, not a run inside the Arabic
+     sentence: without this the full stop jumps to the wrong end of the line and the line reads
+     broken. The EN tag makes it deliberate rather than unfinished. */
+  function arSetText(id, text) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const t = String(text == null ? "" : text);
+    if (!ARABIC_ON || !t || /[\u0600-\u06FF]/.test(t)) { el.textContent = t; return; }
+    const safe = t.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+    el.innerHTML = '<b class="en-tag">EN</b><span class="ar-ltr" dir="ltr" lang="en">' + safe + "</span>";
+  }
+  const arSystem = (sysName) => (ARABIC_ON && AR_SYS[sysName] ? AR_SYS[sysName] : sysName);
+  function arCredit(id, en) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const tr = ARABIC_ON ? arText(en) : null;
+    if (tr) { el.textContent = tr; el.classList.remove("ar-ltr"); return; }
+    arSetText(id, en);
+  }
+
   const META_KEY = "radieye_meta";
   function readMeta() {
     const m = readJSON(META_KEY, {});
@@ -2304,7 +2510,7 @@ document.addEventListener("DOMContentLoaded", function () {
   document.querySelectorAll("[data-open]").forEach((b) => b.addEventListener("click", () => go(b.dataset.open)));
 
   /* ---------- v80: sharing, contact, and the visible error state ---------- */
-  const APP_VERSION = "v179";
+  const APP_VERSION = "v180";
   /* v107: share links follow the page they are made on, so a preview build shares preview links
      and the live site shares live links. Falls back to the published URL if the origin is odd. */
   const SITE_URL = (function () {
@@ -4193,7 +4399,7 @@ document.addEventListener("DOMContentLoaded", function () {
         const sSys = document.getElementById("sel-iso-sys");
         if (sSys) {
           sSys.classList.toggle("hide", !sysName);
-          sSys.textContent = sysName ? `Isolate ${sysName}` : "System";
+          sSys.textContent = sysName ? (ARABIC_ON ? "عزل الجهاز" : `Isolate ${sysName}`) : (ARABIC_ON ? "الجهاز" : "System");
         }
         const sMeta = document.getElementById("sel-meta");
         if (sMeta) {
@@ -6238,7 +6444,9 @@ document.addEventListener("DOMContentLoaded", function () {
         const row = document.createElement("div");
         row.id = "credit-row";
         row.style.cssText = "margin:12px 0 4px;padding:10px 12px;border-top:1px solid var(--line);font-size:11px;line-height:1.5;color:var(--muted,#8ea6b2)";
-        row.innerHTML = '<b style="color:var(--txt,#e9f3f6)">Model credit</b><br>Model: BodyParts3D (DBCLS) CC BY 4.0 · MakeHuman CC0 · <a href="#" style="color:var(--acc)">credits</a><br><span id="credit-mod-tag" style="opacity:.8">3D model · not an image</span>';
+        row.innerHTML = ARABIC_ON
+          ? '<b style="color:var(--txt,#e9f3f6)">حقوق المجسم</b><br>المجسم: <bdi dir="ltr">BodyParts3D (DBCLS)</bdi> بترخيص <bdi dir="ltr">CC BY 4.0</bdi> · <bdi dir="ltr">MakeHuman</bdi> <bdi dir="ltr">CC0</bdi> · <a href="#" style="color:var(--acc)">الحقوق</a><br><span id="credit-mod-tag" style="opacity:.8">مجسم ثلاثي الأبعاد · ليس صورة</span>'
+          : '<b style="color:var(--txt,#e9f3f6)">Model credit</b><br>Model: BodyParts3D (DBCLS) CC BY 4.0 · MakeHuman CC0 · <a href="#" style="color:var(--acc)">credits</a><br><span id="credit-mod-tag" style="opacity:.8">3D model · not an image</span>';
         tab.appendChild(row);
         const link = row.querySelector("a");
         if (link) link.addEventListener("click", (e) => { e.preventDefault(); const c = document.querySelector(".plate-credit a, #plate-credit a"); if (c) c.click(); });
@@ -6403,10 +6611,18 @@ document.addEventListener("DOMContentLoaded", function () {
   function renderStructures(q) {
     const list = $("struct-list"); if (!list) return;
     const query = String(q || "").trim().toLowerCase();
+    /* v180: a search field in an Arabic interface has to find organs by their Arabic names, the
+       dictionary term and the layer's aliases, not only by the English the structure table carries. */
+    const organWords = (k) => {
+      const oid = MESH_TO_ORGAN[String(k).toLowerCase()];
+      if (!oid) return "";
+      const t = AR_TERMS[oid];
+      return [t && t.en, t && t.label, t && t.dict].concat(AR_ALIAS[oid] || []).filter(Boolean).join(" ");
+    };
     const keys = Object.keys(STRUCTURES).filter((k) => {
       const t = STRUCTURES[k];
       if (!query) return true;
-      return (t.en + " " + t.ar + " " + k).toLowerCase().includes(query);
+      return (t.en + " " + t.ar + " " + k + " " + organWords(k)).toLowerCase().includes(query);
     });
     list.innerHTML = "";
     list.classList.toggle("chips", !!query);
@@ -6415,7 +6631,9 @@ document.addEventListener("DOMContentLoaded", function () {
       list.appendChild(p);
     } else if (query) {
       const p = document.createElement("p"); p.className = "small"; p.style.color = "var(--mut)"; p.style.margin = "0 0 4px";
-      p.textContent = keys.length + (keys.length === 1 ? " match" : " matches") + " for \u201c" + q.trim() + "\u201d";
+      p.textContent = ARABIC_ON
+        ? keys.length + " نتيجة لـ \u00ab" + q.trim() + "\u00bb"
+        : keys.length + (keys.length === 1 ? " match" : " matches") + " for \u201c" + q.trim() + "\u201d";
       list.appendChild(p);
       keys.forEach((k) => list.appendChild(structChip(k)));
     } else {
@@ -6463,11 +6681,11 @@ document.addEventListener("DOMContentLoaded", function () {
       const sMeta = $("sel-meta"), sIso = $("sel-isolate"), sSys = $("sel-iso-sys");
       if (!bar || !sName) return;
       const sysName = selectedOrganId ? (DATA.SYS[selectedOrganId] || "") : "";
-      sName.textContent = t.en + (sysName ? " \u00b7 " + sysName : "");
+      sName.textContent = (ARABIC_ON ? arLabel(selectedOrganId, t.en) : t.en) + (sysName ? " \u00b7 " + arSystem(sysName) : "");
       if (sOpen) sOpen.classList.toggle("hide", !selectedOrganId);
       if (sMeta) sMeta.classList.add("hide");
       if (sIso) sIso.textContent = "Show all";
-      if (sSys) { sSys.classList.toggle("hide", !sysName); sSys.textContent = sysName ? "Isolate " + sysName : "System"; }
+      if (sSys) { sSys.classList.toggle("hide", !sysName); sSys.textContent = sysName ? (ARABIC_ON ? "عزل الجهاز" : "Isolate " + sysName) : (ARABIC_ON ? "الجهاز" : "System"); }
       bar.classList.remove("hide");
     })();
     const cat = SYS_CAT[t.sys] || t.sys;
@@ -6478,14 +6696,16 @@ document.addEventListener("DOMContentLoaded", function () {
     /* v96: the Arabic name is its own directional run inside an English sentence, so it is wrapped
        in Unicode isolates (FSI/PDI). Without them a right-to-left name in a left-to-right line
        reorders the brackets and the full stop around it. */
-    setViewerStatus("Isolated: " + t.en + (t.ar ? " (\u2068" + t.ar + "\u2069)" : "") + ".");
+    setViewerStatus(ARABIC_ON
+      ? "معزول: " + t.ar + " · " + (DATA.SYS[selectedOrganId] ? arSystem(DATA.SYS[selectedOrganId]) : "")
+      : "Isolated: " + t.en + (t.ar ? " (\u2068" + t.ar + "\u2069)" : "") + ".");
     $("sc-en").textContent = t.en;
     $("sc-ar").textContent = t.ar;
-    $("sc-sys").textContent = "Layer: " + layerLabel(cat);
-    $("sc-fn").textContent = t.fn;
+    arCardTerm(selectedOrganId);
+    $("sc-sys").textContent = (ARABIC_ON ? "الطبقة: " : "Layer: ") + (ARABIC_ON ? (AR_UI[layerLabel(cat)] || layerLabel(cat)) : layerLabel(cat));
+    arSetText("sc-fn", t.fn);
     /* v109: the source and licence of what is on screen, where the reader is looking at it. */
-    const srcLine = $("sc-src");
-    if (srcLine) srcLine.textContent = "Geometry: BodyParts3D (DBCLS), CC BY 4.0, adapted with MakeHuman (CC0). Rendering and text: RadiEye, \u00a9 Dr. Zahraa Jamal.";
+    arCredit("sc-src", "Geometry: BodyParts3D (DBCLS), CC BY 4.0, adapted with MakeHuman (CC0). Rendering and text: RadiEye, \u00a9 Dr. Zahraa Jamal.");
     $("struct-card").classList.remove("hide");
     renderStructures($("struct-q") ? $("struct-q").value : "");
   }
@@ -6494,7 +6714,7 @@ document.addEventListener("DOMContentLoaded", function () {
        turned the layers back on under an isolation that was still in force, which put the skin back
        over the muscle the reader had isolated and said nothing about it. */
     const iso = document.getElementById("sel-isolate");
-    if (iso && iso.textContent.trim() === "Show all") iso.textContent = "Isolate";
+    if (iso && (iso.textContent.trim() === "Show all" || iso.textContent.trim() === AR_UI["Show all"])) iso.textContent = "Isolate";
     structPicked = null;
     window.RadiEyeFx && window.RadiEyeFx.turntable && window.RadiEyeFx.turntable(viewer, false);
     if (viewer) viewer.clearSelect();
@@ -6840,7 +7060,7 @@ document.addEventListener("DOMContentLoaded", function () {
         const b = document.createElement("button");
         b.className = "chip"; b.type = "button";
         b.textContent = ARABIC_ON ? t.ar : t.en;
-        b.addEventListener("click", () => { if (viewer) { const cat = SYS_CAT[t.sys] || t.sys; if (!viewer.isVisible(cat)) viewer.setVisible(cat, true); viewer.setIsolate([m]); setViewerStatus("Isolated: " + (STRUCTURES[m] ? STRUCTURES[m].en : m) + "."); } });
+        b.addEventListener("click", () => { if (viewer) { const cat = SYS_CAT[t.sys] || t.sys; if (!viewer.isVisible(cat)) viewer.setVisible(cat, true); viewer.setIsolate([m]); setViewerStatus(ARABIC_ON ? "معزول: " + (STRUCTURES[m] ? STRUCTURES[m].ar : m) : "Isolated: " + (STRUCTURES[m] ? STRUCTURES[m].en : m) + "."); } });
         sb.appendChild(b);
       });
     }
@@ -8146,7 +8366,10 @@ document.addEventListener("DOMContentLoaded", function () {
     /* v117: the sheet is one element, so opening another organ kept the previous scroll position and
        the name and description stayed off screen. Every open starts at the top. */
     requestAnimationFrame(() => { const sh = document.querySelector(".msheet"); if (sh) sh.scrollTop = 0; });
-    try { renderOrgan(id); clearAppError(); }
+    try {
+      renderOrgan(id); clearAppError();
+      if (ARABIC_ON) arSetText("o-sum", (ORGANS.find((x) => x.id === id) || {}).sum_en || "");
+    }
     catch (err) { showAppError("Organ: " + o.en, err, () => openOrgan(id)); }
     // v85: opening another organ from inside the sheet (related chips, previous/next,
     // keyboard) must also move the address bar and the page title, otherwise a copied
@@ -8184,9 +8407,9 @@ document.addEventListener("DOMContentLoaded", function () {
       const prevO = sysPeersAll[(peerIdx - 1 + sysPeersAll.length) % sysPeersAll.length];
       const nextO = sysPeersAll[(peerIdx + 1) % sysPeersAll.length];
       navBox.classList.remove("hide");
-      navBox.innerHTML = `<button type="button" class="chip" data-nav-o="${esc(prevO.id)}" style="height:auto;padding:4px 10px;font-size:11px">← ${esc(prevO.en)}</button>` +
-        `<span style="opacity:.7;text-align:center">${peerIdx + 1} / ${sysPeersAll.length}</span>` +
-        `<button type="button" class="chip" data-nav-o="${esc(nextO.id)}" style="height:auto;padding:4px 10px;font-size:11px">${esc(nextO.en)} →</button>`;
+      navBox.innerHTML = `<button type="button" class="chip" data-nav-o="${esc(prevO.id)}" style="height:auto;padding:4px 10px;font-size:11px">← ${esc(arOrganName(prevO.en))}</button>` +
+        `<span style="opacity:.7;text-align:center">${ARABIC_ON ? (peerIdx + 1) + " من " + sysPeersAll.length : (peerIdx + 1) + " / " + sysPeersAll.length}</span>` +
+        `<button type="button" class="chip" data-nav-o="${esc(nextO.id)}" style="height:auto;padding:4px 10px;font-size:11px">${esc(arOrganName(nextO.en))} →</button>`;
       navBox.querySelectorAll("[data-nav-o]").forEach((btn) => btn.addEventListener("click", () => openOrgan(btn.dataset.navO)));
     } else {
       navBox.classList.add("hide");
@@ -8205,7 +8428,7 @@ document.addEventListener("DOMContentLoaded", function () {
       const peers = ORGANS.filter((x) => x.id !== id && DATA.SYS[x.id] === oSysName);
       if (peers.length) {
         relBox.classList.remove("hide");
-        relBox.innerHTML = `<p class="small" style="margin:0 0 6px;color:var(--mut)">Related organs in <b>${esc(oSysName)}</b>:</p><div class="chips" style="margin:0">${peers.map((p) => `<button type="button" class="chip" data-rel="${esc(p.id)}" style="padding:4px 10px;height:auto;font-size:11px">${esc(p.en)}</button>`).join("")}</div>`;
+        relBox.innerHTML = `<p class="small" style="margin:0 0 6px;color:var(--mut)">${ARABIC_ON ? "أعضاء ذات صلة في" : "Related organs in"} <b>${esc(ARABIC_ON ? arSystem(oSysName) : oSysName)}</b>:</p><div class="chips" style="margin:0">${peers.map((p) => `<button type="button" class="chip" data-rel="${esc(p.id)}" style="padding:4px 10px;height:auto;font-size:11px">${esc(arOrganName(p.en))}</button>`).join("")}</div>`;
         relBox.querySelectorAll("[data-rel]").forEach((btn) => btn.addEventListener("click", () => openOrgan(btn.dataset.rel)));
       } else {
         relBox.classList.add("hide"); relBox.innerHTML = "";
@@ -8213,7 +8436,7 @@ document.addEventListener("DOMContentLoaded", function () {
     } else {
       relBox.classList.add("hide"); relBox.innerHTML = "";
     }
-    $("o-name").textContent = ARABIC_ON && o.ar ? `${o.en} — ${o.ar}` : o.en;
+    $("o-name").textContent = ARABIC_ON && o.ar ? `${o.ar} — ${o.en}` : o.en;
     $("o-sum").textContent = o.sum_en;
     let lBox = $("o-lesson");
     if (!lBox) {
@@ -8534,6 +8757,25 @@ document.addEventListener("DOMContentLoaded", function () {
   }
   // The live-feed loader and the articles module live in later script blocks; they need these handles.
   window.RADIEYE_OPEN_SECTION = openSection;
+  /* v180: the Arabic slice. Direction and language go on the containers the slice owns, then one
+     sweep translates what the app rendered; the observer keeps dynamically rebuilt panels, the name
+     bar and the dock in Arabic without a second i18n mechanism. */
+  if (ARABIC_ON) {
+    const arRoots = [document.getElementById("viewer"), document.getElementById("tabbar"), document.getElementById("organ")];
+    arRoots.forEach((el) => { if (el) { el.dir = "rtl"; el.lang = "ar"; arWatch(el); } });
+    const orgLayer = document.getElementById("organ");
+    if (orgLayer) {
+      const syncChevron = () => {
+        const tb = document.getElementById("sheet-toggle");
+        if (tb) tb.style.display = orgLayer.classList.contains("active") ? "none" : "";
+      };
+      new MutationObserver(syncChevron).observe(orgLayer, { attributes: true, attributeFilter: ["class"] });
+      syncChevron();
+    }
+    const stEl = document.getElementById("viewer-status");
+    if (stEl) { stEl.dir = "rtl"; stEl.lang = "ar"; }
+    window.__arSweep = arSweep;
+  }
   window.RADIEYE_OPEN_ORGAN = openOrgan;
   window.RADIEYE_OPEN_CASE = openCaseByTitle;
   function openCaseByTitle(title) {
@@ -8595,14 +8837,16 @@ document.addEventListener("DOMContentLoaded", function () {
       const sMeta = $("sel-meta"), sIso = $("sel-isolate"), sSys = $("sel-iso-sys");
       const sysName = DATA.SYS[organId] || "";
       if (bar && sName) {
-        sName.textContent = o.en + (sysName ? " \u00b7 " + sysName : "");
+        sName.textContent = (ARABIC_ON ? arLabel(organId, o.en) : o.en) + (sysName ? " \u00b7 " + arSystem(sysName) : "");
         if (sOpen) sOpen.classList.remove("hide");
         if (sMeta) sMeta.classList.add("hide");
         if (sIso) sIso.textContent = "Show all";
-        if (sSys) { sSys.classList.toggle("hide", !sysName); sSys.textContent = sysName ? "Isolate " + sysName : "System"; }
+        if (sSys) { sSys.classList.toggle("hide", !sysName); sSys.textContent = sysName ? (ARABIC_ON ? "عزل الجهاز" : "Isolate " + sysName) : (ARABIC_ON ? "الجهاز" : "System"); }
         bar.classList.remove("hide");
       }
-      const msg = "Isolated: " + o.en + (o.ar ? " (\u2068" + o.ar + "\u2069)" : "") + ". Back returns to the case.";
+      const msg = ARABIC_ON
+        ? "معزول: " + arLabel(organId, o.en) + (sysName ? " · " + arSystem(sysName) : "") + ". زر الرجوع يعيدك إلى الحالة."
+        : "Isolated: " + o.en + (o.ar ? " (\u2068" + o.ar + "\u2069)" : "") + ". Back returns to the case.";
       setViewerStatus(msg);
       /* the viewer writes its own ready hint when it finishes loading, so the line is set again after
          that - but only if no later jump has already written its own, or a stale write would describe
@@ -8616,7 +8860,9 @@ document.addEventListener("DOMContentLoaded", function () {
       [1200, 3000].forEach((ms) => setTimeout(() => { if (window.viewer && seq2 === caseJumpSeq) viewer.setIsolate(use); }, ms));
       const seq = ++caseJumpSeq;
       setTimeout(() => { const st = $("viewer-status"); if (st && seq === caseJumpSeq) st.textContent = msg; }, 1500);
-      [["sc-en", o.en], ["sc-ar", o.ar], ["sc-sys", "Layer: " + cats.join(", ")], ["sc-fn", o.sum_en || ""]].forEach(([id, v]) => { const el = $(id); if (el) el.textContent = v || ""; });
+      [["sc-en", o.en], ["sc-ar", o.ar], ["sc-sys", (ARABIC_ON ? "الطبقة: " : "Layer: ") + cats.map((c) => (ARABIC_ON ? (AR_UI[c] || c) : c)).join("، ")]].forEach(([id, v]) => { const el = $(id); if (el) el.textContent = v || ""; });
+      arSetText("sc-fn", o.sum_en || "");
+      arCardTerm(organId);
     };
     setTimeout(apply, 400);
   }
