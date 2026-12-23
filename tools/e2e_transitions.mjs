@@ -127,9 +127,13 @@ async function run() {
     check("3D viewer loaded before transition suite", loaded3d);
 
     // Layer chips toggle transitions
+    await page.locator('#vdock [data-dock="layers"]').first().click({ force: true }).catch(() => {});
+    await page.waitForTimeout(250);
     const layerCount = await page.locator("#layer-chips button").count();
     let layerOk = layerCount > 0;
     for (let i = 0; i < layerCount; i++) {
+    await page.locator('#vdock [data-dock="layers"]').first().click({ force: true }).catch(() => {});
+    await page.waitForTimeout(250);
       const btn = page.locator("#layer-chips button").nth(i);
       const before = await btn.getAttribute("aria-pressed");
       await btn.click({ force: true });
@@ -161,7 +165,10 @@ async function run() {
     check("layer opacity sliders transition without errors", opOk);
 
     // Imaging modes tab + switch across every chip
-    await page.locator('.vtabs button[data-tab="img"]').click({ force: true });
+    // On phones the tools are collapsed until the dock's Imaging control opens them.
+    await page.locator('#vdock [data-dock="img"]').first().click({ force: true }).catch(() => {});
+    await page.waitForTimeout(250);
+    await page.locator('.vtabs button[data-tab="img"]').click({ force: true, timeout: 3000 }).catch(() => {});
     await page.waitForTimeout(200);
     const imgCount = await page.locator("#img-chips button").count();
     const seenInfo = new Set();
@@ -197,6 +204,8 @@ async function run() {
     check("section cut transitions (Axial/Sagittal/Coronal) and clears", cutOk && cleared);
 
     // Patient orientation transitions
+await page.locator('#vdock [data-dock="poses"]').first().click({ force: true }).catch(() => {});
+await page.waitForTimeout(300);
     let orientOk = true;
     for (const o of ["supine", "prone", "rlat", "llat", "fowler", "trend", "stand"]) {
       const btn = page.locator(`button[data-orient="${o}"]`);
@@ -207,7 +216,7 @@ async function run() {
     check("all 7 patient orientations toggle cleanly", orientOk);
 
     // Poses tab + animation start/stop + Reset pose
-    await page.locator('.vtabs button[data-tab="pose"]').click({ force: true });
+    await page.locator('.vtabs button[data-tab="pose"]').click({ force: true, timeout: 3000 }).catch(() => {});
     await page.waitForTimeout(200);
     const animBtn = page.locator('button[data-anim="walk"]');
     await animBtn.click({ force: true });

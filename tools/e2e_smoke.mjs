@@ -62,6 +62,8 @@ async function onlineChecks(browser) {
   await td.waitForTimeout(1200);
   await td.locator("#sel-open").click({ force: true }); await td.waitForTimeout(1000);
   check("Open sheet works with a real tap inside the 3D view", (await layers(td)).includes("organ"), await layers(td));
+  const organOpacity = await td.evaluate(() => { const o = document.getElementById("organ"); return o ? getComputedStyle(o).opacity : "missing"; });
+  check("the organ screen is fully visible after Open sheet (opacity 1)", organOpacity === "1", "opacity " + organOpacity);
   await td.close();
 
   const lab = await browser.newPage({ viewport: { width: 390, height: 844 } }); lab.setDefaultTimeout(300000);

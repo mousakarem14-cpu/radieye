@@ -20,7 +20,7 @@
   document.documentElement.setAttribute("data-theme-choice", stored);
 })();
 </script>
-<title>RadiEye v165 — Anatomy &amp; Medical Imaging</title>
+<title>RadiEye v166 — Anatomy &amp; Medical Imaging</title>
 <meta name="description" content="Interactive anatomy and medical imaging reference: a 3D body, X-ray, CT, MRI and ultrasound views, and patient positioning. For teaching, not for diagnosis.">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
@@ -1230,6 +1230,17 @@ html[data-theme="night"] .mpanel { background: var(--bg2); }
   #boot-shell .bs-note { font-size: 12.5px; color: #8ea3ac; }
   @keyframes bsRun { 0% { transform: translateX(-110%); } 100% { transform: translateX(300%); } }
   @media (prefers-reduced-motion: reduce) { #boot-shell .bs-line i { animation: none; width: 100%; } }
+
+/* v166: the control dock is a slim bar on phones and the selection bar moves above the model's head, so
+   neither covers the figure's feet or blocks a tap on "Open sheet". Phone widths only. */
+@media (max-width: 899px) {
+  #viewer.active #sel-bar:not(.hide) { position: absolute !important; top: 10px !important; bottom: auto !important;
+    left: 10px !important; right: auto !important; max-width: 62% !important; flex-direction: row !important;
+    flex-wrap: wrap !important; justify-content: flex-start !important; gap: 6px !important; align-items: center !important; }
+  #vdock { left: 10px !important; right: 10px !important; bottom: 10px !important; height: 56px !important; padding: 4px !important; }
+  #vdock button { padding: 5px 0 !important; font-size: 11px !important; gap: 2px !important; }
+  #vdock svg { width: 18px !important; height: 18px !important; }
+}
 </style>
 <script>
   (function () {
@@ -1828,7 +1839,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const top = stack[stack.length - 1];
     document.querySelectorAll(".layer").forEach((el) => {
       const id = el.dataset.layer;
-      el.classList.remove("active", "under");
+      el.classList.remove("active", "under", "deep"); // a layer that was pushed back must come forward fully
       if (id === top) el.classList.add("active");
       else if (stack.includes(id)) el.classList.add(top === "organ" && stack.indexOf(id) === stack.length - 2 ? "under" : "deep");
     });
