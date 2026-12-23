@@ -1,4 +1,73 @@
 {
- "updatedAt": "2026-12-22",
- "items": []
+  "updatedAt": "2026-12-23",
+  "items": [
+    {
+      "id": "tg-doc-1078",
+      "title": "Practical Anatomy — 11 lectures (PDF, 110 MB)",
+      "title_ar": "عملي تشريح شامل 11 محاضرة",
+      "date": "2026-05-15",
+      "summary_ar": "عملي تشريح شامل 11 محاضرة",
+      "pid": 1078,
+      "summary_en": "Her practical anatomy course in one PDF, 110 MB, uploaded to the Telegram channel. The file stays on Telegram; this is a link to it.",
+      "status": "pending",
+      "kind": "document",
+      "topic": "Documents",
+      "topic_ar": "ملفات",
+      "reading_minutes": 1,
+      "licence": "author permission (no written record on file)",
+      "source": "Telegram — RadiEye Anatomy",
+      "journal": "Telegram — RadiEye Anatomy",
+      "url": "https://t.me/anatomybyzhr/1078",
+      "source_url": "https://t.me/anatomybyzhr/1078",
+      "author": "Zahraa Jamal",
+      "author_ar": "التقني زهراء جمال",
+      "author_url": "https://t.me/anatomybyzhr",
+      "series": "",
+      "review": "pending",
+      "organs": [],
+      "cases": [],
+      "body": [
+        {
+          "postlink": 1078
+        }
+      ],
+      "refs": [],
+      "hold_reason": "no written permission on record from the channel owner, and this file is a clinical case needing patient-data review before publication. Held out 2026-12-23.",
+      "held_at": "2026-12-23"
+    },
+    {
+      "id": "tg-doc-1379",
+      "title": "CT stroke — her own case file (PDF, 2.4 MB)",
+      "title_ar": "CT stroke",
+      "date": "2026-10-16",
+      "summary_ar": "الفضول وين يقودني.. عقموا نظركم بأبداعي",
+      "pid": 1379,
+      "summary_en": "A CT stroke file she posted as her own work, 2.4 MB. The file stays on Telegram; this is a link to it.",
+      "status": "pending",
+      "kind": "document",
+      "topic": "Documents",
+      "topic_ar": "ملفات",
+      "reading_minutes": 1,
+      "licence": "author permission (no written record on file)",
+      "source": "Telegram — RadiEye Anatomy",
+      "journal": "Telegram — RadiEye Anatomy",
+      "url": "https://t.me/anatomybyzhr/1379",
+      "source_url": "https://t.me/anatomybyzhr/1379",
+      "author": "Zahraa Jamal",
+      "author_ar": "التقني زهراء جمال",
+      "author_url": "https://t.me/anatomybyzhr",
+      "series": "",
+      "review": "pending",
+      "organs": [],
+      "cases": [],
+      "body": [
+        {
+          "postlink": 1379
+        }
+      ],
+      "refs": [],
+      "hold_reason": "no written permission on record from the channel owner, and this file is a clinical case needing patient-data review before publication. Held out 2026-12-23.",
+      "held_at": "2026-12-23"
+    }
+  ]
 }

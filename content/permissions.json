@@ -1445,8 +1445,8 @@
       "use": "links",
       "attribution_required": "Author name and a link to the original post",
       "attribution_shown": "By Zahraa Jamal, Telegram link under the title",
-      "status": "permission unverified",
-      "action": "record her written permission; the PDF itself may contain third-party material",
+      "status": "withheld",
+      "action": "held out of the build on 2026-12-23: no written permission on record, and the stroke file is a clinical case needing patient-data review. Restore only when she confirms in writing.",
       "note": "link card only, the file stays on Telegram"
     },
     {
@@ -1462,8 +1462,8 @@
       "use": "links",
       "attribution_required": "Author name and a link to the original post",
       "attribution_shown": "By Zahraa Jamal, Telegram link under the title",
-      "status": "permission unverified",
-      "action": "record her written permission; the PDF itself may contain third-party material",
+      "status": "withheld",
+      "action": "held out of the build on 2026-12-23: no written permission on record, and the stroke file is a clinical case needing patient-data review. Restore only when she confirms in writing.",
       "note": "link card only, the file stays on Telegram"
     },
     {

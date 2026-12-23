@@ -1,3 +1,9 @@
+## v176 - 2026-12-23
+
+- Held out of the public build: tg-doc-1078 and tg-doc-1379. Both carry licence "author permission (no written record on file)" in permissions.json and both were flagged permission unverified. The stroke file is also a clinical case needing patient-data review. The v175 change swept these in with the 55 channel items; they are not the same case as a lecture. Moved to content/pending.json with a hold reason; permissions.json marks them withheld. Restore only when the channel owner confirms in writing.
+- Articles: 80 approved, 2 pending. validate-feed.mjs OK.
+- Version bump to v176, service worker cache to radieye-v176.
+
 ## v175 - 2026-12-23
 
 - Content: the 55 channel articles are the owner's own work, so they render. The article list goes from 27 to 82.
