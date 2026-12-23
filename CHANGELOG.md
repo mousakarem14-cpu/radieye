@@ -1,3 +1,14 @@
+# v165
+
+Rollback of the v163 weights. The v163 re-bake narrowed the region lateral bound for the shoulder band,
+which relabelled the chest wall as arm: intercostals_l/r 37.69% / 35.55% arm-dominant and chest_muscles_l/r
+24.80% / 24.57%, against 0.00 / 0.00 and 11.73% in the shipped bake. The chest wall moves with the ribs, not
+the arm, so the re-bake was anatomically wrong.
+
+v165 restores the shipped bake (sha256 ee4aad6d8025dfe3a3c6595d833df9277748a8885a957631b90389edd8a24e79,
+5,177,426 bytes, 62 meshes) and the v162 viewer. The panel, presets, slider, Arabic labels and camera fit are
+unchanged from v162. The shoulder tear is still open and is the skin, not the deltoid.
+
 ## v161 (refit on the sheet toggle; the shoulder-band experiments, measured and rejected)
 
 - The camera fit now runs when the Controls sheet opens or closes, not only when the pose changes. Measured

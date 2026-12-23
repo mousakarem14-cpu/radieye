@@ -20,7 +20,7 @@
   document.documentElement.setAttribute("data-theme-choice", stored);
 })();
 </script>
-<title>RadiEye v163 — Anatomy &amp; Medical Imaging</title>
+<title>RadiEye v165 — Anatomy &amp; Medical Imaging</title>
 <meta name="description" content="Interactive anatomy and medical imaging reference: a 3D body, X-ray, CT, MRI and ultrasound views, and patient positioning. For teaching, not for diagnosis.">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
@@ -2289,7 +2289,7 @@ document.addEventListener("DOMContentLoaded", function () {
   document.querySelectorAll("[data-open]").forEach((b) => b.addEventListener("click", () => go(b.dataset.open)));
 
   /* ---------- v80: sharing, contact, and the visible error state ---------- */
-  const APP_VERSION = "v163";
+  const APP_VERSION = "v165";
   /* v107: share links follow the page they are made on, so a preview build shares preview links
      and the live site shares live links. Falls back to the published URL if the origin is odd. */
   const SITE_URL = (function () {
@@ -2899,9 +2899,6 @@ document.addEventListener("DOMContentLoaded", function () {
      (a capsule between two joint pivots), measured past the segment's own radius so torso and arm do not steal
      each other's vertices. */
   const SKIN_K = 4;
-  /* v162: how much the upper arm segment's weight is boosted inside the shoulder band (|y - shoulder y| < 0.30).
-     1 disables it. */
-  const SHOULDER_BIAS = 1;
   // Soft tissue that moves with the body: the skin plus the muscles, vessels and nerves. Organs stay rigid.
   const SKINNED_CATS = new Set(["Skin", "Muscles", "Vessels", "Nerves"]);
   // Spatial hash of the skin's rest positions, so each muscle vertex can find its nearest skin vertex quickly.
@@ -2970,12 +2967,10 @@ document.addEventListener("DOMContentLoaded", function () {
     const shY = (c.sh.l.y + c.sh.r.y) / 2;
     return function (x, y, z) {
       if (y > ny) return "head";
-      /* v163: the shoulder band. REGION_AT answers one question only - which region is the vertex being
-         weighted in - and it is used for nothing else, so narrowing the bound here cannot change which skin
-         a muscle may take weights from. Near shoulder height the lateral bound narrows so the skin over the
-         deltoid is labelled arm; the rest of the torso keeps the wide bound. */
-      const band = Math.abs(y - shY) < 0.30 ? 0.58 : 0.86;
-      if (Math.abs(x) > Math.abs(c.sh.l.x) * band && y > hy - 0.30) return "arm";
+      /* v162: the shoulder band experiment is NOT in this build. Narrowing the lateral bound near shoulder
+         height produced a 112,740-byte bake instead of 5,177,426, so it broke the build rather than tuning
+         it; the measurement is in CHANGELOG.md. */
+      if (Math.abs(x) > latBound && y > hy - 0.30) return "arm";
       if (y < hy) return "leg";
       return "torso";
     };
@@ -3000,7 +2995,6 @@ document.addEventListener("DOMContentLoaded", function () {
     }
     __L("after-fetch");
     const REGION_AT = makeRegionFn(c);
-    const shBandY = (c.sh.l.y + c.sh.r.y) / 2;
     window.__latBound = +(Math.abs(c.sh.l.x) * 0.86).toFixed(3);
     const V = (x, y, z) => new THREE.Vector3(x, y, z);
     const segs = []; // { a, b, key:[side|null, group] }
@@ -3082,12 +3076,6 @@ document.addEventListener("DOMContentLoaded", function () {
         /* s^6 by multiplication; Math.pow in this loop was called once per vertex per segment. */
         let clamped = 0;
         for (let k = 0; k < ns; k++) { const q = Math.max(0, D[i * ns + k] - segs[k].r) + e; if (q <= e * 1.0001) clamped++; const q2 = q * q, q3 = q2 * q; w[k] = 1 / (q3 * q3); ord[k] = k; }
-        /* v162: the shoulder band. The skin over the deltoid is torso-dominant because the arm segment loses
-           the distance contest there, and changing radii did not move it. This multiplies the upper arm's
-           weight inside the shoulder band only; every other region is untouched. */
-        if (SHOULDER_BIAS > 1 && Math.abs(pw[3 * i + 1] - shBandY) < 0.30) {
-          for (let k = 0; k < ns; k++) if (segs[k].grp === "arm_upper" && (!segs[k].side || segs[k].side === (pw[3 * i] > 0 ? "l" : "r"))) w[k] *= SHOULDER_BIAS;
-        }
         if (mn.obj.userData.cat === "Skin") { const T = (window.__tie || (window.__tie = { verts: 0, multi: 0, hist: {} })); T.verts++; if (clamped > 1) T.multi++; T.hist[clamped] = (T.hist[clamped] || 0) + 1; }
         ord.sort((a, b) => w[b] - w[a]);
         let sum = 0; for (let j = 0; j < SKIN_K; j++) sum += w[ord[j]];
