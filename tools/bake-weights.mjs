@@ -176,10 +176,31 @@ try {
   if (WRITE && !refuse) {
     if (over.length || zeroBad.length) { console.log("\nnot writing: the generator does not reproduce the shipped bake"); }
     else {
+      /* write to a temp path, validate it there, and only then rename into place. A guard that runs after
+         the file is already in models/ is a guard that can be bypassed by a plain cp - which is exactly what
+         happened once tonight. */
       const body = JSON.stringify(live.dump);
-      fs.writeFileSync(BAKED_FILE, body);
-      console.log("\nwrote " + path.relative(ROOT, BAKED_FILE) + " (" + Buffer.byteLength(body) + " bytes, " + Object.keys(live.dump).length + " meshes)");
-      out.written = true;
+      const tmp = BAKED_FILE + ".tmp";
+      fs.writeFileSync(tmp, body);
+      let why = null, back = null;
+      try { back = JSON.parse(fs.readFileSync(tmp, "utf8")); } catch (e) { why = "the temp file does not parse: " + e.message; }
+      if (!why) {
+        const names = Object.keys(back);
+        if (names.length !== EXPECT_MESHES) why = "the temp file has " + names.length + " meshes, expected " + EXPECT_MESHES;
+        else for (const n of names) {
+          const want = live.report[n] && live.report[n].n;
+          if (want !== undefined && back[n].n !== want) { why = "mesh " + n + " has " + back[n].n + " vertices, the rig has " + want; break; }
+        }
+        if (!why && Buffer.byteLength(body) < MIN_BYTES) why = "the temp file is " + Buffer.byteLength(body) + " bytes";
+      }
+      if (why) {
+        try { fs.unlinkSync(tmp); } catch (e) {}
+        console.log("\nREFUSING TO WRITE: " + why + " (temp file removed, models/ untouched)");
+      } else {
+        fs.renameSync(tmp, BAKED_FILE);
+        console.log("\nwrote " + path.relative(ROOT, BAKED_FILE) + " (" + Buffer.byteLength(body) + " bytes, " + Object.keys(back).length + " meshes, validated in temp before rename)");
+        out.written = true;
+      }
     }
   } else console.log("\ndry run: pass --write to replace the file");
   out.rows = rows; out.worst = worst; out.pass = over.length === 0 && zeroBad.length === 0;
