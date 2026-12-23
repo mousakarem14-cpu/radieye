@@ -20,7 +20,7 @@
   document.documentElement.setAttribute("data-theme-choice", stored);
 })();
 </script>
-<title>RadiEye v156 — Anatomy &amp; Medical Imaging</title>
+<title>RadiEye v158 — Anatomy &amp; Medical Imaging</title>
 <meta name="description" content="Interactive anatomy and medical imaging reference: a 3D body, X-ray, CT, MRI and ultrasound views, and patient positioning. For teaching, not for diagnosis.">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
@@ -1186,11 +1186,11 @@ html[data-theme="night"] .mpanel { background: var(--bg2); }
 #ped-regions .ped-r { padding:7px 11px; border-radius:999px; border:1px solid var(--line); background:rgba(255,255,255,.045);
   color:var(--txt); font:inherit; font-size:11.5px; cursor:pointer; }
 #ped-regions .ped-r[aria-pressed="true"] { border-color:var(--acc); background:rgba(94,234,212,.18); }
-#ped-joints { max-height:112px; overflow-y:auto; }
+#ped-joints { max-height:112px; overflow-y:auto; padding-right:56px; }
 #ped-joints .ped-j { padding:8px 10px; border-radius:10px; border:1px solid transparent; background:rgba(255,255,255,.04);
   color:var(--txt); font:inherit; font-size:11.5px; text-align:left; cursor:pointer; }
 #ped-joints .ped-j[aria-pressed="true"] { border-color:var(--acc); background:rgba(94,234,212,.16); }
-#ped-big { margin:2px 0 6px; padding:10px 12px 8px; border:1px solid var(--line); border-radius:14px; background:rgba(255,255,255,.04); }
+#ped-big { position:sticky; bottom:0; z-index:2; margin:2px 0 6px; padding:10px 12px 8px; border:1px solid var(--line); border-radius:14px; background:#0b161c; box-shadow:0 -6px 14px rgba(0,0,0,.45); }
 #ped-big .ped-names { display:flex; align-items:baseline; justify-content:space-between; gap:10px; margin:0 0 4px; }
 #ped-big #ped-en { font-size:13px; font-weight:600; }
 #ped-big #ped-ar { font-size:13px; color:var(--mut); }
@@ -1503,17 +1503,17 @@ document.addEventListener("DOMContentLoaded", function () {
       </div>
       <div id="tab-pose" class="hide">
         <div id="ped-home">
-          <div class="ped-top"><b>Poses</b><button class="chip" id="ped-open" type="button">Adjust a joint</button></div>
+          <div class="ped-top"><b>الأوضاع · Poses</b><button class="chip" id="ped-open" type="button">Adjust a joint · اضبط مفصلاً</button></div>
           <div id="ped-grid"></div>
           <div class="ped-chips" style="margin-top:10px">
-            <button class="chip" id="ped-reset0" type="button">Reset to anatomical position</button>
+            <button class="chip" id="ped-reset0" type="button">إعادة الوضع التشريحي · Reset</button>
           </div>
         </div>
         <div id="ped-editor" class="hide">
           <div class="ped-top">
-            <button class="chip" id="ped-back" type="button">&#8249; Poses</button>
+            <button class="chip" id="ped-back" type="button">&#8249; الأوضاع</button>
             <span class="small" id="ped-region-name" style="color:var(--mut);flex:1 1 auto"></span>
-            <button class="chip" id="ped-reset1" type="button">Reset</button>
+            <button class="chip" id="ped-reset1" type="button">إعادة · Reset</button>
           </div>
           <div id="ped-regions" class="ped-chips"></div>
           <div id="ped-joints" class="ped-chips"></div>
@@ -2289,7 +2289,7 @@ document.addEventListener("DOMContentLoaded", function () {
   document.querySelectorAll("[data-open]").forEach((b) => b.addEventListener("click", () => go(b.dataset.open)));
 
   /* ---------- v80: sharing, contact, and the visible error state ---------- */
-  const APP_VERSION = "v156";
+  const APP_VERSION = "v158";
   /* v107: share links follow the page they are made on, so a preview build shares preview links
      and the live site shares live links. Falls back to the published URL if the origin is odd. */
   const SITE_URL = (function () {
@@ -4481,6 +4481,33 @@ document.addEventListener("DOMContentLoaded", function () {
       if (isolatedObjs.size) { frameVisible(1.35); centreIsolated(); }
     }
     let tinted = [];
+    /* v156: the posed body's own extent on the plate, in CSS pixels, projected through the live camera. */
+    function projectBody() {
+      if (!cur) return null;
+      const box = new THREE.Box3(); let any = false;
+      /* v158: the projection needs current world matrices on both sides. expandByObject reads the scene's
+         world matrices, and project() reads camera.matrixWorldInverse, which the renderer only refreshes
+         when it draws - so measuring between draws gave a stale, much larger box and the fit shrank the
+         body to half the band. */
+      cur.scene.updateMatrixWorld(true);
+      cur.scene.traverse((o) => { if (o.isMesh && effectivelyVisible(o)) { box.expandByObject(o); any = true; } });
+      if (!any) return null;
+      camera.updateMatrixWorld(true);
+      camera.matrixWorldInverse.copy(camera.matrixWorld).invert();
+      const cw = renderer.domElement.clientWidth || 1, ch = renderer.domElement.clientHeight || 1;
+      const v = new THREE.Vector3();
+      let minX = 1e9, maxX = -1e9, minY = 1e9, maxY = -1e9;
+      for (const x of [box.min.x, box.max.x]) for (const y of [box.min.y, box.max.y]) for (const z of [box.min.z, box.max.z]) {
+        v.set(x, y, z).project(camera);
+        const sx = (v.x * 0.5 + 0.5) * cw, sy = (0.5 - v.y * 0.5) * ch;
+        minX = Math.min(minX, sx); maxX = Math.max(maxX, sx); minY = Math.min(minY, sy); maxY = Math.max(maxY, sy);
+      }
+      const sz = box.getSize(new THREE.Vector3());
+      return { top: Math.round(minY), bottom: Math.round(maxY), left: Math.round(minX), right: Math.round(maxX),
+        cw: Math.round(cw), ch: Math.round(ch), boxH: +sz.y.toFixed(3), boxW: +sz.x.toFixed(3),
+        dist: +targetDist.toFixed(3), panY: +tFramePanY.toFixed(3), pad: window.__fitPad || null,
+        panUpPx: window.__fitPan || 0, plate: plateRect() };
+    }
     function structObjs(key) {
       if (!cur) return [];
       if (structIdxVer !== sceneVer || !structIdx) buildStructIndex();
@@ -4532,7 +4559,7 @@ document.addEventListener("DOMContentLoaded", function () {
          the fit asked for about 7.4 and got 6, so the body projected 893 CSS px tall into an 816 px
          canvas and the hands were cut off. The zoom clamp elsewhere in this file already allows 12. */
       targetDist = clamp(Math.max(Math.max(dV, dH) * (padFactor || 1.85), sizeMax * 1.15),
-                         isolatedSet ? 0.12 : 0.8, 12);
+                         isolatedSet ? 0.12 : 0.8, 30);
       tFramePanX = c.x; tFramePanY = c.y; tFramePanZ = c.z;
     }
     /* v116: one refit for whatever is on screen now. Called after anything that turns the body: a
@@ -5016,7 +5043,7 @@ document.addEventListener("DOMContentLoaded", function () {
          grows past it (arms up) left the hands clipped at the top with empty space below. The mesh
          positions are written directly by the skinning, so the geometry's own bounding boxes are stale
          until they are recomputed here. */
-      fitPosed(pad, panUpPx) {
+      fitPosed(pad, panUpPx, bandH) {
         if (!cur) return false;
         let n = 0;
         /* the skinning writes into the position attribute, so the geometry's own bounding boxes are stale;
@@ -5036,31 +5063,62 @@ document.addEventListener("DOMContentLoaded", function () {
           const worldPerPx = (2 * targetDist * tanV2) / Math.max(1, cssH);
           tFramePanY -= panUpPx * worldPerPx;
         }
+        /* v156: the render loop eases dist toward targetDist by a fraction per frame and this renderer
+           only paints when told to, so a fit that relied on the easing was still half-way when the frame
+           was captured. A fit is a placement, not an animation: snap to it, then measure the posed body
+           on the plate and correct the aim until its centre is where the band says it should be. The
+           correction is measured, not assumed - the sign is discovered from the first correction. */
+        /* the aim is panY + framePanY, so both are set here: zeroing panY and putting the target in
+           framePanY is one aim, not two. (Setting both to the target doubled the offset - that was the
+           measured 2x overshoot.) */
+        dist = targetDist;
+        panX = 0; panY = 0;
+        framePanX = tFramePanX; framePanY = tFramePanY; framePanZ = tFramePanZ;
+        /* place the posed body at the centre of the visible band. Rather than assume how many screen
+           pixels one world unit of aim is worth, measure it: draw, nudge the aim by a known amount, draw
+           again; the difference gives the gain and its sign. Then correct once. */
+        const vhCss = renderer.domElement.clientHeight || 1;
+        const desired = vhCss / 2 - (panUpPx || 0);
+        /* v158: the pad alone did not hold the body inside the band - with the sheet closed the body
+           projected 613 px into a 592 px band. So the fit is measured and corrected twice: once for the
+           size (the projected height against 92% of the band) and once for the centre. */
+        if (bandH) {
+          for (let k2 = 0; k2 < 2; k2++) {
+            dist = targetDist; drawFrame();
+            const cs = projectBody();
+            if (!cs) break;
+            const h = cs.bottom - cs.top;
+            const want = bandH * 0.92;
+            if (!h || h <= want * 1.01) break;
+            targetDist = Math.min(30, targetDist * (h / want));
+            dist = targetDist;
+          }
+        }
+        /* place the body's centre where the band says, measuring the gain each time rather than
+           assuming it: draw, nudge the aim, draw, take pixels-per-world-unit from the difference. */
+        for (let it = 0; it < 3; it++) {
+          drawFrame();
+          const c0 = projectBody();
+          if (!c0) break;
+          const before = (c0.top + c0.bottom) / 2;
+          const err = desired - before;
+          if (Math.abs(err) <= 3) break;
+          const probe = 0.05;
+          framePanY += probe; tFramePanY = framePanY;
+          drawFrame();
+          const c1 = projectBody();
+          const after = c1 ? (c1.top + c1.bottom) / 2 : before;
+          const gain = (after - before) / probe;
+          if (Math.abs(gain) < 0.01) break;
+          framePanY += (desired - after) / gain;
+          tFramePanY = framePanY;
+        }
         markDirty();
         return true;
       },
       /* v156: the number the fit has to be judged by - the posed body's own extent on the plate, in CSS
          pixels, projected through the live camera. */
-      probeScreen() {
-        if (!cur) return null;
-        const box = new THREE.Box3(); let any = false;
-        cur.scene.traverse((o) => { if (o.isMesh && effectivelyVisible(o)) { box.expandByObject(o); any = true; } });
-        if (!any) return null;
-        camera.updateMatrixWorld(true);
-        const cw = renderer.domElement.clientWidth || 1, ch = renderer.domElement.clientHeight || 1;
-        const v = new THREE.Vector3();
-        let minX = 1e9, maxX = -1e9, minY = 1e9, maxY = -1e9;
-        for (const x of [box.min.x, box.max.x]) for (const y of [box.min.y, box.max.y]) for (const z of [box.min.z, box.max.z]) {
-          v.set(x, y, z).project(camera);
-          const sx = (v.x * 0.5 + 0.5) * cw, sy = (0.5 - v.y * 0.5) * ch;
-          minX = Math.min(minX, sx); maxX = Math.max(maxX, sx); minY = Math.min(minY, sy); maxY = Math.max(maxY, sy);
-        }
-        const sz = box.getSize(new THREE.Vector3());
-        return { top: Math.round(minY), bottom: Math.round(maxY), left: Math.round(minX), right: Math.round(maxX),
-          cw: Math.round(cw), ch: Math.round(ch), boxH: +sz.y.toFixed(3), boxW: +sz.x.toFixed(3),
-          dist: +targetDist.toFixed(3), panY: +tFramePanY.toFixed(3), pad: window.__fitPad || null,
-          panUpPx: window.__fitPan || 0, plate: plateRect() };
-      },
+      probeScreen() { return projectBody(); },
       /* diagnostic: which joint groups the skin segments actually carry */
       segSample() {
         const nds = (cur && cur.rig && cur.rig.nodes) || [];
@@ -6349,6 +6407,8 @@ document.addEventListener("DOMContentLoaded", function () {
     vStatus.classList.remove("err");
     vStatus.textContent = rigOk === false ? "Pose tools are not available for this model." : "Drag to rotate · pinch or scroll to zoom";
     if (rigOk === false) vStatus.classList.add("err");
+    /* v158: frame the model once it is on the plate, so the rest state is fitted as well as a posed one. */
+    setTimeout(() => { try { scheduleFit(); } catch (e) {} }, 500);
   }
   /* v131: a total load failure used to leave an empty black plate with a message on it and no way
      forward. The panel below stands in only when nothing at all was drawn; the partial-failure path
@@ -6867,24 +6927,43 @@ document.addEventListener("DOMContentLoaded", function () {
     const rng = $("ped-range"), enEl = $("ped-en"), arEl = $("ped-ar"), valEl = $("ped-val"), normEl = $("ped-norm");
     const home = $("ped-home"), ed = $("ped-editor"), regionName = $("ped-region-name");
     if (!grid || !rng || !ed || !home) return;
-    const AR_W = [
-      ["flexion", "انثناء"], ["extension", "بسط"], ["abduction", "تبعيد"], ["adduction", "تقريب"],
-      ["rotation", "دوران"], ["pronation", "كبّ"], ["supination", "بسط الكف"], ["deviation", "انحراف"],
-      ["elevation", "رفع"], ["depression", "خفض"], ["protraction", "بروز"], ["retraction", "سحب"],
-      ["Right", "الأيمن"], ["Left", "الأيسر"], ["shoulder", "الكتف"], ["elbow", "المرفق"],
-      ["wrist", "الرسغ"], ["hip", "الورك"], ["knee", "الركبة"], ["ankle", "الكاحل"],
-      ["neck", "الرقبة"], ["spine", "العمود الفقري"], ["jaw", "الفك"], ["Thorax", "الصدر"],
-      ["Head", "الرأس"], ["Thumb", "الإبهام"], ["Big toe", "إبهام القدم"], ["Index", "السبابة"],
-      ["Middle", "الوسطى"], ["Ring", "البنصر"], ["Little", "الخنصر"],
-      ["MCP", "المشطية السلامية"], ["PIP", "السلامية الوسطى"], ["DIP", "السلامية القاصية"],
-      ["IP", "السلامية"], ["CMC", "الرسغية المشطية"], ["MTP", "المشطية السلامية"],
-      ["palmar", "راحي"], ["Spread", "تفريق"], ["spread", "تفريق"], ["toward", "باتجاه"],
-      ["away from", "بعيداً عن"], ["middle", "الوسطى"], ["across", "عبر"], ["body", "الجسم"]
-    ];
+    /* the adjusted-joint chips live inside the slider block, so they can never be hidden behind it */
+    const big = $("ped-big");
+    if (big && chipsEl && chipsEl.parentNode !== big) big.insertBefore(chipsEl, big.firstChild);
+    /* v158: Arabic is written movement first, then the joint, then the side - "انثناء الكتف الأيمن".
+       The previous version replaced English words in place, which kept English word order. */
+    const AR_JOINT = { shoulder: "الكتف", elbow: "المرفق", wrist: "الرسغ", forearm: "الساعد", hand: "اليد",
+      fingers: "أصابع اليد", finger: "الإصبع", thumb: "الإبهام", hip: "الورك", knee: "الركبة", ankle: "الكاحل",
+      foot: "القدم", toes: "أصابع القدم", toe: "إصبع القدم", arm: "الذراع", leg: "الرجل", neck: "الرقبة",
+      spine: "العمود الفقري", trunk: "الجذع", thorax: "الصدر", head: "الرأس", jaw: "الفك",
+      index: "السبابة", middle: "الوسطى", ring: "البنصر", little: "الخنصر", big: "إبهام",
+      mcp: "المشطية السلامية", pip: "السلامية الوسطى", dip: "السلامية القاصية", ip: "السلامية",
+      cmc: "الرسغية المشطية", mtp: "المشطية السلامية" };
+    const AR_MOVE = { flexion: "انثناء", extension: "بسط", ext: "بسط", abduction: "تبعيد", adduction: "تقريب",
+      rotation: "دوران", pronation: "كبّ", supination: "بسط", deviation: "انحراف", elevation: "رفع",
+      depression: "خفض", spread: "تفريق", palmar: "راحي", bend: "ثني" };
+    const AR_SIDE = { right: ["الأيمن", "اليمنى"], left: ["الأيسر", "اليسرى"] };
+    const FEM = /^(fingers|finger|toes|toe|hand|foot|leg|السبابة|الوسطى|البنصر|الخنصر)$/;
     const toAr = (label) => {
-      let out = " " + String(label) + " ";
-      for (const [en, ar] of AR_W) out = out.replace(new RegExp(en.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi"), " " + ar + " ");
-      return out.replace(/\s+/g, " ").trim();
+      const raw = String(label).replace(/[()]/g, " ");
+      const words = raw.toLowerCase().split(/[^a-z\u0600-\u06ff]+/).filter(Boolean);
+      const moves = [], joints = [];
+      let side = null;
+      for (const w of words) {
+        if (AR_SIDE[w]) { side = w; continue; }
+        if (AR_MOVE[w]) { if (moves.indexOf(AR_MOVE[w]) < 0) moves.push(AR_MOVE[w]); continue; }
+        if (AR_JOINT[w]) { if (joints.indexOf(AR_JOINT[w]) < 0) joints.push(AR_JOINT[w]); continue; }
+      }
+      let out = "";
+      if (moves.length) out = moves.join("/");
+      const jointTxt = joints.length ? joints.join(" ") : "";
+      if (out) out += " " + jointTxt; else out = jointTxt;
+      if (side) {
+        const fem = joints.some((j) => FEM.test(j));
+        out += " " + AR_SIDE[side][fem ? 1 : 0];
+      }
+      if (/int\/ext/.test(String(label).toLowerCase())) out += " (داخلي/خارجي)";
+      return out.trim() || String(label);
     };
     let curRegion = 0, curKey = null;
     const labelOf = (k) => {
@@ -6916,7 +6995,7 @@ document.addEventListener("DOMContentLoaded", function () {
         const b = document.createElement("button");
         b.type = "button"; b.className = "ped-chip"; b.dataset.k = k;
         b.setAttribute("aria-pressed", String(k === curKey));
-        b.innerHTML = '<span>' + esc(shortLabel(k)) + " · " + POSE[k] + '°</span><span class="ped-x" role="button" aria-label="Remove this joint from the pose">×</span>';
+        b.innerHTML = '<span dir="rtl">' + esc(toAr(shortLabel(k))) + "</span> · " + POSE[k] + '°<span class="ped-x" role="button" aria-label="Remove this joint from the pose">×</span>';
         b.addEventListener("click", (e) => {
           if (e.target && e.target.classList.contains("ped-x")) { setJoint(k, 0); if (curKey === k) syncBig(); return; }
           selectJoint(k);
@@ -6965,6 +7044,20 @@ document.addEventListener("DOMContentLoaded", function () {
       window.__tintNames = hits;
       return (window.__tintN = hits.length);
     };
+    /* v156: a student picks a movement by name and expects the body to move. Selecting a joint that is
+       still at zero sets a teaching angle for it; a joint that already has a value keeps it. */
+    const TEACH = (label) => {
+      const t = String(label).toLowerCase();
+      if (/flexion/.test(t)) return 90;
+      if (/extension/.test(t)) return -30;
+      if (/abduction/.test(t)) return 45;
+      if (/adduction/.test(t)) return 20;
+      if (/rotation/.test(t)) return 30;
+      if (/pronation/.test(t)) return -45;
+      if (/supination/.test(t)) return 45;
+      if (/deviation/.test(t)) return 15;
+      return 30;
+    };
     function selectJoint(k) {
       curKey = k;
       syncBig();
@@ -6974,13 +7067,15 @@ document.addEventListener("DOMContentLoaded", function () {
          so a material colour change tinted all 62 matched meshes and turned the whole body teal. It is
          off until it is done per vertex, so a selected joint changes nothing yet rather than the wrong
          thing. */
+      if (!(POSE[k] || 0)) setJoint(k, TEACH(labelOf(k)));
       tint(k);
+      try { rng.scrollIntoView({ block: "nearest" }); } catch (e) {}
     }
     function renderRegions() {
       regionsEl.innerHTML = "";
       POSE_UI.forEach((g, gi) => {
         const b = document.createElement("button");
-        b.type = "button"; b.className = "ped-r"; b.textContent = g.title;
+        b.type = "button"; b.className = "ped-r"; b.textContent = toAr(g.title) + " · " + g.title;
         b.setAttribute("aria-pressed", String(gi === curRegion));
         b.addEventListener("click", () => { curRegion = gi; renderRegions(); renderJoints(); });
         regionsEl.appendChild(b);
@@ -7039,16 +7134,21 @@ document.addEventListener("DOMContentLoaded", function () {
     syncBig();
     window.__pedOpen = openEditor;
   }
-  /* v156: how much of the plate the floating controls cover, in CSS pixels, measured from the bottom of
-     the viewport up to the top of the highest floating thing (the open sheet, or the dock). */
-  function coveredBottomPx() {
+  /* v156: the band of the plate the body has to fit into - below the floating status line and the
+     secondary row, above the open sheet or the dock. Everything here is measured, not assumed. */
+  function safeBand() {
     const vh = window.innerHeight || 844;
-    let top = vh;
+    let top = 0, bottom = vh;
+    const st = document.getElementById("viewer-status");
+    if (st) { const r = st.getBoundingClientRect(); if (r.height) top = Math.max(top, r.bottom); }
+    const vt = document.querySelector("#viewer .vtabs");
+    if (vt) { const r = vt.getBoundingClientRect(); if (r.height) top = Math.max(top, r.bottom); }
     const p = document.querySelector("#viewer .vpanel");
-    if (p && !p.classList.contains("collapsed")) { const r = p.getBoundingClientRect(); if (r.height > 40) top = Math.min(top, r.top); }
+    if (p && !p.classList.contains("collapsed")) { const r = p.getBoundingClientRect(); if (r.height > 40) bottom = Math.min(bottom, r.top); }
     const d = document.getElementById("vdock");
-    if (d) { const r = d.getBoundingClientRect(); if (r.height > 20) top = Math.min(top, r.top); }
-    return Math.max(0, Math.round(vh - top));
+    if (d) { const r = d.getBoundingClientRect(); if (r.height > 20) bottom = Math.min(bottom, r.top); }
+    top = Math.round(top); bottom = Math.round(bottom);
+    return { top, bottom, h: Math.max(80, bottom - top) };
   }
   /* v155: refit once the pose stops moving, not on every slider tick. */
   let fitTimer = 0;
@@ -7056,14 +7156,13 @@ document.addEventListener("DOMContentLoaded", function () {
     clearTimeout(fitTimer);
     fitTimer = setTimeout(() => {
       if (!window.viewer || !window.viewer.fitPosed) return;
-      /* v156: fit the body into the part of the plate that is not covered. The dock and the tab bar cover
-         the bottom 160 CSS px, and an open sheet covers 422; the pad is widened by the ratio of the
-         viewport to the visible height and the aim moves down by half the covered height, which lifts
-         the body into the visible area without moving the camera. */
-      const cov = coveredBottomPx();
+      /* v156: fit the posed body into the band that is actually visible, both edges. The pad is the
+         viewport height over the band height; the aim moves so the body's centre sits at the band's
+         centre - up when the sheet is open, down when it is not. The camera never rotates. */
       const vh = window.innerHeight || 844;
-      const visible = Math.max(200, vh - cov);
-      window.viewer.fitPosed(1.15 * (vh / visible), Math.round(cov / 2));
+      const band = safeBand();
+      window.__band = band;
+      window.viewer.fitPosed(1.15 * (vh / band.h), Math.round(-(((band.top + band.bottom) / 2) - vh / 2)), band.h);
     }, 220);
   }
   function setPose(obj) {

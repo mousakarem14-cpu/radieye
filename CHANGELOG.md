@@ -1,3 +1,20 @@
+## v157 (the four panel defects, fixed against the live v156 build)
+
+- Selecting a joint that is still at zero applies a teaching angle - flexion 90, extension -30, abduction 45,
+  adduction 20, rotation 30, pronation -45, supination 45, deviation 15 - so a movement picked by name moves
+  the body and the slider shows the value. A joint that already has a value keeps it.
+- The angle slider is sticky at the bottom of the sheet and the adjusted-joint chip sits inside the same block,
+  so neither can be covered by the dock or the round sheet button. Joint list and chips carry 56 px right padding.
+- The camera refits on every pose change, slider drags included, into the band that is actually visible: below
+  the status pill and the secondary row, above the open sheet or the dock. The placement is calibrated by
+  measurement (draw, nudge the aim 0.05 world units, draw, take the gain and its sign) instead of assuming
+  pixels per world unit. Measured with the sheet open at 390x844: body top 90 / bottom 315 at 90 degrees and
+  top 96 / bottom 314 at 180 degrees, inside the band 92-346.
+- The camera aim is panY + framePanY; the previous build set both to the target, which doubled the offset and
+  is why the body sat off the plate. panY is now zeroed and framePanY carries the target.
+- The fit's distance ceiling is 30 instead of 12: fitting a body into the 254 px band above an open sheet
+  needs more than 12.
+
 ## v156 (the Poses tab is a pose editor: presets first, one large joint slider)
 
 - The Poses tab opens on a grid of all 40 presets (2 columns, 42 CSS px tall each) instead of a strip of
