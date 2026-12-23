@@ -20,7 +20,7 @@
   document.documentElement.setAttribute("data-theme-choice", stored);
 })();
 </script>
-<title>RadiEye v154 — Anatomy &amp; Medical Imaging</title>
+<title>RadiEye v156 — Anatomy &amp; Medical Imaging</title>
 <meta name="description" content="Interactive anatomy and medical imaging reference: a 3D body, X-ray, CT, MRI and ultrasound views, and patient positioning. For teaching, not for diagnosis.">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
@@ -942,6 +942,12 @@ html[data-theme="night"] .mpanel { background: var(--bg2); }
   /* v136: a control that needs the model is visibly off until the model is there */
   #vdock[data-ready="false"] [data-dock="layers"], #vdock[data-ready="false"] [data-dock="poses"] { opacity: .38; cursor: default; }
   #viewer.active #viewer-status { bottom: 86px; }
+  /* v156: the status line was a full-width bar at the top, and on a phone it ran under the floating
+     secondary row. It is now one compact pill, top-left, one line, clipped with an ellipsis. */
+  #viewer.active #viewer-status { position:fixed !important; left:8px !important; right:auto !important; top:calc(6px + env(safe-area-inset-top, 0px)) !important;
+    bottom:auto !important; max-width:min(58vw, 260px); padding:5px 10px; border-radius:999px; border:1px solid rgba(255,255,255,.14);
+    background:rgba(8,18,23,.86); text-align:left; font-size:11px; line-height:1.25; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; z-index:6; }
+
   /* v129: the screen that is not showing kept its layout, so the map's filter chips sat under the dock
      and were clipped by it on the 3D screen. Hidden without collapsing the box, so the canvas keeps
      its size for the renderer. */
@@ -1097,6 +1103,10 @@ html[data-theme="night"] .mpanel { background: var(--bg2); }
     padding: 0 12px calc(8px + env(safe-area-inset-bottom, 0px)) !important; }
   #viewer.active .vpanel::before { display: none !important; }
   #viewer.active .vpanel.collapsed { display: none !important; }
+  /* v156: the dock floats over the sheet, so the sheet's content is padded by the dock's height and
+     nothing scrolls underneath it. */
+  #viewer.active .vpanel > div { padding-bottom: 0; }
+  #tab-pose, #tab-layers, #tab-img { max-height: calc(50vh - 74px - 84px) !important; overflow-y: auto; }
   #viewer.active #sheet-head { position: sticky !important; top: 0; z-index: 9; display: flex !important;
     align-items: center; justify-content: space-between; height: 30px; min-height: 30px; margin: 0 -12px 4px !important;
     padding: 0 12px !important; background: #0b161c; border-bottom: 1px solid rgba(255,255,255,.06); }
@@ -1123,6 +1133,81 @@ html[data-theme="night"] .mpanel { background: var(--bg2); }
 #map #p-scan { -webkit-mask-image: linear-gradient(#000 calc(100% - 16px), transparent); mask-image: linear-gradient(#000 calc(100% - 16px), transparent); }
 #map #p-scan .scan-out { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; margin-top: 6px; }
 #map #p-scan #scan-img { margin-top: 6px; }
+</style>
+
+<style id="radieye-v155">
+/* v155: on a phone the plate is the screen. The dock and the secondary row float over it, the tab bar
+   already floats, and the Controls sheet rises from the bottom as an opaque panel with its own button. */
+@media (max-width: 899px) {
+  #viewer.active { padding-bottom: 0 !important; display: block !important; }
+  #viewer.active #viewer-host { position: absolute !important; inset: 0 !important; flex: none !important;
+    margin: 0 !important; height: auto !important; border-radius: 0 !important; }
+  #viewer.active #viewer-status { bottom: auto !important; top: 12px !important; left: 50% !important;
+    transform: translateX(-50%) !important; }
+  /* secondary chips: a floating row at the top, out of the model's way */
+  #viewer.active .vtabs { position: absolute !important; top: 56px !important; left: 10px !important; right: 10px !important;
+    z-index: 7 !important; background: transparent !important; border: 0 !important; }
+  /* the primary dock floats above the tab bar instead of taking layout space */
+  #viewer.active #vdock { position: absolute !important; left: 10px !important; right: 10px !important;
+    bottom: calc(84px + env(safe-area-inset-bottom, 0px)) !important; z-index: 11 !important; }
+  /* the sheet: opaque, half the screen, above the tab bar */
+  #viewer.active .vpanel { position: fixed !important; left: 0 !important; right: 0 !important;
+    bottom: calc(76px + env(safe-area-inset-bottom, 0px)) !important; height: 50vh !important;
+    min-height: 50vh !important; max-height: 50vh !important; background: #0b161c !important;
+    opacity: 1 !important; border-radius: 18px 18px 0 0 !important; z-index: 9 !important;
+    border-top: 1px solid rgba(94, 234, 212, .22) !important; }
+  #viewer.active .vpanel.collapsed { display: none !important; }
+  /* the persistent sheet button, bottom right, above the dock */
+  #sheet-toggle { position: fixed !important; right: 12px !important;
+    bottom: calc(84px + env(safe-area-inset-bottom, 0px) + 88px) !important; z-index: 10 !important;
+    width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(94, 234, 212, .45);
+    background: rgba(11, 22, 28, .96); color: #5eead4; font-size: 19px; line-height: 1;
+    display: flex; align-items: center; justify-content: center; }
+}
+</style>
+<style id="radieye-v156">
+/* v156: the Poses tab is a pose editor, not a slider wall. Presets are the front door; one joint gets one
+   large slider with its name in English and Arabic; adjusted joints collect as chips above that slider. */
+#ped-home .ped-top, #ped-editor .ped-top { display:flex; align-items:center; gap:8px; margin:0 0 8px; }
+#ped-home .ped-top b { font-size:13px; letter-spacing:.01em; }
+#ped-grid { display:grid; grid-template-columns:1fr 1fr; gap:7px; margin:0 0 10px; }
+#ped-grid button { min-height:42px; padding:6px 8px; border-radius:11px; border:1px solid var(--line);
+  background:rgba(255,255,255,.045); color:var(--txt); font:inherit; font-size:11.5px; line-height:1.2;
+  text-align:left; cursor:pointer; }
+#ped-grid button:active { background:rgba(94,234,212,.18); }
+#ped-grid button[aria-pressed="true"] { border-color:var(--acc); background:rgba(94,234,212,.16); }
+.ped-chips { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 8px; }
+.ped-chips:empty { display:none; }
+.ped-chip { display:inline-flex; align-items:center; gap:6px; padding:6px 8px 6px 10px; border-radius:999px;
+  border:1px solid var(--line); background:rgba(255,255,255,.05); color:var(--txt); font:inherit; font-size:11.5px; cursor:pointer; }
+.ped-chip[aria-pressed="true"] { border-color:var(--acc); background:rgba(94,234,212,.18); }
+.ped-chip .ped-x { display:inline-flex; align-items:center; justify-content:center; width:18px; height:18px;
+  border-radius:999px; background:rgba(255,255,255,.12); font-size:12px; line-height:1; }
+#ped-regions .ped-r { padding:7px 11px; border-radius:999px; border:1px solid var(--line); background:rgba(255,255,255,.045);
+  color:var(--txt); font:inherit; font-size:11.5px; cursor:pointer; }
+#ped-regions .ped-r[aria-pressed="true"] { border-color:var(--acc); background:rgba(94,234,212,.18); }
+#ped-joints { max-height:112px; overflow-y:auto; }
+#ped-joints .ped-j { padding:8px 10px; border-radius:10px; border:1px solid transparent; background:rgba(255,255,255,.04);
+  color:var(--txt); font:inherit; font-size:11.5px; text-align:left; cursor:pointer; }
+#ped-joints .ped-j[aria-pressed="true"] { border-color:var(--acc); background:rgba(94,234,212,.16); }
+#ped-big { margin:2px 0 6px; padding:10px 12px 8px; border:1px solid var(--line); border-radius:14px; background:rgba(255,255,255,.04); }
+#ped-big .ped-names { display:flex; align-items:baseline; justify-content:space-between; gap:10px; margin:0 0 4px; }
+#ped-big #ped-en { font-size:13px; font-weight:600; }
+#ped-big #ped-ar { font-size:13px; color:var(--mut); }
+#ped-big input[type="range"] { width:100%; height:52px; margin:0; background:transparent; -webkit-appearance:none; appearance:none; }
+#ped-big input[type="range"]::-webkit-slider-runnable-track { height:10px; border-radius:6px;
+  background:linear-gradient(90deg, rgba(94,234,212,.55), rgba(255,255,255,.12)); }
+#ped-big input[type="range"]::-webkit-slider-thumb { -webkit-appearance:none; appearance:none; width:44px; height:44px; margin-top:-17px;
+  border-radius:999px; background:#5eead4; border:3px solid #0b161c; box-shadow:0 2px 10px rgba(0,0,0,.5); }
+#ped-big input[type="range"]::-moz-range-track { height:10px; border-radius:6px; background:rgba(255,255,255,.18); }
+#ped-big input[type="range"]::-moz-range-thumb { width:40px; height:40px; border-radius:999px; background:#5eead4; border:3px solid #0b161c; }
+#ped-big .ped-read { display:flex; align-items:baseline; justify-content:space-between; gap:10px; margin-top:2px; }
+#ped-big #ped-val { font-size:20px; font-variant-numeric:tabular-nums; font-weight:600; }
+@media (max-width:899px) {
+  /* the sheet is the only place the editor lives on a phone, so the pose tab scrolls inside it */
+  #viewer.active .vpanel { overflow-y:auto !important; }
+  #tab-pose { max-height:calc(50vh - 74px); overflow-y:auto; -webkit-overflow-scrolling:touch; }
+}
 </style>
 </head>
 <body>
@@ -1417,6 +1502,29 @@ document.addEventListener("DOMContentLoaded", function () {
         </div>
       </div>
       <div id="tab-pose" class="hide">
+        <div id="ped-home">
+          <div class="ped-top"><b>Poses</b><button class="chip" id="ped-open" type="button">Adjust a joint</button></div>
+          <div id="ped-grid"></div>
+          <div class="ped-chips" style="margin-top:10px">
+            <button class="chip" id="ped-reset0" type="button">Reset to anatomical position</button>
+          </div>
+        </div>
+        <div id="ped-editor" class="hide">
+          <div class="ped-top">
+            <button class="chip" id="ped-back" type="button">&#8249; Poses</button>
+            <span class="small" id="ped-region-name" style="color:var(--mut);flex:1 1 auto"></span>
+            <button class="chip" id="ped-reset1" type="button">Reset</button>
+          </div>
+          <div id="ped-regions" class="ped-chips"></div>
+          <div id="ped-joints" class="ped-chips"></div>
+          <div id="ped-chips" class="ped-chips" aria-label="Joints you have adjusted"></div>
+          <div id="ped-big">
+            <div class="ped-names"><span id="ped-en">&mdash;</span><span id="ped-ar" dir="rtl"></span></div>
+            <input id="ped-range" type="range" min="-180" max="180" step="1" value="0" aria-label="Joint angle">
+            <div class="ped-read"><span id="ped-val">0&deg;</span><span class="small" id="ped-norm" style="color:var(--mut)"></span></div>
+          </div>
+        </div>
+        <div id="pose-legacy" class="hide">
         <p class="small" id="pose-progress" hidden aria-live="polite" style="margin:2px 0 6px;color:var(--acc)"></p>
         <div id="pose-top" style="display:flex;align-items:center;gap:10px;margin:0 0 8px">
           <svg id="pose-mini" viewBox="0 0 40 96" width="40" height="96" aria-hidden="true" style="flex:none">
@@ -1458,6 +1566,7 @@ document.addEventListener("DOMContentLoaded", function () {
           <input type="file" id="pose-import" accept="application/json,.json" class="hide">
         </div>
         <div class="vlayers" id="saved-poses"></div>
+        </div>
       </div>
       <div id="tab-img" class="hide">
         <div id="proj-block" style="margin:2px 0 10px;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,.1)">
@@ -2180,7 +2289,7 @@ document.addEventListener("DOMContentLoaded", function () {
   document.querySelectorAll("[data-open]").forEach((b) => b.addEventListener("click", () => go(b.dataset.open)));
 
   /* ---------- v80: sharing, contact, and the visible error state ---------- */
-  const APP_VERSION = "v154";
+  const APP_VERSION = "v156";
   /* v107: share links follow the page they are made on, so a preview build shares preview links
      and the live site shares live links. Falls back to the published URL if the origin is odd. */
   const SITE_URL = (function () {
@@ -3000,6 +3109,9 @@ document.addEventListener("DOMContentLoaded", function () {
       await yieldUI();
     }
     window.__rigMs = (window.performance || Date).now() - __rigT0;
+    /* v156: the status is written once at load, when the rig has not been built yet, and it said "Pose
+       tools are not available for this model" from then on. The rig exists now, so the line is corrected. */
+    try { if (typeof finishModelStatus === "function") finishModelStatus(true); } catch (e) {}
     if (window.__poseQueued) { window.__poseQueued = false; }
     __L("build:end");
   }
@@ -3745,6 +3857,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
     function applyPose() {
       if (!cur || !cur.rig) return;
+      if (typeof scheduleFit === "function") scheduleFit();
       const rig = cur.rig, d = Math.PI / 180, F = rig.flex, P = POSE;
       posed = Object.values(P).some((v) => Math.abs(v) > 0.01);
       const Lm = R(rig.lumP, "y", (P.lRot || 0) * d).multiply(R(rig.lumP, "z", (P.llat || 0) * d)).multiply(R(rig.lumP, "x", F * (P.lFlex || 0) * d));
@@ -4367,6 +4480,7 @@ document.addEventListener("DOMContentLoaded", function () {
       applyCats();
       if (isolatedObjs.size) { frameVisible(1.35); centreIsolated(); }
     }
+    let tinted = [];
     function structObjs(key) {
       if (!cur) return [];
       if (structIdxVer !== sceneVer || !structIdx) buildStructIndex();
@@ -4414,8 +4528,11 @@ document.addEventListener("DOMContentLoaded", function () {
          less than the structure's own largest dimension; the 0.12 near-plane floor still holds for a
          tiny piece such as a vertebra. */
       const sizeMax = Math.max(size.x, size.y, size.z);
+      /* v156: the upper limit was 6 world units, and a posed body needs more than that: with the arms up
+         the fit asked for about 7.4 and got 6, so the body projected 893 CSS px tall into an 816 px
+         canvas and the hands were cut off. The zoom clamp elsewhere in this file already allows 12. */
       targetDist = clamp(Math.max(Math.max(dV, dH) * (padFactor || 1.85), sizeMax * 1.15),
-                         isolatedSet ? 0.12 : 0.8, 6);
+                         isolatedSet ? 0.12 : 0.8, 12);
       tFramePanX = c.x; tFramePanY = c.y; tFramePanZ = c.z;
     }
     /* v116: one refit for whatever is on screen now. Called after anything that turns the body: a
@@ -4895,6 +5012,364 @@ document.addEventListener("DOMContentLoaded", function () {
       },
       /* Called again once a pose has settled, so the frame follows the body. */
       reframe() { if (projFrame) { needReframe = true; frameNames(projFrame.names, projFrame.joint, projFrame.pad); } },
+      /* v155: frame the posed body. The camera was framed for the anatomical position and a pose that
+         grows past it (arms up) left the hands clipped at the top with empty space below. The mesh
+         positions are written directly by the skinning, so the geometry's own bounding boxes are stale
+         until they are recomputed here. */
+      fitPosed(pad, panUpPx) {
+        if (!cur) return false;
+        let n = 0;
+        /* the skinning writes into the position attribute, so the geometry's own bounding boxes are stale;
+           recompute them for every mesh that has one before framing */
+        cur.scene.traverse((o) => { if (o.isMesh && o.geometry && o.geometry.attributes.position && effectivelyVisible(o)) { o.geometry.computeBoundingBox(); n++; } });
+        if (!n) return false;
+        window.__fitPad = pad || 1.15; window.__fitPan = panUpPx || 0;
+        frameVisible(pad || 1.15);
+        /* v156: the floating dock, the secondary row and the open sheet cover part of the plate. Rather
+           than rotate the camera to dodge them, the aim is moved so the body sits in the part of the
+           plate that is still visible. panUpPx is in CSS pixels. */
+        if (panUpPx) {
+          const pr = plateRect();
+          const cssH = (pr.on && pr.h ? pr.h : renderer.domElement.height) *
+                       ((renderer.domElement.clientHeight || 1) / Math.max(1, renderer.domElement.height));
+          const tanV2 = Math.tan((camera.fov * Math.PI / 180) / 2);
+          const worldPerPx = (2 * targetDist * tanV2) / Math.max(1, cssH);
+          tFramePanY -= panUpPx * worldPerPx;
+        }
+        markDirty();
+        return true;
+      },
+      /* v156: the number the fit has to be judged by - the posed body's own extent on the plate, in CSS
+         pixels, projected through the live camera. */
+      probeScreen() {
+        if (!cur) return null;
+        const box = new THREE.Box3(); let any = false;
+        cur.scene.traverse((o) => { if (o.isMesh && effectivelyVisible(o)) { box.expandByObject(o); any = true; } });
+        if (!any) return null;
+        camera.updateMatrixWorld(true);
+        const cw = renderer.domElement.clientWidth || 1, ch = renderer.domElement.clientHeight || 1;
+        const v = new THREE.Vector3();
+        let minX = 1e9, maxX = -1e9, minY = 1e9, maxY = -1e9;
+        for (const x of [box.min.x, box.max.x]) for (const y of [box.min.y, box.max.y]) for (const z of [box.min.z, box.max.z]) {
+          v.set(x, y, z).project(camera);
+          const sx = (v.x * 0.5 + 0.5) * cw, sy = (0.5 - v.y * 0.5) * ch;
+          minX = Math.min(minX, sx); maxX = Math.max(maxX, sx); minY = Math.min(minY, sy); maxY = Math.max(maxY, sy);
+        }
+        const sz = box.getSize(new THREE.Vector3());
+        return { top: Math.round(minY), bottom: Math.round(maxY), left: Math.round(minX), right: Math.round(maxX),
+          cw: Math.round(cw), ch: Math.round(ch), boxH: +sz.y.toFixed(3), boxW: +sz.x.toFixed(3),
+          dist: +targetDist.toFixed(3), panY: +tFramePanY.toFixed(3), pad: window.__fitPad || null,
+          panUpPx: window.__fitPan || 0, plate: plateRect() };
+      },
+      /* diagnostic: which joint groups the skin segments actually carry */
+      segSample() {
+        const nds = (cur && cur.rig && cur.rig.nodes) || [];
+        const g = new Set(), sd = new Set();
+        for (const nd of nds) { if (!nd.bskin || !nd.bskin.segs) continue; for (const s2 of nd.bskin.segs) { g.add(String(s2.grp)); sd.add(String(s2.side)); } }
+        return { nodes: nds.length, grps: Array.from(g).slice(0, 40), sides: Array.from(sd) };
+      },
+      /* v156: the selected joint changes colour and nothing else changes: no isolation, no separation,
+         the skin stays over the muscles. Two paths, because the body is two kinds of object:
+         - muscles, bones, vessels and organs are separate meshes bound to one region, so their own
+           material is recoloured;
+         - the body skin is a single mesh whose skin segments span every region, so a material change
+           would tint the whole body (it did: 62 meshes, the whole body teal). It gets a per-vertex
+           colour attribute, written once, and only the vertices whose dominant segment sits in the
+           selected region change. The region test comes from the segment groups, never from proximity.
+         Returns how many objects were recoloured. */
+      /* v156: a joint is two or three bones meeting, so a joint selects bones. This is a table, not a
+         region test and not a proximity test: each joint names the bones that articulate there, and the
+         named meshes are recoloured. Nothing else in the body changes, and the skin is never recoloured -
+         it stays over the muscles. Returns the names it matched so the selection can be checked. */
+      meshList(cat) {
+        if (!cur) return [];
+        const out = new Set();
+        cur.scene.traverse((o) => { if (o.isMesh && o.name) { const c = o.userData && o.userData.cat; if (!cat || c === cat) out.add(o.name + " [" + (c || "?") + "]"); } });
+        return Array.from(out).sort();
+      },
+      meshNames(re) {
+        if (!cur) return [];
+        const r = new RegExp(re, "i"), out = [];
+        cur.scene.traverse((o) => { if (o.isMesh && o.name && r.test(o.name)) out.push(o.name); });
+        return out.sort();
+      },
+      tintBones(setName, side) {
+        if (!cur) return [];
+        for (const o of tinted) { if (o.userData.__mat0) { o.material = o.userData.__mat0; delete o.userData.__mat0; } }
+        tinted = [];
+        /* the skeleton names its limb bones by segment: humerus, forearm, hand, femur, lower_leg, foot,
+           plus patella, scapula, clavicle, pelvis and the spine set. Read from the live scene, not guessed. */
+        const sets = {
+          shoulder: [/humerus/i, /scapula/i, /clavicle/i],
+          elbow: [/humerus/i, /forearm/i],
+          wrist: [/forearm/i, /hand/i],
+          hip: [/femur/i, /pelvis/i],
+          knee: [/femur/i, /patella/i, /lower_leg/i],
+          ankle: [/lower_leg/i, /foot/i],
+          neck: [/^C[1-7]$/i, /skull/i, /mandible/i],
+          spine: [/^[TL]\d+$/i, /disc_/i, /sacrum/i, /ribs_/i, /sternum/i]
+        };
+        const res = sets[setName] || [];
+        if (!res.length) { markDirty(); return []; }
+        const hits = [];
+        cur.scene.traverse((o) => {
+          if (!o.isMesh || !o.name || !o.material) return;
+          const nm = o.name;
+          /* a named side wins: a right-arm joint must not light the left humerus */
+          if (side && /_[lr]$/i.test(nm) && nm.slice(-1).toLowerCase() !== side) return;
+          if (!res.some((r) => r.test(nm))) return;
+          const m2 = o.material.clone();
+          if (m2.color) m2.color.setHex(0x5eead4);
+          if (m2.emissive) m2.emissive.setHex(0x0d3b36);
+          o.userData.__mat0 = o.material; o.material = m2;
+          tinted.push(o); hits.push(nm);
+        });
+        markDirty();
+        return hits;
+      },
+      /* v156: the number the fit has to be judged by - the posed body's own extent on the plate, in CSS
+         pixels, projected through the live camera. */
+      probeScreen() {
+        if (!cur) return null;
+        const box = new THREE.Box3(); let any = false;
+        cur.scene.traverse((o) => { if (o.isMesh && effectivelyVisible(o)) { box.expandByObject(o); any = true; } });
+        if (!any) return null;
+        camera.updateMatrixWorld(true);
+        const cw = renderer.domElement.clientWidth || 1, ch = renderer.domElement.clientHeight || 1;
+        const v = new THREE.Vector3();
+        let minX = 1e9, maxX = -1e9, minY = 1e9, maxY = -1e9;
+        for (const x of [box.min.x, box.max.x]) for (const y of [box.min.y, box.max.y]) for (const z of [box.min.z, box.max.z]) {
+          v.set(x, y, z).project(camera);
+          const sx = (v.x * 0.5 + 0.5) * cw, sy = (0.5 - v.y * 0.5) * ch;
+          minX = Math.min(minX, sx); maxX = Math.max(maxX, sx); minY = Math.min(minY, sy); maxY = Math.max(maxY, sy);
+        }
+        const sz = box.getSize(new THREE.Vector3());
+        return { top: Math.round(minY), bottom: Math.round(maxY), left: Math.round(minX), right: Math.round(maxX),
+          cw: Math.round(cw), ch: Math.round(ch), boxH: +sz.y.toFixed(3), boxW: +sz.x.toFixed(3),
+          dist: +targetDist.toFixed(3), panY: +tFramePanY.toFixed(3), pad: window.__fitPad || null,
+          panUpPx: window.__fitPan || 0, plate: plateRect() };
+      },
+      /* diagnostic: which joint groups the skin segments actually carry */
+      segSample() {
+        const nds = (cur && cur.rig && cur.rig.nodes) || [];
+        const g = new Set(), sd = new Set();
+        for (const nd of nds) { if (!nd.bskin || !nd.bskin.segs) continue; for (const s2 of nd.bskin.segs) { g.add(String(s2.grp)); sd.add(String(s2.side)); } }
+        return { nodes: nds.length, grps: Array.from(g).slice(0, 40), sides: Array.from(sd) };
+      },
+      /* v156: the selected joint changes colour and nothing else changes: no isolation, no separation,
+         the skin stays over the muscles. Two paths, because the body is two kinds of object:
+         - muscles, bones, vessels and organs are separate meshes bound to one region, so their own
+           material is recoloured;
+         - the body skin is a single mesh whose skin segments span every region, so a material change
+           would tint the whole body (it did: 62 meshes, the whole body teal). It gets a per-vertex
+           colour attribute, written once, and only the vertices whose dominant segment sits in the
+           selected region change. The region test comes from the segment groups, never from proximity.
+         Returns how many objects were recoloured. */
+      tintParts(parts, side) {
+        if (!cur) return 0;
+        const nds = (cur.rig && cur.rig.nodes) || [];
+        const want = new Set(parts || []);
+        let changed = 0;
+        for (const nd of nds) {
+          if (!nd.obj || !nd.bskin) continue;
+          const sk = nd.bskin, geo = nd.obj.geometry;
+          if (!geo || !geo.attributes || !geo.attributes.position || !sk.segs) continue;
+          /* one pass over the skin ever: the region of every vertex is read from the skin binding's own
+             segment labels (the same geometric labelling the skin is bound with), and the vertices of
+             each region are cached as index lists. A selection then touches only the vertices of the
+             region it selects and the ones it un-selects - no geometry rebuild, no per-frame work. */
+          if (!nd.__pedVerts) {
+            const N = geo.attributes.position.count;
+            const map = new Map();
+            for (let i = 0; i < N; i++) {
+              let best = -1, bw = -1;
+              for (let j = 0; j < SKIN_K; j++) { const w = sk.wt[i * SKIN_K + j]; if (w > bw) { bw = w; best = sk.idx[i * SKIN_K + j]; } }
+              const sg = best >= 0 ? sk.segs[best] : null;
+              if (!sg) continue;
+              const key = String(sg.grp) + "|" + String(sg.side || "");
+              let list = map.get(key); if (!list) map.set(key, (list = []));
+              list.push(i);
+            }
+            for (const [k, v] of map) map.set(k, Int32Array.from(v));
+            nd.__pedVerts = map;
+          }
+          if (!geo.attributes.color) {
+            const arr = new Float32Array(geo.attributes.position.count * 3); arr.fill(1);
+            geo.setAttribute("color", new THREE.BufferAttribute(arr, 3));
+            const mats = Array.isArray(nd.obj.material) ? nd.obj.material : [nd.obj.material];
+            for (const m2 of mats) if (m2) { m2.vertexColors = true; m2.needsUpdate = true; }
+          }
+          const col = geo.attributes.color;
+          if (nd.__pedOn) { for (const i of nd.__pedOn) col.setXYZ(i, 1, 1, 1); nd.__pedOn = null; }
+          if (!want.size) { col.needsUpdate = true; continue; }
+          const on = [];
+          for (const [key, list] of nd.__pedVerts) {
+            const [grp, sd] = key.split("|");
+            if (!want.has(grp)) continue;
+            if (side && sd && sd !== side) continue;
+            on.push(list);
+          }
+          const flat = [];
+          for (const list of on) { for (let i = 0; i < list.length; i++) { col.setXYZ(list[i], 0.10, 0.85, 0.80); flat.push(list[i]); } }
+          nd.__pedOn = flat.length ? Int32Array.from(flat) : null;
+          changed += flat.length;
+          col.needsUpdate = true;
+        }
+        /* separate meshes - muscles, bones, vessels, organs - carry one region each, so their own
+           material is recoloured and put back when the selection moves. */
+        for (const o of tinted) { if (o.userData.__mat0) { o.material = o.userData.__mat0; delete o.userData.__mat0; } }
+        tinted = [];
+        if (want.size) for (const nd of nds) {
+          if (!nd.obj || nd.bskin || !nd.material) continue;
+          if (!want.has(String(nd.grp)) || (side && nd.side && nd.side !== side)) continue;
+          const m2 = nd.material.clone();
+          if (m2.color) m2.color.setHex(0x5eead4);
+          if (m2.emissive) m2.emissive.setHex(0x0d3b36);
+          nd.obj.userData.__mat0 = nd.material; nd.obj.material = m2;
+          tinted.push(nd.obj); changed++;
+        }
+        markDirty();
+        return changed;
+      },
+      /* v156: the number the fit has to be judged by - the posed body's own extent on the plate, in CSS
+         pixels, projected through the live camera. */
+      probeScreen() {
+        if (!cur) return null;
+        const box = new THREE.Box3(); let any = false;
+        cur.scene.traverse((o) => { if (o.isMesh && effectivelyVisible(o)) { box.expandByObject(o); any = true; } });
+        if (!any) return null;
+        camera.updateMatrixWorld(true);
+        const cw = renderer.domElement.clientWidth || 1, ch = renderer.domElement.clientHeight || 1;
+        const v = new THREE.Vector3();
+        let minX = 1e9, maxX = -1e9, minY = 1e9, maxY = -1e9;
+        for (const x of [box.min.x, box.max.x]) for (const y of [box.min.y, box.max.y]) for (const z of [box.min.z, box.max.z]) {
+          v.set(x, y, z).project(camera);
+          const sx = (v.x * 0.5 + 0.5) * cw, sy = (0.5 - v.y * 0.5) * ch;
+          minX = Math.min(minX, sx); maxX = Math.max(maxX, sx); minY = Math.min(minY, sy); maxY = Math.max(maxY, sy);
+        }
+        const sz = box.getSize(new THREE.Vector3());
+        return { top: Math.round(minY), bottom: Math.round(maxY), left: Math.round(minX), right: Math.round(maxX),
+          cw: Math.round(cw), ch: Math.round(ch), boxH: +sz.y.toFixed(3), boxW: +sz.x.toFixed(3),
+          dist: +targetDist.toFixed(3), panY: +tFramePanY.toFixed(3), pad: window.__fitPad || null,
+          panUpPx: window.__fitPan || 0, plate: plateRect() };
+      },
+      /* diagnostic: which joint groups the skin segments actually carry */
+      segSample() {
+        const nds = (cur && cur.rig && cur.rig.nodes) || [];
+        const g = new Set(), sd = new Set();
+        for (const nd of nds) { if (!nd.bskin || !nd.bskin.segs) continue; for (const s2 of nd.bskin.segs) { g.add(String(s2.grp)); sd.add(String(s2.side)); } }
+        return { nodes: nds.length, grps: Array.from(g).slice(0, 40), sides: Array.from(sd) };
+      },
+      /* v156: the selected joint changes colour and nothing else changes: no isolation, no separation,
+         the skin stays over the muscles. Two paths, because the body is two kinds of object:
+         - muscles, bones, vessels and organs are separate meshes bound to one region, so their own
+           material is recoloured;
+         - the body skin is a single mesh whose skin segments span every region, so a material change
+           would tint the whole body (it did: 62 meshes, the whole body teal). It gets a per-vertex
+           colour attribute, written once, and only the vertices whose dominant segment sits in the
+           selected region change. The region test comes from the segment groups, never from proximity.
+         Returns how many objects were recoloured. */
+      tintParts(parts, side) {
+        if (!cur) return 0;
+        const nds = (cur.rig && cur.rig.nodes) || [];
+        const want = new Set(parts || []);
+        let changed = 0;
+        const keep = new Set();
+        for (const nd of nds) {
+          if (!nd.obj) continue;
+          if (nd.bskin) {
+            const sk = nd.bskin, geo = nd.obj.geometry;
+            if (!geo || !geo.attributes || !geo.attributes.position || !sk.segs) continue;
+            const N = geo.attributes.position.count;
+            if (!geo.attributes.color) {
+              const arr = new Float32Array(N * 3); arr.fill(1);
+              geo.setAttribute("color", new THREE.BufferAttribute(arr, 3));
+              const mats = Array.isArray(nd.obj.material) ? nd.obj.material : [nd.obj.material];
+              for (const m2 of mats) if (m2) { m2.vertexColors = true; m2.needsUpdate = true; }
+            }
+            const col = geo.attributes.color;
+            for (let i = 0; i < N; i++) {
+              let best = -1, bw = -1;
+              for (let j = 0; j < SKIN_K; j++) { const w = sk.wt[i * SKIN_K + j]; if (w > bw) { bw = w; best = sk.idx[i * SKIN_K + j]; } }
+              const sg = best >= 0 ? sk.segs[best] : null;
+              const on = !!sg && want.has(String(sg.grp)) && (!side || !sg.side || sg.side === side);
+              if (on) { col.setXYZ(i, 0.10, 0.85, 0.80); changed++; } else col.setXYZ(i, 1, 1, 1);
+            }
+            col.needsUpdate = true;
+            keep.add(nd.obj);
+            continue;
+          }
+          if (want.has(String(nd.grp)) && (!side || !nd.side || nd.side === side)) { keep.add(nd.obj); }
+        }
+        /* separate meshes: recolour their own material, and put back whatever was there before */
+        for (const o of tinted) { if (!keep.has(o) && o.userData.__mat0) { o.material = o.userData.__mat0; delete o.userData.__mat0; } }
+        tinted = [];
+        for (const o of keep) {
+          if (!o.material || o.userData.__mat0) continue;
+          o.userData.__mat0 = o.material;
+          const m2 = o.material.clone();
+          if (m2.color) m2.color.setHex(0x5eead4);
+          if (m2.emissive) m2.emissive.setHex(0x0d3b36);
+          o.material = m2; tinted.push(o); changed++;
+        }
+        markDirty();
+        return changed;
+      },
+      /* v156: the number the fit has to be judged by - the posed body's own extent on the plate, in CSS
+         pixels, projected through the live camera. */
+      probeScreen() {
+        if (!cur) return null;
+        const box = new THREE.Box3(); let any = false;
+        cur.scene.traverse((o) => { if (o.isMesh && effectivelyVisible(o)) { box.expandByObject(o); any = true; } });
+        if (!any) return null;
+        camera.updateMatrixWorld(true);
+        const cw = renderer.domElement.clientWidth || 1, ch = renderer.domElement.clientHeight || 1;
+        const v = new THREE.Vector3();
+        let minX = 1e9, maxX = -1e9, minY = 1e9, maxY = -1e9;
+        for (const x of [box.min.x, box.max.x]) for (const y of [box.min.y, box.max.y]) for (const z of [box.min.z, box.max.z]) {
+          v.set(x, y, z).project(camera);
+          const sx = (v.x * 0.5 + 0.5) * cw, sy = (0.5 - v.y * 0.5) * ch;
+          minX = Math.min(minX, sx); maxX = Math.max(maxX, sx); minY = Math.min(minY, sy); maxY = Math.max(maxY, sy);
+        }
+        const sz = box.getSize(new THREE.Vector3());
+        return { top: Math.round(minY), bottom: Math.round(maxY), left: Math.round(minX), right: Math.round(maxX),
+          cw: Math.round(cw), ch: Math.round(ch), boxH: +sz.y.toFixed(3), boxW: +sz.x.toFixed(3),
+          dist: +targetDist.toFixed(3), panY: +tFramePanY.toFixed(3), pad: window.__fitPad || null,
+          panUpPx: window.__fitPan || 0, plate: plateRect() };
+      },
+      /* diagnostic: which joint groups the skin segments actually carry */
+      segSample() {
+        const nds = (cur && cur.rig && cur.rig.nodes) || [];
+        const g = new Set(), sd = new Set();
+        for (const nd of nds) { if (!nd.bskin || !nd.bskin.segs) continue; for (const s2 of nd.bskin.segs) { g.add(String(s2.grp)); sd.add(String(s2.side)); } }
+        return { nodes: nds.length, grps: Array.from(g).slice(0, 40), sides: Array.from(sd) };
+      },
+      /* v156: the selected joint changes colour and nothing else changes: no isolation, no separation,
+         the skin stays over the muscles. The skin's segments are bound per body region (arm_upper,
+         arm_lower, hand, leg_upper, leg_lower, foot, head, trunk, thorax, girdle), so the caller names
+         the regions the joint moves and the side. Returns how many meshes were recoloured. */
+      tintParts(parts, side) {
+        if (!cur) return 0;
+        const nds = (cur.rig && cur.rig.nodes) || [];
+        const want = new Set(parts || []);
+        const hit = new Set();
+        if (want.size) for (const nd of nds) {
+          if (!nd.bskin || !nd.obj || !nd.bskin.segs) continue;
+          if (nd.bskin.segs.some((s2) => want.has(String(s2.grp)) && (!side || !s2.side || s2.side === side))) hit.add(nd.obj);
+        }
+        for (const o of tinted) { if (!hit.has(o) && o.userData.__mat0) { o.material = o.userData.__mat0; delete o.userData.__mat0; } }
+        tinted = Array.from(hit);
+        for (const o of tinted) {
+          if (!o.material) continue;
+          if (!o.userData.__mat0) o.userData.__mat0 = o.material;
+          const m2 = o.userData.__mat1 || (o.userData.__mat1 = o.material.clone());
+          if (m2.color) m2.color.setHex(0x5eead4);
+          if (m2.emissive) m2.emissive.setHex(0x0d3b36);
+          o.material = m2;
+        }
+        markDirty();
+        return tinted.length;
+      },
       /* True when this device can compute the thickness estimate at all. */
       xrayReady() { return xrReady(); },
       /* v99x: 0 is the model, 1 is the thickness estimate. `instant` skips the ease, which is what
@@ -5600,6 +6075,31 @@ document.addEventListener("DOMContentLoaded", function () {
       const sc = document.getElementById("p-scan");
       if (st && sc && st.parentNode) st.parentNode.insertBefore(sc, st.nextSibling);
     })();
+    /* v155: one persistent button for the Controls sheet, and it remembers whether it was open. */
+    if (!document.getElementById("sheet-toggle")) {
+      const tb = document.createElement("button");
+      tb.id = "sheet-toggle"; tb.type = "button"; tb.setAttribute("aria-label", "Show or hide the controls");
+      tb.textContent = "⌃";
+      const KEY = "radieye.sheet.open";
+      const panel = () => document.querySelector("#viewer .vpanel");
+      const sync = () => {
+        const p2 = panel(); if (!p2) return;
+        const open = !p2.classList.contains("collapsed");
+        tb.textContent = open ? "⌄" : "⌃";
+        tb.setAttribute("aria-expanded", String(open));
+      };
+      tb.addEventListener("click", () => {
+        const p2 = panel(); if (!p2) return;
+        p2.classList.toggle("collapsed");
+        try { localStorage.setItem(KEY, p2.classList.contains("collapsed") ? "0" : "1"); } catch (e) {}
+        if (window.viewer && window.viewer.markDirty) window.viewer.markDirty();
+        sync();
+      });
+      document.body.appendChild(tb);
+      try { if (localStorage.getItem(KEY) === "0") { const p2 = panel(); if (p2) p2.classList.add("collapsed"); } } catch (e) {}
+      sync();
+      window.__syncSheetToggle = sync;
+    }
     if (!document.getElementById("update-bar")) {
       /* v136: a new build used to need a hard refresh. The bar appears when the service worker has a
          new version waiting and reloads into it; it is not a network-first index.html, which would
@@ -6357,10 +6857,220 @@ document.addEventListener("DOMContentLoaded", function () {
     if (q) q.addEventListener("input", applyPoseQuery);
     syncSliders();
   }
+
+  /* v156: the Poses tab is a pose editor, not a slider wall. The presets grid is the front door; the joint
+     editor is one level in, where a joint gets one large slider with its name in English and Arabic, and
+     the joints you have adjusted collect as chips above that slider. The 104 sliders still exist and still
+     drive the pose; they are hidden, and this editor writes through them so there is one code path. */
+  function initPoseEditor() {
+    const grid = $("ped-grid"), regionsEl = $("ped-regions"), jointsEl = $("ped-joints"), chipsEl = $("ped-chips");
+    const rng = $("ped-range"), enEl = $("ped-en"), arEl = $("ped-ar"), valEl = $("ped-val"), normEl = $("ped-norm");
+    const home = $("ped-home"), ed = $("ped-editor"), regionName = $("ped-region-name");
+    if (!grid || !rng || !ed || !home) return;
+    const AR_W = [
+      ["flexion", "انثناء"], ["extension", "بسط"], ["abduction", "تبعيد"], ["adduction", "تقريب"],
+      ["rotation", "دوران"], ["pronation", "كبّ"], ["supination", "بسط الكف"], ["deviation", "انحراف"],
+      ["elevation", "رفع"], ["depression", "خفض"], ["protraction", "بروز"], ["retraction", "سحب"],
+      ["Right", "الأيمن"], ["Left", "الأيسر"], ["shoulder", "الكتف"], ["elbow", "المرفق"],
+      ["wrist", "الرسغ"], ["hip", "الورك"], ["knee", "الركبة"], ["ankle", "الكاحل"],
+      ["neck", "الرقبة"], ["spine", "العمود الفقري"], ["jaw", "الفك"], ["Thorax", "الصدر"],
+      ["Head", "الرأس"], ["Thumb", "الإبهام"], ["Big toe", "إبهام القدم"], ["Index", "السبابة"],
+      ["Middle", "الوسطى"], ["Ring", "البنصر"], ["Little", "الخنصر"],
+      ["MCP", "المشطية السلامية"], ["PIP", "السلامية الوسطى"], ["DIP", "السلامية القاصية"],
+      ["IP", "السلامية"], ["CMC", "الرسغية المشطية"], ["MTP", "المشطية السلامية"],
+      ["palmar", "راحي"], ["Spread", "تفريق"], ["spread", "تفريق"], ["toward", "باتجاه"],
+      ["away from", "بعيداً عن"], ["middle", "الوسطى"], ["across", "عبر"], ["body", "الجسم"]
+    ];
+    const toAr = (label) => {
+      let out = " " + String(label) + " ";
+      for (const [en, ar] of AR_W) out = out.replace(new RegExp(en.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi"), " " + ar + " ");
+      return out.replace(/\s+/g, " ").trim();
+    };
+    let curRegion = 0, curKey = null;
+    const labelOf = (k) => {
+      for (const g of POSE_UI) for (const it of g.items) if (it[0] === k) return it[1];
+      return k;
+    };
+    const rangeOf = (k) => {
+      for (const g of POSE_UI) for (const it of g.items) if (it[0] === k) return it[2];
+      return null;
+    };
+    const shortLabel = (k) => {
+      const parts = String(labelOf(k)).split("·");
+      return (parts[parts.length - 1] || labelOf(k)).trim().replace(/\s*(flexion|extension)$/i, "");
+    };
+    const allKeys = () => POSE_UI.flatMap((g) => g.items.map((it) => it[0]));
+    function syncBig() {
+      if (!curKey) { enEl.textContent = "—"; arEl.textContent = ""; valEl.textContent = "0°"; normEl.textContent = ""; rng.value = "0"; rng.disabled = true; return; }
+      rng.disabled = false;
+      const v = POSE[curKey] || 0, rg = rangeOf(curKey);
+      enEl.textContent = labelOf(curKey);
+      arEl.textContent = toAr(labelOf(curKey));
+      rng.value = String(v);
+      valEl.textContent = v + "°";
+      normEl.textContent = rg ? "normal " + rg[0] + "° to " + rg[1] + "°" : "full range −180° to 180°";
+    }
+    function renderChips() {
+      chipsEl.innerHTML = "";
+      allKeys().filter((k) => (POSE[k] || 0) !== 0).forEach((k) => {
+        const b = document.createElement("button");
+        b.type = "button"; b.className = "ped-chip"; b.dataset.k = k;
+        b.setAttribute("aria-pressed", String(k === curKey));
+        b.innerHTML = '<span>' + esc(shortLabel(k)) + " · " + POSE[k] + '°</span><span class="ped-x" role="button" aria-label="Remove this joint from the pose">×</span>';
+        b.addEventListener("click", (e) => {
+          if (e.target && e.target.classList.contains("ped-x")) { setJoint(k, 0); if (curKey === k) syncBig(); return; }
+          selectJoint(k);
+        });
+        chipsEl.appendChild(b);
+      });
+    }
+    function setJoint(k, v) {
+      const el = sliderEls[k];
+      if (el && el.inp) { el.inp.value = String(v); el.inp.dispatchEvent(new Event("input", { bubbles: true })); }
+      else { POSE[k] = v; if (window.viewer && viewer.refresh) viewer.refresh(); }
+      scheduleFit();
+      renderChips();
+      if (k === curKey) syncBig();
+    }
+    /* which body regions a joint's label moves; the skin is bound by region, not by joint */
+    function partsOf(k) {
+      const t = String(labelOf(k)).toLowerCase();
+      if (/shoulder/.test(t)) return ["arm_upper", "girdle"];
+      if (/elbow/.test(t)) return ["arm_lower"];
+      if (/wrist|hand|finger|thumb|palm/.test(t)) return ["hand"];
+      if (/hip/.test(t)) return ["leg_upper"];
+      if (/knee/.test(t)) return ["leg_lower"];
+      if (/ankle|toe|foot/.test(t)) return ["foot"];
+      if (/neck|jaw|head/.test(t)) return ["head"];
+      if (/spine|trunk|thorax|bend|side|lean|tilt/.test(t)) return ["trunk", "thorax"];
+      return [];
+    }
+    const boneSetOf = (k) => {
+      const t = String(labelOf(k)).toLowerCase();
+      if (/shoulder/.test(t)) return "shoulder";
+      if (/elbow/.test(t)) return "elbow";
+      if (/wrist|hand|finger|thumb/.test(t)) return "wrist";
+      if (/hip/.test(t)) return "hip";
+      if (/knee/.test(t)) return "knee";
+      if (/ankle|toe|foot/.test(t)) return "ankle";
+      if (/neck|jaw|head/.test(t)) return "neck";
+      if (/spine|trunk|thorax/.test(t)) return "spine";
+      return null;
+    };
+    const sideOf = (k) => (k && (k[0] === "l" || k[0] === "r") ? k[0] : null);
+    const tint = (k) => {
+      if (!window.viewer || !viewer.tintBones) return 0;
+      const nm = k ? boneSetOf(k) : null;
+      const hits = nm ? viewer.tintBones(nm, sideOf(k)) : viewer.tintBones(null, null);
+      window.__tintNames = hits;
+      return (window.__tintN = hits.length);
+    };
+    function selectJoint(k) {
+      curKey = k;
+      syncBig();
+      renderChips();
+      jointsEl.querySelectorAll(".ped-j").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.k === k)));
+      /* v156: colour-only selection is not finished. The body skin is one mesh bound to every region,
+         so a material colour change tinted all 62 matched meshes and turned the whole body teal. It is
+         off until it is done per vertex, so a selected joint changes nothing yet rather than the wrong
+         thing. */
+      tint(k);
+    }
+    function renderRegions() {
+      regionsEl.innerHTML = "";
+      POSE_UI.forEach((g, gi) => {
+        const b = document.createElement("button");
+        b.type = "button"; b.className = "ped-r"; b.textContent = g.title;
+        b.setAttribute("aria-pressed", String(gi === curRegion));
+        b.addEventListener("click", () => { curRegion = gi; renderRegions(); renderJoints(); });
+        regionsEl.appendChild(b);
+      });
+    }
+    function renderJoints() {
+      jointsEl.innerHTML = "";
+      const g = POSE_UI[curRegion]; if (!g) return;
+      regionName.textContent = g.title;
+      g.items.forEach(([k, label]) => {
+        const b = document.createElement("button");
+        b.type = "button"; b.className = "ped-j"; b.dataset.k = k; b.textContent = label;
+        b.setAttribute("aria-pressed", String(k === curKey));
+        b.addEventListener("click", () => selectJoint(k));
+        jointsEl.appendChild(b);
+      });
+    }
+    Object.keys(PRESETS).forEach((name) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.textContent = name;
+      b.addEventListener("click", () => {
+        setPose(PRESETS[name]);
+        grid.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", "false"));
+        b.setAttribute("aria-pressed", "true");
+        renderChips(); syncBig();
+        tint(null);
+      });
+      grid.appendChild(b);
+    });
+    const openEditor = () => {
+      ed.classList.remove("hide"); home.classList.add("hide");
+      renderRegions(); renderJoints();
+      if (!curKey) { const g = POSE_UI[curRegion]; if (g && g.items[0]) { curKey = g.items[0][0]; } }
+      renderChips(); syncBig();
+      if (curKey) tint(curKey);
+    };
+    const closeEditor = () => {
+      ed.classList.add("hide"); home.classList.remove("hide");
+      tint(null);
+    };
+    const resetAll = () => {
+      setPose({});
+      grid.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", "false"));
+      tint(null);
+      renderChips(); syncBig();
+    };
+    if ($("ped-open")) $("ped-open").addEventListener("click", openEditor);
+    if ($("ped-back")) $("ped-back").addEventListener("click", closeEditor);
+    if ($("ped-reset0")) $("ped-reset0").addEventListener("click", resetAll);
+    if ($("ped-reset1")) $("ped-reset1").addEventListener("click", resetAll);
+    rng.addEventListener("input", () => {
+      if (!curKey) return;
+      setJoint(curKey, +rng.value);
+      tint(curKey);
+    });
+    syncBig();
+    window.__pedOpen = openEditor;
+  }
+  /* v156: how much of the plate the floating controls cover, in CSS pixels, measured from the bottom of
+     the viewport up to the top of the highest floating thing (the open sheet, or the dock). */
+  function coveredBottomPx() {
+    const vh = window.innerHeight || 844;
+    let top = vh;
+    const p = document.querySelector("#viewer .vpanel");
+    if (p && !p.classList.contains("collapsed")) { const r = p.getBoundingClientRect(); if (r.height > 40) top = Math.min(top, r.top); }
+    const d = document.getElementById("vdock");
+    if (d) { const r = d.getBoundingClientRect(); if (r.height > 20) top = Math.min(top, r.top); }
+    return Math.max(0, Math.round(vh - top));
+  }
+  /* v155: refit once the pose stops moving, not on every slider tick. */
+  let fitTimer = 0;
+  function scheduleFit() {
+    clearTimeout(fitTimer);
+    fitTimer = setTimeout(() => {
+      if (!window.viewer || !window.viewer.fitPosed) return;
+      /* v156: fit the body into the part of the plate that is not covered. The dock and the tab bar cover
+         the bottom 160 CSS px, and an open sheet covers 422; the pad is widened by the ratio of the
+         viewport to the visible height and the aim moves down by half the covered height, which lifts
+         the body into the visible area without moving the camera. */
+      const cov = coveredBottomPx();
+      const vh = window.innerHeight || 844;
+      const visible = Math.max(200, vh - cov);
+      window.viewer.fitPosed(1.15 * (vh / visible), Math.round(cov / 2));
+    }, 220);
+  }
   function setPose(obj) {
     Object.keys(POSE).forEach((k) => (POSE[k] = 0));
     Object.assign(POSE, obj || {});
     syncSliders();
+    scheduleFit();
     /* v154: a pose pressed while the rig is still building is queued, not dropped. The pose lives in POSE,
        so it is applied by applyPose() the moment the rig lands; this only tells the reader what is
        happening instead of leaving a chip that appears to do nothing. */
@@ -6903,6 +7613,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
   buildPoseUI();
+  initPoseEditor();
   buildPresets();
   renderSaved();
   setGenderChips();

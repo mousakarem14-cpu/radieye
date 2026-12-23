@@ -1,3 +1,22 @@
+## v156 (the Poses tab is a pose editor: presets first, one large joint slider)
+
+- The Poses tab opens on a grid of all 40 presets (2 columns, 42 CSS px tall each) instead of a strip of
+  chips above 104 sliders. The sliders still exist and still drive the pose; they are hidden, and the new
+  editor writes through them, so there is one code path.
+- The joint editor is one level in: pick a region (10), pick a joint, and one large slider (340 x 52 CSS px,
+  44 px thumb) drives it, with the joint's name in English and Arabic. Joints you have adjusted collect as
+  chips above the slider; each chip re-selects its joint and carries an x to remove it. Reset to anatomical
+  position is in both views.
+- The sheet scrolls (348 CSS px visible, 1071 CSS px of content) so all 40 presets are reachable.
+- The status line is one compact pill at the top left (188 CSS px wide at 390) and no longer runs under the
+  floating secondary row.
+- The camera fit now recomputes every mesh's bounding box before framing and returns true (it returned false
+  in the previous build). It also pans the body into the part of the plate the open sheet leaves visible
+  instead of moving the camera.
+- Known, not fixed: colour-only selection of the selected joint. The body skin is a single mesh bound to
+  every region, so the material tint hit all 62 matched meshes and turned the whole body teal. The call is
+  disabled until it is done per vertex.
+
 # RadiEye Changelog
 
 ## v154 (a pose pressed while the rig is building now lands, and is painted)
