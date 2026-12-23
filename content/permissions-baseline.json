@@ -2,8 +2,5 @@
   "schema": "radieye.permissions-baseline/1",
   "generated_at": "2026-12-23",
   "note": "Entries that were already blocking when the source gate was added. Do not add ids here; clear the entry instead.",
-  "ids": [
-    "tg-doc-1078",
-    "tg-doc-1379"
-  ]
+  "ids": []
 }
