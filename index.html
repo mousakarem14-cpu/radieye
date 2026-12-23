@@ -20,7 +20,7 @@
   document.documentElement.setAttribute("data-theme-choice", stored);
 })();
 </script>
-<title>RadiEye v187 — Anatomy &amp; Medical Imaging</title>
+<title>RadiEye v188 — Anatomy &amp; Medical Imaging</title>
 <meta name="description" content="Interactive anatomy and medical imaging reference: a 3D body, X-ray, CT, MRI and ultrasound views, and patient positioning. For teaching, not for diagnosis.">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
@@ -94,7 +94,6 @@
   <div class="bs-note">Anatomy &amp; medical imaging reference</div>
 </div>
 <link rel="stylesheet" href="./css/09-late.css">
-<link rel="stylesheet" href="./css/10-obsidian.css">
 <script>
   (function () {
     var kill = function () { var s = document.getElementById("boot-shell"); if (s && s.parentNode) s.parentNode.removeChild(s); };
@@ -1396,7 +1395,7 @@ document.addEventListener("DOMContentLoaded", function () {
   document.querySelectorAll("[data-open]").forEach((b) => b.addEventListener("click", () => go(b.dataset.open)));
 
   /* ---------- v80: sharing, contact, and the visible error state ---------- */
-  const APP_VERSION = "v187";
+  const APP_VERSION = "v188";
   /* v107: share links follow the page they are made on, so a preview build shares preview links
      and the live site shares live links. Falls back to the published URL if the origin is odd. */
   const SITE_URL = (function () {
