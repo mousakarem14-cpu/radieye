@@ -161,7 +161,19 @@ try {
     if (baked.report[k]) console.log("  " + k.padEnd(22) + " baked " + String(baked.report[k].armDom).padStart(6) + "  live " + String(live.report[k].armDom).padStart(6));
   }
 
-  if (WRITE) {
+  /* the guard: a bake that lost meshes or came back far too small must never reach disk */
+  const EXPECT_MESHES = 62, MIN_BYTES = 4 * 1024 * 1024;
+  const dropped = Object.keys(baked.report).filter((n) => !live.report[n]);
+  const bytes = live.dump ? Buffer.byteLength(JSON.stringify(live.dump)) : 0;
+  let refuse = null;
+  if (Object.keys(live.report).length < EXPECT_MESHES) refuse = "only " + Object.keys(live.report).length + " meshes were dumped, expected " + EXPECT_MESHES;
+  else if (dropped.length) refuse = "these meshes are missing from the live pass: " + dropped.join(", ");
+  else if (bytes < MIN_BYTES) refuse = "the payload is " + bytes + " bytes, under the " + MIN_BYTES + " floor";
+  if (refuse) {
+    console.log("\nREFUSING TO WRITE: " + refuse);
+    if (WRITE) console.log("  models/v86/weights-v148.json is untouched");
+  }
+  if (WRITE && !refuse) {
     if (over.length || zeroBad.length) { console.log("\nnot writing: the generator does not reproduce the shipped bake"); }
     else {
       const body = JSON.stringify(live.dump);
