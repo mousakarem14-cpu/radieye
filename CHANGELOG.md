@@ -1,3 +1,34 @@
+## v179 - 2026-12-23
+
+- Camera fit on an isolated structure: the case-to-model jump now lands on the organ instead of a
+  whole-body view with the organ as a speck on it. Two defects in the viewer's own fit path, both
+  in code that does not know about the selection:
+  - `fitPosed()` fits the whole body: it takes the scene's box without asking what is visible, and it
+    is scheduled from three places that ignore the selection - the load-complete refit, the sheet
+    toggle and every pose change. Landing after the jump, it pulled the camera back to body distance
+    (measured: 7.793 world units where the isolate fit had just solved 3.302) and left the lungs at
+    12% of the plate height. It now hands over to the isolated fit while something is isolated.
+  - `fitPosed()` also centres a posed body by moving the frustum with `camera.setViewOffset`, and
+    nothing ever cleared that offset. An isolate framed after it was measured and placed against a
+    shifted frustum and sat below the plate's centre. The isolate fit now clears a leftover offset
+    before it measures.
+  Measured after the fix at 390x844 (plate 388x816 CSS px): lungs 177x246 at the plate centre,
+  appendix 256x66, forearm 255x112 - each within 2% of the centre, each whole extent inside the
+  plate, the largest dimension at about 65% of the plate's short side, which is what the isolate
+  fit solves for. All 16 cases re-run from a cold start: 16/16 land on their organ with the same
+  framing, zero console errors. The organ-sheet isolate path is unchanged.
+## v178 - 2026-12-23
+
+- Case-to-model link: one control in the case view, "Show the <organ> in the 3D model", directly under the
+  finding it belongs to. It opens the 3D view on that organ, isolated, using the app's own selection (isolate
+  plus the name bar and status line) rather than a second highlight style. All 16 cases checked; each lands on
+  its own organ: lungs (x2) lung_l+lung_r+bronchi, brain (x3) brain+brainstem+cerebellum+pituitary, bowel
+  colon+small_intestine, pulmonary vessels pulmonary_vessels, stomach, appendix, gallbladder, hand bones
+  hand_l+hand_r, knee/leg patella_l/r+lower_leg_l/r, pancreas, kidneys kidney_l/r+ureter_l/r, scapula
+  scapula_l+scapula_r, forearm forearm_l+forearm_r. No case is left without a target.
+- Back path: the viewer's back button returns to the case the reader came from, reopened and scrolled to the
+  control, instead of the top of the cases list. A stale status line from an earlier jump can no longer
+  overwrite a newer one.
 ## v177 - 2026-12-23
 
 - Modality ladders: a new section under Learn > Read, "Modality ladders - one case, several modalities".

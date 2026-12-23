@@ -20,7 +20,7 @@
   document.documentElement.setAttribute("data-theme-choice", stored);
 })();
 </script>
-<title>RadiEye v177 — Anatomy &amp; Medical Imaging</title>
+<title>RadiEye v179 — Anatomy &amp; Medical Imaging</title>
 <meta name="description" content="Interactive anatomy and medical imaging reference: a 3D body, X-ray, CT, MRI and ultrasound views, and patient positioning. For teaching, not for diagnosis.">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
@@ -2304,7 +2304,7 @@ document.addEventListener("DOMContentLoaded", function () {
   document.querySelectorAll("[data-open]").forEach((b) => b.addEventListener("click", () => go(b.dataset.open)));
 
   /* ---------- v80: sharing, contact, and the visible error state ---------- */
-  const APP_VERSION = "v177";
+  const APP_VERSION = "v179";
   /* v107: share links follow the page they are made on, so a preview build shares preview links
      and the live site shares live links. Falls back to the published URL if the origin is odd. */
   const SITE_URL = (function () {
@@ -4754,6 +4754,11 @@ document.addEventListener("DOMContentLoaded", function () {
        A hard minimum distance keeps the near plane clear of the structure so nothing clips. */
     function centreIsolated() {
       if (!isolatedObjs || !isolatedObjs.size || !cur) return;
+      /* v179: fitPosed centres a posed body by moving the frustum with camera.setViewOffset and
+         leaving the camera where it is. Nothing ever cleared that offset, so an isolate framed after
+         a pose fit was measured and placed against a shifted frustum and landed below the plate's
+         centre. The isolate fit owns the whole canvas, so a leftover offset goes first. */
+      if (camera.view && camera.view.enabled) { camera.clearViewOffset(); camera.updateProjectionMatrix(); }
       const first = measureIsoBox();
       if (!first) return;
       const fit = isoFitTarget();
@@ -5163,6 +5168,12 @@ document.addEventListener("DOMContentLoaded", function () {
          until they are recomputed here. */
       fitPosed(margin, bandTop, bandBottom) {
         if (!cur) return false;
+        /* v179: this fits the whole body - it takes the scene's box without asking what is visible -
+           and it is scheduled from three places that do not know about the selection: the load-complete
+           refit, the sheet toggle and every pose change. Landing after an isolation, it pulled the
+           camera back to body distance and left the isolated organ as a speck on a black plate. While
+           something is isolated, the refit is the isolated fit. */
+        if (isolatedSet && isolatedObjs && isolatedObjs.size) { frameVisible(1.35); centreIsolated(); return true; }
         let n = 0;
         cur.scene.updateMatrixWorld(true);
         cur.scene.traverse((o) => { if (o.isMesh && o.geometry && o.geometry.attributes.position && effectivelyVisible(o)) { o.geometry.computeBoundingBox(); n++; } });
@@ -5674,6 +5685,9 @@ document.addEventListener("DOMContentLoaded", function () {
       invalidate() { sceneVer++; applyMode(); applyCats(); markDirty(); },
       hasStructure(key) { return structObjs(key).length > 0; },
       meshNamesOf(key) { return [...new Set(structObjs(key).map((o) => o.name).filter(Boolean))]; },
+      /* v178: what the model is currently isolating, so the case-to-model jump is checked as names
+         rather than as a picture. */
+      isolation() { return isolatedNames ? isolatedNames.slice() : null; },
       /* v99a: verification hooks. sceneDump reports world centres so a projection defined against a
          structure's axis can be checked as geometry, and probe reports how much material a camera ray
          crosses so the thickness integral is a number rather than a picture. */
@@ -8537,6 +8551,92 @@ document.addEventListener("DOMContentLoaded", function () {
     }
     el.scrollIntoView({ behavior: "smooth", block: "start" });
   }
+  /* v178: the case-to-model jump. One control in the case view takes the reader from a finding to
+     the organ it belongs to on the 3D model. It uses the app's own selection - isolate plus the
+     name bar - rather than a second visual language, and it remembers which case the reader came
+     from so the viewer's back button lands back on that case, open, instead of the top of the list. */
+  let pendingCaseReturn = null, caseJumpSeq = 0;
+  function caseOrganIn3D(organId, title) {
+    const o = ORGANS.find((x) => x.id === organId);
+    const meshes = (ORGAN_TO_MESHES[organId] || []).slice();
+    if (!o || !meshes.length) return;
+    pendingCaseReturn = title || null;
+    go("viewer");
+    let tries = 0, needAsked = false;
+    const apply = () => {
+      tries++;
+      if (!window.viewer || !viewer.hasStructure) { if (tries < 200) setTimeout(apply, 150); return; }
+      /* the organ layer loads its own meshes when it is switched on, so the layer goes on first and
+         the isolation waits for the meshes it names to exist. Isolating before that hides everything
+         and leaves an empty frame. */
+      const cats = [...new Set(meshes.map((m) => { const st = STRUCTURES[m]; return st ? (SYS_CAT[st.sys] || st.sys) : null; }).filter(Boolean))];
+      /* a deferred layer has no meshes until it is asked for, and the layer chips ask through
+         __needSystem. setVisible alone turns on an empty layer, which is why the first version of
+         this jump isolated names that did not exist yet. */
+      if (!needAsked) {
+        needAsked = true;
+        cats.forEach((cat) => {
+          const sys = { Organs: "organs", Vessels: "vessels", Nerves: "nerves" }[cat];
+          if (sys && window.__needSystem) { try { window.__needSystem(sys); } catch (_) {} }
+        });
+      }
+      cats.forEach((cat) => { if (!viewer.isVisible(cat)) viewer.setVisible(cat, true); });
+      const present = meshes.filter((m) => viewer.hasStructure(m));
+      if (!present.length) { if (tries < 200) setTimeout(apply, 200); return; }
+      const use = present;
+      buildLayerChips(currentCounts());
+      viewer.setMode("normal");
+      viewer.setOrient("stand");
+      viewer.setView(0);
+      viewer.setIsolate(use);
+      selectedOrganId = organId;
+      selectedMeshName = use[0];
+      const bar = $("sel-bar"), sName = $("sel-name"), sOpen = $("sel-open");
+      const sMeta = $("sel-meta"), sIso = $("sel-isolate"), sSys = $("sel-iso-sys");
+      const sysName = DATA.SYS[organId] || "";
+      if (bar && sName) {
+        sName.textContent = o.en + (sysName ? " \u00b7 " + sysName : "");
+        if (sOpen) sOpen.classList.remove("hide");
+        if (sMeta) sMeta.classList.add("hide");
+        if (sIso) sIso.textContent = "Show all";
+        if (sSys) { sSys.classList.toggle("hide", !sysName); sSys.textContent = sysName ? "Isolate " + sysName : "System"; }
+        bar.classList.remove("hide");
+      }
+      const msg = "Isolated: " + o.en + (o.ar ? " (\u2068" + o.ar + "\u2069)" : "") + ". Back returns to the case.";
+      setViewerStatus(msg);
+      /* the viewer writes its own ready hint when it finishes loading, so the line is set again after
+         that - but only if no later jump has already written its own, or a stale write would describe
+         an organ the reader has since left */
+      /* framing is computed against whatever is loaded, and the model can still be streaming, so the
+         isolation is applied once more when it has settled - the same rule the projection jump uses */
+      /* the organ meshes arrive after the body does, so the first framing is computed against a
+         partial scene. Reframe once more when the layer has settled - the same rule the projection
+         jump uses. */
+      const seq2 = caseJumpSeq;
+      [1200, 3000].forEach((ms) => setTimeout(() => { if (window.viewer && seq2 === caseJumpSeq) viewer.setIsolate(use); }, ms));
+      const seq = ++caseJumpSeq;
+      setTimeout(() => { const st = $("viewer-status"); if (st && seq === caseJumpSeq) st.textContent = msg; }, 1500);
+      [["sc-en", o.en], ["sc-ar", o.ar], ["sc-sys", "Layer: " + cats.join(", ")], ["sc-fn", o.sum_en || ""]].forEach(([id, v]) => { const el = $(id); if (el) el.textContent = v || ""; });
+    };
+    setTimeout(apply, 400);
+  }
+  document.addEventListener("click", (e) => {
+    const j = e.target.closest && e.target.closest("[data-case3d]");
+    if (j) { caseOrganIn3D(j.dataset.case3d, j.dataset.case3dTitle); return; }
+    const b = e.target.closest && e.target.closest("[data-back]");
+    if (!b || !pendingCaseReturn) return;
+    const t = pendingCaseReturn;
+    pendingCaseReturn = null;
+    setTimeout(() => {
+      if (stack[stack.length - 1] !== "section") return;
+      openCaseByTitle(t);
+      /* openCaseByTitle opens the card and scrolls smoothly; the control itself is what the reader
+         came back for, so it is put on screen directly rather than left below the fold. */
+      const el = [...document.querySelectorAll("[data-case-title]")].find((n) => n.dataset.caseTitle === t);
+      const btn = el && el.querySelector("[data-case3d]");
+      if (btn) btn.scrollIntoView({ block: "center" });
+    }, 80);
+  });
   function renderSection(name) {
     lastSection = SECTION_LABELS[name] || name;
     const list = $("s-list"), eyebrow = $("s-eyebrow"), title = $("s-title");
@@ -8747,6 +8847,7 @@ document.addEventListener("DOMContentLoaded", function () {
           `${cImg}<p class="small">Think about the image before revealing the answer.</p>
            <button class="btn ghost" type="button" data-reveal="cf-${idx}">Reveal the finding</button>
            <div class="reveal-box hide" id="cf-${idx}">${esc(c.finding)}</div>
+           ${c.organ && ORGAN_TO_MESHES[c.organ] ? `<div class="chips" style="margin:8px 0 0"><button class="chip" type="button" data-case3d="${esc(c.organ)}" data-case3d-title="${esc(c.title)}">Show the ${esc((BY_ID[c.organ] || {}).en || c.organ)} in the 3D model</button></div>` : ""}
            <div class="sub-reveal"><button class="btn ghost" type="button" data-reveal="cn-${idx}">Comparison with normal and a tip</button></div>
            <div class="reveal-box warnbox hide" id="cn-${idx}"><b>Compared with normal:</b> ${esc(c.normalCompare)}<br><span class="pearl">Tip: ${esc(c.pearl)}</span></div>
            <div class="chips" style="margin-top:8px"><button class="chip" type="button" data-case-done="${esc(c.title)}">${isDone ? "Reviewed ✓" : "Mark as reviewed"}</button>${c.organ && BY_ID[c.organ] ? `<button class="chip" type="button" data-open-organ="${esc(c.organ)}">Open organ: ${esc(BY_ID[c.organ].en)}</button>` : ""}</div>`) + `</div>`;
