@@ -60,6 +60,23 @@ _m_c = re.search(r'CACHE = "radieye-v(\d+)"', sw)
 check(bool(_m_t and _m_r and _m_c) and _m_t.group(1) == _m_r.group(1) == _m_c.group(1),
       f"version matches: title={_m_t and _m_t.group(1)}, README={_m_r and _m_r.group(1)}, sw.js={_m_c and _m_c.group(1)}")
 
+# 4b. Baked weights: a partial bake must never reach a deploy.
+_weights = "models/v86/weights-v148.json"
+if os.path.exists(_weights):
+    _wb = os.path.getsize(_weights)
+    _wj = None
+    try:
+        _wj = json.load(open(_weights, encoding="utf-8"))
+    except Exception as _e:
+        check(False, f"baked weights parse: {_e}")
+    if _wj is not None:
+        check(_wb >= 4_000_000, f"baked weights size: {_wb:,} bytes (>= 4,000,000)")
+        check(len(_wj) >= 62, f"baked weights meshes: {len(_wj)} (>= 62)")
+        _empty = [k for k, v in _wj.items() if not isinstance(v, dict) or not v.get("j") or not v.get("w")]
+        check(not _empty, f"baked weights every mesh has j and w (empty: {_empty[:5]})")
+else:
+    print(f"[INFO] {_weights} not present")
+
 # 5. Model sizes reminder
 for fn in ("models/anatomy-male.glb", "models/anatomy-female.glb"):
     if os.path.exists(fn):
