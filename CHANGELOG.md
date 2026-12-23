@@ -1,15 +1,48 @@
+## v177 - 2026-12-23
+
+- Modality ladders: a new section under Learn > Read, "Modality ladders - one case, several modalities".
+  Eight ladders, 19 images, each step named with its own modality and carrying what it shows, what it cannot
+  show, what students wrongly expect from it, and the author, licence (linked) and source on the card itself.
+  - Lumbar disc herniation, L5-S1 - X-ray, CT myelography, MRI. Step 2 is captioned CT myelography, not CT.
+  - Right spontaneous pneumothorax with apical blebs - X-ray, CT (CC BY 4.0).
+  - Right spontaneous pneumothorax with bilateral apical bullae - X-ray, CT.
+  - Pulmonary embolism with peripheral infarct (Hampton's hump) - X-ray, CT (lung window), CT pulmonary
+    angiography; the third step is a different patient and says "comparable case".
+  - Acute appendicitis - ultrasound, CT; both steps are a different patient and say "comparable case".
+  - Acute ischaemic stroke, left MCA - CT at presentation, CT follow-up, MRI (DWI and ADC); the third step is
+    a different patient and says "comparable case".
+  - Pneumoperitoneum from a perforated viscus - the app's existing Commons film as step 1 (not a second copy),
+    CT as step 2.
+  - Small bowel obstruction - X-ray, CT.
+  Caption rules applied: the modality is named on every step; ladders cropped out of a multi-panel source say
+  "cropped from a multi-panel source" and are never described as unedited; where the patient differs between
+  steps the card says "comparable case"; the licence on each step links to its licence_url.
+- Small bowel obstruction radiograph is served at 1000 px wide (149,793 bytes) instead of the 2,285 px original
+  (2,272,579 bytes).
+- Arabic menu label for the new entry, for the Arabic layer that follows.
+
 ## v176 - 2026-12-23
 
-- Held out of the public build: tg-doc-1078 and tg-doc-1379. Both carry licence "author permission (no written record on file)" in permissions.json and both were flagged permission unverified. The stroke file is also a clinical case needing patient-data review. The v175 change swept these in with the 55 channel items; they are not the same case as a lecture. Moved to content/pending.json with a hold reason; permissions.json marks them withheld. Restore only when the channel owner confirms in writing.
+- Held out of the public build: tg-doc-1078 (Practical Anatomy, 11 lectures) and tg-doc-1379 (CT stroke case file).
+  Both carry licence "author permission (no written record on file)" in permissions.json and both were flagged there as
+  permission unverified. The stroke file is also a clinical case that needs patient-data review before publication.
+  The v175 change that set all 55 channel items to "owner's own work" swept these two in with the rest; they are not the
+  same case as a lecture or a lesson. Moved to content/pending.json with a hold reason, and permissions.json marks them
+  withheld. Restore only when the channel owner confirms in writing.
 - Articles: 80 approved, 2 pending. validate-feed.mjs OK.
 - Version bump to v176, service worker cache to radieye-v176.
 
 ## v175 - 2026-12-23
 
 - Content: the 55 channel articles are the owner's own work, so they render. The article list goes from 27 to 82.
-- Content: organLessons carries a lesson link for all 50 organs, from the delivered sources CSV.
-- Known limit: the feed schema holds one lesson URL per organ and nothing else, so the Radiopaedia references for organs and for the 16 cases have nowhere to render. 13 of the 50 lesson links are the nearest complete lesson rather than an exact match.
-- Version bump to v175, service worker cache to radieye-v175.
+  scripts/validate-feed.mjs passes.
+- Content: organLessons carries a lesson link for all 50 organs, taken from the delivered sources CSV. All 50 ids
+  match the app's own ORGANS ids and all 50 URLs are https. A served fetch of content/feed.json returns 82 articles
+  and 50 organLessons.
+- Known limit: the feed schema holds one lesson URL per organ and nothing else, so the Radiopaedia reference for each
+  organ and each of the 16 cases has nowhere to render. 13 of the 50 lesson links are the nearest complete lesson
+  rather than an exact match, and their Arabic caveats need a place on the card before the links can be called exact.
+- Version bump to v175, service worker cache to radieye-v175, so browsers holding v174 pick this up.
 
 ## v174 - 2026-12-23
 

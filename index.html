@@ -20,7 +20,7 @@
   document.documentElement.setAttribute("data-theme-choice", stored);
 })();
 </script>
-<title>RadiEye v176 — Anatomy &amp; Medical Imaging</title>
+<title>RadiEye v177 — Anatomy &amp; Medical Imaging</title>
 <meta name="description" content="Interactive anatomy and medical imaging reference: a 3D body, X-ray, CT, MRI and ultrasound views, and patient positioning. For teaching, not for diagnosis.">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
@@ -1071,6 +1071,7 @@ html[data-theme="night"] .mpanel { background: var(--bg2); }
 <script src="./v107-modes.js" defer></script>
 <script src="./v108-joints.js" defer></script>
 <script src="./v169-panel.js" defer></script>
+<script src="./v175-ladders.js" defer></script>
 
 <style id="radieye-v147">
 /* v147: the dock lives inside the plate with four primary items, the rest are a muted secondary row
@@ -1865,6 +1866,7 @@ document.addEventListener("DOMContentLoaded", function () {
   function back() { if (stack.length > 1) { stack.pop(); render(); } }
   document.querySelectorAll("[data-back]").forEach((b) => b.addEventListener("click", back));
   const MENU_ITEMS = [
+    ["ladders", "Modality ladders", "One case seen through X-ray, CT and MRI, in order"],
     ["positioning", "Imaging positions", "How to position the patient for common projections"],
     ["physio", "Physiology", "Joint movement and normal ranges"],
     ["topics", "Topics", "Short explainers on imaging and safety"],
@@ -1878,6 +1880,7 @@ document.addEventListener("DOMContentLoaded", function () {
     ["privacy", "Privacy & data", "Local storage, safety, and deleting your data"]
   ];
   const AR_MENU = {
+    ladders: ["السلالم التشخيصية", "حالة واحدة عبر الأشعة السينية والمقطعية والرنين بالترتيب"],
     positioning: ["وضعيات التصوير", "كيفية تهيئة المريض للوضعيات الشائعة"],
     physio: ["الفسيولوجيا", "حركة المفاصل والمدى الطبيعي"],
     topics: ["موضوعات تعليمية", "شروحات مختصرة عن التصوير والسلامة"],
@@ -2234,7 +2237,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const x = document.createElement("button"); x.type = "button"; x.id = "menu-close"; x.textContent = "✕ Close";
     x.addEventListener("click", closeMenu); panel.appendChild(x);
     /* v141: Cases lives in Learn, and the list is grouped by what the reader came to do. */
-    const GROUPS = [["Cases and practice", ["guess", "cases", "quickquiz"]], ["Read", ["positioning", "physio", "topics", "articles"]], ["Tools", ["viewer", "dicom"]], ["Settings and about", ["appearance", "effects", "sources", "credits", "privacy"]]];
+    const GROUPS = [["Cases and practice", ["guess", "cases", "quickquiz"]], ["Read", ["ladders", "positioning", "physio", "topics", "articles"]], ["Tools", ["viewer", "dicom"]], ["Settings and about", ["appearance", "effects", "sources", "credits", "privacy"]]];
     const AR_GROUP = ["الحالات والتدريب", "اقرأ", "الأدوات", "الإعدادات"];
     const order = GROUPS.flatMap((g) => g[1]);
     const rank = (k) => (order.indexOf(k) + 1) || 99;
@@ -2301,7 +2304,7 @@ document.addEventListener("DOMContentLoaded", function () {
   document.querySelectorAll("[data-open]").forEach((b) => b.addEventListener("click", () => go(b.dataset.open)));
 
   /* ---------- v80: sharing, contact, and the visible error state ---------- */
-  const APP_VERSION = "v176";
+  const APP_VERSION = "v177";
   /* v107: share links follow the page they are made on, so a preview build shares preview links
      and the live site shares live links. Falls back to the published URL if the origin is odd. */
   const SITE_URL = (function () {
@@ -2315,7 +2318,7 @@ document.addEventListener("DOMContentLoaded", function () {
   const BASE_TITLE = document.title;
   const ORGAN_HASH = /^#\/organ\/([A-Za-z0-9_-]+)$/;
   const DEEP_ORGAN_ID = (ORGAN_HASH.exec(location.hash || "") || [])[1] || null;
-  const SECTION_LABELS = { positioning: "Imaging positions", physio: "Physiology", topics: "Topics", cases: "Cases", articles: "Articles", progress: "My progress", viewer: "3D anatomy" };
+  const SECTION_LABELS = { ladders: "Modality ladders", positioning: "Imaging positions", physio: "Physiology", topics: "Topics", cases: "Cases", articles: "Articles", progress: "My progress", viewer: "3D anatomy" };
   let lastSection = "the app";
   let errPanel = null;
 
@@ -8542,6 +8545,17 @@ document.addEventListener("DOMContentLoaded", function () {
     list.classList.remove("art-rtl");
     eyebrow.dir = "ltr"; title.dir = "ltr";
     if (name === "viewer") { go("viewer"); return; }
+    if (name === "ladders") {
+      lastSection = "Modality ladders";
+      eyebrow.textContent = "Modality ladders";
+      title.textContent = "One case, several modalities";
+      list.innerHTML = '<p class="small">Loading the ladders…</p>';
+      go("section");
+      list.scrollTop = 0;
+      if (window.RadEyeLadders) window.RadEyeLadders.render(list);
+      else list.innerHTML = '<p class="small">The ladders module did not load.</p>';
+      return;
+    }
     if (name === "positioning") {
       eyebrow.textContent = "Imaging positions"; title.textContent = "Projections and error cases";
       Object.entries(DATA.EX).forEach(([k, p]) => {
