@@ -1,5 +1,9 @@
 // RadiEye service worker. Bump CACHE whenever index.html, vendor files or models change.
-const CACHE = "radieye-v166";
+const CACHE = "radieye-v174";
+/* v172: the models get their own cache. A model file only changes when its name changes, so a version bump
+   has no reason to throw 22 MB of GLBs away: CACHE is cleared on activate, MODEL_CACHE is not. The precache
+   list below is unchanged - it is split at install time, not rewritten. */
+const MODEL_CACHE = "radieye-models-v1";
 const IMG_CACHE = "radieye-img-v1";   // pictures from Wikimedia Commons that the user has already opened
 const IMG_MAX = 60;
 const CORE = [
@@ -8,6 +12,7 @@ const CORE = [
   "./perf.js",
   "./v107-modes.js",
   "./v108-joints.js",
+  "./v169-panel.js",
   "./dicom-viewer.html",
   "./articles.js",
   "./content/feed.json",
@@ -29,10 +34,15 @@ const CORE = [
   "./models/v86/female-skin-plain.glb"
 ];
 
+const MODELS = CORE.filter((u) => u.indexOf("./models/") === 0);
+const SHELL = CORE.filter((u) => u.indexOf("./models/") !== 0);
+
 self.addEventListener("install", (e) => {
   e.waitUntil(
     caches.open(CACHE)
-      .then((c) => c.addAll(CORE))
+      .then((c) => c.addAll(SHELL))
+      .then(() => caches.open(MODEL_CACHE))
+      .then((c) => c.addAll(MODELS))
       .then(() => self.skipWaiting())
   );
 });
@@ -40,14 +50,14 @@ self.addEventListener("install", (e) => {
 self.addEventListener("activate", (e) => {
   e.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE && k !== IMG_CACHE).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE && k !== IMG_CACHE && k !== MODEL_CACHE).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
 
 // Files that change with every release. Everything else this app ships (models, vendor
 // libraries, icons) is versionless, so it stays cache first.
-const APP_FILES = ["", "index.html", "dicom-viewer.html", "articles.js", "perf.js", "v107-modes.js", "v108-joints.js", "content/feed.json", "manifest.webmanifest", "sw.js"];
+const APP_FILES = ["", "index.html", "dicom-viewer.html", "articles.js", "perf.js", "v107-modes.js", "v108-joints.js", "v169-panel.js", "content/feed.json", "manifest.webmanifest", "sw.js"];
 
 function appPath(url) {
   const scope = new URL(self.registration.scope);
@@ -118,6 +128,18 @@ self.addEventListener("fetch", (e) => {
     e.respondWith(networkFirst(req));
     return;
   }
+  // v172: a model file is keyed by its name, which changes when the file changes, so it lives in its own
+  // cache and survives a version bump. Cache first, filled on first use and at install for the three the
+  // first visit needs.
+  const rel = appPath(url);
+  if (rel !== null && rel.indexOf("models/") === 0) {
+    e.respondWith(caches.open(MODEL_CACHE).then((c) => c.match(req).then((hit) => hit || fetch(req).then((res) => {
+      if (res && res.ok) c.put(req, res.clone());
+      return res;
+    }))));
+    return;
+  }
+
   // Models and vendor files: cache first, fill the cache on the first visit.
   e.respondWith(caches.match(req).then((hit) => hit || fetch(req).then((res) => remember(req, res))));
 });

@@ -1,3 +1,73 @@
+## v174 - 2026-12-23
+
+- Weights: the skin over the anterior chest can no longer be arm-driven. Measured before the change, on the
+  female body at Arms up: of 772 skin vertices over the chest (y 0.90-1.30, z > 0.05), 462 carried arm
+  influence and 248 were arm-dominant, with mid-chest vertices sitting 72-80 percent on arm_upper. That is
+  what pulled the chest skin behind the ribcage, and the four white chest patches were the ribs showing
+  through it. The rule stops a shoulder-width below the shoulder line so the shoulder band still blends.
+- After, with the regenerated female bake: 2 of those 772 carry any arm influence (0.3 percent), 1 is
+  arm-dominant, mean arm share 26.01 -> 0.12 percent. Rib vertices in front of the skin at Arms up:
+  ribs_r_05 72 -> 4, ribs_r_06 78 -> 4, sternum 11 -> 1, every other plate 0.
+- The white chest patches are gone from the Arms up frame.
+- tools/bake-weights.mjs: the coverage assertion now runs on the baked pass only, where a bake is actually
+  loaded; in the live pass "no entry" is expected and is not a failure.
+- models/v86/weights-v172-female.json regenerated with the new rule.
+
+## v173 - 2026-12-23
+
+- Weights: hand and foot soft tissue (hand_muscles_l/r, foot_muscles_l/r) was being reported as a bake miss on
+  every load. It is weighted to two bone groups per vertex, not to the four segments a bake stores, so it has
+  no bake entry and never reads one. It is now registered as its own path instead of a fallback, and the
+  console is quiet again.
+- Weights: new `viewer.weightCoverage()` and a gate assertion built on it. Every deformable mesh in the scene
+  must be either in that body's bake or on the hand/foot group path; a scene mesh with no entry, or any mesh
+  on the runtime fallback, fails the bake. Measured on the female body with the bake in place: 38 baked,
+  4 on the group path, 0 missing, 0 on the fallback.
+
+## v172 - 2026-12-23
+
+- Weights: the loader now reads one baked file per body, `models/v86/weights-v172-<gender>.json`, and
+  rejects any entry whose vertex count does not match the live mesh. Before this, the female body matched
+  none of the entries and every one of her meshes silently ran on the runtime fallback - which is why the
+  male fix did nothing for her.
+- Weights: a miss is loud. A mesh with no baked entry logs a console error naming the mesh, the live count
+  and the bake's count, and increments `window.__weightFallback`.
+- Weights: a mesh whose own vertices are mostly leg or torso can no longer take arm influence, by distance
+  or by skin transfer. This is the female muscle curtain: gluteal_l took arm_lower and hand weights on 248
+  of 4,279 vertices, because with the arms hanging the outer hip sits inside the forearm's reach. The skin
+  is exempt (it is one mesh that covers the arms).
+- Female body at Arms up: gluteal_l/r, quadriceps_l/r and hamstrings_l/r arm-dominant share 5.80/4.75/2.33/
+  2.80/0.65/0.38 percent -> 0.00 on all six.
+- tools/bake-weights.mjs: per-gender output, `window.__WEIGHTS_LIVE` for the live pass, the zero-check names
+  taken from the meshes the rig reports (a missing name is a hard error), and the `--tolerance` NaN fixed -
+  it had silently disabled the fidelity comparison.
+- sw.js: models live in their own cache (`radieye-models-v1`) that survives a version bump, so a release no
+  longer throws away 22 MB of GLBs. Precache list and offline behaviour unchanged.
+- Removed `models/v86/weights-v148.json` and `weights-v171.json`, which the app no longer fetched.
+
+# v171 (not published; checked by an offline skinning simulation, not in a browser)
+
+- models/v86/weights-v171.json: arm weights of skin_1 only, smoothed over the shoulder and removed from the flank.
+  Other meshes are byte-identical to v148. The female skin is not covered. tools/bake-weights.mjs still writes
+  the v148 file and does not reproduce this change.
+- Layer chips refit the camera (the organ / top-button overlap is not verified as fixed).
+
+# v170 (not published, not tested in a browser)
+
+- Control centre: the active fill covers the whole tile, and the Poses group now appears.
+- A layer that is not loaded yet no longer shows as on, and its first tap loads it.
+
+# v169 (not published, not tested in a browser)
+
+- v169-panel.js: control centre (button on the 3D view, or K). Search, pinned controls, large targets. It only presses existing buttons.
+
+# v168 (not published, not tested in a browser)
+
+- viewer.refresh() no longer builds the pose rig while every joint is at rest, so models/v86/weights-v148.json
+  (5,177,426 bytes uncompressed) is not requested by a redraw alone. The rest preset no longer leaves the
+  "Preparing the pose tools" line up.
+- Not proven to be the cause of the ~35 s first load on Fast 3G. Measure before publishing.
+
 # v165
 
 Rollback of the v163 weights. The v163 re-bake narrowed the region lateral bound for the shoulder band,

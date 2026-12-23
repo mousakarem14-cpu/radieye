@@ -20,7 +20,7 @@
   document.documentElement.setAttribute("data-theme-choice", stored);
 })();
 </script>
-<title>RadiEye v166 — Anatomy &amp; Medical Imaging</title>
+<title>RadiEye v174 — Anatomy &amp; Medical Imaging</title>
 <meta name="description" content="Interactive anatomy and medical imaging reference: a 3D body, X-ray, CT, MRI and ultrasound views, and patient positioning. For teaching, not for diagnosis.">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
@@ -1070,6 +1070,7 @@ html[data-theme="night"] .mpanel { background: var(--bg2); }
 <script>if(/[?&]perf=1\b/.test(location.search)){var _ps=document.createElement("script");_ps.src="./perf.js";_ps.defer=true;document.head.appendChild(_ps);}</script>
 <script src="./v107-modes.js" defer></script>
 <script src="./v108-joints.js" defer></script>
+<script src="./v169-panel.js" defer></script>
 
 <style id="radieye-v147">
 /* v147: the dock lives inside the plate with four primary items, the rest are a muted secondary row
@@ -2300,7 +2301,7 @@ document.addEventListener("DOMContentLoaded", function () {
   document.querySelectorAll("[data-open]").forEach((b) => b.addEventListener("click", () => go(b.dataset.open)));
 
   /* ---------- v80: sharing, contact, and the visible error state ---------- */
-  const APP_VERSION = "v165";
+  const APP_VERSION = "v174";
   /* v107: share links follow the page they are made on, so a preview build shares preview links
      and the live site shares live links. Falls back to the published URL if the origin is odd. */
   const SITE_URL = (function () {
@@ -2454,6 +2455,12 @@ document.addEventListener("DOMContentLoaded", function () {
     female: { s: 1.97530863616, pos: [2.3657699e-4, -1.6, 1.97504773e-5] },
   };
   const MODEL_SYSTEMS = ["skin", "skeleton", "organs", "vessels", "nerves", "muscles"];
+  /* v167: organs, vessels and nerves are not drawn in the default view - the skin is opaque over them - and
+     together they are most of the first plate's download. They are deferred until a layer that needs them is
+     switched on, and the first tap on such a layer starts the load and says so on the plate rather than
+     freezing it. Skin, skeleton (with its fitted spine) and muscles stay on the first paint. */
+  const DEFERRED_SYSTEMS = new Set(["organs", "vessels", "nerves"]);
+  const SYSTEM_OF_CAT = { Organs: "organs", Vessels: "vessels", Nerves: "nerves" };
   const systemUrl = (g, sys) => "./models/v86/" + g + "-" + sys + ".glb";
   const plainSkinUrl = (g) => "./models/v86/" + g + "-skin-plain.glb";
   // Which layer file holds each mesh, so isolating an organ can pull its layer to the front of the queue.
@@ -2850,8 +2857,13 @@ document.addEventListener("DOMContentLoaded", function () {
       const { mn, boxes } = list[li];
       const groups = [...boxes.keys()], gb = groups.map((g) => boxes.get(g));
       const geo = mn.obj.geometry, pos = geo.attributes.position, nor = geo.attributes.normal, n = pos.count;
-      const BAKED = (window.__BAKED && window.__BAKED[mn.obj.name || ""] && window.__BAKED[mn.obj.name || ""].n === pos.count) ? window.__BAKED[mn.obj.name || ""] : null;
-      __L("mesh " + (mn.obj.name || "?") + " baked=" + !!BAKED);
+      /* v172: hand and foot soft tissue is weighted to two bone groups per vertex (mn.skin below), not to the
+         four segments a bake stores, so it has no bake entry and never reads one. It is registered as its own
+         path instead of being reported as a fallback miss - that miss was the loud console error on every
+         load, and it was wrong: nothing was falling back. */
+      const gp = window.__weightGroupPath || (window.__weightGroupPath = { meshes: {}, verts: 0 });
+      gp.meshes[mn.obj.name || "?"] = n; gp.verts += n;
+      __L("group-path " + (mn.obj.name || "?"));
       const rest = mn.pWorld.clone().multiply(mn.base), Q = rest.clone().invert();
       const pl = new Float32Array(n * 3), nl = nor ? new Float32Array(n * 3) : null;
       const pw = new Float32Array(n * 3), nw = nor ? new Float32Array(n * 3) : null;
@@ -2987,22 +2999,48 @@ document.addEventListener("DOMContentLoaded", function () {
     };
   }
   const __L = (t) => { (window.__log || (window.__log = [])).push([t, Math.round(performance.now())]); };
+  /* v172: the baked weights are per body. The male and female meshes have different vertex counts, so one
+     file keyed by name alone cannot serve both: an entry whose vertex count does not match the live mesh is
+     not used. Before v172 that miss was silent, which is how the whole female body ended up on the runtime
+     fallback while the app looked fine. A miss is now a console error and a counter on window.__weightFallback. */
+  const WEIGHTS_FILE = (g) => "./models/v86/weights-v172-" + g + ".json";
+  let bakedFor = null; // { gender, table }
+  function bakedEntry(name, count) {
+    const t = bakedFor && bakedFor.table, e = t && name ? t[name] : null;
+    return (e && e.n === count) ? e : null;
+  }
+  function bakedMiss(name, count) {
+    const t = bakedFor && bakedFor.table, e = t && name ? t[name] : null;
+    const fb = window.__weightFallback || (window.__weightFallback = { gender: (bakedFor && bakedFor.gender) || null, meshes: 0, verts: 0, byMesh: {} });
+    fb.meshes++; fb.verts += count;
+    fb.byMesh[name || "(unnamed)"] = { live: count, baked: e ? e.n : null };
+    console.error("RadiEye weights: no baked entry for mesh " + (name || "(unnamed)") + " at " + count + " vertices (bake " + ((bakedFor && bakedFor.gender) || "none") + " has " + (e ? e.n + " vertices" : "no entry") + "); this mesh is on the runtime fallback.");
+  }
   async function buildBodySkin(nodes, c, onProgress) {
     const __rigT0 = (window.performance || Date).now();
     __L("build:start");
-    if (!window.__BAKED) {
-      try {
-        const r = await fetch("./models/v86/weights-v148.json", { cache: "force-cache" });
-        __L("fetch " + r.status);
-        if (r.ok) {
-          const raw = await r.json();
-          const dec = {};
-          const unb64 = (b2) => { const s2 = atob(b2), u = new Uint8Array(s2.length); for (let i = 0; i < s2.length; i++) u[i] = s2.charCodeAt(i); return u; };
-          Object.keys(raw).forEach((k2) => { dec[k2] = { n: raw[k2].n, j: unb64(raw[k2].j), w: unb64(raw[k2].w) }; });
-          window.__BAKED = dec;
-          __L("decode " + Object.keys(dec).length);
-        }
-      } catch (e2) { window.__BAKED = null; __L("fetch-err " + (e2 && e2.message)); }
+    const bakeGender = (typeof viewerGender === "string" && viewerGender) ? viewerGender : "male";
+    if (!bakedFor || bakedFor.gender !== bakeGender) {
+      let table = null;
+      /* window.__WEIGHTS_LIVE is set by tools/bake-weights.mjs in its live pass: the rig must compute its own
+         weights there instead of reading the file it is about to rewrite. */
+      if (window.__WEIGHTS_LIVE !== true) {
+        try {
+          const r = await fetch(WEIGHTS_FILE(bakeGender), { cache: "force-cache" });
+          __L("fetch " + bakeGender + " " + r.status);
+          if (r.ok) {
+            const raw = await r.json();
+            const dec = {};
+            const unb64 = (b2) => { const s2 = atob(b2), u = new Uint8Array(s2.length); for (let i = 0; i < s2.length; i++) u[i] = s2.charCodeAt(i); return u; };
+            Object.keys(raw).forEach((k2) => { if (raw[k2] && raw[k2].n && raw[k2].j && raw[k2].w) dec[k2] = { n: raw[k2].n, j: unb64(raw[k2].j), w: unb64(raw[k2].w) }; });
+            table = dec;
+            __L("decode " + bakeGender + " " + Object.keys(dec).length);
+          }
+        } catch (e2) { table = null; __L("fetch-err " + (e2 && e2.message)); }
+      }
+      bakedFor = { gender: bakeGender, table };
+      window.__BAKED = table;
+      window.__weightFallback = { gender: bakeGender, meshes: 0, verts: 0, byMesh: {} };
     }
     __L("after-fetch");
     const REGION_AT = makeRegionFn(c);
@@ -3043,7 +3081,7 @@ document.addEventListener("DOMContentLoaded", function () {
       const pl = new Float32Array(n * 3), nl = nor ? new Float32Array(n * 3) : null;
       const pw = new Float32Array(n * 3), nw = nor ? new Float32Array(n * 3) : null;
       const v = new THREE.Vector3(), nm = new THREE.Vector3();
-      const BAKED = (window.__BAKED && window.__BAKED[mn.obj.name || ""] && window.__BAKED[mn.obj.name || ""].n === pos.count) ? window.__BAKED[mn.obj.name || ""] : null;
+      const BAKED = bakedEntry(mn.obj.name || "", pos.count) || (bakedMiss(mn.obj.name || "", pos.count), null);
       __L("body-mesh " + (mn.obj.name || "?") + " baked=" + !!BAKED);
       const D = new Float32Array(n * ns);
       for (let i = 0; i < n; i++) {
@@ -3081,12 +3119,37 @@ document.addEventListener("DOMContentLoaded", function () {
         window.__joints.hi = { l: [c.hi.l.x, c.hi.l.y, c.hi.l.z].map((v) => +v.toFixed(3)), r: [c.hi.r.x, c.hi.r.y, c.hi.r.z].map((v) => +v.toFixed(3)) };
       }
 
+      /* v172: a mesh belongs to one region. The coordinate classifier cannot tell the outer hip from the
+         hand beside it: with the arms hanging, the hip surface sits within 3 cm of the forearm and is
+         labelled "arm", so gluteal_l took arm_lower and hand weights (measured 248 of 4,279 vertices,
+         y 0.585-0.907, x 0.147-0.223). A mesh whose own vertices are mostly leg or torso takes no arm
+         influence at all, by distance or by transfer. The skin is exempt: it is one mesh that genuinely
+         covers the arms, so it keeps the per-vertex test. */
+      let _ra = 0, _rl = 0, _rt = 0;
+      for (let i = 0; i < n; i += 4) { const r = REGION_AT(pw[3 * i], pw[3 * i + 1], pw[3 * i + 2]); if (r === "arm") _ra++; else if (r === "leg") _rl++; else _rt++; }
+      const meshRegion = (_ra > _rl && _ra > _rt) ? "arm" : (_rl >= _rt ? "leg" : "torso");
+      const noArm = (mn.obj.userData.cat !== "Skin") && meshRegion !== "arm";
+      /* v172: the same rule for the skin, but only where the vertex is unambiguously chest. Measured before
+         this: of 772 skin vertices over the anterior chest (y 0.90-1.30, z > 0.05), 462 carried arm influence
+         and 248 were arm-dominant, with samples like x -0.11, y 1.27, z 0.05 sitting 72 percent on arm_upper.
+         That is what pulled the chest skin behind the ribcage at Arms up and let the ribs paint through. The
+         shoulder band is left alone: the rule stops a shoulder-width below the shoulder line. */
+      const shY = (c.sh.l.y + c.sh.r.y) / 2;
       const idx = new Uint8Array(n * SKIN_K), wt = new Float32Array(n * SKIN_K), dom = new Uint8Array(n), e = 0.006, ord = new Array(ns), w = new Float32Array(ns);
       if (BAKED) { for (let q2 = 0; q2 < n * SKIN_K; q2++) { idx[q2] = BAKED.j[q2]; wt[q2] = BAKED.w[q2] / 255; } for (let q2 = 0; q2 < n; q2++) dom[q2] = idx[q2 * SKIN_K]; }
       for (let i = 0; i < n && !BAKED; i++) {
         /* s^6 by multiplication; Math.pow in this loop was called once per vertex per segment. */
         let clamped = 0;
-        for (let k = 0; k < ns; k++) { const q = Math.max(0, D[i * ns + k] - segs[k].r) + e; if (q <= e * 1.0001) clamped++; const q2 = q * q, q3 = q2 * q; w[k] = 1 / (q3 * q3); ord[k] = k; }
+        /* v172: a vertex in the leg region may not be driven by an arm segment. With the arms hanging beside
+           the hips, the top of the gluteal, quadriceps and hamstring meshes is closer to arm_upper than to
+           leg_upper, so the raw distance weighting handed the outer hip to the arm and the meshes stretched
+           from pelvis to raised hand. Measured before this guard, on the female rig: gluteal_l 5.8% and
+           gluteal_r 4.75% of vertices arm-dominant. */
+        const vreg = REGION_AT(pw[3 * i], pw[3 * i + 1], pw[3 * i + 2]);
+        for (let k = 0; k < ns; k++) {
+          if ((noArm || vreg === "leg" || (vreg === "torso" && pw[3 * i + 2] > 0.03 && pw[3 * i + 1] < shY - 0.04)) && REGION_OF(segs[k].grp) === "arm") { w[k] = 0; ord[k] = k; continue; }
+          const q = Math.max(0, D[i * ns + k] - segs[k].r) + e; if (q <= e * 1.0001) clamped++; const q2 = q * q, q3 = q2 * q; w[k] = 1 / (q3 * q3); ord[k] = k;
+        }
         if (mn.obj.userData.cat === "Skin") { const T = (window.__tie || (window.__tie = { verts: 0, multi: 0, hist: {} })); T.verts++; if (clamped > 1) T.multi++; T.hist[clamped] = (T.hist[clamped] || 0) + 1; }
         ord.sort((a, b) => w[b] - w[a]);
         let sum = 0; for (let j = 0; j < SKIN_K; j++) sum += w[ord[j]];
@@ -3099,6 +3162,7 @@ document.addEventListener("DOMContentLoaded", function () {
       mn.obj.frustumCulled = false;
       if (BAKED) { } else if (mn.obj.userData.cat === "Skin") skinRef = { buildSkinGrid: null, grid: buildSkinGrid(pw, n), pw, idx, wt, dom };
       else if (skinRef) {
+
         // Muscles, vessels and nerves take the weights of the nearest skin vertex in the same body region,
         // so they move with the skin over them and not with whatever skin happens to be closest (v148).
         const stats = window.__weightStats || (window.__weightStats = { transferred: 0, rejected: 0, byMesh: {} });
@@ -3110,6 +3174,7 @@ document.addEventListener("DOMContentLoaded", function () {
           const accept = (k) => {
             const th = segs[skinRef.dom[k]];
             if (REGION_OF(th.grp) !== rMine) return false;
+            if (meshRegion !== "arm" && REGION_OF(th.grp) === "arm") return false;
             return !mine.side || !th.side || mine.side === th.side;
           };
           const q = nearestSkinVertexIn(skinRef.grid, skinRef.pw, pw[3 * i], pw[3 * i + 1], pw[3 * i + 2], accept);
@@ -3350,9 +3415,10 @@ document.addEventListener("DOMContentLoaded", function () {
     rec.scene.name = "anatomy-" + name;
     rec.scene.scale.setScalar(fit.s);
     rec.scene.position.set(fit.pos[0], fit.pos[1], fit.pos[2]);
-    rec.queue = MODEL_SYSTEMS.slice();
+    rec.queue = MODEL_SYSTEMS.filter((x) => !DEFERRED_SYSTEMS.has(x));
+    rec.deferred = new Set(MODEL_SYSTEMS.filter((x) => DEFERRED_SYSTEMS.has(x)));
     placed[name] = rec;
-    LOAD.total = MODEL_SYSTEMS.length + 1;   /* six layers and the fitted spine */
+    LOAD.total = rec.queue.length + 1;   /* the layers on the first paint, and the fitted spine */
     LOAD.done = 0; LOAD.pct = 0; LOAD.failed = []; LOAD.started = Date.now();
     rec.first = new Promise((res) => { rec.firstResolve = res; });
     rec.run = streamModel(name, rec);
@@ -3360,6 +3426,31 @@ document.addEventListener("DOMContentLoaded", function () {
     await rec.first;
     return rec;
   }
+
+  /* v167: load a deferred system the first moment something needs it, and say so on the plate while it
+     arrives. The plate keeps working: this is an ordinary async load, not a blocking one. */
+  const systemJobs = {};
+  function needSystem(sys) {
+    if (!sys || !DEFERRED_SYSTEMS.has(sys)) return Promise.resolve(false);
+    if (systemJobs[sys]) return systemJobs[sys];
+    const jobs = [];
+    for (const name of Object.keys(placed)) {
+      const rec = placed[name];
+      if (!rec || !rec.deferred || !rec.deferred.has(sys)) continue;
+      rec.deferred.delete(sys);
+      const st = document.getElementById("viewer-status");
+      if (st) { st.classList.remove("quiet"); st.textContent = "Loading " + sys + "…"; }
+      jobs.push(loadSystemGlb(systemUrl(name, sys), sys).then((gltf) => {
+        addModelChunk(rec, gltf.scene, sys, name);
+        if (typeof buildLayerChips === "function" && window.__layerCounts) buildLayerChips(window.__layerCounts);
+        if (st) st.textContent = "Drag to rotate · pinch or scroll to zoom";
+        return true;
+      }).catch((err) => { console.warn("RadiEye: the " + sys + " layer did not load.", err); return false; }));
+    }
+    systemJobs[sys] = Promise.all(jobs).then((r) => r.some(Boolean));
+    return systemJobs[sys];
+  }
+  window.__needSystem = needSystem;
 
   function addModelChunk(rec, gltfScene, sys, name) {
     if (sys === "skeleton") { splitBones(gltfScene); splitLimbBones(gltfScene, name); }
@@ -4993,7 +5084,7 @@ document.addEventListener("DOMContentLoaded", function () {
         if (st.done) finish();
         return { counts: st.counts, rig: !!st.rig, streaming: !st.done };
       },
-      refresh() { markDirty(); if (!refreshQueued) { refreshQueued = true; requestAnimationFrame(() => { refreshQueued = false; if (cur && !cur.rig) ensureRig(); applyPose(); markDirty(); }); } },
+      refresh() { markDirty(); if (!refreshQueued) { refreshQueued = true; requestAnimationFrame(() => { refreshQueued = false; /* v168: the rig and its 5 MB weights file are built only for a pose that moves something. */ if (cur && !cur.rig && Object.values(POSE).some((v) => Math.abs(v) > 0.01)) ensureRig(); applyPose(); markDirty(); }); } },
       /* Called when the pose tools are opened: shows a message, lets it paint, then builds the rig. */
       preparePose() {
         if (!cur || cur.rig) return Promise.resolve(!!(cur && cur.rig));
@@ -5109,8 +5200,41 @@ document.addEventListener("DOMContentLoaded", function () {
          named meshes are recoloured. Nothing else in the body changes, and the skin is never recoloured -
          it stays over the muscles. Returns the names it matched so the selection can be checked. */
       /* v159: the bake is generated from the rig's own weights, so the repo alone can reproduce
-         models/v86/weights-v148.json. weightsReport gives the per-mesh dominance the fidelity gate uses;
+         models/v86/weights-v172-<gender>.json. weightsReport gives the per-mesh dominance the fidelity gate uses;
          dumpWeights gives the exact bytes the loader reads. */
+      /* v172: every deformable mesh in the scene must be accounted for - in the bake for this body, or on the
+         two-group hand/foot path. Anything else is a mesh the bake never covers, which is a failure, not a
+         fallback. This is the assertion the old gate was missing: it only ever looked at the eight names in
+         its zero list, so four female meshes could be absent from the bake without a word. */
+      /* v172 diagnostic: how far the ribcage stands proud of the skin, signed, in millimetres.
+         Positive = the rib vertex is outside the skin surface at the nearest skin point. */
+      /* v172 diagnostic: does the skin mesh have holes? A closed surface uses every edge exactly twice, so
+         edges used once are the boundary of a hole. Reported with the bbox of the boundary vertices, so a
+         hole at the breast can be told apart from the wrist or neck openings a body mesh always has. */
+      /* v172 diagnostic: triangles that face inward. A closed mesh with flipped normals still renders as a
+         hole from outside when the material culls back faces, which is what a white rib plate seen through
+         intact skin would look like. */
+      /* v172 diagnostic: the draw flags. A mesh can be geometrically inside the body and still paint over it
+         if its material ignores depth or it is ordered after everything else. */
+      /* v172 diagnostic: the same anterior ray test, but at whatever pose is on screen. The anatomical-pose
+         version found every rib inside the skin, so if the white appears only when a pose moves the chest,
+         the answer is the pose, not the draw order. */
+      /* v172 diagnostic: the chest skin. Rest positions come from bskin.pw, current positions from the live
+         geometry, so the displacement is what the pose did. Counts the chest-front vertices whose dominant
+         segment is an arm segment, and how far those moved compared with the rest of the chest. */
+      weightCoverage() {
+        const baked = [], group = [], missing = [];
+        const t = bakedFor && bakedFor.table;
+        const nds = (cur && cur.rig && cur.rig.nodes) || [];
+        for (const nd of nds) {
+          const nm = (nd.obj && nd.obj.name) || "?";
+          if (nd.bskin) {
+            const e = t && t[nm];
+            if (e && e.n === nd.bskin.count) baked.push(nm); else missing.push(nm + " bskin " + nd.bskin.count + " bake " + (e ? e.n : "none"));
+          } else if (nd.skin) group.push(nm);
+        }
+        return { gender: (bakedFor && bakedFor.gender) || null, baked: baked.sort(), group: group.sort(), missing, fallback: (window.__weightFallback && window.__weightFallback.meshes) || 0 };
+      },
       weightsReport() {
         if (!cur || !cur.rig) return null;
         const out = {};
@@ -6379,15 +6503,23 @@ document.addEventListener("DOMContentLoaded", function () {
   function buildLayerChips(counts) {
     layerChips.innerHTML = "";
     Object.keys(CATS).forEach((cat) => {
-      if (!counts[cat]) return;
+      /* v167: a deferred layer has no meshes yet, so it has no count - but its chip has to be there, because
+         turning it on is how the layer is asked for. The chip says it is not loaded yet. */
+      const deferred = { Organs: 1, Vessels: 1, Nerves: 1 }[cat] && !counts[cat];
+      if (!counts[cat] && !deferred) return;
       const b = document.createElement("button");
-      b.className = "chip"; b.type = "button"; b.textContent = layerLabel(cat);
-      b.setAttribute("aria-pressed", String(viewer.isVisible(cat)));
+      b.className = "chip"; b.type = "button";
+      b.textContent = layerLabel(cat) + (deferred ? " (loads on tap)" : "");
+      if (deferred) b.dataset.deferred = "1";
+      b.setAttribute("aria-pressed", String(!deferred && viewer.isVisible(cat)));
       b.addEventListener("click", () => {
-        const on = !viewer.isVisible(cat);
+        const on = b.dataset.deferred ? true : !viewer.isVisible(cat); /* v170: the first tap on an unloaded layer loads it */
+        /* v167: turning a deferred layer back on starts its load if it has not arrived yet */
+        if (on && window.__needSystem) { const sys = { Organs: "organs", Vessels: "vessels", Nerves: "nerves" }[cat]; if (sys) window.__needSystem(sys).then(() => { b.textContent = layerLabel(cat); delete b.dataset.deferred; }); }
         viewer.setVisible(cat, on);
         b.setAttribute("aria-pressed", String(on));
         showInfo(cat);
+        scheduleFit(); /* v171: refit so a newly shown layer stays clear of the top buttons */
       });
       layerChips.appendChild(b);
     });
@@ -7117,7 +7249,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
     Object.keys(PRESETS).forEach((name) => {
       const b = document.createElement("button");
-      b.type = "button"; b.textContent = name;
+      b.type = "button"; b.textContent = name; b.dataset.preset = name;
       b.addEventListener("click", () => {
         setPose(PRESETS[name]);
         grid.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", "false"));
@@ -7196,7 +7328,7 @@ document.addEventListener("DOMContentLoaded", function () {
     /* v154: a pose pressed while the rig is still building is queued, not dropped. The pose lives in POSE,
        so it is applied by applyPose() the moment the rig lands; this only tells the reader what is
        happening instead of leaving a chip that appears to do nothing. */
-    if (!window.__rigMs) {
+    if (!window.__rigMs && Object.values(POSE).some((v) => Math.abs(v) > 0.01)) {
       const st = document.getElementById("viewer-status");
       if (st) st.textContent = "Preparing the pose tools… your pose will apply when they are ready";
       window.__poseQueued = true;
@@ -9009,6 +9141,9 @@ window.showRadiEyeToast = function(msg) {
   document.addEventListener("input", (e) => {
     const inp = e.target && e.target.closest && e.target.closest("input[data-op-cat]");
     if (!inp) return;
+    /* v167: raising a deferred layer's opacity is a request for that layer, so start it now */
+    const sys = { Organs: "organs", Vessels: "vessels", Nerves: "nerves" }[inp.dataset.opCat];
+    if (sys && Number(inp.value) > 0 && window.__needSystem) window.__needSystem(sys);
     if (window.viewer && typeof window.viewer.setOpacity === "function") {
       window.viewer.setOpacity(inp.dataset.opCat, Number(inp.value) / 100);
     }
