@@ -20,7 +20,7 @@
   document.documentElement.setAttribute("data-theme-choice", stored);
 })();
 </script>
-<title>RadiEye v183 — Anatomy &amp; Medical Imaging</title>
+<title>RadiEye v186 — Anatomy &amp; Medical Imaging</title>
 <meta name="description" content="Interactive anatomy and medical imaging reference: a 3D body, X-ray, CT, MRI and ultrasound views, and patient positioning. For teaching, not for diagnosis.">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
@@ -64,1057 +64,12 @@
 <script type="importmap">
 {"imports":{"three":"./vendor/three/three.module.js","three/addons/controls/OrbitControls.js":"./vendor/three/addons/controls/OrbitControls.js","three/addons/loaders/GLTFLoader.js":"./vendor/three/addons/loaders/GLTFLoader.js","three/addons/utils/BufferGeometryUtils.js":"./vendor/three/addons/utils/BufferGeometryUtils.js","three/addons/libs/meshopt_decoder.module.js":"./vendor/three/addons/libs/meshopt_decoder.module.js"}}
 </script>
-<style>
-  :root {
-    --bg: #0a1116; --bg2: #0e1a21; --glass: rgba(16, 30, 38, .72); --line: rgba(79, 209, 197, .2);
-    --acc: #4fd1c5; --acc2: #9ff3ea; --txt: #e6eef1; --mut: #8ea3ac; --warn: #f5b971; --ok: #7fe0a0; --bad: #ff8a8a;
-    --ease: cubic-bezier(.2, .8, .2, 1); --r: 16px;
-  }
-  * { box-sizing: border-box; }
-  html, body { margin: 0; height: 100%; overflow: hidden; background: var(--bg); color: var(--txt); font: 15px/1.55 "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-  button, input, select { font: inherit; color: inherit; }
-  button { cursor: pointer; }
-  .eyebrow { font-size: 11px; letter-spacing: .16em; color: var(--acc); text-transform: uppercase; }
-  .muted { color: var(--mut); }
-  .small { font-size: 13px; color: var(--mut); }
-  .btn { background: var(--acc); color: #05191b; border: 0; border-radius: 12px; padding: 12px 22px; font-weight: 700; transition: transform .2s var(--ease), box-shadow .2s; }
-  .btn:hover { transform: translateY(-2px); box-shadow: 0 0 24px rgba(79, 209, 197, .3); }
-  .btn.ghost { background: transparent; color: var(--acc2); border: 1px solid var(--line); font-weight: 600; }
-  .btn.ghost:hover { box-shadow: none; background: rgba(79, 209, 197, .08); }
-  .icon { background: var(--glass); border: 1px solid var(--line); color: var(--acc2); width: 42px; height: 42px; border-radius: 13px; display: grid; place-items: center; transition: background .2s, transform .2s var(--ease); flex: none; }
-  .icon:hover { background: rgba(79, 209, 197, .12); transform: translateY(-1px); }
-  .icon.on { background: var(--acc); color: #05191b; }
-
-  /* ===== layers ===== */
-  #stage { position: fixed; inset: 0; background: radial-gradient(circle at 50% 30%, #14262f 0%, var(--bg) 65%); }
-  #stage::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(rgba(79, 209, 197, .07) 1px, transparent 1px); background-size: 22px 22px; pointer-events: none; mask-image: radial-gradient(circle at 50% 40%, #000 0%, transparent 75%); }
-  .layer { position: absolute; inset: 0; display: flex; flex-direction: column; opacity: 0; visibility: hidden; transform: translateY(18px) scale(.985); pointer-events: none; contain: layout paint style; transition: opacity .45s var(--ease), transform .45s var(--ease), visibility 0s .45s; }
-  .layer.active { visibility: visible; transition: opacity .45s var(--ease), transform .45s var(--ease), visibility 0s; }
-  .layer.under { visibility: visible; }
-  .layer:not(.active) * { animation-play-state: paused !important; }
-  .layer.active { opacity: 1; transform: none; pointer-events: auto; }
-  /* v114: every layer is an absolutely positioned sibling, so paint order followed the DOM: the layer
-     marked "under" came after the active one and showed through the organ sheet that was meant to be
-     covering it. z-index now follows the stack instead of the document order. */
-  .layer { z-index: 0; }
-  .layer.under { z-index: 1; }
-  .layer.active { z-index: 2; }
-  .layer.under { opacity: .18; transform: scale(.97); pointer-events: none; }
-  .layer.deep { opacity: 0; transform: scale(.94); pointer-events: none; }
-  .topbar { display: flex; align-items: center; gap: 12px; padding: calc(12px + env(safe-area-inset-top, 0px)) 16px 10px; }
-  .topbar .title { flex: 1; min-width: 0; }
-  .topbar .title b { display: block; font-size: 17px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  /* v84: a long section title wraps instead of clipping at narrow widths (the Articles header read "…2026-12…" at 390). */
-  .topbar .title b#s-title { white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.3; overflow-wrap: break-word; }
-  /* v85: the 3D viewer header clipped to "Explore the ..." at 390 because the gender chips take half the row. */
-  @media (max-width: 480px) { .topbar .title b#v-title { white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.25; font-size: 15px; } }
-  /* v85: the browser gives range inputs a default margin, so width:100% inside the two-column
-     layer grid pushed each slider a few pixels past the panel edge and clipped the thumb. */
-  #layer-opacity input[type=range] { margin: 0; }
-  .scroll { flex: 1; min-height: 0; overflow: auto; padding: 0 16px calc(24px + env(safe-area-inset-bottom, 0px)); -webkit-overflow-scrolling: touch; }
-  .rise { opacity: 0; transform: translateY(14px); transition: opacity .5s var(--ease), transform .5s var(--ease); transition-delay: calc(var(--i, 0) * 60ms); }
-  .layer.active .rise { opacity: 1; transform: none; }
-
-  /* ===== intro ===== */
-  #intro { align-items: center; justify-content: center; text-align: center; padding: 24px; }
-  #w3d { position: absolute; inset: 0; z-index: 0; cursor: grab; touch-action: none; }
-  #w3d:active { cursor: grabbing; }
-  #w3d canvas { width: 100%; height: 100%; display: block; opacity: .62; transition: opacity .6s; }
-  #w3d.engaged canvas { opacity: .97; }
-  #w3d-status { position: absolute; left: 12px; right: 12px; bottom: 96px; margin: 0; font-size: 12px; color: var(--mut); pointer-events: none; }
-  #w3d-status.err { color: var(--warn); }
-  .hide { display: none !important; }
-  #drag-hint { position: absolute; bottom: 140px; left: 0; right: 0; text-align: center; font-size: 13px; color: var(--acc2); pointer-events: none; animation: hintPulse 2.4s ease-in-out infinite; }
-  @keyframes hintPulse { 0%, 100% { opacity: .35; } 50% { opacity: 1; } }
-  .intro-copy { position: relative; z-index: 1; display: grid; gap: 12px; justify-items: center; pointer-events: none; }
-  .intro-copy .btn { pointer-events: auto; }
-  .mark { width: 74px; height: 74px; border: 1px solid var(--acc); border-radius: 22px; display: grid; place-items: center; font-size: 30px; font-weight: 800; color: var(--acc); background: rgba(79, 209, 197, .08); animation: glow 3.2s ease-in-out infinite; }
-  @keyframes glow { 0%, 100% { box-shadow: 0 0 22px rgba(79, 209, 197, .12); } 50% { box-shadow: 0 0 46px rgba(79, 209, 197, .38); } }
-  .intro-copy h1 { margin: 0; font-size: 38px; letter-spacing: .02em; font-weight: 800; }
-  .intro-copy .tag { margin: 0; color: var(--mut); }
-  .disc { position: absolute; bottom: calc(22px + env(safe-area-inset-bottom, 0px)); left: 24px; right: 24px; margin: 0; font-size: 12px; color: var(--mut); text-align: center; z-index: 1; }
-
-  /* ===== map ===== */
-  .map-stage { position: relative; flex: 1; min-height: 0; display: grid; place-items: center; overflow: hidden; border-radius: 22px; margin: 0 12px; background: radial-gradient(circle at 50% 45%, #163039 0%, #0a1419 70%); transition: background .6s; }
-  .map-stage[data-mod="ct"] { background: #030507; }
-  .map-stage[data-mod="mr"] { background: #0a1220; }
-  .map-stage[data-mod="us"] { background: #050708; }
-  .map-stage::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(0deg, rgba(255, 255, 255, .025) 0 1px, transparent 1px 3px); pointer-events: none; }
-  .scan-tag { position: absolute; top: 12px; left: 14px; font-size: 11px; letter-spacing: .08em; color: var(--acc2); border: 1px solid var(--line); padding: 4px 10px; border-radius: 999px; background: rgba(7, 12, 15, .7); z-index: 2; }
-  .map-stage svg { height: 100%; max-height: 78vh; width: auto; position: relative; z-index: 1; }
-  .sil { fill: #2a3c44; stroke: #4a6068; stroke-width: .9; transition: fill .5s; }
-  .limb { fill: none; stroke: #2a3c44; stroke-width: 12; stroke-linecap: round; stroke-linejoin: round; transition: stroke .5s; }
-  .map-stage[data-mod="ct"] .sil, .map-stage[data-mod="ct"] .limb { fill: #0d0d0d; stroke: #0d0d0d; }
-  .map-stage[data-mod="mr"] .sil, .map-stage[data-mod="mr"] .limb { fill: #0f1c2e; stroke: #0f1c2e; }
-  .map-stage[data-mod="us"] .sil, .map-stage[data-mod="us"] .limb { fill: #0b0b0b; stroke: #0b0b0b; }
-  /* v110: the map screen is where the phone froze. Every one of the 86 organ paths carried
-     `animation: pulse 2.6s infinite`, which repaints 86 SVG paths on every frame; with the 50 labels
-     and the blurred panels over them that is what held a mid-range Android to 10-12 fps. The resting
-     state is now static and only the organ under the pointer pulses, so one element animates at most. */
-  .organ { cursor: pointer; fill-opacity: .55; stroke-opacity: .72; stroke-width: 1.2; transition: fill-opacity .3s, opacity .4s; transform-box: fill-box; transform-origin: center; }
-  .organ:hover, .organ:focus-visible { animation: pulse 2.6s ease-in-out infinite; }
-  .organ:hover { fill-opacity: .6; }
-  .organ:focus-visible { fill-opacity: .6; stroke: #e8f2f5; stroke-width: 3px; }
-  .organ.seen { animation: none; fill-opacity: .14; }
-  /* v129: the owner chose fade over hide: the other systems stay visible at 15%, not gone. */
-  .organ.dim { opacity: .15; animation: none; }
-  .organ.scan-hit { fill-opacity: .75; animation: none; }
-  .map-stage[data-mod="sys"] .organ:not(.seen) { fill: var(--sc) !important; stroke: var(--sc) !important; fill-opacity: .4; }
-  .map-stage[data-mod="sys"] .organ.seen { fill: var(--sc) !important; stroke: var(--sc) !important; }
-  /* v129: two rows of legend sat under the dock and were clipped by it. One row, above the dock. */
-  /* v133: the row scrolls, so Chrome made it a Tab stop while it is aria-hidden - a stop that says
-     nothing. It stays scrollable by pointer and by script, and out of the sequential order. */
-  #sys-legend { position: absolute; left: 10px; right: 10px; bottom: 84px; display: flex; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 4px 10px; justify-content: flex-start; white-space: nowrap; font-size: 10.5px; color: var(--mut); pointer-events: none; z-index: 2; }
-  #sys-legend i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 4px; vertical-align: baseline; }
-  .map-stage:not([data-mod="sys"]) #sys-legend { display: none; }
-  @media (max-width: 440px) { .hint-pill { top: 46px; left: 14px; right: auto; max-width: 110px; } }
-  .msheet { position: fixed; inset: 0; z-index: 60; background: rgba(3, 8, 12, .62); display: flex; align-items: flex-start; justify-content: flex-end; padding: calc(env(safe-area-inset-top, 0px) + 64px) 12px 12px; }
-  .mpanel { width: min(360px, 100%); background: #0d1a21; border: 1px solid var(--line); border-radius: 18px; padding: 8px; display: grid; gap: 4px; box-shadow: 0 18px 50px rgba(0, 0, 0, .5); }
-  .mpanel button { display: grid; gap: 2px; text-align: left; background: transparent; border: 0; border-radius: 12px; padding: 10px 12px; color: var(--txt); cursor: pointer; font: inherit; }
-  .mpanel button:hover, .mpanel button:focus-visible { background: rgba(79, 209, 197, .1); outline: none; }
-  .mpanel button b { font-size: 15px; }
-  .mpanel button span { font-size: 12px; color: var(--mut); }
-  .map-stage[data-mod="xr"] .organ { fill: #d7dee2 !important; stroke: #fff !important; }
-  .map-stage[data-mod="ct"] .organ { fill: #8e979c !important; stroke: none !important; }
-  .map-stage[data-mod="mr"] .organ { fill: #f2f2f2 !important; stroke: none !important; }
-  .map-stage[data-mod="us"] .organ { fill: #7b8387 !important; stroke: none !important; }
-  @keyframes pulse { 0%, 100% { stroke-opacity: .45; } 50% { stroke-opacity: 1; } }
-  .scan-line { stroke: var(--acc); stroke-width: 1.4; stroke-dasharray: 4 3; opacity: 0; transition: opacity .3s; }
-  .scan-line.on { opacity: .95; }
-  .map-stage.scanning .organ:not(.scan-hit) { opacity: .12; animation: none; }
-  .hint-pill { position: absolute; top: 12px; right: 14px; font-size: 12px; color: var(--acc2); border: 1px solid var(--line); padding: 5px 12px; border-radius: 999px; background: rgba(7, 12, 15, .7); z-index: 2; animation: fadeOut 1s 7s forwards; }
-  @keyframes fadeOut { to { opacity: 0; visibility: hidden; } }
-
-  /* dock + panels */
-  .dock { display: flex; justify-content: center; gap: 8px; padding: 8px 12px calc(10px + env(safe-area-inset-bottom, 0px)); position: relative; }
-  .dock-btn { display: flex; flex-direction: column; align-items: center; gap: 2px; background: var(--glass); border: 1px solid var(--line); color: var(--acc2); border-radius: 14px; padding: 7px 0; font-size: 11px; width: 66px; transition: transform .2s var(--ease), background .2s; }
-  .dock-btn:hover { transform: translateY(-2px); }
-  .dock-btn[aria-expanded="true"] { background: var(--acc); color: #05191b; }
-  .panel { position: absolute; left: 12px; right: 12px; bottom: calc(100% - 6px); max-height: 50vh; overflow: auto; background: var(--bg2); border: 1px solid var(--line); border-radius: 18px; padding: 14px; box-shadow: 0 -12px 40px rgba(0, 0, 0, .45); opacity: 0; transform: translateY(16px) scale(.98); pointer-events: none; transition: opacity .35s var(--ease), transform .35s var(--ease); z-index: 3; }
-  .panel.open { opacity: 1; transform: none; pointer-events: auto; }
-  .panel h3 { margin: 0 0 8px; font-size: 14px; }
-  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
-  .chip { background: transparent; border: 1px solid var(--line); color: var(--mut); border-radius: 999px; padding: 6px 12px; font-size: 13px; transition: all .25s var(--ease); }
-  .chip[aria-pressed="true"] { background: var(--acc); color: #05191b; border-color: var(--acc); transform: scale(1.03); }
-  input.search { width: 100%; background: rgba(255, 255, 255, .04); border: 1px solid var(--line); border-radius: 12px; padding: 11px 14px; outline: none; }
-  input.search:focus { border-color: var(--acc); box-shadow: 0 0 0 3px rgba(79, 209, 197, .15); }
-  .res { display: grid; gap: 6px; margin-top: 10px; }
-  .res button { text-align: left; background: rgba(255, 255, 255, .03); border: 1px solid transparent; border-radius: 10px; padding: 9px 12px; transition: border-color .2s, transform .2s var(--ease); }
-  .res button:hover { border-color: var(--line); transform: translateX(3px); }
-  .res small { color: var(--mut); display: block; }
-  .scan-row { display: flex; align-items: center; gap: 10px; }
-  .scan-row input[type=range] { flex: 1; accent-color: var(--acc); }
-  .scan-out { font-size: 13px; margin-top: 10px; min-height: 40px; }
-  .progress { height: 5px; background: rgba(255, 255, 255, .08); border-radius: 5px; overflow: hidden; margin: 10px 0 4px; }
-  .progress i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--acc), var(--acc2)); transition: width .7s var(--ease); }
-
-  /* ===== organ sheet ===== */
-  #organ .sheet-scrim { position: absolute; inset: 0; background: rgba(0, 0, 0, .4); }
-  .sheet { margin-top: auto; background: var(--bg2); border-top: 1px solid var(--line); border-radius: 24px 24px 0 0; max-height: 86%; display: flex; flex-direction: column; transform: translateY(100%); transition: transform .55s var(--ease); position: relative; z-index: 1; }
-  #organ.active .sheet { transform: none; }
-  .sheet .grab { width: 44px; height: 5px; border-radius: 3px; background: rgba(255, 255, 255, .18); margin: 10px auto 4px; flex: none; }
-  .sheet .scroll { padding-top: 8px; }
-  .organ-name { font-size: 26px; margin: 6px 0 2px; font-weight: 800; }
-  .chip-s { display: inline-block; font-size: 11px; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--line); color: var(--acc2); margin-right: 6px; }
-  .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin: 16px 0 10px; }
-  .tab { background: transparent; border: 1px solid var(--line); color: var(--mut); border-radius: 999px; padding: 6px 12px; font-size: 13px; transition: all .25s; }
-  .tab[aria-selected="true"] { background: var(--acc); color: #05191b; border-color: var(--acc); }
-  .reveal-box { min-height: 60px; background: var(--glass); border: 1px solid var(--line); border-radius: 14px; padding: 14px; font-size: 14px; animation: layerIn .45s var(--ease); }
-  .reveal-box.warnbox { border-color: rgba(245, 185, 113, .35); }
-  @keyframes layerIn { from { opacity: 0; transform: translateY(8px); filter: blur(3px); } to { opacity: 1; transform: none; filter: none; } }
-  .check { margin-top: 18px; }
-  .quiz-q { font-size: 15px; margin: 6px 0 10px; }
-  .opts { display: grid; gap: 8px; }
-  .opt { text-align: left; background: var(--glass); border: 1px solid var(--line); border-radius: 12px; padding: 11px 14px; transition: transform .2s, border-color .2s; }
-  .opt:hover:not(:disabled) { transform: translateX(4px); }
-  .opt.good { border-color: var(--ok); color: var(--ok); }
-  .opt.bad { border-color: var(--bad); color: var(--bad); }
-  .opt:disabled { cursor: default; }
-  .feedback { margin-top: 10px; font-size: 13px; min-height: 18px; }
-
-  /* ===== accordion / sections ===== */
-  .item { background: var(--glass); border: 1px solid var(--line); border-radius: 16px; margin-bottom: 10px; overflow: hidden; transition: border-color .3s; }
-  .item.open { border-color: rgba(79, 209, 197, .45); }
-  .item > button.head { width: 100%; text-align: left; background: none; border: 0; padding: 14px 16px; display: flex; justify-content: space-between; gap: 12px; align-items: center; }
-  .item .head b { font-size: 15px; font-weight: 650; }
-  .item .head small { display: block; color: var(--mut); font-size: 13px; margin-top: 2px; }
-  .chev { width: 18px; height: 18px; flex: none; transition: transform .45s var(--ease); color: var(--acc); }
-  .item.open .chev { transform: rotate(180deg); }
-  .body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s var(--ease); }
-  .item.open .body { grid-template-rows: 1fr; }
-  .body > div { overflow: hidden; min-height: 0; }
-  .body .inner { padding: 0 16px 16px; font-size: 15px; color: #d6e3e8; }
-  .body p { margin: 8px 0; }
-  .kv { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; font-size: 14px; margin: 8px 0; }
-  .kv span:nth-child(odd) { color: var(--mut); }
-  .scenario { background: rgba(245, 185, 113, .08); border-left: 3px solid var(--warn); padding: 10px 12px; border-radius: 8px; margin: 8px 0; }
-  .pearl { color: var(--warn); }
-  .linkrow a { color: var(--acc2); font-size: 13px; }
-  .eyebrow-row { margin: 18px 0 8px; }
-  .sub-reveal { margin-top: 10px; }
-  .menu-grid { display: grid; gap: 14px; padding: 8px 0; grid-template-columns: 1fr; }
-  .menu-card { text-align: left; background: var(--glass); border: 1px solid var(--line); border-radius: 18px; padding: 18px; transition: transform .25s var(--ease), border-color .25s, box-shadow .25s; position: relative; overflow: hidden; }
-  .menu-card::after { content: ""; position: absolute; right: -30px; top: -30px; width: 110px; height: 110px; border-radius: 50%; background: radial-gradient(circle, rgba(79, 209, 197, .18), transparent 70%); transition: transform .5s var(--ease); }
-  .menu-card:hover { transform: translateY(-3px); border-color: var(--acc); box-shadow: 0 10px 30px rgba(0, 0, 0, .35); }
-  .menu-card:hover::after { transform: scale(1.4); }
-  .menu-card b { font-size: 18px; display: block; margin-bottom: 4px; }
-  .menu-card span { color: var(--mut); font-size: 13px; }
-  .stat-row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid rgba(255, 255, 255, .06); font-size: 14px; }
-  .disclaim { font-size: 11px; color: var(--mut); text-align: center; padding: 16px; }
-
-  /* ===== joint simulator ===== */
-  .sim-track { position: relative; height: 12px; background: rgba(255, 255, 255, .07); border-radius: 8px; margin: 10px 0 6px; }
-  .sim-normal { position: absolute; top: 0; bottom: 0; background: rgba(79, 209, 197, .35); border-radius: 8px; }
-  .sim-needle { position: absolute; top: -5px; width: 3px; height: 22px; background: var(--acc2); border-radius: 2px; transform: translateX(-50%); transition: left .15s linear, background .2s; box-shadow: 0 0 10px rgba(159, 243, 234, .6); }
-  .sim-needle.out { background: var(--warn); box-shadow: 0 0 10px rgba(245, 185, 113, .6); }
-  .sim-row input[type=range] { width: 100%; accent-color: var(--acc); }
-  .sim-read { font-size: 13px; display: flex; justify-content: space-between; }
-
-  /* ===== viewer ===== */
-  body.tab-img #viewer-host { min-height: 62vh; }
-  body.tab-img .vtools { display: none; }
-  #viewer-host { flex: 1; min-height: 0; position: relative; margin: 0 12px; border-radius: 22px; overflow: hidden; background: #070c0f; border: 1px solid var(--line); cursor: grab; touch-action: none; }
-  #viewer-host canvas { width: 100%; height: 100%; display: block; }
-  #plate-edge { position: absolute; display: none; pointer-events: none; border: 1px solid rgba(255,255,255,.18); border-radius: 10px; box-shadow: 0 0 0 1px rgba(0,0,0,.35) inset; z-index: 2; }
-  body.proj-plate #layer-chips { opacity: .45; }
-  #proj-lock-note { margin: 6px 0 0; color: var(--mut); font-size: 12px; display: none; }
-  body.proj-plate #proj-lock-note { display: block; }
-  /* v136: the line used to float across the model. It now owns a reserved strip at the foot of the
-     plate, and the canvas is sized to end above it (see resize()). */
-  #viewer-status { position: absolute; left: 0; right: 0; bottom: 0; width: auto; max-width: none; font-size: 12px; color: var(--txt); text-align: center; pointer-events: none; background: #0b1519; border-top: 1px solid var(--line); border-radius: 0; padding: 6px 12px; transition: opacity .5s; z-index: 4; }
-  #viewer-status.quiet { opacity: 0; }
-  #viewer-host:has(#sel-bar:not(.hide)) #viewer-status { opacity: 0; }
-  #viewer-status.err { color: var(--warn); }
-  /* v109: CT, MRI and ultrasound each get their own look, not just their own colours. The plate
-     carries a scan pattern for the modality and a badge that says the picture is an overlay. */
-  #mod-layer { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .3s; z-index: 2; }
-  #viewer-host[data-mod="ct"] #mod-layer { opacity: 1; background:
-      repeating-linear-gradient(0deg, rgba(210,225,235,.10) 0 1px, rgba(0,0,0,0) 1px 5px),
-      radial-gradient(120% 90% at 50% 45%, rgba(0,0,0,0) 40%, rgba(0,0,0,.55) 100%); }
-  #viewer-host[data-mod="mri"] #mod-layer { opacity: 1; background:
-      repeating-linear-gradient(45deg, rgba(150,190,255,.055) 0 2px, rgba(0,0,0,0) 2px 7px),
-      radial-gradient(60% 55% at 50% 42%, rgba(120,170,255,.16), rgba(0,0,0,0) 72%); }
-  #viewer-host[data-mod="us"] #mod-layer { opacity: 1; background:
-      radial-gradient(58% 52% at 50% 96%, rgba(127,224,230,.20) 0 42%, rgba(0,0,0,0) 74%),
-      repeating-radial-gradient(circle at 50% 96%, rgba(220,255,255,.09) 0 1px, rgba(0,0,0,0) 1px 3px); }
-  #mod-tag { position: absolute; left: 8px; bottom: 8px; z-index: 6; pointer-events: none; font: 600 9.5px/1.25 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .02em; color: #cfe9ee; background: rgba(6,14,17,.78); border: 1px solid rgba(255,255,255,.16); border-radius: 8px; padding: 3px 6px; max-width: 46%; }
-  #mod-tag:empty { display: none; }
-  /* v109: the model's creator and licence, on the model. It sits in the empty strip at the top of
-     the plate and never over the anatomy. */
-  #plate-credit { position: absolute; right: 8px; bottom: 8px; z-index: 6; display: flex; align-items: center; gap: 4px; font: 500 8.5px/1.3 ui-sans-serif, system-ui, sans-serif; color: #a9c3cc; background: rgba(6,14,17,.78); border: 1px solid rgba(255,255,255,.13); border-radius: 8px; padding: 3px 6px; max-width: 50%; }
-  #plate-credit button { all: unset; cursor: pointer; color: var(--acc); text-decoration: underline; font: inherit; }
-  #plate-credit.hide { display: none; }
-  /* v110: the status pill and the X-ray badge sit above that bottom row */
-  #viewer-status { bottom: 0; }
-  #re-xray-note { bottom: 68px !important; }
-
-  .olabel { font-size: 7px; font-weight: 700; fill: #f2fbfa; stroke: #05191b; stroke-width: 2.4px; paint-order: stroke; opacity: 0; transition: opacity .35s; pointer-events: none; }
-  .map-stage.labels .olabel { opacity: 1; }
-  .olabel.dim { opacity: .15 !important; }
-  .map-stage.scanning .olabel:not(.scan-hit) { opacity: 0; }
-  .vtools { display: flex; gap: 6px; padding: 10px 12px 0; overflow-x: auto; scrollbar-width: none; }
-  .vtools .chip, .vtabs .chip { white-space: nowrap; }
-  .vtabs { display: flex; gap: 6px; padding: 10px 12px 0; overflow-x: auto; scrollbar-width: none; }
-  .vtabs::-webkit-scrollbar, .vtools::-webkit-scrollbar, #lib-tabs::-webkit-scrollbar { display: none; }
-  .vtools.more, .vtabs.more, #lib-tabs.more { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent); }
-  /* v85: on a desktop-width screen the viewer's control rows wrap instead of running past
-     the right edge. At 1280 "Reset view" sat off-screen behind a scrollbar that is hidden,
-     so the control was effectively missing. Phones keep the scrolling row. */
-  @media (min-width: 760px) { .vtools, .vtabs { flex-wrap: wrap; overflow-x: visible; } }
-  .vpanel { max-height: 40vh; overflow-y: auto; padding: 0 12px calc(12px + env(safe-area-inset-bottom, 0px)); }
-  .vrow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 12px 0; }
-  .pslide { margin: 8px 0 10px; }
-  .pslide input[type=range] { width: 100%; accent-color: var(--acc); }
-  .pslide .small { font-size: 12px; min-height: 16px; }
-  .vlayers { display: flex; flex-wrap: wrap; gap: 6px; padding: 6px 12px 0; }
-  #viewer-host { min-height: 180px; }
-  #layer-info { font-size: 13px; color: #cfdde2; }
-  #layer-info b { color: var(--acc2); }
-  .map-stage[data-mod="us"] .sil, .map-stage[data-mod="us"] .limb { fill: #1d3840; stroke: #3f7480; }
-  .map-stage[data-mod="ct"] .sil, .map-stage[data-mod="ct"] .limb { fill: #1a1d20; stroke: #3a4147; }
-  .map-stage[data-mod="us"] .organ, .map-stage[data-mod="ct"] .organ, .map-stage[data-mod="mr"] .organ { fill-opacity: .9 !important; }
-  .map-stage[data-mod="us"] .organ { fill: #6fe3ea !important; stroke: #b9f7fb !important; }
-  .map-stage[data-mod="mr"] .organ { stroke: #ffffff !important; }
-  .vpanel.collapsed { display: none; }
-  /* v119: on a wide screen the plate was a short band with a tall panel under it, so the model
-     rendered 96 CSS px wide in a 1256 px plate. Above 900 px the panel sits beside the plate and the
-     plate takes the full height under the top bar. */
-  @media (min-width: 900px) {
-    .layer#viewer {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) 330px;
-      grid-template-rows: auto minmax(0, 1fr) auto auto;
-      column-gap: 12px;
-      align-content: stretch;
-      overflow: hidden;
-      padding-bottom: 6px;
-      height: 100dvh;
-      max-height: 100dvh;
-      box-sizing: border-box;
-    }
-    .layer#viewer > .topbar { grid-column: 1 / -1; grid-row: 1; }
-    #viewer-host { grid-column: 1; grid-row: 2; margin: 0 0 0 12px; min-height: 0; }
-    .layer#viewer > .vtools { grid-column: 1; grid-row: 3; margin: 8px 0 0 12px; }
-    .layer#viewer > .vtabs { grid-column: 1; grid-row: 4; margin: 6px 0 4px 12px; }
-    .layer#viewer > .vpanel { grid-column: 2; grid-row: 2 / 5; max-height: none; overflow-y: auto; padding: 0 12px 12px 0; }
-  }
-  .pgroup.hide { display: none; }
-  .pslide input[type=range], .sim-row input[type=range] { direction: ltr; }
-  .sim-read span, .pslide .sim-read span { direction: ltr; unicode-bidi: isolate; }
-  #viewer-host { min-height: 200px; }
-  .art { background: var(--glass); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; margin-bottom: 12px; }
-  .art h3 { margin: 0 0 4px; font-size: 16px; font-weight: 700; }
-  .art .meta { font-size: 12px; color: var(--mut); margin-bottom: 6px; direction: ltr; text-align: left; }
-  .art p { margin: 6px 0; font-size: 14px; color: #d6e3e8; }
-  .art .row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
-  .art a.chip { text-decoration: none; }
-  #scan-img figure, #cut-img figure, #o-images figure { margin: 8px 0; }
-  #lib-tabs .chip { flex: none; white-space: nowrap; border-radius: 999px; padding: 8px 14px; height: auto; }
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
-  }
-  @media (min-width: 760px) {
-    .map-stage svg { max-height: 72vh; }
-    .sheet { max-width: 580px; margin: auto auto 24px; border-radius: 24px; max-height: 80%; }
-    .menu-grid { grid-template-columns: 1fr 1fr; }
-    .panel { left: 50%; right: auto; width: 520px; transform: translate(-50%, 16px) scale(.98); }
-    .panel.open { transform: translate(-50%, 0); }
-  }
-
-  /* v17: compact viewer layout, cut pill, loading bar */
-  #viewer-host { min-height: 36vh; }
-  .vpanel { max-height: 32vh; }
-  #pose-tabs, #presets { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
-  /* v123: the ten pose group chips scrolled sideways with no scrollbar and no fade, so on a phone
-     only the first two were reachable without a gesture and "Right fingers" looked like a missing
-     feature. The labels are short, so the row wraps instead. Measured at 380x844: 2 of 10 chips fully
-     visible before, 10 of 10 after. */
-  #pose-tabs { flex-wrap: wrap; overflow-x: visible; }
-  #pose-tabs .chip, #presets .chip { white-space: nowrap; flex: none; }
-  .pose-note { margin: 6px 0 2px; font-size: 12px; }
-  #cut-pill { white-space: nowrap; position: absolute; top: 10px; left: 50%; transform: translateX(-50%); z-index: 3; background: rgba(245, 185, 113, .16); color: var(--warn); border: 1px solid rgba(245, 185, 113, .5); border-radius: 999px; padding: 6px 14px; font-size: 12px; font-weight: 600; backdrop-filter: blur(6px); }
-  #proj-lab { position: absolute; top: 12px; right: 12px; width: min(290px, calc(100% - 24px)); max-height: calc(100% - 24px); overflow-y: auto; z-index: 6; background: rgba(10, 17, 22, .92); backdrop-filter: blur(10px); border: 1px solid rgba(94, 234, 212, .38); border-radius: 16px; padding: 12px 14px; color: #e8f2f5; box-shadow: 0 12px 28px rgba(0, 0, 0, .42); }
-  #proj-lab-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
-  #proj-lab-kicker { display: block; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent, #5eead4); margin-bottom: 2px; }
-  #proj-lab-title { font-size: 14px; line-height: 1.25; }
-  #proj-lab-close { border: 1px solid rgba(255,255,255,.18); background: transparent; color: #e8f2f5; border-radius: 999px; width: 26px; height: 26px; flex: 0 0 auto; cursor: pointer; font-size: 13px; line-height: 1; }
-  #proj-lab-beam { margin: 0 0 8px; font-size: 12px; color: #9fc3cc; }
-  #proj-lab-specs { display: grid; grid-template-columns: auto 1fr; gap: 3px 10px; font-size: 11px; color: #c7d9de; margin: 0 0 8px; padding-top: 6px; border-top: 1px solid rgba(255,255,255,.1); }
-  #proj-lab-specs span:nth-child(odd) { color: var(--mut, #8aa0aa); }
-  #proj-lab-crit { margin: 0; font-size: 12px; line-height: 1.45; color: #e8f2f5; padding-top: 6px; border-top: 1px solid rgba(255,255,255,.1); }
-    #proj-lab-extra { margin: 8px 0 0; padding-top: 6px; border-top: 1px solid rgba(255,255,255,.1); font-size: 11px; line-height: 1.4; color: #c7d9de; }
-  #proj-lab-quiz { margin: 8px 0 0; padding-top: 8px; border-top: 1px solid rgba(255,255,255,.12); font-size: 12px; }
-  #proj-lab-quiz .qopt { display: block; width: 100%; text-align: left; margin-top: 5px; padding: 6px 8px; border-radius: 8px; border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.04); color: #e8f2f5; cursor: pointer; font-size: 11px; }
-  #proj-lab-quiz .qopt.ok { border-color: #34d399; background: rgba(52,211,153,.16); }
-  #proj-lab-quiz .qopt.bad { border-color: #f87171; background: rgba(248,113,113,.16); }
-  #proj-lab-qexp { margin: 6px 0 0; font-size: 11px; color: #9fc3cc; }
-  #proj-lab-note { margin: 8px 0 0; font-size: 11px; color: var(--warn, #f5b971); line-height: 1.35; }
-
-  #viewer-status.loading, #w3d-status.loading { padding-bottom: 10px; background: linear-gradient(var(--acc), var(--acc)) left bottom / var(--p, 0%) 3px no-repeat, linear-gradient(var(--line), var(--line)) left bottom / 100% 3px no-repeat; }
-  /* v42: account panel, focus and motion */
-  .acct { display: grid; gap: 10px; margin-top: 18px; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, .12); }
-  .acct input { width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, .18); background: #0a1116; color: #e8f2f5; font-size: 14px; }
-  .acct input:focus-visible, #re-modal button:focus-visible, .acct button:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
-  .acct .row { display: flex; gap: 8px; flex-wrap: wrap; }
-  .acct .msg { font-size: 13px; min-height: 18px; margin: 0; color: var(--mut); }
-  .acct .msg.err { color: var(--warn); }
-  .acct .msg.ok { color: var(--ok); }
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
-  }
-
-/* v58: mobile touch-target & scroll smoothness improvements */
-@media (pointer: coarse) {
-  .chip { min-height: 40px; padding-inline: 14px; }
-  .btn { min-height: 42px; }
-  .tab { min-height: 40px; }
-}
-.sheet-body, .panel, .chips { -webkit-overflow-scrolling: touch; }
-  .anim-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 8px 0; }
-  /* v110: at 380 px a long chip ("Anatomical position") was wider than the panel and clipped on the
-     right, and in RTL the same row pushed off the other edge. Chips may now wrap their own text. */
-  #tab-pose, #tab-pose .vrow, #tab-pose .vlayers, #tab-pose .anim-row { min-width: 0; max-width: 100%; }
-  #tab-pose .chip { max-width: 100%; white-space: normal; text-align: center; height: auto; padding-block: 7px; }
-  #tab-pose .vlayers { padding: 6px 0 0; }
-  [dir="rtl"] #tab-pose .vrow, [dir="rtl"] #tab-pose .vlayers, [dir="rtl"] #tab-pose .anim-row { direction: rtl; }
-  /* v64: on phones the selection bar sits in the top-left corner, clear of the feet */
-  @media (max-width: 440px) {
-    #sel-bar { top: 8px !important; bottom: auto !important; left: 8px !important; right: auto !important; max-width: 60% !important; flex-wrap: wrap; justify-content: flex-start !important; }
-  }
-  /* v65: visible keyboard focus everywhere */
-  button:focus-visible, a:focus-visible, [role="button"]:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
-  /* v131: a model that cannot be shown at all says so, with the still that stands in for it */
-  #model-fail { position: absolute; inset: 10px; z-index: 6; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center; background: var(--bg2); border: 1px solid var(--line); border-radius: 16px; padding: 14px; }
-  #model-fail img { max-width: 100%; max-height: 54%; border-radius: 12px; }
-  #model-fail p { margin: 0; max-width: 28ch; font-size: 13.5px; line-height: 1.5; color: var(--txt); }
-  /* v131: a screen-reader-only utility, and a skip link built from the app's own tokens */
-  .sr-only { position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
-  .skip-link { position: fixed; top: 10px; left: 10px; z-index: 4000; transform: translateY(-200%); background: var(--bg2); color: var(--txt); border: 1px solid var(--acc); border-radius: 12px; padding: 10px 14px; font-weight: 700; text-decoration: none; transition: transform .18s var(--ease); }
-  .skip-link:focus { transform: translateY(0); }
-  #stage:focus { outline: none; }
-  /* Weekly articles (v81) */
-  .art-head { display: flex; gap: 12px; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; margin: 2px 0 14px; }
-  .art-intro { margin: 0; font-size: 13px; color: var(--mut); max-width: 62ch; line-height: 1.6; flex: 1 1 320px; }
-  .art-card { background: var(--glass); border: 1px solid var(--line); border-radius: 16px; padding: 15px 16px; margin-bottom: 12px; transition: border-color .25s var(--ease), transform .25s var(--ease); }
-  .art-card:hover { border-color: rgba(79, 209, 197, .45); transform: translateY(-1px); }
-  .art-top { display: flex; gap: 10px; justify-content: space-between; align-items: baseline; flex-wrap: wrap; }
-  .art-journal { font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--acc); }
-  .art-date { font-size: 12px; color: var(--mut); white-space: nowrap; }
-  .art-title { margin: 8px 0 10px; font-size: 17px; line-height: 1.4; font-weight: 700; }
-  .art-sum { margin: 0 0 8px; font-size: 15px; line-height: 1.85; color: #d6e3e8; }
-  .art-note { margin: 0 0 8px; font-size: 11.5px; color: var(--warn); }
-  .art-link { display: inline-block; color: var(--acc2); font-size: 13px; text-decoration: underline; text-underline-offset: 3px; margin: 2px 0 12px; }
-  .art-cred { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 0; font-size: 11.5px; line-height: 1.5; color: var(--mut); border-top: 1px solid rgba(255, 255, 255, .07); padding-top: 10px; }
-  .art-cred dt { color: var(--mut); }
-  .art-cred dd { margin: 0; color: #c3d3d9; word-break: break-word; }
-  .art-cred a { color: #c3d3d9; }
-  /* v101: the credit line under every imported item, and the two embeds. */
-  .art-credit { margin: 6px 0 0; font-size: 11.5px; line-height: 1.5; color: var(--mut); }
-  .art-credit bdi { color: #c3d3d9; }
-  .art-credit a { color: var(--acc2); text-decoration: none; }
-  .art-credit-lg { margin: 2px 0 12px; font-size: 12.5px; }
-  .art-embed { margin: 14px 0; padding: 0; }
-  .art-frame { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: #05090c; border: 1px solid var(--line); }
-  .art-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
-  /* a Telegram post is portrait-ish; a 16:9 box would letterbox it into a stamp */
-  .art-frame-tg { aspect-ratio: auto; min-height: 320px; max-height: 620px; }
-  .art-embed-cap { margin: 6px 0 0; font-size: 11.5px; color: var(--mut); }
-  .art-embed-cap a { color: var(--acc2); text-decoration: none; }
-  .art-postlink { display: block; margin: 14px 0; padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--glass); text-decoration: none; }
-  .art-postlink-k { display: block; font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--acc); }
-  .art-postlink-t { display: block; margin-top: 4px; font-size: 14px; color: #d6e3e8; }
-  .art-postlink-c { display: block; margin-top: 6px; font-size: 12px; color: var(--acc2); }
-  /* v107: the credits sheet */
-  .cred-group { margin: 0 0 14px; }
-  .cred-h { margin: 12px 0 6px; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--acc); }
-  .cred-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
-  .cred-item { border: 1px solid var(--line); border-radius: 12px; padding: 9px 11px; background: var(--bg2); }
-  .cred-title { margin: 0; font-size: 13.5px; line-height: 1.4; color: var(--txt); }
-  .cred-meta { margin: 3px 0 0; font-size: 11.5px; color: var(--mut); }
-  .cred-meta a, .cred-link a { color: var(--acc2); text-decoration: none; }
-  .cred-use { margin: 3px 0 0; font-size: 11.5px; color: var(--mut); }
-  .cred-status { margin: 4px 0 0; font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; }
-  .cred-status.cred-ok { color: var(--ok); }
-  .cred-status.cred-warn { color: var(--warn); }
-  .cred-status.cred-bad { color: var(--bad); }
-  .cred-status.cred-mut { color: var(--mut); }
-  .cred-link { margin: 3px 0 0; font-size: 11px; word-break: break-all; }
-  .art-links { font-size: 12.5px; line-height: 1.7; }
-  .art-links a { color: var(--acc2); text-decoration: none; word-break: break-all; }
-  #s-list.art-rtl .art-head { direction: rtl; }
-  #s-list.art-rtl .art-card { text-align: right; }
-  /* v183: in an RTL card the start edge is the right one, so the title and the summary line up
-     with the meta row above them whether or not the layout pass has tagged them as Latin. */
-  #s-list.art-rtl .art-title, #s-list.art-rtl .art-sum { text-align: right; direction: ltr; }
-  #s-list.art-rtl .art-top { flex-direction: row-reverse; }
-  #s-list.art-rtl .art-cred { direction: rtl; }
-  #s-list.art-rtl .art-cred dt { text-align: right; }
-  /* Articles: pending review, article body, figures and references (v82, extended v83) */
-  .art-pending-badge { display: inline-block; font-size: 11px; letter-spacing: .04em; color: #fbbf24; border: 1px solid rgba(251, 191, 36, .35); background: rgba(251, 191, 36, .08); border-radius: 999px; padding: 2px 9px; margin: 0 0 10px; }
-  .art-pending-box { border-left: 3px solid #fbbf24; background: rgba(251, 191, 36, .07); padding: 10px 12px; border-radius: 0 10px 10px 0; font-size: 13px; line-height: 1.65; color: #fde68a; margin: 0 0 18px; }
-  .art-open { display: inline-block; margin: 6px 0 4px; padding: 9px 14px; border-radius: 10px; border: 1px solid rgba(94, 234, 212, .45); background: rgba(94, 234, 212, .10); color: var(--acc); font-size: 13px; font-weight: 600; cursor: pointer; }
-  .art-open:hover { border-color: rgba(94, 234, 212, .75); }
-  .art-sum-ar { direction: rtl; text-align: right; font-size: 13px; line-height: 1.9; color: var(--mut); margin: 0 0 10px; }
-  .art-back { margin: 0 0 14px; }
-  .art-article { max-width: 74ch; }
-  .art-kicker { display: block; margin: 0 0 6px; }
-  .art-title-lg { font-size: 24px; line-height: 1.3; margin: 0 0 14px; }
-  .art-body { font-size: 15.5px; line-height: 1.85; color: #d6e3e8; }
-  .art-h { font-size: 15px; margin: 22px 0 8px; color: #eaf4f6; }
-  .art-p { margin: 0 0 12px; }
-  .art-ul, .art-ol { margin: 0 0 14px; padding-inline-start: 20px; }
-  .art-ul li, .art-ol li { margin: 0 0 7px; }
-  .art-fig { margin: 16px 0 18px; background: var(--glass); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
-  .art-fig img { display: block; width: auto; max-width: 100%; height: auto; max-height: 420px; margin: 0 auto; background: #05080b; }
-  .art-fig figcaption { padding: 9px 12px; font-size: 12px; line-height: 1.55; color: var(--mut); }
-  .art-fig-cred { display: block; margin-top: 4px; font-size: 11px; color: #8fa6ad; overflow-wrap: anywhere; }
-  .art-rel { margin: 22px 0 0; border-top: 1px solid rgba(255, 255, 255, .08); padding-top: 14px; }
-  .art-rel-label { margin: 10px 0 6px; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--acc2); }
-  .art-chips { margin: 0; }
-  .art-refs { margin: 24px 0 8px; border-top: 1px solid rgba(255, 255, 255, .08); padding-top: 14px; }
-  .art-refs a { color: #c3d3d9; overflow-wrap: anywhere; }
-  .art-ol { font-size: 12.5px; line-height: 1.7; color: var(--mut); }
-  .art-small { font-size: 11.5px; line-height: 1.6; color: var(--mut); margin: 10px 0 0; }
-  /* v84: topic filter on the Articles list */
-  .art-filter { margin: 0 0 14px; flex-wrap: wrap; }
-  .art-off { display: none !important; }
-  @media (max-width: 440px) {
-    .art-title-lg { font-size: 20px; }
-    .art-body { font-size: 15px; }
-    .art-fig img { max-height: 280px; }
-    .topbar .title b#s-title { font-size: 15px; }
-  }
-  /* v106: at phone width the tab rows are horizontal scrollers, and a chip cut off flush at the
-     right edge reads as a broken layout rather than as "there is more". The fade says so, and the
-     end padding stops the last chip from touching the edge. */
-  @media (max-width: 759px) {
-    .vtabs, .vtools {
-      -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 26px), transparent);
-      mask-image: linear-gradient(90deg, #000 calc(100% - 26px), transparent);
-      padding-inline-end: 34px;
-      scroll-snap-type: x proximity;
-      scrollbar-width: none;
-    }
-    .vtabs > *, .vtools > * { scroll-snap-align: start; flex: 0 0 auto; }
-    /* v106: nothing may hang off the left edge of a phone. Both floating panels are pinned inside
-       the viewport instead of to a wide parent. */
-    #proj-lab { left: 8px !important; right: 8px !important; width: auto !important; max-width: none !important; max-height: calc(100% - 24px); }
-    #sel-card { left: 8px !important; right: 8px !important; max-width: calc(100vw - 16px) !important; }
-  }
-  /* v99x: the 3D to X-ray blend in the Imaging panel. One slider, two render paths. */
-  #blend-block { margin: 2px 0 8px; padding-bottom: 8px; border-bottom: 1px solid rgba(255, 255, 255, .1); }
-  #blend-head { margin: 0 0 4px; font-size: 12px; color: var(--mut); }
-  #blend-v { color: var(--acc2); font-variant-numeric: tabular-nums; }
-  #blend-block.off #blend-r { opacity: .45; }
-  #blend-note { margin: 6px 0 0; font-size: 11.5px; line-height: 1.45; color: var(--mut); }
-  #blend-note b { color: var(--warn); font-weight: 600; }
-  #blend-state { margin: 4px 0 0; font-size: 11.5px; line-height: 1.4; color: var(--warn); }
-  #probe-block { margin: 2px 0 8px; padding-bottom: 8px; border-bottom: 1px solid rgba(255, 255, 255, .1); }
-  #probe-head { margin: 0 0 4px; font-size: 12px; color: var(--mut); }
-  #probe-note { margin: 0 0 6px; font-size: 11.5px; line-height: 1.45; color: var(--mut); }
-  #probe-out { font-size: 11.5px; line-height: 1.5; }
-  #probe-out table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
-  #probe-out th { text-align: left; font-weight: 600; color: var(--mut); padding: 2px 6px 2px 0; border-bottom: 1px solid rgba(255,255,255,.12); }
-  #probe-out td { padding: 2px 6px 2px 0; vertical-align: top; }
-  #probe-out td.n { text-align: right; }
-  #probe-out td.t { white-space: nowrap; }
-  #probe-out .tbar { display: inline-block; height: 6px; border-radius: 3px; margin-left: 7px; vertical-align: middle; background: linear-gradient(90deg, rgba(79, 209, 197, .9), rgba(79, 209, 197, .35)); }
-  #probe-out .unk { color: var(--warn); }
-  #probe-sum { margin: 6px 0 0; color: var(--mut); }
-  #probe-warn { margin: 4px 0 0; color: var(--warn); }
-  /* v99x: while a projection is on, the plate is a narrow column and the selection chips were
-     sitting on the lower chest. They move into the empty canvas beside the plate, and at the
-     film end they go, because there is nothing on a film to select. */
-  body.proj-plate #sel-bar { left: auto !important; right: 10px !important; bottom: 12px !important; align-items: flex-end !important; max-width: 44% !important; }
-  body.proj-plate #sel-bar > div { justify-content: flex-end !important; }
-  body.proj-plate.blend-film #sel-bar { display: none !important; }
-  @media (max-width: 760px) { body.proj-plate #sel-bar { display: none !important; } }
-
-  /* v113: at phone widths the view row scrolled sideways and the last chip ("Side") was cut at the
-     edge, which reads as a broken control rather than as a scrollable row. Below 560 px both rows
-     wrap onto as many lines as they need. This sits at the end of the stylesheet on purpose: an
-     earlier media block sets .vtabs to nowrap, and order decides between equal selectors. */
-
-  /* ---- v180: Arabic, slice 1. Direction and font are set on the containers the slice owns
-     (#viewer, #tabbar, the organ sheet), not on <html>, because the screens that stay English in
-     this slice - cases, ladders, articles - must keep their own reading direction. ---- */
-  #viewer[dir="rtl"], #tabbar[dir="rtl"], .msheet[dir="rtl"] {
-    font-family: "Noto Naskh Arabic", "Noto Sans Arabic", "Segoe UI", Tahoma, system-ui, sans-serif;
-  }
-  #viewer[dir="rtl"] *, #tabbar[dir="rtl"] *, .msheet[dir="rtl"] * {
-    letter-spacing: 0 !important;
-    text-transform: none !important;
-  }
-  #viewer[dir="rtl"] p, #viewer[dir="rtl"] .small, #viewer[dir="rtl"] li,
-  .msheet[dir="rtl"] p, .msheet[dir="rtl"] .small, .msheet[dir="rtl"] li { line-height: 1.8; }
-  #viewer[dir="rtl"] .chip, #viewer[dir="rtl"] button, #tabbar[dir="rtl"] button,
-  .msheet[dir="rtl"] .chip, .msheet[dir="rtl"] button { white-space: nowrap; }
-  #viewer.active[dir="rtl"] #sheet-head::before { content: "أدوات التحكم"; letter-spacing: 0; text-transform: none; font-family: "Noto Naskh Arabic", "Noto Sans Arabic", "Segoe UI", Tahoma, system-ui, sans-serif; }
-  /* v181: the same treatment for the rest of the interface, now that every screen is Arabic */
-  #stage[dir="rtl"] { font-family: "Noto Naskh Arabic", "Noto Sans Arabic", "Segoe UI", Tahoma, system-ui, sans-serif; }
-  #stage[dir="rtl"] * { letter-spacing: 0 !important; text-transform: none !important; }
-  #stage[dir="rtl"] p, #stage[dir="rtl"] .small, #stage[dir="rtl"] li { line-height: 1.8; }
-  #stage[dir="rtl"] .chip, #stage[dir="rtl"] button, #stage[dir="rtl"] .dock-btn { white-space: nowrap; }
-  #stage[dir="rtl"] .dock-btn, #stage[dir="rtl"] .panel h3 { text-align: center; }
-  /* v181: a selected card inside a sheet is a filled accent surface, so its foreground has to be
-     defined for it rather than inherited: the note line kept the muted token and disappeared. */
-  .msheet .chip[aria-pressed="true"], html[data-theme="light"] .msheet .chip[aria-pressed="true"] { color: #05191b; }
-  .msheet .chip[aria-pressed="true"] .small,
-  html[data-theme="light"] .msheet .chip[aria-pressed="true"] .small { color: #0a2b30; opacity: 1; }
-  #viewer[dir="rtl"] #sel-name { white-space: normal; }
-  #viewer[dir="rtl"] #sel-bar, #viewer[dir="rtl"] #sel-bar > div { flex-wrap: wrap !important; max-width: 100%; }
-  #viewer[dir="rtl"] #sel-bar .chip, #viewer[dir="rtl"] #sel-bar button { flex: 0 1 auto; min-width: 0; }
-  #viewer[dir="rtl"] #sel-bar { left: 8px; right: 8px; }
-  [data-ltr], bdi[dir="ltr"] { unicode-bidi: isolate; }
-  .ar-ltr { display: block; direction: ltr; text-align: right; unicode-bidi: isolate; }
-  #organ .art[dir="ltr"] h3::before { content: "EN"; display: inline-block; font-size: 9px; letter-spacing: .08em; padding: 0 5px;
-    margin: 0 6px 0 0; border-radius: 6px; border: 1px solid var(--line); color: var(--mut); vertical-align: 1px; }
-  #organ .ar-ltr::before { content: "EN"; display: inline-block; font-size: 9px; letter-spacing: .08em; padding: 0 5px;
-    margin: 0 6px 0 0; border-radius: 6px; border: 1px solid var(--line); color: var(--mut); vertical-align: 1px; }
-  .en-tag { display: inline-block; font-size: 9px; letter-spacing: .08em; padding: 0 5px; border-radius: 6px; border: 1px solid var(--line); color: var(--mut); margin-inline-end: 6px; vertical-align: 1px; }
-  #sc-src { overflow-wrap: anywhere; line-height: 1.6 !important; }
-  #viewer[dir="rtl"] #struct-card { padding-bottom: 6px; }
-  #viewer[dir="rtl"] #sc-src { padding-inline-end: 46px; }
-  /* the plate's chevron floats over the panel's bottom-right corner; the scroll area keeps a floor
-     under the card so the last line can be scrolled clear of it instead of ending under it */
-  #viewer[dir="rtl"] #tab-layers { padding-bottom: 64px; }
-  #sc-dict { margin-top: 4px; font-size: 12px; line-height: 1.9; }
-  #sc-dict .ar-dict { font-size: 14px; color: var(--acc, #5eead4); unicode-bidi: isolate; }
-  #sc-dict .ar-dict-note { display: block; font-size: 10.5px; color: var(--mut); margin-top: 1px; }
-</style>
-<style id="radieye-theme-v107">
-/* v107: three palettes plus follow-the-device. Every surface the app draws reads these tokens;
-   the handful of rules that still hardcode a colour are overridden at the bottom of this block. */
-html[data-theme="night"] {
-  --bg: #04080a; --bg2: #070e12; --glass: rgba(8, 16, 20, .86); --line: rgba(79, 209, 197, .13);
-  --acc: #3fae9f; --acc2: #78cfc6; --txt: #b9c8ce; --mut: #6d7f87; --warn: #cf9a5e; --ok: #63b487; --bad: #d0736f;
-}
-html[data-theme="light"] {
-  --bg: #f2f6f7; --bg2: #ffffff; --glass: rgba(255, 255, 255, .92); --line: rgba(13, 76, 88, .16);
-  --acc: #0f7f74; --acc2: #0a5f58; --txt: #10222a; --mut: #4a636e; --warn: #8a4f06; --ok: #14663a; --bad: #a32118;
-}
-html[data-theme="light"] #stage { background: radial-gradient(circle at 50% 30%, #e3eef0 0%, var(--bg) 68%); }
-html[data-theme="light"] #stage::before { background-image: radial-gradient(rgba(13, 76, 88, .08) 1px, transparent 1px); }
-html[data-theme="light"] .mpanel,
-html[data-theme="light"] .sheet,
-html[data-theme="light"] .msheet .mpanel,
-html[data-theme="light"] .art-card,
-html[data-theme="light"] .art-postlink,
-html[data-theme="light"] #sel-card,
-html[data-theme="light"] .vpanel,
-html[data-theme="light"] .kv,
-html[data-theme="light"] .item { background: var(--bg2); color: var(--txt); }
-html[data-theme="light"] .btn { color: #ffffff; }
-html[data-theme="light"] .icon { background: #ffffff; color: var(--acc); }
-html[data-theme="light"] .icon.on { background: var(--acc); color: #ffffff; }
-html[data-theme="light"] #viewer-status { background: rgba(255, 255, 255, .92); color: var(--txt); }
-html[data-theme="light"] .art-frame { background: #dfe8ea; }
-html[data-theme="light"] .art-sum-ar { color: #35505a; }
-html[data-theme="light"] .chip { background: #ffffff; }
-html[data-theme="light"] .chip.on,
-html[data-theme="light"] .chip[aria-pressed="true"] { background: var(--acc); color: #ffffff; }
-html[data-theme="light"] #proj-lab { background: var(--bg2); color: var(--txt); }
-html[data-theme="light"] .sheet-scrim { background: rgba(16, 34, 42, .35); }
-html[data-theme="night"] .art-card,
-html[data-theme="night"] .mpanel { background: var(--bg2); }
-</style>
-<style id="radieye-fx-v74">
-  /* Clinical glass surfaces & crisp micro-interactions */
-  .vpanel, #sel-card, .panel {
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    box-shadow: 0 12px 34px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.06);
-  }
-  .chip, .btn {
-    transition: transform .16s ease, border-color .18s ease, background-color .18s ease, box-shadow .18s ease;
-  }
-  .chip:hover, .btn:hover { transform: translateY(-1px); border-color: rgba(94, 234, 212, 0.45); }
-  /* v99a: the press shrink lives in the v97 block as the individual `scale` property. This rule set
-     the same shrink again as a transform, so the two multiplied to 0.9216 instead of 0.96. */
-  .chip[aria-pressed="true"], .btn.acc {
-    box-shadow: 0 0 0 1px rgba(94, 234, 212, 0.45), 0 0 14px rgba(94, 234, 212, 0.16);
-  }
-  .layer.active { animation: reLayerIn .26s cubic-bezier(.22, .61, .36, 1) both; }
-  @keyframes reLayerIn {
-    from { opacity: 0; transform: translateY(6px) scale(.992); }
-    to { opacity: 1; transform: translateY(0) scale(1); }
-  }
-
-  /* 3D Viewer loading shimmer scan-line */
-  #viewer-status.loading-fx {
-    background: linear-gradient(90deg, rgba(15,23,29,.88) 0%, rgba(94,234,212,.22) 50%, rgba(15,23,29,.88) 100%);
-    background-size: 220% 100%;
-    animation: reLoadScan 1.5s ease-in-out infinite;
-    border: 1px solid rgba(94,234,212,.35);
-    padding: 6px 14px;
-    border-radius: 999px;
-  }
-  @keyframes reLoadScan {
-    0% { background-position: 100% 0; }
-    100% { background-position: -100% 0; }
-  }
-
-  /* X-ray beam sweep overlay inside 3D host */
-  #re-xray-beam {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    overflow: hidden;
-    z-index: 3;
-    border-radius: inherit;
-    opacity: 0;
-    transition: opacity .28s ease;
-  }
-  #re-xray-beam.on { opacity: 1; }
-  #re-xray-beam::before {
-    content: "";
-    position: absolute;
-    left: 0; right: 0; height: 22%;
-    background: linear-gradient(180deg, transparent 0%, rgba(94,234,212,.14) 45%, rgba(190,255,248,.42) 50%, rgba(94,234,212,.14) 55%, transparent 100%);
-    box-shadow: 0 0 28px rgba(94,234,212,.35);
-    animation: reBeamSweep 3.2s cubic-bezier(.45, .05, .55, .95) infinite;
-  }
-  @keyframes reBeamSweep {
-    0% { top: -24%; }
-    50% { top: 100%; }
-    100% { top: -24%; }
-  }
-
-  /* Vital rhythm badge (Heart ~72 bpm / Breathe ~14 /min) */
-  #re-vital-badge {
-    position: absolute;
-    left: 12px;
-    bottom: 12px;
-    z-index: 4;
-    pointer-events: none;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 4px 10px;
-    border-radius: 999px;
-    font-size: 11px;
-    color: #dff8f5;
-    background: rgba(10, 17, 22, 0.72);
-    border: 1px solid rgba(94, 234, 212, 0.35);
-    backdrop-filter: blur(8px);
-    opacity: 0;
-    transform: translateY(4px);
-    transition: opacity .25s ease, transform .25s ease;
-  }
-  #re-vital-badge.on { opacity: 1; transform: translateY(0); }
-  #re-vital-dot {
-    width: 8px; height: 8px; border-radius: 50%;
-    background: #ff6b6b;
-    box-shadow: 0 0 10px rgba(255, 107, 107, 0.85);
-    animation: reHeartBeat 0.83s ease-in-out infinite;
-  }
-  #re-vital-badge.breath #re-vital-dot {
-    background: #5eead4;
-    box-shadow: 0 0 10px rgba(94, 234, 212, 0.85);
-    animation: reBreathPulse 4.2s ease-in-out infinite;
-  }
-  @keyframes reHeartBeat {
-    0%, 100% { transform: scale(1); opacity: .75; }
-    15% { transform: scale(1.45); opacity: 1; }
-    30% { transform: scale(1.05); opacity: .85; }
-    45% { transform: scale(1.3); opacity: 1; }
-  }
-  @keyframes reBreathPulse {
-    0%, 100% { transform: scale(.85); opacity: .55; }
-    50% { transform: scale(1.45); opacity: 1; }
-  }
-
-  /* Quiz tactile feedback animations */
-  .re-correct-pop {
-    animation: reCorrectPop .38s cubic-bezier(.18, .89, .32, 1.28) !important;
-    box-shadow: 0 0 0 1px rgba(94, 234, 212, .7), 0 0 18px rgba(94, 234, 212, .25) !important;
-  }
-  .re-wrong-shake {
-    animation: reWrongShake .34s ease !important;
-  }
-  @keyframes reCorrectPop {
-    0% { transform: scale(1); }
-    45% { transform: scale(1.035); }
-    100% { transform: scale(1); }
-  }
-  @keyframes reWrongShake {
-    0%, 100% { transform: translateX(0); }
-    20% { transform: translateX(-5px); }
-    45% { transform: translateX(5px); }
-    70% { transform: translateX(-3px); }
-    85% { transform: translateX(2px); }
-  }
-
-  /* Organ selection ripple feedback on 3D host */
-  #re-focus-ring {
-    position: absolute;
-    left: 50%; top: 50%;
-    width: 110px; height: 110px;
-    margin: -55px 0 0 -55px;
-    border: 2px solid rgba(94, 234, 212, 0.75);
-    border-radius: 50%;
-    pointer-events: none;
-    z-index: 3;
-    opacity: 0;
-  }
-  #re-focus-ring.pulse {
-    animation: reFocusRing .75s cubic-bezier(.16, .84, .44, 1) forwards;
-  }
-  @keyframes reFocusRing {
-    0% { opacity: .9; transform: scale(.45); }
-    100% { opacity: 0; transform: scale(1.75); }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .layer.active, #viewer-status.loading-fx, #re-xray-beam::before,
-    #re-vital-dot, .re-correct-pop, .re-wrong-shake, #re-focus-ring.pulse {
-      animation: none !important;
-    }
-    .chip, .btn { transition: none !important; }
-  }
-</style>
-<style id="radieye-v76-css">
-  #dicom-dock-modal.split-mode {
-    inset: 0 auto 0 0 !important;
-    width: min(50vw, 720px) !important;
-    border-right: 1px solid rgba(94, 234, 212, 0.35);
-    background: rgba(7, 12, 15, 0.96) !important;
-  }
-  @media (max-width: 859px) {
-    #dicom-dock-modal.split-mode { width: 100% !important; inset: 0 !important; border-right: none; }
-  }
-  .re-ar-sub { font-size: 11px; color: #5eead4; margin-inline-start: 6px; font-weight: 400; }
-  @media (max-width: 640px) {
-    .vtabs { display: flex; flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; gap: 6px; padding-bottom: 4px; scrollbar-width: thin; }
-    .vtabs .chip { flex: 0 0 auto; white-space: nowrap; }
-  }
-</style>
-<style id="radieye-v80-css">
-  /* Visible error state: shown when a section or an organ sheet fails to render. */
-  .re-error { position: fixed; inset: 0; z-index: 9000; display: grid; place-items: center; padding: 20px; background: rgba(4, 9, 12, .82); backdrop-filter: blur(3px); }
-  .re-error-card { width: min(440px, 100%); background: #0d1a21; border: 1px solid var(--line); border-radius: 18px; padding: 18px; box-shadow: 0 18px 50px rgba(0,0,0,.5); }
-  .re-error-card h2 { margin: 4px 0 8px; font-size: 20px; }
-  .re-error-card p { margin: 0 0 8px; }
-  .re-error-card a { color: var(--acc2); }
-  /* Contact and report links in the intro footer. */
-  .disc .re-contact { display: inline-block; margin-top: 6px; }
-  .disc .re-contact a { color: var(--acc2); white-space: nowrap; }
-
-  /* v97 - game feel, phase 1: press feedback, tap ring. Uses the individual `scale` property so it composes with any existing transform. */
-  :root { --dur-fast: 120ms; --dur-med: 240ms; --ease-spring: cubic-bezier(.34, 1.56, .64, 1); }
-  :where(button, .btn, .chip, .tab, .vtab, [role="button"], [role="tab"], summary) { transition: scale var(--dur-fast) var(--ease-spring), box-shadow var(--dur-fast) var(--ease); }
-  :where(button, a[href], .btn, .chip, .tab, .vtab, [role="button"], [role="tab"], summary) { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
-  button:not(:disabled):active, .btn:active, .chip:active, .tab:active, .vtab:active, [role="button"]:active, [role="tab"]:active, summary:active { scale: .96; transition-duration: 60ms; }
-  .organ:active { scale: .94; filter: brightness(1.3); }
-  .jx-ring { position: fixed; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; border: 2px solid var(--acc); pointer-events: none; z-index: 9999; animation: jxRing 520ms var(--ease) forwards; }
-  @keyframes jxRing { from { transform: scale(1); opacity: .65; } to { transform: scale(5.5); opacity: 0; } }
-  @media (prefers-reduced-motion: reduce) { .jx-ring { display: none; } }
-  
-  /* v98 - game feel, phase 2: swipe the organ sheet away, quicker close, scroll shadow, toast */
-  .sheet .grab { position: relative; cursor: grab; touch-action: none; transition: background-color var(--dur-fast), width var(--dur-fast) var(--ease); }
-  .sheet .grab::before { content: ""; position: absolute; inset: -14px -64px -10px; }
-  .sheet .grab:active { cursor: grabbing; width: 56px; background: rgba(255, 255, 255, .4); }
-  #organ:not(.active) .sheet { transition-duration: .32s; transition-timing-function: cubic-bezier(.4, 0, 1, 1); }
-  .sheet::after { content: ""; position: absolute; left: 12px; right: 12px; top: 19px; height: 14px; background: linear-gradient(rgba(0, 0, 0, .4), transparent); opacity: 0; transition: opacity .2s; pointer-events: none; z-index: 2; }
-  .sheet.is-scrolled::after { opacity: 1; }
-  .jx-toast { position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + 24px); translate: -50% 12px; max-width: min(88vw, 420px); padding: 10px 16px; border-radius: 999px; background: var(--glass); border: 1px solid var(--line); color: var(--txt); font-size: 13px; text-align: center; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); opacity: 0; pointer-events: none; z-index: 10000; transition: opacity .25s var(--ease), translate .25s var(--ease); }
-  .jx-toast.show { opacity: 1; translate: -50% 0; }
-  
-  /* v99 - game feel, phase 3: progress bars fill, badges */
-  #s-list .progress i { animation: jxFill .8s var(--ease) both; }
-  @keyframes jxFill { from { width: 0; } }
-  .jx-badge { background: rgba(79, 209, 197, .1); box-shadow: 0 0 12px rgba(79, 209, 197, .25); }
-    @media (max-width: 560px) {
-    .vtools, .vtabs { flex-wrap: wrap; overflow-x: visible; row-gap: 5px; }
-    .vtools.more, .vtabs.more, #lib-tabs.more { -webkit-mask-image: none; mask-image: none; }
-    .vtools .chip, .vtabs .chip { font-size: 11px; padding: 5px 8px; height: auto; }
-  }
-
-  /* v125: the user's technical package, mapped onto the selectors this tree actually has. Every rule
-     below names something that exists; the names in his package that do not exist here (.glass, .sheet,
-     .organ-sheet, .bottom-sheet, .anatomy-top-badges) were dropped rather than pasted dead. */
-  @media (max-width: 768px) {
-    #proj-lab, #cut-pill, .jx-toast, #re-modal, .re-error, .msheet, .vpanel, .topbar {
-      backdrop-filter: none !important;
-      -webkit-backdrop-filter: none !important;
-    }
-    /* a solid background where the blur used to be, so nothing turns see-through */
-    #proj-lab { background: #0a1116; }
-    #cut-pill { background: rgba(24, 18, 8, .96); }
-    .jx-toast { background: #0e1a20; }
-    .re-error, #re-modal { background: rgba(4, 9, 12, .96); }
-    .msheet { background: #0a1116; }
-  }
-  input[type="range"] { accent-color: #2dd4bf; }
-  * { scrollbar-color: #2dd4bf rgba(255, 255, 255, .08); }
-  ::-webkit-scrollbar { width: 8px; height: 8px; }
-  ::-webkit-scrollbar-thumb { background: #2dd4bf; border-radius: 8px; }
-  ::-webkit-scrollbar-track { background: rgba(255, 255, 255, .06); }
-  /* the chip rows keep their hidden scrollbar: they wrap or scroll without one by design */
-  .vtabs::-webkit-scrollbar, .vtools::-webkit-scrollbar, #lib-tabs::-webkit-scrollbar, #pose-tabs::-webkit-scrollbar { display: none; }
-  .vtabs, .vtools, #lib-tabs, #pose-tabs { scrollbar-width: none; }
-  .topbar .chips { flex-wrap: wrap; }
-  @media (min-width: 481px) {
-    .topbar .title b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  }
-
-  /* v128: the redesign's navigation model. Four destinations, one bar. */
-  #tabbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; display: flex; height: calc(62px + env(safe-area-inset-bottom, 0px));
-    padding-bottom: env(safe-area-inset-bottom, 0px); background: #0a1217; border-top: 1px solid var(--line); }
-  #tabbar button { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
-    /* v131: 3.95:1 measured by axe on the inactive labels; #6b8492 is 4.8:1 on the same #0a1217 bar */
-    background: none; border: 0; color: #6b8492; font: 500 10px/1 -apple-system, "Segoe UI", Roboto, sans-serif; letter-spacing: .02em; }
-  #tabbar button svg { width: 19px; height: 19px; }
-  #tabbar button[aria-current="page"] { color: #5eead4; }
-  /* v136: the update bar sits directly above the tab bar, opaque, so it reads as chrome and not as content */
-  #update-bar { position: fixed; left: 0; right: 0; bottom: calc(62px + env(safe-area-inset-bottom, 0px)); z-index: 70; display: flex; align-items: center; justify-content: center; gap: 12px; padding: 9px 12px; background: #0e1a21; border-top: 1px solid var(--line); box-shadow: 0 -8px 22px rgba(0, 0, 0, .45); font-size: 12.5px; color: var(--txt); }
-  #update-bar.hide { display: none; }
-  #update-bar button { background: var(--acc); color: #05191b; border: 0; border-radius: 999px; padding: 6px 14px; font-weight: 700; font-size: 12.5px; }
-  body { padding-bottom: calc(62px + env(safe-area-inset-bottom, 0px)); }
-  @media (max-width: 899px) {
-    #viewer.active .vtools, #viewer.active .vtabs { display: none; }
-    /* v129: two navigation models on one screen is worse than a temporarily unreachable control.
-       The mode row goes; Explore/Imaging/Practice are reached from the dock, the sheet and Progress. */
-    .vmode-row, #vmode-row, .layer .modes { display: none; }
-    .layer.active .chips .vmode { display: none; }
-    #vseg { display: flex; gap: 4px; margin: 0 14px 8px; background: rgba(255, 255, 255, .04); border: 1px solid var(--line); border-radius: 12px; padding: 3px; }
-    #vseg button { flex: 1; text-align: center; font-size: 12.5px; font-weight: 600; color: #8ea6b2; padding: 7px 0; border-radius: 9px; background: none; border: 0; }
-    #vseg button[aria-pressed="true"] { background: rgba(94, 234, 212, .14); color: #5eead4; box-shadow: inset 0 0 0 1px rgba(94, 234, 212, .25); }
-    #vdock { position: absolute; left: 14px; right: 14px; bottom: 14px; display: flex; z-index: 5;
-      background: rgba(12, 22, 28, .97); border: 1px solid rgba(148, 180, 193, .2); border-radius: 16px; padding: 5px; }
-    #vdock button { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 9.5px;
-      color: #a9bfc8; background: none; border: 0; padding: 6px 0; border-radius: 11px; letter-spacing: .02em; }
-    #vdock button[aria-pressed="true"] { color: #5eead4; background: rgba(94, 234, 212, .1); }
-    #vdock svg { width: 17px; height: 17px; }
-  /* v136: a control that needs the model is visibly off until the model is there */
-  #vdock[data-ready="false"] [data-dock="layers"], #vdock[data-ready="false"] [data-dock="poses"] { opacity: .38; cursor: default; }
-    /* the dock owns the bottom of the plate: the hint and the credit sit above it, not under it */
-    #viewer.active #viewer-status { bottom: 0; }
-    /* the plate stays clean: the credit now lives in the Layers sheet */
-
-  }
-
-  /* v129: the plate stays clean at every width, not just on a phone: the credit and the modality
-     badge live in the Layers sheet. */
-  #viewer.active .plate-credit, #viewer.active #plate-credit, #viewer.active .plate-badge,
-  #viewer.active #mod-tag { display: none !important; }
-  /* v129: with the dock carrying Layers and Poses, the old tab row keeps only the language toggle on
-     a tablet, and it sat under the section bar, clipped. It moves up. */
-  @media (min-width: 900px) {
-    /* the tool row sat under the section bar and was clipped by it */
-    #viewer.active { padding-bottom: 74px; }
-    /* the credit block at the foot of the panel was cut by the panel's edge */
-    #viewer.active .vpanel { padding-bottom: 28px; scrollbar-width: thin; }
-  }
-  /* v129: same problem as the dock: the Map/3D switch was styled only on a phone and rendered as two
-     bare browser buttons on a tablet. */
-  #vseg { display: flex; gap: 4px; margin: 0 14px 8px; background: rgba(255, 255, 255, .04); border: 1px solid var(--line); border-radius: 12px; padding: 3px; }
-  #vseg button { flex: 1; text-align: center; font-size: 12.5px; font-weight: 600; color: #8ea6b2; padding: 7px 0; border-radius: 9px; background: none; border: 0; }
-  #vseg button[aria-pressed="true"] { background: rgba(94, 234, 212, .14); color: #5eead4; box-shadow: inset 0 0 0 1px rgba(94, 234, 212, .25); }
-  /* v129: the map's search field, filter chips and scan row are anchored to the bottom of the stage,
-     which ran under the dock. The stage now ends above it. */
-  @media (max-width: 899px) {
-    /* The plate and the map's own dock both ran under the section bar, so their bottom edges were cut
-       by it: that is the band of clipped rounded shapes. Both now end above the bar. */
-    #viewer.active #viewer-host { margin-bottom: 80px; }
-  }
-  /* v139: the tab bar is fixed at every width, so the map dock clears it at every width. */
-  #map .dock { margin-bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
-  /* v129: the dock was styled only inside the phone media query, so on a tablet its four buttons
-     rendered as bare browser buttons in the plate's top-left corner. Same rules, all widths. */
-  #vdock { position: absolute; left: 14px; right: 14px; bottom: 14px; display: flex; z-index: 5;
-    background: rgba(12, 22, 28, .97); border: 1px solid rgba(148, 180, 193, .2); border-radius: 16px; padding: 5px; }
-  #vdock button { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 9.5px;
-    color: #a9bfc8; background: none; border: 0; padding: 6px 0; border-radius: 11px; letter-spacing: .02em; }
-  #vdock button[aria-pressed="true"] { color: #5eead4; background: rgba(94, 234, 212, .1); }
-  #vdock svg { width: 17px; height: 17px; }
-  /* v136: a control that needs the model is visibly off until the model is there */
-  #vdock[data-ready="false"] [data-dock="layers"], #vdock[data-ready="false"] [data-dock="poses"] { opacity: .38; cursor: default; }
-  #viewer.active #viewer-status { bottom: 86px; }
-  /* v156: the status line was a full-width bar at the top, and on a phone it ran under the floating
-     secondary row. It is now one compact pill, top-left, one line, clipped with an ellipsis. */
-  #viewer.active #viewer-status { position:fixed !important; left:8px !important; right:auto !important; top:calc(6px + env(safe-area-inset-top, 0px)) !important;
-    bottom:auto !important; max-width:min(58vw, 260px); padding:5px 10px; border-radius:999px; border:1px solid rgba(255,255,255,.14);
-    background:rgba(8,18,23,.86); text-align:left; font-size:11px; line-height:1.25; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; z-index:6; }
-
-  /* v129: the screen that is not showing kept its layout, so the map's filter chips sat under the dock
-     and were clipped by it on the 3D screen. Hidden without collapsing the box, so the canvas keeps
-     its size for the renderer. */
-  #map:not(.active), #viewer:not(.active) { visibility: hidden !important; pointer-events: none !important; }
-  /* v129: the old mode row never shares the screen with the new navigation, at any width. */
-  #viewer.active .vmode, #viewer.active .chips .vmode { display: none !important; }
-  /* v129: the sheet is a sheet on a phone and a permanent right-hand panel above 900 px, and it takes
-     71% of the height with a grab handle so it reads as something that was pulled up. */
-  @media (max-width: 899px) {
-    /* the panel is a flex item and was being shrunk to its content (377 px of 844); the basis pins
-       the sheet at 71% of the screen */
-    #viewer.active .vpanel { flex: 0 0 71vh; min-height: 71vh; height: 71vh; max-height: 71vh; border-radius: 22px 22px 0 0; border-top: 1px solid rgba(94, 234, 212, .2);
-      box-shadow: 0 -20px 50px rgba(0, 0, 0, .6); background: #0b161c; }
-    /* v138: the band does not scroll and is opaque; Close is centred in it at the right */
-    /* v138: the sheet is a column now: a fixed band, then a scroll body */
-    #viewer.active .vpanel { display: flex; flex-direction: column; overflow: hidden !important; }
-    #viewer.active #sheet-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
-    /* v138: the structures list was a 170 px nested scroller inside the sheet, so an expanded group
-       ended in a sliced row and its last chip was only reachable by scrolling a second container.
-       In the sheet it grows to its full height and the sheet body is the only scroller. */
-    #viewer.active #struct-list { max-height: none !important; overflow: visible !important; }
-    #viewer.active #sheet-head { position: sticky; top: 0; z-index: 9; display: flex; align-items: center; justify-content: flex-end; height: 32px; margin: 0 -12px 6px; padding: 0 12px; background: #0b161c; border-bottom: 1px solid rgba(255, 255, 255, .06); }
-    #viewer.active #sheet-close { position: static; float: none; font-size: 11px; padding: 4px 10px; height: auto; }
-    #viewer.active .vpanel::before { content: ""; display: block; width: 40px; height: 4px; border-radius: 3px;
-      background: #31474f; margin: 9px auto 6px; }
-    /* v132 UX polish: keep Layers sheet controls clear of #tabbar */
-    #viewer.active .vpanel {
-      box-sizing: border-box !important;
-      padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px)) !important;
-      overflow-y: auto !important;
-    }
-    /* v136: the sheet was 71vh as a flex item and there was no room for it, so its box started at
-       547 px on an 844 px screen and ended at 1146 - 302 px below the viewport, under the tab bar.
-       The column now ends above the bar and the sheet is capped to what is left between the plate
-       and the bar, so its bottom edge is on screen and its last row is reachable by scrolling the
-       panel itself. */
-    #viewer.active { padding-bottom: calc(62px + env(safe-area-inset-bottom, 0px)); }
-    #viewer.active .vpanel {
-      /* the sheet is pinned to the space above the tab bar instead of being a flex item that overflows */
-      position: absolute !important;
-      left: 12px; right: 12px;
-      bottom: calc(62px + env(safe-area-inset-bottom, 0px) + 8px);
-      flex: 0 0 auto !important;
-      height: auto !important;
-      min-height: 0 !important;
-      /* v137: the sheet may not eat the plate. Its top edge stops at least 34vh below the top of the
-         plate, so the plate keeps a usable floor at every scroll position, and the sheet never
-         exceeds 60vh. --plate-top is written by resize() from the plate's own rect. */
-      max-height: min(60vh, calc(100vh - 62px - env(safe-area-inset-bottom, 0px) - 8px - var(--plate-top, 155px) - 34vh)) !important;
-      z-index: 6;
-      margin-bottom: 0;
-    }
-  }
-  /* v132 UX polish: hide bottom tabbar on intro splash, soften hint-pill, fade masks, single-row case filters */
-  body.on-intro { padding-bottom: 0 !important; }
-  body.on-intro #tabbar { display: none !important; }
-  .hint-pill { border: 0 !important; background: transparent !important; pointer-events: none !important; opacity: .82; padding: 2px 4px !important; }
-  #sys-legend { -webkit-mask-image: linear-gradient(to right, #000 84%, transparent 100%); mask-image: linear-gradient(to right, #000 84%, transparent 100%); padding-right: 28px; }
-  .cases-filter-row { flex-wrap: nowrap !important; overflow-x: auto !important; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-bottom: 4px; -webkit-mask-image: linear-gradient(to right, #000 90%, transparent 100%); mask-image: linear-gradient(to right, #000 90%, transparent 100%); }
-  .cases-filter-row::-webkit-scrollbar { display: none; }
-  .cases-filter-row .chip { flex: 0 0 auto; white-space: nowrap; }
-  @media (max-width: 899px) {
-
-    /* v108 moved every joint row into region groups, so these chips no longer switch anything */
-    #viewer.active #pose-tabs { display: none !important; }
-    /* v129: the joint controls are cells, two to a row, each with its own value and slider. The slider
-       keeps its full -180..180 range; only the cell around it is new. */
-    #viewer.active .pgroup, #viewer.active .joint-box { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    #viewer.active .pgroup .pslide, #viewer.active .joint-box .pslide { margin: 0; padding: 8px 9px 6px; border: 1px solid rgba(255,255,255,.09);
-      border-radius: 12px; background: rgba(255,255,255,.03); }
-    #viewer.active .joint-box .pslide .sim-read, #viewer.active .pgroup .pslide .sim-read { font-size: 10.5px; gap: 4px; }
-    #viewer.active .joint-box .pslide input[type=range], #viewer.active .pgroup .pslide input[type=range] { width: 100%; margin: 4px 0 0; }
-    #viewer.active .joint-box .pslide .small, #viewer.active .pgroup .pslide .small { font-size: 9.5px; margin-top: 2px; }
-  }
-
-  /* v129: the organ-selected state is one chrome row: name and meta on the left, one primary action on
-     the right, and the secondary controls beside it as compact buttons. Nothing is dropped. */
-  @media (max-width: 899px) {
-    /* the 440 px rule pinned the bar to the top-left corner; the redesign puts it above the dock,
-       in one row, so these win over it */
-    /* when a sheet is open it is the detail view, so the organ bar steps out of its way */
-    #viewer:has(#vdock [data-dock][aria-pressed="true"]) #sel-bar { display: none !important; }
-    #viewer.active #sel-bar.hide { display: none !important; }
-    #viewer.active #sel-bar { position: fixed !important; left: 14px !important; right: 14px !important; top: auto !important; bottom: 96px !important;
-      max-width: none !important; display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important; align-items: center;
-      gap: 8px; background: #0b1519 !important; border: 1px solid rgba(94, 234, 212, .22); border-radius: 14px; padding: 8px 9px 8px 13px;
-      box-shadow: 0 -8px 24px rgba(0, 0, 0, .55); }
-    #viewer.active #sel-bar > div:last-child { display: flex; flex-direction: row; align-items: center; gap: 6px; flex: 1 1 auto; justify-content: flex-end; }
-    #viewer.active #sel-bar #sel-name { background: none; border: 0; padding: 0; font-size: 13px; font-weight: 650; color: #e9f3f6; }
-    #viewer.active #sel-bar #sel-meta { display: none; }
-    #viewer.active #sel-bar #sel-open { order: 2; background: #5eead4; color: #04211c; font-weight: 700; font-size: 12px; padding: 10px 13px; border-radius: 10px; border: 0; }
-    #viewer.active #sel-bar #sel-isolate, #viewer.active #sel-bar #sel-iso-sys { order: 1; font-size: 11px; padding: 6px 9px;
-      color: #e9f3f6 !important; background: rgba(255,255,255,.08) !important; border: 1px solid rgba(94,234,212,.35) !important; }
-    #viewer.active #sel-bar { z-index: 9 !important; }
-    #viewer.active #sel-bar #sel-clear { order: 3; }
-  }
-  /* v139: a closed sheet stays closed; the v138 flex rule outranked .vpanel.collapsed. */
-  @media (max-width: 899px) { #viewer.active .vpanel.collapsed { display: none; } }
-  /* v140 */
-  .msheet { bottom: calc(62px + env(safe-area-inset-bottom, 0px)); }
-  /* v141: Learn is a full screen; every control answers a press; the legend sits under the figure. */
-  .msheet { padding: 0; background: #0a1116; }
-  .msheet .mpanel { width: 100%; max-width: 640px; max-height: 100%; height: 100%; margin: 0 auto; overflow-y: auto; border: 0; border-radius: 0; }
-  .mgroup { margin: 14px 6px 4px; font-size: 13px; color: #5eead4; }
-  #menu-close { align-self: flex-end; min-height: 44px; }
-  button, .chip { transition: transform 120ms ease-out, filter 120ms ease-out; -webkit-tap-highlight-color: transparent; }
-  button:not(:disabled):active, .chip:active { transform: scale(.95); filter: brightness(1.3); }
-  .msheet .mpanel { animation: rise 220ms ease-out; }
-  @keyframes rise { from { transform: translateY(16px); opacity: 0; } }
-  #map .map-stage #sys-legend { bottom: 8px; }
-  #map .map-stage { padding-bottom: 34px; }
-  @media (prefers-reduced-motion: reduce) { .msheet .mpanel { animation: none; } button, .chip { transition: none; } }
-  #lesion-note { position: absolute; top: 8px; left: 8px; right: 8px; z-index: 5; padding: 8px 10px; font-size: 12px; line-height: 1.5; background: rgba(10, 17, 22, .92); color: #e9f3f6; border: 1px solid var(--line); border-radius: 10px; }
-  #angle-tag { position: absolute; left: 8px; top: 8px; z-index: 6; padding: 6px 12px; border-radius: 999px; background: #0a1116; color: #5eead4; font-weight: 700; }
-  #tool-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; flex: none; }
-  #tool-grid button { min-height: 48px; text-align: center; border: 1px solid var(--line); border-radius: 12px; }
-  body.low-end * { animation: none !important; transition: none !important; backdrop-filter: none !important; box-shadow: none !important; }
-</style>
+<link rel="stylesheet" href="./css/00-tokens.css">
+<link rel="stylesheet" href="./css/01-base.css">
+<link rel="stylesheet" href="./css/02-theme.css" id="radieye-theme-v107">
+<link rel="stylesheet" href="./css/03-fx.css" id="radieye-fx-v74">
+<link rel="stylesheet" href="./css/04-v76.css" id="radieye-v76-css">
+<link rel="stylesheet" href="./css/05-v80.css" id="radieye-v80-css">
 <!-- v107: opt-in performance overlay, only when the page is opened with ?perf=1 -->
 <script>if(/[?&]perf=1\b/.test(location.search)){var _ps=document.createElement("script");_ps.src="./perf.js";_ps.defer=true;document.head.appendChild(_ps);}</script>
 <script src="./v107-modes.js" defer></script>
@@ -1122,144 +77,10 @@ html[data-theme="night"] .mpanel { background: var(--bg2); }
 <script src="./v169-panel.js" defer></script>
 <script src="./v175-ladders.js" defer></script>
 
-<style id="radieye-v147">
-/* v147: the dock lives inside the plate with four primary items, the rest are a muted secondary row
-   under it, and every panel is a strip in the viewer's own flow. Plate arithmetic at 380x844:
-   832 px of layer - 104 topbar - 41 section bar - 34 secondary row - 76 tab-bar clearance = 577 CSS px
-   (1154 device) at rest; with the strip open at its 180 px cap the plate keeps 397 CSS px (794 device),
-   47 percent of the viewport, above the 45 percent floor. The strip cap is 180 rather than 200 for
-   exactly that reason. */
-@media (max-width: 899px) {
-  #viewer.active { display: flex !important; flex-direction: column !important;
-    padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)) !important; }
-  #viewer.active #viewer-host { flex: 1 1 auto !important; min-height: 0 !important; margin-bottom: 0 !important; }
-  #vdock { left: 10px !important; right: 10px !important; bottom: 10px !important; padding: 6px !important; }
-  #vdock button { font-size: 12.5px !important; gap: 4px !important; padding: 8px 0 !important; }
-  #vdock svg { width: 22px !important; height: 22px !important; }
-  #viewer.active .vtabs { position: static !important; display: flex !important; flex: 0 0 36px !important;
-    height: 36px !important; min-height: 36px !important; max-height: 36px !important; align-items: center !important;
-    flex-wrap: nowrap !important; overflow-x: auto !important; overflow-y: hidden !important; gap: 6px !important;
-    padding: 0 12px !important; margin: 0 !important; border-bottom: 1px solid rgba(255,255,255,.05);
-    -webkit-mask-image: none !important; mask-image: none !important; scrollbar-width: none; }
-  #viewer.active .vtabs .chip { font-size: 11px !important; padding: 4px 9px !important; flex: 0 0 auto !important;
-    color: #9fb4bd !important; background: rgba(255,255,255,.03) !important; border-color: rgba(148,180,193,.14) !important; }
-  #viewer.active .vtabs .chip { height: 26px !important; max-height: 26px !important; padding: 0 9px !important;
-    align-items: center !important; gap: 4px !important; line-height: 1 !important; }
-  #viewer.active .vtabs .chip svg { width: 14px !important; height: 14px !important; }
-  #viewer.active .vpanel { position: static !important; left: auto !important; right: auto !important; bottom: auto !important;
-    width: auto !important; flex: 0 0 auto !important; height: auto !important; min-height: 0 !important;
-    max-height: 180px !important; display: flex !important; flex-direction: column !important; overflow: hidden !important;
-    border-radius: 0 !important; border-top: 1px solid rgba(94,234,212,.22) !important; background: #0b161c;
-    box-shadow: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
-    padding: 0 12px calc(8px + env(safe-area-inset-bottom, 0px)) !important; }
-  #viewer.active .vpanel::before { display: none !important; }
-  #viewer.active .vpanel.collapsed { display: none !important; }
-  /* v156: the dock floats over the sheet, so the sheet's content is padded by the dock's height and
-     nothing scrolls underneath it. */
-  #viewer.active .vpanel > div { padding-bottom: 0; }
-  #tab-pose, #tab-layers, #tab-img { max-height: calc(50vh - 74px - 84px) !important; overflow-y: auto; }
-  #viewer.active #sheet-head { position: sticky !important; top: 0; z-index: 9; display: flex !important;
-    align-items: center; justify-content: space-between; height: 30px; min-height: 30px; margin: 0 -12px 4px !important;
-    padding: 0 12px !important; background: #0b161c; border-bottom: 1px solid rgba(255,255,255,.06); }
-  #viewer.active #sheet-head::before { content: "Controls"; font-size: 11px; letter-spacing: .07em;
-    text-transform: uppercase; color: #8ea6b2; }
-  #viewer.active #sheet-body { flex: 1 1 auto !important; min-height: 0 !important; max-height: none !important;
-    overflow-y: auto !important; overscroll-behavior: contain; }
-  #viewer.active #viewer-status { bottom: 78px !important; }
-}
-/* v147: the scan slider is a strip under the body diagram, not a panel over it. */
-/* v147b: the two map pills were stacked on the same point (both measured at top 84, left 26).
-   The tag keeps the top-left corner; the hint takes its own line below it. */
-#map .scan-tag { top: 12px !important; left: 14px !important; right: auto !important; }
-#map .hint-pill { top: 46px !important; left: 14px !important; right: auto !important; max-width: 220px !important; }
-/* v147b: the scan strip scrolls, and its bottom edge fades so a line never looks sliced. */
-#map #p-scan { position: static !important; left: auto !important; right: auto !important; bottom: auto !important;
-  margin: 0 12px 8px !important; max-height: 150px !important; overflow: auto !important; display: none;
-  opacity: 1 !important; transform: none !important; box-shadow: none !important; }
-#map #p-scan.open { display: block !important; pointer-events: auto !important; }
-#map #p-scan h3 { margin: 0 0 4px !important; font-size: 12.5px !important; }
-#map #p-scan .small { display: none; }
-#map #p-scan .scan-row { display: flex; gap: 8px; align-items: center; }
-#map #p-scan .scan-row input[type="range"] { flex: 1; }
-#map #p-scan { -webkit-mask-image: linear-gradient(#000 calc(100% - 16px), transparent); mask-image: linear-gradient(#000 calc(100% - 16px), transparent); }
-#map #p-scan .scan-out { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; margin-top: 6px; }
-#map #p-scan #scan-img { margin-top: 6px; }
-</style>
+<link rel="stylesheet" href="./css/06-v147.css" id="radieye-v147">
 
-<style id="radieye-v155">
-/* v155: on a phone the plate is the screen. The dock and the secondary row float over it, the tab bar
-   already floats, and the Controls sheet rises from the bottom as an opaque panel with its own button. */
-@media (max-width: 899px) {
-  #viewer.active { padding-bottom: 0 !important; display: block !important; }
-  #viewer.active #viewer-host { position: absolute !important; inset: 0 !important; flex: none !important;
-    margin: 0 !important; height: auto !important; border-radius: 0 !important; }
-  #viewer.active #viewer-status { bottom: auto !important; top: 12px !important; left: 50% !important;
-    transform: translateX(-50%) !important; }
-  /* secondary chips: a floating row at the top, out of the model's way */
-  #viewer.active .vtabs { position: absolute !important; top: 56px !important; left: 10px !important; right: 10px !important;
-    z-index: 7 !important; background: transparent !important; border: 0 !important; }
-  /* the primary dock floats above the tab bar instead of taking layout space */
-  #viewer.active #vdock { position: absolute !important; left: 10px !important; right: 10px !important;
-    bottom: calc(84px + env(safe-area-inset-bottom, 0px)) !important; z-index: 11 !important; }
-  /* the sheet: opaque, half the screen, above the tab bar */
-  #viewer.active .vpanel { position: fixed !important; left: 0 !important; right: 0 !important;
-    bottom: calc(76px + env(safe-area-inset-bottom, 0px)) !important; height: 50vh !important;
-    min-height: 50vh !important; max-height: 50vh !important; background: #0b161c !important;
-    opacity: 1 !important; border-radius: 18px 18px 0 0 !important; z-index: 9 !important;
-    border-top: 1px solid rgba(94, 234, 212, .22) !important; }
-  #viewer.active .vpanel.collapsed { display: none !important; }
-  /* the persistent sheet button, bottom right, above the dock */
-  #sheet-toggle { position: fixed !important; right: 12px !important;
-    bottom: calc(84px + env(safe-area-inset-bottom, 0px) + 88px) !important; z-index: 10 !important;
-    width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(94, 234, 212, .45);
-    background: rgba(11, 22, 28, .96); color: #5eead4; font-size: 19px; line-height: 1;
-    display: flex; align-items: center; justify-content: center; }
-}
-</style>
-<style id="radieye-v156">
-/* v156: the Poses tab is a pose editor, not a slider wall. Presets are the front door; one joint gets one
-   large slider with its name in English and Arabic; adjusted joints collect as chips above that slider. */
-#ped-home .ped-top, #ped-editor .ped-top { display:flex; align-items:center; gap:8px; margin:0 0 8px; }
-#ped-home .ped-top b { font-size:13px; letter-spacing:.01em; }
-#ped-grid { display:grid; grid-template-columns:1fr 1fr; gap:7px; margin:0 0 10px; }
-#ped-grid button { min-height:42px; padding:6px 8px; border-radius:11px; border:1px solid var(--line);
-  background:rgba(255,255,255,.045); color:var(--txt); font:inherit; font-size:11.5px; line-height:1.2;
-  text-align:left; cursor:pointer; }
-#ped-grid button:active { background:rgba(94,234,212,.18); }
-#ped-grid button[aria-pressed="true"] { border-color:var(--acc); background:rgba(94,234,212,.16); }
-.ped-chips { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 8px; }
-.ped-chips:empty { display:none; }
-.ped-chip { display:inline-flex; align-items:center; gap:6px; padding:6px 8px 6px 10px; border-radius:999px;
-  border:1px solid var(--line); background:rgba(255,255,255,.05); color:var(--txt); font:inherit; font-size:11.5px; cursor:pointer; }
-.ped-chip[aria-pressed="true"] { border-color:var(--acc); background:rgba(94,234,212,.18); }
-.ped-chip .ped-x { display:inline-flex; align-items:center; justify-content:center; width:18px; height:18px;
-  border-radius:999px; background:rgba(255,255,255,.12); font-size:12px; line-height:1; }
-#ped-regions .ped-r { padding:7px 11px; border-radius:999px; border:1px solid var(--line); background:rgba(255,255,255,.045);
-  color:var(--txt); font:inherit; font-size:11.5px; cursor:pointer; }
-#ped-regions .ped-r[aria-pressed="true"] { border-color:var(--acc); background:rgba(94,234,212,.18); }
-#ped-joints { max-height:112px; overflow-y:auto; padding-right:56px; }
-#ped-joints .ped-j { padding:8px 10px; border-radius:10px; border:1px solid transparent; background:rgba(255,255,255,.04);
-  color:var(--txt); font:inherit; font-size:11.5px; text-align:left; cursor:pointer; }
-#ped-joints .ped-j[aria-pressed="true"] { border-color:var(--acc); background:rgba(94,234,212,.16); }
-#ped-big { position:sticky; bottom:0; z-index:2; margin:2px 0 6px; padding:10px 12px 8px; border:1px solid var(--line); border-radius:14px; background:#0b161c; box-shadow:0 -6px 14px rgba(0,0,0,.45); }
-#ped-big .ped-names { display:flex; align-items:baseline; justify-content:space-between; gap:10px; margin:0 0 4px; }
-#ped-big #ped-en { font-size:13px; font-weight:600; }
-#ped-big #ped-ar { font-size:13px; color:var(--mut); }
-#ped-big input[type="range"] { width:100%; height:52px; margin:0; background:transparent; -webkit-appearance:none; appearance:none; }
-#ped-big input[type="range"]::-webkit-slider-runnable-track { height:10px; border-radius:6px;
-  background:linear-gradient(90deg, rgba(94,234,212,.55), rgba(255,255,255,.12)); }
-#ped-big input[type="range"]::-webkit-slider-thumb { -webkit-appearance:none; appearance:none; width:44px; height:44px; margin-top:-17px;
-  border-radius:999px; background:#5eead4; border:3px solid #0b161c; box-shadow:0 2px 10px rgba(0,0,0,.5); }
-#ped-big input[type="range"]::-moz-range-track { height:10px; border-radius:6px; background:rgba(255,255,255,.18); }
-#ped-big input[type="range"]::-moz-range-thumb { width:40px; height:40px; border-radius:999px; background:#5eead4; border:3px solid #0b161c; }
-#ped-big .ped-read { display:flex; align-items:baseline; justify-content:space-between; gap:10px; margin-top:2px; }
-#ped-big #ped-val { font-size:20px; font-variant-numeric:tabular-nums; font-weight:600; }
-@media (max-width:899px) {
-  /* the sheet is the only place the editor lives on a phone, so the pose tab scrolls inside it */
-  #viewer.active .vpanel { overflow-y:auto !important; }
-  #tab-pose { max-height:calc(50vh - 74px); overflow-y:auto; -webkit-overflow-scrolling:touch; }
-}
-</style>
+<link rel="stylesheet" href="./css/07-v155.css" id="radieye-v155">
+<link rel="stylesheet" href="./css/08-v156.css" id="radieye-v156">
 </head>
 <body>
 <a class="skip-link" id="skip-link" href="#stage">Skip to main content</a>
@@ -1272,27 +93,8 @@ html[data-theme="night"] .mpanel { background: var(--bg2); }
   <div class="bs-line"><i></i></div>
   <div class="bs-note">Anatomy &amp; medical imaging reference</div>
 </div>
-<style>
-  #boot-shell { position: fixed; inset: 0; z-index: 5000; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; background: #0a1116; color: #e6eef1; font: 15px/1.5 "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-  #boot-shell .bs-mark { width: 54px; height: 54px; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 26px; color: #05191b; background: #4fd1c5; }
-  #boot-shell .bs-name { font-weight: 800; font-size: 22px; letter-spacing: .01em; }
-  #boot-shell .bs-line { width: 168px; height: 3px; border-radius: 99px; background: rgba(79, 209, 197, .18); overflow: hidden; }
-  #boot-shell .bs-line i { display: block; width: 40%; height: 100%; border-radius: 99px; background: #4fd1c5; animation: bsRun 1.1s cubic-bezier(.2, .8, .2, 1) infinite; }
-  #boot-shell .bs-note { font-size: 12.5px; color: #8ea3ac; }
-  @keyframes bsRun { 0% { transform: translateX(-110%); } 100% { transform: translateX(300%); } }
-  @media (prefers-reduced-motion: reduce) { #boot-shell .bs-line i { animation: none; width: 100%; } }
-
-/* v166: the control dock is a slim bar on phones and the selection bar moves above the model's head, so
-   neither covers the figure's feet or blocks a tap on "Open sheet". Phone widths only. */
-@media (max-width: 899px) {
-  #viewer.active #sel-bar:not(.hide) { position: absolute !important; top: 10px !important; bottom: auto !important;
-    left: 10px !important; right: auto !important; max-width: 62% !important; flex-direction: row !important;
-    flex-wrap: wrap !important; justify-content: flex-start !important; gap: 6px !important; align-items: center !important; }
-  #vdock { left: 10px !important; right: 10px !important; bottom: 10px !important; height: 56px !important; padding: 4px !important; }
-  #vdock button { padding: 5px 0 !important; font-size: 11px !important; gap: 2px !important; }
-  #vdock svg { width: 18px !important; height: 18px !important; }
-}
-</style>
+<link rel="stylesheet" href="./css/09-late.css">
+<link rel="stylesheet" href="./css/10-obsidian.css">
 <script>
   (function () {
     var kill = function () { var s = document.getElementById("boot-shell"); if (s && s.parentNode) s.parentNode.removeChild(s); };
@@ -1708,6 +510,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
 <script src="./articles.js"></script>
 <script type="module">
+  import { AR_UI, AR_UI2, AR_UI3, AR_TERMS, AR_ALIAS, AR_EXTRA, AR_MOD, AR_SYS } from "./js/ar-dicts.js";
+  import { MESH_SYSTEM, STRUCTURES, CSV_CAT, LIMB_SPLIT } from "./js/tables.js";
+  import { radiEyeStore } from "./js/store.js";
+  window.RADIEYE_STORE = radiEyeStore;
   /* v80: the 3D engine (about 1.4 MB of three.js) is not imported at startup.
      loadThree() pulls it in the first time the 3D view is opened, so a first visit
      that never opens the 3D view downloads the app only. */
@@ -1888,28 +694,9 @@ document.addEventListener("DOMContentLoaded", function () {
      Strings from the v127 Arabic layer (Unified Medical Dictionary 2009, via arabterm, CC BY 4.0).
      AR_UI is keyed by the English the app renders; AR_TERMS carries his term as the label and the
      vocalised dictionary term that sits beside it on the organ card; AR_ALIAS is search-only. */
-  const AR_UI = {"Anatomy space":"مساحة التشريح","3D anatomy":"التشريح ثلاثي الأبعاد","Layers":"الطبقات","Poses":"الأوضاع","Imaging":"التصوير","DICOM":"DICOM","Review due":"مراجعة مستحقة","Progress":"التقدم","My progress":"تقدمي","Learning Lab":"مختبر التعلم","Spotter":"اختبار التعرف","Cases":"الحالات","Clinical Cases":"حالات سريرية","Articles":"المقالات","Sources & review":"المصادر والمراجعة","Privacy & data":"الخصوصية والبيانات","Positioning":"وضعيات التصوير","Physiology":"الفسيولوجيا","Topics":"موضوعات تعليمية","Quick review (10 Qs)":"مراجعة سريعة (10 أسئلة)","DICOM Viewer (local)":"عارض DICOM (محلي)","Account and sync":"الحساب والمزامنة","Sections":"الأقسام","Contact":"التواصل","Enter workspace":"دخول مساحة العمل","Search":"بحث","Filter":"تصفية","Scan level":"مستوى المقطع","Path":"المسار","Clear":"مسح","Next organ":"العضو التالي","Reset progress":"إعادة التقدم","Test yourself":"اختبر نفسك","Male":"ذكر","Female":"أنثى","Section cut on · clear":"القطع مفعل · مسح","Isolate":"عزل","Open sheet":"فتح البطاقة","Open organ":"فتح العضو","Auto-rotate":"دوران تلقائي","Zoom in":"تكبير","Zoom out":"تصغير","Reset view":"إعادة ضبط العرض","Hide tools":"إخفاء الأدوات","Show tools":"إظهار الأدوات","Reset pose":"إعادة الوضعية","Save pose":"حفظ الوضعية","Export":"تصدير","Import":"استيراد","Close":"إغلاق","Reset":"إعادة ضبط","Delete":"حذف","Rename":"إعادة تسمية","Copy link":"نسخ الرابط","Show all":"إظهار الكل","Refresh live feed":"تحديث التغذية الحية","Reveal the finding":"اكشف النتيجة","Start":"ابدأ","Stop":"إيقاف","Open full tab":"فتح في تبويب كامل","Split View":"عرض مقسم","Full Overlay":"تراكب كامل","Show in 3D":"إظهار في المجسم","Locate in 3D":"تحديد الموقع في المجسم","Report a problem":"الإبلاغ عن مشكلة","Report an issue with this organ":"الإبلاغ عن مشكلة في هذا العضو","Start 10-question review":"ابدأ مراجعة من 10 أسئلة","New 10 questions":"10 أسئلة جديدة","Sync slice to selected organ":"مزامنة المقطع مع العضو المحدد","Auto-Scan":"مسح تلقائي","Stop Scan":"إيقاف المسح","X-ray beam FX":"تأثير شعاع الأشعة","Mirror left and right":"عكس اليمين واليسار","Delete all local data":"حذف كل البيانات المحلية","Walk":"مشي","Raise arms":"رفع الذراعين","Breathe":"تنفس","Heartbeat":"نبض القلب","Open Local DICOM Viewer inside workspace":"فتح عارض DICOM المحلي داخل مساحة العمل","Front":"أمام","Side":"جانب","Back":"خلف","Axial":"محوري","Sagittal":"سهمي","Coronal":"إكليلي","Section cut":"القطع","No cut":"بلا قطع","Projection":"المسقط","Projection Lab":"مختبر المساقط","Projection Lab · X-ray":"مختبر المساقط · الأشعة السينية","Close Projection Lab":"إغلاق مختبر المساقط","Projection Lab: X-ray aligned to":"مختبر المساقط: الأشعة السينية موجهة إلى","Quality: Auto":"الجودة: تلقائي","Quality:":"الجودة:","Quality criteria":"معايير الجودة","Criteria":"المعايير","Collimation":"التحجيم","Position:":"الوضع:","Beam direction:":"اتجاه الشعاع:","Structures this view should show:":"البنى التي يجب أن يظهرها هذا المنظر:","Structures":"البنى","Layer transparency (opacity)":"شفافية الطبقات","Animate:":"تحريك:","Animations":"تحريكات","Layer:":"الطبقة:","Body skin disabled:":"جلد الجسم معطل:","Tap a layer to show or hide it and read what it does.":"اضغط طبقة لإظهارها أو إخفائها وقراءة وظيفتها.","Skin follows the pose (blended between joints). Lower the Skin slider in Layers to see the muscles and bones underneath.":"الجلد يتبع الوضعية (ممزوج بين المفاصل). اخفض شريط الجلد في الطبقات لرؤية العضلات والعظام تحته.","Search organs and notes":"ابحث في الأعضاء والملاحظات","Search a structure, in English or Arabic":"ابحث عن بنية، بالعربية أو الإنجليزية","Type an organ name…":"اكتب اسم عضو…","Nothing matches that.":"لا نتائج مطابقة.","Show Arabic name alongside English medical term":"إظهار الاسم العربي بجانب المصطلح الإنجليزي","RadiEye":"RadiEye","Anatomy & medical imaging reference":"مرجع في التشريح والتصوير الطبي","Tap a glowing point":"اضغط نقطة مضيئة","Colour by system":"التلوين حسب الجهاز","Each point opens one organ":"كل نقطة تفتح عضوا","Drag to explore the body":"اسحب لاستكشاف الجسم","Explore the model":"استكشف المجسم","Body map":"خريطة الجسم","Body regions":"مناطق الجسم","Core topics":"الموضوعات الأساسية","Error cases":"حالات الخطأ","Interactive physiology labs":"مختبرات الفسيولوجيا التفاعلية","Positioning quiz bank (15 projections)":"بنك أسئلة الوضعيات (15 مسقطا)","References & review status":"المراجع وحالة المراجعة","Structured learning paths":"مسارات تعلم منظمة","3-week starter study path":"مسار بداية لثلاثة أسابيع","Drag to scan from head to pelvis and see the organs at each level.":"اسحب للفحص من الرأس إلى الحوض لترى أعضاء كل مستوى.","Choose an imaging modality to see how the organ looks in it.":"اختر وسيلة تصوير لترى شكل العضو فيها.","Imaging modality":"وسيلة التصوير","System":"الجهاز","Region":"المنطقة","Learning path":"مسار التعلم","Interactive teaching reference for radiology students, radiographers and clinicians. Not for clinical diagnosis":"مرجع تعليمي تفاعلي لطلاب الأشعة وفنييها والأطباء. ليس للتشخيص السريري.","For educational use only. Check protocols with your institution.":"للاستخدام التعليمي فقط. تحقق من البروتوكولات المعتمدة في مؤسستك.","Estimated X-ray from 3D view direction — rotate carefully to inspect beam overlap.":"صورة أشعة تقديرية من اتجاه العرض ثلاثي الأبعاد — دور بعناية لفحص تراكب الشعاع.","X-ray is a projection estimated from tissue thickness, not a clinical image. CT, MRI and ultrasound are symbolic colour overlays only":"الأشعة السينية مسقط تقديري من سماكة الأنسجة وليست صورة سريرية. أما التصوير المقطعي والرنين المغناطيسي والموجات فوق الصوتية فتراكبات لونية رمزية فقط.","Drag to rotate · pinch or scroll to zoom":"اسحب للتدوير · قرب بإصبعين أو بالتمرير","Drag to rotate · pinch or scroll to zoom · loading the inner layers…":"اسحب للتدوير · قرب بإصبعين أو بالتمرير · جار تحميل الطبقات الداخلية…","Loading 3D body…":"جار تحميل الجسم ثلاثي الأبعاد…","Loading model…":"جار تحميل المجسم…","Loading the 3D engine…":"جار تحميل محرك العرض…","Preparing the pose tools…":"جار تجهيز أدوات الوضعيات…","Anatomy":"التشريح","Action":"الفعل","Innervation":"التعصيب","Common conditions":"الحالات الشائعة","When to see a doctor":"متى تراجع الطبيب","Example exercises (check with a clinician first)":"تمارين نموذجية (استشر طبيبا أولا)","Quiz accuracy":"دقة الاختبارات","Questions":"الأسئلة","Question":"سؤال","Answer":"إجابة","Score":"النتيجة","Correct!":"إجابة صحيحة!","Correct answer.":"الإجابة صحيحة.","Incorrect":"إجابة خاطئة","Not correct.":"غير صحيحة.","Perfect score!":"نتيجة كاملة!","Session complete":"انتهت الجلسة","Next Question →":"السؤال التالي ←","Bonus question (2/2)":"سؤال إضافي (2/2)","Quick check":"تحقق سريع","Quick 10-question review":"مراجعة سريعة من 10 أسئلة","Related clinical cases":"حالات سريرية ذات صلة","Open in Cases":"فتح في الحالات","No case for this region yet.":"لا توجد حالة لهذه المنطقة بعد.","Related organs in":"أعضاء ذات صلة في","Images":"الصور","What the image shows":"ما تظهره الصورة","Affected root":"الجذر المصاب","Expected findings at":"النتائج المتوقعة عند","Dermatome":"المنطقة الجلدية","Myotome":"المنطقة العضلية","Reflex":"المنعكس","Source for the expected findings:":"مصدر النتائج المتوقعة:","Think about the image before revealing the answer.":"فكر في الصورة قبل كشف الإجابة.","Highlight the":"إظهار","region in the model":"في المجسم","the textbook expectation for this level, not this case's own findings":"التوقع المرجعي لهذا المستوى، وليس نتائج هذه الحالة","the source does not name one":"المصدر لا يسميه","Compared with normal":"بالمقارنة مع الطبيعي","Comparison with normal and a tip":"المقارنة مع الطبيعي ونصيحة","Tip:":"نصيحة:","Clue":"تلميح","Review Due Now":"مستحق للمراجعة الآن","Spaced Repetition · Due Now (":"التكرار المتباعد · مستحق الآن (","Study Progress":"تقدم الدراسة","Accuracy":"الدقة","Answered":"تمت الإجابة","Reading the image":"قراءة الصورة","Progressive Quizzes (by Difficulty)":"اختبارات متدرجة (حسب الصعوبة)","Beginner (":"مبتدئ (","Intermediate (":"متوسط (","Advanced (":"متقدم (","Needs focus (quiz under 70%)":"يحتاج تركيزا (اختبار أقل من 70%)","Needs review (unexplored)":"يحتاج مراجعة (لم يستكشف)","Nothing below 70% yet":"لا شيء تحت 70% بعد","Added to Spaced Repetition queue":"أضيف إلى قائمة التكرار المتباعد","No missed organs are currently due. Answer quizzes or try the Spotter exam to build your review queue.":"لا توجد أعضاء متأخرة مستحقة الآن. أجب عن الاختبارات أو جرب اختبار التعرف لبناء قائمة المراجعة.","Interactive Spotter Exam":"اختبار التعرف التفاعلي","Interactive imaging spotter exam":"اختبار تعرف تفاعلي على الصور","Video and lessons":"فيديوهات ودروس","Clinical cases reviewed":"الحالات السريرية المراجعة","Clinical review":"المراجعة السريرية","Attribution":"الإسناد","Licence":"الترخيص","Full attribution list (ATTRIBUTION.md)":"قائمة الإسناد الكاملة (ATTRIBUTION.md)","Questions and problems":"الأسئلة والمشكلات","Local storage by default":"التخزين المحلي افتراضيا","Imported files":"ملفات مستوردة","Educational use only":"للاستخدام التعليمي فقط","RadiEye is not for clinical diagnosis":"RadiEye ليس للتشخيص السريري","RadiEye is not for clinical diagnosis. Never upload or enter real patient-identifiable data":"RadiEye ليس للتشخيص السريري. لا ترفع أو تدخل بيانات مرضى حقيقية تعرف بهم.","Arabic medical terminology reference: WHO Unified Medical Dictionary (UMD).":"مرجع المصطلحات الطبية العربية: المعجم الطبي الموحد (UMD).","Core temperature":"درجة الحرارة المركزية","Respiratory rate":"معدل التنفس","Inspired oxygen":"الأكسجين المستنشق","Inspired O₂ (FiO₂)":"الأكسجين المستنشق (FiO₂)","Serum creatinine":"كرياتينين المصل","Typical adult guideline":"الدليل النموذجي للبالغين","Normal core range is roughly 36.5–37.5 °C":"المدى الطبيعي للحرارة المركزية نحو 36.5–37.5 °م","Below typical range (can occur with lower muscle mass).":"أقل من المدى المعتاد (قد يحدث مع كتلة عضلية أقل).","Educational model only — normal adult resting rate is ~12–20 breaths/min; room air FiO₂ is 21%":"نموذج تعليمي فقط — معدل التنفس الطبيعي للبالغ في الراحة نحو 12–20 نفسا/دقيقة، وFiO₂ في هواء الغرفة 21%.","Move the slider to compare the angle with the normal range":"حرك المؤشر لمقارنة الزاوية بالمدى الطبيعي","Adjust respiratory rate and inspired oxygen":"اضبط معدل التنفس والأكسجين المستنشق","Simplified educational trend (actual eGFR depends on age, sex, muscle mass, and lab method)":"اتجاه تعليمي مبسط (معدل الترشيح الفعلي يعتمد على العمر والجنس والكتلة العضلية وطريقة المختبر)","Heart ~72 bpm":"القلب ~72 نبضة/دقيقة","Breathing ~14/min":"التنفس ~14/دقيقة","Email":"البريد الإلكتروني","Password":"كلمة المرور","Password (6 or more characters)":"كلمة المرور (6 أحرف أو أكثر)","Signed in as":"مسجل الدخول باسم","Sign in to keep progress on every device. Without an account, progress stays on this device.":"سجل الدخول لحفظ تقدمك على كل أجهزتك. بدون حساب، يبقى التقدم على هذا الجهاز.","An account with this email already exists. Sign in instead.":"يوجد حساب بهذا البريد بالفعل. سجل الدخول بدلا من ذلك.","RadiEye Local DICOM Viewer":"عارض DICOM المحلي في RadiEye","Local DICOM Viewer (Workspace Dock)":"عارض DICOM المحلي (رصيف مساحة العمل)","A file this screen needs could not be loaded. Check the connection and try again.":"تعذر تحميل ملف تحتاجه هذه الشاشة. تحقق من الاتصال وحاول مرة أخرى.","This image is not available offline. Open the source link below when you are connected.":"هذه الصورة غير متاحة دون اتصال. افتح رابط المصدر أدناه عند الاتصال.","3D graphics context restored.":"تمت استعادة سياق الرسوميات ثلاثية الأبعاد.","3D graphics context was lost (low memory or GPU reset). Waiting to restore…":"فقد سياق الرسوميات ثلاثية الأبعاد (ذاكرة منخفضة أو إعادة تهيئة كرت الرسوميات). في انتظار الاستعادة…","The 3D engine could not be loaded (":"تعذر تحميل محرك العرض ثلاثي الأبعاد (","A pose with this name already exists.":"توجد وضعية بهذا الاسم بالفعل.","This is not a valid poses file.":"هذا ليس ملف وضعيات صالحا.","File too large (max 512 KB).":"الملف كبير جدا (الحد 512 ك.ب).","Delete all saved progress, quizzes, and poses stored on this device?":"هل تريد حذف كل التقدم والاختبارات والوضعيات المحفوظة على هذا الجهاز؟","Local data deleted.":"تم حذف البيانات المحلية.","Link copied:":"تم نسخ الرابط:","Select an organ first, then tap Sync slice to selected organ.":"اختر عضوا أولا، ثم اضغط مزامنة المقطع مع العضو المحدد.","Approximate pose: the 3D model cannot show the exact positioning of every projection.":"وضعية تقريبية: لا يستطيع المجسم إظهار الوضع الدقيق لكل مسقط.","No matching pose preset in this build: the body stays where it is. Set the position with the joint sliders in Poses.":"لا توجد وضعية محفوظة مطابقة في هذه النسخة: يبقى الجسم كما هو. اضبط الموضع بمؤشرات المفاصل في الأوضاع.","Pose JSON imports are parsed locally in your browser with a 512 KB limit and key sanitization":"تقرأ ملفات الوضعيات JSON محليا في متصفحك بحد 512 ك.ب مع تنقية المفاتيح","3D model":"المجسم ثلاثي الأبعاد","Loading 3D model…":"جار تحميل المجسم ثلاثي الأبعاد…","Content status":"حالة المحتوى","Core concepts":"المفاهيم الأساسية","Imaging positions":"وضعيات التصوير","Joint ranges and body regions":"مدى المفاصل ومناطق الجسم","Projections and error cases":"المساقط وحالات الخطأ","Performance & LOD quality tier":"مستوى الأداء وتفصيل النموذج (LOD)","Open 3D Poses":"فتح الأوضاع ثلاثية الأبعاد","Learning Lab & Student Progress":"مختبر التعلم وتقدم الطالب","Disclaimer: RadiEye is for educational study only and does not replace local imaging protocols or clinical supervision":"إخلاء مسؤولية: RadiEye للدراسة التعليمية فقط، ولا يغني عن بروتوكولات التصوير المعتمدة محليا أو الإشراف السريري.","Explore Lungs, Heart, Liver, Kidneys & Bowel, then practice PA/Lateral Chest and Erect Abdomen in the Projection Lab":"استكشف الرئتين والقلب والكبد والكليتين والأمعاء، ثم تدرب على الصدر (PA وجانبي) والبطن واقفا في مختبر المساقط.","Study Cervical, Thoracic & Lumbar Spine, Pelvis, and CT Hounsfield Units; review the 6 Error Cases":"ادرس الفقرات العنقية والصدرية والقطنية والحوض ووحدات هاونسفيلد في التصوير المقطعي، وراجع حالات الخطأ الست.","Review the 13 muscular organs (Origin/Insertion/Action/Innervation), Brain/Cerebellum MRI, and complete all 15 projection quizzes":"راجع الأعضاء العضلية الثلاثة عشر (المنشأ والمدغم والفعل والتعصيب)، ورنين المخ والمخيخ، وأكمل أسئلة المساقط الخمسة عشر.","Progress, quiz answers, and saved poses stay on this device (":"يبقى التقدم وإجابات الاختبارات والوضعيات المحفوظة على هذا الجهاز (","). Cloud sync (Firebase) is disabled unless you configure your own project.":"). المزامنة السحابية (Firebase) معطلة ما لم تعد مشروعك الخاص.","The report form fills in the section, the app version and your browser, and you see and can edit the whole message before anything is sent":"يملأ نموذج الإبلاغ القسم وإصدار التطبيق ومتصفحك، وترى الرسالة كاملة وتستطيع تعديلها قبل إرسال أي شيء.","Organs at current slice":"الأعضاء عند المقطع الحالي","Progressive quizzes, weak points & functional anatomy":"اختبارات متدرجة ونقاط ضعف وتشريح وظيفي","study streak":"أيام الدراسة المتتالية","© Dr. Zahraa Jamal · د. زهراء جمال":"© د. زهراء جمال","all rights reserved. RadiEye is her site, and her lectures, lessons, posts and documents are published here as the owner's own material":"جميع الحقوق محفوظة. RadiEye موقع الدكتورة زهراء جمال، وتنشر فيه محاضراتها ودروسها ومنشوراتها ووثائقها بصفتها صاحبة الموقع.","Dr. Zahraa Jamal · د. زهراء جمال — her own work":"د. زهراء جمال · أعمالها الخاصة","Appearance":"المظهر","Every licence":"جميع التراخيص","Every type":"جميع الأنواع","How the site uses it":"كيف يستخدمه الموقع","Loading the audit…":"جارٍ تحميل سجل المصادر…","No system finished yet":"لم تكتمل دراسة أي جهاز بعد","Progress, quiz answers, saved poses and your study streak stay on this device (":"يبقى تقدمك وإجابات الاختبارات والوضعيات المحفوظة وأيام الدراسة المتتالية على هذا الجهاز (","source code":"الشفرة المصدرية","Status":"الحالة","Streak and badges":"أيام الدراسة المتتالية والشارات","Study streak":"أيام الدراسة المتتالية","The choice is kept on this device. Dark is the default":"يحفظ اختيارك على هذا الجهاز. الوضع الداكن هو الافتراضي.","Third-party sources and assets, used under their licences":"مصادر ومواد من جهات أخرى، تستخدم وفق تراخيصها","What the status and use words mean":"معاني أوصاف الحالة والاستخدام","An organ counts as explored once you have opened its page. Answering a question about it does not count yet":"يعد العضو مستكشفا عند فتح صفحته. الإجابة عن سؤال عنه لا تحتسب استكشافا حاليا.","Building the pose rig…":"جارٍ تجهيز هيكل تحريك الوضعيات…","Geometry: BodyParts3D (DBCLS), CC BY 4.0, adapted with MakeHuman (CC0). Rendering and text: RadiEye, © Dr. Zahraa Jamal.":"المجسم: BodyParts3D ‏(DBCLS) بترخيص CC BY 4.0، وعدل باستخدام MakeHuman ‏(CC0). العرض والنص: RadiEye، © د. زهراء جمال.","Loading":"جارٍ التحميل","Loading the inner layers":"جارٍ تحميل الطبقات الداخلية","Blend between the 3D model and the X-ray estimate":"المزج بين المجسم ثلاثي الأبعاد وتقدير الأشعة السينية","Blend: 3D model → X-ray estimate":"المزج: من المجسم ثلاثي الأبعاد إلى تقدير الأشعة السينية","Density probe":"مسبار الكثافة","Model: BodyParts3D (DBCLS) CC BY 4.0 · MakeHuman CC0":"المجسم: BodyParts3D ‏(DBCLS) بترخيص CC BY 4.0 · MakeHuman بترخيص CC0","One slider, one picture: the model and the estimate are drawn from the same camera and the same frame, so the structures stay in register while it moves":"مؤشر واحد وصورة واحدة: يرسم المجسم والتقدير من الكاميرا نفسها وفي الإطار نفسه، لتظل البنى متطابقة المواضع أثناء تحريك المؤشر.","Probe a point on the plate":"افحص نقطة على اللوحة","The left end is a shaded 3D surface model; the right end is an estimate of attenuation from tissue thickness, not a radiograph":"يعرض الطرف الأيسر مجسما سطحيا مظللا، ويعرض الطرف الأيمن تقديرا للتوهين من سماكة الأنسجة، لا صورة شعاعية.","They are not the same kind of image":"هاتان صورتان من نوعين مختلفين.","This view controls what is shown: the projection's structure list wins over the layer chips while it is active":"يتحكم هذا العرض في المحتوى الظاهر: ما دام مفعلا، تكون الأولوية لقائمة بنى المسقط على أزرار الطبقات.","Filter credits by licence":"تصفية الإسناد حسب الترخيص","Filter credits by owner":"تصفية الإسناد حسب المالك","Filter credits by type":"تصفية الإسناد حسب النوع","Search credits":"ابحث في الإسناد","Search titles, owners, licences, links":"ابحث في العناوين والملاك والتراخيص والروابط","Effects & motion":"المؤثرات والحركة","Credits & licences":"الإسناد والتراخيص","Light, dark, night, or follow the device":"فاتح، داكن، ليلي، أو حسب إعداد الجهاز","Every source, its licence and how the site uses it":"كل مصدر وترخيصه وطريقة استخدامه في الموقع","Isolated:":"البنية المعزولة:","What the source reports":"ما يورده المصدر","Teaching note":"ملاحظة تعليمية","Correlation point":"نقطة الربط السريري","Arabic":"العربية","Language":"اللغة","Both":"اللغتان","English":"الإنجليزية","Effects on":"المؤثرات تعمل","Effects off":"المؤثرات متوقفة","Effects on, but your device is set to reduce motion":"المؤثرات مفعلة، لكن جهازك مضبوط على تقليل الحركة","Case for this region:":"حالة لهذه المنطقة:","Light":"فاتح","Dark":"داكن","Night":"ليلي","Follow device":"حسب إعداد الجهاز"};
-  const AR_TERMS = {"brain":{"en":"Brain","label":"المخ","dict":"دِمَاغ"},"thyroid":{"en":"Thyroid Gland","label":"الغدة الدرقية","dict":"الدَّرَقِيَّة"},"lungs":{"en":"Lungs","label":"الرئتان","dict":"رِئَة"},"heart":{"en":"Heart","label":"القلب","dict":"قَلْب"},"liver":{"en":"Liver","label":"الكبد","dict":"كَبِد"},"gallbladder":{"en":"Gallbladder","label":"المرارة","dict":"مَرَارَة"},"pancreas":{"en":"Pancreas","label":"البنكرياس","dict":"بَنكرِياس"},"stomach":{"en":"Stomach","label":"المعدة","dict":"مَعِدَة"},"spleen":{"en":"Spleen","label":"الطحال","dict":"طِحَال"},"kidneys":{"en":"Kidneys","label":"الكليتان","dict":null},"bowel":{"en":"Intestines","label":"الأمعاء","dict":"مِعى"},"bladder":{"en":"Urinary Bladder","label":"المثانة البولية","dict":"مَثانَة"},"trachea":{"en":"Trachea","label":"القصبة الهوائية","dict":"الرُّغَامَى"},"aorta":{"en":"Aorta","label":"الأورطى","dict":"الأَبْهَر"},"adrenal":{"en":"Adrenal Glands","label":"الغدة الكظرية","dict":"غُدَّة الكُظْر"},"appendix":{"en":"Appendix","label":"الزائدة الدودية","dict":"زَائِدَة"},"skull":{"en":"Skull (Cranium)","label":"الجمجمة","dict":"جُمجُمة"},"mandible":{"en":"Mandible (Jaw)","label":"الفك السفلي","dict":"فَكْ"},"cerebellum":{"en":"Cerebellum","label":"المخيخ","dict":"مخّيخ"},"spinal_cord":{"en":"Spinal Cord","label":"الحبل الشوكي","dict":"النُّخَاع"},"cervical_spine":{"en":"Cervical Spine (C1–C7)","label":"الفقرات العنقية","dict":null},"thoracic_spine":{"en":"Thoracic Spine (T1–T12)","label":"الفقرات الصدرية","dict":null},"lumbar_spine":{"en":"Lumbar Spine (L1–L5)","label":"الفقرات القطنية","dict":null},"clavicle":{"en":"Clavicle (Collarbone)","label":"الترقوة","dict":"تَرْقُوة"},"scapula":{"en":"Scapula (Shoulder Blade)","label":"لوح الكتف","dict":"عَظْم الكَتِف"},"ribs_sternum":{"en":"Ribs & Sternum","label":"الأضلاع وعظمة القص","dict":null},"humerus":{"en":"Humerus","label":"عظمة العضد","dict":"عَضُدَان"},"forearm":{"en":"Radius & Ulna (Forearm)","label":"الكعبرة والزند","dict":null},"hand_bones":{"en":"Hand & Wrist Bones","label":"عظام اليد والرسغ","dict":null},"pelvis":{"en":"Pelvis (Hip Ring)","label":"الحوض","dict":"حَوضْ"},"femur":{"en":"Femur (Thigh Bone)","label":"عظمة الفخذ","dict":"عَظم الفَخْذ"},"knee_leg":{"en":"Patella, Tibia & Fibula","label":"الرضفة والقصبة والشظية","dict":null},"deltoid":{"en":"Deltoid Muscle","label":"العضلة الدالية","dict":"عَضَلَة الدَّاليَّة"},"rotator_cuff":{"en":"Rotator Cuff","label":"الكفة المدورة","dict":null},"pectorals":{"en":"Chest Muscles (Pectoralis)","label":"عضلات الصدر","dict":null},"trapezius":{"en":"Trapezius","label":"العضلة شبه المنحرفة","dict":"عَضَلَةُ شبه المُنحَرفَة"},"upper_arm_muscles":{"en":"Upper Arm Muscles","label":"عضلات العضد","dict":null},"forearm_muscles":{"en":"Forearm Muscles","label":"عضلات الساعد","dict":null},"abdominal_muscles":{"en":"Abdominal Wall Muscles","label":"عضلات جدار البطن","dict":null},"diaphragm":{"en":"Diaphragm","label":"الحجاب الحاجز","dict":"حِجاب"},"gluteal":{"en":"Gluteal Muscles","label":"عضلات الأرداف","dict":"الأَلَويَّة"},"quadriceps":{"en":"Quadriceps Femoris","label":"العضلة الرباعية","dict":null},"hamstrings":{"en":"Hamstrings","label":"عضلات الفخذ الخلفية","dict":null},"calf":{"en":"Calf Muscles","label":"عضلات السمانة","dict":null},"back_muscles":{"en":"Back Muscles (Erector Spinae)","label":"عضلات الظهر","dict":null},"carotid":{"en":"Carotid Arteries","label":"الشرايين السباتية","dict":null},"vena_cava":{"en":"Vena Cava (SVC & IVC)","label":"الوريد الأجوف العلوي والسفلي","dict":"وَريِد الأجَوْف"},"coronary_arteries":{"en":"Coronary Arteries","label":"الشرايين التاجية","dict":null},"pulmonary_vessels":{"en":"Pulmonary Vessels","label":"الأوعية الرئوية","dict":null},"esophagus":{"en":"Esophagus","label":"المريء","dict":"مريء"}};
-  const AR_ALIAS = {"brain":["الدماغ","المخ"],"pancreas":["المعثكلة"],"kidneys":["الكلوة"],"bowel":["المعى الدقيق"],"bladder":["المثانة","المثانة البولية"],"trachea":["الرغامى"],"aorta":["الأبهر","الأورطى","الشريان الأورطي"],"adrenal":["الغدة الجاركلوية","الغدة الكظرية","الغدتان الكظريتان"],"skull":["القحف"],"spinal_cord":["النخاع"],"thoracic_spine":["الفقرات الظهرية"],"scapula":["عظم الكتف","لوح الكتف"],"ribs_sternum":["الأضلاع والقص","الأضلاع وعظمة القص","الضلوع","عظم القص"],"humerus":["عظم العضد","عظمة العضد"],"forearm":["الكعبرة والزند","عظما الساعد"],"femur":["عظم الفخذ","عظمة الفخذ"],"knee_leg":["الرضفة والظنبوب والشظية","الرضفة والقصبة والشظية","الظنبوب والشظية","القصبة والشظية","رضفة الركبة"],"pectorals":["العضلة الصدرية الكبرى","عضلات الصدر"],"abdominal_muscles":["جدار البطن"],"gluteal":["العضلات الألوية","عضلات الأرداف"],"quadriceps":["العضلة الرباعية","العضلة رباعية الرؤوس"],"hamstrings":["العضلات المأبضية","المأبض","عضلات الفخذ الخلفية"],"calf":["عضلات الربلة","عضلات السمانة"],"back_muscles":["العضلات الظهرية"],"vena_cava":["الوريد الأجوف العلوي والسفلي","الوريدان الأجوفان"]};
-  const AR_EXTRA = {
-    "Body": "الجسم", "Learn": "تعلّم", "Map": "الخريطة",
-    "Positions": "وضعيات المريض", "Injury": "إصابة",
-    "CONTROLS": "أدوات التحكم", "Controls": "أدوات التحكم",
-    "Model credit": "حقوق المجسم", "credits": "الحقوق", "3D model · not an image": "مجسم ثلاثي الأبعاد · ليس صورة",
-    "Standing": "واقف", "Supine": "مستلقٍ", "Prone": "منبطح", "Right side": "الجانب الأيمن",
-    "Left side": "الجانب الأيسر", "Fowler's": "فاولر", "Trendelenburg": "ترندلنبورغ",
-    "Explore": "استكشاف", "Practice": "تدريب", "Quality: Low": "الجودة: منخفضة", "Quality: High": "الجودة: عالية", "Quality: Auto": "الجودة: تلقائي",
-    "YouTube channel": "قناة يوتيوب", "Telegram channel": "قناة تلغرام",
-    "Respiratory · Thorax": "التنفسي · الصدر",
-    "Skin": "الجلد", "Skeleton": "الهيكل العظمي", "Muscles": "العضلات",
-    "Organs": "الأعضاء", "Vessels": "الأوعية", "Nerves": "الأعصاب"
-  };
-  const AR_MOD = {"X-ray": "الأشعة السينية", "CT": "التصوير المقطعي", "MRI": "الرنين المغناطيسي", "Ultrasound": "الموجات فوق الصوتية", "Contrast": "التباين"};
-  const AR_SYS = {"All":"الكل","Nervous":"العصبي","Endocrine":"الصماوي","Respiratory":"التنفسي","Cardiovascular":"القلبي الوعائي","Digestive":"الهضمي","Lymphatic":"اللمفي","Urinary":"البولي","Skeletal":"الهيكلي","Muscular":"العضلي"};
 
   /* ---- v181: the rest of the interface. Same mechanism as v180: one dictionary keyed by the
      English the app renders, merged into AR_UI so AR_UI_MAP picks it up unchanged. ---- */
-  const AR_UI2 = { "Skip to main content": "تخطَّ إلى المحتوى الرئيسي", "Show or hide the controls": "إظهار أدوات التحكم أو إخفاؤها", "An organ is a whole organ (a brain, a kidney); a structure is any named part inside one, so the same body has more structures than organs. An organ counts as explored once you have opened its page.": "العضو كيان كامل (مخ، كلية)؛ والبنية كل جزء مسمى داخله، فالجسم الواحد فيه بنى أكثر من الأعضاء. ويعد العضو مستكشفا عند فتح صفحته.", "3D view": "العرض ثلاثي الأبعاد", "Credits and licences": "الإسناد والتراخيص", "Body map organs": "أعضاء خريطة الجسم", "✕ Close": "✕ إغلاق", "All tools": "كل الأدوات", "Quick search": "بحث سريع", "X-ray beam effect": "تأثير شعاع الأشعة", "Probe a point": "افحص نقطة", "Auto-scan slices": "مسح المقاطع تلقائيا", "Graphics quality": "جودة الرسوميات", "English + Arabic": "الإنجليزية والعربية", "Guess the diagnosis": "خمّن التشخيص", "See the image first, then choose. Needs a connection for new pictures.": "انظر إلى الصورة أولا ثم اختر. يحتاج إلى اتصال لجلب صور جديدة.", "Watch organ video": "شاهد فيديو العضو", "Content status: educational draft, not yet reviewed by a clinical expert.": "حالة المحتوى: مسودة تعليمية لم يراجعها خبير سريري بعد.", "3D anatomy model": "مجسم التشريح ثلاثي الأبعاد", "Viewer mode": "وضع العارض", "Close the sheet": "إغلاق البطاقة", "Anatomical position": "الوضع التشريحي", "Arms up": "رفع الذراعين", "T-pose": "وضعية T", "Forward bend": "الانحناء للأمام", "Reach forward": "المد للأمام", "Squat": "القرفصاء", "Step": "خطوة", "Outside normal range": "خارج المدى الطبيعي", "Spread fingers": "بسط الأصابع", "Fists": "قبضتا اليد", "Curled toes": "ثني أصابع القدم", "Seated 90/90": "جلوس 90/90", "Arms crossed": "تقاطع الذراعين", "Hands on hips": "اليدان على الخاصرة", "Salute": "تحية عسكرية", "Prayer / Namaste": "وضع الصلاة", "Lunge": "الاندفاع", "High knee march": "رفع الركبة أثناء المشي", "One-leg balance": "التوازن على قدم واحدة", "Jaw open": "فتح الفم", "Cervical flexion": "ثني الفقرات العنقية", "Cervical extension": "بسط الفقرات العنقية", "Head turn right": "إدارة الرأس يمينا", "Head turn left": "إدارة الرأس يسارا", "Lumbar lateral bend": "انحناء قطني جانبي", "Biceps curl": "ثني الكوع بالثقل", "Forearm supinated": "الساعد في وضع الاستلقاء", "Forearm pronated": "الساعد في وضع الانبطاح", "Pinch grip": "قبضة كماشية", "Pointing index": "الإشارة بالسبابة", "Dorsiflexed ankles": "ثني الكاحل للخلف", "Head & Jaw": "الرأس والفك", "Neck flexion / extension": "ثني الرقبة وبسطها", "Neck lateral tilt": "إمالة الرقبة جانبا", "Neck rotation": "إدارة الرقبة", "Jaw opening (mandible)": "فتح الفك (الفك السفلي)", "Joint angle": "زاوية المفصل", "Pick a projection above: the blend fades to the plate that projection is drawn on.": "اختر مسقطا من الأعلى: يمضي المزج تدريجيا إلى اللوحة التي يرسم عليها ذلك المسقط.", "Tap the plate: what the beam crossed at that point, nearest first, with how much of the attenuation each structure accounts for. Thickness is in model units, the same units the estimate integrates; the model declares no physical scale.": "اضغط اللوحة: ما عبره الشعاع عند تلك النقطة، الأقرب أولا، ونصيب كل بنية من التوهين. السماكة بوحدات المجسم، وهي الوحدات نفسها التي يكاملها التقدير؛ والمجسم لا يعلن مقياسا فيزيائيا.", "Normal": "الطبيعي", "The model's original anatomical colours, grouped by system.": "ألوان المجسم التشريحية الأصلية، مجمعة حسب الجهاز.", "Search organs, bones, muscles, cases…": "ابحث في الأعضاء والعظام والعضلات والحالات…", "Mastered (streak ≥ 2)": "متقن (سلسلة ≥ 2)", "Needs Focus": "يحتاج تركيزا", "Not Tested Yet": "لم يُختبر بعد", "Needs focus": "يحتاج تركيزا", "Progress is saved on this device. Cloud sync is not set up yet (see README).": "التقدم محفوظ على هذا الجهاز. المزامنة السحابية غير مهيأة بعد (انظر README).", "Needs review": "يحتاج مراجعة", "Beginner (26)": "مبتدئ", "Intermediate (16)": "متوسط", "Advanced (8)": "متقدم", "No joint records loaded.": "لا توجد سجلات مفاصل محملة.", "Beginner": "مبتدئ", "Intermediate": "متوسط", "Advanced": "متقدم", "Origin": "المنشأ", "Insertion": "المدغم", "Modality ladders": "السلالم التشخيصية", "One case, several modalities": "حالة واحدة عبر عدة وسائل تصوير", "Shows:": "يظهر:", "Cannot show:": "لا يظهر:", "Commonly expected wrongly:": "يُتوقع خطأ في الغالب:", "source": "المصدر", "Article": "مقال", "cropped from a multi-panel source": "مقصوصة من مصدر متعدد اللوحات", "comparable case": "حالة مماثلة", "Show pose in 3D": "أظهر الوضعية في المجسم", "See X-ray": "اعرض الأشعة السينية", "Practice all 15 projection questions": "تدرّب على أسئلة المساقط الخمسة عشر", "Test collimation, CR angle, rotation, and criteria": "اختبر التحجيم وزاوية الشعاع المركزي والدوران والمعايير", "Spot the error": "اكتشف الخطأ", "Goniometry basics": "أساسيات قياس المدى", "How to measure a joint angle": "كيف تقيس زاوية المفصل", "A goniometer has a centre (fulcrum), a fixed arm and a moving arm. Place the fulcrum over the joint's axis of motion, align the fixed arm with the bone that stays still and the moving arm with the bone that moves.": "للمنقلة المفصلية مركز (محور) وذراع ثابت وذراع متحرك. ضع المركز على محور حركة المفصل، وحاذِ الذراع الثابت مع العظم الثابت والذراع المتحرك مع العظم المتحرك.", "Measure at the start position, usually 0° for a neutral joint, and again at the end of the range. Record the angle in degrees, keep the same position each time, and compare both sides when possible.": "قِس عند وضع البداية، ويكون صفرا عادة للمفصل المحايد، ثم عند نهاية المدى. سجّل الزاوية بالدرجات، والتزم الوضع نفسه في كل مرة، وقارن الجانبين إن أمكن.", "Common conditions, exercises and when to see a doctor": "الحالات الشائعة والتمارين ومتى تراجع الطبيب", "Safety and red flags": "السلامة والعلامات التحذيرية", "When to stop, and when to get urgent care": "متى تتوقف، ومتى تطلب رعاية عاجلة", "Stop an exercise if pain is sharp, gets worse during the movement, or lasts longer than a day afterwards.": "أوقف التمرين إذا كان الألم حادا، أو يزداد أثناء الحركة، أو يستمر أكثر من يوم بعده.", "Seek urgent care": "اطلب رعاية عاجلة", "for sudden severe pain, chest pain or breathlessness, new weakness or numbness, loss of bladder or bowel control, a hot swollen joint with fever, or pain after a serious injury.": "عند ألم مفاجئ شديد، أو ألم صدر أو ضيق نفس، أو ضعف أو تنميل جديد، أو فقدان التحكم في المثانة أو الأمعاء، أو مفصل ساخن متورم مع حمى، أو ألم بعد إصابة خطيرة.", "This section is educational. It does not replace assessment by a doctor or physiotherapist.": "هذا القسم تعليمي، ولا يغني عن تقييم طبيب أو أخصائي علاج طبيعي.", "Gas exchange & ventilation": "تبادل الغازات والتهوية", "Normal resting ventilation · Room air": "تهوية طبيعية في الراحة · هواء الغرفة", "Renal filtration & clearance": "الترشيح الكلوي والتصفية", "Explore how rising creatinine reflects lower filtration": "استكشف كيف يعكس ارتفاع الكرياتينين انخفاض الترشيح", "Typical normal range (~0.6–1.3 mg/dL in adults): healthy clearance trend.": "المدى الطبيعي المعتاد (~0.6–1.3 mg/dL للبالغين): اتجاه تصفية سليم.", "Thermoregulation": "تنظيم الحرارة", "Observe body responses across core temperatures": "راقب استجابة الجسم عند درجات الحرارة المركزية", "Thermoneutral zone — balanced heat production and loss.": "المنطقة المعتدلة حراريا — توازن إنتاج الحرارة وفقدها.", "Flexion angle": "زاوية الثني", "Extension angle": "زاوية البسط", "Abduction angle": "زاوية الإبعاد", "Dorsiflexion angle": "زاوية الثني الظهري", "Plantarflexion angle": "زاوية الثني الأخمصي", "Follow a focused sequence from core chest/abdomen to MSK": "اتبع تسلسلا مركزا من الصدر والبطن إلى الجهاز العضلي الهيكلي", "Week 1 — Chest & Abdomen:": "الأسبوع 1 — الصدر والبطن:", "Week 2 — Spine & Trauma:": "الأسبوع 2 — العمود الفقري والرضح:", "Week 3 — MSK & Neuro:": "الأسبوع 3 — العضلي الهيكلي والعصبي:", "Sources &amp; last reviewed": "المصادر وآخر مراجعة", "Radiology teaching links: Radiopaedia articles and linked YouTube lectures inside each topic. Image entries are sourced from Wikimedia Commons (verify live links & licenses before publishing).": "روابط تعليمية في الأشعة: مقالات Radiopaedia ومحاضرات يوتيوب مرتبطة داخل كل موضوع. مداخل الصور من ويكيميديا كومنز (تحقق من الروابط والتراخيص قبل النشر).", "Bright room, dark text on a pale page": "غرفة مضيئة، ونص داكن على صفحة فاتحة", "The default: dark surfaces, light text": "الافتراضي: أسطح داكنة ونص فاتح", "Dimmer than dark, for a dark room": "أخفت من الداكن، لغرفة مظلمة", "Use the device's own light or dark setting": "استخدم إعداد الجهاز نفسه للفاتح أو الداكن", "educational draft, not yet reviewed by a clinical expert. No clinical reviewer has signed off this content yet.": "مسودة تعليمية لم يراجعها خبير سريري بعد. لم يعتمد هذا المحتوى أي مراجع سريري حتى الآن.", "Sources and review": "المصادر والمراجعة", ". The report form fills in the section, the app version and your browser, and you see and can edit the whole message before anything is sent.": ". يملأ نموذج الإبلاغ القسم وإصدار التطبيق ومتصفحك، وترى الرسالة كاملة وتستطيع تعديلها قبل إرسال أي شيء.", "Privacy and data": "الخصوصية والبيانات", "Case image": "صورة الحالة", "— the textbook expectation for this level, not this case's own findings": "— توقع الكتاب المرجعي لهذا المستوى، وليس نتائج هذه الحالة", "Mark as reviewed": "وسم كمراجَع", "clean": "سليم", "— The licence allows this use and the site shows the attribution the licence requires.": "— الترخيص يسمح بهذا الاستخدام والموقع يعرض الإسناد الذي يشترطه الترخيص.", "attribution missing": "إسناد ناقص", "— The licence allows the use but the site does not show what the licence requires: a missing author, a missing licence name or link, or the wrong licence version.": "— الترخيص يسمح بالاستخدام لكن الموقع لا يعرض ما يشترطه: مؤلف ناقص، أو اسم الترخيص أو رابطه ناقص، أو نسخة ترخيص خاطئة.", "permission unverified": "إذن غير موثق", "— The site reproduces the author's own words and claims her permission, but no written permission is on file. Record the permission or stop reproducing the text.": "— الموقع يعيد كلمات المؤلف نفسه ويدّعي إذنه، ولا يوجد إذن مكتوب في الملف. سجّل الإذن أو أوقف إعادة النشر.", "must come out": "يجب إزالته", "— The licence does not allow this use as it stands.": "— الترخيص لا يسمح بهذا الاستخدام في وضعه الحالي.", "embeds": "تضمين", "— framed from the original platform; nothing is hosted here": "— مؤطر من المنصة الأصلية؛ لا شيء مستضاف هنا", "links": "روابط", "— a link to the original": "— رابط إلى الأصل", "reproduces": "إعادة نشر", "— a copy of the original text is stored and shown": "— نسخة من النص الأصلي محفوظة ومعروضة", "paraphrases": "إعادة صياغة", "— the facts are restated in new sentences": "— الحقائق معاد صياغتها في جمل جديدة", "hosts": "استضافة", "— the file itself is in the repository": "— الملف نفسه في المستودع", "embeds + reproduces": "تضمين وإعادة نشر", "— framed from the original platform, and a 236-character excerpt of the original text is stored and shown": "— مؤطر من المنصة الأصلية، ومقتطف من 236 حرفا من النص الأصلي محفوظ ومعروض", "links + reproduces": "روابط وإعادة نشر", "— a link to the original, and a 236-character excerpt of the original text is stored and shown": "— رابط إلى الأصل، ومقتطف من 236 حرفا من النص الأصلي محفوظ ومعروض", "— all rights reserved. RadiEye is her site, and her lectures, lessons, posts and documents are published here as the owner's own material.": "— جميع الحقوق محفوظة. RadiEye موقعها، وتنشر فيه محاضراتها ودروسها ومنشوراتها ووثائقها بصفتها صاحبة الموقع.", "channel content": "محتوى القناة", "framed from the original platform; nothing is hosted here": "مؤطر من المنصة الأصلية؛ لا شيء مستضاف هنا", "withheld": "محجوب", "article": "مقال", "not recorded": "غير مسجل", "needs a rewrite": "يحتاج إعادة كتابة", "article source": "مصدر مقال", "· paraphrases": "· إعادة صياغة", "the facts are restated in new sentences": "الحقائق معاد صياغتها في جمل جديدة", "code": "شفرة", "image": "صورة", "model": "مجسم", "3D body model (Open Anatomy 3D, adapted from BodyParts3D)": "مجسم الجسم ثلاثي الأبعاد (Open Anatomy 3D، مقتبس من BodyParts3D)", "Base human mesh": "شبكة الجسم الأساسية", "Spinal cord reference organ": "المرجع التشريحي للحبل الشوكي", "site asset": "ملف من الموقع", "app icon": "أيقونة التطبيق", "link-preview image": "صورة معاينة الرابط", "screenshot": "لقطة شاشة", "The licence allows this use and the site shows the attribution the licence requires.": "الترخيص يسمح بهذا الاستخدام والموقع يعرض الإسناد الذي يشترطه الترخيص." };
   Object.keys(AR_UI2).forEach((k) => { if (!(k in AR_UI)) AR_UI[k] = AR_UI2[k]; });
   /* composed strings: a screen builds them from a label plus a count, a level or an organ name,
      so they are matched by shape rather than listed one by one */
@@ -1959,7 +746,6 @@ document.addEventListener("DOMContentLoaded", function () {
   const AR_TYPE = { "article source": "مصدر مقال", "channel content": "محتوى القناة", "site asset": "ملف من الموقع", "document": "وثيقة", "image": "صورة", "model": "مجسم", "code": "شفرة", "other": "أخرى", "article": "مقال" };
   /* v181b: systems, regions and the organ display names the map draws itself; the organ names
      come straight from the settled glossary so the map and the card cannot disagree. */
-  const AR_UI3 = { "Nervous": "العصبي", "Endocrine": "الصماوي", "Respiratory": "التنفسي", "Cardiovascular": "القلبي الوعائي", "Digestive": "الهضمي", "Lymphatic": "اللمفي", "Urinary": "البولي", "Skeletal": "الهيكلي", "Muscular": "العضلي", "All": "الكل", "Head": "الرأس", "Neck": "الرقبة", "Thorax": "الصدر", "Abdomen": "البطن", "Pelvis": "الحوض", "Upper limb": "الطرف العلوي", "Lower limb": "الطرف السفلي", "Sections": "الأقسام", "Body map": "خريطة الجسم", "Brain": "المخ", "Thyroid Gland": "الغدة الدرقية", "Lungs": "الرئتان", "Heart": "القلب", "Liver": "الكبد", "Gallbladder": "المرارة", "Pancreas": "البنكرياس", "Stomach": "المعدة", "Spleen": "الطحال", "Kidneys": "الكليتان", "Intestines": "الأمعاء", "Urinary Bladder": "المثانة البولية", "Trachea": "القصبة الهوائية", "Aorta": "الأورطى", "Adrenal Glands": "الغدة الكظرية", "Appendix": "الزائدة الدودية", "Skull (Cranium)": "الجمجمة", "Mandible (Jaw)": "الفك السفلي", "Cerebellum": "المخيخ", "Spinal Cord": "الحبل الشوكي", "Cervical Spine (C1–C7)": "الفقرات العنقية", "Thoracic Spine (T1–T12)": "الفقرات الصدرية", "Lumbar Spine (L1–L5)": "الفقرات القطنية", "Clavicle (Collarbone)": "الترقوة", "Scapula (Shoulder Blade)": "لوح الكتف", "Ribs & Sternum": "الأضلاع وعظمة القص", "Humerus": "عظمة العضد", "Radius & Ulna (Forearm)": "الكعبرة والزند", "Hand & Wrist Bones": "عظام اليد والرسغ", "Pelvis (Hip Ring)": "الحوض", "Femur (Thigh Bone)": "عظمة الفخذ", "Patella, Tibia & Fibula": "الرضفة والقصبة والشظية", "Deltoid Muscle": "العضلة الدالية", "Rotator Cuff": "الكفة المدورة", "Chest Muscles (Pectoralis)": "عضلات الصدر", "Trapezius": "العضلة شبه المنحرفة", "Upper Arm Muscles": "عضلات العضد", "Forearm Muscles": "عضلات الساعد", "Abdominal Wall Muscles": "عضلات جدار البطن", "Diaphragm": "الحجاب الحاجز", "Gluteal Muscles": "عضلات الأرداف", "Quadriceps Femoris": "العضلة الرباعية", "Hamstrings": "عضلات الفخذ الخلفية", "Calf Muscles": "عضلات السمانة", "Back Muscles (Erector Spinae)": "عضلات الظهر", "Carotid Arteries": "الشرايين السباتية", "Vena Cava (SVC & IVC)": "الوريد الأجوف العلوي والسفلي", "Coronary Arteries": "الشرايين التاجية", "Pulmonary Vessels": "الأوعية الرئوية", "Esophagus": "المريء" };
   Object.keys(AR_UI3).forEach((k) => { if (!(k in AR_UI)) AR_UI[k] = AR_UI3[k]; });
   const AR_KEY = (s) => String(s == null ? "" : s).replace(/\s+/g, " ").trim().replace(/[.:\u00b7\u2026]+$/, "").trim();
   const AR_UI_MAP = (function () {
@@ -2559,7 +1345,7 @@ document.addEventListener("DOMContentLoaded", function () {
         panel.appendChild(head);
       }
       if (k === "articles" && !hasApprovedArticles()) return; // nothing approved: no menu entry, no empty section
-      const b = document.createElement("button"); b.type = "button";
+      const b = document.createElement("button"); b.type = "button"; b.dataset.menu = k;
       const arM = (window.RADIEYE_CONFIG && window.RADIEYE_CONFIG.arabicUI && AR_MENU[k]) || null; b.innerHTML = `<b>${esc(arM ? arM[0] : t)}</b><span>${esc(arM ? arM[1] : d)}</span>`;
       b.addEventListener("click", () => { const m = menuSheet; menuSheet = null; m.remove(); if (k === "guess") openGuess(); else if (k === "appearance") openAppearance(); else if (k === "credits") openCredits(); else if (k === "sources") openSources(); else if (k === "privacy") openPrivacy(); else if (k === "quickquiz") window.openRadiEyeQuickQuiz && window.openRadiEyeQuickQuiz(ORGANS, openOrgan); else if (k === "dicom") location.href = "./dicom-viewer.html"; else if (k === "effects") { window.RadiEyeFx && window.RadiEyeFx.toggle(); } else openSection(k); });
       panel.appendChild(b);
@@ -2610,7 +1396,7 @@ document.addEventListener("DOMContentLoaded", function () {
   document.querySelectorAll("[data-open]").forEach((b) => b.addEventListener("click", () => go(b.dataset.open)));
 
   /* ---------- v80: sharing, contact, and the visible error state ---------- */
-  const APP_VERSION = "v183";
+  const APP_VERSION = "v186";
   /* v107: share links follow the page they are made on, so a preview build shares preview links
      and the live site shares live links. Falls back to the published URL if the origin is odd. */
   const SITE_URL = (function () {
@@ -2773,11 +1559,9 @@ document.addEventListener("DOMContentLoaded", function () {
   const systemUrl = (g, sys) => "./models/v86/" + g + "-" + sys + ".glb";
   const plainSkinUrl = (g) => "./models/v86/" + g + "-skin-plain.glb";
   // Which layer file holds each mesh, so isolating an organ can pull its layer to the front of the queue.
-  const MESH_SYSTEM = {abdominal_muscles:"muscles",adductors_l:"muscles",adductors_r:"muscles",adrenal_l:"organs",adrenal_r:"organs",aorta:"vessels",appendix:"organs",arteries_abdomen:"vessels",arteries_arm_l:"vessels",arteries_arm_r:"vessels",arteries_head:"vessels",arteries_leg_l:"vessels",arteries_leg_r:"vessels",arteries_pelvis:"vessels",arteries_thorax:"vessels",back_muscles_l:"muscles",back_muscles_r:"muscles",bladder:"organs",brain:"organs",brainstem:"organs",breast_l:"organs",breast_r:"organs",bronchi:"organs",calf_l:"muscles",calf_r:"muscles",carotid_l:"vessels",carotid_r:"vessels",cerebellum:"organs",chest_muscles_l:"muscles",chest_muscles_r:"muscles",clavicle_l:"skeleton",clavicle_r:"skeleton",colon:"organs",coronary_arteries:"vessels",cranial_nerves:"nerves",deltoid_l:"muscles",deltoid_r:"muscles",diaphragm:"muscles",esophagus:"organs",eye_l:"organs",eye_r:"organs",fallopian_tubes:"organs",femur_l:"skeleton",femur_r:"skeleton",foot_l:"skeleton",foot_muscles_l:"muscles",foot_muscles_r:"muscles",foot_r:"skeleton",forearm_l:"skeleton",forearm_muscles_l:"muscles",forearm_muscles_r:"muscles",forearm_r:"skeleton",gallbladder:"organs",gluteal_l:"muscles",gluteal_r:"muscles",hamstrings_l:"muscles",hamstrings_r:"muscles",hand_l:"skeleton",hand_muscles_l:"muscles",hand_muscles_r:"muscles",hand_r:"skeleton",heart:"organs",humerus_l:"skeleton",humerus_r:"skeleton",iliopsoas_l:"muscles",iliopsoas_r:"muscles",intercostals_l:"muscles",intercostals_r:"muscles",kidney_l:"organs",kidney_r:"organs",larynx:"organs",liver:"organs",lower_leg_l:"skeleton",lower_leg_r:"skeleton",lung_l:"organs",lung_r:"organs",mandible:"skeleton",neck_muscles_l:"muscles",neck_muscles_r:"muscles",ovary_l:"organs",ovary_r:"organs",pancreas:"organs",patella_l:"skeleton",patella_r:"skeleton",pelvic_floor:"muscles",pelvis:"skeleton",pharynx:"organs",pituitary:"organs",prostate:"organs",pulmonary_vessels:"vessels",quadriceps_l:"muscles",quadriceps_r:"muscles",reproductive:"organs",ribs_l:"skeleton",ribs_r:"skeleton",rotator_cuff_l:"muscles",rotator_cuff_r:"muscles",salivary_glands:"organs",scapula_l:"skeleton",scapula_r:"skeleton",shin_muscles_l:"muscles",shin_muscles_r:"muscles",shoulder_muscles_l:"muscles",shoulder_muscles_r:"muscles",skin:"skin",skull:"skeleton",small_intestine:"organs",spinal_cord:"nerves",spine_cervical:"skeleton",spine_lumbar:"skeleton",spine_thoracic:"skeleton",spleen:"organs",sternum:"skeleton",stomach:"organs",teeth:"skeleton",thymus:"organs",tongue:"organs",trachea:"organs",trapezius_l:"muscles",trapezius_r:"muscles",upper_arm_muscles_l:"muscles",upper_arm_muscles_r:"muscles",ureter_l:"organs",ureter_r:"organs",uterus:"organs",vagina:"organs",veins_abdomen:"vessels",veins_arm_l:"vessels",veins_arm_r:"vessels",veins_leg_l:"vessels",veins_leg_r:"vessels",veins_pelvis:"vessels",veins_thorax:"vessels",vena_cava_inferior:"vessels",vena_cava_superior:"vessels"};
 
   /* v88: every named mesh in the model, with the name a reader should see in both languages,
      the layer it belongs to, and one line on what it does. Keys are the mesh names in the GLB. */
-  const STRUCTURES = {"abdominal_muscles":{en:"Abdominal wall",ar:"عضلات جدار البطن",sys:"muscles",fn:"The flat muscles of the belly that bend the trunk and hold the organs in."},"adductors_l":{en:"Adductor muscles (left)",ar:"العضلات المقربة (يسار)",sys:"muscles",fn:"The inner thigh muscles that pull the leg toward the midline."},"adductors_r":{en:"Adductor muscles (right)",ar:"العضلات المقربة (يمين)",sys:"muscles",fn:"The inner thigh muscles that pull the leg toward the midline."},"adrenal_l":{en:"Adrenal gland (left)",ar:"الغدة الكظرية (يسار)",sys:"organs",fn:"The gland on top of the kidney that makes cortisol and adrenaline."},"adrenal_r":{en:"Adrenal gland (right)",ar:"الغدة الكظرية (يمين)",sys:"organs",fn:"The gland on top of the kidney that makes cortisol and adrenaline."},"aorta":{en:"Aorta",ar:"الأبهر",sys:"vessels",fn:"The main artery leaving the heart; it supplies the whole body."},"appendix":{en:"Appendix",ar:"الزائدة الدودية",sys:"organs",fn:"A small blind pouch at the start of the colon."},"arteries_abdomen":{en:"Abdominal arteries",ar:"شرايين البطن",sys:"vessels",fn:"The arteries that supply the abdominal organs and gut."},"arteries_arm_l":{en:"Arm arteries (left)",ar:"شرايين الذراع (يسار)",sys:"vessels",fn:"The arteries that run down the arm to the hand."},"arteries_arm_r":{en:"Arm arteries (right)",ar:"شرايين الذراع (يمين)",sys:"vessels",fn:"The arteries that run down the arm to the hand."},"arteries_head":{en:"Head and neck arteries",ar:"شرايين الرأس والرقبة",sys:"vessels",fn:"The arteries that supply the brain, face and scalp."},"arteries_leg_l":{en:"Leg arteries (left)",ar:"شرايين الساق (يسار)",sys:"vessels",fn:"The arteries that run down the leg to the foot."},"arteries_leg_r":{en:"Leg arteries (right)",ar:"شرايين الساق (يمين)",sys:"vessels",fn:"The arteries that run down the leg to the foot."},"arteries_pelvis":{en:"Pelvic arteries",ar:"شرايين الحوض",sys:"vessels",fn:"The arteries that supply the pelvic organs."},"arteries_thorax":{en:"Thoracic arteries",ar:"شرايين الصدر",sys:"vessels",fn:"The arteries that supply the chest wall and its organs."},"back_muscles_l":{en:"Back muscles (left)",ar:"العضلات الظهرية (يسار)",sys:"muscles",fn:"The long muscles either side of the spine that straighten the back."},"back_muscles_r":{en:"Back muscles (right)",ar:"العضلات الظهرية (يمين)",sys:"muscles",fn:"The long muscles either side of the spine that straighten the back."},"bladder":{en:"Bladder",ar:"المثانة",sys:"organs",fn:"The muscular sac that stores urine."},"brain":{en:"Brain",ar:"الدماغ",sys:"organs",fn:"The cerebrum: thought, movement, sensation and speech."},"brainstem":{en:"Brainstem",ar:"جذع الدماغ",sys:"organs",fn:"The stalk that joins the brain to the spinal cord; it carries the pathways for breathing and consciousness."},"breast_l":{en:"Breast (left)",ar:"الثدي (يسار)",sys:"organs",fn:"The gland on the chest wall that produces milk."},"breast_r":{en:"Breast (right)",ar:"الثدي (يمين)",sys:"organs",fn:"The gland on the chest wall that produces milk."},"bronchi":{en:"Bronchi",ar:"القصبات الهوائية",sys:"organs",fn:"The two main air passages into the lungs."},"calf_l":{en:"Calf muscles (left)",ar:"عضلات السمانة (يسار)",sys:"muscles",fn:"The gastrocnemius and soleus, which point the foot down and push off in walking."},"calf_r":{en:"Calf muscles (right)",ar:"عضلات السمانة (يمين)",sys:"muscles",fn:"The gastrocnemius and soleus, which point the foot down and push off in walking."},"carotid_l":{en:"Carotid artery (left)",ar:"الشريان السباتي (يسار)",sys:"vessels",fn:"The main artery of the neck that supplies the brain and face."},"carotid_r":{en:"Carotid artery (right)",ar:"الشريان السباتي (يمين)",sys:"vessels",fn:"The main artery of the neck that supplies the brain and face."},"cerebellum":{en:"Cerebellum",ar:"المخيخ",sys:"organs",fn:"The small brain at the back of the skull that coordinates movement and balance."},"chest_muscles_l":{en:"Pectoralis major (left)",ar:"العضلة الصدرية الكبرى (يسار)",sys:"muscles",fn:"The large chest muscle that pulls the arm forward and inward."},"chest_muscles_r":{en:"Pectoralis major (right)",ar:"العضلة الصدرية الكبرى (يمين)",sys:"muscles",fn:"The large chest muscle that pulls the arm forward and inward."},"clavicle_l":{en:"Clavicle (left)",ar:"الترقوة (يسار)",sys:"skeleton",fn:"The collarbone; it props the shoulder out from the chest."},"clavicle_r":{en:"Clavicle (right)",ar:"الترقوة (يمين)",sys:"skeleton",fn:"The collarbone; it props the shoulder out from the chest."},"colon":{en:"Colon",ar:"القولون",sys:"organs",fn:"The large intestine, which absorbs water and forms stool."},"coronary_arteries":{en:"Coronary arteries",ar:"الشرايين التاجية",sys:"vessels",fn:"The vessels on the heart's surface that supply its own muscle."},"cranial_nerves":{en:"Cranial nerves",ar:"الأعصاب القحفية",sys:"nerves",fn:"The twelve pairs of nerves that leave the brain directly, for the senses, face and gut."},"deltoid_l":{en:"Deltoid (left)",ar:"العضلة الدالية (يسار)",sys:"muscles",fn:"The rounded shoulder muscle that lifts the arm sideways."},"deltoid_r":{en:"Deltoid (right)",ar:"العضلة الدالية (يمين)",sys:"muscles",fn:"The rounded shoulder muscle that lifts the arm sideways."},"diaphragm":{en:"Diaphragm",ar:"الحجاب الحاجز",sys:"muscles",fn:"The dome of muscle under the lungs that drives breathing."},"esophagus":{en:"Esophagus",ar:"المريء",sys:"organs",fn:"The muscular tube that carries swallowed food to the stomach."},"eye_l":{en:"Eye (left)",ar:"العين (يسار)",sys:"organs",fn:"The globe that turns light into nerve signals."},"eye_r":{en:"Eye (right)",ar:"العين (يمين)",sys:"organs",fn:"The globe that turns light into nerve signals."},"fallopian_tubes":{en:"Fallopian tubes",ar:"قناتا فالوب",sys:"organs",fn:"The tubes that carry the egg from the ovary to the uterus."},"femur_l":{en:"Femur (left)",ar:"عظم الفخذ (يسار)",sys:"skeleton",fn:"The thigh bone, the longest bone in the body."},"femur_r":{en:"Femur (right)",ar:"عظم الفخذ (يمين)",sys:"skeleton",fn:"The thigh bone, the longest bone in the body."},"foot_l":{en:"Foot bones (left)",ar:"عظام القدم (يسار)",sys:"skeleton",fn:"The tarsals, metatarsals and phalanges that carry the body's weight."},"foot_muscles_l":{en:"Foot muscles (left)",ar:"عضلات القدم (يسار)",sys:"muscles",fn:"The small muscles that support the arches and move the toes."},"foot_muscles_r":{en:"Foot muscles (right)",ar:"عضلات القدم (يمين)",sys:"muscles",fn:"The small muscles that support the arches and move the toes."},"foot_r":{en:"Foot bones (right)",ar:"عظام القدم (يمين)",sys:"skeleton",fn:"The tarsals, metatarsals and phalanges that carry the body's weight."},"forearm_l":{en:"Forearm bones (left)",ar:"عظما الساعد (الزند والكعبرة) (يسار)",sys:"skeleton",fn:"The radius and ulna, which let the forearm turn the palm up and down."},"forearm_muscles_l":{en:"Forearm muscles (left)",ar:"عضلات الساعد (يسار)",sys:"muscles",fn:"The muscles that bend the wrist and fingers and turn the forearm."},"forearm_muscles_r":{en:"Forearm muscles (right)",ar:"عضلات الساعد (يمين)",sys:"muscles",fn:"The muscles that bend the wrist and fingers and turn the forearm."},"forearm_r":{en:"Forearm bones (right)",ar:"عظما الساعد (الزند والكعبرة) (يمين)",sys:"skeleton",fn:"The radius and ulna, which let the forearm turn the palm up and down."},"gallbladder":{en:"Gallbladder",ar:"المرارة",sys:"organs",fn:"The small sac under the liver that stores bile."},"gluteal_l":{en:"Gluteal muscles (left)",ar:"العضلات الألوية (يسار)",sys:"muscles",fn:"The buttock muscles that extend and steady the hip."},"gluteal_r":{en:"Gluteal muscles (right)",ar:"العضلات الألوية (يمين)",sys:"muscles",fn:"The buttock muscles that extend and steady the hip."},"hamstrings_l":{en:"Hamstrings (left)",ar:"عضلات المأبض (يسار)",sys:"muscles",fn:"The muscles at the back of the thigh that bend the knee and extend the hip."},"hamstrings_r":{en:"Hamstrings (right)",ar:"عضلات المأبض (يمين)",sys:"muscles",fn:"The muscles at the back of the thigh that bend the knee and extend the hip."},"hand_l":{en:"Hand bones (left)",ar:"عظام اليد (يسار)",sys:"skeleton",fn:"The carpals, metacarpals and phalanges."},"hand_muscles_l":{en:"Hand muscles (left)",ar:"عضلات اليد (يسار)",sys:"muscles",fn:"The small muscles between the bones of the hand that move the fingers."},"hand_muscles_r":{en:"Hand muscles (right)",ar:"عضلات اليد (يمين)",sys:"muscles",fn:"The small muscles between the bones of the hand that move the fingers."},"hand_r":{en:"Hand bones (right)",ar:"عظام اليد (يمين)",sys:"skeleton",fn:"The carpals, metacarpals and phalanges."},"heart":{en:"Heart",ar:"القلب",sys:"organs",fn:"The four-chambered pump that drives the circulation."},"humerus_l":{en:"Humerus (left)",ar:"عظم العضد (يسار)",sys:"skeleton",fn:"The upper arm bone, from the shoulder to the elbow."},"humerus_r":{en:"Humerus (right)",ar:"عظم العضد (يمين)",sys:"skeleton",fn:"The upper arm bone, from the shoulder to the elbow."},"iliopsoas_l":{en:"Iliopsoas (left)",ar:"العضلة الحرقفية القطنية (يسار)",sys:"muscles",fn:"The deep hip flexor that lifts the thigh toward the trunk."},"iliopsoas_r":{en:"Iliopsoas (right)",ar:"العضلة الحرقفية القطنية (يمين)",sys:"muscles",fn:"The deep hip flexor that lifts the thigh toward the trunk."},"intercostals_l":{en:"Intercostal muscles (left)",ar:"العضلات الوربية (يسار)",sys:"muscles",fn:"The muscles between the ribs that lift the rib cage when you breathe in."},"intercostals_r":{en:"Intercostal muscles (right)",ar:"العضلات الوربية (يمين)",sys:"muscles",fn:"The muscles between the ribs that lift the rib cage when you breathe in."},"kidney_l":{en:"Kidney (left)",ar:"الكلية (يسار)",sys:"organs",fn:"The organ that filters the blood and makes urine."},"kidney_r":{en:"Kidney (right)",ar:"الكلية (يمين)",sys:"organs",fn:"The organ that filters the blood and makes urine."},"larynx":{en:"Larynx",ar:"الحنجرة",sys:"organs",fn:"The voice box, which holds the vocal cords and guards the airway."},"liver":{en:"Liver",ar:"الكبد",sys:"organs",fn:"The large organ of metabolism, detoxification and bile production."},"lower_leg_l":{en:"Leg bones (left)",ar:"عظما الساق (الظنبوب والشظية) (يسار)",sys:"skeleton",fn:"The tibia and fibula, from the knee to the ankle."},"lower_leg_r":{en:"Leg bones (right)",ar:"عظما الساق (الظنبوب والشظية) (يمين)",sys:"skeleton",fn:"The tibia and fibula, from the knee to the ankle."},"lung_l":{en:"Lung (left)",ar:"الرئة (يسار)",sys:"organs",fn:"The organ of gas exchange, where oxygen enters the blood."},"lung_r":{en:"Lung (right)",ar:"الرئة (يمين)",sys:"organs",fn:"The organ of gas exchange, where oxygen enters the blood."},"mandible":{en:"Mandible",ar:"الفك السفلي",sys:"skeleton",fn:"The lower jaw; it carries the lower teeth and moves at the temporomandibular joint."},"neck_muscles_l":{en:"Neck muscles (left)",ar:"عضلات الرقبة (يسار)",sys:"muscles",fn:"The muscles that move and steady the head and neck."},"neck_muscles_r":{en:"Neck muscles (right)",ar:"عضلات الرقبة (يمين)",sys:"muscles",fn:"The muscles that move and steady the head and neck."},"ovary_l":{en:"Ovary (left)",ar:"المبيض (يسار)",sys:"organs",fn:"The gland that releases eggs and makes oestrogen and progesterone."},"ovary_r":{en:"Ovary (right)",ar:"المبيض (يمين)",sys:"organs",fn:"The gland that releases eggs and makes oestrogen and progesterone."},"pancreas":{en:"Pancreas",ar:"البنكرياس",sys:"organs",fn:"The gland behind the stomach that makes digestive enzymes and insulin."},"patella_l":{en:"Patella (left)",ar:"الرضفة (يسار)",sys:"skeleton",fn:"The kneecap; it protects the front of the knee and improves the leverage of the quadriceps."},"patella_r":{en:"Patella (right)",ar:"الرضفة (يمين)",sys:"skeleton",fn:"The kneecap; it protects the front of the knee and improves the leverage of the quadriceps."},"pelvic_floor":{en:"Pelvic floor",ar:"قاع الحوض",sys:"muscles",fn:"The sheet of muscle that closes the bottom of the pelvis and supports the organs above it."},"pelvis":{en:"Pelvis",ar:"الحوض",sys:"skeleton",fn:"The ring of bones that carries the spine and transmits weight to the legs."},"pharynx":{en:"Pharynx",ar:"البلعوم",sys:"organs",fn:"The throat: the shared passage for air and food."},"pituitary":{en:"Pituitary gland",ar:"الغدة النخامية",sys:"organs",fn:"The pea-sized gland under the brain that directs the other endocrine glands."},"prostate":{en:"Prostate",ar:"البروستاتا",sys:"organs",fn:"The gland below the bladder that surrounds the first part of the urethra."},"pulmonary_vessels":{en:"Pulmonary vessels",ar:"الأوعية الرئوية",sys:"vessels",fn:"The arteries and veins between the heart and the lungs."},"quadriceps_l":{en:"Quadriceps (left)",ar:"العضلة رباعية الرؤوس (يسار)",sys:"muscles",fn:"The four muscles at the front of the thigh that straighten the knee."},"quadriceps_r":{en:"Quadriceps (right)",ar:"العضلة رباعية الرؤوس (يمين)",sys:"muscles",fn:"The four muscles at the front of the thigh that straighten the knee."},"reproductive":{en:"Reproductive organs",ar:"الأعضاء التناسلية",sys:"organs",fn:"The internal genital organs."},"ribs_l":{en:"Ribs (left)",ar:"الضلوع (يسار)",sys:"skeleton",fn:"Twelve curved bones on each side that form the rib cage and protect the heart and lungs."},"ribs_r":{en:"Ribs (right)",ar:"الضلوع (يمين)",sys:"skeleton",fn:"Twelve curved bones on each side that form the rib cage and protect the heart and lungs."},"rotator_cuff_l":{en:"Rotator cuff (left)",ar:"الكفة المدورة (يسار)",sys:"muscles",fn:"Four deep shoulder muscles that hold the head of the humerus in its socket."},"rotator_cuff_r":{en:"Rotator cuff (right)",ar:"الكفة المدورة (يمين)",sys:"muscles",fn:"Four deep shoulder muscles that hold the head of the humerus in its socket."},"salivary_glands":{en:"Salivary glands",ar:"الغدد اللعابية",sys:"organs",fn:"The glands that make saliva, which moistens food and starts digestion."},"scapula_l":{en:"Scapula (left)",ar:"لوح الكتف (يسار)",sys:"skeleton",fn:"The shoulder blade; the arm socket sits on its outer corner."},"scapula_r":{en:"Scapula (right)",ar:"لوح الكتف (يمين)",sys:"skeleton",fn:"The shoulder blade; the arm socket sits on its outer corner."},"shin_muscles_l":{en:"Shin muscles (left)",ar:"عضلات مقدمة الساق (يسار)",sys:"muscles",fn:"The muscles at the front of the shin that lift the foot and toes."},"shin_muscles_r":{en:"Shin muscles (right)",ar:"عضلات مقدمة الساق (يمين)",sys:"muscles",fn:"The muscles at the front of the shin that lift the foot and toes."},"shoulder_muscles_l":{en:"Shoulder muscles (left)",ar:"عضلات الكتف (يسار)",sys:"muscles",fn:"The deep muscles around the shoulder joint that steady it."},"shoulder_muscles_r":{en:"Shoulder muscles (right)",ar:"عضلات الكتف (يمين)",sys:"muscles",fn:"The deep muscles around the shoulder joint that steady it."},"skin":{en:"Skin",ar:"الجلد",sys:"skin",fn:"The outer covering: surface contours and landmarks used in examination."},"skull":{en:"Skull",ar:"الجمجمة",sys:"skeleton",fn:"The bones of the head that enclose and protect the brain."},"small_intestine":{en:"Small intestine",ar:"الأمعاء الدقيقة",sys:"organs",fn:"The long coiled tube where most digestion and absorption happens."},"spinal_cord":{en:"Spinal cord",ar:"الحبل الشوكي",sys:"nerves",fn:"The cord inside the vertebral canal that carries signals between the brain and the body."},"spine_cervical":{en:"Cervical spine",ar:"الفقرات العنقية",sys:"skeleton",fn:"The seven neck vertebrae; they carry the head and allow it to turn and nod."},"spine_lumbar":{en:"Lumbar spine",ar:"الفقرات القطنية",sys:"skeleton",fn:"The five lower-back vertebrae; they carry most of the body's weight."},"spine_thoracic":{en:"Thoracic spine",ar:"الفقرات الصدرية",sys:"skeleton",fn:"The twelve chest vertebrae; each one carries a pair of ribs."},"spleen":{en:"Spleen",ar:"الطحال",sys:"organs",fn:"The organ on the left that filters blood and stores white cells."},"sternum":{en:"Sternum",ar:"القص",sys:"skeleton",fn:"The breastbone in the midline of the chest; the ribs join it at the front."},"stomach":{en:"Stomach",ar:"المعدة",sys:"organs",fn:"The muscular bag that mixes food with acid and enzymes."},"teeth":{en:"Teeth",ar:"الأسنان",sys:"skeleton",fn:"Upper and lower teeth, used for cutting and grinding food."},"thymus":{en:"Thymus",ar:"الغدة الزعترية",sys:"organs",fn:"A lymphoid organ behind the sternum where T cells mature; it shrinks after childhood."},"tongue":{en:"Tongue",ar:"اللسان",sys:"organs",fn:"The muscular organ of taste, speech and swallowing."},"trachea":{en:"Trachea",ar:"القصبة الهوائية",sys:"organs",fn:"The windpipe from the larynx to the bronchi."},"trapezius_l":{en:"Trapezius (left)",ar:"العضلة شبه المنحرفة (يسار)",sys:"muscles",fn:"The diamond-shaped muscle of the upper back that raises and squares the shoulder."},"trapezius_r":{en:"Trapezius (right)",ar:"العضلة شبه المنحرفة (يمين)",sys:"muscles",fn:"The diamond-shaped muscle of the upper back that raises and squares the shoulder."},"upper_arm_muscles_l":{en:"Upper arm muscles (left)",ar:"عضلات العضد (يسار)",sys:"muscles",fn:"The biceps at the front and triceps at the back, which bend and straighten the elbow."},"upper_arm_muscles_r":{en:"Upper arm muscles (right)",ar:"عضلات العضد (يمين)",sys:"muscles",fn:"The biceps at the front and triceps at the back, which bend and straighten the elbow."},"ureter_l":{en:"Ureter (left)",ar:"الحالب (يسار)",sys:"organs",fn:"The tube that carries urine from the kidney to the bladder."},"ureter_r":{en:"Ureter (right)",ar:"الحالب (يمين)",sys:"organs",fn:"The tube that carries urine from the kidney to the bladder."},"uterus":{en:"Uterus",ar:"الرحم",sys:"organs",fn:"The muscular organ where a pregnancy develops."},"vagina":{en:"Vagina",ar:"المهبل",sys:"organs",fn:"The canal from the cervix to the outside."},"veins_abdomen":{en:"Abdominal veins",ar:"أوردة البطن",sys:"vessels",fn:"The veins that drain the abdominal organs, including the portal system."},"veins_arm_l":{en:"Arm veins (left)",ar:"أوردة الذراع (يسار)",sys:"vessels",fn:"The veins that return blood from the arm."},"veins_arm_r":{en:"Arm veins (right)",ar:"أوردة الذراع (يمين)",sys:"vessels",fn:"The veins that return blood from the arm."},"veins_leg_l":{en:"Leg veins (left)",ar:"أوردة الساق (يسار)",sys:"vessels",fn:"The veins that return blood from the leg, against gravity."},"veins_leg_r":{en:"Leg veins (right)",ar:"أوردة الساق (يمين)",sys:"vessels",fn:"The veins that return blood from the leg, against gravity."},"veins_pelvis":{en:"Pelvic veins",ar:"أوردة الحوض",sys:"vessels",fn:"The veins that drain the pelvic organs."},"veins_thorax":{en:"Thoracic veins",ar:"أوردة الصدر",sys:"vessels",fn:"The veins that drain the chest wall and its organs."},"vena_cava_inferior":{en:"Inferior vena cava",ar:"الوريد الأجوف السفلي",sys:"vessels",fn:"The large vein that returns blood from the abdomen and legs."},"vena_cava_superior":{en:"Superior vena cava",ar:"الوريد الأجوف العلوي",sys:"vessels",fn:"The large vein that returns blood from the head, neck and arms."}};
 
   /* v91: one entry per fitted vertebra and disc. Generated from the same naming rule the spine file
      uses, so a node that exists is always addressable and searchable, and a node that does not exist
@@ -2969,7 +1753,6 @@ document.addEventListener("DOMContentLoaded", function () {
     mri: "MRI look · overlay, not an acquisition",
     us: "Ultrasound look · overlay, not an acquisition",
   };
-  const CSV_CAT = {"abdominal_muscles": "Muscles", "adductors_l": "Muscles", "adductors_r": "Muscles", "adrenal_l": "Organs", "adrenal_r": "Organs", "aorta": "Vessels", "appendix": "Organs", "arteries_abdomen": "Vessels", "arteries_arm_l": "Vessels", "arteries_arm_r": "Vessels", "arteries_head": "Vessels", "arteries_leg_l": "Vessels", "arteries_leg_r": "Vessels", "arteries_pelvis": "Vessels", "arteries_thorax": "Vessels", "back_muscles_l": "Muscles", "back_muscles_r": "Muscles", "bladder": "Organs", "brain": "Organs", "brainstem": "Organs", "breast_l": "Organs", "breast_r": "Organs", "bronchi": "Organs", "calf_l": "Muscles", "calf_r": "Muscles", "carotid_l": "Vessels", "carotid_r": "Vessels", "cerebellum": "Organs", "chest_muscles_l": "Muscles", "chest_muscles_r": "Muscles", "clavicle_l": "Skeleton", "clavicle_r": "Skeleton", "colon": "Organs", "coronary_arteries": "Vessels", "cranial_nerves": "Nerves", "deltoid_l": "Muscles", "deltoid_r": "Muscles", "diaphragm": "Muscles", "esophagus": "Organs", "eye_l": "Organs", "eye_r": "Organs", "fallopian_tubes": "Organs", "femur_l": "Skeleton", "femur_r": "Skeleton", "foot_l": "Skeleton", "foot_muscles_l": "Muscles", "foot_muscles_r": "Muscles", "foot_r": "Skeleton", "forearm_l": "Skeleton", "forearm_muscles_l": "Muscles", "forearm_muscles_r": "Muscles", "forearm_r": "Skeleton", "gallbladder": "Organs", "gluteal_l": "Muscles", "gluteal_r": "Muscles", "hamstrings_l": "Muscles", "hamstrings_r": "Muscles", "hand_l": "Skeleton", "hand_muscles_l": "Muscles", "hand_muscles_r": "Muscles", "hand_r": "Skeleton", "heart": "Organs", "humerus_l": "Skeleton", "humerus_r": "Skeleton", "iliopsoas_l": "Muscles", "iliopsoas_r": "Muscles", "intercostals_l": "Muscles", "intercostals_r": "Muscles", "kidney_l": "Organs", "kidney_r": "Organs", "larynx": "Organs", "liver": "Organs", "lower_leg_l": "Skeleton", "lower_leg_r": "Skeleton", "lung_l": "Organs", "lung_r": "Organs", "mandible": "Skeleton", "neck_muscles_l": "Muscles", "neck_muscles_r": "Muscles", "ovary_l": "Organs", "ovary_r": "Organs", "pancreas": "Organs", "patella_l": "Skeleton", "patella_r": "Skeleton", "pelvic_floor": "Muscles", "pelvis": "Skeleton", "pharynx": "Organs", "pituitary": "Organs", "pulmonary_vessels": "Vessels", "quadriceps_l": "Muscles", "quadriceps_r": "Muscles", "reproductive": "Organs", "ribs_l": "Skeleton", "ribs_r": "Skeleton", "rotator_cuff_l": "Muscles", "rotator_cuff_r": "Muscles", "salivary_glands": "Organs", "scapula_l": "Skeleton", "scapula_r": "Skeleton", "shin_muscles_l": "Muscles", "shin_muscles_r": "Muscles", "shoulder_muscles_l": "Muscles", "shoulder_muscles_r": "Muscles", "skin": "Skin", "skull": "Skeleton", "small_intestine": "Organs", "spinal_cord": "Nerves", "spine_cervical": "Skeleton", "spine_lumbar": "Skeleton", "spine_thoracic": "Skeleton", "spleen": "Organs", "sternum": "Skeleton", "stomach": "Organs", "teeth": "Skeleton", "thymus": "Organs", "tongue": "Organs", "trachea": "Organs", "trapezius_l": "Muscles", "trapezius_r": "Muscles", "upper_arm_muscles_l": "Muscles", "upper_arm_muscles_r": "Muscles", "ureter_l": "Organs", "ureter_r": "Organs", "uterus": "Organs", "vagina": "Organs", "veins_abdomen": "Vessels", "veins_arm_l": "Vessels", "veins_arm_r": "Vessels", "veins_leg_l": "Vessels", "veins_leg_r": "Vessels", "veins_pelvis": "Vessels", "veins_thorax": "Vessels", "vena_cava_inferior": "Vessels", "vena_cava_superior": "Vessels"};
   const CAT_RULES = [
     ["Skin", /^skin$/i],
     ["Muscles", /muscle|deltoid|trapezius|diaphragm|intercostal|pelvic_floor/i],
@@ -3653,7 +2436,6 @@ document.addEventListener("DOMContentLoaded", function () {
      The hand, foot and teeth meshes hold every bone as its own connected piece (27 per hand). Each piece is identified by the
      lowest vertex index of its piece and given a role: carpal/tarsal, metacarpal/metatarsal, or one phalanx of one digit.
      The role tables were worked out offline for both models; a mesh whose vertex count does not match is left untouched. */
-  const LIMB_SPLIT = {"male":{"hand_l":{"v":1718,"r":{"722":"b","644":"b","959":"b","694":"b","1122":"b","254":"b","1034":"b","561":"b","401":"1c","1666":"1p","200":"1d","772":"2c","1429":"2p","1172":"2m","0":"2d","875":"3c","1542":"3p","1300":"3m","108":"3d","465":"4c","1611":"4p","1363":"4m","150":"4d","321":"5c","1493":"5p","1224":"5m","43":"5d","87":"5d","99":"5d","102":"5d","105":"5d","192":"4d","197":"4d","317":"b","549":"b","1030":"b","1101":"b","1104":"b","1107":"b","1111":"b","1114":"b","1119":"b","1291":"5m","1294":"5d","1297":"5d","1420":"4m"},"fr":{"da":[0.0,-1.0,0.0],"w":[1.0,0.0,0.0],"f":[0.0,0.0,1.0]}},"hand_r":{"v":1829,"r":{"1347":"b","1270":"b","1325":"b","1602":"b","1761":"b","900":"b","1679":"b","1183":"b","1017":"1c","848":"1p","256":"1d","1408":"2c","620":"2p","332":"2m","0":"2d","1507":"3c","733":"3p","482":"3m","144":"3d","1084":"4c","802":"4p","555":"4m","202":"4d","960":"5c","681":"5p","416":"5m","87":"5d","52":"2d","56":"2d","59":"2d","64":"2d","68":"2d","71":"2d","74":"2d","77":"2d","82":"2d","129":"5d","137":"5d","140":"3d","179":"3d","187":"3d","190":"3d","195":"4d","199":"4d","240":"4d","243":"4d","247":"4d","253":"4d","311":"1d","317":"1d","320":"1d","323":"1d","326":"1d","329":"1d","382":"2m","396":"2m","400":"2m","404":"5m","408":"5m","467":"5d","470":"5m","473":"5d","478":"5d","551":"3d","612":"4m","957":"b","1404":"b","1653":"b","1672":"b","1676":"b","1744":"b","1748":"b","1751":"b","1754":"b","1758":"b","1803":"b","1806":"b","1811":"b","1814":"b","1817":"b","1821":"b"},"fr":{"da":[0.0,-1.0,0.0],"w":[-1.0,0.0,0.0],"f":[0.0,0.0,1.0]}},"foot_l":{"v":2491,"r":{"278":"b","1418":"b","520":"b","943":"b","1032":"b","1136":"b","1937":"b","732":"1c","2068":"1p","0":"1d","1267":"2c","2286":"2p","1840":"2m","187":"2d","1644":"3c","2353":"3p","1886":"3m","248":"3d","832":"4c","2165":"4p","1749":"4m","91":"4d","640":"5c","2228":"5p","1806":"5m","127":"5d","2460":"1p","2416":"1p","124":"4d","164":"5d","168":"5d","171":"5d","174":"5d","177":"5d","181":"5d","184":"5d","236":"2d","241":"2d","245":"2d","517":"b","637":"b","1011":"b","1023":"b","1026":"b","1029":"b","1126":"b","1132":"b","1261":"b","1392":"b","1395":"b","1398":"b","1402":"b","1405":"b","1409":"b","1415":"b","1632":"b","1635":"b","2050":"b","2055":"b","2059":"b","2062":"b","2065":"b","2162":"1d","2443":"1p","2454":"1p","2457":"1p","2483":"1p"},"fr":{"da":[0.0,0.0,1.0],"f":[0.0,-1.0,0.0]}},"foot_r":{"v":2632,"r":{"992":"b","2203":"b","543":"b","589":"b","1249":"b","1693":"b","1771":"b","1873":"b","1472":"1c","668":"1p","0":"1d","2023":"2c","845":"2p","421":"2m","208":"2d","2431":"3c","905":"3p","484":"3m","287":"3d","1578":"4c","738":"4p","321":"4m","85":"4d","1374":"5c","785":"5p","379":"5m","117":"5d","2561":"1p","2600":"1p","82":"1d","159":"5d","163":"5d","166":"5d","169":"5d","172":"5d","175":"5d","178":"5d","181":"5d","184":"5d","187":"5d","190":"5d","193":"5d","196":"5d","199":"5d","202":"2d","263":"2d","266":"2d","271":"2d","275":"2d","279":"2d","284":"2d","373":"4m","376":"4m","408":"5m","413":"5m","417":"5m","478":"2m","481":"2m","540":"3m","628":"b","631":"b","842":"5p","978":"3m","981":"3p","986":"3p","1206":"b","1687":"5p","1690":"b","1763":"b","1766":"b","1999":"b","2003":"b","2006":"b","2009":"b","2014":"b","2018":"b","2172":"b","2177":"b","2181":"b","2184":"b","2187":"b","2190":"b","2193":"b","2196":"b","2424":"b","2427":"b","2544":"3c","2584":"1p","2588":"1p","2597":"1p","2628":"1p"},"fr":{"da":[0.0,0.0,1.0],"f":[0.0,-1.0,0.0]}},"teeth":{"v":5152,"r":{"0":"l","577":"u","1327":"l","1411":"l","1584":"l","1688":"l","1766":"l","1950":"l","2055":"l","2153":"u","2256":"u","2493":"u","2653":"u","2760":"u","2975":"u","3118":"u","3232":"l","3312":"l","3495":"l","3597":"l","3676":"l","3861":"l","3969":"l","4057":"u","4157":"u","4394":"u","4545":"u","4647":"u","4877":"u","5032":"u","574":"l","1226":"u","1229":"u","1234":"u","1237":"u","1240":"u","1247":"u","1250":"u","1253":"u","1257":"u","1261":"u","1264":"u","1267":"u","1271":"u","1274":"u","1278":"u","1281":"u","1284":"u","1288":"u","1291":"u","1294":"u","1297":"u","1300":"u","1303":"u","1306":"u","1309":"u","1312":"u","2963":"u","2966":"u","2969":"u","2972":"u","4851":"u","4854":"u","4858":"u","4862":"u","4865":"u","4869":"u","4873":"u"}}},"female":{"hand_l":{"v":1718,"r":{"722":"b","644":"b","1122":"b","254":"b","694":"b","959":"b","1034":"b","561":"b","401":"1c","1666":"1p","200":"1d","772":"2c","1429":"2p","1172":"2m","0":"2d","875":"3c","1542":"3p","1300":"3m","108":"3d","465":"4c","1611":"4p","1363":"4m","150":"4d","321":"5c","1493":"5p","1224":"5m","43":"5d","87":"5d","99":"5d","102":"5d","105":"5d","192":"4d","197":"4d","317":"b","549":"b","1030":"b","1101":"b","1104":"b","1107":"b","1111":"b","1114":"b","1119":"b","1291":"5m","1294":"5m","1297":"5m","1420":"4m"},"fr":{"da":[0.0,-1.0,0.0],"w":[0.0,0.0,1.0],"f":[-1.0,0.0,0.0]}},"hand_r":{"v":1829,"r":{"1270":"b","1347":"b","900":"b","1761":"b","1325":"b","1679":"b","1602":"b","1183":"b","1017":"1c","848":"1p","256":"1d","1408":"2c","620":"2p","332":"2m","0":"2d","1507":"3c","733":"3p","482":"3m","144":"3d","1084":"4c","802":"4p","555":"4m","202":"4d","960":"5c","681":"5p","416":"5m","87":"5d","52":"2d","56":"2d","59":"2d","64":"2d","68":"2d","71":"2d","74":"2d","77":"2d","82":"2d","129":"5d","137":"5d","140":"3d","179":"3d","187":"3d","190":"3d","195":"4d","199":"4d","240":"4d","243":"4d","247":"4d","253":"4d","311":"1d","317":"1d","320":"1d","323":"1d","326":"1d","329":"1d","382":"2m","396":"2m","400":"2m","404":"5m","408":"5m","467":"5d","470":"5m","473":"5d","478":"5d","551":"3d","612":"4m","957":"b","1404":"b","1653":"b","1672":"b","1676":"b","1744":"b","1748":"b","1751":"b","1754":"b","1758":"b","1803":"b","1806":"b","1811":"b","1814":"b","1817":"b","1821":"b"},"fr":{"da":[0.0,-1.0,0.0],"w":[0.0,0.0,1.0],"f":[1.0,0.0,0.0]}},"foot_l":{"v":2491,"r":{"278":"b","1418":"b","520":"b","943":"b","1032":"b","1136":"b","1937":"b","732":"1c","2068":"1p","0":"1d","1267":"2c","2286":"2p","1840":"2m","187":"2d","1644":"3c","2353":"3p","1886":"3m","248":"3d","832":"4c","2165":"4p","1749":"4m","91":"4d","640":"5c","2228":"5p","1806":"5m","127":"5d","2460":"1p","2416":"1p","124":"4d","164":"5d","168":"5d","171":"5d","174":"5d","177":"5d","181":"5d","184":"5d","236":"2d","241":"2d","245":"2d","517":"b","637":"b","1011":"b","1023":"b","1026":"b","1029":"b","1126":"b","1132":"b","1261":"b","1392":"b","1395":"b","1398":"b","1402":"b","1405":"b","1409":"b","1415":"b","1638":"b","1641":"b","2050":"b","2055":"b","2059":"b","2062":"b","2065":"b","2162":"2m","2443":"1p","2454":"1p","2457":"1p","2483":"1p"},"fr":{"da":[0.0,0.0,1.0],"f":[0.0,-1.0,0.0]}},"foot_r":{"v":2632,"r":{"992":"b","2203":"b","543":"b","598":"b","1249":"b","1693":"b","1771":"b","1873":"b","1472":"1c","668":"1p","0":"1d","2023":"2c","845":"2p","421":"2m","208":"2d","2431":"3c","905":"3p","484":"3m","287":"3d","1578":"4c","738":"4p","321":"4m","85":"4d","1374":"5c","785":"5p","379":"5m","117":"5d","2561":"1p","2600":"1p","82":"1d","159":"5d","163":"5d","166":"5d","169":"5d","172":"5d","175":"5d","178":"5d","181":"5d","184":"5d","187":"5d","190":"5d","193":"5d","196":"5d","199":"5d","202":"2d","263":"2d","266":"2d","271":"2d","275":"2d","279":"2d","284":"2d","373":"4m","376":"4m","408":"5m","413":"5m","417":"5d","478":"2m","481":"2m","540":"3m","637":"b","640":"b","842":"5p","978":"3m","981":"3p","986":"3p","1246":"b","1687":"5p","1690":"b","1763":"b","1766":"b","1999":"b","2003":"b","2006":"b","2009":"b","2014":"b","2018":"b","2172":"b","2177":"b","2181":"b","2184":"b","2187":"b","2190":"b","2193":"b","2196":"b","2425":"b","2428":"b","2557":"b","2584":"1p","2588":"1p","2597":"1p","2628":"1p"},"fr":{"da":[0.0,0.0,1.0],"f":[0.0,-1.0,0.0]}},"teeth":{"v":5152,"r":{"0":"l","577":"u","1327":"l","1411":"l","1584":"l","1688":"l","1766":"l","1950":"l","2055":"l","2153":"u","2256":"u","2493":"u","2653":"u","2760":"u","2975":"u","3118":"u","3232":"l","3312":"l","3495":"l","3597":"l","3676":"l","3861":"l","3969":"l","4057":"u","4157":"u","4394":"u","4545":"u","4647":"u","4877":"u","5032":"u","574":"l","1240":"u","1243":"u","1248":"u","1251":"u","1254":"u","1259":"u","1262":"u","1265":"u","1269":"u","1273":"u","1276":"u","1279":"u","1283":"u","1286":"u","1290":"u","1293":"u","1296":"u","1300":"u","1303":"u","1306":"u","1309":"u","1312":"u","1315":"u","1318":"u","1321":"u","1324":"u","2963":"u","2966":"u","2969":"u","2972":"u","4851":"u","4854":"u","4858":"u","4862":"u","4865":"u","4869":"u","4873":"u"}}}};
   function minIndexPerVertex(geom) {
     const idx = geom.index.array, n = geom.attributes.position.count;
     const parent = new Int32Array(n);
@@ -7060,7 +5842,7 @@ document.addEventListener("DOMContentLoaded", function () {
     Object.keys(DATA.EX || {}).forEach((k) => {
       const p = PROJECTIONS[k]; if (!p) return;
       const b = document.createElement("button");
-      b.className = "chip"; b.type = "button";
+      b.className = "chip"; b.type = "button"; b.dataset.proj = k;
       b.textContent = DATA.EX[k].title;
       b.setAttribute("aria-pressed", String(projPicked === k));
       b.addEventListener("click", () => pickProjection(k));
@@ -8238,7 +7020,7 @@ document.addEventListener("DOMContentLoaded", function () {
       el.style.setProperty("--i", String(i));
       el.setAttribute("tabindex", "-1");
       el.setAttribute("role", "button");
-      el.setAttribute("aria-label", o.en);
+      el.setAttribute("aria-label", o.en); el.setAttribute("data-organ", o.id);
       el.addEventListener("click", () => openOrgan(o.id));
       el.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openOrgan(o.id); } });
       organsG.appendChild(el);
@@ -8650,7 +7432,7 @@ document.addEventListener("DOMContentLoaded", function () {
     row.className = "chips"; row.style.margin = "0";
     if (ORGAN_TO_MESHES[o.id]) {
       const b3d = document.createElement("button");
-      b3d.className = "chip"; b3d.type = "button"; b3d.textContent = "Show in 3D";
+      b3d.className = "chip"; b3d.id = "o-show3d"; b3d.type = "button"; b3d.textContent = "Show in 3D";
       b3d.addEventListener("click", () => {
         go("viewer");
         setTimeout(() => {
@@ -8679,7 +7461,7 @@ document.addEventListener("DOMContentLoaded", function () {
       const rev = DATA.REVIEW || {};
       const reviewed = (rev.reviewers || []).length ? "Reviewed by " + rev.reviewers.join(", ") + (rev.reviewed_on ? " on " + rev.reviewed_on : "") : "Not yet reviewed by a clinical expert.";
       const note = document.createElement("p");
-      note.className = "small"; note.style.cssText = "margin:8px 0 0;color:var(--mut)";
+      note.id = "o-content-status"; note.className = "small"; note.style.cssText = "margin:8px 0 0;color:var(--mut)";
       note.textContent = "Content status: " + (rev.status || "educational draft") + "." + ((rev.reviewers || []).length ? " " + reviewed + "." : "");
       mediaBox.appendChild(note);
       const email = window.RADIEYE_CONFIG && window.RADIEYE_CONFIG.contactEmail;

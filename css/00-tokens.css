@@ -1,0 +1,30 @@
+/* RadiEye Design Tokens & Layer Order — Clinical Obsidian + Editorial Study (v185).
+   Non-breaking: existing stylesheets remain unlayered while new theme overrides live in css/10-obsidian.css. */
+@layer tokens, base, theme, fx, modules, overrides;
+
+@layer tokens {
+  :root {
+    --obs-bg: #0B0F17;
+    --obs-bg2: #101724;
+    --obs-surface: #141D2E;
+    --obs-glass: rgba(15, 23, 36, 0.78);
+    --obs-line: rgba(148, 163, 184, 0.16);
+    --obs-line-strong: rgba(34, 211, 238, 0.36);
+    --obs-acc: #22D3EE;
+    --obs-acc2: #67E8F9;
+    --obs-acc-ink: #041016;
+    --obs-txt: #E8F0F7;
+    --obs-mut: #94A3B8;
+    --obs-ok: #34D399;
+    --obs-warn: #FBBF24;
+    --obs-bad: #F87171;
+    --obs-shadow: 0 18px 42px rgba(2, 6, 14, 0.55);
+    --obs-glow: 0 0 22px rgba(34, 211, 238, 0.24);
+    --re-radius-sm: 10px;
+    --re-radius-md: 14px;
+    --re-radius-lg: 20px;
+    --re-radius-pill: 999px;
+    --re-transition-fast: 150ms cubic-bezier(.2, .8, .2, 1);
+    --re-transition-med: 260ms cubic-bezier(.2, .8, .2, 1);
+  }
+}

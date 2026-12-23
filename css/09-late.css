@@ -1,0 +1,19 @@
+#boot-shell { position: fixed; inset: 0; z-index: 5000; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; background: #0a1116; color: #e6eef1; font: 15px/1.5 "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  #boot-shell .bs-mark { width: 54px; height: 54px; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 26px; color: #05191b; background: #4fd1c5; }
+  #boot-shell .bs-name { font-weight: 800; font-size: 22px; letter-spacing: .01em; }
+  #boot-shell .bs-line { width: 168px; height: 3px; border-radius: 99px; background: rgba(79, 209, 197, .18); overflow: hidden; }
+  #boot-shell .bs-line i { display: block; width: 40%; height: 100%; border-radius: 99px; background: #4fd1c5; animation: bsRun 1.1s cubic-bezier(.2, .8, .2, 1) infinite; }
+  #boot-shell .bs-note { font-size: 12.5px; color: #8ea3ac; }
+  @keyframes bsRun { 0% { transform: translateX(-110%); } 100% { transform: translateX(300%); } }
+  @media (prefers-reduced-motion: reduce) { #boot-shell .bs-line i { animation: none; width: 100%; } }
+
+/* v166: the control dock is a slim bar on phones and the selection bar moves above the model's head, so
+   neither covers the figure's feet or blocks a tap on "Open sheet". Phone widths only. */
+@media (max-width: 899px) {
+  #viewer.active #sel-bar:not(.hide) { position: absolute !important; top: 10px !important; bottom: auto !important;
+    left: 10px !important; right: auto !important; max-width: 62% !important; flex-direction: row !important;
+    flex-wrap: wrap !important; justify-content: flex-start !important; gap: 6px !important; align-items: center !important; }
+  #vdock { left: 10px !important; right: 10px !important; bottom: 10px !important; height: 56px !important; padding: 4px !important; }
+  #vdock button { padding: 5px 0 !important; font-size: 11px !important; gap: 2px !important; }
+  #vdock svg { width: 18px !important; height: 18px !important; }
+}

@@ -24,7 +24,7 @@ const check = (name, ok, detail = "") => {
 
 const wait3d = (page) =>
   page.waitForFunction(
-    () => /Drag to rotate|could not|Could not|not available|reset the 3D/i.test(
+    () => /Drag to rotate|اسحب للتدوير|could not|تعذر|not available|غير متاح|reset the 3D/i.test(
       (document.getElementById("viewer-status") || {}).textContent || ""
     ),
     null,
@@ -121,9 +121,9 @@ async function run() {
       const sheet = document.querySelector("#organ .sheet");
       return !!sheet && getComputedStyle(sheet).transform === "none";
     }, null, { timeout: 15000 });
-    await page.locator("text=Show in 3D").first().click({ force: true });
+    await page.locator("#o-show3d").click({ force: true });
     await wait3d(page);
-    const loaded3d = /Drag to rotate/.test(await page.textContent("#viewer-status"));
+    const loaded3d = /Drag to rotate|اسحب للتدوير/i.test(await page.textContent("#viewer-status"));
     check("3D viewer loaded before transition suite", loaded3d);
 
     // Layer chips toggle transitions

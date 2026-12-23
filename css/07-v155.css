@@ -1,0 +1,28 @@
+/* v155: on a phone the plate is the screen. The dock and the secondary row float over it, the tab bar
+   already floats, and the Controls sheet rises from the bottom as an opaque panel with its own button. */
+@media (max-width: 899px) {
+  #viewer.active { padding-bottom: 0 !important; display: block !important; }
+  #viewer.active #viewer-host { position: absolute !important; inset: 0 !important; flex: none !important;
+    margin: 0 !important; height: auto !important; border-radius: 0 !important; }
+  #viewer.active #viewer-status { bottom: auto !important; top: 12px !important; left: 50% !important;
+    transform: translateX(-50%) !important; }
+  /* secondary chips: a floating row at the top, out of the model's way */
+  #viewer.active .vtabs { position: absolute !important; top: 56px !important; left: 10px !important; right: 10px !important;
+    z-index: 7 !important; background: transparent !important; border: 0 !important; }
+  /* the primary dock floats above the tab bar instead of taking layout space */
+  #viewer.active #vdock { position: absolute !important; left: 10px !important; right: 10px !important;
+    bottom: calc(84px + env(safe-area-inset-bottom, 0px)) !important; z-index: 11 !important; }
+  /* the sheet: opaque, half the screen, above the tab bar */
+  #viewer.active .vpanel { position: fixed !important; left: 0 !important; right: 0 !important;
+    bottom: calc(76px + env(safe-area-inset-bottom, 0px)) !important; height: 50vh !important;
+    min-height: 50vh !important; max-height: 50vh !important; background: #0b161c !important;
+    opacity: 1 !important; border-radius: 18px 18px 0 0 !important; z-index: 9 !important;
+    border-top: 1px solid rgba(94, 234, 212, .22) !important; }
+  #viewer.active .vpanel.collapsed { display: none !important; }
+  /* the persistent sheet button, bottom right, above the dock */
+  #sheet-toggle { position: fixed !important; right: 12px !important;
+    bottom: calc(84px + env(safe-area-inset-bottom, 0px) + 88px) !important; z-index: 10 !important;
+    width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(94, 234, 212, .45);
+    background: rgba(11, 22, 28, .96); color: #5eead4; font-size: 19px; line-height: 1;
+    display: flex; align-items: center; justify-content: center; }
+}

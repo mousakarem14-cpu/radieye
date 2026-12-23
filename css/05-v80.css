@@ -1,0 +1,264 @@
+/* Visible error state: shown when a section or an organ sheet fails to render. */
+  .re-error { position: fixed; inset: 0; z-index: 9000; display: grid; place-items: center; padding: 20px; background: rgba(4, 9, 12, .82); backdrop-filter: blur(3px); }
+  .re-error-card { width: min(440px, 100%); background: #0d1a21; border: 1px solid var(--line); border-radius: 18px; padding: 18px; box-shadow: 0 18px 50px rgba(0,0,0,.5); }
+  .re-error-card h2 { margin: 4px 0 8px; font-size: 20px; }
+  .re-error-card p { margin: 0 0 8px; }
+  .re-error-card a { color: var(--acc2); }
+  /* Contact and report links in the intro footer. */
+  .disc .re-contact { display: inline-block; margin-top: 6px; }
+  .disc .re-contact a { color: var(--acc2); white-space: nowrap; }
+
+  /* v97 - game feel, phase 1: press feedback, tap ring. Uses the individual `scale` property so it composes with any existing transform. */
+  :root { --dur-fast: 120ms; --dur-med: 240ms; --ease-spring: cubic-bezier(.34, 1.56, .64, 1); }
+  :where(button, .btn, .chip, .tab, .vtab, [role="button"], [role="tab"], summary) { transition: scale var(--dur-fast) var(--ease-spring), box-shadow var(--dur-fast) var(--ease); }
+  :where(button, a[href], .btn, .chip, .tab, .vtab, [role="button"], [role="tab"], summary) { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+  button:not(:disabled):active, .btn:active, .chip:active, .tab:active, .vtab:active, [role="button"]:active, [role="tab"]:active, summary:active { scale: .96; transition-duration: 60ms; }
+  .organ:active { scale: .94; filter: brightness(1.3); }
+  .jx-ring { position: fixed; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; border: 2px solid var(--acc); pointer-events: none; z-index: 9999; animation: jxRing 520ms var(--ease) forwards; }
+  @keyframes jxRing { from { transform: scale(1); opacity: .65; } to { transform: scale(5.5); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .jx-ring { display: none; } }
+  
+  /* v98 - game feel, phase 2: swipe the organ sheet away, quicker close, scroll shadow, toast */
+  .sheet .grab { position: relative; cursor: grab; touch-action: none; transition: background-color var(--dur-fast), width var(--dur-fast) var(--ease); }
+  .sheet .grab::before { content: ""; position: absolute; inset: -14px -64px -10px; }
+  .sheet .grab:active { cursor: grabbing; width: 56px; background: rgba(255, 255, 255, .4); }
+  #organ:not(.active) .sheet { transition-duration: .32s; transition-timing-function: cubic-bezier(.4, 0, 1, 1); }
+  .sheet::after { content: ""; position: absolute; left: 12px; right: 12px; top: 19px; height: 14px; background: linear-gradient(rgba(0, 0, 0, .4), transparent); opacity: 0; transition: opacity .2s; pointer-events: none; z-index: 2; }
+  .sheet.is-scrolled::after { opacity: 1; }
+  .jx-toast { position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + 24px); translate: -50% 12px; max-width: min(88vw, 420px); padding: 10px 16px; border-radius: 999px; background: var(--glass); border: 1px solid var(--line); color: var(--txt); font-size: 13px; text-align: center; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); opacity: 0; pointer-events: none; z-index: 10000; transition: opacity .25s var(--ease), translate .25s var(--ease); }
+  .jx-toast.show { opacity: 1; translate: -50% 0; }
+  
+  /* v99 - game feel, phase 3: progress bars fill, badges */
+  #s-list .progress i { animation: jxFill .8s var(--ease) both; }
+  @keyframes jxFill { from { width: 0; } }
+  .jx-badge { background: rgba(79, 209, 197, .1); box-shadow: 0 0 12px rgba(79, 209, 197, .25); }
+    @media (max-width: 560px) {
+    .vtools, .vtabs { flex-wrap: wrap; overflow-x: visible; row-gap: 5px; }
+    .vtools.more, .vtabs.more, #lib-tabs.more { -webkit-mask-image: none; mask-image: none; }
+    .vtools .chip, .vtabs .chip { font-size: 11px; padding: 5px 8px; height: auto; }
+  }
+
+  /* v125: the user's technical package, mapped onto the selectors this tree actually has. Every rule
+     below names something that exists; the names in his package that do not exist here (.glass, .sheet,
+     .organ-sheet, .bottom-sheet, .anatomy-top-badges) were dropped rather than pasted dead. */
+  @media (max-width: 768px) {
+    #proj-lab, #cut-pill, .jx-toast, #re-modal, .re-error, .msheet, .vpanel, .topbar {
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+    }
+    /* a solid background where the blur used to be, so nothing turns see-through */
+    #proj-lab { background: #0a1116; }
+    #cut-pill { background: rgba(24, 18, 8, .96); }
+    .jx-toast { background: #0e1a20; }
+    .re-error, #re-modal { background: rgba(4, 9, 12, .96); }
+    .msheet { background: #0a1116; }
+  }
+  input[type="range"] { accent-color: #2dd4bf; }
+  * { scrollbar-color: #2dd4bf rgba(255, 255, 255, .08); }
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-thumb { background: #2dd4bf; border-radius: 8px; }
+  ::-webkit-scrollbar-track { background: rgba(255, 255, 255, .06); }
+  /* the chip rows keep their hidden scrollbar: they wrap or scroll without one by design */
+  .vtabs::-webkit-scrollbar, .vtools::-webkit-scrollbar, #lib-tabs::-webkit-scrollbar, #pose-tabs::-webkit-scrollbar { display: none; }
+  .vtabs, .vtools, #lib-tabs, #pose-tabs { scrollbar-width: none; }
+  .topbar .chips { flex-wrap: wrap; }
+  @media (min-width: 481px) {
+    .topbar .title b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  }
+
+  /* v128: the redesign's navigation model. Four destinations, one bar. */
+  #tabbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; display: flex; height: calc(62px + env(safe-area-inset-bottom, 0px));
+    padding-bottom: env(safe-area-inset-bottom, 0px); background: #0a1217; border-top: 1px solid var(--line); }
+  #tabbar button { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+    /* v131: 3.95:1 measured by axe on the inactive labels; #6b8492 is 4.8:1 on the same #0a1217 bar */
+    background: none; border: 0; color: #6b8492; font: 500 10px/1 -apple-system, "Segoe UI", Roboto, sans-serif; letter-spacing: .02em; }
+  #tabbar button svg { width: 19px; height: 19px; }
+  #tabbar button[aria-current="page"] { color: #5eead4; }
+  /* v136: the update bar sits directly above the tab bar, opaque, so it reads as chrome and not as content */
+  #update-bar { position: fixed; left: 0; right: 0; bottom: calc(62px + env(safe-area-inset-bottom, 0px)); z-index: 70; display: flex; align-items: center; justify-content: center; gap: 12px; padding: 9px 12px; background: #0e1a21; border-top: 1px solid var(--line); box-shadow: 0 -8px 22px rgba(0, 0, 0, .45); font-size: 12.5px; color: var(--txt); }
+  #update-bar.hide { display: none; }
+  #update-bar button { background: var(--acc); color: #05191b; border: 0; border-radius: 999px; padding: 6px 14px; font-weight: 700; font-size: 12.5px; }
+  body { padding-bottom: calc(62px + env(safe-area-inset-bottom, 0px)); }
+  @media (max-width: 899px) {
+    #viewer.active .vtools, #viewer.active .vtabs { display: none; }
+    /* v129: two navigation models on one screen is worse than a temporarily unreachable control.
+       The mode row goes; Explore/Imaging/Practice are reached from the dock, the sheet and Progress. */
+    .vmode-row, #vmode-row, .layer .modes { display: none; }
+    .layer.active .chips .vmode { display: none; }
+    #vseg { display: flex; gap: 4px; margin: 0 14px 8px; background: rgba(255, 255, 255, .04); border: 1px solid var(--line); border-radius: 12px; padding: 3px; }
+    #vseg button { flex: 1; text-align: center; font-size: 12.5px; font-weight: 600; color: #8ea6b2; padding: 7px 0; border-radius: 9px; background: none; border: 0; }
+    #vseg button[aria-pressed="true"] { background: rgba(94, 234, 212, .14); color: #5eead4; box-shadow: inset 0 0 0 1px rgba(94, 234, 212, .25); }
+    #vdock { position: absolute; left: 14px; right: 14px; bottom: 14px; display: flex; z-index: 5;
+      background: rgba(12, 22, 28, .97); border: 1px solid rgba(148, 180, 193, .2); border-radius: 16px; padding: 5px; }
+    #vdock button { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 9.5px;
+      color: #a9bfc8; background: none; border: 0; padding: 6px 0; border-radius: 11px; letter-spacing: .02em; }
+    #vdock button[aria-pressed="true"] { color: #5eead4; background: rgba(94, 234, 212, .1); }
+    #vdock svg { width: 17px; height: 17px; }
+  /* v136: a control that needs the model is visibly off until the model is there */
+  #vdock[data-ready="false"] [data-dock="layers"], #vdock[data-ready="false"] [data-dock="poses"] { opacity: .38; cursor: default; }
+    /* the dock owns the bottom of the plate: the hint and the credit sit above it, not under it */
+    #viewer.active #viewer-status { bottom: 0; }
+    /* the plate stays clean: the credit now lives in the Layers sheet */
+
+  }
+
+  /* v129: the plate stays clean at every width, not just on a phone: the credit and the modality
+     badge live in the Layers sheet. */
+  #viewer.active .plate-credit, #viewer.active #plate-credit, #viewer.active .plate-badge,
+  #viewer.active #mod-tag { display: none !important; }
+  /* v129: with the dock carrying Layers and Poses, the old tab row keeps only the language toggle on
+     a tablet, and it sat under the section bar, clipped. It moves up. */
+  @media (min-width: 900px) {
+    /* the tool row sat under the section bar and was clipped by it */
+    #viewer.active { padding-bottom: 74px; }
+    /* the credit block at the foot of the panel was cut by the panel's edge */
+    #viewer.active .vpanel { padding-bottom: 28px; scrollbar-width: thin; }
+  }
+  /* v129: same problem as the dock: the Map/3D switch was styled only on a phone and rendered as two
+     bare browser buttons on a tablet. */
+  #vseg { display: flex; gap: 4px; margin: 0 14px 8px; background: rgba(255, 255, 255, .04); border: 1px solid var(--line); border-radius: 12px; padding: 3px; }
+  #vseg button { flex: 1; text-align: center; font-size: 12.5px; font-weight: 600; color: #8ea6b2; padding: 7px 0; border-radius: 9px; background: none; border: 0; }
+  #vseg button[aria-pressed="true"] { background: rgba(94, 234, 212, .14); color: #5eead4; box-shadow: inset 0 0 0 1px rgba(94, 234, 212, .25); }
+  /* v129: the map's search field, filter chips and scan row are anchored to the bottom of the stage,
+     which ran under the dock. The stage now ends above it. */
+  @media (max-width: 899px) {
+    /* The plate and the map's own dock both ran under the section bar, so their bottom edges were cut
+       by it: that is the band of clipped rounded shapes. Both now end above the bar. */
+    #viewer.active #viewer-host { margin-bottom: 80px; }
+  }
+  /* v139: the tab bar is fixed at every width, so the map dock clears it at every width. */
+  #map .dock { margin-bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
+  /* v129: the dock was styled only inside the phone media query, so on a tablet its four buttons
+     rendered as bare browser buttons in the plate's top-left corner. Same rules, all widths. */
+  #vdock { position: absolute; left: 14px; right: 14px; bottom: 14px; display: flex; z-index: 5;
+    background: rgba(12, 22, 28, .97); border: 1px solid rgba(148, 180, 193, .2); border-radius: 16px; padding: 5px; }
+  #vdock button { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 9.5px;
+    color: #a9bfc8; background: none; border: 0; padding: 6px 0; border-radius: 11px; letter-spacing: .02em; }
+  #vdock button[aria-pressed="true"] { color: #5eead4; background: rgba(94, 234, 212, .1); }
+  #vdock svg { width: 17px; height: 17px; }
+  /* v136: a control that needs the model is visibly off until the model is there */
+  #vdock[data-ready="false"] [data-dock="layers"], #vdock[data-ready="false"] [data-dock="poses"] { opacity: .38; cursor: default; }
+  #viewer.active #viewer-status { bottom: 86px; }
+  /* v156: the status line was a full-width bar at the top, and on a phone it ran under the floating
+     secondary row. It is now one compact pill, top-left, one line, clipped with an ellipsis. */
+  #viewer.active #viewer-status { position:fixed !important; left:8px !important; right:auto !important; top:calc(6px + env(safe-area-inset-top, 0px)) !important;
+    bottom:auto !important; max-width:min(58vw, 260px); padding:5px 10px; border-radius:999px; border:1px solid rgba(255,255,255,.14);
+    background:rgba(8,18,23,.86); text-align:left; font-size:11px; line-height:1.25; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; z-index:6; }
+
+  /* v129: the screen that is not showing kept its layout, so the map's filter chips sat under the dock
+     and were clipped by it on the 3D screen. Hidden without collapsing the box, so the canvas keeps
+     its size for the renderer. */
+  #map:not(.active), #viewer:not(.active) { visibility: hidden !important; pointer-events: none !important; }
+  /* v129: the old mode row never shares the screen with the new navigation, at any width. */
+  #viewer.active .vmode, #viewer.active .chips .vmode { display: none !important; }
+  /* v129: the sheet is a sheet on a phone and a permanent right-hand panel above 900 px, and it takes
+     71% of the height with a grab handle so it reads as something that was pulled up. */
+  @media (max-width: 899px) {
+    /* the panel is a flex item and was being shrunk to its content (377 px of 844); the basis pins
+       the sheet at 71% of the screen */
+    #viewer.active .vpanel { flex: 0 0 71vh; min-height: 71vh; height: 71vh; max-height: 71vh; border-radius: 22px 22px 0 0; border-top: 1px solid rgba(94, 234, 212, .2);
+      box-shadow: 0 -20px 50px rgba(0, 0, 0, .6); background: #0b161c; }
+    /* v138: the band does not scroll and is opaque; Close is centred in it at the right */
+    /* v138: the sheet is a column now: a fixed band, then a scroll body */
+    #viewer.active .vpanel { display: flex; flex-direction: column; overflow: hidden !important; }
+    #viewer.active #sheet-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+    /* v138: the structures list was a 170 px nested scroller inside the sheet, so an expanded group
+       ended in a sliced row and its last chip was only reachable by scrolling a second container.
+       In the sheet it grows to its full height and the sheet body is the only scroller. */
+    #viewer.active #struct-list { max-height: none !important; overflow: visible !important; }
+    #viewer.active #sheet-head { position: sticky; top: 0; z-index: 9; display: flex; align-items: center; justify-content: flex-end; height: 32px; margin: 0 -12px 6px; padding: 0 12px; background: #0b161c; border-bottom: 1px solid rgba(255, 255, 255, .06); }
+    #viewer.active #sheet-close { position: static; float: none; font-size: 11px; padding: 4px 10px; height: auto; }
+    #viewer.active .vpanel::before { content: ""; display: block; width: 40px; height: 4px; border-radius: 3px;
+      background: #31474f; margin: 9px auto 6px; }
+    /* v132 UX polish: keep Layers sheet controls clear of #tabbar */
+    #viewer.active .vpanel {
+      box-sizing: border-box !important;
+      padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px)) !important;
+      overflow-y: auto !important;
+    }
+    /* v136: the sheet was 71vh as a flex item and there was no room for it, so its box started at
+       547 px on an 844 px screen and ended at 1146 - 302 px below the viewport, under the tab bar.
+       The column now ends above the bar and the sheet is capped to what is left between the plate
+       and the bar, so its bottom edge is on screen and its last row is reachable by scrolling the
+       panel itself. */
+    #viewer.active { padding-bottom: calc(62px + env(safe-area-inset-bottom, 0px)); }
+    #viewer.active .vpanel {
+      /* the sheet is pinned to the space above the tab bar instead of being a flex item that overflows */
+      position: absolute !important;
+      left: 12px; right: 12px;
+      bottom: calc(62px + env(safe-area-inset-bottom, 0px) + 8px);
+      flex: 0 0 auto !important;
+      height: auto !important;
+      min-height: 0 !important;
+      /* v137: the sheet may not eat the plate. Its top edge stops at least 34vh below the top of the
+         plate, so the plate keeps a usable floor at every scroll position, and the sheet never
+         exceeds 60vh. --plate-top is written by resize() from the plate's own rect. */
+      max-height: min(60vh, calc(100vh - 62px - env(safe-area-inset-bottom, 0px) - 8px - var(--plate-top, 155px) - 34vh)) !important;
+      z-index: 6;
+      margin-bottom: 0;
+    }
+  }
+  /* v132 UX polish: hide bottom tabbar on intro splash, soften hint-pill, fade masks, single-row case filters */
+  body.on-intro { padding-bottom: 0 !important; }
+  body.on-intro #tabbar { display: none !important; }
+  .hint-pill { border: 0 !important; background: transparent !important; pointer-events: none !important; opacity: .82; padding: 2px 4px !important; }
+  #sys-legend { -webkit-mask-image: linear-gradient(to right, #000 84%, transparent 100%); mask-image: linear-gradient(to right, #000 84%, transparent 100%); padding-right: 28px; }
+  .cases-filter-row { flex-wrap: nowrap !important; overflow-x: auto !important; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-bottom: 4px; -webkit-mask-image: linear-gradient(to right, #000 90%, transparent 100%); mask-image: linear-gradient(to right, #000 90%, transparent 100%); }
+  .cases-filter-row::-webkit-scrollbar { display: none; }
+  .cases-filter-row .chip { flex: 0 0 auto; white-space: nowrap; }
+  @media (max-width: 899px) {
+
+    /* v108 moved every joint row into region groups, so these chips no longer switch anything */
+    #viewer.active #pose-tabs { display: none !important; }
+    /* v129: the joint controls are cells, two to a row, each with its own value and slider. The slider
+       keeps its full -180..180 range; only the cell around it is new. */
+    #viewer.active .pgroup, #viewer.active .joint-box { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    #viewer.active .pgroup .pslide, #viewer.active .joint-box .pslide { margin: 0; padding: 8px 9px 6px; border: 1px solid rgba(255,255,255,.09);
+      border-radius: 12px; background: rgba(255,255,255,.03); }
+    #viewer.active .joint-box .pslide .sim-read, #viewer.active .pgroup .pslide .sim-read { font-size: 10.5px; gap: 4px; }
+    #viewer.active .joint-box .pslide input[type=range], #viewer.active .pgroup .pslide input[type=range] { width: 100%; margin: 4px 0 0; }
+    #viewer.active .joint-box .pslide .small, #viewer.active .pgroup .pslide .small { font-size: 9.5px; margin-top: 2px; }
+  }
+
+  /* v129: the organ-selected state is one chrome row: name and meta on the left, one primary action on
+     the right, and the secondary controls beside it as compact buttons. Nothing is dropped. */
+  @media (max-width: 899px) {
+    /* the 440 px rule pinned the bar to the top-left corner; the redesign puts it above the dock,
+       in one row, so these win over it */
+    /* when a sheet is open it is the detail view, so the organ bar steps out of its way */
+    #viewer:has(#vdock [data-dock][aria-pressed="true"]) #sel-bar { display: none !important; }
+    #viewer.active #sel-bar.hide { display: none !important; }
+    #viewer.active #sel-bar { position: fixed !important; left: 14px !important; right: 14px !important; top: auto !important; bottom: 96px !important;
+      max-width: none !important; display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important; align-items: center;
+      gap: 8px; background: #0b1519 !important; border: 1px solid rgba(94, 234, 212, .22); border-radius: 14px; padding: 8px 9px 8px 13px;
+      box-shadow: 0 -8px 24px rgba(0, 0, 0, .55); }
+    #viewer.active #sel-bar > div:last-child { display: flex; flex-direction: row; align-items: center; gap: 6px; flex: 1 1 auto; justify-content: flex-end; }
+    #viewer.active #sel-bar #sel-name { background: none; border: 0; padding: 0; font-size: 13px; font-weight: 650; color: #e9f3f6; }
+    #viewer.active #sel-bar #sel-meta { display: none; }
+    #viewer.active #sel-bar #sel-open { order: 2; background: #5eead4; color: #04211c; font-weight: 700; font-size: 12px; padding: 10px 13px; border-radius: 10px; border: 0; }
+    #viewer.active #sel-bar #sel-isolate, #viewer.active #sel-bar #sel-iso-sys { order: 1; font-size: 11px; padding: 6px 9px;
+      color: #e9f3f6 !important; background: rgba(255,255,255,.08) !important; border: 1px solid rgba(94,234,212,.35) !important; }
+    #viewer.active #sel-bar { z-index: 9 !important; }
+    #viewer.active #sel-bar #sel-clear { order: 3; }
+  }
+  /* v139: a closed sheet stays closed; the v138 flex rule outranked .vpanel.collapsed. */
+  @media (max-width: 899px) { #viewer.active .vpanel.collapsed { display: none; } }
+  /* v140 */
+  .msheet { bottom: calc(62px + env(safe-area-inset-bottom, 0px)); }
+  /* v141: Learn is a full screen; every control answers a press; the legend sits under the figure. */
+  .msheet { padding: 0; background: #0a1116; }
+  .msheet .mpanel { width: 100%; max-width: 640px; max-height: 100%; height: 100%; margin: 0 auto; overflow-y: auto; border: 0; border-radius: 0; }
+  .mgroup { margin: 14px 6px 4px; font-size: 13px; color: #5eead4; }
+  #menu-close { align-self: flex-end; min-height: 44px; }
+  button, .chip { transition: transform 120ms ease-out, filter 120ms ease-out; -webkit-tap-highlight-color: transparent; }
+  button:not(:disabled):active, .chip:active { transform: scale(.95); filter: brightness(1.3); }
+  .msheet .mpanel { animation: rise 220ms ease-out; }
+  @keyframes rise { from { transform: translateY(16px); opacity: 0; } }
+  #map .map-stage #sys-legend { bottom: 8px; }
+  #map .map-stage { padding-bottom: 34px; }
+  @media (prefers-reduced-motion: reduce) { .msheet .mpanel { animation: none; } button, .chip { transition: none; } }
+  #lesion-note { position: absolute; top: 8px; left: 8px; right: 8px; z-index: 5; padding: 8px 10px; font-size: 12px; line-height: 1.5; background: rgba(10, 17, 22, .92); color: #e9f3f6; border: 1px solid var(--line); border-radius: 10px; }
+  #angle-tag { position: absolute; left: 8px; top: 8px; z-index: 6; padding: 6px 12px; border-radius: 999px; background: #0a1116; color: #5eead4; font-weight: 700; }
+  #tool-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; flex: none; }
+  #tool-grid button { min-height: 48px; text-align: center; border: 1px solid var(--line); border-radius: 12px; }
+  body.low-end * { animation: none !important; transition: none !important; backdrop-filter: none !important; box-shadow: none !important; }

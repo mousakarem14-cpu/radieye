@@ -1,3 +1,8 @@
+## v184 - 2026-12-23
+- **Structure only, no behaviour change.** CSS moves out of index.html into css/ as ten files (00-tokens, 01-base through 09-late), the Arabic dictionaries move to js/ar-dicts.js, the static lookup tables to js/tables.js, and a store foundation lands in js/store.js. Every new file is precached in sw.js under radieye-v184.
+- The split was done against the v183 tree, so the Arabic interface completion, the articles fix, the DICOM header fix, the Appearance selected-state fix and the licence lead-in are all carried.
+- js/store.js is a foundation only: it exposes get/set/subscribe/snapshot and mirrors the existing window hooks so the e2e tests keep working. Nothing reads from it yet.
+
 ## v183 - 2026-12-23
 
 - The Arabic interface is complete. v180 shipped one slice (the 3D view and the organ layer); every

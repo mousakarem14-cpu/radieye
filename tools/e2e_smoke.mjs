@@ -16,7 +16,9 @@ const base = (process.argv[2] || "http://localhost:8000/").replace(/\/?$/, "/");
 const offline = process.argv.includes("--offline");
 const results = [];
 const check = (name, ok, detail = "") => { results.push({ name, ok }); console.log(`${ok ? "PASS" : "FAIL"}  ${name}${detail ? "  — " + detail : ""}`); };
-const wait3d = (page) => page.waitForFunction(() => /Drag to rotate|could not|Could not|not available|reset the 3D/i.test(document.getElementById("viewer-status").textContent), null, { timeout: 300000 });
+const VIEWER_READY_RE = /Drag to rotate|اسحب للتدوير/i;
+const VIEWER_SETTLED_RE = /Drag to rotate|اسحب للتدوير|could not|تعذر|not available|غير متاح|reset the 3D/i;
+const wait3d = (page) => page.waitForFunction(() => /Drag to rotate|اسحب للتدوير|could not|تعذر|not available|غير متاح|reset the 3D/i.test((document.getElementById("viewer-status") || {}).textContent || ""), null, { timeout: 300000 });
 const pageErrors = [];
 
 async function openApp(page) {
@@ -26,11 +28,12 @@ async function openApp(page) {
   await page.waitForTimeout(900);
 }
 async function tapOrgan(page, label) {
-  const hit = await page.evaluate((l) => { const el = document.querySelector(`[aria-label="${l}"]`); if (!el) return null; const r = el.getBoundingClientRect(); const x = r.left + r.width / 2, y = r.top + r.height / 2; const t = document.elementFromPoint(x, y); return { x, y, ok: !!(t && t.closest && t.closest(`[aria-label="${l}"]`)) }; }, label);
+  const hit = await page.evaluate((l) => { const el = document.querySelector(`[data-organ="${l}"]`); if (!el) return null; const r = el.getBoundingClientRect(); const x = r.left + r.width / 2, y = r.top + r.height / 2; const t = document.elementFromPoint(x, y); return { x, y, ok: !!(t && t.closest && t.closest(`[data-organ="${l}"]`)) }; }, label);
   if (!hit || !hit.ok) return false;
   await page.mouse.click(hit.x, hit.y); await page.waitForTimeout(900); return true;
 }
-const sheetTitle = (page) => page.textContent("#o-name");
+// The sheet title and labels are translated (v180), so check which organ is open by id, not by text.
+const openOrganId = (page) => page.evaluate(() => { const c = window.RADIEYE_CUR_ORGAN; return typeof c === "string" ? c : (c && c.id) || ""; });
 const layers = (page) => page.evaluate(() => [...document.querySelectorAll(".layer.active")].map((e) => e.id).join(","));
 
 async function onlineChecks(browser) {
@@ -39,26 +42,27 @@ async function onlineChecks(browser) {
   page.on("pageerror", (e) => pageErrors.push(e.message));
   await openApp(page);
   check("app opens and the Enter button works", await page.isVisible("#open-menu"));
-  check("tap the heart on the map opens its sheet", await tapOrgan(page, "Heart") && (await sheetTitle(page)) === "Heart");
+  const tapped = await tapOrgan(page, "heart");
+  check("tap the heart on the map opens its sheet", tapped && (await openOrganId(page)) === "heart", `tapped=${tapped} open=${await openOrganId(page)}`);
   check("beam table: PA is seen from the front (regression guard)", /pa: \{ yaw: 0,/.test(require("fs").readFileSync(new URL("../index.html", import.meta.url), "utf8")));
-  check("organ sheet shows the content status", await page.evaluate(() => [...document.querySelectorAll("p.small")].some((p) => p.textContent.startsWith("Content status"))));
+  check("organ sheet shows the content status", await page.evaluate(() => { const n = document.getElementById("o-content-status"); return !!(n && /^(Content status|حالة المحتوى)/.test(n.textContent.trim())); }));
   await page.close();
 
   const quiz = await browser.newPage({ viewport: { width: 390, height: 844 } }); quiz.setDefaultTimeout(300000);
   await openApp(quiz);
-  await tapOrgan(quiz, "Brain");
+  await tapOrgan(quiz, "brain");
   const twoQ = await quiz.evaluate(() => { const o = (window.RADIEYE_ORGANS || []).find((x) => x.id === "brain"); return !!(o && o.q && o.q2 && o.q2.text && o.q2.text !== o.q.text); });
   check("brain has two different questions in the data (main + bonus)", twoQ);
-  const bonusShown = await quiz.evaluate(() => { const b = document.getElementById("o-quiz2"); return !!(b && b.textContent.includes("Bonus question")); });
+  const bonusShown = await quiz.evaluate(() => { const b = document.getElementById("o-quiz2"); return !!(b && !b.classList.contains("hide") && b.querySelector("summary")); });
   check("the bonus question panel appears in the organ sheet", bonusShown);
   await quiz.close();
 
   const td = await browser.newPage({ viewport: { width: 390, height: 844 } }); td.setDefaultTimeout(300000);
   await openApp(td);
-  await tapOrgan(td, "Heart");
-  await td.locator("text=Show in 3D").first().click({ force: true });
+  await tapOrgan(td, "heart");
+  await td.locator("#o-show3d").click({ force: true });
   await wait3d(td);
-  check("3D view loads the model", /Drag to rotate/.test(await td.textContent("#viewer-status")));
+  check("3D view loads the model", VIEWER_READY_RE.test(await td.textContent("#viewer-status")));
   await td.waitForTimeout(1200);
   await td.locator("#sel-open").click({ force: true }); await td.waitForTimeout(1000);
   check("Open sheet works with a real tap inside the 3D view", (await layers(td)).includes("organ"), await layers(td));
@@ -69,7 +73,7 @@ async function onlineChecks(browser) {
   const lab = await browser.newPage({ viewport: { width: 390, height: 844 } }); lab.setDefaultTimeout(300000);
   await openApp(lab);
   await lab.click("#open-menu"); await lab.waitForTimeout(500);
-  await lab.locator(".mpanel button", { hasText: "Imaging positions" }).first().click({ force: true }); await lab.waitForTimeout(800);
+  await lab.locator('.mpanel [data-menu="positioning"]').click({ force: true }); await lab.waitForTimeout(800);
   await lab.locator(".item", { has: lab.locator('[data-lab="pa"]') }).first().locator(".head").first().click({ force: true }); await lab.waitForTimeout(700);
   await lab.locator('[data-lab="pa"]').first().click({ force: true });
   await lab.waitForFunction(() => !document.getElementById("proj-lab").classList.contains("hide"), null, { timeout: 300000 });
@@ -81,7 +85,7 @@ async function onlineChecks(browser) {
   const src = await browser.newPage({ viewport: { width: 390, height: 844 } }); src.setDefaultTimeout(300000);
   await openApp(src);
   await src.click("#open-menu"); await src.waitForTimeout(500);
-  await src.locator(".mpanel button", { hasText: "Sources & review" }).first().click({ force: true }); await src.waitForTimeout(500);
+  await src.locator('.mpanel [data-menu="sources"]').click({ force: true }); await src.waitForTimeout(500);
   check("Sources & review panel opens", await src.evaluate(() => !!document.getElementById("sources-modal")));
   await src.click("#src-close");
   await src.close();
@@ -93,12 +97,11 @@ async function onlineChecks(browser) {
   v101.on("pageerror", (e) => pageErrors.push(e.message));
   await openApp(v101);
   await v101.evaluate(() => { window.RADIEYE_OPEN_SECTION && window.RADIEYE_OPEN_SECTION("viewer"); });
-  await v101.waitForFunction(() => /Drag to rotate|could not|not available/i.test((document.getElementById("viewer-status") || {}).textContent || ""), null, { timeout: 300000 });
+  await v101.waitForFunction(() => /Drag to rotate|اسحب للتدوير|could not|تعذر|not available|غير متاح|reset the 3D/i.test((document.getElementById("viewer-status") || {}).textContent || ""), null, { timeout: 300000 });
   await v101.evaluate(() => { const b = document.querySelector('[data-tab="img"]'); if (b) b.click(); });
   await v101.waitForTimeout(600);
   const projOk = await v101.evaluate(() => {
-    const chips = [...document.querySelectorAll("#proj-list button")];
-    const axial = chips.find((b) => /axial/i.test(b.textContent || ""));
+    const axial = document.querySelector('#proj-list [data-proj="axial"]');
     if (axial) axial.click();
     return !!axial;
   });
@@ -133,7 +136,7 @@ async function onlineChecks(browser) {
   }));
   check("the Articles section renders approved items", list.cards > 0, "cards: " + list.cards);
   check("the filter offers Lectures", list.chips.includes("Lectures"), list.chips.join(","));
-  check("every card carries the author and source once", /Zahraa Jamal/.test(list.credit) && (list.credit.match(/Zahraa Jamal/g) || []).length === 1, list.credit);
+  check("every card carries the author and source once", (list.credit.match(/Zahraa Jamal|زهراء جمال/g) || []).length === 1, list.credit);
   await v101.evaluate(() => { const b = [...document.querySelectorAll("[data-art-filter-topic]")].find((x) => x.dataset.artFilterTopic === "Lectures"); if (b) b.click(); });
   await v101.waitForTimeout(500);
   const filtered = await v101.evaluate(() => {
@@ -161,8 +164,8 @@ async function onlineChecks(browser) {
 async function offlineChecks(ctx) {
   const page = await ctx.newPage(); page.setDefaultTimeout(300000);
   await openApp(page);
-  await tapOrgan(page, "Heart");
-  await page.locator("text=Show in 3D").first().click({ force: true });
+  await tapOrgan(page, "heart");
+  await page.locator("#o-show3d").click({ force: true });
   await wait3d(page);
   await page.waitForFunction(() => navigator.serviceWorker && navigator.serviceWorker.controller !== null, null, { timeout: 60000 }).catch(() => {});
   await page.waitForTimeout(2000);
@@ -172,10 +175,10 @@ async function offlineChecks(ctx) {
   await page.waitForFunction(() => document.getElementById("enter") !== null, null, { timeout: 120000 });
   check("app opens with the network off", await page.isVisible("#enter").catch(() => false));
   await page.click("#enter"); await page.waitForTimeout(900);
-  check("organ map works offline", await tapOrgan(page, "Heart") && (await sheetTitle(page)) === "Heart");
-  await page.locator("text=Show in 3D").first().click({ force: true });
+  check("organ map works offline", await tapOrgan(page, "heart") && (await openOrganId(page)) === "heart");
+  await page.locator("#o-show3d").click({ force: true });
   await wait3d(page);
-  check("3D model loads offline from the cache", /Drag to rotate/.test(await page.textContent("#viewer-status")), await page.textContent("#viewer-status"));
+  check("3D model loads offline from the cache", VIEWER_READY_RE.test(await page.textContent("#viewer-status")), await page.textContent("#viewer-status"));
   await page.close();
   await ctx.setOffline(false);
 }

@@ -1,0 +1,61 @@
+/* v147: the dock lives inside the plate with four primary items, the rest are a muted secondary row
+   under it, and every panel is a strip in the viewer's own flow. Plate arithmetic at 380x844:
+   832 px of layer - 104 topbar - 41 section bar - 34 secondary row - 76 tab-bar clearance = 577 CSS px
+   (1154 device) at rest; with the strip open at its 180 px cap the plate keeps 397 CSS px (794 device),
+   47 percent of the viewport, above the 45 percent floor. The strip cap is 180 rather than 200 for
+   exactly that reason. */
+@media (max-width: 899px) {
+  #viewer.active { display: flex !important; flex-direction: column !important;
+    padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)) !important; }
+  #viewer.active #viewer-host { flex: 1 1 auto !important; min-height: 0 !important; margin-bottom: 0 !important; }
+  #vdock { left: 10px !important; right: 10px !important; bottom: 10px !important; padding: 6px !important; }
+  #vdock button { font-size: 12.5px !important; gap: 4px !important; padding: 8px 0 !important; }
+  #vdock svg { width: 22px !important; height: 22px !important; }
+  #viewer.active .vtabs { position: static !important; display: flex !important; flex: 0 0 36px !important;
+    height: 36px !important; min-height: 36px !important; max-height: 36px !important; align-items: center !important;
+    flex-wrap: nowrap !important; overflow-x: auto !important; overflow-y: hidden !important; gap: 6px !important;
+    padding: 0 12px !important; margin: 0 !important; border-bottom: 1px solid rgba(255,255,255,.05);
+    -webkit-mask-image: none !important; mask-image: none !important; scrollbar-width: none; }
+  #viewer.active .vtabs .chip { font-size: 11px !important; padding: 4px 9px !important; flex: 0 0 auto !important;
+    color: #9fb4bd !important; background: rgba(255,255,255,.03) !important; border-color: rgba(148,180,193,.14) !important; }
+  #viewer.active .vtabs .chip { height: 26px !important; max-height: 26px !important; padding: 0 9px !important;
+    align-items: center !important; gap: 4px !important; line-height: 1 !important; }
+  #viewer.active .vtabs .chip svg { width: 14px !important; height: 14px !important; }
+  #viewer.active .vpanel { position: static !important; left: auto !important; right: auto !important; bottom: auto !important;
+    width: auto !important; flex: 0 0 auto !important; height: auto !important; min-height: 0 !important;
+    max-height: 180px !important; display: flex !important; flex-direction: column !important; overflow: hidden !important;
+    border-radius: 0 !important; border-top: 1px solid rgba(94,234,212,.22) !important; background: #0b161c;
+    box-shadow: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+    padding: 0 12px calc(8px + env(safe-area-inset-bottom, 0px)) !important; }
+  #viewer.active .vpanel::before { display: none !important; }
+  #viewer.active .vpanel.collapsed { display: none !important; }
+  /* v156: the dock floats over the sheet, so the sheet's content is padded by the dock's height and
+     nothing scrolls underneath it. */
+  #viewer.active .vpanel > div { padding-bottom: 0; }
+  #tab-pose, #tab-layers, #tab-img { max-height: calc(50vh - 74px - 84px) !important; overflow-y: auto; }
+  #viewer.active #sheet-head { position: sticky !important; top: 0; z-index: 9; display: flex !important;
+    align-items: center; justify-content: space-between; height: 30px; min-height: 30px; margin: 0 -12px 4px !important;
+    padding: 0 12px !important; background: #0b161c; border-bottom: 1px solid rgba(255,255,255,.06); }
+  #viewer.active #sheet-head::before { content: "Controls"; font-size: 11px; letter-spacing: .07em;
+    text-transform: uppercase; color: #8ea6b2; }
+  #viewer.active #sheet-body { flex: 1 1 auto !important; min-height: 0 !important; max-height: none !important;
+    overflow-y: auto !important; overscroll-behavior: contain; }
+  #viewer.active #viewer-status { bottom: 78px !important; }
+}
+/* v147: the scan slider is a strip under the body diagram, not a panel over it. */
+/* v147b: the two map pills were stacked on the same point (both measured at top 84, left 26).
+   The tag keeps the top-left corner; the hint takes its own line below it. */
+#map .scan-tag { top: 12px !important; left: 14px !important; right: auto !important; }
+#map .hint-pill { top: 46px !important; left: 14px !important; right: auto !important; max-width: 220px !important; }
+/* v147b: the scan strip scrolls, and its bottom edge fades so a line never looks sliced. */
+#map #p-scan { position: static !important; left: auto !important; right: auto !important; bottom: auto !important;
+  margin: 0 12px 8px !important; max-height: 150px !important; overflow: auto !important; display: none;
+  opacity: 1 !important; transform: none !important; box-shadow: none !important; }
+#map #p-scan.open { display: block !important; pointer-events: auto !important; }
+#map #p-scan h3 { margin: 0 0 4px !important; font-size: 12.5px !important; }
+#map #p-scan .small { display: none; }
+#map #p-scan .scan-row { display: flex; gap: 8px; align-items: center; }
+#map #p-scan .scan-row input[type="range"] { flex: 1; }
+#map #p-scan { -webkit-mask-image: linear-gradient(#000 calc(100% - 16px), transparent); mask-image: linear-gradient(#000 calc(100% - 16px), transparent); }
+#map #p-scan .scan-out { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; margin-top: 6px; }
+#map #p-scan #scan-img { margin-top: 6px; }
