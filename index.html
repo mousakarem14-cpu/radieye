@@ -20,7 +20,7 @@
   document.documentElement.setAttribute("data-theme-choice", stored);
 })();
 </script>
-<title>RadiEye v158 — Anatomy &amp; Medical Imaging</title>
+<title>RadiEye v159 — Anatomy &amp; Medical Imaging</title>
 <meta name="description" content="Interactive anatomy and medical imaging reference: a 3D body, X-ray, CT, MRI and ultrasound views, and patient positioning. For teaching, not for diagnosis.">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
@@ -2289,7 +2289,7 @@ document.addEventListener("DOMContentLoaded", function () {
   document.querySelectorAll("[data-open]").forEach((b) => b.addEventListener("click", () => go(b.dataset.open)));
 
   /* ---------- v80: sharing, contact, and the visible error state ---------- */
-  const APP_VERSION = "v158";
+  const APP_VERSION = "v159";
   /* v107: share links follow the page they are made on, so a preview build shares preview links
      and the live site shares live links. Falls back to the published URL if the origin is odd. */
   const SITE_URL = (function () {
@@ -5043,102 +5043,61 @@ document.addEventListener("DOMContentLoaded", function () {
          grows past it (arms up) left the hands clipped at the top with empty space below. The mesh
          positions are written directly by the skinning, so the geometry's own bounding boxes are stale
          until they are recomputed here. */
-      fitPosed(pad, panUpPx, bandH) {
+      fitPosed(margin, bandTop, bandBottom) {
         if (!cur) return false;
         let n = 0;
-        /* the skinning writes into the position attribute, so the geometry's own bounding boxes are stale;
-           recompute them for every mesh that has one before framing */
+        cur.scene.updateMatrixWorld(true);
         cur.scene.traverse((o) => { if (o.isMesh && o.geometry && o.geometry.attributes.position && effectivelyVisible(o)) { o.geometry.computeBoundingBox(); n++; } });
         if (!n) return false;
-        window.__fitPad = pad || 1.15; window.__fitPan = panUpPx || 0;
-        frameVisible(pad || 1.15);
-        /* v156: the floating dock, the secondary row and the open sheet cover part of the plate. Rather
-           than rotate the camera to dodge them, the aim is moved so the body sits in the part of the
-           plate that is still visible. panUpPx is in CSS pixels. */
-        if (panUpPx) {
-          const pr = plateRect();
-          const cssH = (pr.on && pr.h ? pr.h : renderer.domElement.height) *
-                       ((renderer.domElement.clientHeight || 1) / Math.max(1, renderer.domElement.height));
-          const tanV2 = Math.tan((camera.fov * Math.PI / 180) / 2);
-          const worldPerPx = (2 * targetDist * tanV2) / Math.max(1, cssH);
-          tFramePanY -= panUpPx * worldPerPx;
-        }
-        /* v156: the render loop eases dist toward targetDist by a fraction per frame and this renderer
-           only paints when told to, so a fit that relied on the easing was still half-way when the frame
-           was captured. A fit is a placement, not an animation: snap to it, then measure the posed body
-           on the plate and correct the aim until its centre is where the band says it should be. The
-           correction is measured, not assumed - the sign is discovered from the first correction. */
-        /* the aim is panY + framePanY, so both are set here: zeroing panY and putting the target in
-           framePanY is one aim, not two. (Setting both to the target doubled the offset - that was the
-           measured 2x overshoot.) */
-        dist = targetDist;
+        /* v159: closed form, no calibration and no projected-bbox nudging. The posed bounding box, the
+           camera's own field of view and the band the body has to sit in give the distance directly; the
+           band is centred with setViewOffset, which moves the frustum and leaves the camera where it is. */
+        const box = new THREE.Box3().setFromObject(cur.scene);
+        if (box.isEmpty()) return false;
+        const size = box.getSize(new THREE.Vector3());
+        const c = box.getCenter(new THREE.Vector3());
+        const cv = renderer.domElement;
+        const W = cv.clientWidth || 1, H = cv.clientHeight || 1;
+        const bt = (bandTop === undefined) ? 0 : bandTop, bb = (bandBottom === undefined) ? H : bandBottom;
+        const B = Math.max(80, bb - bt);
+        const tanV = Math.tan((camera.fov * Math.PI / 180) / 2);
+        const aspect = W / H;
+        const dV = (size.y / 2) / tanV;
+        const dH = (size.x / 2) / (tanV * aspect);
+        const d = (margin || 1.06) * Math.max(dV, dH) * (H / B);
+        targetDist = d; dist = d;
+        tFramePanX = c.x; tFramePanY = c.y; tFramePanZ = c.z;
+        framePanX = c.x; framePanY = c.y; framePanZ = c.z;
         panX = 0; panY = 0;
-        framePanX = tFramePanX; framePanY = tFramePanY; framePanZ = tFramePanZ;
-        /* place the posed body at the centre of the visible band. Rather than assume how many screen
-           pixels one world unit of aim is worth, measure it: draw, nudge the aim by a known amount, draw
-           again; the difference gives the gain and its sign. Then correct once. */
-        const vhCss = renderer.domElement.clientHeight || 1;
-        const desired = vhCss / 2 - (panUpPx || 0);
-        /* v158: the pad alone did not hold the body inside the band - with the sheet closed the body
-           projected 613 px into a 592 px band. So the fit is measured and corrected twice: once for the
-           size (the projected height against 92% of the band) and once for the centre. */
-        if (bandH) {
-          for (let k2 = 0; k2 < 2; k2++) {
-            dist = targetDist; drawFrame();
-            const cs = projectBody();
-            if (!cs) break;
-            const h = cs.bottom - cs.top;
-            const want = bandH * 0.92;
-            if (!h || h <= want * 1.01) break;
-            targetDist = Math.min(30, targetDist * (h / want));
-            dist = targetDist;
-          }
-        }
-        /* place the body's centre where the band says, measuring the gain each time rather than
-           assuming it: draw, nudge the aim, draw, take pixels-per-world-unit from the difference. */
-        for (let it = 0; it < 3; it++) {
-          drawFrame();
-          const c0 = projectBody();
-          if (!c0) break;
-          const before = (c0.top + c0.bottom) / 2;
-          const err = desired - before;
-          if (Math.abs(err) <= 3) break;
-          const probe = 0.05;
-          framePanY += probe; tFramePanY = framePanY;
-          drawFrame();
-          const c1 = projectBody();
-          const after = c1 ? (c1.top + c1.bottom) / 2 : before;
-          const gain = (after - before) / probe;
-          if (Math.abs(gain) < 0.01) break;
-          framePanY += (desired - after) / gain;
-          tFramePanY = framePanY;
-        }
+        /* the band's centre becomes the projection's centre: the canvas sits at some offset in the page,
+           so the band is converted into canvas pixels first */
+        const rect = cv.getBoundingClientRect();
+        const bandCentreCanvas = ((bt + bb) / 2) - rect.top;
+        const offsetY = Math.round(H / 2 - bandCentreCanvas);
+        camera.setViewOffset(W, H, 0, offsetY, W, H);
+        camera.updateProjectionMatrix();
+        window.__fitInfo = { d: +d.toFixed(3), B, offsetY, boxH: +size.y.toFixed(3), boxW: +size.x.toFixed(3) };
         markDirty();
         return true;
       },
-      /* v156: the number the fit has to be judged by - the posed body's own extent on the plate, in CSS
-         pixels, projected through the live camera. */
-      probeScreen() { return projectBody(); },
-      /* diagnostic: which joint groups the skin segments actually carry */
-      segSample() {
-        const nds = (cur && cur.rig && cur.rig.nodes) || [];
-        const g = new Set(), sd = new Set();
-        for (const nd of nds) { if (!nd.bskin || !nd.bskin.segs) continue; for (const s2 of nd.bskin.segs) { g.add(String(s2.grp)); sd.add(String(s2.side)); } }
-        return { nodes: nds.length, grps: Array.from(g).slice(0, 40), sides: Array.from(sd) };
-      },
-      /* v156: the selected joint changes colour and nothing else changes: no isolation, no separation,
-         the skin stays over the muscles. Two paths, because the body is two kinds of object:
-         - muscles, bones, vessels and organs are separate meshes bound to one region, so their own
-           material is recoloured;
-         - the body skin is a single mesh whose skin segments span every region, so a material change
-           would tint the whole body (it did: 62 meshes, the whole body teal). It gets a per-vertex
-           colour attribute, written once, and only the vertices whose dominant segment sits in the
-           selected region change. The region test comes from the segment groups, never from proximity.
-         Returns how many objects were recoloured. */
       /* v156: a joint is two or three bones meeting, so a joint selects bones. This is a table, not a
          region test and not a proximity test: each joint names the bones that articulate there, and the
          named meshes are recoloured. Nothing else in the body changes, and the skin is never recoloured -
          it stays over the muscles. Returns the names it matched so the selection can be checked. */
+      meshExtents() {
+        if (!cur) return [];
+        cur.scene.updateMatrixWorld(true);
+        const out = [];
+        cur.scene.traverse((o) => {
+          if (!o.isMesh || !effectivelyVisible(o)) return;
+          const b = new THREE.Box3().setFromObject(o);
+          if (b.isEmpty()) return;
+          const sz = b.getSize(new THREE.Vector3());
+          out.push({ n: o.name || "?", cat: (o.userData && o.userData.cat) || "?", h: +sz.y.toFixed(3), w: +sz.x.toFixed(3), y0: +b.min.y.toFixed(2), y1: +b.max.y.toFixed(2) });
+        });
+        out.sort((a, b) => (b.h * b.w) - (a.h * a.w));
+        return out.slice(0, 6);
+      },
       meshList(cat) {
         if (!cur) return [];
         const out = new Set();
@@ -7146,7 +7105,12 @@ document.addEventListener("DOMContentLoaded", function () {
     const p = document.querySelector("#viewer .vpanel");
     if (p && !p.classList.contains("collapsed")) { const r = p.getBoundingClientRect(); if (r.height > 40) bottom = Math.min(bottom, r.top); }
     const d = document.getElementById("vdock");
-    if (d) { const r = d.getBoundingClientRect(); if (r.height > 20) bottom = Math.min(bottom, r.top); }
+    if (d) {
+      const r = d.getBoundingClientRect();
+      /* the dock's own top edge plus the round sheet button and its shadow: measured against the rendered
+         silhouette, a band that ended at the dock's top edge let the feet run 46 px too low */
+      if (r.height > 20) bottom = Math.min(bottom, r.top - 48);
+    }
     top = Math.round(top); bottom = Math.round(bottom);
     return { top, bottom, h: Math.max(80, bottom - top) };
   }
@@ -7156,13 +7120,9 @@ document.addEventListener("DOMContentLoaded", function () {
     clearTimeout(fitTimer);
     fitTimer = setTimeout(() => {
       if (!window.viewer || !window.viewer.fitPosed) return;
-      /* v156: fit the posed body into the band that is actually visible, both edges. The pad is the
-         viewport height over the band height; the aim moves so the body's centre sits at the band's
-         centre - up when the sheet is open, down when it is not. The camera never rotates. */
-      const vh = window.innerHeight || 844;
       const band = safeBand();
       window.__band = band;
-      window.viewer.fitPosed(1.15 * (vh / band.h), Math.round(-(((band.top + band.bottom) / 2) - vh / 2)), band.h);
+      window.viewer.fitPosed(1.06, band.top, band.bottom);
     }, 220);
   }
   function setPose(obj) {

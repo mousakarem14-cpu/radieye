@@ -1,3 +1,16 @@
+## v159 (the camera fit, closed form)
+
+- fitPosed is closed form now: posed bounding box from the geometry after the pose, distance =
+  1.06 * max((h/2)/tan(fov/2), (w/2)/(tan(fov/2)*aspect)) * (canvasH/bandH), aim at the bbox centre, and the
+  band centred with camera.setViewOffset so the frustum moves and the camera does not. No ceiling, no
+  calibration nudges, and the projected-bbox instrument is no longer used to decide anything.
+- The band is measured from the chrome: top is the bottom of the status pill and the floating row, bottom is
+  the open sheet's top edge, or the dock's top edge less 48 px so the round sheet button and its shadow are
+  clear of the feet.
+- Measured from the rendered pixels at 390x844 dpr 2 (skin threshold r>95, r>b+22, g>b, g>55, r<245, bbox
+  divided by 2): sheet closed silhouette CSS y 104 to 632 (height 528) against a band of 92 to 640; sheet
+  open with Shoulder flexion at 90 degrees, CSS y 100.5 to 336 (height 235.5) against a band of 92 to 346.
+
 ## v157 (the four panel defects, fixed against the live v156 build)
 
 - Selecting a joint that is still at zero applies a teaching angle - flexion 90, extension -30, abduction 45,
