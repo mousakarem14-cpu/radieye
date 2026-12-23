@@ -111,7 +111,9 @@
   var items = [];
   var loaded = false;
   var feedUpdatedAt = "";
-  var lang = "en";
+  /* v181: the interface is Arabic by default, so the article chrome opens in Arabic too;
+     a reader who switched it to English keeps that choice in storage. */
+  var lang = (window.RADIEYE_CONFIG && window.RADIEYE_CONFIG.arabicUI) ? "ar" : "en";
   var view = { mode: "list", id: "" };
   var topicFilter = "All";
   try {

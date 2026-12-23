@@ -1,3 +1,32 @@
+## v183 - 2026-12-23
+
+- The Arabic interface is complete. v180 shipped one slice (the 3D view and the organ layer); every
+  other screen was still English. This release translates the rest: the body map, the menu, the organ
+  card's chrome, the viewer's three tabs, the cases, ladders, positioning, physiology and topics
+  screens, the progress screen, the sheets, the local DICOM viewer, the error and empty states, the
+  status line and the accessibility text. 293 entries in one dictionary keyed by the English the app
+  renders, plus 37 shape rules for strings the app composes (counts, levels, organ names), so the
+  mechanism is the one v180 established and there is no second i18n path.
+- **What stays Latin, on purpose.** The 15 positioning projections and the 9 radiography pose presets
+  (Chest PA, Knee Lateral 25) stay as they are: they are the names students are examined on and the
+  names printed on the radiographs. Modality abbreviations, DICOM/ROI/WW/WL/FPS, Latin structure
+  names, source and author names, licence codes and the licence prose stay in the original too. No
+  content was translated: case findings, organ teaching text, quiz text and article text are a
+  separate pass and are untouched.
+- **The Articles section was broken on every cold load, and this fixes it.** loadLiveFeed read the
+  organ-lesson map with ORGANS, which is declared inside an earlier script and is not in scope in that
+  one. The call threw a ReferenceError, the surrounding catch swallowed it silently, and because the
+  articles are set after that loop they were never set at all: approved() stayed 0 for the whole
+  session, so the section rendered nothing. A one-shot retry guard then locked it out for the rest of
+  the visit, which is why it looked intermittent. The loop now reads window.RADIEYE_ORGANS and has its
+  own guard, the outer catch reports the fault instead of swallowing it, and the retry is a bounded
+  counter gated on the feed not being loaded. Proof: fresh context, cache disabled, Articles opened
+  from the menu 1.3 s after first paint, 80 approved articles rendered.
+- Two layout fixes that only showed in Arabic: the DICOM viewer's title broke into three lines and its
+  codec chip ran off the panel, and the selected card on the Appearance screen painted pale teal on
+  bright teal so its description was unreadable. Both fixed at the rule, not at the string.
+- Nothing else changed: no content, no model, no data. The tree is v182 plus this patch.
+
 ## v182 - 2026-12-23
 
 - The spine is rebuilt from the Human Reference Atlas vertebrae. Geometry only: the rig, the poses,

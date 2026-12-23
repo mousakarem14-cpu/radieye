@@ -12,7 +12,11 @@
     * { box-sizing:border-box; }
     body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--txt); min-height:100vh; display:flex; flex-direction:column; }
     header { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 14px; border-bottom:1px solid var(--line); background:var(--panel); flex-wrap:wrap; }
-    .brand { display:flex; align-items:center; gap:10px; }
+    .brand { display:flex; align-items:center; gap:10px; flex-wrap:wrap; min-width:0; }
+    /* v181: in Arabic the title is one phrase with a Latin word inside it; it must not be squeezed
+       into a column by the codec chip beside it, and the chip must wrap instead of running off. */
+    .brand strong { white-space:nowrap; flex:0 0 auto; }
+    .brand a { flex:0 0 auto; }
     .brand a, .btn { border:1px solid var(--line); background:rgba(255,255,255,.04); color:var(--txt); padding:6px 12px; border-radius:999px; font-size:12px; text-decoration:none; cursor:pointer; }
     .btn.acc { border-color:rgba(94,234,212,.5); color:var(--acc); background:rgba(94,234,212,.1); }
     .btn[aria-pressed="true"] { border-color:var(--acc); background:rgba(94,234,212,.2); color:#fff; }
@@ -37,9 +41,13 @@
     .kv { display:grid; grid-template-columns:auto 1fr; gap:4px 8px; font-size:11px; }
     .kv span:nth-child(odd) { color:var(--mut); }
     .hide { display:none !important; }
+    /* v181: ".dcm" sits inside an Arabic sentence; isolated and spaced so it cannot glue to the
+       word before it */
+    code { unicode-bidi: isolate; direction: ltr; margin: 0 .25em; }
     .err { color:var(--bad); font-size:12px; margin-top:6px; max-width:520px; }
     .hint { color:var(--mut); font-size:11px; margin:6px 0 0; line-height:1.4; }
-    .badge { display:inline-block; padding:1px 6px; border-radius:999px; border:1px solid rgba(94,234,212,.35); color:var(--acc); font-size:10px; }
+    .badge { display:inline-block; padding:1px 8px; border-radius:999px; border:1px solid rgba(94,234,212,.35); color:var(--acc); font-size:10px;
+             max-width:100%; white-space:normal; line-height:1.6; text-align:center; overflow-wrap:anywhere; }
   </style>
 </head>
 <body>
@@ -747,5 +755,57 @@
       });
     })();
   </script>
+
+<script>
+/* v181: the local DICOM viewer is part of the interface, so it follows the same Arabic default as
+   the main app. One dictionary keyed by the English in the markup, one sweep, no second mechanism. */
+(function () {
+  var AR = {
+    "Reset": "إعادة ضبط", "Bone": "عظم", "Brain": "مخ", "Status": "الحالة", "Axial": "محوري", "Coronal": "إكليلي", "Sagittal": "سهمي",
+  "Soft tissue": "الأنسجة الرخوة", "Lung": "الرئة", "Note": "ملاحظة", "Invert": "عكس",
+  "Measure": "قياس", "Measurement": "القياس", "Toggle": "تبديل", "Study metadata": "بيانات الدراسة",
+ "Local DICOM Viewer": "عارض DICOM المحلي", "Uncompressed LE + RLE Lossless + JPEG Baseline (8-bit)": "غير مضغوط LE + RLE بلا فقد + JPEG الأساسي (8 بت)", "Open .dcm files": "فتح ملفات .dcm", "Anonymized: ON": "إخفاء الهوية: مفعل", "Measure": "قياس", "Note": "ملاحظة", "Invert": "عكس", "100% local in your browser — files are never uploaded or saved. Supports uncompressed DICOM Part 10, RLE Lossless, & native 8-bit JPEG Baseline, with adapter hooks for JPEG Lossless / JPEG 2000.": "يعمل كله محليا في متصفحك — لا ترفع الملفات ولا تحفظ. يدعم DICOM Part 10 غير المضغوط، وRLE بلا فقد، وJPEG Baseline الأصلي (8 بت)، مع خطافات لمحولات JPEG Lossless وJPEG 2000.", "Educational use only; not for clinical diagnosis.": "للاستخدام التعليمي فقط؛ ليس للتشخيص السريري.", "Drop one or more": "أفلت ملفا واحدا أو أكثر", "files here": "هنا", "Multi-file series are sorted automatically by Image Position (Z) / Slice Location / Instance Number.": "تُرتب السلاسل متعددة الملفات تلقائيا حسب موضع الصورة (Z) / موضع المقطع / رقم النسخة.", "Scroll: slices · Shift+Drag / Right-Drag: WW/WL · 1/2/3: Axial/Coronal/Sagittal · Space: Cine": "التمرير: المقاطع · Shift+السحب / السحب بالزر الأيمن: WW/WL · 1/2/3: محوري/إكليلي/سهمي · المسافة: عرض متحرك", "Plane (MPR)": "المستوى (MPR)", "Load 2+ aligned slices with matching dimensions to enable Coronal & Sagittal MPR views.": "حمّل مقطعين متوائمين أو أكثر بأبعاد متطابقة لتمكين عرضي إكليلي وسهمي (MPR).", "Slice & Cine": "المقطع والعرض المتحرك", "Slice": "المقطع", "Play Cine": "تشغيل العرض المتحرك", "Window / Level (WW / WL)": "النافذة / المستوى (WW / WL)", "Window Width (WW)": "عرض النافذة (WW)", "Window Level (WL)": "مستوى النافذة (WL)", "Soft tissue": "الأنسجة الرخوة", "Lung": "الرئة", "Measurement": "القياس", "Toggle": "تبديل", "(2 points) or": "(نقطتان) أو", "(2 corners for Mean/Min/Max/SD).": "(زاويتان لحساب المتوسط/الأدنى/الأعلى/الانحراف المعياري).", "Study metadata": "بيانات الدراسة", "No file loaded": "لا يوجد ملف محمل" };
+  var key = function (s) { return String(s == null ? "" : s).replace(/\s+/g, " ").trim().replace(/[.:\u00b7\u2026]+$/, "").trim(); };
+  var map = new Map();
+  Object.keys(AR).forEach(function (k) { map.set(key(k), AR[k]); });
+  var RULES = [
+    [/^(X-ray|CT|MRI|Ultrasound):$/, function (m) { return ({ "X-ray": "الأشعة السينية", "CT": "التصوير المقطعي", "MRI": "الرنين المغناطيسي", "Ultrasound": "الموجات فوق الصوتية" })[m[1]] + ":"; }]
+  ];
+  function arText(s) {
+    var hit = map.get(key(s));
+    if (hit) return hit;
+    var t = String(s == null ? "" : s).trim();
+    for (var i = 0; i < RULES.length; i++) { var m = RULES[i][0].exec(t); if (m) return RULES[i][1](m); }
+    return null;
+  }
+  function sweep(root) {
+    if (!root || root.nodeType !== 1) return;
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), jobs = [];
+    while (w.nextNode()) {
+      var n = w.currentNode, p = n.parentElement;
+      if (!p || p.closest("[data-ltr],script,style,textarea")) continue;
+      var hit = arText(n.nodeValue);
+      if (hit && hit !== n.nodeValue) jobs.push([n, hit]);
+    }
+    jobs.forEach(function (j) { j[0].nodeValue = j[1]; });
+    root.querySelectorAll("[placeholder],[title],[aria-label],[alt]").forEach(function (el) {
+      ["placeholder", "title", "aria-label", "alt"].forEach(function (a) {
+        var v = el.getAttribute(a); if (!v) return;
+        var hit = arText(v); if (hit) el.setAttribute(a, hit);
+      });
+    });
+  }
+  function start() {
+    document.documentElement.dir = "rtl";
+    document.documentElement.lang = "ar";
+    sweep(document.body);
+    try {
+      new MutationObserver(function () { requestAnimationFrame(function () { sweep(document.body); }); })
+        .observe(document.body, { childList: true, subtree: true, characterData: true });
+    } catch (e) {}
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+})();
+</script>
 </body>
 </html>

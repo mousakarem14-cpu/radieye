@@ -20,7 +20,7 @@
   document.documentElement.setAttribute("data-theme-choice", stored);
 })();
 </script>
-<title>RadiEye v182 — Anatomy &amp; Medical Imaging</title>
+<title>RadiEye v183 — Anatomy &amp; Medical Imaging</title>
 <meta name="description" content="Interactive anatomy and medical imaging reference: a 3D body, X-ray, CT, MRI and ultrasound views, and patient positioning. For teaching, not for diagnosis.">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
@@ -503,7 +503,9 @@
   .art-links a { color: var(--acc2); text-decoration: none; word-break: break-all; }
   #s-list.art-rtl .art-head { direction: rtl; }
   #s-list.art-rtl .art-card { text-align: right; }
-  #s-list.art-rtl .art-title { text-align: right; }
+  /* v183: in an RTL card the start edge is the right one, so the title and the summary line up
+     with the meta row above them whether or not the layout pass has tagged them as Latin. */
+  #s-list.art-rtl .art-title, #s-list.art-rtl .art-sum { text-align: right; direction: ltr; }
   #s-list.art-rtl .art-top { flex-direction: row-reverse; }
   #s-list.art-rtl .art-cred { direction: rtl; }
   #s-list.art-rtl .art-cred dt { text-align: right; }
@@ -608,6 +610,17 @@
   #viewer[dir="rtl"] .chip, #viewer[dir="rtl"] button, #tabbar[dir="rtl"] button,
   .msheet[dir="rtl"] .chip, .msheet[dir="rtl"] button { white-space: nowrap; }
   #viewer.active[dir="rtl"] #sheet-head::before { content: "أدوات التحكم"; letter-spacing: 0; text-transform: none; font-family: "Noto Naskh Arabic", "Noto Sans Arabic", "Segoe UI", Tahoma, system-ui, sans-serif; }
+  /* v181: the same treatment for the rest of the interface, now that every screen is Arabic */
+  #stage[dir="rtl"] { font-family: "Noto Naskh Arabic", "Noto Sans Arabic", "Segoe UI", Tahoma, system-ui, sans-serif; }
+  #stage[dir="rtl"] * { letter-spacing: 0 !important; text-transform: none !important; }
+  #stage[dir="rtl"] p, #stage[dir="rtl"] .small, #stage[dir="rtl"] li { line-height: 1.8; }
+  #stage[dir="rtl"] .chip, #stage[dir="rtl"] button, #stage[dir="rtl"] .dock-btn { white-space: nowrap; }
+  #stage[dir="rtl"] .dock-btn, #stage[dir="rtl"] .panel h3 { text-align: center; }
+  /* v181: a selected card inside a sheet is a filled accent surface, so its foreground has to be
+     defined for it rather than inherited: the note line kept the muted token and disappeared. */
+  .msheet .chip[aria-pressed="true"], html[data-theme="light"] .msheet .chip[aria-pressed="true"] { color: #05191b; }
+  .msheet .chip[aria-pressed="true"] .small,
+  html[data-theme="light"] .msheet .chip[aria-pressed="true"] .small { color: #0a2b30; opacity: 1; }
   #viewer[dir="rtl"] #sel-name { white-space: normal; }
   #viewer[dir="rtl"] #sel-bar, #viewer[dir="rtl"] #sel-bar > div { flex-wrap: wrap !important; max-width: 100%; }
   #viewer[dir="rtl"] #sel-bar .chip, #viewer[dir="rtl"] #sel-bar button { flex: 0 1 auto; min-width: 0; }
@@ -1307,7 +1320,20 @@ window.RADIEYE_A11Y = {
     update_ready: "A new version of RadiEye is ready.",
     update_go: "Update"
   },
-  ar: {}
+  ar: {
+    skip: "تخطَّ إلى المحتوى الرئيسي",
+    map_group: "أعضاء خريطة الجسم",
+    scene_label: "مجسم التشريح ثلاثي الأبعاد",
+    scene_whole: "الجسم كامل",
+    scene_isolated: "{name} معزول",
+    scene_all_layers: "كل الطبقات ظاهرة",
+    scene_hidden: "الطبقات المخفية: {list}",
+    scene_posed: "الوضعية مطبقة",
+    model_fail: "تعذر تحميل المجسم ثلاثي الأبعاد. تُعرض صورة ثابتة بدلا منه.",
+    model_retry: "حاول مرة أخرى",
+    update_ready: "يتوفر إصدار جديد من RadiEye.",
+    update_go: "تحديث"
+  }
 };
 window.a11y = function (key, vars) {
   var L = ((window.RADIEYE_CONFIG && window.RADIEYE_CONFIG.arabicUI) || document.documentElement.lang === "ar") ? "ar" : "en";
@@ -1553,17 +1579,17 @@ document.addEventListener("DOMContentLoaded", function () {
       </div>
       <div id="tab-pose" class="hide">
         <div id="ped-home">
-          <div class="ped-top"><b>الأوضاع · Poses</b><button class="chip" id="ped-open" type="button">Adjust a joint · اضبط مفصلاً</button></div>
+          <div class="ped-top"><b>الأوضاع</b><button class="chip" id="ped-open" type="button">اضبط مفصلاً</button></div>
           <div id="ped-grid"></div>
           <div class="ped-chips" style="margin-top:10px">
-            <button class="chip" id="ped-reset0" type="button">إعادة الوضع التشريحي · Reset</button>
+            <button class="chip" id="ped-reset0" type="button">إعادة الوضع التشريحي</button>
           </div>
         </div>
         <div id="ped-editor" class="hide">
           <div class="ped-top">
             <button class="chip" id="ped-back" type="button">&#8249; الأوضاع</button>
             <span class="small" id="ped-region-name" style="color:var(--mut);flex:1 1 auto"></span>
-            <button class="chip" id="ped-reset1" type="button">إعادة · Reset</button>
+            <button class="chip" id="ped-reset1" type="button">إعادة</button>
           </div>
           <div id="ped-regions" class="ped-chips"></div>
           <div id="ped-joints" class="ped-chips"></div>
@@ -1880,6 +1906,61 @@ document.addEventListener("DOMContentLoaded", function () {
   };
   const AR_MOD = {"X-ray": "الأشعة السينية", "CT": "التصوير المقطعي", "MRI": "الرنين المغناطيسي", "Ultrasound": "الموجات فوق الصوتية", "Contrast": "التباين"};
   const AR_SYS = {"All":"الكل","Nervous":"العصبي","Endocrine":"الصماوي","Respiratory":"التنفسي","Cardiovascular":"القلبي الوعائي","Digestive":"الهضمي","Lymphatic":"اللمفي","Urinary":"البولي","Skeletal":"الهيكلي","Muscular":"العضلي"};
+
+  /* ---- v181: the rest of the interface. Same mechanism as v180: one dictionary keyed by the
+     English the app renders, merged into AR_UI so AR_UI_MAP picks it up unchanged. ---- */
+  const AR_UI2 = { "Skip to main content": "تخطَّ إلى المحتوى الرئيسي", "Show or hide the controls": "إظهار أدوات التحكم أو إخفاؤها", "An organ is a whole organ (a brain, a kidney); a structure is any named part inside one, so the same body has more structures than organs. An organ counts as explored once you have opened its page.": "العضو كيان كامل (مخ، كلية)؛ والبنية كل جزء مسمى داخله، فالجسم الواحد فيه بنى أكثر من الأعضاء. ويعد العضو مستكشفا عند فتح صفحته.", "3D view": "العرض ثلاثي الأبعاد", "Credits and licences": "الإسناد والتراخيص", "Body map organs": "أعضاء خريطة الجسم", "✕ Close": "✕ إغلاق", "All tools": "كل الأدوات", "Quick search": "بحث سريع", "X-ray beam effect": "تأثير شعاع الأشعة", "Probe a point": "افحص نقطة", "Auto-scan slices": "مسح المقاطع تلقائيا", "Graphics quality": "جودة الرسوميات", "English + Arabic": "الإنجليزية والعربية", "Guess the diagnosis": "خمّن التشخيص", "See the image first, then choose. Needs a connection for new pictures.": "انظر إلى الصورة أولا ثم اختر. يحتاج إلى اتصال لجلب صور جديدة.", "Watch organ video": "شاهد فيديو العضو", "Content status: educational draft, not yet reviewed by a clinical expert.": "حالة المحتوى: مسودة تعليمية لم يراجعها خبير سريري بعد.", "3D anatomy model": "مجسم التشريح ثلاثي الأبعاد", "Viewer mode": "وضع العارض", "Close the sheet": "إغلاق البطاقة", "Anatomical position": "الوضع التشريحي", "Arms up": "رفع الذراعين", "T-pose": "وضعية T", "Forward bend": "الانحناء للأمام", "Reach forward": "المد للأمام", "Squat": "القرفصاء", "Step": "خطوة", "Outside normal range": "خارج المدى الطبيعي", "Spread fingers": "بسط الأصابع", "Fists": "قبضتا اليد", "Curled toes": "ثني أصابع القدم", "Seated 90/90": "جلوس 90/90", "Arms crossed": "تقاطع الذراعين", "Hands on hips": "اليدان على الخاصرة", "Salute": "تحية عسكرية", "Prayer / Namaste": "وضع الصلاة", "Lunge": "الاندفاع", "High knee march": "رفع الركبة أثناء المشي", "One-leg balance": "التوازن على قدم واحدة", "Jaw open": "فتح الفم", "Cervical flexion": "ثني الفقرات العنقية", "Cervical extension": "بسط الفقرات العنقية", "Head turn right": "إدارة الرأس يمينا", "Head turn left": "إدارة الرأس يسارا", "Lumbar lateral bend": "انحناء قطني جانبي", "Biceps curl": "ثني الكوع بالثقل", "Forearm supinated": "الساعد في وضع الاستلقاء", "Forearm pronated": "الساعد في وضع الانبطاح", "Pinch grip": "قبضة كماشية", "Pointing index": "الإشارة بالسبابة", "Dorsiflexed ankles": "ثني الكاحل للخلف", "Head & Jaw": "الرأس والفك", "Neck flexion / extension": "ثني الرقبة وبسطها", "Neck lateral tilt": "إمالة الرقبة جانبا", "Neck rotation": "إدارة الرقبة", "Jaw opening (mandible)": "فتح الفك (الفك السفلي)", "Joint angle": "زاوية المفصل", "Pick a projection above: the blend fades to the plate that projection is drawn on.": "اختر مسقطا من الأعلى: يمضي المزج تدريجيا إلى اللوحة التي يرسم عليها ذلك المسقط.", "Tap the plate: what the beam crossed at that point, nearest first, with how much of the attenuation each structure accounts for. Thickness is in model units, the same units the estimate integrates; the model declares no physical scale.": "اضغط اللوحة: ما عبره الشعاع عند تلك النقطة، الأقرب أولا، ونصيب كل بنية من التوهين. السماكة بوحدات المجسم، وهي الوحدات نفسها التي يكاملها التقدير؛ والمجسم لا يعلن مقياسا فيزيائيا.", "Normal": "الطبيعي", "The model's original anatomical colours, grouped by system.": "ألوان المجسم التشريحية الأصلية، مجمعة حسب الجهاز.", "Search organs, bones, muscles, cases…": "ابحث في الأعضاء والعظام والعضلات والحالات…", "Mastered (streak ≥ 2)": "متقن (سلسلة ≥ 2)", "Needs Focus": "يحتاج تركيزا", "Not Tested Yet": "لم يُختبر بعد", "Needs focus": "يحتاج تركيزا", "Progress is saved on this device. Cloud sync is not set up yet (see README).": "التقدم محفوظ على هذا الجهاز. المزامنة السحابية غير مهيأة بعد (انظر README).", "Needs review": "يحتاج مراجعة", "Beginner (26)": "مبتدئ", "Intermediate (16)": "متوسط", "Advanced (8)": "متقدم", "No joint records loaded.": "لا توجد سجلات مفاصل محملة.", "Beginner": "مبتدئ", "Intermediate": "متوسط", "Advanced": "متقدم", "Origin": "المنشأ", "Insertion": "المدغم", "Modality ladders": "السلالم التشخيصية", "One case, several modalities": "حالة واحدة عبر عدة وسائل تصوير", "Shows:": "يظهر:", "Cannot show:": "لا يظهر:", "Commonly expected wrongly:": "يُتوقع خطأ في الغالب:", "source": "المصدر", "Article": "مقال", "cropped from a multi-panel source": "مقصوصة من مصدر متعدد اللوحات", "comparable case": "حالة مماثلة", "Show pose in 3D": "أظهر الوضعية في المجسم", "See X-ray": "اعرض الأشعة السينية", "Practice all 15 projection questions": "تدرّب على أسئلة المساقط الخمسة عشر", "Test collimation, CR angle, rotation, and criteria": "اختبر التحجيم وزاوية الشعاع المركزي والدوران والمعايير", "Spot the error": "اكتشف الخطأ", "Goniometry basics": "أساسيات قياس المدى", "How to measure a joint angle": "كيف تقيس زاوية المفصل", "A goniometer has a centre (fulcrum), a fixed arm and a moving arm. Place the fulcrum over the joint's axis of motion, align the fixed arm with the bone that stays still and the moving arm with the bone that moves.": "للمنقلة المفصلية مركز (محور) وذراع ثابت وذراع متحرك. ضع المركز على محور حركة المفصل، وحاذِ الذراع الثابت مع العظم الثابت والذراع المتحرك مع العظم المتحرك.", "Measure at the start position, usually 0° for a neutral joint, and again at the end of the range. Record the angle in degrees, keep the same position each time, and compare both sides when possible.": "قِس عند وضع البداية، ويكون صفرا عادة للمفصل المحايد، ثم عند نهاية المدى. سجّل الزاوية بالدرجات، والتزم الوضع نفسه في كل مرة، وقارن الجانبين إن أمكن.", "Common conditions, exercises and when to see a doctor": "الحالات الشائعة والتمارين ومتى تراجع الطبيب", "Safety and red flags": "السلامة والعلامات التحذيرية", "When to stop, and when to get urgent care": "متى تتوقف، ومتى تطلب رعاية عاجلة", "Stop an exercise if pain is sharp, gets worse during the movement, or lasts longer than a day afterwards.": "أوقف التمرين إذا كان الألم حادا، أو يزداد أثناء الحركة، أو يستمر أكثر من يوم بعده.", "Seek urgent care": "اطلب رعاية عاجلة", "for sudden severe pain, chest pain or breathlessness, new weakness or numbness, loss of bladder or bowel control, a hot swollen joint with fever, or pain after a serious injury.": "عند ألم مفاجئ شديد، أو ألم صدر أو ضيق نفس، أو ضعف أو تنميل جديد، أو فقدان التحكم في المثانة أو الأمعاء، أو مفصل ساخن متورم مع حمى، أو ألم بعد إصابة خطيرة.", "This section is educational. It does not replace assessment by a doctor or physiotherapist.": "هذا القسم تعليمي، ولا يغني عن تقييم طبيب أو أخصائي علاج طبيعي.", "Gas exchange & ventilation": "تبادل الغازات والتهوية", "Normal resting ventilation · Room air": "تهوية طبيعية في الراحة · هواء الغرفة", "Renal filtration & clearance": "الترشيح الكلوي والتصفية", "Explore how rising creatinine reflects lower filtration": "استكشف كيف يعكس ارتفاع الكرياتينين انخفاض الترشيح", "Typical normal range (~0.6–1.3 mg/dL in adults): healthy clearance trend.": "المدى الطبيعي المعتاد (~0.6–1.3 mg/dL للبالغين): اتجاه تصفية سليم.", "Thermoregulation": "تنظيم الحرارة", "Observe body responses across core temperatures": "راقب استجابة الجسم عند درجات الحرارة المركزية", "Thermoneutral zone — balanced heat production and loss.": "المنطقة المعتدلة حراريا — توازن إنتاج الحرارة وفقدها.", "Flexion angle": "زاوية الثني", "Extension angle": "زاوية البسط", "Abduction angle": "زاوية الإبعاد", "Dorsiflexion angle": "زاوية الثني الظهري", "Plantarflexion angle": "زاوية الثني الأخمصي", "Follow a focused sequence from core chest/abdomen to MSK": "اتبع تسلسلا مركزا من الصدر والبطن إلى الجهاز العضلي الهيكلي", "Week 1 — Chest & Abdomen:": "الأسبوع 1 — الصدر والبطن:", "Week 2 — Spine & Trauma:": "الأسبوع 2 — العمود الفقري والرضح:", "Week 3 — MSK & Neuro:": "الأسبوع 3 — العضلي الهيكلي والعصبي:", "Sources &amp; last reviewed": "المصادر وآخر مراجعة", "Radiology teaching links: Radiopaedia articles and linked YouTube lectures inside each topic. Image entries are sourced from Wikimedia Commons (verify live links & licenses before publishing).": "روابط تعليمية في الأشعة: مقالات Radiopaedia ومحاضرات يوتيوب مرتبطة داخل كل موضوع. مداخل الصور من ويكيميديا كومنز (تحقق من الروابط والتراخيص قبل النشر).", "Bright room, dark text on a pale page": "غرفة مضيئة، ونص داكن على صفحة فاتحة", "The default: dark surfaces, light text": "الافتراضي: أسطح داكنة ونص فاتح", "Dimmer than dark, for a dark room": "أخفت من الداكن، لغرفة مظلمة", "Use the device's own light or dark setting": "استخدم إعداد الجهاز نفسه للفاتح أو الداكن", "educational draft, not yet reviewed by a clinical expert. No clinical reviewer has signed off this content yet.": "مسودة تعليمية لم يراجعها خبير سريري بعد. لم يعتمد هذا المحتوى أي مراجع سريري حتى الآن.", "Sources and review": "المصادر والمراجعة", ". The report form fills in the section, the app version and your browser, and you see and can edit the whole message before anything is sent.": ". يملأ نموذج الإبلاغ القسم وإصدار التطبيق ومتصفحك، وترى الرسالة كاملة وتستطيع تعديلها قبل إرسال أي شيء.", "Privacy and data": "الخصوصية والبيانات", "Case image": "صورة الحالة", "— the textbook expectation for this level, not this case's own findings": "— توقع الكتاب المرجعي لهذا المستوى، وليس نتائج هذه الحالة", "Mark as reviewed": "وسم كمراجَع", "clean": "سليم", "— The licence allows this use and the site shows the attribution the licence requires.": "— الترخيص يسمح بهذا الاستخدام والموقع يعرض الإسناد الذي يشترطه الترخيص.", "attribution missing": "إسناد ناقص", "— The licence allows the use but the site does not show what the licence requires: a missing author, a missing licence name or link, or the wrong licence version.": "— الترخيص يسمح بالاستخدام لكن الموقع لا يعرض ما يشترطه: مؤلف ناقص، أو اسم الترخيص أو رابطه ناقص، أو نسخة ترخيص خاطئة.", "permission unverified": "إذن غير موثق", "— The site reproduces the author's own words and claims her permission, but no written permission is on file. Record the permission or stop reproducing the text.": "— الموقع يعيد كلمات المؤلف نفسه ويدّعي إذنه، ولا يوجد إذن مكتوب في الملف. سجّل الإذن أو أوقف إعادة النشر.", "must come out": "يجب إزالته", "— The licence does not allow this use as it stands.": "— الترخيص لا يسمح بهذا الاستخدام في وضعه الحالي.", "embeds": "تضمين", "— framed from the original platform; nothing is hosted here": "— مؤطر من المنصة الأصلية؛ لا شيء مستضاف هنا", "links": "روابط", "— a link to the original": "— رابط إلى الأصل", "reproduces": "إعادة نشر", "— a copy of the original text is stored and shown": "— نسخة من النص الأصلي محفوظة ومعروضة", "paraphrases": "إعادة صياغة", "— the facts are restated in new sentences": "— الحقائق معاد صياغتها في جمل جديدة", "hosts": "استضافة", "— the file itself is in the repository": "— الملف نفسه في المستودع", "embeds + reproduces": "تضمين وإعادة نشر", "— framed from the original platform, and a 236-character excerpt of the original text is stored and shown": "— مؤطر من المنصة الأصلية، ومقتطف من 236 حرفا من النص الأصلي محفوظ ومعروض", "links + reproduces": "روابط وإعادة نشر", "— a link to the original, and a 236-character excerpt of the original text is stored and shown": "— رابط إلى الأصل، ومقتطف من 236 حرفا من النص الأصلي محفوظ ومعروض", "— all rights reserved. RadiEye is her site, and her lectures, lessons, posts and documents are published here as the owner's own material.": "— جميع الحقوق محفوظة. RadiEye موقعها، وتنشر فيه محاضراتها ودروسها ومنشوراتها ووثائقها بصفتها صاحبة الموقع.", "channel content": "محتوى القناة", "framed from the original platform; nothing is hosted here": "مؤطر من المنصة الأصلية؛ لا شيء مستضاف هنا", "withheld": "محجوب", "article": "مقال", "not recorded": "غير مسجل", "needs a rewrite": "يحتاج إعادة كتابة", "article source": "مصدر مقال", "· paraphrases": "· إعادة صياغة", "the facts are restated in new sentences": "الحقائق معاد صياغتها في جمل جديدة", "code": "شفرة", "image": "صورة", "model": "مجسم", "3D body model (Open Anatomy 3D, adapted from BodyParts3D)": "مجسم الجسم ثلاثي الأبعاد (Open Anatomy 3D، مقتبس من BodyParts3D)", "Base human mesh": "شبكة الجسم الأساسية", "Spinal cord reference organ": "المرجع التشريحي للحبل الشوكي", "site asset": "ملف من الموقع", "app icon": "أيقونة التطبيق", "link-preview image": "صورة معاينة الرابط", "screenshot": "لقطة شاشة", "The licence allows this use and the site shows the attribution the licence requires.": "الترخيص يسمح بهذا الاستخدام والموقع يعرض الإسناد الذي يشترطه الترخيص." };
+  Object.keys(AR_UI2).forEach((k) => { if (!(k in AR_UI)) AR_UI[k] = AR_UI2[k]; });
+  /* composed strings: a screen builds them from a label plus a count, a level or an organ name,
+     so they are matched by shape rather than listed one by one */
+  const AR_RULES = [
+    [/^Showing (\d+) of (\d+) · (\d+) explored$/, (m) => "عرض " + m[1] + " من " + m[2] + " · " + m[3] + " مستكشف"],
+    [/^(\d+) of (\d+) explored\. The path follows the organ list order\.$/, (m) => m[1] + " من " + m[2] + " مستكشف. المسار يتبع ترتيب قائمة الأعضاء."],
+    [/^(\d+) of (\d+) explored$/, (m) => m[1] + " من " + m[2] + " مستكشف"],
+    [/^(Nervous|Endocrine|Respiratory|Cardiovascular|Digestive|Lymphatic|Urinary|Skeletal|Muscular) · (Head|Neck|Thorax|Abdomen|Pelvis|Upper limb|Lower limb|Whole body)$/, (m) => AR_SYS[m[1]] + " · " + AR_REGION[m[2]]],
+    [/^(.*?) · (Nervous|Endocrine|Respiratory|Cardiovascular|Digestive|Lymphatic|Urinary|Skeletal|Muscular)$/, (m) => m[1] + " · " + AR_SYS[m[2]]],
+    [/^(X-ray|CT|MRI|Ultrasound|Contrast):$/, (m) => AR_MOD[m[1]] + ":"],
+    [/^(X-ray|CT|MRI|Ultrasound) Clue$/, (m) => "دليل " + AR_MOD[m[1]]],
+    [/^(\d+) bpm$/, (m) => m[1] + " نبضة/دقيقة"],
+    [/^(\d+) \/min$/, (m) => m[1] + " /دقيقة"],
+    [/^(.*?) (\d+)%$/, (m) => { const b = AR_UI_MAP.get(AR_KEY(m[1])); return b ? b + " " + m[2] + "%" : null; }],
+    [/^Expected findings at (.+)$/, (m) => "النتائج المتوقعة عند " + m[1]],
+    [/^Highlight the (.+) level in the model$/, (m) => "أبرز مستوى " + m[1] + " في المجسم"],
+    [/^Highlighting shows the (.+?) disc with the two vertebrae either side of it\. Where a model has no per-disc geometry, the two nearest vertebrae are shown\.$/, (m) => "الإبراز يعرض قرص " + m[1] + " والفقرتين على جانبيه. وحيث لا يوجد في المجسم قرص مفرد، تظهر أقرب فقرتين."],
+    [/^Show the (.+) in the 3D model$/, (m) => "أظهر " + (arOrganName(m[1])) + " في المجسم"],
+    [/^Open organ: (.+)$/, (m) => "افتح العضو: " + (arOrganName(m[1]))],
+    [/^Source for the expected findings: (.*)$/, (m) => "مصدر النتائج المتوقعة: " + m[1]],
+    [/^stated by source: (.*)$/, (m) => "مذكور في المصدر: " + m[1]],
+    [/^not stated by source: (.*)$/, (m) => "غير مذكور في المصدر: " + m[1]],
+    [/^Reading the image · (\d+)\/(\d+) reviewed$/, (m) => "قراءة الصورة · " + m[1] + "/" + m[2] + " مراجعة"],
+    [/^Normal (\d+–\d+°)$/, (m) => "الطبيعي " + m[1]],
+    [/^normal (-?\d+°) to (-?\d+°)$/, (m) => "الطبيعي من " + m[1] + " إلى " + m[2]],
+    [/^Score: (\d+) \/ (\d+)$/, (m) => "النتيجة: " + m[1] + " / " + m[2]],
+    [/^Score (\d+)\/(\d+) \((.*?)\) · Streak (\d+)$/, (m) => "النتيجة " + m[1] + "/" + m[2] + " (" + m[3] + ") · السلسلة " + m[4]],
+    [/^Spaced Repetition · Due Now \((\d+)\)$/, (m) => "التكرار المتباعد · مستحق الآن (" + m[1] + ")"],
+    [/^Functional Anatomy — Joints \((\d+)\)$/, (m) => "التشريح الوظيفي — المفاصل (" + m[1] + ")"],
+    [/^\((\d+)\/(\d+) correct across (\d+) structures\)\.$/, (m) => "(" + m[1] + "/" + m[2] + " صحيحة من " + m[3] + " بنية)."],
+    [/^Case (\d+) of (\d+) · score (\d+)$/, (m) => "الحالة " + m[1] + " من " + m[2] + " · النتيجة " + m[3]],
+    [/^(\d+) days? · best (\d+)$/, (m) => m[1] + " يوم · الأفضل " + m[2]],
+    [/^Next badge: (.+?), (\d+) left\.$/, (m) => "الشارة التالية: " + (AR_SYS[m[1]] || m[1]) + "، بقي " + m[2] + "."],
+    [/^Educational references — last content update: (\d{4}-\d{2}-\d{2})$/, (m) => "مراجع تعليمية — آخر تحديث للمحتوى: " + m[1]],
+    [/^(\d+) entries, (\d+) with a licence stated in the source, (\d+) still need a check\.$/, (m) => m[1] + " مدخلا، " + m[2] + " منها بترخيص مذكور في المصدر، " + m[3] + " تحتاج إلى تحقق."],
+    [/^(\d+), (\d+) with a stated licence\.$/, (m) => m[1] + "، و" + m[2] + " منها بترخيص مذكور."],
+    [/^All (\d+) items are listed\.$/, (m) => "جميع المداخل مدرجة (" + m[1] + ")."],
+    [/^(\d+) items: (\d+) clean, (\d+) attribution missing, (\d+) permission unverified, (\d+) must come out\. Schema ([^,]+), generated ([\d-]+)\.$/, (m) => m[1] + " مدخلا: " + m[2] + " سليم، " + m[3] + " إسناد ناقص، " + m[4] + " إذن غير موثق، " + m[5] + " يجب إزالته. المخطط " + m[6] + "، أُنشئ في " + m[7] + "."],
+    [/^All \((\d+)\)$/, (m) => "الكل (" + m[1] + ")"],
+    [/^Dr\. Zahraa Jamal's own \((\d+)\)$/, (m) => "أعمال د. زهراء جمال الخاصة (" + m[1] + ")"],
+    [/^Third-party, used under licence \((\d+)\)$/, (m) => "جهات أخرى بترخيص (" + m[1] + ")"],
+    [/^(article source|channel content|site asset|document|image|model|code|other|article) \((\d+)\)$/, (m) => (AR_TYPE[m[1]] || m[1]) + " (" + m[2] + ")"],
+    [/^(owner's own work|not stated) \((\d+)\)$/, (m) => (m[1] === "not stated" ? "غير مذكور" : "عملها الخاص") + " (" + m[2] + ")"]
+  ];
+  const AR_REGION = { "Head": "الرأس", "Neck": "الرقبة", "Thorax": "الصدر", "Abdomen": "البطن", "Pelvis": "الحوض",
+    "Upper limb": "الطرف العلوي", "Lower limb": "الطرف السفلي", "Whole body": "الجسم كامل" };
+  const AR_TYPE = { "article source": "مصدر مقال", "channel content": "محتوى القناة", "site asset": "ملف من الموقع", "document": "وثيقة", "image": "صورة", "model": "مجسم", "code": "شفرة", "other": "أخرى", "article": "مقال" };
+  /* v181b: systems, regions and the organ display names the map draws itself; the organ names
+     come straight from the settled glossary so the map and the card cannot disagree. */
+  const AR_UI3 = { "Nervous": "العصبي", "Endocrine": "الصماوي", "Respiratory": "التنفسي", "Cardiovascular": "القلبي الوعائي", "Digestive": "الهضمي", "Lymphatic": "اللمفي", "Urinary": "البولي", "Skeletal": "الهيكلي", "Muscular": "العضلي", "All": "الكل", "Head": "الرأس", "Neck": "الرقبة", "Thorax": "الصدر", "Abdomen": "البطن", "Pelvis": "الحوض", "Upper limb": "الطرف العلوي", "Lower limb": "الطرف السفلي", "Sections": "الأقسام", "Body map": "خريطة الجسم", "Brain": "المخ", "Thyroid Gland": "الغدة الدرقية", "Lungs": "الرئتان", "Heart": "القلب", "Liver": "الكبد", "Gallbladder": "المرارة", "Pancreas": "البنكرياس", "Stomach": "المعدة", "Spleen": "الطحال", "Kidneys": "الكليتان", "Intestines": "الأمعاء", "Urinary Bladder": "المثانة البولية", "Trachea": "القصبة الهوائية", "Aorta": "الأورطى", "Adrenal Glands": "الغدة الكظرية", "Appendix": "الزائدة الدودية", "Skull (Cranium)": "الجمجمة", "Mandible (Jaw)": "الفك السفلي", "Cerebellum": "المخيخ", "Spinal Cord": "الحبل الشوكي", "Cervical Spine (C1–C7)": "الفقرات العنقية", "Thoracic Spine (T1–T12)": "الفقرات الصدرية", "Lumbar Spine (L1–L5)": "الفقرات القطنية", "Clavicle (Collarbone)": "الترقوة", "Scapula (Shoulder Blade)": "لوح الكتف", "Ribs & Sternum": "الأضلاع وعظمة القص", "Humerus": "عظمة العضد", "Radius & Ulna (Forearm)": "الكعبرة والزند", "Hand & Wrist Bones": "عظام اليد والرسغ", "Pelvis (Hip Ring)": "الحوض", "Femur (Thigh Bone)": "عظمة الفخذ", "Patella, Tibia & Fibula": "الرضفة والقصبة والشظية", "Deltoid Muscle": "العضلة الدالية", "Rotator Cuff": "الكفة المدورة", "Chest Muscles (Pectoralis)": "عضلات الصدر", "Trapezius": "العضلة شبه المنحرفة", "Upper Arm Muscles": "عضلات العضد", "Forearm Muscles": "عضلات الساعد", "Abdominal Wall Muscles": "عضلات جدار البطن", "Diaphragm": "الحجاب الحاجز", "Gluteal Muscles": "عضلات الأرداف", "Quadriceps Femoris": "العضلة الرباعية", "Hamstrings": "عضلات الفخذ الخلفية", "Calf Muscles": "عضلات السمانة", "Back Muscles (Erector Spinae)": "عضلات الظهر", "Carotid Arteries": "الشرايين السباتية", "Vena Cava (SVC & IVC)": "الوريد الأجوف العلوي والسفلي", "Coronary Arteries": "الشرايين التاجية", "Pulmonary Vessels": "الأوعية الرئوية", "Esophagus": "المريء" };
+  Object.keys(AR_UI3).forEach((k) => { if (!(k in AR_UI)) AR_UI[k] = AR_UI3[k]; });
   const AR_KEY = (s) => String(s == null ? "" : s).replace(/\s+/g, " ").trim().replace(/[.:\u00b7\u2026]+$/, "").trim();
   const AR_UI_MAP = (function () {
     const m = new Map();
@@ -1905,6 +1986,11 @@ document.addEventListener("DOMContentLoaded", function () {
       if (base) return base + " (" + m[2] + ")";
     }
     if ((m = /^\((\d+) in (\d+) groups\)$/.exec(t))) return "(" + m[1] + " في " + m[2] + " مجموعات)";
+    /* v181: composed strings, matched by shape */
+    for (let i = 0; i < AR_RULES.length; i++) {
+      const hit = AR_RULES[i][0].exec(t);
+      if (hit) { const out = AR_RULES[i][1](hit); if (out) return out; }
+    }
     return null;
   };
   /* One sweep per container the slice owns. It skips anything marked data-ltr, so a Latin name, a
@@ -1917,11 +2003,22 @@ document.addEventListener("DOMContentLoaded", function () {
     while (walker.nextNode()) {
       const node = walker.currentNode;
       const p = node.parentElement;
-      if (!p || p.closest("[data-ltr]") || p.closest(".ar-ltr") || p.closest("[data-ar-done]") || p.closest("script,style,textarea")) continue;
+      if (!p || p.closest("[data-ltr]") || p.closest("script,style,textarea")) continue;
+      /* v181b: the layout pass tags a Latin-only line .ar-ltr, and the old skip then froze it in
+         English on every later sweep. A line the dictionary knows is translated first; only an
+         unknown line keeps the tag. */
       const hit = arText(node.nodeValue);
-      if (hit && hit !== node.nodeValue) jobs.push([node, hit]);
+      if (hit && hit !== node.nodeValue) { jobs.push([node, hit]); continue; }
+      if (p.closest(".ar-ltr") || p.closest("[data-ar-done]")) continue;
     }
     jobs.forEach(([node, v]) => { node.nodeValue = v; n++; });
+    /* v181c: the root itself carries a label too (nav "Sections", each sheet's aria-label) */
+    if (root.hasAttribute("placeholder") || root.hasAttribute("title") || root.hasAttribute("aria-label")) {
+      ["placeholder", "title", "aria-label"].forEach((a) => {
+        const v = root.getAttribute(a); if (!v) return;
+        const hit = arText(v); if (hit) { root.setAttribute(a, hit); n++; }
+      });
+    }
     root.querySelectorAll("[placeholder],[title],[aria-label]").forEach((el) => {
       if (el.closest("[data-ltr]")) return;
       ["placeholder", "title", "aria-label"].forEach((a) => {
@@ -2124,7 +2221,10 @@ document.addEventListener("DOMContentLoaded", function () {
       </div>
       <p class="small" style="line-height:1.5;margin:0 0 8px"><b>Educational use only.</b> RadiEye is not for clinical diagnosis.</p>
       <p class="small" style="line-height:1.5;margin:0 0 8px"><b>Clinical review:</b> ${esc2(rev.status || "educational draft")}. ${reviewers.length ? "Reviewed by " + esc2(reviewers.join(", ")) + (rev.reviewed_on ? " on " + esc2(rev.reviewed_on) : "") + "." : "No clinical reviewer has signed off this content yet."}</p>
-      <p class="small" style="line-height:1.5;margin:0 0 8px"><b>3D model:</b> Open Anatomy 3D, adapted from BodyParts3D (DBCLS), Human Reference Atlas (HuBMAP) and MakeHuman. The BodyParts3D licence page (LSDB Archive, last updated 2025-02-27) states CC BY 4.0. A notice from LSDB dated 2026-11-26 says some OBJ files still carry an old CC BY-SA 2.1 JP header comment and that the current licence is CC BY 4.0. The GLB files shipped here carry no provenance metadata: their only asset field is the generator (glTF-Transform v4.5.1) and there is no copyright field, so the exact BodyParts3D release cannot be established from the files themselves. The licence applied to the body model is therefore CC BY 4.0, with the attribution wording above, and that is what this site states. <b>MakeHuman:</b> the bundled assets (base mesh, targets, textures, clothes, poses) are released under <b>CC0 1.0 Universal</b> (LICENSE.md, section C). Section D of the same file states that the project "makes no claim whatsoever" over output such as exports to files, saved model files, renderings and screenshots, and regards those as the user's own data; because the assets are CC0 there is no limitation on the combined output. MakeHuman's <i>source code</i> is AGPL, which covers the program, not the output this site uses.</p>
+      <!-- v183: the licence prose below stays in English on purpose. One Arabic line says what it is
+           and why, so a reader in an otherwise Arabic screen does not read it as unfinished. -->
+      <p class="small" id="src-lic-note" style="line-height:1.7;margin:0 0 8px;color:var(--acc)">نص الترخيص التالي منقول حرفيا بالإنجليزية، لأن ترجمة بيان الترخيص ليست الترخيص نفسه؛ وهو المرجع الذي يستند إليه الموقع في استخدام المجسم.</p>
+      <p class="small" data-ltr style="line-height:1.5;margin:0 0 8px;text-align:left"><b>3D model:</b> Open Anatomy 3D, adapted from BodyParts3D (DBCLS), Human Reference Atlas (HuBMAP) and MakeHuman. The BodyParts3D licence page (LSDB Archive, last updated 2025-02-27) states CC BY 4.0. A notice from LSDB dated 2026-11-26 says some OBJ files still carry an old CC BY-SA 2.1 JP header comment and that the current licence is CC BY 4.0. The GLB files shipped here carry no provenance metadata: their only asset field is the generator (glTF-Transform v4.5.1) and there is no copyright field, so the exact BodyParts3D release cannot be established from the files themselves. The licence applied to the body model is therefore CC BY 4.0, with the attribution wording above, and that is what this site states. <b>MakeHuman:</b> the bundled assets (base mesh, targets, textures, clothes, poses) are released under <b>CC0 1.0 Universal</b> (LICENSE.md, section C). Section D of the same file states that the project "makes no claim whatsoever" over output such as exports to files, saved model files, renderings and screenshots, and regards those as the user's own data; because the assets are CC0 there is no limitation on the combined output. MakeHuman's <i>source code</i> is AGPL, which covers the program, not the output this site uses.</p>
       <p class="small" style="line-height:1.5;margin:0 0 8px"><b>Images:</b> ${imgs.length} entries, ${imgOk} with a licence stated in the source, ${imgs.length - imgOk} still need a check. <b>Cases:</b> ${cases.length}, ${caseOk} with a stated licence.</p>
       <p class="small" style="line-height:1.5;margin:0 0 8px"><a href="./ATTRIBUTION.md" target="_blank" rel="noopener">Full attribution list (ATTRIBUTION.md)</a></p>
       <p class="small" style="line-height:1.5;margin:0 0 10px"><b>Questions and problems:</b> ${email ? `<a href="mailto:${esc2(email)}?subject=RadiEye%20question">${esc2(email)}</a> · <a href="#" id="src-report">Report a problem</a>` : "No contact address is set up in this copy yet."}</p>
@@ -2510,7 +2610,7 @@ document.addEventListener("DOMContentLoaded", function () {
   document.querySelectorAll("[data-open]").forEach((b) => b.addEventListener("click", () => go(b.dataset.open)));
 
   /* ---------- v80: sharing, contact, and the visible error state ---------- */
-  const APP_VERSION = "v182";
+  const APP_VERSION = "v183";
   /* v107: share links follow the page they are made on, so a preview build shares preview links
      and the live site shares live links. Falls back to the published URL if the origin is odd. */
   const SITE_URL = (function () {
@@ -8750,7 +8850,10 @@ document.addEventListener("DOMContentLoaded", function () {
   function hasApprovedArticles() {
     return !!(window.RadiEyeArticles && window.RadiEyeArticles.approved().length);
   }
-  let articlesRetry = false;
+  /* v181: was a one-shot boolean, so one retry that landed before feed.json arrived locked the
+     Articles section out for the rest of the session. It now retries while the feed is not loaded,
+     a bounded number of times, and stops as soon as it is. */
+  let articlesTries = 0;
   function openSection(name) {
     try { renderSection(name); clearAppError(); }
     catch (err) { showAppError("Section: " + (SECTION_LABELS[name] || name), err, () => openSection(name)); }
@@ -8761,8 +8864,20 @@ document.addEventListener("DOMContentLoaded", function () {
      sweep translates what the app rendered; the observer keeps dynamically rebuilt panels, the name
      bar and the dock in Arabic without a second i18n mechanism. */
   if (ARABIC_ON) {
-    const arRoots = [document.getElementById("viewer"), document.getElementById("tabbar"), document.getElementById("organ")];
+    /* v181: the whole interface, not one slice. #stage carries every screen, #tabbar sits outside it,
+       and the sheets and modals are built later and appended to <body>, so those are caught as they
+       are added instead of watching every node in the document. */
+    const arRoots = [document.getElementById("stage"), document.getElementById("tabbar")];
     arRoots.forEach((el) => { if (el) { el.dir = "rtl"; el.lang = "ar"; arWatch(el); } });
+    ["viewer", "organ"].forEach((id) => { const el = document.getElementById(id); if (el) { el.dir = "rtl"; el.lang = "ar"; } });
+    const AR_OVERLAY = (el) => {
+      if (!el || el.nodeType !== 1) return;
+      if (!el.classList.contains("msheet") && !/^(re-modal|learning-lab-modal|spotter-modal|re-error|jx-toast|sheet-toggle)$/.test(el.id || "")) return;
+      el.dir = "rtl"; el.lang = "ar"; arWatch(el);
+      if (el.id === "sheet-toggle") setTimeout(() => arSweep(el), 900);
+    };
+    [...document.body.children].forEach(AR_OVERLAY);
+    try { new MutationObserver((ms) => ms.forEach((m) => m.addedNodes.forEach(AR_OVERLAY))).observe(document.body, { childList: true }); } catch (e) {}
     const orgLayer = document.getElementById("organ");
     if (orgLayer) {
       const syncChevron = () => {
@@ -9168,9 +9283,12 @@ document.addEventListener("DOMContentLoaded", function () {
       const A = window.RadiEyeArticles;
       const arts = A ? A.approved() : [];
       if (!arts.length) {
-        if (A && !A.isLoaded() && !articlesRetry && typeof window.loadRadiEyeFeed === "function") {
-          articlesRetry = true;
-          window.loadRadiEyeFeed().then(() => { if (A.approved().length) openSection("articles"); });
+        if (A && !A.isLoaded() && articlesTries < 4 && typeof window.loadRadiEyeFeed === "function") {
+          articlesTries++;
+          window.loadRadiEyeFeed().then(() => {
+            if (A.approved().length) { articlesTries = 0; openSection("articles"); }
+            else if (articlesTries < 4) setTimeout(() => { if (lastSection && /articles/i.test(lastSection)) openSection("articles"); }, 700);
+          });
         }
         return;
       }
@@ -9769,11 +9887,18 @@ window.showRadiEyeToast = function(msg) {
           addedCases++;
         });
       }
+      /* v181: this loop used to call ORGANS, which is not in scope in this script: it threw a
+         ReferenceError on every cold load, the catch below swallowed it, and the articles were
+         never set because they come after it. The organ list is exported on window; the block also
+         has its own guard now so a feed field can never starve the articles again. */
       if (feed.organLessons && typeof feed.organLessons === "object") {
-        Object.entries(feed.organLessons).forEach(([id, url]) => {
-          // Only real organ ids and https links from the feed are accepted.
-          if (ORGANS.some((o) => o.id === id) && safeHttps(url)) ORGAN_YT[id] = url.trim();
-        });
+        try {
+          const organList = window.RADIEYE_ORGANS || [];
+          Object.entries(feed.organLessons).forEach(([id, url]) => {
+            // Only real organ ids and https links from the feed are accepted.
+            if (organList.some((o) => o.id === id) && safeHttps(url)) ORGAN_YT[id] = url.trim();
+          });
+        } catch (e) { console.warn("RadiEye: organ lessons from the feed were skipped", e); }
       }
       if (window.RadiEyeArticles) window.RadiEyeArticles.set(feed.articles, feed.updatedAt);
       if (addedCases) {
@@ -9786,8 +9911,9 @@ window.showRadiEyeToast = function(msg) {
         }
       }
       return addedCases;
-    } catch (_) {
-      // Offline or missing feed.json — keep built-in data.json silently.
+    } catch (err) {
+      // Offline or missing feed.json keeps the built-in data.json, but a real fault is now visible.
+      console.warn("RadiEye: live feed not loaded", err);
       return 0;
     }
   }
