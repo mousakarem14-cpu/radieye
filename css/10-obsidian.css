@@ -2,9 +2,12 @@
    Applies the dark clinical palette, frosted glass surfaces, cyan-teal accents, and Editorial Study light tokens
    without altering DOM layout visibility, sheet transforms, or interactive IDs. */
 
-/* Default Clinical Obsidian dark tokens */
+/* Default Clinical Obsidian dark tokens.
+   "night" is deliberately NOT in this group: v107 defines night as a dimmer palette than dark
+   (#04080a against #0b0f17) for a dark room, and listing it here gave both themes the same
+   colours, which made the night setting do nothing. Night keeps its own v107 tokens and picks up
+   the Obsidian structure from :root below. */
 :root,
-html[data-theme="night"],
 html[data-theme="dark"] {
   --bg: var(--obs-bg, #0B0F17);
   --bg2: var(--obs-bg2, #101724);
