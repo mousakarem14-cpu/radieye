@@ -1,0 +1,77 @@
+/* v191: phone and tablet share one 3D layout: title bar, then the model, then the control rows.
+   The model gets its own box, so it cannot paint over the title bar or show through the rows. */
+@media (max-width: 899px) {
+  .layer#viewer.active > .topbar { position: relative; z-index: 8; }
+  .layer#viewer.active > #viewer-host { inset: calc(124px + env(safe-area-inset-top, 0px)) 0 calc(254px + env(safe-area-inset-bottom, 0px)) 0 !important; }
+  #viewer.active #viewer-host #viewer-status { top: 12px !important; }
+  .layer#viewer.active > .vtabs { position: absolute !important; top: auto !important; left: 12px !important; right: 12px !important;
+    bottom: calc(150px + env(safe-area-inset-bottom, 0px)) !important; margin: 0 !important; z-index: 6 !important; }
+  .layer#viewer.active > .vtools { display: grid !important; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4px;
+    position: absolute !important; left: 8px !important; right: 8px !important; top: auto !important;
+    bottom: calc(200px + env(safe-area-inset-bottom, 0px)) !important; margin: 0 !important; padding: 0 !important;
+    overflow: visible !important; z-index: 6 !important; -webkit-mask-image: none !important; mask-image: none !important; }
+  #viewer.active > .vtabs { flex-basis: 44px !important; height: 44px !important; min-height: 44px !important; max-height: 44px !important; }
+  #viewer.active > #vseg { position: relative; z-index: 8; }
+  .layer#viewer.active > .vtools > .chip { min-width: 0; width: 100%; height: 44px; padding: 0 2px !important; font-size: 12px !important;
+    white-space: normal !important; line-height: 1.15; justify-content: center; text-align: center; }
+  .layer#viewer.active > .vtools > [data-orient], .layer#viewer.active > .vtools > #v-rot,
+  .layer#viewer.active > .vtools > #v-quality, .layer#viewer.active > .vtools > .vsep { display: none !important; }
+  html body #sheet-toggle { bottom: calc(262px + env(safe-area-inset-bottom, 0px)) !important; }
+  #viewer.active #vdock { position: fixed !important; }
+  #map .map-stage #sys-legend { flex-wrap: wrap; justify-content: center; row-gap: 4px; overflow: visible; padding-right: 0;
+    -webkit-mask-image: none; mask-image: none; }
+}
+/* short landscape screens: keep the model tall, the rows float over it */
+@media (max-width: 899px) and (max-height: 600px) {
+  .layer#viewer.active > #viewer-host { bottom: 0 !important; }
+}
+/* the second row scrolls on narrow phones: a fade on the far edge says there is more */
+@media (max-width: 440px) {
+  html #viewer.active > .vtabs { -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent) !important; mask-image: linear-gradient(90deg, #000 88%, transparent) !important; }
+  html[dir="rtl"] #viewer.active > .vtabs, html[lang="ar"] #viewer.active > .vtabs { -webkit-mask-image: linear-gradient(270deg, #000 88%, transparent) !important; mask-image: linear-gradient(270deg, #000 88%, transparent) !important; }
+}
+
+/* v192: one bar. The two old rows open above it on demand. */
+#bar-view, #bar-more { display: none !important; }
+@media (max-width: 899px) {
+  html body #viewer #bar-view, html body #viewer #bar-more { display: flex !important; }
+  #bar-view > span, #bar-more > span { font-size: 21px; line-height: 22px; }
+  #viewer #vdock [data-dock="dicom"] { display: none !important; }
+  .layer#viewer.active > #viewer-host { bottom: calc(160px + env(safe-area-inset-bottom, 0px)) !important; }
+  .layer#viewer.active > .vtools:not(#_), .layer#viewer.active > .vtabs:not(#_) { display: none !important; }
+  .layer#viewer.active.show-view > .vtools:not(#_), .layer#viewer.active.show-more > .vtabs:not(#_) {
+    display: grid !important; grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px;
+    position: absolute !important; top: auto !important; left: 10px !important; right: 10px !important;
+    bottom: calc(160px + env(safe-area-inset-bottom, 0px)) !important; height: auto !important; min-height: 0 !important; max-height: none !important;
+    padding: 8px !important; z-index: 12 !important; overflow: visible !important; background: #0b161c !important;
+    border: 1px solid rgba(148, 180, 193, .25) !important; border-radius: 16px; -webkit-mask-image: none !important; mask-image: none !important; }
+  .layer#viewer.active.show-more > .vtabs .chip:not(#_) { width: 100%; height: 44px !important; max-height: 44px !important; justify-content: center; }
+  .layer#viewer.active.show-more > .vtabs [data-tab], .layer#viewer.active.show-more > .vtabs #vmore-toggle { display: none !important; }
+  html body #sheet-toggle { display: none !important; }
+  html body #viewer.active .vpanel:not(.collapsed) ~ #sheet-toggle { display: flex !important; }
+}
+@media (max-width: 899px) and (max-height: 600px) { .layer#viewer.active > #viewer-host { bottom: 0 !important; } }
+@media (max-width: 899px) { html body #viewer.active.show-more > .vtabs #v-dicom-dock#v-dicom-dock { display: flex !important; visibility: visible !important; } }
+/* v193: the floating command button moves into More on phones and tablets */
+#bar-all { display: none !important; }
+@media (max-width: 899px) {
+  html body #viewer #cc-open { display: none !important; }
+  html body #viewer.active.show-more > .vtabs #bar-all#bar-all { display: flex !important; }
+}
+/* v194: organ card */
+#o-close { position: absolute; top: 8px; inset-inline-end: 10px; z-index: 5; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: var(--bg2); color: var(--txt); font-size: 16px; cursor: pointer; }
+#o-steps { display: flex; gap: 6px; list-style: none; margin: 4px 0 8px; padding: 0 16px; padding-inline-end: 62px; flex: 0 0 auto; }
+#o-steps li { flex: 1; text-align: center; font-size: 12px; color: var(--mut); padding: 6px 0 4px; border-bottom: 3px solid var(--line); }
+#o-steps li.done { color: var(--acc2); border-bottom-color: var(--acc2); }
+#o-tabs button { min-height: 44px; }
+#o-tabs button[aria-selected="true"], #o-tabs button[aria-pressed="true"] { background: var(--bg2); color: var(--acc2); border: 2px solid var(--acc2); font-weight: 700; }
+/* v195: turquoise is kept for the selection and the main action */
+#organ #o-sys, #organ #o-media .eyebrow, #organ #o-lesson > summary { color: var(--mut); }
+#organ #o-check { background: var(--acc); color: var(--bg); border-color: var(--acc); width: 100%; min-height: 48px; font-weight: 700; }
+#o-more { margin-top: 8px; }
+#o-more > summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--line); border-radius: 12px; }
+#o-more[open] > summary { margin-bottom: 8px; }
+@media (min-width: 600px) and (max-width: 1199px) { #organ .sheet .scroll { zoom: 1.15; } }
+/* values such as "< 0.25" keep their own direction inside the Arabic card */
+#o-opts button, #o-quiz2 button { unicode-bidi: plaintext; }
+#organ #o-lesson > summary { color: var(--txt) !important; }

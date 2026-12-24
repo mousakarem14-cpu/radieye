@@ -1,3 +1,21 @@
+## v202 - 2026-12-24
+- **Find the organ.** A chip at the corner of the body map opens a short tap exercise: the panel names an organ, the reader taps it on a plain outline of the body, and the answer is marked in green. Eight organs a round, no organ asked twice, the ones missed in an earlier round come up first, and the score is kept for the round. Misses are stored in `radieye_find_missed`. Escape or Close ends it and returns focus to the chip. The map behind it is untouched: the panel draws its own copy of the outline, so the reader's colouring, layer and selection stay as they were.
+- **Clean-up.** `css/10-obsidian.css` was linked by nothing and is gone, with the comment in `css/00-tokens.css` that pointed at it. The repeated "Not for diagnosis" line in `README.md` is stated once. The page title, `APP_VERSION`, the service worker cache (`radieye-v202`), the manifest and the README all report v202; the v201 single file that circulated reported v201 in the title while the code still said v199.
+- **Carried from v199 and unchanged:** the two held documents stay out of the tree and the review queue lives outside it, the 51 channel-content licence rows read "Zahraa Jamal's own channel content", the Arabic layer, the spine, the ladders, the three 3D performance fixes, the map tap rule and the single-file variant.
+- **Not changed:** design, layout, colours, Arabic typography, the 3D model and the wording of the content.
+
+## v190 - 2026-12-23
+- **3D screen controls.** The view toolbar is grouped (view and motion, poses, tools) with dividers; every control is 40px or taller and no label is clipped. Positions and Injury sit on the same row; EN + AR is shown inline.
+- **Phone layout.** The tool row floats above the viewer's tab strip, away from the title bar. Zoom, Front, Side, Back and Reset view are available on the phone too; poses stay in the Positions sheet.
+- **Welcome card.** On a desktop it sits to the right so it does not cover the body. The four steps match the features in the app (one organ question per organ).
+- **Gate.** Arabic bullets when the Arabic interface is on.
+- **Returning readers** are recognised by their own key (radieye_entered). Before, the key was shared with the organ-history list, so a returning reader could see the gate again after opening an organ.
+- The map heading reads "Body map" instead of the instruction "Tap a glowing point"; the hint line still gives the instruction.
+
+## v189 - 2026-12-23
+- **First visit.** The gate opens in English by default and offers "Start with the heart". Language follows the stored choice; switching language reloads the app.
+- **Welcome card**, shown once after the gate. Skip, Escape or the heart button stores the choice.
+
 ## v184 - 2026-12-23
 - **Structure only, no behaviour change.** CSS moves out of index.html into css/ as ten files (00-tokens, 01-base through 09-late), the Arabic dictionaries move to js/ar-dicts.js, the static lookup tables to js/tables.js, and a store foundation lands in js/store.js. Every new file is precached in sw.js under radieye-v184.
 - The split was done against the v183 tree, so the Arabic interface completion, the articles fix, the DICOM header fix, the Appearance selected-state fix and the licence lead-in are all carried.
@@ -152,13 +170,6 @@
 - Arabic menu label for the new entry, for the Arabic layer that follows.
 
 ## v176 - 2026-12-23
-
-- Held out of the public build: tg-doc-1078 (Practical Anatomy, 11 lectures) and tg-doc-1379 (CT stroke case file).
-  Both carry licence "author permission (no written record on file)" in permissions.json and both were flagged there as
-  permission unverified. The stroke file is also a clinical case that needs patient-data review before publication.
-  The v175 change that set all 55 channel items to "owner's own work" swept these two in with the rest; they are not the
-  same case as a lecture or a lesson. Moved to content/pending.json with a hold reason, and permissions.json marks them
-  withheld. Restore only when the channel owner confirms in writing.
 - Articles: 80 approved, 2 pending. validate-feed.mjs OK.
 - Version bump to v176, service worker cache to radieye-v176.
 

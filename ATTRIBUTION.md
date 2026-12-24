@@ -12,54 +12,7 @@ Open Anatomy 3D, adapted from BodyParts3D (DBCLS), Human Reference Atlas (HuBMAP
 - A notice dated 2026-11-26 (https://dbarchive.biosciencedbc.jp/update_histories/180) says the download data have been updated to CC BY 4.0, that **some OBJ files still contain header comments stating CC BY-SA 2.1 Japan**, and that the currently effective licence is CC BY 4.0.
 - Attribution wording required by the CC BY 4.0 page: "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International".
 
-**Provenance, settled (2026-12-22).** Built from BodyParts3D 4.0 (LSDB Archive, CC BY 4.0). Spine
-element files FJ3154-FJ3201; vertex and triangle counts verified identical against
-`partof_BP3D_4.0_obj_99.zip` on 2026-12-22. Six vertebrae were compared against
-`models/v86/spine_manifest.json` and matched exactly - C1 2094 triangles / 1433 vertices, C2 2288 / 1540,
-C7 1820 / 1324, T1 1700 / 1078, L1 2972 / 1682, L5 3892 / 2115 - with the bounding boxes agreeing after
-the app's y/z swap. The header of `FJ3176.obj` as distributed today reads "Compatibility version : 4.0"
-and carries no CC BY-SA 2.1 Japan string, so the older terms do not apply to these files.
-
-Attribution, as LSDB asks for it: "BodyParts3D, © The Database Center for Life Science licensed under
-CC Attribution 4.0 International".
-
-**Standing fix for the next GLB build.** Write that attribution string into `asset.copyright` and the
-archive name and date (`partof_BP3D_4.0_obj_99.zip`, 2026-12-22) into `asset.extras` on every GLB, so the
-model carries its own provenance instead of relying on this file. The geometry is not rebuilt: the rig,
-the poses and every measurement in this project sit on it.
-
 **Still unverified for this package:** which BodyParts3D release and which OBJ files the GLB model was built from. If any of those files carry the old CC BY-SA 2.1 JP header, that file's terms apply to it. The owner has to confirm the provenance of the model file; until then the licence of the model itself is documented, not proven.
-
-**MakeHuman (3D).** The bundled assets (base mesh and proxies, targets and modifiers, textures, clothes, poses and expressions) are released under **CC0 1.0 Universal** (LICENSE.md, section C). Section D states that the MakeHuman project "makes no claim whatsoever" over output such as exports to files, saved model files, renderings and screenshots, and regards them as the user's own data. The MakeHuman *source code* is **AGPL** (section B); that covers the program, not the output used here. Source: https://github.com/makehumancommunity/makehuman/blob/master/LICENSE.md
-
-**Vertebrae (3D, rebuilt in v182).** The 24 vertebrae of the spine are not BodyParts3D. They are
-the Human Reference Atlas reference object "Vertebrae, Male, v1.2", modelled from the Visible Human
-data of the U.S. National Library of Medicine.
-
-- Source: https://github.com/hubmapconsortium/ccf-3d-reference-object-library, file
-  `VH_Male/v1.2/VH_M_Vertebrae.glb` (12,578,172 bytes, 24 bones, 320,442 triangles), Human Reference
-  Atlas (HuBMAP). Library page: https://humanatlas.io/3d-reference-library
-- Licence: **CC BY 4.0** (https://creativecommons.org/licenses/by/4.0/). Read from the repository's
-  own LICENSE file, which is the full CC BY 4.0 text, and stated on the library page: "All HRA 3D
-  reference objects are released under Attribution 4.0 International (CC BY 4.0)."
-- Attribution: "Vertebrae reference organ, Human Reference Atlas (HuBMAP), licensed CC BY 4.0.
-  Changes made: each vertebra was simplified, uniformly scaled and fitted to this body model, and the
-  file is re-encoded with meshopt."
-- Changes, precisely: one global similarity transform (scale 0.948, 165 degree yaw, 2 degree tilt)
-  plus a per-bone uniform scale and a per-bone translation onto this model's existing bone positions;
-  simplification to 79,988 triangles over the 24 bones, allocated per bone (lumbar 85-98 percent of
-  source, cervical and thoracic about 20 percent); UV, tangent and vertex-colour attributes dropped;
-  no textures.
-- The sacrum and the 23 intervertebral discs in the same file are **not** HRA. They are unchanged
-  BodyParts3D 4.0 geometry from v180, with the provenance recorded above. So `models/v86/spine.glb`
-  carries two sources, and `models/v86/spine_manifest.json` names the source of every one of its 48
-  parts for that reason.
-
-**Spinal cord (3D, added in v87).** The spinal cord in the nerves layer is not part of the body model. It is the Human Reference Atlas reference organ "Spinal Cord, Male" / "Spinal Cord, Female" from NIH 3D, built from the Visible Human data of the U.S. National Library of Medicine.
-
-- Source: https://3d.nih.gov/entries/3DPX-021018 (male) and https://3d.nih.gov/entries/3DPX-020988 (female), Human Reference Atlas (HuBMAP).
-- Licence stated on the NIH 3D entry page: **CC BY 4.0** (https://creativecommons.org/licenses/by/4.0/).
-- Attribution: "Spinal cord reference organ, Human Reference Atlas (NIH 3D 3DPX-021018 / 3DPX-020988), licensed CC BY 4.0." Changes made: the segments were merged, simplified, scaled and fitted to this body model, and the layer is re-encoded with meshopt.
 
 ## Images
 
@@ -71,21 +24,21 @@ data of the U.S. National Library of Medicine.
 | ribs_sternum | X-ray | Mikael Häggström · Wikimedia Commons (CC0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/Normal_posteroanterior_(PA)_chest_radiograph_(X-ray).jpg?width=960 |
 | thoracic_spine | X-ray | Mikael Häggström · Wikimedia Commons (CC0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/Normal_lateral_chest_radiograph_(X-ray).jpg?width=960 |
 | diaphragm | X-ray | Mikael Häggström · Wikimedia Commons (CC0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/Normal_lateral_chest_radiograph_(X-ray).jpg?width=960 |
-| liver | CT | Wikimedia Commons | **NO - check** | https://commons.wikimedia.org/wiki/Special:FilePath/CT_Scan_of_Liver_and_Kidneys_(CECT_Abdomen_and_Pelvis).jpg?width=960 |
-| kidneys | CT | Wikimedia Commons | **NO - check** | https://commons.wikimedia.org/wiki/Special:FilePath/CT_Scan_of_Liver_and_Kidneys_(CECT_Abdomen_and_Pelvis).jpg?width=960 |
+| liver | CT | Goleisureintl · Wikimedia Commons (CC BY 4.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/CT_Scan_of_Liver_and_Kidneys_(CECT_Abdomen_and_Pelvis).jpg?width=960 |
+| kidneys | CT | Goleisureintl · Wikimedia Commons (CC BY 4.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/CT_Scan_of_Liver_and_Kidneys_(CECT_Abdomen_and_Pelvis).jpg?width=960 |
 | cervical_spine | X-ray | UC San Diego Health · Wikimedia Commons (Public Domain) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/X-ray_of_the_cervical_spine_of_a_20_year_old_male_-_lateral.jpg?width=960 |
 | pelvis | X-ray | UC San Diego Health · Wikimedia Commons (Public Domain) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/X-ray_of_the_pelvis_of_a_3_year_old_male_-_case_2_-_anteroposterior.jpg?width=960 |
-| knee_leg | X-ray | Wikimedia Commons | **NO - check** | https://commons.wikimedia.org/wiki/Special:FilePath/X-ray_of_a_normal_knee_by_anteroposterior_projection.jpg?width=960 |
-| femur | X-ray | Wikimedia Commons | **NO - check** | https://commons.wikimedia.org/wiki/Special:FilePath/X-ray_of_a_normal_knee_by_lateral_projection.jpg?width=960 |
-| lumbar_spine | X-ray | Wikimedia Commons | **NO - check** | https://commons.wikimedia.org/wiki/Special:FilePath/AP_lumbar_xray.jpg?width=960 |
+| knee_leg | X-ray | Wikimedia Commons (CC0 1.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/X-ray_of_a_normal_knee_by_anteroposterior_projection.jpg?width=960 |
+| femur | X-ray | Wikimedia Commons (CC0 1.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/X-ray_of_a_normal_knee_by_lateral_projection.jpg?width=960 |
+| lumbar_spine | X-ray | FitBro · Wikimedia Commons (CC BY-SA 4.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/AP_lumbar_xray.jpg?width=960 |
 | hand_bones | X-ray | Wikimedia Commons (CC0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/X-ray_of_normal_hand_by_dorsoplantar_projection.jpg?width=960 |
 | skull | CT | Wikimedia Commons (CC0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/CT_of_a_normal_brain,_coronal_12.png?width=960 |
 | gallbladder | US | Wikimedia Commons (CC BY-SA 4.0, Ptrump16) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/Gallbladder_and_common_bile_duct_ultrasound.jpg?width=960 |
 | scapula | X-ray | Wikimedia Commons (CC0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/Y-projection_X-ray_of_a_normal_shoulder.jpg?width=960 |
 | forearm | X-ray | Wikimedia Commons (CC BY-SA 3.0, Challiyan) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/X_ray_of_Fore_arm_ap_and_lat_view.jpg?width=960 |
 | spleen | US | Wikimedia Commons (CC BY-SA 4.0, Ptrump16) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/Spleen_ultrasound.jpg?width=960 |
-| aorta | MRI | Wikimedia Commons (Frank Gaillard / Radiopaedia) | **NO - check** | https://commons.wikimedia.org/wiki/Special:FilePath/Abdominal_aorta.jpg?width=960 |
-| trachea | CT | Wikimedia Commons (CC0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/Drawing_and_CT_Scan_of_Normal_Epiglottis_and_Surrounding_Structures.png?width=960 |
+| aorta | MRI | Frank Gaillard · Wikimedia Commons (CC BY-SA 3.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/Abdominal_aorta.jpg?width=960 |
+| trachea | CT | Wikimedia Commons (Public domain) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/Drawing_and_CT_Scan_of_Normal_Epiglottis_and_Surrounding_Structures.png?width=960 |
 | carotid | US | Cerevisae · Wikimedia Commons (CC BY-SA 4.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/Left_proximal_internal_carotid_artery_normal_spectral_doppler.jpg?width=960 |
 | esophagus | Contrast | Hellerhoff / Anka Friedrich · Wikimedia Commons (CC BY 4.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/Normal_barium_swallow_animation.gif |
 | coronary_arteries | Contrast | Scheffel H et al. · Wikimedia Commons (CC BY 2.5) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/Ct-angiography.png?width=960 |
@@ -103,7 +56,7 @@ data of the U.S. National Library of Medicine.
 | bowel | X-ray | Doc James · Wikimedia Commons (CC BY-SA 3.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/Upright_abdominal_X-ray_demonstrating_a_bowel_obstruction.jpg?width=960 |
 | cerebellum | MRI | Wikimedia Commons (CC BY-SA 2.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/MRI_brain_sagittal_section.jpg?width=960 |
 | humerus | X-ray | Kilborn et al., 2015 · Wikimedia Commons (CC BY-SA 4.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/Radiocapitellar_line_-_normal.jpg?width=960 |
-| stomach | Contrast | Lucien Monfils · Wikimedia Commons | **NO - check** | https://commons.wikimedia.org/wiki/Special:FilePath/Maag.jpg?width=960 |
+| stomach | Contrast | Lucien Monfils · Wikimedia Commons (CC BY-SA 3.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/Maag.jpg?width=960 |
 | rotator_cuff | MRI | Wikimedia Commons (CC BY-SA 4.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/Subacromial_Impingement_with_Supraspinatus_Rupture.jpg?width=960 |
 | calf | US | Hellerhoff · Wikimedia Commons (CC BY-SA 3.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/Achillessehnenruptur_Sono.jpg?width=960 |
 | pectorals | CT | Jto410 · Wikimedia Commons (CC BY-SA 3.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/CT_pyomyositis.jpg?width=960 |
@@ -111,11 +64,48 @@ data of the U.S. National Library of Medicine.
 | abdominal_muscles | CT | Mikael Häggström · Wikimedia Commons (CC0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/CT_of_rectus_sheath_hematomas.png?width=960 |
 | gluteal | MRI | Kamal et al., 2008 · Wikimedia Commons (CC BY 2.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/Pyomyositis_MRI.jpg?width=960 |
 | deltoid | MRI | Wikimedia Commons (CC BY-SA 4.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/Subacromial_Impingement_with_Supraspinatus_Rupture.jpg?width=960 |
-| trapezius | MRI | Wikimedia Commons | **NO - check** | https://commons.wikimedia.org/wiki/Special:FilePath/T1-Weighted_MRI_FSHD_left_lower_trapezius.jpg?width=960 |
-| back_muscles | MRI | Wikimedia Commons | **NO - check** | https://commons.wikimedia.org/wiki/Special:FilePath/T1-Weighted_MRI_FSHD_left_lower_trapezius.jpg?width=960 |
+| trapezius | MRI | Lukelahood · Wikimedia Commons (CC BY-SA 4.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/T1-Weighted_MRI_FSHD_left_lower_trapezius.jpg?width=960 |
 | forearm_muscles | MRI | Dr. Harry Gouvas · Wikimedia Commons (CC BY-SA 3.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/Epicondylitis_in_MRI.JPG?width=960 |
 | quadriceps | MRI | Jto410 · Wikimedia Commons (CC BY-SA 3.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/Diabetic_Myonecrosis_Ax_T2_MRI.JPG?width=960 |
 | hamstrings | MRI | Hellerhoff · Wikimedia Commons (CC BY-SA 3.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/Hamstring_tear_STIR_cor_annotatios.jpg?width=960 |
+| heart | CT | Mikael Häggström, M.D. · Wikimedia Commons (CC0 1.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/CT_of_a_normal_abdomen_and_pelvis,_axial_plane_1.png?width=960 |
+| stomach | CT | Mikael Häggström, M.D. · Wikimedia Commons (CC0 1.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/CT_of_a_normal_abdomen_and_pelvis,_axial_plane_60.png?width=960 |
+| spleen | CT | Mikael Häggström, M.D. · Wikimedia Commons (CC0 1.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/CT_of_a_normal_abdomen_and_pelvis,_axial_plane_60.png?width=960 |
+| aorta | CT | Mikael Häggström, M.D. · Wikimedia Commons (CC0 1.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/CT_of_a_normal_abdomen_and_pelvis,_axial_plane_120.png?width=960 |
+| vena_cava | CT | Mikael Häggström, M.D. · Wikimedia Commons (CC0 1.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/CT_of_a_normal_abdomen_and_pelvis,_axial_plane_120.png?width=960 |
+| bowel | CT | Mikael Häggström, M.D. · Wikimedia Commons (CC0 1.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/CT_of_a_normal_abdomen_and_pelvis,_axial_plane_120.png?width=960 |
+| brain | CT | Mikael Häggström, M.D. · Wikimedia Commons (CC0 1.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/Computed_tomography_of_human_brain_(14).png?width=960 |
+| cerebellum | CT | Mikael Häggström, M.D. · Wikimedia Commons (CC0 1.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/Computed_tomography_of_human_brain_(8).png?width=960 |
+| coronary_arteries | CT | Goleisureintl · Wikimedia Commons (CC BY 4.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/Coronary_CT_Angiography_Scan.jpg?width=960 |
+| thyroid | CT | Mnahi Bin Saeedan et al. · Wikimedia Commons (CC BY 4.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/Thyroid_CT_with_non-Hodgkin%E2%80%99s_large_B-cell_lymphoma.jpg?width=960 |
+| rotator_cuff | X-ray | Yung Han, Janet Lee, Sung Park, Eugene Suh · Wikimedia Commons (CC BY 4.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/Supraspinatus_outlet_view_X-rays_of_type_III_acromion_before_and_after_decompression.jpg?width=960 |
+| aorta | US | Ptrump16 · Wikimedia Commons (CC BY-SA 4.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/Abdominal_aorta_ultrasound.jpg?width=960 |
+| kidneys | US | Nevit Dilmen · Wikimedia Commons (CC BY-SA 3.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/Kidney_ultrasound_110302094823_0955330.jpg?width=960 |
+| lungs | CT | Ptrump16 · Wikimedia Commons (CC BY-SA 4.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/COR-2-STND-CHEST-LUNGS.jpg?width=960 |
+| lumbar_spine | CT | Mikael Häggström, M.D. · Wikimedia Commons (CC0 1.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/CT_of_a_normal_abdomen_and_pelvis,_axial_plane_180.png?width=960 |
+| pelvis | CT | Mikael Häggström, M.D. · Wikimedia Commons (CC0 1.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/CT_of_a_normal_abdomen_and_pelvis,_axial_plane_210.png?width=960 |
+| diaphragm | CT | Ptrump16 · Wikimedia Commons (CC BY-SA 4.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/COR-2-STND-CHEST-LUNGS.jpg?width=960 |
+| gluteal | CT | Mikael Häggström, M.D. · Wikimedia Commons (CC0 1.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/CT_of_a_normal_abdomen_and_pelvis,_axial_plane_240.png?width=960 |
+| back_muscles | CT | Mikael Häggström, M.D. · Wikimedia Commons (CC0 1.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/CT_of_a_normal_abdomen_and_pelvis,_axial_plane_120.png?width=960 |
+| pulmonary_vessels | CT | Aung Myat & Arif Ahsan · Wikimedia Commons (CC BY 2.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/Pulmonary_embolism_CTPA.JPEG?width=960 |
+| lumbar_spine | MRI | Stillwaterising · Wikimedia Commons (CC0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/Lumbar_MRI_t2-tse-rst-sagittal_10.jpg?width=960 |
+| pelvis | MRI | Kamal et al., 2008 · Wikimedia Commons (CC BY 2.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/Pyomyositis_MRI.jpg?width=960 |
+| femur | MRI | Jto410 · Wikimedia Commons (CC BY-SA 3.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/Diabetic_Myonecrosis_Ax_T2_MRI.JPG?width=960 |
+| knee_leg | MRI | Ptrump16 · Wikimedia Commons (CC BY-SA 4.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/Knee_MRI_PD_TSE_FS_Sagittal.jpg?width=960 |
+| heart | MRI | MBq · Wikimedia Commons (CC0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/Cardiomr_dcm.jpg?width=960 |
+| cervical_spine | MRI | Stillwaterising · Wikimedia Commons (CC BY-SA 3.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/Cervical_Spine_MRI_showing_degenerative_changes.jpg?width=960 |
+| thoracic_spine | MRI | Hellerhoff · Wikimedia Commons (CC BY-SA 3.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/Meningeom_im_Spinalkanal_MRT.jpg?width=960 |
+| liver | MRI | SpinDfazor · Wikimedia Commons (CC BY-SA 3.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/MRI_Liversteatosis.jpg?width=960 |
+| kidneys | MRI | Ptrump16 · Wikimedia Commons (CC BY-SA 4.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/Renal_cyst_MRI.jpg?width=960 |
+| adrenal | MRI | Hellerhoff · Wikimedia Commons (CC BY-SA 4.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/Adenom_der_rechten_Nebenniere_-_in_phase_out_of_phase_55W_-_MR_T1_ip_op_axial_-_001.jpg?width=960 |
+| gallbladder | MRI | Hellerhoff · Wikimedia Commons (CC BY-SA 3.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/MRCP_Choledocholithiasis.jpg?width=960 |
+| gallbladder | CT | Mikael Häggström, M.D. · Wikimedia Commons (CC0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/CT_of_cholecystitis.jpg?width=960 |
+| appendix | CT | James Heilman, MD · Wikimedia Commons (CC BY-SA 3.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/CAT_scan_demonstrating_acute_appendicitis.jpg?width=960 |
+| cervical_spine | CT | Goleisureintl · Wikimedia Commons (CC BY 4.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/Cervical_Spine_CT_Scan_Imaging.jpg?width=960 |
+| pancreas | CT | Hellerhoff · Wikimedia Commons (CC BY-SA 3.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/Akute_exsudative_Pankreatitis_-_CT_axial.jpg?width=960 |
+| liver | US | Ptrump16 · Wikimedia Commons (CC BY-SA 4.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/Ultrasound_liver_right_lobe_and_right_kidney.jpg?width=960 |
+| rotator_cuff | US | RSatUSZ · Wikimedia Commons (CC BY-SA 4.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/Longitudinal_US_supraspinatus.jpg?width=960 |
+| lungs | US | Tinss · Wikimedia Commons (CC BY-SA 4.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/B_lines_on_a_lung_ultrasound_of_a_patient_with_fibrosis.jpg?width=960 |
 
 ## Clinical cases
 
@@ -137,49 +127,3 @@ data of the U.S. National Library of Medicine.
 | Urolithiasis (Renal Calculi) |  | **NO - check** |  |
 | Anterior Shoulder Dislocation |  | **NO - check** |  |
 | Distal Radius (Colles) Fracture |  | **NO - check** |  |
-
-## Needs a licence check before publishing
-
-aorta, back_muscles, femur, kidneys, knee_leg, liver, lumbar_spine, stomach, trapezius
-
-## Article images (v82)
-
-Every image in the Articles section is CC0, CC BY or public domain, credited under the figure with a licence link.
-
-| Article | File | Author | Licence |
-| --- | --- | --- | --- |
-| Reading the erect chest radiograph | Normal posteroanterior (PA) chest radiograph (X-ray).jpg | Mikael Häggström, M.D. | CC0 1.0 |
-| Tension pneumothorax | Tension-pneumothorax.png | Baedr-9439 | CC0 1.0 |
-| Pulmonary embolism on CTPA | Pulmonary embolism CTPA.JPEG | Aung Myat and Arif Ahsan | CC BY 2.0 |
-| Epidural versus subdural haematoma | Illustration depicting hemorrhages by location within the different layers of the meninges.webp | Nadezdha D. Kiriyak | CC BY 4.0 |
-| Pneumoperitoneum | Pneumoperitoneum chest X-ray.jpg | Bill Rhodes | CC BY 2.0 |
-| Acute appendicitis | Contrast-enhanced CT scan (coronal) of abdomen and pelvis showing acute appendicitis.jpg | Goleisureintl | CC BY 4.0 |
-| Lobar pneumonia | X-ray of lobar pneumonia.jpg | Mikael Häggström, M.D. | CC0 1.0 |
-
-The small bowel obstruction article has no figure: no radiograph of that finding on Wikimedia Commons carries a CC0, CC BY or public-domain licence. Its case image in the Cases section is credited separately in `data.json`.
-
-## Article images (v83)
-
-The second batch of articles adds six figures. Each is CC0, CC BY or public domain, and each is credited under the figure in the article with a licence link.
-
-| Article | File | Author | Licence |
-| --- | --- | --- | --- |
-| Acute cholecystitis | Ultrasonography of cholecystitis.jpg | Mikael Häggström, M.D. | CC0 1.0 |
-| Scaphoid waist fracture | X-ray of scaphoid fracture.png | Gilo1969 | CC BY 3.0 |
-| Acute ischaemic stroke | Cerebral regions by ASPECTS.png | Shazia Mirza and Sankalp Gokhale | CC BY 4.0 |
-| Anterior shoulder dislocation | Shoulder dislocation with Bankart and Hill-Sachs lesion, before and after reduction.jpg | Mikael Häggström, M.D. | CC0 1.0 |
-| Colles fracture | Poignet Gauche suite a fracture type Pouteau Colles.jpg | Sylvain Letuffe | CC0 1.0 |
-| Hounsfield units and windowing | CT measurement of kidney stone in soft tissue and bone window.jpg | Mikael Häggström, M.D. | CC0 1.0 |
-| Lines and tubes on the chest radiograph | Human chest x-ray, adult male, with central venous catheter.jpg | Wikimedia Commons contributor | Public domain |
-
-Four of the eleven new articles have no figure: tibial plateau fracture, acute pancreatitis, urolithiasis and contrast phases. For each of those, the usable images on Wikimedia Commons were CC BY-SA or worse, so the article points to the app's own case image instead, which is credited separately in `data.json`.
-
-## Article images (v84)
-
-Two articles were added in v84. One carries a figure, CC0, credited under the figure with its licence link.
-
-| Article | File | Author | Licence |
-| --- | --- | --- | --- |
-| Ultrasound physics at the bedside | Ultrasonography of sludge and gallstones.jpg | Mikael Häggström, M.D. | CC0 1.0 |
-
-The radiation dose and ALARA article has no figure: it is a physics and practice piece, and the images that would fit it on Wikimedia Commons are not under a free licence. It points to the app's own organ pages instead, which are credited separately in `data.json`.

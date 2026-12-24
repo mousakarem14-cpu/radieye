@@ -1,0 +1,59 @@
+/* v190: 3D screen control panel. One chip size, groups with dividers, labels never clipped,
+   secondary tools behind "More", and a row that scrolls on a phone instead of covering the model. */
+#viewer .vtools, #viewer .vtabs { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; overflow: visible; margin-top: 8px; }
+#viewer .vtools .chip, #viewer .vtabs .chip, #viewer .vmore .chip, #viewer .vmore-toggle {
+  min-height: 40px !important; height: auto !important; padding: 8px 14px !important;
+  border-radius: 999px !important; font-size: 13px !important; line-height: 1.2 !important;
+  white-space: nowrap; min-width: 0; width: auto; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  background: var(--bg2); color: var(--txt); border: 1px solid var(--line); box-shadow: none;
+}
+#viewer .chip[aria-pressed="true"], #viewer .chip.on, #viewer .vmore-toggle[aria-expanded="true"] {
+  background: var(--acc); color: #041016; border-color: transparent;
+}
+#viewer .chip svg, #viewer .chip img { width: 16px; height: 16px; flex: 0 0 16px; }
+#viewer [hidden] { display: none !important; }
+#viewer .vsep { width: 1px; align-self: stretch; min-height: 28px; background: var(--line); margin: 0 4px; flex: 0 0 1px; }
+#viewer .vmore { display: none; flex-wrap: wrap; gap: 6px; }
+#viewer .vmore.open { display: flex; flex: 0 0 100%; }
+#viewer .vtabs:has(.vmore.open) { flex-wrap: wrap; }
+@media (max-width: 760px) {
+  #viewer .vtools, #viewer .vtabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; padding-bottom: 2px; }
+  #viewer .vtools::-webkit-scrollbar, #viewer .vtabs::-webkit-scrollbar { display: none; }
+  #viewer .vtools > *, #viewer .vtabs > * { flex: 0 0 auto; scroll-snap-align: start; }
+  #viewer .vtabs:has(.vmore.open) { flex-wrap: wrap; overflow-x: visible; }
+}
+
+/* v190: on a phone the tool row sits under the stage, not over its top edge */
+@media (max-width: 760px) {
+  #viewer > .vtabs { position: relative !important; top: auto !important; left: auto !important; right: auto !important; bottom: auto !important; grid-row: 4 !important; margin: 6px 12px 4px !important; }
+}
+
+/* v190: on a phone the tool row floats just above the viewer's own tab strip, away from the title bar */
+@media (max-width: 760px) {
+  .layer#viewer > .vtabs {
+    position: absolute !important; top: auto !important; bottom: calc(150px + env(safe-area-inset-bottom, 0px)) !important;
+    left: 12px !important; right: 12px !important; grid-row: auto !important; margin: 0 !important; padding: 0 0 2px !important;
+    z-index: 4; background: transparent;
+  }
+}
+
+/* v190: final control layout */
+#viewer #vmore-toggle { display: none !important; }
+#viewer #vmore { display: contents !important; }
+@media (max-width: 760px) {
+  .layer#viewer > .vtools {
+    display: flex !important; flex-wrap: nowrap !important; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity;
+    position: absolute !important; top: auto !important; bottom: calc(198px + env(safe-area-inset-bottom, 0px)) !important;
+    left: 12px !important; right: 60px !important; grid-row: auto !important; margin: 0 !important; padding: 0 0 2px !important; z-index: 4;
+  }
+  .layer#viewer > .vtools::-webkit-scrollbar { display: none; }
+  .layer#viewer > .vtools > * { flex: 0 0 auto; scroll-snap-align: start; }
+  .layer#viewer > .vtools [data-orient], .layer#viewer > .vtools #v-rot, .layer#viewer > .vtools #v-quality, .layer#viewer > .vtools .vsep { display: none !important; }
+}
+#viewer.active #viewer-status { position: absolute !important; top: 84px !important; bottom: auto !important; left: 50% !important; right: auto !important; transform: translateX(-50%); width: max-content !important; max-width: 80% !important; }
+@media (min-width: 900px) {
+  .welcome { left: auto; right: 24px; transform: none; bottom: 96px; width: 380px; }
+}
+
+/* v190: the controls stay above the viewer's overlays, including the model error panel */
+.layer#viewer > .vtools, .layer#viewer > .vtabs { z-index: 20 !important; }

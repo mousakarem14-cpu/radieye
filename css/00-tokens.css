@@ -1,5 +1,5 @@
 /* RadiEye Design Tokens & Layer Order — Clinical Obsidian + Editorial Study (v185).
-   Non-breaking: existing stylesheets remain unlayered while new theme overrides live in css/10-obsidian.css. */
+   Non-breaking: the older stylesheets stay unlayered, and everything new goes into the layers below. */
 @layer tokens, base, theme, fx, modules, overrides;
 
 @layer tokens {

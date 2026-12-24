@@ -32,7 +32,14 @@ const AUTHOR_AR = "التقني زهراء جمال";
 const YT_CHANNEL = "https://youtube.com/@zahraajamal9678";
 const TG_CHANNEL = "https://t.me/anatomybyzhr";
 const LICENCE = "owner's own work";
-const QUEUE = process.env.QUEUE_PATH || "content/pending.json";
+/* v199: the review queue used to default to content/pending.json, inside the deployed tree, so a held
+   item could be served as a public file. The default now sits beside the repo, outside anything GitHub
+   Pages serves; QUEUE_PATH still overrides it, and a path inside the repo is refused below.
+   v199: two Telegram documents were held out of the public build. Their post ids are permanent, so they
+   are denied here and can never be imported again, whatever the channel publishes later. */
+const REPO_ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
+const QUEUE = process.env.QUEUE_PATH || path.join(REPO_ROOT, "..", "radieye-review-queue.json");
+const HOLD_IDS = new Set(["1078", "1379"]);
 const UA = "RadiEye-channel-sync/1.0 (+https://github.com/mousakarem14-cpu/radieye)";
 
 function die(msg) {
@@ -234,6 +241,7 @@ async function main() {
   const fresh = [], queued = [];
   for (const p of tg) {
     const url = TG_CHANNEL + "/" + p.id;
+    if (HOLD_IDS.has(String(p.id))) { console.log("sync-channels: post " + p.id + " is on the hold list; skipped."); continue; }
     if (seen.has(url) || seenIds.has("tg-post-" + p.id)) break;
     const verdict = classifyPost(p);
     if (!verdict.publish) { queued.push({ p, reason: verdict.reason }); continue; }
@@ -268,6 +276,10 @@ async function main() {
   });
   queue.updatedAt = new Date().toISOString().slice(0, 10);
   const queueChanged = queue.items.length !== before || !fs.existsSync(QUEUE);
+  /* v199: never write the queue back inside the site. */
+  if (queueChanged && !DRY && path.resolve(QUEUE).startsWith(REPO_ROOT + path.sep)) {
+    die("the review queue would be written inside the published tree (" + QUEUE + "); set QUEUE_PATH to a path outside " + REPO_ROOT);
+  }
 
   if (!added.length) {
     if (queueChanged && !DRY) fs.writeFileSync(QUEUE, JSON.stringify(queue, null, 1) + "\n");

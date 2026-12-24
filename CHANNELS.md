@@ -42,11 +42,11 @@ He does not review each run, and junk does not go up. So the filter is explicit 
 
 The gate also covers the item types added later: a document from the channel goes through the same classifier and waits if its provenance is unclear (one PDF is held for exactly that reason), and an equipment article written for the site is never produced by the sync at all - the script only creates lecture, post and document items, so a scheduled run can never publish site-written content around the review.
 
-The queue is `content/pending.json`. To see it in one screen:
+The queue is `../radieye-review-queue.json`, beside the repo and outside the deployed tree, so a waiting item is never served with the site. To see it in one screen:
 
 ```bash
-node scripts/channels-queue.mjs          # counts by reason, with a few examples
-node scripts/channels-queue.mjs --all    # every waiting item
+QUEUE_PATH=../radieye-review-queue.json node scripts/channels-queue.mjs          # counts by reason, with a few examples
+QUEUE_PATH=../radieye-review-queue.json node scripts/channels-queue.mjs --all    # every waiting item
 ```
 
 Nothing in the queue is on the site. To publish one, move it into `content/feed.json` as an approved item in the same shape as the others; to drop it, delete the entry. The queue is idempotent too: an entry is kept until it publishes, and a post that later publishes is removed from the queue automatically.

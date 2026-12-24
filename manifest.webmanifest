@@ -1,5 +1,5 @@
 {
-  "name": "RadiEye \u2014 Anatomy & Medical Imaging",
+  "name": "RadiEye — Anatomy & Medical Imaging",
   "short_name": "RadiEye",
   "start_url": "./index.html",
   "display": "standalone",
@@ -25,5 +25,6 @@
       "type": "image/png",
       "purpose": "maskable"
     }
-  ]
+  ],
+  "version": "v202"
 }

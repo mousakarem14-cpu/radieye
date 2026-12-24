@@ -796,6 +796,11 @@
     });
   }
   function start() {
+    /* v199: this page forced Arabic. It now follows the language the app stored, so an English session
+       opens an English viewer and an Arabic one opens Arabic. */
+    var wantAr = false;
+    try { wantAr = localStorage.getItem("radieye_lang") === "ar"; } catch (e) {}
+    if (!wantAr) return;
     document.documentElement.dir = "rtl";
     document.documentElement.lang = "ar";
     sweep(document.body);
