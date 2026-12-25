@@ -20,7 +20,7 @@
   document.documentElement.setAttribute("data-theme-choice", stored);
 })();
 </script>
-<title>RadiEye v202 — Anatomy &amp; Medical Imaging</title>
+<title>RadiEye v203 — Anatomy &amp; Medical Imaging</title>
 <meta name="description" content="Interactive anatomy and medical imaging reference: a 3D body, X-ray, CT, MRI and ultrasound views, and patient positioning. For teaching, not for diagnosis.">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
@@ -81,6 +81,2002 @@
 
 <link rel="stylesheet" href="./css/07-v155.css" id="radieye-v155">
 <link rel="stylesheet" href="./css/08-v156.css" id="radieye-v156">
+<style id="sh-css">
+/* ============================================================================
+   RadiEye v203 — application shell
+   The new frame around every existing screen: a top bar, an icon rail, a context
+   column on the left, the working surface in the middle and a panel stack on the
+   right. Nothing here changes content, data, licences or the 3D model; it is the
+   frame and the visual system only.
+
+   Breakpoints
+     >= 1200  four columns: rail + context + working surface + panels
+     900-1199 rail + working surface; the two columns are drawers
+     < 900    the rail becomes a bottom strip; both columns are sheets
+   ========================================================================= */
+
+html.sh, body.sh {
+  --sh-bar: 54px;
+  --sh-sub: 46px;
+  --sh-rail: 58px;
+  --sh-left: 288px;
+  --sh-right: 344px;
+  --sh-bottom: 0px;
+
+  --sh-bg: #07111c;
+  --sh-bg-2: #0a1624;
+  --sh-panel: #0c1a29;
+  --sh-panel-2: #10202f;
+  --sh-line: rgba(148, 163, 184, 0.13);
+  --sh-line-soft: rgba(148, 163, 184, 0.08);
+  --sh-line-teal: rgba(45, 212, 191, 0.28);
+  --sh-txt: #e7eef7;
+  --sh-mut: #90a3ba;
+  --sh-dim: #6f8199;
+  --sh-teal: #2dd4bf;
+  --sh-teal-2: #22d3ee;
+  --sh-teal-soft: rgba(45, 212, 191, 0.12);
+  --sh-amber: #f2b544;
+  --sh-amber-soft: rgba(242, 181, 68, 0.12);
+  --sh-r: 14px;
+  --sh-r-sm: 10px;
+  --sh-shadow: 0 12px 30px rgba(2, 6, 14, 0.45);
+}
+
+html.sh { height: 100%; }
+body.sh {
+  display: grid;
+  grid-template-columns: var(--sh-rail) var(--sh-left) minmax(0, 1fr) var(--sh-right);
+  grid-template-rows: var(--sh-bar) var(--sh-sub) minmax(0, 1fr);
+  height: 100dvh;
+  padding: 0 !important;
+  grid-auto-rows: 0;
+  min-height: 0;
+  margin: 0;
+  overflow: hidden;
+  background: var(--sh-bg);
+  color: var(--sh-txt);
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+html[dir="rtl"] body.sh { direction: rtl; }
+
+/* the app's own screens now live in the middle cell */
+body.sh #stage {
+  position: relative;
+  inset: auto;
+  grid-column: 3;
+  grid-row: 3;
+  min-width: 0;
+  min-height: 0;
+  border-radius: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(120% 90% at 50% 0%, rgba(45, 212, 191, 0.07) 0%, rgba(7, 17, 28, 0) 60%),
+    var(--sh-bg);
+}
+body.sh #stage::before { opacity: 0.5; }
+
+/* ---- top bar ------------------------------------------------------------ */
+#sh-bar {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 12px 0 10px;
+  background: linear-gradient(180deg, #0b1a2a, #091522);
+  border-bottom: 1px solid var(--sh-line);
+  position: relative;
+  z-index: 30;
+  min-width: 0;
+}
+.sh-brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  background: none;
+  border: 0;
+  color: var(--sh-txt);
+  padding: 4px 6px 4px 2px;
+  border-radius: 10px;
+  cursor: pointer;
+  flex: 0 0 auto;
+}
+.sh-brand:hover { background: rgba(255, 255, 255, 0.04); }
+.sh-brand .sh-mark {
+  width: 28px; height: 28px;
+  display: grid; place-items: center;
+  border-radius: 9px;
+  background: radial-gradient(120% 120% at 30% 20%, rgba(45, 212, 191, 0.35), rgba(45, 212, 191, 0.06));
+  border: 1px solid rgba(45, 212, 191, 0.4);
+  color: #7ff0e2;
+}
+.sh-brand .sh-name { font-size: 16px; font-weight: 700; letter-spacing: -0.01em; }
+.sh-brand .sh-ver {
+  font-size: 9.5px; font-weight: 600; letter-spacing: 0.06em;
+  color: var(--sh-teal);
+  background: rgba(45, 212, 191, 0.1);
+  border: 1px solid rgba(45, 212, 191, 0.25);
+  border-radius: 5px;
+  padding: 1px 4px;
+  margin-inline-start: 1px;
+}
+
+.sh-nav { display: flex; align-items: center; gap: 2px; min-width: 0; flex: 1 1 auto; overflow: hidden; }
+.sh-nav-item {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 1px;
+  background: none; border: 0; cursor: pointer;
+  color: #b9c8da;
+  padding: 6px 10px 5px;
+  border-radius: 9px;
+  line-height: 1.1;
+  white-space: nowrap;
+  position: relative;
+}
+.sh-nav-item b { font-size: 12.5px; font-weight: 600; letter-spacing: 0.01em; }
+.sh-nav-item small { font-size: 9.5px; color: var(--sh-dim); font-weight: 500; }
+.sh-nav-item:hover { background: rgba(255, 255, 255, 0.05); color: #fff; }
+.sh-nav-item[aria-current="page"] { background: rgba(45, 212, 191, 0.11); color: #eafffb; }
+.sh-nav-item[aria-current="page"] b { color: #8df3e6; }
+.sh-nav-item[aria-current="page"]::after {
+  content: ""; position: absolute; left: 10px; right: 10px; bottom: -1px; height: 2px;
+  background: linear-gradient(90deg, rgba(45, 212, 191, 0), var(--sh-teal), rgba(45, 212, 191, 0));
+  border-radius: 2px;
+}
+
+.sh-bar-right { display: flex; align-items: center; gap: 8px; flex: 0 0 auto; }
+.sh-user {
+  display: flex; align-items: center; gap: 8px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--sh-line);
+  border-radius: 999px;
+  padding: 3px 10px 3px 4px;
+  color: #dce8f5; cursor: pointer; font-size: 12px;
+}
+.sh-user:hover { border-color: var(--sh-line-teal); }
+.sh-avatar {
+  width: 24px; height: 24px; border-radius: 50%;
+  display: grid; place-items: center;
+  font-size: 9.5px; font-weight: 700; letter-spacing: 0.02em;
+  background: linear-gradient(160deg, #2dd4bf, #1D6FA5);
+  color: #032028;
+}
+.sh-lang { display: flex; border: 1px solid var(--sh-line); border-radius: 8px; overflow: hidden; }
+.sh-lang button {
+  background: none; border: 0; color: var(--sh-mut);
+  font-size: 11px; font-weight: 600; letter-spacing: 0.04em;
+  padding: 5px 8px; cursor: pointer;
+}
+.sh-lang button[aria-pressed="true"] { background: rgba(45, 212, 191, 0.16); color: #9df6ea; }
+
+.sh-status {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 11px; font-weight: 600; letter-spacing: 0.02em;
+  border-radius: 999px; padding: 5px 11px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--sh-line);
+  color: var(--sh-mut);
+  cursor: pointer; white-space: nowrap;
+}
+.sh-status::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: 0.85; }
+.sh-status[data-tone="teal"] { color: #6ef0df; border-color: rgba(45, 212, 191, 0.35); background: rgba(45, 212, 191, 0.09); }
+.sh-status[data-tone="teal"][aria-pressed="true"] { background: rgba(45, 212, 191, 0.2); color: #b9fff5; }
+.sh-status[data-tone="amber"] { color: #f6c76d; border-color: rgba(242, 181, 68, 0.32); background: rgba(242, 181, 68, 0.08); }
+
+.sh-icon-btn {
+  width: 32px; height: 32px;
+  display: grid; place-items: center;
+  border-radius: 9px;
+  border: 1px solid var(--sh-line);
+  background: rgba(255, 255, 255, 0.02);
+  color: #c6d6e8; cursor: pointer;
+}
+.sh-icon-btn:hover { border-color: var(--sh-line-teal); color: #fff; }
+.sh-icon-btn[aria-pressed="true"] { background: var(--sh-teal-soft); border-color: var(--sh-line-teal); color: #9df6ea; }
+
+/* ---- icon rail ---------------------------------------------------------- */
+#sh-rail {
+  grid-column: 1;
+  grid-row: 2 / 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 0;
+  background: #08131f;
+  border-inline-end: 1px solid var(--sh-line);
+  overflow-y: auto;
+  scrollbar-width: none;
+  z-index: 20;
+}
+#sh-rail::-webkit-scrollbar { display: none; }
+.sh-rail-btn {
+  width: 38px; height: 38px;
+  display: grid; place-items: center;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: none;
+  color: #8fa3ba;
+  cursor: pointer;
+  position: relative;
+  flex: 0 0 auto;
+}
+.sh-rail-btn:hover { background: rgba(255, 255, 255, 0.05); color: #eaf4ff; }
+.sh-rail-btn[aria-current="page"] {
+  background: rgba(45, 212, 191, 0.14);
+  border-color: rgba(45, 212, 191, 0.3);
+  color: #8ef6e8;
+}
+.sh-rail-btn[aria-current="page"]::before {
+  content: ""; position: absolute; inset-inline-start: -9px; top: 9px; bottom: 9px;
+  width: 2px; border-radius: 2px; background: var(--sh-teal);
+}
+.sh-rail-sep { width: 22px; height: 1px; background: var(--sh-line); margin: 5px 0; flex: 0 0 auto; }
+
+/* tooltip */
+.sh-rail-btn::after {
+  content: attr(data-tip);
+  position: absolute; inset-inline-start: 46px; top: 50%; transform: translateY(-50%);
+  background: #0e1e2e; color: #dbe8f6; border: 1px solid var(--sh-line);
+  font-size: 11px; padding: 4px 8px; border-radius: 7px; white-space: nowrap;
+  opacity: 0; pointer-events: none; transition: opacity 120ms; z-index: 60;
+  box-shadow: var(--sh-shadow);
+}
+.sh-rail-btn:hover::after, .sh-rail-btn:focus-visible::after { opacity: 1; }
+
+/* ---- workspace header --------------------------------------------------- */
+#sh-sub {
+  grid-column: 2 / -1;
+  grid-row: 2;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 12px;
+  background: #091624;
+  border-bottom: 1px solid var(--sh-line);
+  min-width: 0;
+  z-index: 15;
+}
+.sh-sub-title { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+.sh-sub-title b { font-size: 15px; font-weight: 650; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sh-sub-title span { font-size: 12px; color: var(--sh-dim); white-space: nowrap; }
+.sh-sub-actions { margin-inline-start: auto; display: flex; align-items: center; gap: 6px; }
+.sh-chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 11.5px; font-weight: 550;
+  color: #c3d3e5;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--sh-line);
+  border-radius: 999px;
+  padding: 5px 11px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.sh-chip:hover { border-color: var(--sh-line-teal); color: #fff; }
+.sh-chip svg { opacity: 0.8; }
+
+/* ---- columns ------------------------------------------------------------ */
+#sh-left, #sh-right {
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: #08131f;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.25) transparent;
+  z-index: 18;
+}
+#sh-left { grid-column: 2; grid-row: 3; border-inline-end: 1px solid var(--sh-line); }
+#sh-right { grid-column: 4; grid-row: 3; border-inline-start: 1px solid var(--sh-line); }
+#sh-left::-webkit-scrollbar, #sh-right::-webkit-scrollbar { width: 8px; }
+#sh-left::-webkit-scrollbar-thumb, #sh-right::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.22); border-radius: 8px; }
+
+/* ---- cards -------------------------------------------------------------- */
+.sh-card {
+  background: linear-gradient(180deg, #0d1b2a 0%, #0b1725 100%);
+  border: 1px solid var(--sh-line);
+  border-radius: var(--sh-r);
+  overflow: hidden;
+  flex: 0 0 auto;
+}
+.sh-card > .sh-card-head {
+  display: flex; align-items: center; gap: 8px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--sh-line-soft);
+}
+.sh-card > .sh-card-head h3 {
+  margin: 0; font-size: 10.5px; font-weight: 700;
+  letter-spacing: 0.09em; text-transform: uppercase;
+  color: #cbdcf0;
+}
+.sh-card > .sh-card-head .sh-card-ar {
+  font-size: 10px; color: var(--sh-dim); font-weight: 500; letter-spacing: 0;
+  text-transform: none;
+}
+.sh-card-head .sh-head-btn {
+  margin-inline-start: auto;
+  background: none; border: 0; color: var(--sh-dim);
+  width: 24px; height: 24px; border-radius: 7px; cursor: pointer;
+  display: grid; place-items: center;
+}
+.sh-card-head .sh-head-btn:hover { background: rgba(255, 255, 255, 0.06); color: #fff; }
+.sh-card-body { padding: 8px; display: flex; flex-direction: column; gap: 6px; }
+.sh-card.is-collapsed .sh-card-body { display: none; }
+
+/* a list row inside a card */
+.sh-row {
+  display: flex; align-items: center; gap: 9px;
+  padding: 8px 9px;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.022);
+  border: 1px solid var(--sh-line-soft);
+  color: #d9e5f3;
+  text-align: start;
+  cursor: pointer;
+  width: 100%;
+  font: inherit;
+}
+.sh-row:hover { background: rgba(45, 212, 191, 0.06); border-color: rgba(45, 212, 191, 0.22); }
+.sh-row.is-active { background: rgba(45, 212, 191, 0.1); border-color: rgba(45, 212, 191, 0.3); }
+.sh-row .sh-row-ico {
+  width: 26px; height: 26px; border-radius: 8px;
+  display: grid; place-items: center; flex: 0 0 auto;
+  background: rgba(45, 212, 191, 0.09);
+  border: 1px solid rgba(45, 212, 191, 0.18);
+  color: #7fe9db;
+}
+.sh-row .sh-row-main { flex: 1 1 auto; min-width: 0; }
+.sh-row .sh-row-main b {
+  display: block; font-size: 12.5px; font-weight: 600; line-height: 1.25;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.sh-row .sh-row-main small {
+  display: block; font-size: 10.5px; color: var(--sh-dim); line-height: 1.3;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.sh-row .sh-chev { color: #5d7590; flex: 0 0 auto; }
+.sh-row .sh-thumb {
+  width: 42px; height: 34px; border-radius: 7px; object-fit: cover;
+  background: #050d16; border: 1px solid var(--sh-line); flex: 0 0 auto;
+}
+
+/* progress */
+.sh-track { height: 5px; border-radius: 4px; background: rgba(255, 255, 255, 0.07); overflow: hidden; }
+.sh-track > i { display: block; height: 100%; border-radius: 4px; background: linear-gradient(90deg, #2dd4bf, #22d3ee); }
+.sh-track.is-amber > i { background: linear-gradient(90deg, #f2b544, #f59e0b); }
+.sh-meta { display: flex; justify-content: space-between; gap: 8px; font-size: 10.5px; color: var(--sh-dim); }
+.sh-meta b { color: #b9cbe0; font-weight: 600; }
+
+/* buttons inside cards */
+.sh-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  font-size: 11.5px; font-weight: 600;
+  border-radius: 9px; padding: 7px 12px;
+  border: 1px solid rgba(45, 212, 191, 0.35);
+  background: rgba(45, 212, 191, 0.12);
+  color: #a9f7ec; cursor: pointer;
+  white-space: nowrap;
+}
+.sh-btn:hover { background: rgba(45, 212, 191, 0.2); }
+.sh-btn.ghost { border-color: var(--sh-line); background: rgba(255, 255, 255, 0.03); color: #c9d8e8; }
+.sh-btn.ghost:hover { border-color: var(--sh-line-teal); color: #fff; }
+.sh-btn.small { padding: 5px 9px; font-size: 11px; }
+
+/* modality / option chips */
+.sh-mods { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+.sh-mods button {
+  font-size: 10.5px; font-weight: 600; letter-spacing: 0.02em;
+  padding: 7px 4px; border-radius: 8px; cursor: pointer;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--sh-line);
+  color: #c2d3e6;
+}
+.sh-mods button:hover { border-color: var(--sh-line-teal); color: #fff; background: rgba(45, 212, 191, 0.08); }
+.sh-mods button[disabled] { opacity: 0.35; cursor: not-allowed; }
+
+.sh-kv { display: flex; justify-content: space-between; gap: 10px; font-size: 11.5px; padding: 3px 2px; }
+.sh-kv span { color: var(--sh-mut); }
+.sh-kv b { color: #e2ecf8; font-weight: 600; }
+
+.sh-note { font-size: 10.5px; color: var(--sh-dim); line-height: 1.45; margin: 2px 2px 0; }
+
+.sh-empty { font-size: 11.5px; color: var(--sh-mut); line-height: 1.5; padding: 6px 4px 4px; }
+
+/* steps line, e.g. Read → Compare → Answer */
+.sh-steps { display: flex; align-items: center; gap: 6px; font-size: 10.5px; color: #9fb4cc; letter-spacing: 0.02em; }
+.sh-steps b { color: #d9e8f7; font-weight: 600; }
+.sh-steps i { color: #4d6379; font-style: normal; }
+
+/* ---- drawers and sheets (narrow widths) --------------------------------- */
+#sh-scrim {
+  position: fixed; inset: 0; z-index: 40;
+  background: rgba(3, 8, 14, 0.6);
+  backdrop-filter: blur(2px);
+  opacity: 0; pointer-events: none; transition: opacity 180ms;
+}
+body.sh-drawer-left #sh-scrim, body.sh-drawer-right #sh-scrim, body.sh-nav-open #sh-scrim { opacity: 1; pointer-events: auto; }
+
+#sh-navsheet {
+  position: fixed; z-index: 45;
+  top: var(--sh-bar); inset-inline-start: 0;
+  width: min(320px, 92vw);
+  max-height: calc(100dvh - var(--sh-bar));
+  overflow: auto;
+  background: #0a1624;
+  border-inline-end: 1px solid var(--sh-line);
+  box-shadow: var(--sh-shadow);
+  padding: 8px;
+  display: none;
+  flex-direction: column;
+  gap: 3px;
+}
+body.sh-nav-open #sh-navsheet { display: flex; }
+#sh-navsheet .sh-nav-item {
+  flex-direction: row; justify-content: space-between; align-items: center;
+  padding: 10px 12px; border-radius: 10px;
+}
+#sh-navsheet .sh-nav-item b { font-size: 13px; }
+#sh-navsheet .sh-nav-item small { font-size: 11px; }
+#sh-navsheet .sh-nav-item[aria-current="page"]::after { display: none; }
+
+/* ---- responsive --------------------------------------------------------- */
+
+/* 1200-1439: slightly tighter columns */
+@media (max-width: 1439px) and (min-width: 1200px) {
+  body.sh { --sh-left: 268px; --sh-right: 322px; }
+}
+
+/* 900-1199: rail + working surface, the two columns slide in */
+@media (max-width: 1199px) {
+  body.sh {
+    grid-template-columns: var(--sh-rail) minmax(0, 1fr);
+  }
+  body.sh #stage { grid-column: 2; }
+  #sh-sub { grid-column: 2; }
+  #sh-left, #sh-right {
+    position: fixed;
+    top: calc(var(--sh-bar) + var(--sh-sub));
+    bottom: 0;
+    width: min(340px, 86vw);
+    z-index: 44;
+    box-shadow: var(--sh-shadow);
+    transition: transform 200ms cubic-bezier(.2, .8, .2, 1);
+  }
+  #sh-left { inset-inline-start: var(--sh-rail); transform: translateX(-105%); }
+  #sh-right { inset-inline-end: 0; transform: translateX(105%); }
+  html[dir="rtl"] #sh-left { transform: translateX(105%); }
+  html[dir="rtl"] #sh-right { transform: translateX(-105%); }
+  body.sh-drawer-left #sh-left,
+  body.sh-drawer-right #sh-right { transform: none; }
+  .sh-nav { overflow-x: auto; scrollbar-width: none; }
+  .sh-nav::-webkit-scrollbar { display: none; }
+  .sh-nav-item small { display: none; }
+}
+
+.sh-brand .sh-sub {
+  display: none;
+  font-size: 7.5px; font-weight: 600; letter-spacing: 0.12em;
+  text-transform: uppercase; color: #6f8aa3;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  line-height: 1.15;
+  max-width: 100%;
+}
+.sh-brand .sh-bt { min-width: 0; line-height: 1.1; }
+
+/* < 900: the phone arrangement — the rail becomes a screen-aware dock */
+@media (max-width: 899px) {
+  body.sh {
+    --sh-bar: 52px;
+    --sh-sub: 36px;
+    --sh-bottom: 66px;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: var(--sh-bar) var(--sh-sub) minmax(0, 1fr) var(--sh-bottom);
+  }
+  #sh-bar { padding: 0 8px 0 6px; gap: 6px; }
+  #sh-rail { display: none; }
+  body.sh #stage { grid-column: 1; grid-row: 3; }
+  #sh-sub { grid-column: 1; grid-row: 2; padding: 0 10px; justify-content: center; }
+  #sh-left, #sh-right {
+    top: auto; bottom: 0;
+    width: 100%;
+    max-height: 76dvh;
+    border-radius: 18px 18px 0 0;
+    border-inline: 0;
+    border-top: 1px solid var(--sh-line-teal);
+    padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  }
+  #sh-left { inset-inline-start: 0; transform: translateY(105%); }
+  #sh-right { inset-inline-end: 0; transform: translateY(105%); }
+  html[dir="rtl"] #sh-left, html[dir="rtl"] #sh-right { transform: translateY(105%); }
+  body.sh-drawer-left #sh-left,
+  body.sh-drawer-right #sh-right { transform: none; }
+  .sh-nav { display: none; }
+  .sh-user { display: none; }
+  .sh-status { display: none; }
+  .sh-lang { display: none; }
+  .sh-brand { flex: 1 1 auto; min-width: 0; gap: 7px; padding-inline-end: 2px; }
+  .sh-brand .sh-bt { min-width: 0; }
+  .sh-brand .sh-sub { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+  .sh-brand .sh-name { font-size: 15px; line-height: 1.05; }
+  .sh-bar-right { flex: 0 0 auto; gap: 5px; }
+  #sh-sub { overflow: hidden; }
+  .sh-pill { flex: 0 1 auto; min-width: 0; }
+  .sh-pill b, .sh-pill span { overflow: hidden; text-overflow: ellipsis; }
+  .sh-sub-actions { display: none; }
+  /* the working surface keeps the whole width; the app's own in-screen chrome steps back */
+  body.sh #stage .topbar { display: none; }
+  body.sh #vseg { display: none; }
+  body.sh #vdock { display: none !important; }
+  body.sh #map .dock > .dock-btn { display: none !important; }
+  body.sh #map .dock { padding: 0; margin: 0; }
+  body.sh #map .dock { margin-bottom: 0 !important; }
+  body.sh #stage { padding-bottom: 0 !important; }
+  body.sh #viewer.active { padding-bottom: 0 !important; }
+  body.sh #viewer.active #viewer-host { margin-bottom: 0 !important; }
+  html body.sh #viewer.active #viewer-status:not(.loading):not(.err) { visibility: hidden !important; }
+  html body.sh #viewer.active #viewer-status {
+    position: absolute !important;
+    top: auto !important; bottom: 58px !important;
+    left: 10px !important; right: 10px !important;
+    width: auto !important; max-width: none !important;
+    height: 18px !important; min-height: 0 !important; max-height: 18px !important;
+    overflow: hidden !important;
+    text-align: center;
+    font-size: 11px !important; line-height: 18px !important;
+    white-space: nowrap !important;
+    text-overflow: ellipsis;
+    transform: none !important;
+    pointer-events: none;
+  }
+.sh-pill .sh-pill-dot {
+  width: 14px; height: 14px; border-radius: 50%;
+  display: grid; place-items: center; flex: 0 0 auto;
+  background: rgba(45, 212, 191, 0.14); color: #7ff0e2;
+}
+.sh-pill b { font-weight: 650; color: #e9f4ff; }
+.sh-pill span { color: var(--sh-dim); }
+
+/* ---- the phone dock ------------------------------------------------------ */
+#sh-dock { display: none; }
+@media (max-width: 899px) {
+  #sh-dock {
+    grid-column: 1;
+    grid-row: 4;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    gap: 2px;
+    padding: 4px 8px calc(4px + env(safe-area-inset-bottom, 0px));
+    background: linear-gradient(180deg, #08131f, #060f19);
+    border-top: 1px solid var(--sh-line);
+    z-index: 22;
+  }
+  .sh-dock-btn {
+    flex: 1 1 0;
+    max-width: 96px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+    background: none; border: 0; cursor: pointer;
+    color: #8ea3ba;
+    font-size: 10px; font-weight: 550; letter-spacing: 0.01em;
+    padding: 6px 2px 5px;
+    border-radius: 12px;
+    min-width: 0;
+  }
+  .sh-dock-btn svg { width: 19px; height: 19px; }
+  .sh-dock-btn[aria-pressed="true"] {
+    color: #b8fdf4;
+    background: linear-gradient(180deg, rgba(45, 212, 191, 0.16), rgba(45, 212, 191, 0.06));
+    box-shadow: inset 0 0 0 1px rgba(45, 212, 191, 0.28);
+  }
+  .sh-dock-btn:active { transform: scale(0.97); }
+}
+
+/* the phone 3D screen: the model fills the surface, the chip row sits above the dock */
+@media (max-width: 899px) {
+  body.sh .layer#viewer.active > #viewer-host {
+    inset: 0 0 58px 0 !important;
+    margin: 0 !important;
+    border-radius: 0 !important;
+    border: 0 !important;
+    min-height: 0 !important;
+  }
+  body.sh .layer#viewer.active > .vtabs { display: none !important; }
+  body.sh .layer#viewer.active > .vtools {
+    display: flex !important;
+    position: absolute !important;
+    left: 6px; right: 6px;
+    top: auto !important;
+    bottom: 6px !important;
+    height: 46px;
+    margin: 0 !important;
+    padding: 0 2px !important;
+    gap: 6px;
+    align-items: center;
+    overflow-x: auto !important;
+    overflow-y: hidden;
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+    z-index: 9 !important;
+    scrollbar-width: none;
+  }
+  body.sh .layer#viewer.active > .vtools::-webkit-scrollbar { display: none; }
+  body.sh .layer#viewer.active > .vtools > .chip {
+    flex: 0 0 auto;
+    height: 34px !important;
+    min-width: 0 !important;
+    padding: 0 12px !important;
+    font-size: 11.5px !important;
+    white-space: nowrap !important;
+    border-radius: 999px;
+  }
+  body.sh .layer#viewer.active > .vtools > .vsep { display: none !important; }
+  body.sh #viewer.active #viewer-status {
+    position: absolute !important;
+    left: 10px !important; right: 10px !important;
+    top: auto !important; bottom: 64px !important;
+    max-width: calc(100% - 20px);
+    text-align: center;
+    font-size: 11px !important;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  body.sh #viewer .vpanel { max-height: calc(100% - 8px); }
+}
+
+/* ---- callouts on the 3D model ------------------------------------------- */
+#sh-callouts { position: absolute; inset: 0; pointer-events: none; z-index: 7; }
+#sh-callouts svg.sh-lead { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+#sh-callouts svg.sh-lead line { stroke: rgba(94, 234, 212, 0.55); stroke-width: 1; }
+#sh-callouts svg.sh-lead circle { fill: #5eead4; }
+.sh-co {
+  position: absolute;
+  display: inline-flex; align-items: center;
+  pointer-events: auto;
+  transform: translateY(-50%);
+  font-size: 11px; font-weight: 550; letter-spacing: 0.01em;
+  color: #d8ecf7;
+  background: rgba(6, 18, 28, 0.72);
+  border: 1px solid rgba(94, 234, 212, 0.26);
+  border-radius: 8px;
+  padding: 3px 8px;
+  backdrop-filter: blur(3px);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: opacity 160ms;
+}
+.sh-co:hover, .sh-co:focus-visible { border-color: rgba(94, 234, 212, 0.7); color: #fff; }
+.sh-co.is-muted { opacity: 0.45; }
+.sh-co.is-hidden { opacity: 0; pointer-events: none; }
+
+/* ---- the app's own screens inside the frame ----------------------------- */
+body.sh #stage .topbar { padding: 6px 10px 6px; gap: 8px; }
+body.sh #stage .topbar .title { display: none; }
+body.sh .layer#viewer { height: 100% !important; max-height: 100% !important; }
+body.sh #tabbar { display: none !important; }
+body.sh #stage #map .dock { margin-bottom: 8px; }
+
+/* RTL: mirror the text alignment of the shell's own rows */
+html[dir="rtl"] .sh-row, html[dir="rtl"] .sh-card-head, html[dir="rtl"] #sh-sub { text-align: start; }
+html[dir="rtl"] .sh-chev svg, html[dir="rtl"] .sh-row .sh-chev svg { transform: scaleX(-1); }
+
+@media (prefers-reduced-motion: reduce) {
+  #sh-left, #sh-right, #sh-scrim { transition: none; }
+}
+
+/* ---- layers sheet: six tiles -------------------------------------------- */
+.sh-layergrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  width: 100%;
+}
+.sh-layer-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 8px 6px;
+  border-radius: 13px;
+  background: linear-gradient(180deg, #0f2032, #0c1a29);
+  border: 1px solid var(--sh-line);
+  min-width: 0;
+}
+.sh-layer-tile .chip {
+  width: 100%;
+  height: auto !important;
+  padding: 4px 2px !important;
+  font-size: 10.5px !important;
+  font-weight: 600;
+  border: 0 !important;
+  background: none !important;
+  color: #9fb4cc !important;
+  justify-content: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sh-layer-tile .chip[aria-pressed="true"] { color: #b9fff5 !important; }
+.sh-layer-tile .chip[aria-pressed="true"]::before {
+  content: "";
+  display: inline-block;
+  width: 6px; height: 6px; border-radius: 50%;
+  background: #2dd4bf; margin-inline-end: 5px;
+  box-shadow: 0 0 6px rgba(45, 212, 191, .8);
+}
+.sh-layer-tile label.small {
+  display: block;
+  font-size: 9px !important;
+  color: var(--sh-dim) !important;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.sh-layer-tile input[type="range"] { width: 100%; height: 18px; margin: 0; accent-color: #2dd4bf; }
+@media (max-width: 380px) { .sh-layergrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* ---- mastery ring -------------------------------------------------------- */
+.sh-mastery { display: flex; align-items: center; gap: 14px; padding: 12px; }
+.sh-mastery svg { flex: 0 0 auto; }
+.sh-mastery-rows { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+
+/* ---- quiz options -------------------------------------------------------- */
+body.sh #o-quiz .opts button,
+body.sh #re-modal .opts button {
+  display: flex; align-items: center; gap: 10px;
+  width: 100%;
+  text-align: start;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--sh-line);
+  border-radius: 12px;
+  padding: 12px 14px;
+  color: #dbe9f7;
+  font-size: 13px;
+  line-height: 1.35;
+  margin: 0 0 8px;
+}
+body.sh #o-quiz .opts button::before,
+body.sh #re-modal .opts button::before {
+  content: "";
+  width: 15px; height: 15px; border-radius: 50%;
+  border: 1.5px solid rgba(148, 163, 184, .5);
+  flex: 0 0 auto;
+}
+body.sh #o-quiz .opts button.ok,
+body.sh #re-modal .opts button.ok {
+  border-color: rgba(45, 212, 191, .55);
+  background: rgba(45, 212, 191, .1);
+  color: #c9fff8;
+}
+body.sh #o-quiz .opts button.ok::before { border-color: #2dd4bf; background: #2dd4bf; box-shadow: inset 0 0 0 3px #0b1a29; }
+body.sh #o-quiz .opts button.bad,
+body.sh #re-modal .opts button.bad { border-color: rgba(248, 113, 113, .5); background: rgba(248, 113, 113, .08); }
+
+/* ---- Positioning Lab sheet ---------------------------------------------- */
+body.sh #pos-sheet .mpanel { border-radius: 18px; }
+body.sh #pos-sheet [data-pose] {
+  display: block; width: 100%; text-align: start;
+  border-radius: 12px; padding: 10px 12px; margin: 0 0 6px;
+  background: rgba(255, 255, 255, .03); border: 1px solid var(--sh-line);
+  color: #dbe9f7;
+}
+body.sh #pos-sheet [data-pose] b { display: block; font-size: 13px; }
+body.sh #pos-sheet [data-move] { display: flex; justify-content: space-between; align-items: center; }
+
+/* ============================================================================
+   v203 light system — light is the primary mode, the calm dark is the second.
+   Both are the same tokens; only the values change, so the two stay in step.
+   ========================================================================= */
+html[data-theme="light"] body.sh {
+  --sh-bg: #F4F6F8;
+  --sh-bg-2: #FFFFFF;
+  --sh-panel: var(--sh-panel);
+  --sh-panel-2: #f6f8fb;
+  --sh-line: rgba(15, 30, 50, 0.10);
+  --sh-line-soft: rgba(15, 30, 50, 0.06);
+  --sh-line-teal: rgba(29, 111, 165, 0.30);
+  --sh-txt: var(--sh-ink-2);
+  --sh-mut: var(--sh-mut);
+  --sh-dim: var(--sh-dim);
+  --sh-teal: var(--sh-teal);
+  --sh-teal-2: var(--sh-teal-2);
+  --sh-teal-soft: rgba(29, 111, 165, 0.10);
+  --sh-amber: #B23A32;
+  --sh-amber-soft: rgba(178, 58, 50, 0.10);
+  --sh-shadow: 0 10px 26px rgba(19, 39, 66, 0.08);
+  background: var(--sh-bg);
+  color: var(--sh-txt);
+}
+html[data-theme="light"] #sh-bar { background: rgba(255,255,255,.92); border-bottom: 1px solid var(--sh-line); backdrop-filter: blur(10px); }
+html[data-theme="light"] #sh-sub { background: rgba(255,255,255,.72); }
+html[data-theme="light"] #sh-left, html[data-theme="light"] #sh-right { background: #F4F6F8; }
+html[data-theme="light"] #sh-rail { background: var(--sh-panel); }
+html[data-theme="light"] body.sh #stage {
+  background: radial-gradient(120% 90% at 50% 0%, #E8EDF2 0%, rgba(238,242,247,0) 62%), linear-gradient(180deg, #F4F6F8 0%, var(--sh-bg) 100%);
+}
+html[data-theme="light"] .sh-card { background: var(--sh-panel); border: 1px solid var(--sh-line); box-shadow: 0 1px 2px rgba(19,39,66,.04); }
+html[data-theme="light"] .sh-card > .sh-card-head h3 { color: var(--sh-ink-4); }
+html[data-theme="light"] .sh-row { background: var(--sh-panel-2); border-color: var(--sh-line-soft); color: var(--sh-ink-3); }
+html[data-theme="light"] .sh-row:hover { background: #f2f8fb; border-color: var(--sh-line-teal); }
+html[data-theme="light"] .sh-row .sh-row-ico { background: var(--sh-wash); border-color: rgba(29,111,165,.18); color: var(--sh-teal); }
+html[data-theme="light"] .sh-pill { background: var(--sh-panel); border-color: var(--sh-line); color: var(--sh-ink-4); }
+html[data-theme="light"] .sh-pill b { color: var(--sh-ink-2); }
+html[data-theme="light"] .sh-pill .sh-pill-dot { background: var(--sh-wash); color: var(--sh-teal); }
+html[data-theme="light"] .sh-brand { color: var(--sh-ink-2); }
+html[data-theme="light"] .sh-brand .sh-sub { color: var(--sh-dim); }
+html[data-theme="light"] .sh-brand .sh-mark { background: linear-gradient(160deg,#e6f4f8,var(--sh-panel)); border-color: rgba(29,111,165,.22); color: var(--sh-teal); }
+html[data-theme="light"] .sh-brand .sh-ver { color: var(--sh-teal); background: #eef7fa; border-color: rgba(29,111,165,.2); }
+html[data-theme="light"] .sh-icon-btn { background: var(--sh-panel); border-color: var(--sh-line); color: var(--sh-ink-4); }
+html[data-theme="light"] .sh-nav-item { color: var(--sh-mut-2); }
+html[data-theme="light"] .sh-nav-item[aria-current="page"] { background: var(--sh-teal-wash); color: #17587F; }
+html[data-theme="light"] .sh-nav-item[aria-current="page"] b { color: var(--sh-teal); }
+html[data-theme="light"] .sh-status { background: var(--sh-panel); border-color: var(--sh-line); color: var(--sh-mut); }
+html[data-theme="light"] .sh-status[data-tone="teal"] { color: var(--sh-teal); border-color: rgba(29,111,165,.3); background: var(--sh-wash); }
+html[data-theme="light"] .sh-status[data-tone="amber"] { color: var(--sh-amber); border-color: rgba(180,83,9,.28); background: #fdf5ec; }
+html[data-theme="light"] .sh-chip { background: var(--sh-panel); border-color: var(--sh-line); color: var(--sh-ink-4); }
+html[data-theme="light"] .sh-btn { background: var(--sh-teal); border-color: var(--sh-teal); color: var(--sh-panel); }
+html[data-theme="light"] .sh-btn.ghost { background: var(--sh-panel); border-color: var(--sh-line); color: var(--sh-ink-4); }
+html[data-theme="light"] .sh-track { background: rgba(15,30,50,.08); }
+html[data-theme="light"] .sh-meta b { color: var(--sh-ink-4); }
+html[data-theme="light"] #sh-dock { background: rgba(255,255,255,.96); border-top: 1px solid var(--sh-line); backdrop-filter: blur(10px); }
+html[data-theme="light"] .sh-dock-btn { color: var(--sh-mut-3); }
+html[data-theme="light"] .sh-dock-btn[aria-pressed="true"] { color: var(--sh-teal); background: linear-gradient(180deg, rgba(29,111,165,.10), rgba(29,111,165,.04)); box-shadow: inset 0 0 0 1px rgba(29,111,165,.22); }
+html[data-theme="light"] .sh-co { background: rgba(255,255,255,.92); border-color: rgba(29,111,165,.28); color: var(--sh-ink-2); box-shadow: 0 2px 8px rgba(19,39,66,.10); }
+html[data-theme="light"] #sh-callouts svg.sh-lead line { stroke: rgba(29,111,165,.55); }
+html[data-theme="light"] #sh-callouts svg.sh-lead circle { fill: var(--sh-teal); }
+html[data-theme="light"] .sh-layer-tile { background: var(--sh-panel); border-color: var(--sh-line); }
+html[data-theme="light"] .sh-layer-tile .chip { color: var(--sh-mut-2) !important; }
+html[data-theme="light"] .sh-layer-tile .chip[aria-pressed="true"] { color: var(--sh-teal) !important; }
+html[data-theme="light"] .sh-layer-tile .chip[aria-pressed="true"]::before { background: var(--sh-teal); box-shadow: none; }
+html[data-theme="light"] .sh-rail-btn { color: var(--sh-mut-3); }
+html[data-theme="light"] .sh-rail-btn[aria-current="page"] { background: #e9f4f8; border-color: rgba(29,111,165,.2); color: var(--sh-teal); }
+html[data-theme="light"] #sh-scrim { background: rgba(23,39,58,.28); }
+
+#sh-canvas-actions {
+  position: absolute; left: 0; right: 0; bottom: 54px;
+  display: flex; justify-content: center; gap: 8px;
+  z-index: 8; pointer-events: none;
+}
+#sh-canvas-actions button {
+  pointer-events: auto;
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 11.5px; font-weight: 600;
+  padding: 7px 12px; border-radius: 999px;
+  border: 1px solid var(--sh-line);
+  background: rgba(255,255,255,.9); color: #3B4753;
+  box-shadow: 0 4px 14px rgba(19,39,66,.10);
+  backdrop-filter: blur(6px);
+}
+html[data-theme="dark"] #sh-canvas-actions button,
+html[data-theme="night"] #sh-canvas-actions button {
+  background: rgba(12,26,41,.86); color: #cfe0ef;
+  border-color: rgba(148,163,184,.2); box-shadow: none;
+}
+
+/* light: the canvas sits on the page, not on a black slab */
+html[data-theme="light"] #viewer-host {
+  background: radial-gradient(120% 80% at 50% 18%, var(--sh-panel) 0%, #e8eef5 58%, #e2e9f1 100%) !important;
+}
+html[data-theme="light"] body.sh #stage::before { opacity: 0 !important; }
+html[data-theme="light"] .layer#viewer { background: transparent !important; }
+#sh-canvas-actions button { white-space: nowrap; flex: 0 0 auto; }
+#sh-canvas-actions button span { white-space: nowrap; }
+@media (max-width: 760px) {
+  html[data-theme="light"] #sh-dock { padding-bottom: calc(6px + env(safe-area-inset-bottom, 0px)); }
+}
+
+/* light: a sheet lifts off a soft veil, not a black scrim */
+html[data-theme="light"] .sheet-scrim {
+  background: rgba(23, 39, 58, 0.13) !important;
+  backdrop-filter: blur(1.5px);
+}
+html[data-theme="light"] .sheet { background: var(--sh-panel); box-shadow: 0 -14px 40px rgba(19, 39, 66, 0.14); }
+
+/* the map keeps its own four tools inside the screen, as a chip strip above the map */
+html[data-theme="light"] body.sh #map .dock {
+  display: flex !important;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 8px 10px calc(var(--sh-dock-h, 62px) + 6px);
+  background: transparent;
+}
+html[data-theme="light"] body.sh #map .dock > .dock-btn {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: var(--sh-panel);
+  border: 1px solid var(--sh-line);
+  color: var(--sh-ink-4);
+  box-shadow: 0 1px 2px var(--sh-shadow-soft);
+}
+html[data-theme="light"] body.sh #map .dock > .dock-btn[aria-expanded="true"] {
+  border-color: var(--sh-teal-line);
+  color: var(--sh-teal);
+  background: var(--sh-wash);
+}
+
+/* a sheet's content clears the bar */
+@media (max-width: 760px) {
+  html[data-theme="light"] .sheet .sheet-body,
+  html[data-theme="light"] .sheet #organ-body {
+    padding-bottom: calc(var(--sh-dock-h, 62px) + 14px) !important;
+  }
+}
+
+/* ---- light: the body map ------------------------------------------------ */
+html[data-theme="light"] .map-stage {
+  background: radial-gradient(circle at 50% 42%, var(--sh-panel) 0%, #EDF1F5 72%) !important;
+}
+html[data-theme="light"] .map-stage[data-mod="ct"],
+html[data-theme="light"] .map-stage[data-mod="mr"],
+html[data-theme="light"] .map-stage[data-mod="us"] { background: #F7F9FB !important; }
+html[data-theme="light"] .map-stage::after {
+  background: repeating-linear-gradient(0deg, rgba(15, 30, 50, .05) 0 1px, transparent 1px 4px) !important;
+}
+html[data-theme="light"] .sil { fill: #E7ECF1 !important; stroke: #C9D5DF !important; }
+html[data-theme="light"] .limb { stroke: #E7ECF1 !important; }
+html[data-theme="light"] .map-stage[data-mod="ct"] .sil,
+html[data-theme="light"] .map-stage[data-mod="ct"] .limb { fill: #E2E6EB !important; stroke: #E2E6EB !important; }
+html[data-theme="light"] .map-stage[data-mod="mr"] .sil,
+html[data-theme="light"] .map-stage[data-mod="mr"] .limb { fill: #E7ECF2 !important; stroke: #E7ECF2 !important; }
+html[data-theme="light"] .map-stage[data-mod="us"] .sil,
+html[data-theme="light"] .map-stage[data-mod="us"] .limb { fill: #EDEFF2 !important; stroke: #EDEFF2 !important; }
+html[data-theme="light"] .map-stage[data-mod="sys"] .organ:not(.seen) { fill-opacity: .5 !important; }
+html[data-theme="light"] .organ.seen { fill-opacity: .12 !important; }
+html[data-theme="light"] .scan-tag {
+  background: var(--sh-panel); color: var(--sh-teal);
+  border-color: var(--sh-teal-line);
+  box-shadow: 0 1px 2px var(--sh-shadow-soft);
+}
+html[data-theme="light"] #sys-legend { color: var(--sh-mut); }
+html[data-theme="light"] .hint-pill {
+  background: var(--sh-panel); color: var(--sh-teal);
+  border: 1px solid var(--sh-teal-line);
+  box-shadow: 0 4px 14px rgba(19, 39, 66, .10);
+}
+/* the map's own tools: a compact strip inside the screen, not a second bar */
+html[data-theme="light"] body.sh #map .dock {
+  display: flex !important; flex-wrap: wrap !important;
+  gap: 6px !important; padding: 8px 10px calc(var(--sh-dock-h, 62px) + 6px) !important;
+  background: transparent !important; border: 0 !important;
+}
+html[data-theme="light"] body.sh #map .dock > .dock-btn {
+  display: inline-flex !important; align-items: center !important; gap: 5px !important;
+  width: auto !important; height: auto !important; min-width: 0 !important;
+  flex-direction: row !important;
+  font-size: 11px !important; padding: 6px 11px !important;
+  border-radius: 999px !important;
+  background: var(--sh-panel) !important; border: 1px solid var(--sh-line) !important;
+  color: var(--sh-ink-4) !important;
+  box-shadow: 0 1px 2px var(--sh-shadow-soft) !important;
+}
+html[data-theme="light"] body.sh #map .dock > .dock-btn span { font-size: 11px !important; }
+html[data-theme="light"] body.sh #map .dock > .dock-btn svg { width: 13px !important; height: 13px !important; }
+html[data-theme="light"] body.sh #map .dock > .dock-btn[aria-expanded="true"] {
+  border-color: var(--sh-teal-line) !important; color: var(--sh-teal) !important; background: var(--sh-wash) !important;
+}
+/* the bar's Explore slot already goes to 3D */
+html[data-theme="light"] body.sh #map .dock > .dock-btn:not([data-panel]) { display: none !important; }
+
+/* ---- the map's tool strip and legend: one flow, both themes -------------- */
+body.sh #map .dock {
+  display: flex !important; flex-wrap: wrap !important;
+  gap: 6px !important; row-gap: 8px !important;
+  padding: 8px 10px calc(var(--sh-dock-h, 62px) + 6px) !important;
+  background: transparent !important; border: 0 !important;
+}
+body.sh #map .dock > .dock-btn {
+  display: inline-flex !important; align-items: center !important; gap: 5px !important;
+  width: auto !important; height: auto !important; min-width: 0 !important;
+  flex-direction: row !important;
+  font-size: 11px !important; padding: 6px 11px !important;
+  border-radius: 999px !important;
+  background: var(--sh-panel) !important; border: 1px solid var(--sh-line) !important;
+  color: var(--sh-ink-4) !important;
+  box-shadow: 0 1px 2px var(--sh-shadow-soft) !important;
+}
+body.sh #map .dock > .dock-btn span { font-size: 11px !important; }
+body.sh #map .dock > .dock-btn svg { width: 13px !important; height: 13px !important; }
+body.sh #map .dock > .dock-btn[aria-expanded="true"] {
+  border-color: var(--sh-teal-line) !important; color: var(--sh-teal) !important; background: var(--sh-wash) !important;
+}
+/* the bar's Explore slot already goes to 3D */
+body.sh #map .dock > .dock-btn:not([data-panel]) { display: none !important; }
+/* nothing floats over the anatomy: the find control joins the chip row */
+body.sh #map .scan-tag { position: static !important; display: inline-flex; align-items: center; }
+body.sh #map #find-open {
+  position: static !important; inset: auto !important;
+  display: inline-flex; align-items: center; margin: 0;
+}
+/* the legend is its own band under the figure */
+body.sh #map #sys-legend {
+  position: static !important; inset: auto !important;
+  flex: 0 0 100% !important; display: flex !important; flex-wrap: wrap !important;
+  gap: 4px 12px !important; margin: 10px 0 0 !important; padding: 0 2px !important;
+}
+/* the scan texture reads as a grid over the body: halved in the night set */
+body.sh .map-stage::after { background: repeating-linear-gradient(0deg, rgba(255,255,255,.012) 0 1px, transparent 1px 4px) !important; }
+
+/* ---- light: progress ---------------------------------------------------- */
+html[data-theme="light"] .stat-row {
+  background: var(--sh-panel);
+  border: 1px solid var(--sh-line-soft);
+  border-radius: 12px;
+  padding: 11px 13px;
+  margin: 0 0 6px;
+  font-size: 13px;
+  color: var(--sh-ink-3);
+}
+html[data-theme="light"] .stat-row span:last-child { color: var(--sh-teal); font-variant-numeric: tabular-nums; }
+html[data-theme="light"] .progress {
+  background: var(--sh-line-soft) !important;
+  border-radius: 999px;
+  overflow: hidden;
+}
+html[data-theme="light"] .progress > i { background: var(--sh-teal) !important; }
+html[data-theme="light"] .eyebrow { color: var(--sh-dim) !important; letter-spacing: .1em; }
+html[data-theme="light"] .chips .chip {
+  background: var(--sh-panel); border: 1px solid var(--sh-line); color: var(--sh-ink-4);
+}
+
+/* the organ sheet's content clears the bar, so the radiograph and its credit are whole */
+@media (max-width: 760px) {
+  html[data-theme="light"] #organ .sheet .scroll {
+    padding-bottom: calc(var(--sh-dock-h, 62px) + 18px) !important;
+  }
+  html[data-theme="light"] #organ .sheet { background: var(--sh-panel); }
+  html[data-theme="light"] #organ .sheet .grab { background: rgba(15, 30, 50, .16); }
+  html[data-theme="light"] #organ .reveal-box { background: var(--sh-panel-2); border-color: var(--sh-line); }
+  html[data-theme="light"] #organ .tab { background: var(--sh-panel); border-color: var(--sh-line); color: var(--sh-mut-2); }
+  html[data-theme="light"] #organ .tab[aria-selected="true"] { background: var(--sh-teal); border-color: var(--sh-teal); color: var(--sh-panel); }
+  html[data-theme="light"] #organ #o-steps li { color: var(--sh-dim); }
+  html[data-theme="light"] #organ #o-steps li.on { color: var(--sh-teal); }
+}
+
+/* ---- light: the mastery ring -------------------------------------------- */
+html[data-theme="light"] .sh-mastery svg circle:first-of-type { stroke: var(--sh-line); }
+html[data-theme="light"] .sh-mastery svg circle:nth-of-type(2) { stroke: var(--sh-teal); }
+html[data-theme="light"] .sh-mastery svg text { fill: var(--sh-teal); }
+html[data-theme="light"] .sh-kv { color: var(--sh-mut); }
+html[data-theme="light"] .sh-kv b { color: var(--sh-ink-2); }
+html[data-theme="light"] .sh-note { color: var(--sh-dim); }
+
+/* ============================================================================
+   Quality pass: one type scale, one spacing rhythm, one icon weight,
+   surfaces with a hairline and a soft shadow, a ground under the model.
+   ========================================================================= */
+body.sh {
+  --sh-gap: 12px;
+  --sh-pad: 14px;
+  --sh-r-card: 14px;
+  --sh-r-chip: 999px;
+  --sh-ease: cubic-bezier(.22, .61, .36, 1);
+}
+html[data-theme="light"] body.sh {
+  --sh-card-shadow: 0 1px 2px var(--sh-shadow-soft), 0 10px 26px rgba(19, 39, 66, .055);
+}
+
+/* type */
+html[data-theme="light"] .sh-name { font-size: 15.5px; font-weight: 750; letter-spacing: -.01em; color: var(--sh-ink); }
+html[data-theme="light"] .sh-brand .sh-sub {
+  font-size: 9.5px; letter-spacing: .09em; font-weight: 600;
+  color: var(--sh-dim-2); text-transform: uppercase;
+}
+html[data-theme="light"] .sh-pill { height: 32px; padding: 0 12px; }
+html[data-theme="light"] #sh-pill-main { font-size: 14px; font-weight: 700; letter-spacing: -.01em; color: var(--sh-ink); }
+html[data-theme="light"] #sh-pill-sub { font-size: 12px; color: var(--sh-dim-2); font-weight: 500; }
+html[data-theme="light"] .sh-card > .sh-card-head h3 { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; font-weight: 700; }
+html[data-theme="light"] .sh-card-ar { font-size: 11px; color: #5B6673; }
+
+/* surfaces */
+html[data-theme="light"] .sh-card { border-radius: var(--sh-r-card); box-shadow: var(--sh-card-shadow); }
+html[data-theme="light"] .sh-row { border-radius: 11px; }
+
+/* icons: one family, one size, one stroke */
+html[data-theme="light"] .sh-icon-btn svg { width: 17px; height: 17px; stroke-width: 1.7; }
+html[data-theme="light"] .sh-icon-btn { border-radius: 10px; }
+
+/* the model sits on a ground with a contact shadow */
+html[data-theme="light"] #viewer-host { position: relative; }
+html[data-theme="light"] #viewer-host::after {
+  content: "";
+  position: absolute;
+  left: 50%; bottom: 7%;
+  width: 30%; height: 16px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(50% 50% at 50% 50%, rgba(19, 39, 66, .16) 0%, var(--sh-shadow-soft) 55%, rgba(19, 39, 66, 0) 74%);
+  filter: blur(6px);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* motion: short, consistent, never bouncy */
+html[data-theme="light"] #organ .sheet { transition: transform .32s var(--sh-ease), opacity .22s linear; }
+html[data-theme="light"] .sh-dock-btn { transition: color .18s linear, background .22s var(--sh-ease), box-shadow .22s linear; }
+html[data-theme="light"] .sh-card { transition: box-shadow .22s linear, border-color .22s linear; }
+html[data-theme="light"] .sheet-scrim { transition: opacity .22s linear; }
+
+/* the pill row sits on the page ground, with a hairline instead of a panel edge */
+html[data-theme="light"] #sh-sub {
+  background: transparent !important;
+  border-bottom: 1px solid var(--sh-line-soft);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* ============================================================================
+   Light pass for the screens that still carried the old dark surfaces:
+   section lists, articles, quiz options, chips, buttons, tabs, keys/values.
+   Structure and behaviour untouched; surfaces and type only.
+   ========================================================================= */
+html[data-theme="light"] .layer { background: transparent; }
+
+/* list rows inside a section */
+html[data-theme="light"] .item {
+  background: var(--sh-panel);
+  border: 1px solid var(--sh-line-soft);
+  border-radius: 12px;
+  box-shadow: 0 1px 2px var(--sh-shadow-soft);
+  color: var(--sh-ink-3);
+  margin-bottom: 8px;
+}
+html[data-theme="light"] .item:hover,
+html[data-theme="light"] .item:focus-visible {
+  border-color: var(--sh-teal-line);
+  background: #fbfdff;
+}
+html[data-theme="light"] .item b, html[data-theme="light"] .item strong { color: var(--sh-ink); }
+html[data-theme="light"] .item span, html[data-theme="light"] .item p { color: var(--sh-mut); }
+
+/* articles */
+html[data-theme="light"] .art {
+  background: var(--sh-panel);
+  border: 1px solid var(--sh-line-soft);
+  border-radius: 14px;
+  box-shadow: 0 1px 2px var(--sh-shadow-soft);
+  color: var(--sh-ink-3);
+}
+html[data-theme="light"] .art h3, html[data-theme="light"] .art h2 { color: var(--sh-ink); }
+html[data-theme="light"] .art-fig img, html[data-theme="light"] .art-credit { border-radius: 10px; }
+html[data-theme="light"] .art-cred, html[data-theme="light"] .art-credit { color: var(--sh-dim); }
+
+/* quiz options: a radio row, not a button wall */
+html[data-theme="light"] #o-quiz {
+  background: var(--sh-panel);
+  border: 1px solid var(--sh-line);
+  border-radius: 14px;
+  box-shadow: var(--sh-card-shadow);
+  padding: 14px;
+}
+html[data-theme="light"] #o-quiz .quiz-q { font-size: 15px; font-weight: 700; color: var(--sh-ink); }
+html[data-theme="light"] .opts { display: grid; gap: 8px; margin-top: 10px; }
+html[data-theme="light"] .opts button, html[data-theme="light"] .opt {
+  display: flex; align-items: center; gap: 10px;
+  text-align: left;
+  background: var(--sh-panel-2);
+  border: 1px solid var(--sh-line-soft);
+  border-radius: 12px;
+  padding: 11px 13px;
+  font-size: 13.5px;
+  color: var(--sh-ink-3);
+}
+html[data-theme="light"] .opts button::before, html[data-theme="light"] .opt::before {
+  content: "";
+  flex: 0 0 auto;
+  width: 15px; height: 15px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(15, 30, 50, .22);
+  background: var(--sh-panel);
+}
+html[data-theme="light"] .opts button:hover, html[data-theme="light"] .opt:hover {
+  border-color: var(--sh-teal-line);
+  background: var(--sh-wash);
+}
+html[data-theme="light"] .opts button[aria-pressed="true"]::before,
+html[data-theme="light"] .opts button.is-ok::before,
+html[data-theme="light"] .opt[aria-pressed="true"]::before {
+  border-color: var(--sh-teal);
+  box-shadow: inset 0 0 0 3.5px var(--sh-teal);
+}
+html[data-theme="light"] .opts button.is-ok { border-color: rgba(29, 111, 165, .4); background: var(--sh-wash); }
+html[data-theme="light"] .feedback { color: var(--sh-teal); font-size: 13px; }
+
+/* chips, buttons, tabs, keys */
+html[data-theme="light"] .chip, html[data-theme="light"] .tab {
+  background: var(--sh-panel);
+  border: 1px solid var(--sh-line);
+  color: #3d5064;
+  border-radius: 999px;
+}
+html[data-theme="light"] .chip[aria-pressed="true"], html[data-theme="light"] .tab[aria-selected="true"] {
+  background: var(--sh-teal); border-color: var(--sh-teal); color: var(--sh-panel);
+}
+html[data-theme="light"] .btn {
+  background: var(--sh-teal); border: 1px solid var(--sh-teal); color: var(--sh-panel); border-radius: 12px;
+}
+html[data-theme="light"] .btn.ghost { background: var(--sh-panel); border-color: var(--sh-line); color: var(--sh-ink-4); }
+html[data-theme="light"] .kv { border-bottom: 1px solid var(--sh-line-soft); color: var(--sh-mut); }
+html[data-theme="light"] .kv b { color: var(--sh-ink-2); }
+html[data-theme="light"] .intro-copy, html[data-theme="light"] .rise.muted { color: var(--sh-mut); }
+html[data-theme="light"] #s-title { color: var(--sh-ink); }
+html[data-theme="light"] .eyebrow { color: var(--sh-dim); }
+
+/* the pill row: no panel behind the title, the ground shows through */
+html[data-theme="light"] .sh-pill {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  padding: 0 4px 0 2px;
+}
+html[data-theme="light"] .sh-pill .sh-pill-dot { background: var(--sh-wash); }
+html[data-theme="light"] #sh-sub .sh-chip { background: var(--sh-panel); }
+
+/* the blend control under the canvas */
+#sh-blend {
+  position: absolute;
+  left: 12px; right: 12px; bottom: 96px;
+  z-index: 8;
+  display: grid; gap: 8px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, .92);
+  border: 1px solid var(--sh-line);
+  box-shadow: 0 10px 26px rgba(19, 39, 66, .10);
+  backdrop-filter: blur(8px);
+}
+#sh-blend .sh-blend-seg {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 4px;
+  background: rgba(15, 30, 50, .05);
+  border-radius: 10px; padding: 3px;
+}
+#sh-blend .sh-blend-seg button {
+  font-size: 11.5px; font-weight: 650;
+  padding: 7px 6px; border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent; color: #5B6673;
+}
+#sh-blend .sh-blend-seg button[aria-pressed="true"] {
+  background: #ffffff; color: #1D6FA5;
+  border-color: rgba(29, 111, 165, .22);
+  box-shadow: 0 1px 2px rgba(19, 39, 66, .08);
+}
+#sh-blend input[type="range"] { width: 100%; accent-color: #1D6FA5; }
+html[data-theme="dark"] #sh-blend, html[data-theme="night"] #sh-blend {
+  background: rgba(12, 26, 41, .9); border-color: rgba(148, 163, 184, .18);
+}
+html[data-theme="dark"] #sh-blend .sh-blend-seg button[aria-pressed="true"],
+html[data-theme="night"] #sh-blend .sh-blend-seg button[aria-pressed="true"] {
+  background: rgba(45, 212, 191, .16); color: #7fe3d8; border-color: rgba(45, 212, 191, .3);
+}
+
+/* the map: the find control joins the tool chips, the legend gets room */
+html[data-theme="light"] body.sh #map .hint-pill.sh-find-chip {
+  position: static !important;
+  inset: auto !important;
+  display: inline-flex !important;
+  align-items: center;
+  font-size: 11px;
+  padding: 6px 11px;
+  margin: 0;
+  border-radius: 999px;
+  background: var(--sh-teal);
+  border: 1px solid var(--sh-teal);
+  color: var(--sh-panel);
+  box-shadow: 0 2px 8px var(--sh-teal-line);
+}
+html[data-theme="light"] #sys-legend {
+  flex-wrap: wrap !important;
+  white-space: normal !important;
+  row-gap: 5px !important;
+  bottom: 108px !important;
+  line-height: 1.5;
+}
+
+/* the app's one-time map hint: a quiet line under the title, never over the body */
+html[data-theme="light"] body.sh #map .hint-pill {
+  position: static !important;
+  inset: auto !important;
+  margin: 6px auto 0 !important;
+  width: -moz-fit-content; width: fit-content;
+  font-size: 11.5px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: var(--sh-panel) !important;
+  border: 1px solid var(--sh-line) !important;
+  color: var(--sh-mut) !important;
+  box-shadow: none;
+  z-index: 3;
+}
+html[data-theme="light"] #sys-legend { bottom: 84px !important; }
+
+/* the blend control stays put; when it is off it explains what unlocks it */
+#sh-blend.off .sh-blend-seg { opacity: .55; }
+#sh-blend.off input[type="range"] { opacity: .55; }
+#sh-blend .sh-blend-why {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.45;
+  color: var(--sh-mut-3);
+}
+#sh-blend.off { background: rgba(255, 255, 255, .82); }
+
+/* compact: one row under the canvas, the two pills stay below it */
+#sh-blend {
+  bottom: 92px;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 13px;
+}
+#sh-blend .sh-blend-seg { padding: 2px; }
+#sh-blend .sh-blend-seg button { font-size: 11px; padding: 6px 4px; }
+#sh-blend .sh-blend-why { grid-column: 1 / -1; margin-top: 2px; }
+
+/* two tight rows: the pair, then the slider */
+#sh-blend {
+  grid-template-columns: 1fr !important;
+  gap: 6px !important;
+  padding: 8px 10px !important;
+  bottom: 92px;
+}
+#sh-blend .sh-blend-seg button { white-space: nowrap; font-size: 11.5px; padding: 7px 4px; }
+#sh-blend input[type="range"] { margin: 0; height: 18px; }
+
+/* ============================================================================
+   The token set. Every colour, type size, radius and spacing step the shell
+   uses is named here; the light theme below is the primary set, the dark set
+   is the same names with different values. Re-skinning the shell means editing
+   this block and nothing else.
+   ========================================================================= */
+body.sh {
+  /* dark (the second set) */
+  --sh-ink: #e9f6ff;
+  --sh-ink-2: #dcecf8;
+  --sh-ink-3: #cfe0ef;
+  --sh-ink-4: #b7cbdd;
+  --sh-mut-2: #a9bccd;
+  --sh-mut-3: #9AAAB8;
+  --sh-wash: rgba(45, 212, 191, .10);
+  --sh-teal-line: rgba(45, 212, 191, .30);
+  --sh-shadow-soft: rgba(0, 0, 0, .22);
+  --sh-panel-2: #0d1a26;
+  /* type scale */
+  --sh-fs-wordmark: 15.5px;
+  --sh-fs-eyebrow: 9.5px;
+  --sh-fs-title: 14px;
+  --sh-fs-body: 13.5px;
+  --sh-fs-small: 12px;
+  --sh-fs-micro: 11px;
+  /* shape */
+  --sh-r-sheet: 24px;
+  --sh-r-chip: 999px;
+  --sh-r-btn: 12px;
+}
+html[data-theme="light"] body.sh {
+  --sh-ink: #0E1A26;
+  --sh-ink-2: #0E1A26;
+  --sh-ink-3: #16232F;
+  --sh-ink-4: #3B4753;
+  --sh-mut-2: #5B6673;
+  --sh-mut-3: #5B6673;
+  --sh-wash: #EAF2F8;
+  --sh-teal-line: rgba(29, 111, 165, .28);
+  --sh-shadow-soft: rgba(19, 39, 66, .05);
+  --sh-panel-2: #f7fafc;
+  --sh-fs-wordmark: 15.5px;
+  --sh-fs-eyebrow: 9.5px;
+  --sh-fs-title: 14px;
+  --sh-fs-body: 13.5px;
+  --sh-fs-small: 12px;
+  --sh-fs-micro: 11px;
+  --sh-r-sheet: 24px;
+  --sh-r-chip: 999px;
+  --sh-r-btn: 12px;
+}
+
+/* the last few structural values, named once for both sets */
+body.sh {
+  --sh-glass: rgba(12, 26, 41, .88);
+  --sh-dim-2: #9AAAB8;
+  --sh-teal-wash: rgba(45, 212, 191, .10);
+}
+html[data-theme="light"] body.sh {
+  --sh-glass: rgba(255, 255, 255, .94);
+  --sh-dim-2: #5B6673;
+  --sh-teal-wash: #e9f4f8;
+}
+
+/* the blend, presented as a pull across two ends */
+#sh-blend input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 24px;
+  background: transparent;
+}
+#sh-blend input[type="range"]::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #cfe3ec 0%, #dfe8ef 50%, #cfd6dc 100%);
+  border: 1px solid rgba(15, 30, 50, .08);
+}
+#sh-blend input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 20px; height: 20px;
+  margin-top: -8px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 1px solid rgba(29, 111, 165, .45);
+  box-shadow: 0 2px 6px rgba(19, 39, 66, .22);
+  cursor: grab;
+}
+#sh-blend .sh-blend-ends {
+  display: flex; justify-content: space-between;
+  font-size: 10px; letter-spacing: .04em; text-transform: uppercase;
+  color: var(--sh-dim);
+  margin: -4px 0 2px;
+}
+
+/* clinical pearls, from the reviewed cases only */
+.sh-card#sh-pearls { padding: 12px 14px; }
+.sh-pearl { padding: 8px 0; border-top: 1px solid var(--sh-line-soft); }
+.sh-pearl:first-of-type { border-top: 0; padding-top: 2px; }
+.sh-pearl b { display: block; font-size: 12.5px; font-weight: 700; color: var(--sh-ink); margin-bottom: 2px; }
+.sh-pearl p { margin: 0; font-size: 12.5px; line-height: 1.5; color: var(--sh-mut); }
+
+/* the amber "compared with normal" box stays opaque over the picture */
+html[data-theme="light"] #organ .reveal-box.warnbox {
+  background: #fdf7ef !important;
+  border-color: rgba(178, 58, 50, .26) !important;
+}
+html[data-theme="light"] #organ .reveal-box { background: #f7fafc !important; }
+
+/* the organ sheet is opaque: nothing shows through the text */
+html[data-theme="light"] #organ .sheet { background: #ffffff !important; }
+html[data-theme="light"] #organ .sheet .scroll { background: #ffffff !important; }
+html[data-theme="light"] #organ .reveal-box,
+html[data-theme="light"] #organ .reveal-box.warnbox { background: #f7fafc !important; }
+html[data-theme="light"] #organ .reveal-box.warnbox { background: #fdf7ef !important; }
+
+/* ============================================================================
+   Legibility and touch targets, measured by the layout suite at 390:
+   dock labels 4.21:1, the eyebrow 3.3:1, the pill tail 3.1:1, icon buttons 32px.
+   ========================================================================= */
+html[data-theme="light"] body.sh {
+  --sh-dim: #5B6673;
+  --sh-dim-2: #5B6673;
+  --sh-mut-3: #5B6673;
+}
+html[data-theme="light"] .sh-dock-btn { color: var(--sh-mut-3); }
+html[data-theme="light"] .sh-brand .sh-sub { color: #5B6673; }
+html[data-theme="light"] #sh-pill-sub { color: var(--sh-mut); }
+html[data-theme="light"] .sh-icon-btn { width: 40px; height: 40px; min-width: 40px; min-height: 40px; }
+html[data-theme="light"] .sh-dock-btn { min-height: 46px; }
+html[data-theme="light"] .sh-brand { min-height: 40px; }
+html[data-theme="light"] body.sh #map .dock > .dock-btn { min-height: 40px; padding: 9px 12px !important; }
+html[data-theme="light"] #find-open { min-height: 40px; }
+
+/* the app's menu group headings were dark-theme light text: unreadable on white */
+html[data-theme="light"] .mgroup { color: #5B6673 !important; }
+html[data-theme="light"] .mpanel { background: #ffffff; border-color: var(--sh-line); box-shadow: 0 18px 50px rgba(19, 39, 66, .16); }
+html[data-theme="light"] .mpanel button { color: var(--sh-ink); }
+html[data-theme="light"] .mpanel button span { color: var(--sh-mut); }
+
+/* the blend labels read at 11.5px: darker than the chip default */
+#sh-blend .sh-blend-seg button { color: #3B4753; }
+#sh-blend .sh-blend-seg button[aria-pressed="true"] { color: #17587F; }
+
+/* the DICOM page is a dark workstation, even in the light theme: its own controls
+   keep their light-on-dark treatment instead of inheriting the light buttons */
+html[data-theme="light"] #dicom .btn,
+html[data-theme="light"] #dicom .chip {
+  background: rgba(255, 255, 255, .08) !important;
+  border-color: rgba(255, 255, 255, .18) !important;
+  color: #DCE6EE !important;
+}
+html[data-theme="light"] #dicom .btn[aria-pressed="true"],
+html[data-theme="light"] #dicom .chip[aria-pressed="true"] {
+  background: rgba(45, 212, 191, .22) !important;
+  border-color: rgba(45, 212, 191, .45) !important;
+  color: #eafffb !important;
+}
+html[data-theme="light"] #dicom .card { color: #DCE6EE; }
+
+/* the DICOM page keeps its dark workstation surface in the light theme */
+html[data-theme="light"] #dicom,
+html[data-theme="light"] #dicom .card,
+html[data-theme="light"] #dicom .sheet {
+  background: #0b1218 !important;
+  color: #DCE6EE !important;
+  border-color: rgba(255, 255, 255, .12) !important;
+}
+html[data-theme="light"] #dicom h1,
+html[data-theme="light"] #dicom h2,
+html[data-theme="light"] #dicom h3,
+html[data-theme="light"] #dicom p,
+html[data-theme="light"] #dicom span,
+html[data-theme="light"] #dicom label { color: #DCE6EE !important; }
+
+/* ============================================================================
+   The map at 390: the figure is the strongest thing on the screen, and nothing
+   floats over it. Chrome above it is one title line; the controls are one row
+   under the figure.
+   ========================================================================= */
+/* organs read at full strength, the silhouette gets a clear edge */
+html[data-theme="light"] .map-stage[data-mod="sys"] .organ:not(.seen) { fill-opacity: .82 !important; }
+html[data-theme="light"] .map-stage[data-mod="sys"] .organ.seen { fill-opacity: .30 !important; }
+html[data-theme="light"] .organ { fill-opacity: .78 !important; stroke-opacity: .9 !important; stroke-width: 1.1 !important; }
+html[data-theme="light"] .sil { fill: #E7ECF1 !important; stroke: #A9B9C7 !important; stroke-width: 1.3 !important; }
+html[data-theme="light"] .limb { stroke: #E4EAF0 !important; }
+/* the scan-line texture fought the anatomy: it is gone */
+html[data-theme="light"] .map-stage::after { background: none !important; }
+/* one title line above the figure */
+html[data-theme="light"] #sh-sub { height: 34px; }
+html[data-theme="light"] #sh-pill-main { font-size: 13.5px; }
+
+/* the figure fills the stage instead of floating small inside it */
+#map #body { transform: scale(1.09); transform-origin: 50% 50%; }
+/* no ground shadow here: under a 2D figure it reads as a smudge, not a contact */
+/* the tool row: chips, then the find control, then the legend as its own band */
+html[data-theme="light"] body.sh #map .dock { row-gap: 8px !important; padding-top: 8px !important; }
+html[data-theme="light"] #map .scan-tag.sh-map-chip {
+  position: static !important;
+  display: inline-flex; align-items: center;
+  font-size: 11px; padding: 7px 11px;
+  border-radius: 999px;
+  background: var(--sh-wash) !important;
+  border: 1px solid var(--sh-teal-line) !important;
+  color: var(--sh-teal) !important;
+  box-shadow: none;
+}
+html[data-theme="light"] #map #find-open.sh-map-find {
+  position: static !important; inset: auto !important;
+  display: inline-flex; align-items: center;
+  min-height: 34px; padding: 7px 12px; margin: 0;
+  border-radius: 999px;
+  background: var(--sh-teal) !important; border: 1px solid var(--sh-teal) !important;
+  color: #ffffff !important;
+  font-size: 11px; font-weight: 650;
+  box-shadow: 0 2px 8px rgba(29, 111, 165, .22);
+}
+html[data-theme="light"] #map #sys-legend.sh-map-legend {
+  position: static !important; inset: auto !important;
+  flex: 0 0 100%;
+  display: flex !important; flex-wrap: wrap !important;
+  gap: 4px 12px;
+  margin: 10px 0 0;
+  padding: 0 2px;
+  font-size: 10.5px;
+  line-height: 1.5;
+  color: var(--sh-mut);
+}
+
+html[data-theme="light"] body.sh #map .dock #find-open,
+html[data-theme="light"] body.sh #map .dock #find-open.chip {
+  background: #1D6FA5 !important;
+  background-color: #1D6FA5 !important;
+  border: 1px solid #1D6FA5 !important;
+  color: #ffffff !important;
+}
+html[data-theme="light"] body.sh #map .dock .scan-tag {
+  background: #EAF2F8 !important;
+  color: #1D6FA5 !important;
+  border: 1px solid rgba(29, 111, 165, .28) !important;
+}
+
+/* ============================================================================
+   The product palette, in one place. Six colours carry the whole interface:
+   #FFFFFF the surface, #F4F6F8 the page, #0E1A26 the ink, #5B6673 the second
+   text, #1D6FA5 the one accent, #B23A32 the one warning. Nothing else.
+   ========================================================================= */
+body.sh {
+  --sh-bg: #0E1A26;
+  --sh-bg-2: #0B141E;
+  --sh-panel: #14212E;
+  --sh-panel-2: #182634;
+  --sh-txt: #E8EEF4;
+  --sh-ink: #E8EEF4;
+  --sh-ink-2: #D7E1EA;
+  --sh-ink-3: #BECBD6;
+  --sh-ink-4: #9AAAB8;
+  --sh-mut: #9AAAB8;
+  --sh-mut-2: #8FA1B0;
+  --sh-mut-3: #7E91A1;
+  --sh-dim: #7E91A1;
+  --sh-teal: #4E9FD1;
+  --sh-teal-2: #6FB4DE;
+  --sh-teal-line: rgba(78, 159, 209, .34);
+  --sh-teal-soft: rgba(78, 159, 209, .12);
+  --sh-wash: rgba(78, 159, 209, .12);
+  --sh-line: rgba(255, 255, 255, .10);
+  --sh-line-soft: rgba(255, 255, 255, .06);
+  --sh-amber: #E0705F;
+  --sh-amber-soft: rgba(178, 58, 50, .18);
+}
+html[data-theme="light"] body.sh {
+  --sh-bg: #F4F6F8;
+  --sh-bg-2: #FFFFFF;
+  --sh-panel: #FFFFFF;
+  --sh-panel-2: #FFFFFF;
+  --sh-txt: #0E1A26;
+  --sh-ink: #0E1A26;
+  --sh-ink-2: #0E1A26;
+  --sh-ink-3: #16232F;
+  --sh-ink-4: #3B4753;
+  --sh-mut: #5B6673;
+  --sh-mut-2: #5B6673;
+  --sh-mut-3: #5B6673;
+  --sh-dim: #5B6673;
+  --sh-dim-2: #5B6673;
+  --sh-teal: #1D6FA5;
+  --sh-teal-2: #17587F;
+  --sh-teal-line: rgba(29, 111, 165, .30);
+  --sh-teal-soft: rgba(29, 111, 165, .10);
+  --sh-wash: #EAF2F8;
+  --sh-line: rgba(14, 26, 38, .10);
+  --sh-line-soft: rgba(14, 26, 38, .06);
+  --sh-amber: #B23A32;
+  --sh-amber-soft: rgba(178, 58, 50, .10);
+  --sh-shadow-soft: rgba(14, 26, 38, .05);
+  --sh-card-shadow: 0 1px 2px rgba(14, 26, 38, .05), 0 10px 26px rgba(14, 26, 38, .06);
+}
+
+/* ============================================================================
+   Type. Inter carries the Latin, IBM Plex Sans Arabic carries the Arabic: it
+   holds up at 11 px, which is where most of this interface lives. Both are in
+   the tree as woff2 and are inlined into the single file. Digits stay Western
+   (0-9) in both languages: they have to match the textbooks and the images.
+   ========================================================================= */
+@font-face{font-family:"Inter";font-style:normal;font-weight:400;font-display:swap;src:url("./fonts/inter-400-latin.woff2") format("woff2");unicode-range:U+0000-00FF, U+2000-206F, U+2190-21BB;}
+@font-face{font-family:"Inter";font-style:normal;font-weight:500;font-display:swap;src:url("./fonts/inter-500-latin.woff2") format("woff2");unicode-range:U+0000-00FF, U+2000-206F, U+2190-21BB;}
+@font-face{font-family:"Inter";font-style:normal;font-weight:600;font-display:swap;src:url("./fonts/inter-600-latin.woff2") format("woff2");unicode-range:U+0000-00FF, U+2000-206F, U+2190-21BB;}
+@font-face{font-family:"Inter";font-style:normal;font-weight:700;font-display:swap;src:url("./fonts/inter-700-latin.woff2") format("woff2");unicode-range:U+0000-00FF, U+2000-206F, U+2190-21BB;}
+@font-face{font-family:"IBM Plex Sans Arabic";font-style:normal;font-weight:400;font-display:swap;src:url("./fonts/ibm-plex-sans-arabic-400-arabic.woff2") format("woff2");unicode-range:U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF;}
+@font-face{font-family:"IBM Plex Sans Arabic";font-style:normal;font-weight:400;font-display:swap;src:url("./fonts/ibm-plex-sans-arabic-400-latin.woff2") format("woff2");unicode-range:U+0000-00FF, U+2000-206F, U+2190-21BB;}
+@font-face{font-family:"IBM Plex Sans Arabic";font-style:normal;font-weight:500;font-display:swap;src:url("./fonts/ibm-plex-sans-arabic-500-arabic.woff2") format("woff2");unicode-range:U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF;}
+@font-face{font-family:"IBM Plex Sans Arabic";font-style:normal;font-weight:500;font-display:swap;src:url("./fonts/ibm-plex-sans-arabic-500-latin.woff2") format("woff2");unicode-range:U+0000-00FF, U+2000-206F, U+2190-21BB;}
+@font-face{font-family:"IBM Plex Sans Arabic";font-style:normal;font-weight:600;font-display:swap;src:url("./fonts/ibm-plex-sans-arabic-600-arabic.woff2") format("woff2");unicode-range:U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF;}
+@font-face{font-family:"IBM Plex Sans Arabic";font-style:normal;font-weight:600;font-display:swap;src:url("./fonts/ibm-plex-sans-arabic-600-latin.woff2") format("woff2");unicode-range:U+0000-00FF, U+2000-206F, U+2190-21BB;}
+@font-face{font-family:"IBM Plex Sans Arabic";font-style:normal;font-weight:700;font-display:swap;src:url("./fonts/ibm-plex-sans-arabic-700-arabic.woff2") format("woff2");unicode-range:U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF;}
+@font-face{font-family:"IBM Plex Sans Arabic";font-style:normal;font-weight:700;font-display:swap;src:url("./fonts/ibm-plex-sans-arabic-700-latin.woff2") format("woff2");unicode-range:U+0000-00FF, U+2000-206F, U+2190-21BB;}
+body.sh {
+  --sh-font-latin: "Inter", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --sh-font-ar: "IBM Plex Sans Arabic", "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-family: var(--sh-font-latin);
+  font-variant-numeric: lining-nums;
+  font-feature-settings: "lnum" 1;
+}
+html[dir="rtl"] body.sh, body.sh .sh-ar, html[dir="rtl"] .sheet, html[dir="rtl"] .mpanel {
+  font-family: var(--sh-font-ar);
+}
+
+/* ============================================================================
+   The hero: one card holding the model on top and the real scan at its foot,
+   the same structure in both, joined by dashed connectors.
+   ========================================================================= */
+#sh-hero {
+  position: absolute;
+  left: 10px; right: 10px;
+  bottom: calc(var(--sh-dock-h, 62px) + 116px);
+  height: 50%;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  pointer-events: none;
+  z-index: 4;
+  color: #1D6FA5;
+}
+#sh-hero-link { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+#sh-hero .sh-hero-tag {
+  position: absolute;
+  font-size: 10.5px; line-height: 1; font-weight: 600;
+  padding: 5px 9px; border-radius: 999px;
+  background: rgba(255, 255, 255, .96);
+  border: 1px solid var(--sh-line);
+  color: var(--sh-ink);
+  box-shadow: 0 1px 3px rgba(14, 26, 38, .07);
+  white-space: nowrap;
+}
+#sh-hero .tag-3d { top: 4px; left: 4px; }
+#sh-hero .tag-link { top: 34%; left: 4px; color: var(--sh-teal); }
+#sh-hero-img {
+  position: relative;
+  pointer-events: auto;
+  height: 42%;
+  min-height: 118px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #0E1A26;
+  border: 1px solid rgba(14, 26, 38, .16);
+  box-shadow: 0 10px 26px rgba(14, 26, 38, .16);
+  display: flex; flex-direction: column;
+}
+#sh-hero-img img { flex: 1 1 auto; min-height: 0; width: 100%; height: auto; object-fit: cover; display: block; }
+#sh-hero-img .tag-real { top: 8px; right: 8px; }
+#sh-hero-img .sh-hero-cap {
+  display: flex; flex-direction: column; gap: 1px;
+  padding: 7px 10px 8px;
+  background: #FFFFFF;
+  border-top: 1px solid var(--sh-line);
+}
+#sh-hero-img .sh-hero-cap b { font-size: 11.5px; font-weight: 650; color: var(--sh-ink); }
+#sh-hero-img .sh-hero-cap span {
+  font-size: 10.5px; line-height: 1.35; color: var(--sh-mut);
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+#sh-hero-img.empty img { display: none; }
+#sh-hero-img.empty::before {
+  content: ""; flex: 1;
+  background:
+    repeating-linear-gradient(135deg, rgba(255,255,255,.035) 0 10px, transparent 10px 20px),
+    radial-gradient(120% 90% at 50% 0%, #1a2836 0%, #0E1A26 70%);
+}
+#sh-hero-img.waiting img { opacity: 0; }
+#sh-hero-img.waiting::before {
+  content: ""; flex: 1;
+  background: linear-gradient(180deg, #16232F 0%, #0E1A26 100%);
+}
+#sh-hero-img img { transition: opacity .25s var(--sh-ease); }
+
+/* --- the hero, second pass: one honest connector, a light control shelf --- */
+body.sh #viewer [data-back], body.sh #viewer #sh-back, body.sh #sh-sub #sh-back { display: none !important; }
+body.sh #sh-sub { padding-left: 14px; }
+#sh-hero { height: 46%; bottom: 0; }
+#sh-hero .tag-3d, #sh-hero .tag-link { display: none; }
+#sh-hero .sh-hero-organ {
+  position: absolute;
+  font-size: 10.5px; line-height: 1; font-weight: 650;
+  padding: 5px 9px; border-radius: 999px;
+  background: #FFFFFF; border: 1px solid var(--sh-teal-line); color: var(--sh-teal);
+  white-space: nowrap; transform: translate(-50%, -140%);
+  box-shadow: 0 1px 3px rgba(14, 26, 38, .08);
+}
+#sh-hero-img .sh-hero-why {
+  display: block; font-size: 10px; color: var(--sh-mut);
+  margin-top: 3px;
+}
+/* the blend control: one label, light, on its own shelf above the bar */
+#sh-blend {
+  background: #FFFFFF !important;
+  border: 1px solid var(--sh-line) !important;
+  box-shadow: 0 1px 2px rgba(14, 26, 38, .05) !important;
+  border-radius: 14px !important;
+  padding: 8px 10px !important;
+}
+#sh-blend .sh-blend-ends { display: none !important; }
+#sh-blend .sh-blend-seg button { font-size: 11.5px; padding: 6px 8px; }
+#sh-blend .sh-blend-seg { gap: 4px; }
+
+/* --- Imaging lab: one organ, its stored images by modality --- */
+#sh-lab { display: none; }
+#sh-lab.on {
+  display: flex; flex-direction: column;
+  position: fixed; inset: 0; z-index: 940;
+  background: var(--sh-bg, #F4F6F8);
+  padding: calc(10px + env(safe-area-inset-top, 0px)) 0 calc(14px + env(safe-area-inset-bottom, 0px));
+  overflow: hidden;
+}
+body.sh-lab-open #sh-dock { display: none !important; }
+.sh-lab-head { display: flex; align-items: center; gap: 10px; padding: 2px 14px 10px; }
+.sh-lab-back {
+  width: 34px; height: 34px; flex: 0 0 auto; display: grid; place-items: center;
+  border-radius: 11px; border: 1px solid var(--sh-line, #E3E8ED);
+  background: #FFFFFF; color: var(--sh-ink, #0E1A26); cursor: pointer;
+}
+.sh-lab-back:active { transform: scale(.97); }
+.sh-lab-title { display: flex; flex-direction: column; min-width: 0; }
+.sh-lab-title b { font-size: 15px; line-height: 1.2; color: var(--sh-ink, #0E1A26); }
+.sh-lab-title span { font-size: 11.5px; line-height: 1.3; color: var(--sh-mut-2, #5B6673); }
+.sh-lab-tabs {
+  display: flex; gap: 6px; padding: 0 14px 10px; overflow-x: auto;
+  scrollbar-width: none; -webkit-overflow-scrolling: touch;
+}
+.sh-lab-tabs::-webkit-scrollbar { display: none; }
+.sh-lab-tab {
+  flex: 0 0 auto; font: inherit; font-size: 12px; font-weight: 600;
+  padding: 7px 12px; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--sh-line, #E3E8ED); background: #FFFFFF; color: var(--sh-mut-2, #5B6673);
+}
+.sh-lab-tab.on { background: rgba(29,111,165,.10); border-color: rgba(29,111,165,.45); color: var(--sh-teal, #1D6FA5); }
+.sh-lab-tab.none { opacity: .45; }
+.sh-lab-tab-dicom { margin-left: auto; border-style: dashed; }
+.sh-lab-stage {
+  position: relative; margin: 0 14px; border-radius: 16px; overflow: hidden;
+  background: #0E1A26; min-height: 0; flex: 1 1 auto; display: flex; align-items: center; justify-content: center;
+}
+.sh-lab-stage img { max-width: 100%; max-height: 100%; display: block; object-fit: contain; }
+.sh-lab-empty { display: none; padding: 26px 20px; text-align: center; color: #C9D3DC; }
+.sh-lab-empty b { display: block; font-size: 13px; color: #FFFFFF; margin-bottom: 6px; }
+.sh-lab-empty span { font-size: 11.5px; line-height: 1.5; }
+.sh-lab-tools { position: absolute; right: 10px; bottom: 10px; left: 10px; }
+.sh-lab-contrast {
+  display: flex; align-items: center; gap: 8px; padding: 7px 11px; border-radius: 999px;
+  background: rgba(255,255,255,.92); backdrop-filter: blur(8px);
+}
+.sh-lab-contrast span { font-size: 10.5px; font-weight: 650; color: var(--sh-mut-2, #5B6673); }
+.sh-lab-contrast input { flex: 1; accent-color: var(--sh-teal, #1D6FA5); }
+.sh-lab-cap { padding: 10px 16px 0; }
+.sh-lab-cap b { display: block; font-size: 13px; color: var(--sh-ink, #0E1A26); }
+.sh-lab-cap span { display: block; font-size: 11.5px; line-height: 1.45; color: var(--sh-mut-2, #5B6673); margin-top: 3px; }
+.sh-lab-pearl {
+  margin: 10px 14px 0; padding: 10px 12px; border-radius: 12px;
+  background: #FFFFFF; border: 1px solid var(--sh-line, #E3E8ED); border-left: 3px solid var(--sh-teal, #1D6FA5);
+}
+.sh-lab-pearl b { font-size: 10.5px; letter-spacing: .02em; color: var(--sh-teal, #1D6FA5); }
+.sh-lab-pearl p { margin: 4px 0 0; font-size: 11.5px; line-height: 1.45; color: var(--sh-ink, #0E1A26); }
+.sh-lab-others { padding: 12px 14px 0; }
+.sh-lab-others > b { font-size: 10.5px; color: var(--sh-mut-2, #5B6673); }
+.sh-lab-row { display: flex; gap: 8px; overflow-x: auto; padding-top: 7px; scrollbar-width: none; }
+.sh-lab-row::-webkit-scrollbar { display: none; }
+.sh-lab-thumb {
+  flex: 0 0 auto; width: 74px; padding: 0; border-radius: 10px; overflow: hidden; cursor: pointer;
+  border: 1px solid var(--sh-line, #E3E8ED); background: #FFFFFF;
+}
+.sh-lab-thumb img { display: block; width: 100%; height: 52px; object-fit: cover; }
+.sh-lab-thumb span { display: block; font-size: 10px; padding: 4px 0 5px; color: var(--sh-mut-2, #5B6673); }
+
+/* --- hero as the card itself: 3D window on top, the scan under it, one seam --- */
+#sh-hero {
+  position: absolute; left: 8px; right: 8px; top: 6px;
+  bottom: calc(var(--sh-dock-h, 62px) + 10px) !important;
+  height: auto !important;
+  display: flex; flex-direction: column;
+  background: transparent; border: 0 !important; box-shadow: none !important; padding: 0 !important;
+}
+#sh-hero .sh-hero-3d { position: relative; flex: 0 0 41%; min-height: 0; }
+#sh-hero .sh-hero-3d::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  border: 1px solid rgba(29,111,165,.16); border-top-color: rgba(29,111,165,.26);
+  border-radius: 18px 18px 0 0;
+}
+#sh-hero #sh-blend {
+  position: relative !important; left: auto !important; right: auto !important; bottom: auto !important;
+  margin: -23px 8px 0 !important; z-index: 6;
+}
+#sh-hero #sh-hero-img {
+  position: relative; z-index: 4; flex: 1 1 auto; min-height: 0;
+  margin: 0 8px 0 !important; border-radius: 0 0 18px 18px !important;
+  border: 1px solid var(--sh-line); border-top: 0; background: #0E1A26;
+}
+#sh-hero #sh-hero-img img { object-fit: contain !important; background: #0E1A26; }
+#sh-hero #sh-canvas-actions {
+  position: relative !important; left: auto !important; right: auto !important; bottom: auto !important;
+  margin: 8px 0 0 !important; justify-content: center; display: flex; gap: 8px;
+}
+#sh-hero .sh-hero-cap { background: #FFFFFF; }
+#sh-hero .sh-hero-cap span {
+  display: -webkit-box !important; -webkit-line-clamp: 3; -webkit-box-orient: vertical;
+  overflow: hidden; white-space: normal !important;
+}
+#sh-hero { bottom: 2px !important; }
+#sh-hero #sh-blend { margin: -19px 8px 0 !important; padding: 6px 8px !important; gap: 5px !important; border-radius: 12px !important; }
+#sh-hero #sh-blend .sh-blend-seg button { padding: 6px 8px !important; font-size: 11.5px !important; }
+#sh-hero .sh-hero-cap span { -webkit-line-clamp: 2 !important; }
+/* the slider gets its own inset so the thumb never touches the card edge */
+#sh-hero #sh-blend input[type="range"] { width: calc(100% - 20px) !important; margin: 0 10px !important; }
+#sh-hero #sh-hero-img .sh-hero-why { display: none !important; }
+/* the scan plate: a deliberate matte, not a letterbox that failed to fit */
+#sh-hero #sh-hero-img { background: #0B141C !important; }
+#sh-hero #sh-hero-img img { padding: 10px !important; box-sizing: border-box; }
+
+/* --- Imaging lab, usable pass: fit the stage to the image, browse within a modality --- */
+#sh-lab.on { overflow-y: auto; }
+.sh-lab-stage { flex: 0 0 auto !important; max-height: 52vh; aspect-ratio: 4 / 3; }
+.sh-lab-stage img { width: 100%; height: 100%; object-fit: contain; }
+.sh-lab-nav { position: absolute; inset: 0; pointer-events: none; }
+.sh-lab-nav button {
+  pointer-events: auto; position: absolute; top: 50%; transform: translateY(-50%);
+  width: 34px; height: 34px; border-radius: 999px; cursor: pointer;
+  border: 1px solid rgba(255,255,255,.35); background: rgba(14,26,38,.55); color: #fff;
+  font-size: 20px; line-height: 1; display: grid; place-items: center; backdrop-filter: blur(6px);
+}
+.sh-lab-nav .sh-lab-prev { left: 8px; }
+.sh-lab-nav .sh-lab-next { right: 8px; }
+.sh-lab-nav button[disabled] { opacity: .3; cursor: default; }
+.sh-lab-thumb.on { border-color: var(--sh-teal, #1D6FA5); box-shadow: 0 0 0 2px rgba(29,111,165,.28); }
+.sh-lab-tab { white-space: nowrap; }
+/* the contrast control sits under the scan, never over it */
+.sh-lab-tools { position: static !important; margin: 8px 0 0 !important; }
+.sh-lab-contrast { background: #FFFFFF; border: 1px solid var(--sh-line, #E3E8ED); }
+.sh-lab-contrast input { width: auto; flex: 1; }
+.sh-lab-stage { flex-direction: column; }
+.sh-lab-tools { padding: 0 14px; }
+.sh-lab-contrast { margin: 8px 0 0; }
+/* the DICOM tab stays in the row at every width: another way of looking at the same organ */
+.sh-lab-tab-dicom { margin-left: 0 !important; }
+/* a deliberate matte: the scan sits on a lighter plate, with an even margin, so the bars read as a frame */
+.sh-lab-stage { background: #1B2836 !important; padding: 10px; }
+.sh-lab-stage img { border-radius: 8px; }
+
+/* ---- desktop port, step 1 ------------------------------------------------
+   At 900 and up the shell keeps its own bar, sub-bar, rail and columns; the
+   app's own desktop chrome has to stop drawing over the working surface.
+   Nothing is removed: every control the old chrome carried is re-homed here
+   (poses and zoom stay as a strip under the model, layers in the Model card,
+   the model switch in the Model card, the screen title in the sub-bar pill). */
+@media (min-width: 900px) {
+  body.sh #stage .topbar { display: none !important; }
+  body.sh #vseg { display: none !important; }
+  body.sh .layer#viewer.active > .vtabs { display: none !important; }
+  body.sh .layer#viewer.active > .vtools {
+    display: flex !important;
+    position: absolute !important;
+    left: 12px; right: 12px;
+    top: auto !important;
+    bottom: 10px !important;
+    height: 44px;
+    margin: 0 !important;
+    padding: 0 2px !important;
+    gap: 7px;
+    align-items: center;
+    overflow-x: auto !important;
+    overflow-y: hidden;
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+    z-index: 9 !important;
+    scrollbar-width: none;
+  }
+  body.sh .layer#viewer.active > .vtools::-webkit-scrollbar { display: none; }
+  body.sh .layer#viewer.active > .vtools > .chip {
+    flex: 0 0 auto;
+    height: 32px !important;
+    min-width: 0 !important;
+    padding: 0 13px !important;
+    font-size: 12px !important;
+    white-space: nowrap !important;
+    border-radius: 999px;
+  }
+  body.sh .layer#viewer.active > .vtools > .vsep { display: none !important; }
+  body.sh .layer#viewer.active > #viewer-host { inset: 0 0 62px 0 !important; margin: 0 !important; }
+  body.sh #viewer .vpanel { max-height: calc(100% - 74px); }
+  body.sh #viewer.active #viewer-status { bottom: 68px !important; }
+}
+
+/* ---- desktop port, step 2: the shell owns the working surface ------------
+   The app pins its viewer to the viewport (100dvh) and lays itself out in its
+   own two-column grid. Inside the shell's column that overflows. Here the
+   viewer becomes a grid the shell sizes: model on the left, the card as the
+   right-hand column, poses as a strip under the model, and the app's layer
+   panel summoned from the Model card instead of parked over the model. */
+@media (min-width: 900px) {
+  body.sh .layer#viewer { height: 100% !important; max-height: 100% !important; }
+  body.sh .layer#viewer.active {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) 372px;
+    grid-template-rows: minmax(0, 1fr) auto;
+    column-gap: 16px;
+    align-content: stretch;
+    padding: 12px 14px 12px 0 !important;
+    box-sizing: border-box;
+    height: 100% !important;
+    max-height: 100% !important;
+  }
+  body.sh .layer#viewer.active > #viewer-host {
+    grid-column: 1; grid-row: 1;
+    margin: 0 !important; min-height: 0 !important;
+  }
+  body.sh .layer#viewer.active > .vtools {
+    grid-column: 1; grid-row: 2;
+    position: static !important; inset: auto !important;
+    margin: 8px 0 0 !important;
+    height: 40px !important;
+  }
+  body.sh .layer#viewer.active > .vpanel { display: none !important; }
+  body.sh .layer#viewer.active > #sh-hero {
+    position: static !important;
+    grid-column: 2; grid-row: 1 / 3;
+    left: auto; right: auto; top: auto; bottom: auto;
+    height: auto !important; min-height: 0;
+    justify-content: flex-start;
+    pointer-events: auto;
+  }
+}
+
+</style>
 </head>
 <body>
 <a class="skip-link" id="skip-link" href="#stage">Skip to main content</a>
@@ -123,11 +2119,6 @@
      top of the canvas side: the panel takes the right in English and the left in Arabic, so the button goes
      to the opposite corner. It carries its own colours, because the default button background made the
      glyph almost invisible. */
-  /* v202: on a wide screen the toggle sits at the top of the canvas (v199), which is the corner the two map
-     tags start from, so the button covered the first words of both. The tags step to its right. */
-  @media (min-width: 900px) {
-    #map .scan-tag, #map .hint-pill, #map-stage .scan-tag, #map-stage .hint-pill { left: 76px !important; }
-  }
   @media (min-width: 900px) {
     html body #sheet-toggle { position: fixed !important; top: 88px !important; bottom: auto !important; left: 20px !important; right: auto !important;
       width: 44px !important; height: 44px !important; z-index: 40 !important;
@@ -1540,7 +3531,7 @@ document.addEventListener("DOMContentLoaded", function () {
   document.querySelectorAll("[data-open]").forEach((b) => b.addEventListener("click", () => go(b.dataset.open)));
 
   /* ---------- v80: sharing, contact, and the visible error state ---------- */
-  const APP_VERSION = "v202";
+  const APP_VERSION = "v203";
   /* v107: share links follow the page they are made on, so a preview build shares preview links
      and the live site shares live links. Falls back to the published URL if the origin is odd. */
   const SITE_URL = (function () {
@@ -2990,6 +4981,43 @@ document.addEventListener("DOMContentLoaded", function () {
     const fxOn = () => !!(window.RadiEyeFx && window.RadiEyeFx.isOn && window.RadiEyeFx.isOn());
 
     let cur = null, mode = "normal", posed = false;
+      /* v203: the shell shows named callouts on the model and needs the body to open up while they
+         are up. It gets one function, not the scene. Each mesh keeps its own material; the original
+         is remembered on the mesh and put back exactly on release, so the other body is untouched. */
+      window.RADIEYE_SET_CAT_OPACITY = function (cat, opacity) {
+        if (!cur || !cur.scene) return 0;
+        var want = String(cat).toLowerCase(), n = 0;
+        cur.scene.traverse(function (o) {
+          if (!o.isMesh || !o.material) return;
+          if (String((o.userData && o.userData.cat) || "").toLowerCase() !== want) return;
+          if (!o.userData.__shMat0) {
+            o.userData.__shMat0 = o.material;
+            o.material = o.material.clone();
+            o.material.userData = o.material.userData || {};
+          }
+          o.material.transparent = true;
+          o.material.opacity = opacity;
+          o.material.depthWrite = false;
+          o.material.needsUpdate = true;
+          n++;
+        });
+        if (n && typeof markDirty === "function") markDirty();
+        return n;
+      };
+      window.RADIEYE_RESET_CAT_OPACITY = function (cat) {
+        if (!cur || !cur.scene) return 0;
+        var want = String(cat).toLowerCase(), n = 0;
+        cur.scene.traverse(function (o) {
+          if (!o.isMesh || !o.userData || !o.userData.__shMat0) return;
+          if (String((o.userData.cat) || "").toLowerCase() !== want) return;
+          if (o.material && o.material.dispose) o.material.dispose();
+          o.material = o.userData.__shMat0;
+          delete o.userData.__shMat0;
+          n++;
+        });
+        if (n && typeof markDirty === "function") markDirty();
+        return n;
+      };
     const hidden = new Set();
     /* v131: one sentence describing the scene, for the canvas label and the live region. It is called
        only on meaningful state changes - organ picked or cleared, view changed, pose applied, layer
@@ -7917,6 +9945,10 @@ document.addEventListener("DOMContentLoaded", function () {
   }
   // The live-feed loader and the articles module live in later script blocks; they need these handles.
   window.RADIEYE_OPEN_SECTION = openSection;
+  /* v203: the shell drives the same screens; these are the app's own functions, not copies. */
+  window.RADIEYE_GO = go;
+  window.RADIEYE_BACK = back;
+  window.RADIEYE_MENU = openMenu;
   /* v180: the Arabic slice. Direction and language go on the containers the slice owns, then one
      sweep translates what the app rendered; the observer keeps dynamically rebuilt panels, the name
      bar and the dock in Arabic without a second i18n mechanism. */
@@ -10919,5 +12951,1945 @@ window.showRadiEyeToast = function(msg) {
 <script src="./js/v194-card.js"></script>
 <script src="./js/v195-card.js"></script>
 <script src="./js/v202-find.js" defer></script>
+<script id="sh-js">
+/* ============================================================================
+   RadiEye v203 — application shell behaviour
+   Builds the frame (top bar, rail, context column, panel stack), keeps the
+   existing screens as the working surface in the middle, and drives them through
+   the app's own functions. No content, data or licence is touched here.
+   ========================================================================= */
+(function () {
+  "use strict";
+
+  var doc = document;
+  var LANG = "en";
+  var LANGS = { en: "en", ar: "ar" };
+
+  /* ---------- icons ------------------------------------------------------ */
+  var I = {
+    home: '<path d="M4 11.2 12 4l8 7.2V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/>',
+    map: '<circle cx="12" cy="5" r="2.2"/><path d="M12 8v6M8.5 20l3.5-6 3.5 6M7 11h10"/>',
+    cube: '<path d="M12 3 20 7.2v9.6L12 21 4 16.8V7.2z"/><path d="M12 12 20 7.2M12 12v9M12 12 4 7.2"/>',
+    cases: '<rect x="3.5" y="6" width="17" height="13" rx="2"/><path d="M8 6V4.8A1.8 1.8 0 0 1 9.8 3h4.4A1.8 1.8 0 0 1 16 4.8V6"/><path d="M7 12h10"/>',
+    ladder: '<path d="M7 3v18M17 3v18M7 8h10M7 13h10M7 18h10"/>',
+    pose: '<circle cx="12" cy="4.5" r="2"/><path d="M12 6.5v6l-3 4M12 12.5l3 4M8 9h8"/>',
+    physio: '<path d="M3 12h4l2-5 3 10 2.5-6 1.5 3h5"/>',
+    topic: '<path d="M5 4h9l5 5v11a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/><path d="M14 4v5h5M8 13h8M8 17h5"/>',
+    article: '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/>',
+    progress: '<path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/>',
+    dicom: '<rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M8 9v6M12 9v6M16 9v6"/>',
+    search: '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',
+    settings: '<circle cx="12" cy="12" r="3.2"/><path d="M12 3v2.4M12 18.6V21M4.2 7.5l2 1.2M17.8 15.3l2 1.2M4.2 16.5l2-1.2M17.8 8.7l2-1.2"/>',
+    menu: '<path d="M4 7h16M4 12h16M4 17h10"/>',
+    back: '<path d="M15 5l-7 7 7 7"/>',
+    chev: '<path d="M9 6l6 6-6 6"/>',
+    layers: '<path d="M12 3 3 8l9 5 9-5z"/><path d="M3 13l9 5 9-5"/>',
+    list: '<rect x="3.6" y="4.2" width="16.8" height="4.6" rx="1.4"/><rect x="3.6" y="10.4" width="16.8" height="4.6" rx="1.4"/><rect x="3.6" y="16.6" width="10.4" height="3.2" rx="1.2"/>',
+    panels: '<rect x="3.5" y="4.5" width="7" height="15" rx="1.6"/><rect x="13" y="4.5" width="7.5" height="15" rx="1.6"/>',
+    scan: '<path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"/><path d="M4 12h16"/>',
+    ruler: '<path d="M3 9.5 9.5 3 21 14.5 14.5 21z"/><path d="M7 8l1.8 1.8M10 5l1.8 1.8M11 12l1.8 1.8M14 9l1.8 1.8"/>',
+    globe: '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.6 2.4 14.4 0 17-2.4-2.6-2.4-14.4 0-17z"/>'
+  };
+  function ico(name, size) {
+    var s = size || 17;
+    return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
+      'stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (I[name] || "") + "</svg>";
+  }
+
+  /* ---------- bilingual labels ------------------------------------------- */
+  /* The Arabic strings are the ones the app already uses in its own menu, so the
+     shell and the app name a screen the same way. */
+  var T = {
+    home: { en: "Home", ar: "الرئيسية" },
+    learn: { en: "Learn", ar: "تعلّم" },
+    cases: { en: "Cases", ar: "الحالات" },
+    anatomy: { en: "Anatomy", ar: "التشريح" },
+    casesQNav: { en: "Cases & quizzes", ar: "الحالات والاختبارات" },
+    quizzes: { en: "Quizzes", ar: "الاختبارات" },
+    dicom: { en: "DICOM viewer", ar: "عارض DICOM" },
+    hero3d: { en: "Interactive 3D model", ar: "مجسم 3D تفاعلي" },
+    lab: { en: "Imaging lab", ar: "معمل الأشعة" },
+    heroWhy: { en: "The line ends on the whole scan: the image has no marked point.", ar: "الخط بينتهي على الصورة كلها: مفيش نقطة معلّمة في الأشعة." },
+    back: { en: "Back", ar: "رجوع" },
+    contrast: { en: "Contrast", ar: "التباين" },
+    pearl: { en: "Linked clinical pearl", ar: "ملاحظة سريرية مرتبطة" },
+    others: { en: "Stored images for this organ", ar: "صور العضو المحفوظة" },
+    heroLink: { en: "Live link", ar: "ربط متزامن مباشر" },
+    heroReal: { en: "The real scan", ar: "الأشعة الحقيقية" },
+    heroNoImg: { en: "No stored image for this organ yet.", ar: "مفيش صورة محفوظة للعضو دا لسه." },
+    atlas: { en: "Anatomy atlas", ar: "الأطلس التشريحي" },
+    settings: { en: "Settings", ar: "الإعدادات" },
+    search: { en: "Search organs", ar: "ابحث عن عضو" },
+    map: { en: "Body map", ar: "خريطة الجسم" },
+    viewer: { en: "3D anatomy", ar: "التشريح ثلاثي الأبعاد" },
+    ladders: { en: "Modality ladders", ar: "السلالم التشخيصية" },
+    positioning: { en: "Imaging positions", ar: "وضعيات التصوير" },
+    physio: { en: "Physiology", ar: "الفسيولوجيا" },
+    topics: { en: "Topics", ar: "موضوعات تعليمية" },
+    articles: { en: "Articles", ar: "مقالات" },
+    progress: { en: "My progress", ar: "تقدّمي" },
+    organ: { en: "Organ card", ar: "بطاقة العضو" },
+    intro: { en: "RadiEye", ar: "RadiEye" },
+    casesQ: { en: "Clinical cases & quizzes", ar: "الحالات والاختبارات" },
+    allTools: { en: "All tools", ar: "كل الأدوات" },
+    imaging: { en: "Medical imaging", ar: "التصوير الطبي" },
+    dicomCard: { en: "DICOM slice viewer", ar: "عارض شرائح DICOM" },
+    progressCard: { en: "Learning progress", ar: "تقدّم التعلّم" },
+    modelCard: { en: "Model", ar: "المجسّم" },
+    quizCard: { en: "Quiz scores", ar: "نتائج الاختبارات" },
+    positions: { en: "Positions", ar: "الوضعيات" },
+    compare: { en: "Compare", ar: "قارن" },
+    clinical: { en: "Clinical mode", ar: "الوضع السريري" },
+    offlineOn: { en: "Offline ready", ar: "يعمل دون اتصال" },
+    offlineOff: { en: "First visit", ar: "أول زيارة" },
+    openOrgan: { en: "Open the organ card", ar: "افتح بطاقة العضو" },
+    openDock: { en: "Open the dock", ar: "افتح الشريط" },
+    openPage: { en: "Full DICOM page", ar: "صفحة DICOM الكاملة" },
+    answer: { en: "Answer", ar: "أجب" },
+    pickOrgan: { en: "Pick an organ on the body map to see its imaging here.", ar: "اختر عضوًا من خريطة الجسم لعرض تصويره هنا." },
+    dueReview: { en: "Due for review", ar: "مستحق للمراجعة" },
+    quizScore: { en: "Quiz score", ar: "نتيجة الاختبار" },
+    explored: { en: "Organs explored", ar: "أعضاء تم استكشافها" },
+    casesReviewed: { en: "Cases reviewed", ar: "حالات تمت مراجعتها" },
+    accuracy: { en: "Quiz accuracy", ar: "دقة الإجابات" },
+    focus: { en: "Needs focus", ar: "يحتاج تركيزًا" },
+    noFocus: { en: "Nothing below 70% yet.", ar: "لا شيء تحت 70% بعد." },
+    disclaimer: { en: "Educational use only. Not for clinical diagnosis.", ar: "للاستخدام التعليمي فقط. ليس للتشخيص." },
+    sources: { en: "Sources & review", ar: "المصادر والمراجعة" },
+    dicomNote: { en: "Opens local .dcm files with window/level, HU and measurement. Files stay on this device.", ar: "يفتح ملفات .dcm محليًا مع النافذة/المستوى وHU والقياس. الملفات تبقى على جهازك." },
+    organCount: { en: "organs", ar: "عضوًا" }
+  };
+  function t(key) {
+    var o = T[key];
+    if (!o) return key;
+    return LANG === "ar" ? o.ar : o.en;
+  }
+  function tAlt(key) {
+    var o = T[key];
+    if (!o) return "";
+    return LANG === "ar" ? o.en : o.ar;
+  }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  /* ---------- app handles ------------------------------------------------ */
+  function go(layer) { if (typeof window.RADIEYE_GO === "function") window.RADIEYE_GO(layer); }
+  function back() { if (typeof window.RADIEYE_BACK === "function") window.RADIEYE_BACK(); }
+  function openSection(name) {
+    if (typeof window.RADIEYE_OPEN_SECTION === "function") window.RADIEYE_OPEN_SECTION(name);
+  }
+  function openOrgan(id) {
+    if (typeof window.RADIEYE_OPEN_ORGAN === "function" && id) window.RADIEYE_OPEN_ORGAN(id);
+  }
+  function openMenu() { if (typeof window.RADIEYE_MENU === "function") window.RADIEYE_MENU(); }
+  function openCase(title) { if (typeof window.RADIEYE_OPEN_CASE === "function") window.RADIEYE_OPEN_CASE(title); }
+  function quickQuiz() {
+    if (typeof window.openRadiEyeQuickQuiz === "function" && window.RADIEYE_ORGANS) {
+      window.openRadiEyeQuickQuiz(window.RADIEYE_ORGANS, window.RADIEYE_OPEN_ORGAN);
+    }
+  }
+  function openSearch() {
+    if (typeof window.openRadiEyeSearch === "function" && window.RADIEYE_ORGANS) {
+      window.openRadiEyeSearch(window.RADIEYE_ORGANS, window.RADIEYE_CASES || [], window.RADIEYE_OPEN_ORGAN);
+    }
+  }
+  function openDicomDock() {
+    go("viewer");
+    setTimeout(function () {
+      var b = doc.getElementById("v-dicom-dock");
+      if (b) b.click();
+    }, 420);
+  }
+  function openImagingTab() {
+    go("viewer");
+    setTimeout(function () {
+      var b = doc.querySelector('.vtabs .chip[data-tab="img"]');
+      if (b) b.click();
+    }, 420);
+  }
+
+  /* ---------- storage readers (the app's own keys) ------------------------ */
+  function readJSON(key, fallback) {
+    try { return JSON.parse(localStorage.getItem(key) || "") || fallback; } catch (e) { return fallback; }
+  }
+  function seenSet() {
+    var a = readJSON("radieye_seen", []);
+    return new Set(Array.isArray(a) ? a : []);
+  }
+  function casesDoneSet() {
+    var a = readJSON("radieye_cases_done", []);
+    return new Set(Array.isArray(a) ? a : []);
+  }
+  function quizStats() { return readJSON("radieye_quiz_stats", {}); }
+  function organs() { return window.RADIEYE_ORGANS || []; }
+  function cases() { return window.RADIEYE_CASES || []; }
+  function organById(id) {
+    var list = organs();
+    for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+    return null;
+  }
+  function systemOf(id) {
+    var m = window.RADIEYE_SYS || {};
+    return m[id] || "";
+  }
+
+  /* ---------- navigation model ------------------------------------------- */
+  /* Four sections, the way the new structure folds the old seven:
+     Anatomy (body map + 3D + topics/articles), Imaging Lab (with DICOM inside it),
+     Cases & quizzes, My progress. Settings lives in the account menu, not the bar. */
+  var NAV = [
+    { key: "anatomy", run: function () { go("map"); } },
+    { key: "lab", run: function () { labOpen(window.RADIEYE_HERO_ORGAN || window.RADIEYE_CUR_ORGAN); } },
+    { key: "casesQNav", run: function () { openSection("cases"); } },
+    { key: "progress", run: function () { openSection("progress"); } }
+  ];
+  var RAIL = [
+    { key: "home", icon: "home", run: function () { go("map"); } },
+    { key: "map", icon: "map", run: function () { go("map"); } },
+    { key: "viewer", icon: "cube", run: function () { go("viewer"); } },
+    { sep: true },
+    { key: "cases", icon: "cases", run: function () { openSection("cases"); } },
+    { key: "quizzes", icon: "topic", run: function () { quickQuiz(); } },
+    { key: "ladders", icon: "ladder", run: function () { openSection("ladders"); } },
+    { key: "positioning", icon: "pose", run: function () { openSection("positioning"); } },
+    { key: "physio", icon: "physio", run: function () { openSection("physio"); } },
+    { key: "topics", icon: "topic", run: function () { openSection("topics"); } },
+    { key: "articles", icon: "article", run: function () { openSection("articles"); } },
+    { key: "progress", icon: "progress", run: function () { openSection("progress"); } },
+    { sep: true },
+    { key: "search", icon: "search", run: function () { openSearch(); } },
+    { key: "dicom", icon: "dicom", run: function () { openDicomDock(); } },
+    { key: "settings", icon: "settings", run: function () { openMenu(); } }
+  ];
+  var TOOLS = [
+    { icon: "cube", key: "viewer", run: function () { go("viewer"); } },
+    { icon: "map", key: "map", run: function () { go("map"); } },
+    { icon: "dicom", key: "dicom", run: function () { openDicomDock(); } },
+    { icon: "scan", key: "ladders", run: function () { openImagingTab(); } },
+    { icon: "ladder", key: "positioning", run: function () { openSection("positioning"); } },
+    { icon: "ruler", key: "progress", run: function () { window.location.href = "./dicom-viewer.html"; } }
+  ];
+  /* The tool rows name a screen; the last one is the DICOM page's own measurement tool. */
+  var TOOL_LABEL = {
+    viewer: { en: "3D viewer", ar: "المجسّم ثلاثي الأبعاد" },
+    map: { en: "Body map", ar: "خريطة الجسم" },
+    dicom: { en: "DICOM", ar: "DICOM" },
+    ladders: { en: "Cross-sections", ar: "المقاطع العرضية" },
+    positioning: { en: "Positions", ar: "الوضعيات" },
+    progress: { en: "Measurements", ar: "القياسات" }
+  };
+  function toolLabel(k) {
+    var o = TOOL_LABEL[k];
+    return o ? (LANG === "ar" ? o.ar : o.en) : k;
+  }
+
+  /* ---------- chrome ----------------------------------------------------- */
+  var el = {};
+  function build() {
+    doc.documentElement.classList.add("sh");
+    doc.body.classList.add("sh");
+    /* light is the primary mode now; a stored dark or night choice is kept */
+    try {
+      var storedTheme = localStorage.getItem("radieye_theme");
+      if (!storedTheme || storedTheme === "system") doc.documentElement.setAttribute("data-theme", "light");
+    } catch (e) {}
+
+    var bar = doc.createElement("header");
+    bar.id = "sh-bar";
+    bar.innerHTML =
+      '<button class="sh-brand" id="sh-brand" type="button" title="RadiEye">' +
+        '<span class="sh-mark">' + ico("globe", 16) + "</span>" +
+        '<span class="sh-bt"><span class="sh-name">RadiEye</span>' +
+          '<span class="sh-sub">Anatomy · Radiology · CT/MRI</span></span>' +
+      "</button>" +
+      '<nav class="sh-nav" id="sh-nav" aria-label="Sections"></nav>' +
+      '<div class="sh-bar-right">' +
+        '<button class="sh-icon-btn" id="sh-btn-left" type="button" aria-label="' + esc(t("search")) + '">' + ico("search", 16) + "</button>" +
+        '<button class="sh-user" id="sh-user" type="button" title="Dr. Zahraa Jamal">' +
+          '<span class="sh-avatar">ZJ</span><span class="sh-user-name">Dr. Zahraa Jamal</span>' +
+        "</button>" +
+        '<div class="sh-lang" role="group" aria-label="Language">' +
+          '<button type="button" data-lang="ar" aria-pressed="false">AR</button>' +
+          '<button type="button" data-lang="en" aria-pressed="false">EN</button>' +
+        "</div>" +
+        '<button class="sh-status" id="sh-clinical" data-tone="teal" type="button" aria-pressed="false">' +
+          '<span class="sh-status-long">' + esc(t("clinical")) + "</span></button>" +
+        '<span class="sh-status" id="sh-offline" data-tone="amber" role="status">' +
+          '<span class="sh-status-long">' + esc(t("offlineOff")) + "</span></span>" +
+        '<button class="sh-icon-btn" id="sh-menu-btn" type="button" aria-label="Menu" aria-expanded="false">' + ico("menu", 17) + "</button>" +
+      "</div>";
+    doc.body.insertBefore(bar, doc.body.firstChild);
+
+    var rail = doc.createElement("aside");
+    rail.id = "sh-rail";
+    rail.setAttribute("aria-label", "Tools");
+    doc.body.insertBefore(rail, bar.nextSibling);
+
+    var sub = doc.createElement("div");
+    sub.id = "sh-sub";
+    sub.innerHTML =
+      '<button class="sh-icon-btn" id="sh-back" type="button" aria-label="Back" style="width:28px;height:28px">' + ico("back", 15) + "</button>" +
+      '<span class="sh-pill" id="sh-pill">' +
+        '<span class="sh-pill-dot">' + ico("cube", 10) + "</span>" +
+        '<b id="sh-pill-main">Interactive 3D</b><span id="sh-pill-sub"></span>' +
+      "</span>" +
+      '<div class="sh-sub-actions">' +
+        '<button class="sh-chip" type="button" id="sh-chip-pos">' + ico("pose", 14) + '<span>' + esc(t("positions")) + "</span></button>" +
+        '<button class="sh-chip" type="button" id="sh-chip-cmp">' + ico("ladder", 14) + '<span>' + esc(t("compare")) + "</span></button>" +
+      "</div>";
+    doc.body.insertBefore(sub, rail.nextSibling);
+
+    var left = doc.createElement("aside");
+    left.id = "sh-left";
+    left.setAttribute("aria-label", "Context");
+    doc.body.insertBefore(left, sub.nextSibling);
+
+    var right = doc.createElement("aside");
+    right.id = "sh-right";
+    right.setAttribute("aria-label", "Panels");
+    doc.body.insertBefore(right, left.nextSibling);
+
+    var scrim = doc.createElement("div");
+    scrim.id = "sh-scrim";
+    doc.body.appendChild(scrim);
+
+    var dock = doc.createElement("nav");
+    dock.id = "sh-dock";
+    dock.setAttribute("aria-label", "Screen tools");
+    doc.body.appendChild(dock);
+
+    var navsheet = doc.createElement("div");
+    navsheet.id = "sh-navsheet";
+    doc.body.appendChild(navsheet);
+
+    el.bar = bar; el.rail = rail; el.sub = sub; el.left = left; el.right = right;
+    el.nav = bar.querySelector("#sh-nav");
+    el.scrim = scrim; el.navsheet = navsheet; el.dock = dock;
+  }
+
+  /* ---------- nav + rail ------------------------------------------------- */
+  function renderNav() {
+    el.nav.innerHTML = "";
+    el.navsheet.innerHTML = "";
+    NAV.forEach(function (n) {
+      var b = doc.createElement("button");
+      b.type = "button";
+      b.className = "sh-nav-item";
+      b.dataset.nav = n.key;
+      b.innerHTML = "<b>" + esc(LANG === "ar" ? T[n.key].ar : T[n.key].en) + "</b><small>" +
+        esc(LANG === "ar" ? T[n.key].en : T[n.key].ar) + "</small>";
+      b.addEventListener("click", function () {
+        closeNav();
+        n.run();
+      });
+      el.nav.appendChild(b);
+      el.navsheet.appendChild(b.cloneNode(true));
+    });
+    el.navsheet.querySelectorAll("[data-nav]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        closeNav();
+        var k = b.dataset.nav;
+        NAV.forEach(function (n) { if (n.key === k) n.run(); });
+      });
+    });
+  }
+  function renderRail() {
+    el.rail.innerHTML = "";
+    RAIL.forEach(function (r) {
+      if (r.sep) {
+        var s = doc.createElement("span");
+        s.className = "sh-rail-sep";
+        el.rail.appendChild(s);
+        return;
+      }
+      var b = doc.createElement("button");
+      b.type = "button";
+      b.className = "sh-rail-btn";
+      b.dataset.rail = r.key;
+      b.setAttribute("data-tip", LANG === "ar" ? T[r.key].ar : T[r.key].en);
+      b.setAttribute("aria-label", LANG === "ar" ? T[r.key].ar : T[r.key].en);
+      b.innerHTML = ico(r.icon, 18);
+      b.addEventListener("click", r.run);
+      el.rail.appendChild(b);
+    });
+  }
+
+  /* ---------- left column ------------------------------------------------ */
+  function card(id, titleKey, arNote) {
+    var c = doc.createElement("section");
+    c.className = "sh-card";
+    c.id = id;
+    c.innerHTML =
+      '<div class="sh-card-head"><h3>' + esc(LANG === "ar" ? T[titleKey].ar : T[titleKey].en) + "</h3>" +
+      (arNote ? '<span class="sh-card-ar">' + esc(LANG === "ar" ? T[titleKey].en : T[titleKey].ar) + "</span>" : "") +
+      '<button class="sh-head-btn" type="button" aria-label="Collapse">' + ico("chev", 14) + "</button></div>" +
+      '<div class="sh-card-body"></div>';
+    var head = c.querySelector(".sh-head-btn");
+    head.addEventListener("click", function () {
+      c.classList.toggle("is-collapsed");
+      head.style.transform = c.classList.contains("is-collapsed") ? "rotate(-90deg)" : "";
+    });
+    return c;
+  }
+
+  function renderLeft() {
+    el.left.innerHTML = "";
+    var c1 = card("sh-cases", "casesQ", true);
+    var body1 = c1.querySelector(".sh-card-body");
+
+    var done = casesDoneSet();
+    var list = cases().slice(0, 4);
+    if (!list.length) {
+      body1.innerHTML = '<p class="sh-empty">No cases in this build.</p>';
+    }
+    list.forEach(function (c) {
+      var isDone = done.has(c.title);
+      var thumb = c.src || c.img;
+      var row = doc.createElement("button");
+      row.type = "button";
+      row.className = "sh-row";
+      row.innerHTML =
+        (thumb ? '<img class="sh-thumb" src="' + esc(thumb) + '" alt="" loading="lazy">'
+               : '<span class="sh-row-ico">' + ico("cases", 14) + "</span>") +
+        '<span class="sh-row-main"><b>' + esc(c.title) + "</b><small>" +
+          esc((c.modality || "") + (systemOf(c.organ) ? " · " + systemOf(c.organ) : "")) + "</small>" +
+          '<span class="sh-track" style="margin-top:5px"><i style="width:' + (isDone ? 100 : 0) + '%"></i></span>' +
+        "</span>" + '<span class="sh-chev">' + ico("chev", 13) + "</span>";
+      row.addEventListener("click", function () {
+        openCase(c.title);
+        closeDrawers();
+      });
+      body1.appendChild(row);
+    });
+
+    var stats = quizStats();
+    var right = 0, wrong = 0, due = 0, now = Date.now();
+    Object.keys(stats).forEach(function (k) {
+      var s = stats[k] || {};
+      right += s.right || 0; wrong += s.wrong || 0;
+      if ((s.nextDue || 0) <= now) due++;
+    });
+    var total = right + wrong;
+    var pct = total ? Math.round((right / total) * 100) : 0;
+
+    var qRow = doc.createElement("div");
+    qRow.className = "sh-row";
+    qRow.style.cursor = "default";
+    qRow.innerHTML =
+      '<span class="sh-row-ico">' + ico("progress", 14) + "</span>" +
+      '<span class="sh-row-main"><b>' + esc(t("quizScore")) + "</b><small>" +
+        (total ? esc(right + " / " + total + " · " + pct + "%") : esc(LANG === "ar" ? "لم تُجب بعد" : "No answers yet")) +
+        '</small><span class="sh-track" style="margin-top:5px"><i style="width:' + pct + '%"></i></span></span>';
+    body1.appendChild(qRow);
+
+    var dRow = doc.createElement("div");
+    dRow.className = "sh-row";
+    dRow.style.cursor = "default";
+    dRow.innerHTML =
+      '<span class="sh-row-ico" style="background:rgba(242,181,68,.1);border-color:rgba(242,181,68,.25);color:#f6c76d">' + ico("search", 14) + "</span>" +
+      '<span class="sh-row-main"><b>' + esc(t("dueReview")) + "</b><small>" +
+        esc(due + " " + (LANG === "ar" ? "عضوًا" : due === 1 ? "organ" : "organs")) + "</small></span>" +
+      '<button class="sh-btn small" type="button">' + esc(t("answer")) + "</button>";
+    dRow.querySelector("button").addEventListener("click", function () {
+      quickQuiz();
+      closeDrawers();
+    });
+    body1.appendChild(dRow);
+
+    var c2 = card("sh-tools", "allTools", true);
+    var body2 = c2.querySelector(".sh-card-body");
+    TOOLS.forEach(function (tl) {
+      var row = doc.createElement("button");
+      row.type = "button";
+      row.className = "sh-row";
+      row.innerHTML =
+        '<span class="sh-row-ico">' + ico(tl.icon, 14) + "</span>" +
+        '<span class="sh-row-main"><b>' + esc(toolLabel(tl.key)) + "</b></span>" +
+        '<span class="sh-chev">' + ico("chev", 13) + "</span>";
+      row.addEventListener("click", function () { tl.run(); closeDrawers(); });
+      body2.appendChild(row);
+    });
+
+    el.left.appendChild(c1);
+    el.left.appendChild(c2);
+  }
+
+  /* ---------- right column ----------------------------------------------- */
+  function renderRight() {
+    el.right.innerHTML = "";
+
+    /* 0. the model itself: gender and the layer list, which the phone hides with the old top bar */
+    var c0 = card("sh-model", "modelCard", true);
+    var b0 = c0.querySelector(".sh-card-body");
+    var gWrap = doc.createElement("div");
+    gWrap.style.display = "flex";
+    gWrap.style.gap = "6px";
+    gWrap.style.marginBottom = "6px";
+    ["male", "female"].forEach(function (g) {
+      var b = doc.createElement("button");
+      b.type = "button";
+      b.className = "sh-btn ghost";
+      b.style.flex = "1";
+      b.textContent = g === "male" ? (LANG === "ar" ? "ذكر" : "Male") : (LANG === "ar" ? "أنثى" : "Female");
+      var src = doc.querySelector('[data-gender="' + g + '"]');
+      b.setAttribute("aria-pressed", String(!!src && src.getAttribute("aria-pressed") === "true"));
+      if (b.getAttribute("aria-pressed") === "true") { b.style.borderColor = "rgba(45,212,191,.55)"; b.style.color = "#b9fff5"; }
+      b.addEventListener("click", function () {
+        var t = doc.querySelector('[data-gender="' + g + '"]');
+        if (t) t.click();
+        setTimeout(renderRight, 300);
+      });
+      gWrap.appendChild(b);
+    });
+    b0.appendChild(gWrap);
+    var layersRow = doc.createElement("button");
+    layersRow.type = "button";
+    layersRow.className = "sh-row";
+    layersRow.innerHTML = '<span class="sh-row-ico">' + ico("layers", 14) + "</span>" +
+      '<span class="sh-row-main"><b>' + esc(LANG === "ar" ? "الطبقات والبنى" : "3D layers & structures") + "</b><small>" +
+      esc(LANG === "ar" ? "الجلد، الهيكل، العضلات، الأعضاء" : "Skin, skeleton, muscles, organs") + "</small></span>" +
+      '<span class="sh-chev">' + ico("chev", 13) + "</span>";
+    layersRow.addEventListener("click", function () {
+      go("viewer");
+      setTimeout(function () { clickEl('#vdock [data-dock="layers"]'); }, 400);
+    });
+    b0.appendChild(layersRow);
+
+    /* 1. medical imaging for the organ in focus */
+    var c1 = card("sh-imaging", "imaging", true);
+    var b1 = c1.querySelector(".sh-card-body");
+    var cur = organById(window.RADIEYE_CUR_ORGAN);
+    if (!cur) {
+      b1.innerHTML = '<p class="sh-empty">' + esc(t("pickOrgan")) + "</p>";
+      var openMap = doc.createElement("button");
+      openMap.type = "button";
+      openMap.className = "sh-btn ghost";
+      openMap.textContent = LANG === "ar" ? "خريطة الجسم" : "Body map";
+      openMap.addEventListener("click", function () { go("map"); closeDrawers(); });
+      b1.appendChild(openMap);
+    } else {
+      var head = doc.createElement("div");
+      head.innerHTML = '<div style="padding:2px 2px 6px"><b style="font-size:13.5px">' + esc(cur.en) + "</b>" +
+        '<div class="sh-note" style="margin-top:2px">' + esc(systemOf(cur.id) || "") + "</div></div>";
+      b1.appendChild(head);
+
+      var mods = doc.createElement("div");
+      mods.className = "sh-mods";
+      [["xr", "X-ray"], ["ct", "CT"], ["mr", "MRI"], ["us", "US"]].forEach(function (m) {
+        var b = doc.createElement("button");
+        b.type = "button";
+        b.textContent = m[1];
+        if (!cur[m[0]]) b.disabled = true;
+        b.addEventListener("click", function () { openOrganMod(cur.id, m[1]); });
+        mods.appendChild(b);
+      });
+      b1.appendChild(mods);
+
+      var steps = doc.createElement("div");
+      steps.className = "sh-steps";
+      steps.style.margin = "8px 2px 2px";
+      steps.innerHTML = "<b>Read</b><i>→</i><b>Compare</b><i>→</i><b>Answer</b>";
+      b1.appendChild(steps);
+
+      var ob = doc.createElement("button");
+      ob.type = "button";
+      ob.className = "sh-btn";
+      ob.style.marginTop = "6px";
+      ob.textContent = t("openOrgan");
+      ob.addEventListener("click", function () { openOrgan(cur.id); closeDrawers(); });
+      b1.appendChild(ob);
+    }
+
+    /* 2. DICOM */
+    var c2 = card("sh-dicom", "dicomCard", true);    var b2 = c2.querySelector(".sh-card-body");
+    b2.innerHTML = '<p class="sh-note" style="margin:2px 2px 6px">' + esc(t("dicomNote")) + "</p>";
+    var drow = doc.createElement("div");
+    drow.style.display = "flex";
+    drow.style.gap = "6px";
+    var bDock = doc.createElement("button");
+    bDock.type = "button"; bDock.className = "sh-btn ghost"; bDock.textContent = t("openDock");
+    bDock.addEventListener("click", function () { openDicomDock(); closeDrawers(); });
+    var bPage = doc.createElement("a");
+    bPage.className = "sh-btn ghost"; bPage.href = "./dicom-viewer.html"; bPage.textContent = t("openPage");
+    bPage.style.textDecoration = "none";
+    drow.appendChild(bDock); drow.appendChild(bPage);
+    b2.appendChild(drow);
+
+    /* 3. progress */
+    var c3 = card("sh-progress", "progressCard", true);
+    var b3 = c3.querySelector(".sh-card-body");
+    var seen = seenSet();
+    var all = organs();
+    var doneCases = casesDoneSet();
+    var allCases = cases();
+    b3.appendChild(kvBar(t("explored"), seen.size, all.length));
+    b3.appendChild(kvBar(t("casesReviewed"), doneCases.size, allCases.length));
+
+    /* 4. quiz focus */
+    var c4 = card("sh-quiz", "quizCard", true);
+    var b4 = c4.querySelector(".sh-card-body");
+    var st = quizStats();
+    var qRight = 0, qWrong = 0;
+    Object.keys(st).forEach(function (k) { qRight += (st[k] || {}).right || 0; qWrong += (st[k] || {}).wrong || 0; });
+    var qTotal = qRight + qWrong;
+    var qPct = qTotal ? Math.round((qRight / qTotal) * 100) : 0;
+    var weak = all.map(function (o) {
+      var s = st[o.id]; if (!s) return null;
+      var tt = (s.right || 0) + (s.wrong || 0); if (!tt) return null;
+      return { name: o.en, acc: Math.round(100 * (s.right || 0) / tt), t: tt };
+    }).filter(function (r) { return r && r.acc < 70; }).sort(function (a, b) { return a.acc - b.acc; }).slice(0, 4);
+    if (weak.length) {
+      weak.forEach(function (w) {
+        var row = doc.createElement("div");
+        row.className = "sh-kv";
+        row.innerHTML = "<span>" + esc(w.name) + "</span><b>" + w.acc + "% · " + w.t + "</b>";
+        b4.appendChild(row);
+      });
+    } else {
+      b4.innerHTML = '<p class="sh-note" style="margin:4px 2px">' + esc(t("noFocus")) + "</p>";
+    }
+    if (qTotal) {
+      var acc = doc.createElement("div");
+      acc.style.marginTop = "6px";
+      acc.innerHTML = '<div class="sh-meta"><span>' + esc(t("accuracy")) + "</span><b>" + qPct + "%</b></div>" +
+        '<div class="sh-track" style="margin-top:4px"><i style="width:' + qPct + '%"></i></div>';
+      b4.appendChild(acc);
+    }
+
+    var foot = doc.createElement("div");
+    foot.className = "sh-card";
+    foot.style.padding = "10px 12px";
+    foot.innerHTML = '<p class="sh-note" style="margin:0 0 6px">' + esc(t("disclaimer")) + "</p>";
+    var srcBtn = doc.createElement("button");
+    srcBtn.type = "button"; srcBtn.className = "sh-btn ghost small"; srcBtn.textContent = t("sources");
+    srcBtn.addEventListener("click", openMenu);
+    foot.appendChild(srcBtn);
+
+    el.right.appendChild(c0);
+    el.right.appendChild(c1);
+    el.right.appendChild(c2);
+    el.right.appendChild(c3);
+    el.right.appendChild(c4);
+    el.right.appendChild(foot);
+  }
+
+  function kvBar(label, n, total) {
+    var pct = total ? Math.round((n / total) * 100) : 0;
+    var d = doc.createElement("div");
+    d.style.marginBottom = "8px";
+    d.innerHTML = '<div class="sh-meta"><span>' + esc(label) + "</span><b>" + n + " / " + total + " · " + pct + "%</b></div>" +
+      '<div class="sh-track" style="margin-top:4px"><i style="width:' + pct + '%"></i></div>';
+    return d;
+  }
+
+  function openOrganMod(id, label) {
+    openOrgan(id);
+    var tries = 0;
+    (function pick() {
+      var tabs = [].slice.call(doc.querySelectorAll("#o-tabs .tab"));
+      var want = tabs.filter(function (b) {
+        return b.textContent.trim().toLowerCase().indexOf(label.toLowerCase()) === 0;
+      })[0];
+      if (want) { want.click(); closeDrawers(); return; }
+      if (++tries < 12) setTimeout(pick, 120);
+    })();
+  }
+
+  /* ---------- the phone dock -------------------------------------------- */
+  function clickEl(sel) {
+    var b = doc.querySelector(sel);
+    if (b) b.click();
+    return !!b;
+  }
+  /* One bar, four slots, everywhere: the same shape under the thumb on every screen.
+     A screen that needs its own tools keeps them inside the screen, not in the bar. */
+  function dockModel() {
+    return [
+      { key: "explore", icon: "cube", en: "Explore", ar: "استكشف", run: function () { go("viewer"); } },
+      { key: "study", icon: "article", en: "Study", ar: "ادرس", run: function () {
+          var o = organById(window.RADIEYE_CUR_ORGAN);
+          if (o) openOrgan(o.id); else openSection("topics");
+        } },
+      { key: "lab", icon: "cube", en: "Lab", ar: "معمل", run: function () { labOpen(window.RADIEYE_CUR_ORGAN); } },
+      { key: "compare", icon: "ladder", en: "Compare", ar: "قارن", run: function () { openSection("ladders"); } },
+      { key: "quiz", icon: "topic", en: "Quiz", ar: "اختبار", run: function () { quickQuiz(); } }
+    ];
+  }
+  function renderDock() {
+    if (!el.dock) return;
+    requestAnimationFrame(function () {
+      if (!el.dock) return;
+      doc.documentElement.style.setProperty("--sh-dock-h", Math.round(el.dock.getBoundingClientRect().height) + "px");
+    });
+    var items = dockModel();
+    el.dock.innerHTML = "";
+    items.forEach(function (it) {
+      var b = doc.createElement("button");
+      b.type = "button";
+      b.className = "sh-dock-btn";
+      b.dataset.dock = it.key;
+      b.setAttribute("aria-pressed", "false");
+      b.innerHTML = ico(it.icon, 19) + "<span>" + esc(LANG === "ar" ? it.ar : it.en) + "</span>";
+      b.addEventListener("click", function () {
+        it.run();
+        syncDock();
+        setTimeout(syncDock, 350);
+      });
+      el.dock.appendChild(b);
+    });
+    syncDock();
+  }
+  function tidyFindButton() {
+    var find = doc.getElementById("find-open");
+    if (!find) return;
+    var open = [].slice.call(doc.querySelectorAll("#map .dock-btn")).some(function (b) {
+      return b.getAttribute("aria-expanded") === "true";
+    });
+    find.style.display = open ? "none" : "";
+  }
+
+  function syncDock() {
+    if (!el.dock) return;
+    tidyFindButton();
+    var screen = currentScreen().key;
+    [].slice.call(el.dock.children).forEach(function (b) {
+      var k = b.dataset.dock, on = false;
+      if (k === "explore") on = (screen === "viewer" || screen === "map");
+      else if (k === "study") on = (screen === "organ" || screen === "section" || screen === "topics");
+      else if (k === "compare") on = (screen === "ladders" || screen === "positioning" || screen === "physio");
+      b.setAttribute("aria-pressed", String(on));
+    });
+  }
+
+  /* ---------- the context pill ------------------------------------------ */
+  function syncPill() {
+    var main = doc.getElementById("sh-pill-main"), sub = doc.getElementById("sh-pill-sub");
+    if (!main || !sub) return;
+    var screen = currentScreen();
+    var head = "", tail = "";
+    if (screen.key === "viewer") {
+      var cur = organById(window.RADIEYE_CUR_ORGAN);
+      head = LANG === "ar" ? "ثلاثي الأبعاد تفاعلي" : "Interactive 3D";
+      tail = cur ? (LANG === "ar" ? (cur.ar || cur.en) : cur.en) : (LANG === "ar" ? "الجسم كامل" : "Whole body");
+    } else if (screen.key === "map") {
+      head = LANG === "ar" ? "خريطة الجسم" : "Body map";
+      tail = organs().length + " " + (LANG === "ar" ? "عضوًا" : "organs");
+    } else if (screen.key === "organ") {
+      if (window.__shPearlFor !== window.RADIEYE_CUR_ORGAN) {
+        window.__shPearlFor = window.RADIEYE_CUR_ORGAN;
+        setTimeout(renderPearls, 80);
+        setTimeout(renderPearls, 600);
+      }
+      head = LANG === "ar" ? "بطاقة العضو" : "Organ detail";
+      tail = screen.en;
+    } else if (screen.key === "section") {
+      head = LANG === "ar" ? "تعلّم" : "Learn";
+      tail = screen.en;
+    } else {
+      head = "RadiEye";
+      tail = LANG === "ar" ? "ابدأ من خريطة الجسم" : "Start from the body map";
+    }
+    main.textContent = head;
+    sub.textContent = tail ? " · " + tail : "";
+  }
+
+  /* ---------- callouts on the 3D model ---------------------------------- */
+  var CO = { timer: 0, on: false };
+  function organsLayerOn() {
+    var chips = [].slice.call(doc.querySelectorAll("#layer-chips .chip"));
+    var c = chips.filter(function (b) { return /^organs/i.test(b.textContent.trim()); })[0];
+    return !!(c && c.getAttribute("aria-pressed") === "true");
+  }
+  function calloutTargets() {
+    var out = [];
+    var cur = organById(window.RADIEYE_CUR_ORGAN);
+    var TEACH = ["heart", "lungs", "liver", "kidneys", "stomach"];
+    if (cur) {
+      out.push(cur);
+      var cY = (cur.yMin + cur.yMax) / 2;
+      TEACH.filter(function (id) { return id !== cur.id; })
+        .map(function (id) { return organById(id); })
+        .filter(function (o) { return o && Math.abs((o.yMin + o.yMax) / 2 - cY) < 70; })
+        .slice(0, 2)
+        .forEach(function (o) { out.push(o); });
+    } else {
+      TEACH.forEach(function (id) { var o = organById(id); if (o) out.push(o); });
+    }
+    return out.slice(0, 3);
+  }
+  function syncBlendSeg() {
+    var box = doc.getElementById("sh-blend");
+    if (!box) return;
+    var mine = box.querySelector("#sh-blend-r");
+    var v = mine ? Number(mine.value) : 0;
+    [].slice.call(box.querySelectorAll("[data-blend]")).forEach(function (b) {
+      var want = b.dataset.blend === "1" ? 100 : 0;
+      b.setAttribute("aria-pressed", String(Math.abs(v - want) < 6));
+    });
+  }
+
+  function viewerBusy() {
+    var sb = doc.getElementById("sheet-body");
+    if (sb && sb.offsetHeight > 0) return true;
+    var p = doc.querySelector("#viewer .vpanel:not(.hide)");
+    if (p && p.offsetHeight > 0) return true;
+    return false;
+  }
+
+  function canvasActions() {
+    var host = doc.getElementById("viewer-host");
+    if (!host || currentScreen().key !== "viewer") return;
+    /* the app's own panels and sheets win the screen while they are open: the shell's
+       floating controls and labels step aside instead of sitting behind them */
+    var busy = viewerBusy();
+    var acts = doc.getElementById("sh-canvas-actions"), bl = doc.getElementById("sh-blend");
+    if (busy) {
+      if (acts) acts.style.display = "none";
+      if (bl) bl.style.display = "none";
+      var co = doc.getElementById("sh-callouts");
+      if (co) co.style.display = "none";
+      return;
+    }
+    if (acts) acts.style.display = "";
+    if (bl) bl.style.display = "";
+    var box = doc.getElementById("sh-canvas-actions");
+    if (!box) { box = doc.createElement("div"); box.id = "sh-canvas-actions"; host.appendChild(box); }
+    var on = [].slice.call(doc.querySelectorAll("#layer-chips .chip")).filter(function (b) {
+      return b.getAttribute("aria-pressed") === "true";
+    }).map(function (b) { return b.textContent.trim().split("(")[0].trim(); });
+    var label = on.length ? String(on.length) : (LANG === "ar" ? "٠" : "0");
+    box.innerHTML = "";
+    var src = doc.getElementById("blend-r");
+    /* the control is always there: a disabled control with the app's own reason under it
+       tells the reader what unlocks it, a control that comes and goes tells them nothing */
+    var hasBlend = !!src;
+    var blend = doc.getElementById("sh-blend");
+    if (hasBlend && !blend) {
+      blend = doc.createElement("div");
+      blend.id = "sh-blend";
+      blend.innerHTML =
+        '<div class="sh-blend-seg" role="group">' +
+          '<button type="button" data-blend="0">' + esc(LANG === "ar" ? "تشريح 3D" : "3D Anatomy") + "</button>" +
+          '<button type="button" data-blend="1">' + esc(LANG === "ar" ? "أشعة صدر" : "Chest X-Ray") + "</button>" +
+        "</div>" +
+        '<div class="sh-blend-ends"><span>' + esc(LANG === "ar" ? "تشريح 3D" : "3D anatomy") + "</span><span>" +
+          esc(LANG === "ar" ? "الأشعة التقديرية" : "X-ray estimate") + "</span></div>" +
+        '<input type="range" min="0" max="100" step="1" id="sh-blend-r" aria-label="' +
+          esc(LANG === "ar" ? "مزج المجسم مع الأشعة التقديرية" : "Blend between the model and the estimated X-ray") + '">';
+      host.appendChild(blend);
+      var mine = blend.querySelector("#sh-blend-r");
+      mine.addEventListener("input", function () {
+        var r = doc.getElementById("blend-r");
+        if (!r) return;
+        r.value = mine.value;
+        r.dispatchEvent(new Event("input", { bubbles: true }));
+        syncBlendSeg();
+      });
+      [].slice.call(blend.querySelectorAll("[data-blend]")).forEach(function (b) {
+        b.addEventListener("click", function () {
+          var r = doc.getElementById("blend-r");
+          if (!r) return;
+          r.value = b.dataset.blend === "1" ? "100" : "0";
+          r.dispatchEvent(new Event("input", { bubbles: true }));
+          mine.value = r.value;
+          syncBlendSeg();
+        });
+      });
+    }
+    if (blend) {
+      var real = doc.getElementById("blend-r");
+      var mineR = doc.getElementById("sh-blend-r");
+      var why = doc.getElementById("blend-state");
+      var off = !real || real.disabled;
+      if (real && mineR && doc.activeElement !== mineR) mineR.value = real.value;
+      if (mineR) mineR.disabled = off;
+      [].slice.call(blend.querySelectorAll("[data-blend]")).forEach(function (b) { b.disabled = off; });
+      blend.classList.toggle("off", off);
+      var reason = blend.querySelector(".sh-blend-why");
+      if (!reason) {
+        reason = doc.createElement("p");
+        reason.className = "sh-blend-why";
+        blend.appendChild(reason);
+      }
+      /* the app's own sentence, verbatim, so there is one voice */
+      var txt = (off && why && !why.classList.contains("hide")) ? why.textContent.trim() : "";
+      reason.textContent = txt;
+      reason.style.display = txt ? "" : "none";
+      syncBlendSeg();
+    }
+
+    var b1 = doc.createElement("button");
+    b1.type = "button";
+    b1.innerHTML = ico("cube", 13) + "<span>" + esc(LANG === "ar" ? "عرض ثلاثي الأبعاد" : "3D View") + "</span>";
+    b1.addEventListener("click", function () { var r = doc.getElementById("v-reset"); if (r) r.click(); });
+    var b2 = doc.createElement("button");
+    b2.type = "button";
+    b2.innerHTML = ico("layers", 13) + "<span>" + esc((LANG === "ar" ? "الطبقات · " : "Layers · ") + label) + "</span>";
+    b2.addEventListener("click", function () { clickEl('#vdock [data-dock="layers"]'); });
+    box.appendChild(b1); box.appendChild(b2);
+  }
+
+  function ensureCallouts() {
+    var host = doc.getElementById("viewer-host");
+    if (!host) return null;
+    var box = doc.getElementById("sh-callouts");
+    if (!box) {
+      box = doc.createElement("div");
+      box.id = "sh-callouts";
+      box.innerHTML = '<svg class="sh-lead" aria-hidden="true"></svg>';
+      host.appendChild(box);
+    }
+    return box;
+  }
+  /* Once the organs are showing, the skin is dropped back so the labels point at something you can
+     see. It is the app's own opacity slider, and it stays where the reader puts it afterwards. */
+  /* While the callouts are up the body is opened: the skin and the muscles are driven through the
+     app's own scene accessor, so the change does not depend on any control being in the DOM. Every
+     mesh keeps its own material, and the originals go back on the way out. */
+  var LIFTED = false;
+  var LIFT_SAVED = null;
+  function opInput(cat) { return doc.querySelector('input[data-op-cat="' + cat + '"]'); }
+  function driveOp(cat, v) {
+    var i = opInput(cat);
+    if (!i) return false;
+    i.value = v;
+    i.dispatchEvent(new Event("input", { bubbles: true }));
+    return true;
+  }
+  function refreshViewer() {
+    if (window.viewer && window.viewer.markDirty) { try { window.viewer.markDirty(); } catch (e) {} }
+    if (window.viewer && window.viewer.refresh) { try { window.viewer.refresh(); } catch (e) {} }
+  }
+
+  /* The body is opened by driving the three.js materials directly.
+     The app's #layer-opacity sliders are not in the DOM half the time, so
+     nothing here reads or moves them. */
+  function liftOrgans(on) {
+    var setOp = window.RADIEYE_SET_CAT_OPACITY, resetOp = window.RADIEYE_RESET_CAT_OPACITY;
+    if (on) {
+      if (typeof setOp !== "function") return;
+      var n = 0;
+      try { n = setOp("Skin", 0.20) || 0; setOp("Muscles", 0.12); } catch (e) { return; }
+      if (!n) return;              /* organ meshes not built yet: try again next tick */
+      if (!LIFTED) { LIFTED = true; refreshViewer(); }
+    } else {
+      if (!LIFTED) return;
+      if (typeof resetOp === "function") {
+        try { resetOp("Muscles"); resetOp("Skin"); } catch (e) {}
+      }
+      LIFTED = false;
+      refreshViewer();
+    }
+  }
+
+  function calloutTick() {
+    if (currentScreen().key !== "viewer") { clearCallouts(); return; }
+    var v = window.viewer, host = doc.getElementById("viewer-host");
+    if (!v || !v.audit || !host || !host.clientWidth) return;
+    if (!window.__shFramed && window.viewer && window.viewer.zoom && window.innerWidth < 760) {
+      window.__shFramed = 1;
+      /* the app frames the model to the canvas edge, which clips the feet on a phone;
+         two gentle pull-backs leave the whole figure standing on the floor */
+      [900, 3200].forEach(function (t) {
+        setTimeout(function () { try { window.viewer.zoom(1.12); } catch (e) {} }, t);
+      });
+    }
+    var targets = calloutTargets();
+    if (!targets.length) { clearCallouts(); return; }
+    if (!organsLayerOn() && !window.__shOrganNudge) {
+      window.__shOrganNudge = true;
+      var oc = [].slice.call(doc.querySelectorAll("#layer-chips .chip")).filter(function (b) {
+        return /^organs/i.test(b.textContent.trim());
+      })[0];
+      if (oc) oc.click();
+    }
+    liftOrgans(true);
+    var res;
+    try { res = v.audit(targets.map(function (o) { return o.id; })); } catch (e) { return; }
+    if (!res || !res.structures) { clearCallouts(); return; }
+    var box = ensureCallouts();
+    if (!box) return;
+    var svg = box.querySelector("svg");
+    var W = host.clientWidth, H = host.clientHeight;
+    var rows = [];
+    targets.forEach(function (o) {
+      var s = res.structures[o.id];
+      if (!s) return;
+      if (Math.abs(s.nx) > 1.02 || Math.abs(s.ny) > 1.02) return;
+      var ax = (s.nx * 0.5 + 0.5) * W, ay = (0.5 - s.ny * 0.5) * H;
+      rows.push({ o: o, ax: ax, ay: ay, side: (s.nx < 0 ? "l" : "r") });
+    });
+    /* keep the labels apart vertically */
+    rows.sort(function (a, b) { return a.ay - b.ay; });
+    for (var i = 1; i < rows.length; i++) {
+      if (rows[i].ay - rows[i - 1].ay < 34) rows[i].ay = rows[i - 1].ay + 34;
+    }
+    /* draw */
+    var labels = [];
+    var lines = [];
+    rows.forEach(function (r) {
+      var label = (LANG === "ar" ? (r.o.ar || r.o.en) : r.o.en);
+      var w = Math.max(52, Math.min(120, label.length * 6.2 + 16));
+      var lx = r.side === "l" ? Math.max(6, r.ax - 42 - w) : Math.min(W - 6 - w, r.ax + 42);
+      labels.push({ x: lx, y: r.ay, w: w, label: label, id: r.o.id });
+      var endX = r.side === "l" ? lx + w : lx;
+      lines.push({ x1: endX, y1: r.ay, x2: r.ax, y2: r.ay, dotx: r.ax, doty: r.ay });
+    });
+    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+    svg.innerHTML = lines.map(function (l) {
+      return '<line x1="' + l.x1.toFixed(1) + '" y1="' + l.y1.toFixed(1) + '" x2="' + (l.x2 - (l.x2 > l.x1 ? 4 : -4)).toFixed(1) + '" y2="' + l.y2.toFixed(1) + '"/>' +
+        '<circle cx="' + l.dotx.toFixed(1) + '" cy="' + l.doty.toFixed(1) + '" r="2.4"/>';
+    }).join("");
+    /* reuse the label nodes */
+    var existing = [].slice.call(box.querySelectorAll(".sh-co"));
+    existing.forEach(function (n) { if (!labels.some(function (l) { return l.id === n.dataset.organ; })) n.remove(); });
+    labels.forEach(function (l) {
+      var node = box.querySelector('.sh-co[data-organ="' + l.id + '"]');
+      if (!node) {
+        node = doc.createElement("button");
+        node.type = "button";
+        node.className = "sh-co";
+        node.dataset.organ = l.id;
+        node.addEventListener("click", function () { openOrgan(node.dataset.organ); });
+        box.appendChild(node);
+      }
+      node.textContent = l.label;
+      node.style.left = l.x + "px";
+      node.style.top = l.y + "px";
+      node.style.maxWidth = l.w + "px";
+    });
+  }
+  function clearCallouts() {
+    var box = doc.getElementById("sh-callouts");
+    if (box) box.remove();
+  }
+  function startCallouts() {
+    if (CO.timer) return;
+    liftOrgans(true);
+    CO.timer = setInterval(function () {
+      if (doc.hidden) return;
+      calloutTick();
+    }, 400);
+    calloutTick();
+  }
+  function stopCallouts() {
+    clearInterval(CO.timer);
+    CO.timer = 0;
+    clearCallouts();
+    liftOrgans(false);
+  }
+
+  /* ---------- drawers, nav sheet ---------------------------------------- */
+  function closeDrawers() {
+    doc.body.classList.remove("sh-drawer-left", "sh-drawer-right");
+    setDrawerBtn();
+  }
+  function closeNav() {
+    doc.body.classList.remove("sh-nav-open");
+    var b = doc.getElementById("sh-menu-btn");
+    if (b) b.setAttribute("aria-expanded", "false");
+  }
+  function setDrawerBtn() {
+    var l = doc.getElementById("sh-btn-left"), r = doc.getElementById("sh-btn-right");
+    if (l) l.setAttribute("aria-pressed", String(doc.body.classList.contains("sh-drawer-left")));
+    if (r) r.setAttribute("aria-pressed", String(doc.body.classList.contains("sh-drawer-right")));
+  }
+
+  /* ---------- current screen -------------------------------------------- */
+  function activeLayer() {
+    var a = doc.querySelector(".layer.active");
+    return a ? a.id : "";
+  }
+  function currentScreen() {
+    var layer = activeLayer();
+    if (layer === "section") {
+      var title = doc.getElementById("s-title");
+      var txt = title ? title.textContent.trim() : "";
+      var key = (doc.getElementById("s-eyebrow") || {}).textContent || "";
+      return { en: txt || "Learn", ar: sectionAr(txt), key: "section" };
+    }
+    if (layer === "organ") {
+      var cur = window.RADIEYE_CUR_ORGAN;
+      var o = organById(cur);
+      return { en: o ? o.en : T.organ.en, ar: o ? (o.ar || T.organ.ar) : T.organ.ar, key: "organ" };
+    }
+    if (layer === "map") return { en: T.map.en, ar: T.map.ar, key: "map" };
+    if (layer === "viewer") return { en: T.viewer.en, ar: T.viewer.ar, key: "viewer" };
+    return { en: T.intro.en, ar: T.intro.ar, key: "intro" };
+  }
+  function sectionAr(en) {
+    var map = {
+      "Modality ladders": T.ladders.ar, "Imaging positions": T.positioning.ar, "Physiology": T.physio.ar,
+      "Topics": T.topics.ar, "Cases": T.cases.ar, "Articles": T.articles.ar, "My progress": T.progress.ar,
+      "3D anatomy": T.viewer.ar
+    };
+    for (var k in map) if (en.indexOf(k) === 0) return map[k];
+    return "";
+  }
+  function syncChrome() {
+    var s = currentScreen();
+    var enEl = doc.getElementById("sh-sub-en"), arEl = doc.getElementById("sh-sub-ar");
+    if (enEl) enEl.textContent = LANG === "ar" ? s.ar : s.en;
+    if (arEl) arEl.textContent = LANG === "ar" ? s.en : s.ar;
+    var backBtn = doc.getElementById("sh-back");
+    if (backBtn) backBtn.style.visibility = (s.key === "intro" || s.key === "map") ? "hidden" : "visible";
+    var sig = dockModel().map(function (i) { return i.key; }).join(",");
+    if (window.__shDockSig !== sig) {
+      window.__shDockSig = sig;
+      renderDock();
+    }
+    syncPill();
+    syncDock();
+    if (s.key === "viewer") { startCallouts(); canvasActions(); } else { stopCallouts(); }
+    if (s.key === "map") tidyMapHint();
+    if (s.key === "viewer") watchLayers();
+    if (s.key === "section") setTimeout(progressRing, 120);
+    [].slice.call(doc.querySelectorAll("[data-rail]")).forEach(function (b) {
+      var k = b.dataset.rail;
+      var on = k === s.key || (k === "home" && s.key === "intro");
+      if (on) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
+    });
+    [].slice.call(doc.querySelectorAll("[data-nav]")).forEach(function (b) {
+      var k = b.dataset.nav;
+      var on = (k === "atlas" && s.key === "viewer") || (k === "home" && (s.key === "map" || s.key === "intro"));
+      if (on) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
+    });
+  }
+
+  /* ---------- language and status --------------------------------------- */
+  function wireLang() {
+    var group = doc.querySelector(".sh-lang");
+    if (!group) return;
+    [].slice.call(group.querySelectorAll("button")).forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.dataset.lang === LANG));
+      b.addEventListener("click", function () {
+        var want = b.dataset.lang;
+        if (want === LANG) return;
+        var toggle = doc.getElementById("lang-toggle");
+        if (toggle) { toggle.click(); return; }
+        try { localStorage.setItem("radieye_lang", want); } catch (e) {}
+        location.reload();
+      });
+    });
+  }
+  function wireStatus() {
+    var clinical = doc.getElementById("sh-clinical");
+    if (clinical) {
+      var mode = "explore";
+      try { mode = localStorage.getItem("radieye_vmode") || "explore"; } catch (e) {}
+      clinical.setAttribute("aria-pressed", String(mode === "imaging"));
+      clinical.title = LANG === "ar"
+        ? "يحوّل شاشة المجسّم إلى وضع التصوير (أشعة، مقطعية، رنين، DICOM)"
+        : "Switches the 3D screen to the imaging mode (X-ray, CT, MRI, DICOM)";
+      clinical.addEventListener("click", function () {
+        go("viewer");
+        setTimeout(function () {
+          var b = doc.querySelector('.vmode[data-vmode="imaging"]');
+          if (!b) b = doc.querySelector('.vmode[data-vmode="explore"]');
+          if (b) b.click();
+          var now = "explore";
+          try { now = localStorage.getItem("radieye_vmode") || "explore"; } catch (e) {}
+          clinical.setAttribute("aria-pressed", String(now === "imaging"));
+        }, 500);
+      });
+    }
+    var off = doc.getElementById("sh-offline");
+    if (off) {
+      var ready = false;
+      try { ready = !!(navigator.serviceWorker && navigator.serviceWorker.controller); } catch (e) {}
+      var txt = LANG === "ar" ? (ready ? T.offlineOn.ar : T.offlineOff.ar) : (ready ? T.offlineOn.en : T.offlineOff.en);
+      off.querySelector(".sh-status-long").textContent = txt;
+      off.setAttribute("data-tone", ready ? "teal" : "amber");
+      off.title = ready
+        ? (LANG === "ar" ? "الموقع محفوظ ويعمل دون اتصال" : "The app is cached and works without a connection")
+        : (LANG === "ar" ? "يجري حفظ الموقع لهذا الجهاز" : "The app is being saved for this device");
+      if (ready) {
+        var check = function () {
+          var c = navigator.serviceWorker.controller;
+          if (c) {
+            off.querySelector(".sh-status-long").textContent = LANG === "ar" ? T.offlineOn.ar : T.offlineOn.en;
+            off.setAttribute("data-tone", "teal");
+          }
+        };
+        setTimeout(check, 1500);
+      }
+    }
+  }
+
+  /* ---------- wiring ----------------------------------------------------- */
+  function wire() {
+    var brand = doc.getElementById("sh-brand");
+    if (brand) brand.addEventListener("click", function () { go("map"); });
+
+    var backBtn = doc.getElementById("sh-back");
+    if (backBtn) backBtn.addEventListener("click", back);
+
+    var pos = doc.getElementById("sh-chip-pos");
+    if (pos) pos.addEventListener("click", function () { openSection("positioning"); });
+    var cmp = doc.getElementById("sh-chip-cmp");
+    if (cmp) cmp.addEventListener("click", function () { openSection("ladders"); });
+
+    var lb = doc.getElementById("sh-btn-left");
+    if (lb) lb.addEventListener("click", function () { openSearch(); });
+    var rb = doc.getElementById("sh-btn-right");
+    if (rb) rb.addEventListener("click", function () {
+      var open = !doc.body.classList.contains("sh-drawer-right");
+      closeDrawers();
+      if (open) doc.body.classList.add("sh-drawer-right");
+      setDrawerBtn();
+    });
+    var mb = doc.getElementById("sh-menu-btn");
+    if (mb) mb.addEventListener("click", function () {
+      var open = !doc.body.classList.contains("sh-nav-open");
+      doc.body.classList.toggle("sh-nav-open", open);
+      mb.setAttribute("aria-expanded", String(open));
+    });
+    el.scrim.addEventListener("click", function () { closeDrawers(); closeNav(); });
+
+    var user = doc.getElementById("sh-user");
+    if (user) user.addEventListener("click", function () { openMenu(); });
+
+    doc.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") { closeDrawers(); closeNav(); }
+    });
+
+    /* the panels follow what the app is showing */
+    var stage = doc.getElementById("stage");
+    if (stage && window.MutationObserver) {
+      var pending = false;
+      var obs = new MutationObserver(function () {
+        if (pending) return;
+        pending = true;
+        requestAnimationFrame(function () {
+          pending = false;
+          syncChrome();
+        });
+      });
+      obs.observe(stage, { subtree: true, attributes: true, attributeFilter: ["class"] });
+    }
+    /* and what the reader changes inside it */
+    doc.addEventListener("click", function () {
+      clearTimeout(wire.timer);
+      wire.timer = setTimeout(function () { renderRight(); }, 260);
+    }, true);
+    doc.addEventListener("visibilitychange", function () {
+      if (!doc.hidden) { renderRight(); syncChrome(); }
+    });
+    window.addEventListener("hashchange", function () { setTimeout(function () { syncChrome(); renderRight(); }, 200); });
+  }
+
+  /* ---------- the layers sheet: six tiles, each with its own toggle and slider ---------- */
+  var LAYER_CATS = ["Skin", "Skeleton", "Muscles", "Organs", "Vessels", "Nerves"];
+  function tileLayers() {
+    var chips = doc.getElementById("layer-chips");
+    var ops = doc.getElementById("layer-opacity");
+    if (!chips || !ops) return;
+    if (chips.querySelector(".sh-layergrid")) return;
+    var chipBtns = [].slice.call(chips.querySelectorAll(".chip"));
+    if (!chipBtns.length) return;
+    if (chips.__shTiling) return;
+    chips.__shTiling = true;
+    /* the sliders stay where the app put them: its opacity handler listens on that container. */
+    var grid = doc.createElement("div");
+    grid.className = "sh-layergrid";
+    LAYER_CATS.forEach(function (cat) {
+      var chip = chipBtns.filter(function (b) {
+        return b.textContent.trim().toLowerCase().indexOf(cat.toLowerCase()) === 0;
+      })[0];
+      if (!chip) return;
+      var tile = doc.createElement("div");
+      tile.className = "sh-layer-tile";
+      tile.appendChild(chip);
+      grid.appendChild(tile);
+    });
+    chips.innerHTML = "";
+    chips.appendChild(grid);
+    chips.__shTiling = false;
+  }
+  function watchLayers() {
+    var chips = doc.getElementById("layer-chips");
+    if (!chips || !window.MutationObserver) return;
+    var t = 0;
+    if (!chips.__shWatched) {
+      chips.__shWatched = true;
+      var ops = doc.getElementById("layer-opacity");
+      var rerun = function () { clearTimeout(t); t = setTimeout(tileLayers, 60); };
+      new MutationObserver(rerun).observe(chips, { childList: true });
+      if (ops) new MutationObserver(rerun).observe(ops, { childList: true, subtree: true });
+    }
+    tileLayers();
+  }
+
+  /* ---------- progress: the mastery ring, from the stored sets only -------------------- */
+  function progressRing() {
+    var list = doc.getElementById("s-list");
+    var title = (doc.getElementById("s-title") || {}).textContent || "";
+    if (!list || !/(progress|explored)/i.test(title)) return;
+    if (doc.getElementById("sh-mastery")) return;
+    var seen = seenSet().size, total = organs().length;
+    var pct = total ? Math.round((seen / total) * 100) : 0;
+    var card = doc.createElement("section");
+    card.id = "sh-mastery";
+    card.className = "sh-card";
+    card.style.margin = "0 0 10px";
+    var R = 34, C = 2 * Math.PI * R;
+    var dash = total ? (C * seen / total) : 0;
+    var honest = seen === 0;
+    card.innerHTML =
+      '<div class="sh-card-head"><h3>' + esc(LANG === "ar" ? "الإتقان" : "Mastery") + "</h3>" +
+      '<span class="sh-card-ar">' + esc(LANG === "ar" ? "Mastery" : "الإتقان") + "</span></div>" +
+      '<div class="sh-mastery">' +
+        '<svg viewBox="0 0 84 84" width="84" height="84" aria-hidden="true">' +
+          '<circle cx="42" cy="42" r="' + R + '" fill="none" stroke="rgba(148,163,184,.18)" stroke-width="7"/>' +
+          '<circle cx="42" cy="42" r="' + R + '" fill="none" stroke="var(--sh-teal)" stroke-width="7" stroke-linecap="round" ' +
+            'stroke-dasharray="' + dash.toFixed(1) + " " + (C - dash).toFixed(1) + '" transform="rotate(-90 42 42)"/>' +
+          '<text x="42" y="47" text-anchor="middle" font-size="17" font-weight="700" fill="var(--sh-ink)">' +
+            (honest ? "—" : pct + "%") + "</text>" +
+        "</svg>" +
+        '<div class="sh-mastery-rows">' +
+          '<div class="sh-kv"><span>' + esc(LANG === "ar" ? "أعضاء تم استكشافها" : "Organs explored") + "</span><b>" + seen + " / " + total + "</b></div>" +
+          '<div class="sh-kv"><span>' + esc(LANG === "ar" ? "حالات تمت مراجعتها" : "Cases reviewed") + "</span><b>" + casesDoneSet().size + " / " + cases().length + "</b></div>" +
+          (honest
+            ? '<p class="sh-note" style="margin:6px 0 0">' + esc(LANG === "ar" ? "لم تبدأ بعد. افتح أي عضو من خريطة الجسم ليبدأ العدّ." : "Nothing counted yet. Open any organ from the body map to start.") + "</p>"
+            : "") +
+        "</div>" +
+      "</div>";
+    list.insertBefore(card, list.firstChild);
+    tidyZeroScores();
+    setTimeout(tidyZeroScores, 400);
+  }
+
+  /* A zero explored count is a true count, but "(0%)" next to it reads as a score.
+     The rows keep the real numbers and drop the percentage while nothing is counted. */
+  function tidyZeroScores() {
+    [].slice.call(doc.querySelectorAll(".stat-row")).forEach(function (row) {
+      var v = row.lastElementChild;
+      if (!v) return;
+      var txt = v.textContent.trim();
+      var m = txt.match(/^0\s*\/\s*(\d+)\s*\(0%\)$/);
+      if (m) v.textContent = "0 / " + m[1];
+    });
+  }
+
+  /* ---------- clinical pearls: only the reviewed ones, only from the data ---- */
+  function organPearls(organId) {
+    if (!organId) return [];
+    return cases().filter(function (c) {
+      return String(c.organ || "") === String(organId) && c.pearl && String(c.pearl).trim();
+    });
+  }
+
+  function renderPearls() {
+    var sheet = doc.querySelector("#organ .scroll");
+    if (!sheet) return;
+    var old = doc.getElementById("sh-pearls");
+    if (old) old.parentNode.removeChild(old);
+    var cur = window.RADIEYE_CUR_ORGAN;
+    var rows = organPearls(cur);
+    if (!rows.length) return;
+    var card = doc.createElement("section");
+    card.id = "sh-pearls";
+    card.className = "sh-card";
+    card.style.margin = "10px 0";
+    card.innerHTML =
+      '<div class="sh-card-head"><h3>' + esc(LANG === "ar" ? "ملاحظات سريرية" : "Clinical pearls") + "</h3>" +
+      '<span class="sh-card-ar">' + esc(LANG === "ar" ? "Clinical pearls" : "ملاحظات سريرية") + "</span></div>" +
+      rows.slice(0, 4).map(function (c) {
+        return '<div class="sh-pearl"><b>' + esc(c.title) + "</b><p>" + esc(c.pearl) + "</p></div>";
+      }).join("");
+    var check = sheet.querySelector(".check");
+    if (check && check.parentNode === sheet) sheet.insertBefore(card, check);
+    else sheet.appendChild(card);
+  }
+
+  /* ---------- the map hint ---------------------------------------------- */
+  /* The map screen: nothing floats over the anatomy. The find control, the colour
+     tag and the legend all move into the tool row under the figure, in flow. */
+  function tidyMapHint() {
+    var dock = doc.querySelector("#map .dock");
+    if (dock) {
+      var tag = doc.querySelector("#map .scan-tag");
+      if (tag && tag.parentElement !== dock) { tag.classList.add("sh-map-chip"); dock.insertBefore(tag, dock.firstChild); }
+      var find = doc.getElementById("find-open");
+      if (find && find.parentElement !== dock) { find.classList.add("sh-map-find"); dock.appendChild(find); }
+      var legend = doc.getElementById("sys-legend");
+      if (legend && legend.parentElement !== dock) { legend.classList.add("sh-map-legend"); dock.appendChild(legend); }
+    }
+    var hint = doc.querySelector("#map .hint-pill");
+    if (hint) {
+      var seen = false;
+      try { seen = localStorage.getItem("radieye_map_hint_seen") === "1"; } catch (e) {}
+      hint.style.display = seen ? "none" : "";
+      hint.classList.add("sh-find-chip");
+      try { localStorage.setItem("radieye_map_hint_seen", "1"); } catch (e) {}
+    }
+  }
+
+
+  /* ---------- the hero: the model and the real image in one card ---------- */
+  var heroEl = null, heroImg = null, heroKey = "", heroFitKey = "", heroOff = 0, heroPad = 1.34, heroPadFix = 0;
+
+  function heroPickImage(id) {
+    var list = (typeof DATA !== "undefined" && DATA && DATA.IMAGES) || (window.DATA && window.DATA.IMAGES) || [];
+    var mine = list.filter(function (m) { return m && m.organ === id && m.src; });
+    if (!mine.length) return null;
+    var order = { MRI: 0, CT: 1, "X-ray": 2, XR: 2, US: 3, Ultrasound: 3 };
+    mine.sort(function (a, b) {
+      return (order[a.modality] == null ? 9 : order[a.modality]) - (order[b.modality] == null ? 9 : order[b.modality]);
+    });
+    return mine[0];
+  }
+
+  function heroShowName(id) {
+    /* the base plate has skin, skeleton and muscle. The organ systems are deferred and their
+       "lung" pieces are bronchial casts, so the card names the structure it can actually show. */
+    if (String(id) === "lungs" && !heroOrganRouteOn()) return LANG === "ar" ? "الصدر" : "Thorax";
+    return heroOrganName(id);
+  }
+  function heroOrganName(id) {
+    var o = ((window.RADIEYE_ORGANS || []).filter(function (x) { return x.id === id; })[0]) || null;
+    return o ? (LANG === "ar" && o.ar ? o.ar : o.en) : id;
+  }
+
+  function heroRender() {
+    var viewer = doc.getElementById("viewer");
+    if (!viewer) return;
+    if (!heroEl) {
+      heroEl = doc.createElement("div");
+      heroEl.id = "sh-hero";
+      heroEl.innerHTML =
+        '<div class="sh-hero-3d"></div>' +
+        '<svg id="sh-hero-link" aria-hidden="true"></svg>' +
+        '<span class="sh-hero-tag tag-3d"></span>' +
+        '<span class="sh-hero-tag tag-link"></span>' +
+        '<div id="sh-hero-img"><img alt=""><span class="sh-hero-tag tag-real"></span>' +
+        '<div class="sh-hero-cap"><b></b><span></span><i class="sh-hero-why"></i></div></div>';
+      viewer.appendChild(heroEl);
+      heroImg = heroEl.querySelector("#sh-hero-img");
+      heroEl.querySelector(".tag-3d").textContent = t("hero3d");
+      heroEl.querySelector(".tag-link").textContent = t("heroLink");
+      heroEl.querySelector(".tag-real").textContent = t("heroReal");
+      window.addEventListener("resize", heroLinks);
+    }
+    var id = window.RADIEYE_CUR_ORGAN || "";
+    var pick = id ? heroPickImage(id) : null;
+    if (!pick) {
+      /* nothing chosen yet: lead with an organ that has a real image to show */
+      var all = ((typeof DATA !== "undefined" && DATA && DATA.IMAGES) || []).filter(function (m) { return m && m.organ && m.src; });
+      var pref = ["lungs", "heart", "liver", "kidneys", "brain"];
+      var first = null;
+      for (var pi = 0; pi < pref.length && !first; pi++) {
+        first = all.filter(function (m) { return m.organ === pref[pi]; })[0] || null;
+      }
+      first = first || all[0];
+      if (first && !id) { id = first.organ; pick = heroPickImage(id); }
+    }
+    var key = id + "|" + (pick ? pick.src : "none");
+    if (key !== heroKey) {
+      heroKey = key;
+      var img = heroImg.querySelector("img");
+      var cap = heroImg.querySelector(".sh-hero-cap");
+      if (pick) {
+        /* the scan must not race the model: it starts after the 3D has its first
+           interactive frame, in a frame of the same height, so nothing jumps */
+        img.removeAttribute("src");
+        img.alt = pick.caption || heroOrganName(id);
+        heroImg.classList.remove("empty");
+        heroImg.classList.add("waiting");
+        var want = pick.src;
+        var put = function () {
+          if (img.getAttribute("data-want") !== want) return;
+          img.src = want;
+          heroImg.classList.remove("waiting");
+        };
+        img.setAttribute("data-want", want);
+        var started = false;
+        var begin = function () {
+          if (started) return; started = true;
+          setTimeout(put, 60);
+        };
+        var v = doc.getElementById("viewer");
+        var st = doc.getElementById("viewer-status");
+        if (v && v.classList.contains("active") && st && /drag|rotate/i.test(st.textContent || "")) begin();
+        else {
+          var iv = setInterval(function () {
+            var s2 = doc.getElementById("viewer-status");
+            if (s2 && /drag|rotate/i.test(s2.textContent || "")) { clearInterval(iv); begin(); }
+          }, 250);
+          setTimeout(function () { clearInterval(iv); begin(); }, 6000);
+        }
+        cap.querySelector("b").textContent = (pick.modality || "Image") + " · " + heroShowName(id);
+        var capText = pick.caption || "";
+      var dot = capText.search(/\.(\s|$)/);
+      var firstSent = dot > 0 ? capText.slice(0, dot + 1) : capText;
+      if (firstSent.length > 112) {
+        var cut = firstSent.slice(0, 112);
+        var comma = Math.max(cut.lastIndexOf(","), cut.lastIndexOf(";"), cut.lastIndexOf(":"));
+        if (comma > 36) cut = cut.slice(0, comma) + ".";
+        else { var sp = cut.lastIndexOf(" "); cut = (sp > 36 ? cut.slice(0, sp) : cut) + "."; }
+        firstSent = cut;
+      }
+      capText = firstSent;
+      cap.querySelector("span").textContent = capText;
+        var why = cap.querySelector(".sh-hero-why");
+        if (why) { why.textContent = ""; why.style.display = "none"; }
+      } else {
+        img.removeAttribute("src");
+        heroImg.classList.add("empty");
+        cap.querySelector("b").textContent = heroShowName(id);
+        cap.querySelector("span").textContent = t("heroNoImg");
+      }
+    }
+    heroLinks();
+  }
+
+  /* the connector: from the organ's own centre in the model to the scan below.
+     There is no marked point inside the scan, so the line ends on the image as a
+     whole and the card says so, instead of pretending to mark a structure. */
+  function heroParts(key) {
+    var base = String(key || "").replace(/s$/, "");
+    return [key, base + "_l", base + "_r", base];
+  }
+  /* Parked, not dropped: the day a real lung exists in the model, set
+     window.RADIEYE_HERO_ORGAN = true and the card frames and names the organ itself.
+     Nothing loads through this today; the organ systems are deferred and their
+     "lung" pieces are bronchial casts, not lung surfaces. */
+  function heroOrganRouteOn() { return !!window.RADIEYE_HERO_ORGAN; }
+  function heroAnchor(key) {
+    var v = window.viewer;
+    if (!v || !v.audit) return null;
+    var own = heroParts(key);
+    var a = null;
+    try { a = v.audit(own); } catch (e) { return null; }
+    var pick = function (names, res) {
+      return (res && res.structures) ? names.map(function (n) { return res.structures[n]; }).filter(Boolean) : [];
+    };
+    var parts = pick(own, a);
+    if (parts.length) return { audit: a, parts: parts, names: own };
+    /* the model has no mesh of its own for this organ (the lungs are painted on the chest),
+       so the chest the app frames for the thorax is what the point can honestly mark */
+    if (heroOrganRouteOn()) return null;
+    if (!/^(lungs|heart|trachea|esophagus|thymus)$/.test(String(key || ""))) return null;
+    var chest = ["ribs_l", "ribs_r", "sternum", "clavicle_l", "clavicle_r"];
+    var b2 = null;
+    try { b2 = v.audit(chest); } catch (e) { return null; }
+    var cp = pick(chest, b2);
+    return cp.length ? { audit: b2, parts: cp, names: chest } : null;
+  }
+  function heroFit() {
+    var v = window.viewer;
+    var win = heroEl && heroEl.querySelector(".sh-hero-3d");
+    var cv = doc.querySelector("#viewer-host canvas");
+    if (!v || !v.audit || !v.setProjection || !win || !cv) return false;
+    var st = (doc.getElementById("viewer-status") || {}).textContent || "";
+    if (!/ready|loaded|Drag to rotate/i.test(st)) return false;
+    var anch = heroAnchor(heroKey.split("|")[0]);
+    if (!anch) return false;
+    var a = anch.audit, parts = anch.parts;
+    var wr = win.getBoundingClientRect(), cr = cv.getBoundingClientRect();
+    if (wr.height < 40 || cr.height < 40) return false;
+    var H = cr.height, band = wr.height;
+    /* the app's own frame, sized so the chest lands inside the card's window rather than the
+       whole canvas: the pad is the window's share of the canvas, the box reaches to the lumbar
+       spine so its centre sits at the window's centre. */
+    var band = wr.height, Hc = cr.height;
+    try { v.setProjection({ frame: { names: anch.names, pad: heroPad } }); } catch (e) { return false; }
+    /* the camera eases, so the offset is measured once it has settled: read where the organ's
+       own structures really project, then shift the canvas by the difference to the window */
+    var settle = function () {
+      var a2 = null;
+      try { a2 = v.audit(anch.names); } catch (e) { return; }
+      var ps = anch.names.map(function (n) { return a2 && a2.structures ? a2.structures[n] : null; }).filter(Boolean);
+      if (!ps.length) return;
+      var ny = 0, nx = 0;
+      ps.forEach(function (q) { ny += q.ny; nx += q.nx; });
+      ny /= ps.length; nx /= ps.length;
+      /* the chest has to fill the window at every size, so the pad is corrected from what
+         actually projects rather than assumed: measure the organ's own extent on screen and
+         pull the frame in or out until it fills the window's height */
+      if (heroPadFix < 2) {
+        /* how much world height the canvas shows right now, measured from two structures that
+           sit at different heights; then the distance is scaled so the chest fills the window
+           and the head is pushed out of the top, whatever the window's shape */
+        var A = null, B = null;
+        for (var i = 0; i < ps.length && !(A && B); i++) {
+          for (var j = i + 1; j < ps.length; j++) {
+            if (Math.abs(ps[i].ny - ps[j].ny) > 0.06) { A = ps[i]; B = ps[j]; break; }
+          }
+        }
+        if (A && B) {
+          var wPerNdc = Math.abs((A.cy - B.cy) / (A.ny - B.ny));
+          var visible = 2 * wPerNdc;
+          var top = -1e9, bot = 1e9;
+          ps.forEach(function (q) { top = Math.max(top, q.cy + (q.h || 0) / 2); bot = Math.min(bot, q.cy - (q.h || 0) / 2); });
+          var worldH = top - bot;
+          if (visible > 0 && worldH > 0) {
+            var needed = worldH * (Hc / band) * 1.04;
+            var k = Math.max(0.45, Math.min(1.6, needed / visible));
+            if (k < 0.9 || k > 1.12) {
+              heroPad = Math.max(0.5, Math.min(3.2, heroPad * k));
+              heroPadFix++;
+              try { v.setProjection({ frame: { names: anch.names, pad: heroPad } }); } catch (e) {}
+              setTimeout(settle, 1600);
+              return;
+            }
+          }
+        }
+        heroPadFix = 2;
+      }
+      var yNow = cr.top + (1 - ny) / 2 * Hc;
+      heroOff = Math.round(yNow - (wr.top + band / 2));
+      cv.style.transform = "translateY(-" + heroOff + "px)";
+      var host = doc.getElementById("viewer-host");
+      if (host) host.style.clipPath = "inset(" + Math.round(wr.top - cr.top) + "px " +
+        Math.round(cr.right - wr.right) + "px " + Math.round(cr.bottom - wr.bottom) + "px " +
+        Math.round(wr.left - cr.left) + "px)";
+    };
+    settle();
+    setTimeout(settle, 1200);
+    setTimeout(settle, 2600);
+    setTimeout(settle, 4200);
+    return true;
+  }
+  function heroLinks() {
+    if (!heroEl || !heroImg) return;
+    var svg = heroEl.querySelector("#sh-hero-link");
+    var blend = doc.getElementById("sh-blend");
+    if (blend && blend.parentNode !== heroEl && heroImg) heroEl.insertBefore(blend, heroImg);
+    var acts = doc.getElementById("sh-canvas-actions");
+    if (acts && acts.parentNode !== heroEl) heroEl.appendChild(acts);
+    var pillSub = doc.getElementById("sh-pill-sub");
+    if (pillSub) pillSub.textContent = " · " + heroShowName(heroKey.split("|")[0]);
+    /* frame the model into the card's 3D window: the organ must be visible in the top half */
+    /* frame the camera on the organ itself: its own centre, its own size */
+    var fitKey = heroKey + "@" + Math.round(window.innerHeight);
+    if (heroFitKey !== fitKey && (heroPad = 1.34, heroPadFix = 0, heroFit())) heroFitKey = fitKey;
+    var box = heroEl.getBoundingClientRect();
+    var card = heroImg.getBoundingClientRect();
+    if (!box.height || !card.height) return;
+    var calls = doc.getElementById("sh-callouts");
+    if (calls) {
+      var cr = calls.getBoundingClientRect();
+      var cut = Math.max(0, card.top - cr.top - 4);
+      calls.style.clipPath = "inset(0 0 calc(100% - " + Math.round(cut) + "px) 0)";
+      /* a label that straddles the card's edge is hidden whole, never sliced */
+      for (var ci = 0; ci < calls.children.length; ci++) {
+        var ch = calls.children[ci];
+        var r2 = ch.getBoundingClientRect();
+        var hits = r2.bottom > card.top - 2 && r2.top < card.bottom && r2.right > card.left && r2.left < card.right;
+        ch.style.visibility = hits ? "hidden" : "";
+      }
+    }
+    var label = heroEl.querySelector(".sh-hero-organ");
+    if (!label) {
+      label = doc.createElement("span");
+      label.className = "sh-hero-organ";
+      heroEl.appendChild(label);
+    }
+    label.textContent = heroShowName(heroKey.split("|")[0]);
+
+    /* the organ's real centre, projected onto the canvas */
+    var host = doc.getElementById("viewer-host");
+    var v = window.viewer;
+    var pt = null;
+    try {
+      var anch2 = heroAnchor(heroKey.split("|")[0]);
+      var hParts = anch2 ? anch2.parts : [];
+      if (hParts.length && host) {
+        var nx = 0, ny = 0;
+        hParts.forEach(function (p2) { nx += p2.nx; ny += p2.ny; });
+        nx /= hParts.length; ny /= hParts.length;
+        var hr = host.getBoundingClientRect();
+        pt = [
+          hr.left - box.left + (nx + 1) / 2 * hr.width,
+          hr.top - box.top + (1 - ny) / 2 * hr.height - heroOff
+        ];
+      }
+    } catch (e) { pt = null; }
+    if (!pt) pt = [box.width / 2, box.height * 0.32];
+    /* keep the anchor inside the model area, above the card */
+    pt[1] = Math.min(pt[1], card.top - box.top - 24);
+    pt[0] = Math.max(24, Math.min(box.width - 24, pt[0]));
+
+    var end = [card.left - box.left + card.width / 2, card.top - box.top];
+    var midY = (pt[1] + end[1]) / 2;
+    svg.setAttribute("viewBox", "0 0 " + Math.round(box.width) + " " + Math.round(box.height));
+    svg.innerHTML =
+      '<path d="M' + pt[0] + ' ' + pt[1] + ' C ' + pt[0] + ' ' + midY + ', ' + end[0] + ' ' + midY + ', ' + end[0] + ' ' + end[1] +
+      '" stroke="currentColor" stroke-width="1.3" stroke-dasharray="5 4" fill="none"/>' +
+      '<circle cx="' + pt[0] + '" cy="' + pt[1] + '" r="3.2" fill="currentColor"/>' +
+      '<circle cx="' + pt[0] + '" cy="' + pt[1] + '" r="6.5" fill="none" stroke="currentColor" stroke-width="1" opacity=".45"/>' +
+      '<circle cx="' + end[0] + '" cy="' + end[1] + '" r="3.2" fill="currentColor"/>';
+    label.style.left = pt[0] + "px";
+    label.style.top = pt[1] + "px";
+  }
+
+  function heroWatch() {
+    var last = "";
+    setInterval(function () {
+      var v = doc.getElementById("viewer");
+      if (!v || !v.classList.contains("active")) return;
+      var id = (window.RADIEYE_CUR_ORGAN || "") + "|" + (((typeof DATA !== "undefined" && DATA && DATA.IMAGES) || []).length);
+      if (id !== last) { last = id; heroRender(); } else { heroLinks(); }
+    }, 700);
+  }
+
+
+  /* ---------- the imaging lab -------------------------------------------- */
+  var labEl = null, labOrgan = "", labMod = "", labPick = "";
+
+  function labImages(id) {
+    var all = ((typeof DATA !== "undefined" && DATA && DATA.IMAGES) || []);
+    return all.filter(function (m) { return m && m.organ === id && m.src; });
+  }
+  function labMods() { return ["CT", "MRI", "X-ray", "US"]; }
+  function labModName(m) {
+    return m === "US" ? (LANG === "ar" ? "سونار" : "Ultrasound") : m;
+  }
+  function labOrganName(id) {
+    var o = ((window.RADIEYE_ORGANS || []).filter(function (x) { return x.id === id; })[0]) || null;
+    if (!o) return id;
+    return LANG === "ar" && o.ar ? o.ar + " · " + o.en : o.en;
+  }
+  function labPearl(id) {
+    var cases = ((typeof DATA !== "undefined" && DATA && DATA.CASES) || []).filter(function (c) { return c && c.organ === id && c.pearl; });
+    return cases.length ? cases[0].pearl : "";
+  }
+
+  function labBuild() {
+    if (labEl) return labEl;
+    labEl = doc.createElement("div");
+    labEl.id = "sh-lab";
+    labEl.setAttribute("role", "region");
+    labEl.setAttribute("aria-label", t("lab"));
+    labEl.innerHTML =
+      '<div class="sh-lab-head"><button class="sh-lab-back" type="button" aria-label="' + t("back") + '">' +
+      '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>' +
+      '<div class="sh-lab-title"><b>' + t("lab") + "</b><span></span></div></div>" +
+      '<div class="sh-lab-tabs" role="tablist"></div>' +
+      '<div class="sh-lab-stage"><img alt=""><div class="sh-lab-empty"><b></b><span></span></div>' +
+      '<div class="sh-lab-tools"><label class="sh-lab-contrast"><span>' + t("contrast") + '</span>' +
+      '<input type="range" min="60" max="150" step="1" value="100" aria-label="' + t("contrast") + '"></label></div></div>' +
+      '<div class="sh-lab-cap"><b></b><span></span></div>' +
+      '<div class="sh-lab-pearl"><b>' + t("pearl") + "</b><p></p></div>" +
+      '<div class="sh-lab-others"><b>' + t("others") + '</b><div class="sh-lab-row"></div></div>';
+    (doc.getElementById("stage") || doc.body).appendChild(labEl);
+    labEl.querySelector(".sh-lab-back").addEventListener("click", function () { labClose(); });
+    /* the contrast control belongs under the scan, not over it */
+    var tools = labEl.querySelector(".sh-lab-tools");
+    var cap0 = labEl.querySelector(".sh-lab-cap");
+    if (tools && cap0) labEl.insertBefore(tools, cap0);
+    var range = labEl.querySelector(".sh-lab-contrast input");
+    range.addEventListener("input", function () {
+      var img = labEl.querySelector(".sh-lab-stage img");
+      var v = +range.value;
+      img.style.filter = "contrast(" + (v / 100).toFixed(2) + ")";
+    });
+    return labEl;
+  }
+
+  function labStep(dir) {
+    var mine = labImages(labOrgan || window.RADIEYE_CUR_ORGAN || "lungs");
+    var pool = mine.filter(function (x) { return x.modality === labMod; });
+    if (pool.length < 2) return;
+    var i = 0;
+    for (var k = 0; k < pool.length; k++) { if (pool[k].src === labPick) { i = k; break; } }
+    i = Math.max(0, Math.min(pool.length - 1, i + dir));
+    labPick = pool[i].src;
+    labRender();
+  }
+  function labRender() {
+    labBuild();
+    var id = labOrgan || window.RADIEYE_CUR_ORGAN || "lungs";
+    labOrgan = id;
+    var mine = labImages(id);
+    labEl.querySelector(".sh-lab-title span").textContent = labOrganName(id) +
+      (mine.length ? "  ·  " + mine.length + (LANG === "ar" ? " صورة محفوظة" : (mine.length === 1 ? " image stored" : " images stored")) : "");
+    if (!labMod) {
+      labMod = labMods().filter(function (m) { return mine.some(function (x) { return x.modality === m; }); })[0] || "US";
+    }
+    var pool = mine.filter(function (x) { return x.modality === labMod; });
+    var tabs = labEl.querySelector(".sh-lab-tabs");
+    tabs.innerHTML = "";
+    labMods().forEach(function (m) {
+      var has = mine.filter(function (x) { return x.modality === m; }).length;
+      var b = doc.createElement("button");
+      b.type = "button";
+      b.className = "sh-lab-tab" + (has ? "" : " none") + (labMod === m ? " on" : "");
+      b.setAttribute("role", "tab");
+      b.setAttribute("aria-selected", labMod === m ? "true" : "false");
+      b.textContent = labModName(m) + (has > 1 ? " " + has : "");
+      b.addEventListener("click", function () { labMod = m; labPick = ""; labRender(); });
+      tabs.appendChild(b);
+    });
+    var dicom = doc.createElement("button");
+    dicom.type = "button";
+    dicom.className = "sh-lab-tab sh-lab-tab-dicom";
+    dicom.textContent = "DICOM";
+    dicom.addEventListener("click", function () {
+      if (window.SH_DICOM_URL) location.href = window.SH_DICOM_URL();
+      else location.href = "./dicom-viewer.html";
+    });
+    tabs.appendChild(dicom);
+
+    var pick = pool.filter(function (x) { return x.src === labPick; })[0] || pool[0] || null;
+    if (pick) labPick = pick.src;
+    var idx = pick ? pool.indexOf(pick) : -1;
+    var img = labEl.querySelector(".sh-lab-stage img");
+    var stage = labEl.querySelector(".sh-lab-stage");
+    var empty = labEl.querySelector(".sh-lab-empty");
+    var cap = labEl.querySelector(".sh-lab-cap");
+    if (pick) {
+      img.src = pick.src; img.alt = pick.caption || "";
+      img.style.display = ""; empty.style.display = "none";
+      cap.querySelector("b").textContent = labModName(labMod) + " · " + labOrganName(id) +
+        (pool.length > 1 ? "  ·  " + (idx + 1) + " / " + pool.length : "");
+      cap.querySelector("span").textContent = pick.caption || "";
+      img.onload = function () {
+        var a = img.naturalWidth && img.naturalHeight ? img.naturalWidth / img.naturalHeight : 1.33;
+        stage.style.aspectRatio = Math.max(0.75, Math.min(1.8, a));
+      };
+      if (img.complete && img.naturalWidth) img.onload();
+    } else {
+      img.removeAttribute("src"); img.style.display = "none";
+      empty.style.display = "";
+      empty.querySelector("b").textContent = LANG === "ar" ? "مفيش صورة " + labModName(labMod) + " محفوظة للعضو دا" : "No " + labModName(labMod) + " image stored for this organ";
+      empty.querySelector("span").textContent = LANG === "ar" ? "التاب بيقول كدا بدل ما يعرض صورة مش بتاعتنا." : "The tab says so rather than showing an image we do not have.";
+      cap.querySelector("b").textContent = labOrganName(id);
+      cap.querySelector("span").textContent = "";
+      stage.style.aspectRatio = "4 / 3";
+    }
+    var pearl = labPearl(id);
+    var pearlBox = labEl.querySelector(".sh-lab-pearl");
+    pearlBox.style.display = pearl ? "" : "none";
+    if (pearl) pearlBox.querySelector("p").textContent = pearl;
+
+    var row = labEl.querySelector(".sh-lab-row");
+    row.innerHTML = "";
+    var ordered = pool.concat(mine.filter(function (x) { return x.modality !== labMod; }));
+    ordered.forEach(function (x) {
+      var b = doc.createElement("button");
+      b.type = "button";
+      b.className = "sh-lab-thumb" + (x.src === labPick ? " on" : "");
+      b.innerHTML = '<img alt=""><span></span>';
+      b.querySelector("img").src = x.src;
+      b.querySelector("span").textContent = labModName(x.modality);
+      b.addEventListener("click", function () { labMod = x.modality; labPick = x.src; labRender(); });
+      row.appendChild(b);
+    });
+  }
+
+  function labOpen(id) {
+    labOrgan = id || labOrgan || window.RADIEYE_CUR_ORGAN || "lungs";
+    labMod = "";
+    labRender();
+    labEl.classList.add("on");
+    doc.body.classList.add("sh-lab-open");
+  }
+  function labClose() {
+    if (labEl) labEl.classList.remove("on");
+    doc.body.classList.remove("sh-lab-open");
+  }
+
+  /* ---------- start ------------------------------------------------------ */
+  build();
+  try { LANG = (localStorage.getItem("radieye_lang") === "ar") ? "ar" : "en"; } catch (e) {}
+  renderNav();
+  renderRail();
+  wireLang();
+  wire();
+  renderLeft();
+  syncChrome();
+
+  function start() {
+    LANG = (doc.documentElement.lang === "ar" || (function () {
+      try { return localStorage.getItem("radieye_lang") === "ar"; } catch (e) { return false; }
+    })()) ? "ar" : "en";
+    renderNav();
+    renderRail();
+    renderLeft();
+    renderRight();
+    renderDock();
+    heroRender();
+    heroWatch();
+    wireLang();
+    wireStatus();
+    syncChrome();
+    doc.body.classList.add("sh-ready");
+  }
+  if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", start);
+  else start();
+  /* the module script that defines the app's own functions runs after parse, so the
+     panel that reads them is filled once more when everything has settled */
+  window.addEventListener("load", function () { renderRight(); renderLeft(); syncChrome(); });
+
+  /* ---------- desktop geometry -------------------------------------------
+     The app sizes its viewer to the viewport and places its own children, so
+     stylesheet overrides lose. Set the desktop arrangement on the elements
+     after the app has done its own layout, and again whenever it re-lays out. */
+  function deskGeom() {
+    var wide = window.innerWidth >= 900;
+    var v = doc.getElementById("viewer");
+    var stage = doc.getElementById("stage");
+    var host = doc.getElementById("viewer-host");
+    var hero = doc.getElementById("sh-hero");
+    if (!wide || !v || !stage) return;
+    var bar = v.querySelector(".topbar");
+    if (bar) bar.style.setProperty("display", "none", "important");
+    var seg = doc.getElementById("vseg");
+    if (seg) seg.style.setProperty("display", "none", "important");
+    var tabs = v.querySelector(".vtabs");
+    if (tabs) tabs.style.setProperty("display", "none", "important");
+    var panel = v.querySelector(".vpanel");
+    if (panel) panel.style.setProperty("display", "none", "important");
+    var tools = v.querySelector(".vtools");
+    v.style.setProperty("height", "100%", "important");
+    v.style.setProperty("max-height", "100%", "important");
+    v.style.setProperty("display", "grid", "important");
+    v.style.setProperty("grid-template-columns", "minmax(0, 1fr) 372px", "important");
+    v.style.setProperty("grid-template-rows", "minmax(0, 1fr) auto", "important");
+    v.style.setProperty("column-gap", "16px", "important");
+    v.style.setProperty("align-content", "stretch", "important");
+    v.style.setProperty("padding", "12px 14px 12px 0", "important");
+    v.style.setProperty("box-sizing", "border-box", "important");
+    if (host) {
+      host.style.setProperty("grid-column", "1", "important");
+      host.style.setProperty("grid-row", "1", "important");
+      host.style.setProperty("margin", "0", "important");
+      host.style.setProperty("min-height", "0", "important");
+      host.style.setProperty("inset", "auto", "important");
+    }
+    if (tools) {
+      tools.style.setProperty("grid-column", "1", "important");
+      tools.style.setProperty("grid-row", "2", "important");
+      tools.style.setProperty("position", "static", "important");
+      tools.style.setProperty("inset", "auto", "important");
+      tools.style.setProperty("margin", "8px 0 0 0", "important");
+      tools.style.setProperty("height", "40px", "important");
+      tools.style.setProperty("display", "flex", "important");
+    }
+    if (hero) {
+      hero.style.setProperty("position", "static", "important");
+      hero.style.setProperty("grid-column", "2", "important");
+      hero.style.setProperty("grid-row", "1 / 3", "important");
+      hero.style.setProperty("left", "auto", "important");
+      hero.style.setProperty("right", "auto", "important");
+      hero.style.setProperty("top", "auto", "important");
+      hero.style.setProperty("bottom", "auto", "important");
+      hero.style.setProperty("height", "auto", "important");
+      hero.style.setProperty("min-height", "0", "important");
+      hero.style.setProperty("justify-content", "flex-start", "important");
+      hero.style.setProperty("pointer-events", "auto", "important");
+    }
+  }
+  window.addEventListener("resize", function () { setTimeout(deskGeom, 60); });
+  [0, 120, 400, 900, 1800, 3000].forEach(function (ms) { setTimeout(deskGeom, ms); });
+
+})();
+
+</script>
 </body>
 </html>
