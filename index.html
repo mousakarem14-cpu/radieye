@@ -15111,6 +15111,17 @@ window.showRadiEyeToast = function(msg) {
   var sheetEl = null;
   function pressControl(label) {
     var want = label.toLowerCase();
+    if (want === "section cut") {
+      /* the cut lives on the app's cross-section screen; open that screen */
+      if (typeof openImagingTab === "function") { openImagingTab(); return true; }
+      /* the cut lives on the app's sections screen; open that, not the pill */
+      var sec = null, cands = doc.querySelectorAll("#viewer button, #stage button, #vdock button");
+      for (var k = 0; k < cands.length; k++) {
+        var tt = (cands[k].textContent || "").replace(/\s+/g, " ").trim().toLowerCase();
+        if (tt === "sections" || tt === "cross-sections" || tt.indexOf("section") === 0) { sec = cands[k]; break; }
+      }
+      if (sec) { sec.click(); return true; }
+    }
     var nodes = doc.querySelectorAll("#viewer button, #viewer [role=button], #viewer .chip, #vdock button, #stage button");
     for (var i = 0; i < nodes.length; i++) {
       var t = (nodes[i].textContent || "").replace(/\s+/g, " ").trim().toLowerCase();
@@ -15146,6 +15157,7 @@ window.showRadiEyeToast = function(msg) {
         pressControl(b.getAttribute("data-label"));
         b.classList.add("is-hit");
         setTimeout(function () { b.classList.remove("is-hit"); }, 400);
+        setTimeout(sheetClose, 260);
       });
     });
     return sheetEl;
