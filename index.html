@@ -2087,6 +2087,73 @@ body.sh-lab-open #sh-dock { display: none !important; }
 .sh-lab-stage { flex: 0 0 auto; height: min(42dvh, 340px); min-height: 150px; }
 .sh-lab-cap, .sh-lab-pearl, .sh-lab-others { flex: 0 0 auto; }
 
+/* the second tray: the controls the app keeps hidden, on chips of their own */
+#sh-toolsx {
+  position: absolute; left: 6px; right: 6px; z-index: 9;
+  display: flex; flex-direction: column; gap: 5px;
+  padding: 6px; border-radius: 12px;
+  background: rgba(255, 255, 255, 0.97);
+  border-top: 1px solid #E2E8EF;
+  box-shadow: 0 -6px 18px rgba(14, 26, 38, 0.07);
+  max-height: 118px; overflow-y: auto;
+}
+.sh-toolsx-row { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+.sh-toolsx-lab {
+  font-size: 9.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+  color: #8A97A5; flex: 0 0 auto; width: 34px;
+}
+.sh-toolsx-chip {
+  flex: 0 0 auto; font: inherit; font-size: 11.5px; font-weight: 600; line-height: 1;
+  padding: 7px 10px; border-radius: 999px; cursor: pointer;
+  border: 1px solid #E3E8ED; background: #FFFFFF; color: #33414F;
+}
+.sh-toolsx-chip:active { background: rgba(29,111,165,.08); border-color: rgba(29,111,165,.4); color: #1D6FA5; }
+
+/* ---- the Tools sheet ---------------------------------------------------- */
+#sh-toolsheet {
+  display: none; position: fixed; inset: 0; z-index: 960;
+  background: rgba(14, 26, 38, 0.28);
+  align-items: flex-end; justify-content: center;
+}
+#sh-toolsheet.on { display: flex; }
+.sh-ts-head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 16px 8px; border-bottom: 1px solid #EDF1F5;
+}
+.sh-ts-head b { font-size: 15px; color: #0E1A26; }
+.sh-ts-x {
+  border: 0; background: #F4F6F8; width: 30px; height: 30px; border-radius: 999px;
+  font-size: 18px; line-height: 1; color: #5B6673; cursor: pointer;
+}
+.sh-ts-body { padding: 10px 16px calc(16px + env(safe-area-inset-bottom, 0px)); }
+.sh-ts-g { margin-bottom: 12px; }
+.sh-ts-g h4 {
+  margin: 0 0 6px; font-size: 10px; font-weight: 700; letter-spacing: .06em;
+  text-transform: uppercase; color: #8A97A5;
+}
+.sh-ts-grid { display: flex; flex-wrap: wrap; gap: 6px; }
+.sh-ts-chip {
+  flex: 0 0 auto; font: inherit; font-size: 12px; font-weight: 600; line-height: 1;
+  padding: 9px 12px; border-radius: 999px; cursor: pointer;
+  border: 1px solid #E3E8ED; background: #FFFFFF; color: #33414F;
+}
+.sh-ts-chip.is-hit, .sh-ts-chip:active {
+  background: rgba(29, 111, 165, .10); border-color: rgba(29, 111, 165, .45); color: #1D6FA5;
+}
+#sh-toolsheet .sh-ts-head, #sh-toolsheet .sh-ts-body { background: #FFFFFF; }
+#sh-toolsheet .sh-ts-panel {
+  width: min(560px, 100%); border-radius: 18px 18px 0 0; overflow: hidden;
+  box-shadow: 0 -12px 40px rgba(14, 26, 38, 0.18);
+}
+
+/* the card's scan is the content: size it by width and let the card scroll */
+#sh-hero-img { height: auto !important; flex: 0 0 auto !important; }
+#sh-hero-img img { width: 100% !important; height: auto !important; object-fit: contain !important; display: block !important; }
+#sh-hero { overflow-y: auto !important; -webkit-overflow-scrolling: touch; }
+
+/* the 3D window keeps a usable height; the card scrolls for the rest */
+#sh-hero .sh-hero-3d { min-height: min(34dvh, 300px) !important; }
+
 </style>
 </head>
 <body>
@@ -14905,6 +14972,7 @@ window.showRadiEyeToast = function(msg) {
      the app's own strip under the model. The shell hides the app's desktop chrome
      at phone width, so put that strip back where it was, above the dock. */
   function phoneTools() {
+    return; /* superseded: the tools live in the Tools sheet */
     if (window.innerWidth >= 900) return;
     var v = doc.getElementById("viewer");
     if (!v) return;
@@ -14937,9 +15005,17 @@ window.showRadiEyeToast = function(msg) {
       var host = doc.getElementById("viewer-host");
       var th = tools ? Math.round(tools.getBoundingClientRect().height) : 0;
       var hero = doc.getElementById("sh-hero");
-      if (hero && th) {
-        hero.style.setProperty("bottom", (th + 14) + "px", "important");
-        hero.style.setProperty("max-height", "calc(100% - " + (th + 24) + "px)", "important");
+      if (hero) {
+        hero.style.setProperty("bottom", "0", "important");
+        hero.style.removeProperty("max-height");
+        hero.style.setProperty("overflow-y", "auto", "important");
+        hero.style.setProperty("-webkit-overflow-scrolling", "touch", "important");
+      }
+      var scan = doc.querySelector("#sh-hero-img img");
+      if (scan) {
+        scan.style.setProperty("width", "100%", "important");
+        scan.style.setProperty("height", "auto", "important");
+        scan.style.setProperty("object-fit", "cover", "important");
       }
       if (host) {
         host.style.setProperty("inset", "0 0 " + (th + 14) + "px 0", "important");
@@ -14961,6 +15037,134 @@ window.showRadiEyeToast = function(msg) {
   }
   window.addEventListener("resize", function () { setTimeout(phoneTools, 60); });
   [0, 200, 600, 1200, 2200, 3200].forEach(function (ms) { setTimeout(phoneTools, ms); });
+
+
+  /* ---------- the rest of the controls, on the same tray -------------------
+     v202's tool set is bigger than the six view chips the app keeps visible.
+     The poses, the language toggle, DICOM, quality and the section cut are in
+     the app but hidden; here they get chips of their own that press the real
+     control, so nothing is re-implemented and nothing is lost. */
+  var TOOLSX = [
+    { group: "Pose", items: ["Standing", "Supine", "Prone", "Right side", "Left side", "Fowler's", "Trendelenburg"] },
+    { group: "More", items: ["EN + AR", "DICOM", "Quality", "Section cut", "Positions", "Injury"] }
+  ];
+  function pressByText(label) {
+    var root = doc.getElementById("viewer") || doc;
+    var want = label.toLowerCase();
+    var all = root.querySelectorAll("button, [role=button], .chip, a");
+    for (var i = 0; i < all.length; i++) {
+      var t = (all[i].textContent || "").replace(/\s+/g, " ").trim().toLowerCase();
+      if (t === want || t.indexOf(want) === 0) { all[i].click(); return true; }
+    }
+    return false;
+  }
+  function toolsExtra() {
+    return; /* superseded: the tools live in the Tools sheet */
+    if (window.innerWidth >= 900) { var old = doc.getElementById("sh-toolsx"); if (old) old.remove(); return; }
+    var v = doc.getElementById("viewer");
+    if (!v) return;
+    var box = doc.getElementById("sh-toolsx");
+    if (!box) {
+      box = doc.createElement("div");
+      box.id = "sh-toolsx";
+      v.appendChild(box);
+      TOOLSX.forEach(function (g) {
+        var row = doc.createElement("div");
+        row.className = "sh-toolsx-row";
+        var lab = doc.createElement("span");
+        lab.className = "sh-toolsx-lab";
+        lab.textContent = g.group;
+        row.appendChild(lab);
+        g.items.forEach(function (label) {
+          var b = doc.createElement("button");
+          b.type = "button";
+          b.className = "sh-toolsx-chip";
+          b.textContent = label;
+          b.addEventListener("click", function () { pressByText(label); });
+          row.appendChild(b);
+        });
+        box.appendChild(row);
+      });
+    }
+    var tools = v.querySelector(".vtools");
+    var th = tools ? Math.round(tools.getBoundingClientRect().height) : 0;
+    box.style.setProperty("bottom", (th + 12) + "px", "important");
+    var hero = doc.getElementById("sh-hero");
+    var bh = Math.round(box.getBoundingClientRect().height) || 0;
+    if (hero) hero.style.setProperty("bottom", (th + bh + 22) + "px", "important");
+    var host = doc.getElementById("viewer-host");
+    if (host) host.style.setProperty("inset", "0 0 " + (th + bh + 22) + "px 0", "important");
+  }
+  window.addEventListener("resize", function () { setTimeout(toolsExtra, 80); });
+  [400, 900, 1600, 2600].forEach(function (ms) { setTimeout(toolsExtra, ms); });
+
+
+  /* ---------- the Tools sheet --------------------------------------------
+     The card stays clean: one extra chip next to 3D View and Layers opens a
+     sheet that carries the rest of v202's tool set, grouped. Each chip presses
+     the app's own control, so nothing is re-implemented. */
+  var SHEET_GROUPS = [
+    { title: "View", items: ["Auto-rotate", "Zoom in", "Zoom out", "Front", "Side", "Back", "Reset view"] },
+    { title: "Pose", items: ["Standing", "Supine", "Prone", "Right side", "Left side", "Fowler's", "Trendelenburg"] },
+    { title: "More", items: ["EN + AR", "DICOM", "Quality", "Section cut", "Positions", "Injury"] }
+  ];
+  var sheetEl = null;
+  function pressControl(label) {
+    var want = label.toLowerCase();
+    var nodes = doc.querySelectorAll("#viewer button, #viewer [role=button], #viewer .chip, #vdock button, #stage button");
+    for (var i = 0; i < nodes.length; i++) {
+      var t = (nodes[i].textContent || "").replace(/\s+/g, " ").trim().toLowerCase();
+      if (t === want || t.indexOf(want) === 0) { nodes[i].click(); return true; }
+    }
+    return false;
+  }
+  function sheetBuild() {
+    if (sheetEl) return sheetEl;
+    sheetEl = doc.createElement("div");
+    sheetEl.id = "sh-toolsheet";
+    sheetEl.setAttribute("role", "dialog");
+    sheetEl.setAttribute("aria-label", "3D tools");
+    var head = '<div class="sh-ts-head"><b>' + (LANG === "ar" ? "أدوات المجسم" : "3D tools") + '</b>' +
+      '<button type="button" class="sh-ts-x" aria-label="' + t("back") + '">&times;</button></div>';
+    var body = '<div class="sh-ts-body">';
+    SHEET_GROUPS.forEach(function (g) {
+      body += '<section class="sh-ts-g"><h4>' + g.title + '</h4><div class="sh-ts-grid">';
+      g.items.forEach(function (it) {
+        body += '<button type="button" class="sh-ts-chip" data-label="' + it + '">' + it + '</button>';
+      });
+      body += '</div></section>';
+    });
+    body += '</div>';
+    sheetEl.innerHTML = '<div class="sh-ts-panel">' + head + body + '</div>';
+    doc.body.appendChild(sheetEl);
+    sheetEl.querySelector(".sh-ts-x").addEventListener("click", sheetClose);
+    sheetEl.addEventListener("click", function (e) {
+      if (e.target === sheetEl) sheetClose();
+    });
+    sheetEl.querySelectorAll(".sh-ts-chip").forEach(function (b) {
+      b.addEventListener("click", function () {
+        pressControl(b.getAttribute("data-label"));
+        b.classList.add("is-hit");
+        setTimeout(function () { b.classList.remove("is-hit"); }, 400);
+      });
+    });
+    return sheetEl;
+  }
+  function sheetOpen() { sheetBuild().classList.add("on"); }
+  function sheetClose() { if (sheetEl) sheetEl.classList.remove("on"); }
+  function toolsTrigger() {
+    var row = doc.getElementById("sh-canvas-actions");
+    if (!row || row.querySelector(".sh-tools-btn")) return;
+    var ref = row.querySelector("button");
+    var b = doc.createElement("button");
+    b.type = "button";
+    b.className = (ref ? ref.className + " " : "") + "sh-tools-btn";
+    b.textContent = LANG === "ar" ? "الأدوات" : "Tools";
+    b.addEventListener("click", sheetOpen);
+    row.appendChild(b);
+  }
+  [600, 1400, 2600, 4000].forEach(function (ms) { setTimeout(toolsTrigger, ms); });
+  setInterval(toolsTrigger, 1200);
 
 })();
 
