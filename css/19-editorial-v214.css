@@ -1,0 +1,19 @@
+/* v214: workspace visual system; preserve the live canvas and its host. */
+#sh-hero { --re-surface:#fff; --re-paper:#f3f6f8; --re-ink:#182d3d; --re-muted:#506677; --re-line:#d6e1e8; --re-accent:#176c9c; }
+html[data-theme="dark"] #sh-hero, html[data-theme="night"] #sh-hero { --re-surface:#14232f; --re-paper:#0e1923; --re-ink:#e4edf4; --re-muted:#a9bdcc; --re-line:#344957; --re-accent:#62c5e4; }
+#sh-hero .sh-sec { border:1px solid var(--re-line) !important; border-radius:16px !important; background:var(--re-surface) !important; color:var(--re-ink); padding:14px !important; box-sizing:border-box; }
+#sh-hero .sh-sec .sh-sec-h { font-size:15px !important; font-weight:650; letter-spacing:0 !important; text-transform:none !important; color:var(--re-ink) !important; margin:0 0 10px !important; }
+#sh-hero .sh-sec .sh-sec-p { color:var(--re-muted); line-height:1.65; margin:0; }
+#sh-hero .sh-sec-imaging #sh-hero-img { background:var(--re-paper); border-radius:10px !important; }
+#sh-hero .sh-sec-model { background:transparent !important; }
+#sh-hero .sh-sec-model .sh-hero-3d { border-radius:12px; }
+#sh-hero .sh-sec-tools .re208-actions button { border-radius:10px; }
+@media(min-width:900px){
+ #sh-hero { --re-gap:16px; }
+ #sh-hero .sh-sec-model { align-self:start; }
+ #sh-hero .sh-sec-imaging, #sh-hero .sh-sec-desc { min-width:0; }
+}
+@media(max-width:899px){
+ #sh-hero .sh-sec { padding:10px !important; border-radius:12px !important; }
+ #sh-hero .sh-sec-model .sh-hero-3d { min-height:230px; }
+}

@@ -2088,7 +2088,7 @@
       "yMax": 160,
       "s": {
         "tag": "ellipse",
-        "attrs": "cx=\"104\" cy=\"148\" rx=\"10\" ry=\"8\""
+        "attrs": "cx=\"104\" cy=\"148\" rx=\"7\" ry=\"6\""
       },
       "sum_en": "Supply the myocardium directly from the aortic root (LCA: LAD/LCx, and RCA).",
       "xr_en": "Occasionally shows heavy coronary calcification on lateral CXR.",
@@ -3231,11 +3231,11 @@
         },
         {
           "label": "Myelography, Lec 3",
-          "url": "https://youtu.be/Ql7p3SUmhHI"
+          "url": "https://youtu.be/vpokfjEhJw8"
         },
         {
           "label": "X-ray and CT Spine, Lec 4",
-          "url": "https://youtu.be/i6Jz9qz9LsY"
+          "url": "https://youtu.be/RYvOeRzEKLg"
         }
       ]
     },
@@ -3250,11 +3250,11 @@
         },
         {
           "label": "Radiation Risk, Lec 2–3",
-          "url": "https://youtu.be/tx07hA_qqWM"
+          "url": "https://youtu.be/3yqWs3s53Ag"
         },
         {
           "label": "Radiation Risk, Lec 4",
-          "url": "https://youtu.be/Qh3v6tAEKAc"
+          "url": "https://youtu.be/-C_nwNkajo8"
         }
       ]
     },
@@ -3265,11 +3265,11 @@
       "links": [
         {
           "label": "Brain MRI, Lec 2",
-          "url": "https://youtu.be/vpokfjEhJw8"
+          "url": "https://youtu.be/Ql7p3SUmhHI"
         },
         {
           "label": "MRI of Cervical and Lumbar Spine, Lec 5",
-          "url": "https://youtu.be/3yqWs3s53Ag"
+          "url": "https://youtu.be/sK_nrNhauNw"
         }
       ]
     },
@@ -3280,27 +3280,51 @@
       "links": [
         {
           "label": "Ultrasound Physics Review, Lec 1",
-          "url": "https://youtu.be/pRscG6gjsQs"
-        },
-        {
-          "label": "Ultrasound Physics Review, Lec 2",
           "url": "https://youtu.be/h4x24GPgQmI"
         },
         {
+          "label": "Ultrasound Physics Review, Lec 2",
+          "url": "https://youtu.be/pRscG6gjsQs"
+        },
+        {
           "label": "Ultrasound Equipment, Lec 1",
-          "url": "https://youtu.be/V3O3ymCh9es"
+          "url": "https://youtu.be/tx07hA_qqWM"
         },
         {
           "label": "Ultrasound Equipment, Lec 2",
-          "url": "https://youtu.be/PLqRB7OXzFw"
+          "url": "https://youtu.be/V3O3ymCh9es"
         },
         {
           "label": "Ultrasound Equipment, Lec 3",
-          "url": "https://youtu.be/sK_nrNhauNw"
+          "url": "https://youtu.be/PLqRB7OXzFw"
         },
         {
           "label": "Ultrasound Equipment, Lec 4",
-          "url": "https://youtu.be/VNjtA8-X740"
+          "url": "https://youtu.be/Qh3v6tAEKAc"
+        },
+        {
+          "label": "Ultrasound Equipment, Lec 5",
+          "url": "https://youtu.be/IN2GAuI9egQ"
+        },
+        {
+          "label": "Ultrasound Equipment, Lec 6",
+          "url": "https://youtu.be/nyz6lTfy1o8"
+        },
+        {
+          "label": "Ultrasound Equipment, Lec 7",
+          "url": "https://youtu.be/HcyBNdApgRc"
+        },
+        {
+          "label": "Ultrasound Equipment, Lec 8",
+          "url": "https://youtu.be/gpYc12NEmik"
+        },
+        {
+          "label": "Ultrasound Equipment, Lec 9",
+          "url": "https://youtu.be/ekyI1V2z0Ns"
+        },
+        {
+          "label": "Ultrasound Equipment, Lec 10",
+          "url": "https://youtu.be/QdvI4eaRxuQ"
         }
       ]
     },
@@ -3334,19 +3358,19 @@
       "links": [
         {
           "label": "Radiography of Skull, Lec 1",
-          "url": "https://youtu.be/4KLGFuoTrKU"
+          "url": "https://youtu.be/nqgyp7umBuo"
         },
         {
           "label": "Radiography of Skull, Lec 2",
-          "url": "https://youtu.be/SqsdUoKyGt8"
-        },
-        {
-          "label": "Radiography of Skull, Lec 3",
           "url": "https://youtu.be/jnAECoZ9LwY"
         },
         {
+          "label": "Radiography of Skull, Lec 3",
+          "url": "https://youtu.be/SqsdUoKyGt8"
+        },
+        {
           "label": "Radiography of Skull, Lec 5",
-          "url": "https://youtu.be/nqgyp7umBuo"
+          "url": "https://youtu.be/4KLGFuoTrKU"
         }
       ]
     },
@@ -3357,11 +3381,11 @@
       "links": [
         {
           "label": "Special Radiographic Examinations, Lec 1",
-          "url": "https://youtu.be/RYvOeRzEKLg"
+          "url": "https://youtu.be/i6Jz9qz9LsY"
         },
         {
           "label": "Salivary Glands, Lec 6",
-          "url": "https://youtu.be/-C_nwNkajo8"
+          "url": "https://youtu.be/VNjtA8-X740"
         }
       ]
     }

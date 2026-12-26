@@ -53,6 +53,11 @@ if m_core:
         if not path: continue
         check(os.path.exists(path), f"sw.js CORE file exists: {path}")
 
+# 5. Every local script and stylesheet the page links is precached
+if m_core:
+    for path in re.findall(r'(?:src|href)="(?:\./)?([^"#:]+\.(?:js|css))"', html):
+        check(f'"./{path}"' in m_core.group(1), f"linked file is precached: {path}")
+
 # 6. Version consistency (title, README heading, sw.js CACHE)
 _m_t = re.search(r"<title>RadiEye v(\d+)", html)
 _m_r = re.search(r"^# RadiEye v(\d+)", open("README.md", encoding="utf-8").read(), re.M)

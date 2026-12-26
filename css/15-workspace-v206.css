@@ -1,0 +1,6 @@
+/* v206: imaging modality selector in the existing anatomy workspace. */
+#sh-hero #re206-modalities:not([hidden]) { display:flex; gap:6px; flex-wrap:wrap; margin:4px 0 10px; }
+#re206-modalities[hidden] { display:none !important; }
+#re206-modalities button { font:inherit; font-size:12px; padding:8px 14px; border:1px solid #8295a5; border-radius:8px; background:transparent; color:inherit; cursor:pointer; }
+#re206-modalities button[aria-pressed="true"] { background:#1d6fa5; color:white; border-color:#1d6fa5; }
+#re206-modalities button:focus-visible { outline:2px solid #52c5d5; outline-offset:2px; }

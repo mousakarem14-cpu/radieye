@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Rights, sources and review · RadiEye</title>
+<meta name="description" content="Every picture, model and written source on RadiEye: where each came from, its licence, and what is still not established.">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<script>
+/* Same theme key and same palettes as the app, applied before paint. */
+(function () {
+  var stored = "dark";
+  var q = /[?&]theme=(light|dark|night)\b/.exec(location.search);
+  if (q) { stored = q[1]; }
+  else { try { stored = localStorage.getItem("radieye_theme") || "dark"; } catch (e) {} }
+  var resolved = stored;
+  if (stored === "system") {
+    try { resolved = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"; } catch (e) { resolved = "dark"; }
+  }
+  if (["light", "dark", "night"].indexOf(resolved) < 0) resolved = "dark";
+  document.documentElement.setAttribute("data-theme", resolved);
+  document.documentElement.setAttribute("data-theme-choice", stored);
+})();
+</script>
+<link rel="stylesheet" href="./css/00-tokens.css">
+<link rel="stylesheet" href="./css/01-base.css">
+<link rel="stylesheet" href="./css/02-theme.css">
+<style>
+@font-face{font-family:"Inter";font-style:normal;font-weight:400;font-display:swap;src:url("./fonts/inter-400-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+2190-21BB;}
+@font-face{font-family:"Inter";font-style:normal;font-weight:600;font-display:swap;src:url("./fonts/inter-600-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+2190-21BB;}
+@font-face{font-family:"Inter";font-style:normal;font-weight:700;font-display:swap;src:url("./fonts/inter-700-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+2190-21BB;}
+@font-face{font-family:"IBM Plex Sans Arabic";font-style:normal;font-weight:400;font-display:swap;src:url("./fonts/ibm-plex-sans-arabic-400-arabic.woff2") format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF;}
+@font-face{font-family:"IBM Plex Sans Arabic";font-style:normal;font-weight:600;font-display:swap;src:url("./fonts/ibm-plex-sans-arabic-600-arabic.woff2") format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF;}
+
+/* This page is a document, not the app shell, so it scrolls as one column. */
+html, body { height: auto; overflow: auto; }
+body { background: var(--bg); color: var(--txt); font: 15px/1.62 "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+[dir="rtl"], .r-ar { font-family: "IBM Plex Sans Arabic", "Inter", system-ui, sans-serif; }
+.r-wrap { max-width: 760px; margin: 0 auto; padding: 0 16px 72px; }
+a { color: var(--acc2); text-decoration: none; overflow-wrap: anywhere; }
+a:hover { text-decoration: underline; }
+.r-top { position: sticky; top: 0; z-index: 9; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 0; background: var(--bg); border-bottom: 1px solid var(--line); }
+.r-back { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: 14px; color: var(--acc2); }
+.r-theme { display: flex; gap: 6px; }
+.r-tbtn { font: inherit; font-size: 12px; padding: 6px 11px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--mut); }
+.r-tbtn[aria-pressed="true"] { background: var(--acc); border-color: var(--acc); color: #05191b; font-weight: 700; }
+h1 { font-size: 25px; line-height: 1.25; margin: 22px 0 8px; letter-spacing: -0.01em; }
+h2 { font-size: 19px; line-height: 1.3; margin: 0 0 10px; }
+h3 { font-size: 15px; margin: 0 0 6px; }
+p { margin: 0 0 10px; }
+.r-lede { color: var(--mut); font-size: 15px; margin-bottom: 18px; }
+.r-eyebrow { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--acc); margin: 0 0 6px; font-weight: 600; }
+section { margin: 30px 0 0; scroll-margin-top: 60px; }
+.r-card { background: var(--bg2); border: 1px solid var(--line); border-radius: 16px; padding: 14px 15px; }
+.r-owner { border-color: var(--acc); }
+.r-ar { direction: rtl; text-align: right; font-size: 14px; color: var(--txt); }
+.r-small { font-size: 13px; color: var(--mut); }
+.r-stats { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 4px; }
+.r-stat { border: 1px solid var(--line); border-radius: 12px; padding: 7px 11px; font-size: 12px; color: var(--mut); }
+.r-stat b { display: block; color: var(--txt); font-size: 16px; line-height: 1.2; }
+.r-gap { border-left: 3px solid var(--warn); margin: 0 0 12px; }
+.r-gap h3 { color: var(--warn); }
+.r-chip { display: inline-block; font-size: 11px; line-height: 1.6; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--line); color: var(--mut); white-space: nowrap; }
+.r-chip.ok { border-color: var(--ok); color: var(--ok); }
+.r-chip.warn { border-color: var(--warn); color: var(--warn); }
+.r-chip.bad { border-color: var(--bad); color: var(--bad); }
+.r-chip.acc { border-color: var(--acc); color: var(--acc); }
+.r-row { padding: 11px 0; border-top: 1px solid var(--line); }
+.r-row:first-child { border-top: 0; }
+.r-row-t { font-weight: 600; margin: 0 0 3px; font-size: 14px; }
+.r-row-c { margin: 0 0 4px; font-size: 13.5px; color: var(--txt); opacity: .92; }
+.r-row-m { margin: 0; font-size: 12.5px; color: var(--mut); }
+.r-row-m .sep { opacity: .55; padding: 0 4px; }
+.r-row-t a, .r-row-c a { text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 2px; }
+.r-jump { display: flex; flex-wrap: wrap; gap: 7px; margin: 14px 0 0; }
+.r-jump a { font-size: 12.5px; padding: 5px 11px; border: 1px solid var(--line); border-radius: 999px; color: var(--acc2); }
+.r-jump a:hover { text-decoration: none; border-color: var(--acc); }
+.r-org { margin: 0 0 6px; font-size: 12px; color: var(--acc); font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
+.r-group { margin: 0 0 18px; }
+.r-search { width: 100%; font: inherit; font-size: 14px; padding: 11px 13px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg2); color: var(--txt); margin: 0 0 6px; }
+.r-count { font-size: 12.5px; color: var(--mut); margin: 0 0 12px; }
+details.r-det { border-top: 1px solid var(--line); padding: 9px 0; }
+details.r-det > summary { cursor: pointer; font-weight: 600; font-size: 14px; list-style: none; }
+details.r-det > summary::-webkit-details-marker { display: none; }
+details.r-det > summary::after { content: " +"; color: var(--mut); font-weight: 400; }
+details.r-det[open] > summary::after { content: " –"; }
+details.r-det .r-row { padding-left: 12px; border-left: 1px solid var(--line); border-top: 0; margin-top: 8px; }
+.r-hide { display: none !important; }
+.r-foot { margin: 34px 0 0; padding-top: 14px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--mut); }
+.r-load { font-size: 13px; color: var(--mut); }
+@media (max-width: 430px) {
+  h1 { font-size: 22px; }
+  .r-wrap { padding: 0 14px 60px; }
+  .r-row-m { font-size: 12px; }
+}
+</style>
+</head>
+<body>
+<div class="r-wrap">
+
+  <div class="r-top">
+    <a class="r-back" href="./index.html"><span aria-hidden="true">←</span> RadiEye</a>
+    <div class="r-theme" role="group" aria-label="Theme">
+      <button type="button" class="r-tbtn" data-theme-set="light">Day</button>
+      <button type="button" class="r-tbtn" data-theme-set="dark">Dark</button>
+      <button type="button" class="r-tbtn" data-theme-set="night">Night</button>
+    </div>
+  </div>
+
+  <h1>Rights, sources and review</h1>
+  <p class="r-lede">Every picture, model and written source the site uses, where each came from, the licence it is used under, and what is still not established.</p>
+
+  <section id="ownership">
+    <div class="r-card r-owner">
+      <p class="r-eyebrow">Ownership</p>
+      <p><b>RadiEye is Dr. Zahraa Jamal's site. The site, its name and its channels belong to her, and all rights in her own material are hers.</b></p>
+      <p class="r-ar" dir="rtl" lang="ar">الموقع واسمه وقنواته ملك دكتورة زهراء جمال، وكل الحقوق في موادها لها.</p>
+      <p>The lectures, lessons, posts, documents and case notes published here are her own channel content. They are shown under her name, each with a link to the original video or post.</p>
+      <p class="r-small" style="margin:0">Everything else on the site is either written for it, or used under the licence named next to it on this page.</p>
+    </div>
+  </section>
+
+  <div class="r-stats" id="stats" aria-live="polite"></div>
+  <nav class="r-jump" aria-label="On this page">
+    <a href="#gaps">Open questions</a>
+    <a href="#hers">Her own work</a>
+    <a href="#models">3D body</a>
+    <a href="#pictures">Pictures</a>
+    <a href="#text">Text sources</a>
+    <a href="#code">Code</a>
+    <a href="#contact">Corrections</a>
+  </nav>
+
+  <section id="gaps">
+    <h2>What is not established</h2>
+    <p>These four are open, and they come before the credits on purpose: nothing further down should read as settled when it is not.</p>
+
+    <div class="r-card r-gap">
+      <h3>1. Where the organ meshes came from is not recorded</h3>
+      <p>The 3D body is documented as adapted from BodyParts3D, and the BodyParts3D part of it is licensed. The organs are a separate question. Nothing in this project records which meshes they were built from, and they are not all BodyParts3D: BodyParts3D 4.0 has no lung and no spleen under any name, and this site ships <code>lung_l</code>, <code>lung_r</code> and <code>spleen</code>. Those came from somewhere else, and the project does not say where.</p>
+      <p style="margin:0">Until that is written down, the organ meshes are of unknown origin. The licence named for the body model covers the parts that are BodyParts3D.</p>
+    </div>
+
+    <div class="r-card r-gap">
+      <h3>2. Nine pictures have no checked licence</h3>
+      <p>Liver, kidneys, knee_leg, femur, lumbar_spine, aorta, stomach, trapezius and back_muscles. Each has a licence written in the site's data, and most have an author, but none of the nine has been checked against its file page by a person. The audit file behind this page also contradicts itself on four of them: for kidneys, lumbar_spine, aorta and stomach the credit line it records names a different author than its own licence row for the same picture.</p>
+      <p>Two of the nine, knee_leg and femur, carry no author at all. The back_muscles MRI was taken down on 23 December because it showed the lower trapezius rather than the back muscles; what remains is a CT of the abdomen that shows the back muscles in context, not on their own.</p>
+      <p style="margin:0">These nine are marked <span class="r-chip warn">not checked</span> where they appear below. Unchecked is not the same as cleared.</p>
+    </div>
+
+    <div class="r-card r-gap">
+      <h3>3. No clinician and no physiotherapist has reviewed the content</h3>
+      <p>There is no signed clinical review of the anatomy text, the imaging criteria, the reference values, the quiz answers or the case notes. There is no physiotherapy review of the joint range of motion in the Physiology section, and those ranges are given without a cited source. Every written article is marked pending clinical review.</p>
+      <p style="margin:0">The site is teaching material that is still being checked. It is not a protocol and it is not for diagnosis.</p>
+    </div>
+
+    <div class="r-card r-gap">
+      <h3>4. The audit does not cover every asset</h3>
+      <p>The audit file behind this page, <code>content/permissions.json</code>, was generated on 22 December 2026 with 213 rows: 80 pictures, 70 written sources, 51 channel items, 3 models, 8 site files and one piece of code. Pictures added to the site after that date are listed here from the site's own image data, so their licence is the site's record and not a second check, and the pictures section gives the count.</p>
+      <p>The two typefaces the site ships, <b>Inter</b> and <b>IBM Plex Sans Arabic</b>, are in neither the audit nor any other file in this project: their licence is not recorded here, and neither are the other files in <code>vendor/</code>. Both are third-party typefaces, so that is a gap to close, not a licence to assume. The DICOM loader in <code>vendor/dicom</code> is the project's own code with no external decoder bundled.</p>
+      <p style="margin:0">Where an entry below has no audit row behind it, nothing here claims it was checked.</p>
+    </div>
+  </section>
+
+  <section id="hers">
+    <h2>Dr. Zahraa Jamal's own work</h2>
+    <p class="r-small" id="hers-note">Loading the channel list…</p>
+    <div id="hers-list"></div>
+  </section>
+
+  <section id="models">
+    <h2>The 3D body</h2>
+    <p>The body model is one file set, built from three sources and shipped as six layers: skin, muscles, skeleton, organs, vessels and nerves. The two licences below are the ones that matter for it, and the attribution wording is the wording each licence asks for.</p>
+    <div class="r-card" style="margin:0 0 12px">
+      <p style="margin:0 0 8px"><b>BodyParts3D</b>, The Database Center for Life Science (DBCLS), licensed under <b>CC BY 4.0</b> (Creative Commons Attribution 4.0 International). The licence page at the LSDB Archive, last updated 27 February 2025, states CC BY 4.0. A notice from LSDB dated 26 November 2026 says some OBJ files still carry an older CC BY-SA 2.1 Japan header comment and that the licence now in force is CC BY 4.0.</p>
+      <p style="margin:0 0 8px" class="r-small">Attribution wording the licence asks for: “BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International”. The model shipped here is adapted: meshes merged, simplified and re-encoded, and the changes are noted.</p>
+      <p style="margin:0" class="r-small">What is not established: which BodyParts3D release the model was built from. The shipped GLB files carry no provenance metadata, only the generator name, so the release cannot be read out of the files. If any source file carried the old CC BY-SA 2.1 JP header, that file's terms apply to it.</p>
+    </div>
+    <div class="r-card" style="margin:0 0 12px">
+      <p style="margin:0 0 8px"><b>MakeHuman</b>, the MakeHuman project, <b>CC0 1.0 Universal</b>. The base mesh, targets, textures, clothes and poses are released under CC0 1.0 (LICENSE.md, section C). Section D states the project makes no claim over output such as saved model files and renderings, and treats them as the user's own data. MakeHuman's source code is AGPL, which covers the program, not the output used here.</p>
+      <p style="margin:0" class="r-small">CC0 asks for no attribution. The project is named here as a courtesy.</p>
+    </div>
+    <div class="r-card" style="margin:0 0 12px">
+      <p class="r-eyebrow">Mesh sets in the repository</p>
+      <p class="r-small" style="margin:0 0 8px">Fourteen files, one per layer for the male and for the female body: <code>skin</code>, <code>skin-plain</code>, <code>muscles</code>, <code>skeleton</code>, <code>organs</code>, <code>vessels</code>, <code>nerves</code>. The project records the source of the body model as a whole, not one per layer. The organs are the one layer where that record is provably incomplete, as the first open question says. For the other layers there is no separate record either way.</p>
+      <p class="r-small" style="margin:0">The spine is the one set with a record of its own. <code>models/v86/spine.glb</code>, 48 vertebrae, is built from the Human Reference Atlas 3D Reference Object Library, <code>VH_Male/v1.2/VH_M_Vertebrae.glb</code> (HuBMAP), <b>CC BY 4.0</b>, simplified, scaled and fitted to this body model. The part and FMA ID for every vertebra is in <code>models/v86/spine_manifest.json</code>.</p>
+    </div>
+    <div id="models-list"></div>
+  </section>
+
+  <section id="pictures">
+    <h2>Pictures</h2>
+    <p>Every picture the site shows, with the author, the licence named the way the licence names itself, and a link to the file it came from. Where a licence asks for attribution, the author is named.</p>
+    <input class="r-search" id="search" type="search" placeholder="Search a picture, an author, a licence" aria-label="Search this page">
+    <p class="r-count" id="search-count" aria-live="polite"></p>
+    <div id="pictures-body"><p class="r-load">Loading the picture list…</p></div>
+  </section>
+
+  <section id="text">
+    <h2>Text written from other sources</h2>
+    <p>The written articles are the site's own text. Each one is built from published work, and the sources it was built from are listed at the foot of the article. Every article here is marked pending clinical review. Some of those sources carry a non-commercial or no-reuse licence; where that is so, the site cites them for the facts and copies none of their wording.</p>
+    <div id="text-body"><p class="r-load">Loading the source list…</p></div>
+  </section>
+
+  <section id="code">
+    <h2>Code and site files</h2>
+    <div id="code-body"><p class="r-load">Loading…</p></div>
+  </section>
+
+  <section id="contact">
+    <h2>Corrections</h2>
+    <p>If a credit here is wrong, or a licence is missing, write to <a href="mailto:mousakarem14@gmail.com?subject=RadiEye%20rights%20and%20sources">mousakarem14@gmail.com</a> and it will be corrected on this page. Naming the entry and linking the file is enough; nothing else is needed to get a correction made.</p>
+  </section>
+
+  <p class="r-foot">This page is generated in the browser from the same files the audit uses: <code>data.json</code>, <code>content/permissions.json</code>, <code>content/feed.json</code> and <code>content/ladders.json</code>. The longer written record is in <a href="./ATTRIBUTION.md">ATTRIBUTION.md</a>. The lists above are read from those files each time the page opens; the wording around them was written on 26 December 2026.</p>
+
+</div>
+<script>
+(function () {
+  "use strict";
+
+  /* ---------- theme, same key as the app ---------- */
+  var themeBtns = document.querySelectorAll("[data-theme-set]");
+  function setTheme(v, save) {
+    if (save !== false) { try { localStorage.setItem("radieye_theme", v); } catch (e) {} }
+    var resolved = v;
+    if (v === "system") { try { resolved = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"; } catch (e) { resolved = "dark"; } }
+    document.documentElement.setAttribute("data-theme", resolved);
+    document.documentElement.setAttribute("data-theme-choice", v);
+    themeBtns.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.themeSet === resolved)); });
+  }
+  themeBtns.forEach(function (b) { b.addEventListener("click", function () { setTheme(b.dataset.themeSet); }); });
+  setTheme(document.documentElement.getAttribute("data-theme") || "dark", false);
+
+  /* ---------- helpers ---------- */
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function link(url, text) {
+    if (!url) return esc(text || "");
+    return '<a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + esc(text || url) + "</a>";
+  }
+  function norm(u) { return String(u || "").split("?")[0].replace(/%28/g, "(").replace(/%29/g, ")").replace(/\/$/, ""); }
+  function niceDate(d) {
+    if (!d) return "";
+    var s = String(d).slice(0, 10);
+    return /^\d{4}-\d{2}-\d{2}$/.test(s) ? s : String(d);
+  }
+  function licenceName(raw, fallback) {
+    var l = String(raw || "").trim();
+    if (!l) return fallback || "";
+    return l;
+  }
+  /* data.json records a credit line such as "Aaron G. Filler, MD, PhD · Wikimedia Commons (CC BY-SA 3.0)".
+     The author is the part before the middle dot; when that part is the repository name, no author is recorded. */
+  function credit(line) {
+    var raw = String(line || "").trim();
+    var out = { author: "", authorInLine: "", site: "", licenceInLine: "" };
+    var m = raw.match(/\(([^()]*)\)\s*$/);
+    if (m) {
+      var inside = m[1].trim();
+      var bits = inside.split(/,\s*/);
+      out.licenceInLine = bits[0].trim();
+      if (bits.length > 1) out.authorInLine = bits.slice(1).join(", ").trim();
+    }
+    var parts = raw.split("·");
+    if (parts.length > 1) {
+      out.author = parts[0].trim();
+      out.site = parts.slice(1).join("·").replace(/\([^()]*\)\s*$/, "").trim();
+    } else {
+      out.site = raw.replace(/\([^()]*\)\s*$/, "").trim();
+    }
+    if (/^wikimedia commons$/i.test(out.author) || /^commons$/i.test(out.author)) { out.author = ""; out.site = "Wikimedia Commons"; }
+    return out;
+  }
+  /* The nine the audit has not checked, keyed by organ and modality. */
+  var UNCHECKED = {
+    "liver|CT": 1, "kidneys|CT": 1, "knee_leg|X-ray": 1, "femur|X-ray": 1, "lumbar_spine|X-ray": 1,
+    "aorta|MRI": 1, "stomach|Contrast": 1, "trapezius|MRI": 1, "back_muscles|CT": 1
+  };
+
+  var BASE = "./";
+  function loadJSON(path) {
+    return fetch(BASE + path, { cache: "no-store" }).then(function (r) {
+      if (!r.ok) throw new Error(path + " returned HTTP " + r.status);
+      return r.json();
+    });
+  }
+
+  Promise.all([loadJSON("data.json"), loadJSON("content/permissions.json"), loadJSON("content/feed.json"), loadJSON("content/ladders.json").catch(function () { return { ladders: [] }; })])
+    .then(function (files) { render(files[0], files[1], files[2], files[3]); })
+    .catch(function (e) {
+      var box = document.getElementById("pictures-body");
+      if (box) box.innerHTML = '<p class="r-small">The lists on this page could not be loaded (' + esc(e.message || e) + '). They come from <code>data.json</code> and <code>content/permissions.json</code>. The statement of ownership and the open questions above do not depend on them and stay as written.</p>';
+    });
+
+  function render(data, perms, feed, laddersFile) {
+    var entries = (perms && perms.entries) || [];
+    var images = (data && data.IMAGES) || [];
+    var cases = (data && data.CASES) || [];
+    var organs = {};
+    ((data && data.ORGANS) || []).forEach(function (o) { organs[o.id] = o.en || o.id; });
+    var articles = (feed && feed.articles) || [];
+    var channelItems = articles.filter(function (a) { return /owner/i.test(String(a.licence || "")) || a.source === "YouTube" || /Telegram/i.test(String(a.source || "")); });
+    var written = articles.filter(function (a) { return channelItems.indexOf(a) < 0; });
+    var ladderList = (laddersFile && laddersFile.ladders) || [];
+
+    /* which organ pictures the audit file actually holds */
+    var auditImg = {};
+    entries.forEach(function (e) { if (e.type === "image") auditImg[norm(e.url)] = e; });
+    var organInAudit = images.filter(function (r) { return !!auditImg[norm(r.src)]; }).length;
+
+    /* ---------- stats ---------- */
+    var casePics = cases.filter(function (c) { return c.src; }).length + entries.filter(function (e) { return /^disc-case-/.test(e.id); }).length;
+    var stats = [
+      [images.length, "organ pictures"],
+      [casePics, "case pictures"],
+      [channelItems.length, "lectures and posts of hers"],
+      [ladderList.length, "imaging ladders"],
+      [written.reduce(function (n, a) { return n + (a.refs || []).length; }, 0), "written sources"],
+      [4, "open questions"]
+    ];
+    document.getElementById("stats").innerHTML = stats.map(function (s) {
+      return '<div class="r-stat"><b>' + esc(s[0]) + "</b>" + esc(s[1]) + "</div>";
+    }).join("");
+
+    /* ---------- her own work ---------- */
+    var herNote = document.getElementById("hers-note");
+    var yt = channelItems.filter(function (a) { return /youtube/i.test(String(a.source || "")) || /youtu/.test(String(a.url || a.source_url || "")); });
+    var tg = channelItems.filter(function (a) { return yt.indexOf(a) < 0; });
+    herNote.innerHTML = esc(channelItems.length) + " items are on the site: " + esc(yt.length) + " videos from her YouTube channels and " + esc(tg.length) + " posts from her Telegram channel. Each links to the original. New items arrive from her channels every day and wait for review before they appear; anything unclear stays out until it is settled.";
+    function herRow(a) {
+      var where = /youtube/i.test(String(a.source || "")) ? "YouTube" : "Telegram";
+      var meta = [where, a.date ? niceDate(a.date) : "", a.topic || ""].filter(Boolean).join(" · ");
+      return '<div class="r-row" data-s="' + esc((a.title + " " + where + " " + meta).toLowerCase()) + '">' +
+        '<p class="r-row-t">' + link(a.url || a.source_url, a.title || a.id) + ' <span class="r-chip acc">her own</span></p>' +
+        '<p class="r-row-m">' + esc(meta) + "</p></div>";
+    }
+    document.getElementById("hers-list").innerHTML =
+      '<div class="r-group"><p class="r-org">YouTube lectures (' + yt.length + ")</p>" + yt.map(herRow).join("") + "</div>" +
+      '<div class="r-group"><p class="r-org">Telegram lessons and posts (' + tg.length + ")</p>" + tg.map(herRow).join("") + "</div>";
+
+    /* ---------- models ---------- */
+    var modelRows = entries.filter(function (e) { return e.type === "model"; });
+    document.getElementById("models-list").innerHTML = modelRows.length
+      ? '<div class="r-group"><p class="r-org">Files in this repository</p>' + modelRows.map(function (e) {
+          return '<div class="r-row" data-s="' + esc((e.title + " " + e.owner + " " + e.licence).toLowerCase()) + '">' +
+            '<p class="r-row-t">' + esc(e.title) + ' <span class="r-chip ok">' + esc(e.licence) + "</span></p>" +
+            '<p class="r-row-m">' + esc(e.owner || "author not recorded") + '<span class="sep">·</span>' +
+            (e.licence_url ? link(e.licence_url, "licence") : "no licence link") +
+            '<span class="sep">·</span>' + link(e.url, "source") + "</p></div>";
+        }).join("") + "</div>"
+      : "";
+
+    /* ---------- pictures ---------- */
+    var out = [];
+
+    function organRow(r) {
+      var c = credit(r.source);
+      var unchecked = !!UNCHECKED[r.organ + "|" + r.modality];
+      var licTxt = licenceName(r.licence, c.licenceInLine || "not recorded");
+      var who = c.author || c.authorInLine || "";
+      var meta = (who ? esc(who) : "no author recorded") +
+        '<span class="sep">·</span>' + (r.licence_url ? link(r.licence_url, licTxt) : esc(licTxt)) +
+        '<span class="sep">·</span>' + link(r.page, "file page");
+      var searchable = [organs[r.organ] || r.organ, r.modality, r.caption, who, licTxt].join(" ");
+      return '<div class="r-row" data-s="' + esc(searchable.toLowerCase()) + '">' +
+        '<p class="r-row-t"><span class="r-chip">' + esc(r.modality) + "</span>" +
+        (unchecked ? ' <span class="r-chip warn" title="Licence recorded but not checked against the file page">not checked</span>' : "") + "</p>" +
+        '<p class="r-row-c">' + esc(r.caption) + "</p>" +
+        '<p class="r-row-m">' + meta + "</p></div>";
+    }
+    var byOrgan = {};
+    images.forEach(function (r) { (byOrgan[r.organ] = byOrgan[r.organ] || []).push(r); });
+    var organKeys = Object.keys(byOrgan).sort(function (a, b) { return (organs[a] || a).localeCompare(organs[b] || b); });
+    var organGroups = organKeys.map(function (k) {
+      var list = byOrgan[k].slice().sort(function (a, b) { return String(a.modality).localeCompare(String(b.modality)); });
+      var name = organs[k] || k;
+      var flagged = list.some(function (r) { return !!UNCHECKED[r.organ + "|" + r.modality]; });
+      return '<details class="r-det" data-s="' + esc((name + " " + list.map(function (r) { return r.modality; }).join(" ")).toLowerCase()) + '">' +
+        '<summary>' + esc(name) + ' <span class="r-small">(' + list.length + ")</span>" +
+        (flagged ? ' <span class="r-chip warn">not checked</span>' : "") + "</summary>" +
+        list.map(organRow).join("") + "</details>";
+    }).join("");
+    out.push('<div class="r-group"><p class="r-org">Organ pictures (' + images.length + ")</p>" +
+      '<p class="r-count">' + organInAudit + " of " + images.length + " are in the audit file. The other " + (images.length - organInAudit) +
+      " are listed from the site's own image data, which is the site's record of the licence and not a second check. Tap an organ to open its pictures.</p>" + organGroups + "</div>");
+
+    var figRows = entries.filter(function (e) { return /^fig-/.test(e.id); });
+    if (figRows.length) {
+      out.push('<div class="r-group"><p class="r-org">Pictures inside articles (' + figRows.length + ")</p>" +
+        figRows.map(function (e) {
+          return '<div class="r-row" data-s="' + esc((e.title + " " + e.owner + " " + e.licence).toLowerCase()) + '">' +
+            '<p class="r-row-t">' + esc(e.title) + "</p>" +
+            '<p class="r-row-m">' + esc(e.owner || "no author recorded") + '<span class="sep">·</span>' +
+            (e.licence_url ? link(e.licence_url, e.licence) : esc(e.licence)) +
+            '<span class="sep">·</span>' + link(e.url, "file page") + "</p></div>";
+        }).join("") + "</div>");
+    }
+
+    var commonsCases = cases.filter(function (c) { return c.src; }).map(function (c) {
+      var cr = credit(c.source);
+      var licTxt = licenceName(cr.licenceInLine, "not recorded");
+      var who = cr.author || cr.authorInLine || "";
+      return '<div class="r-row" data-s="' + esc((c.title + " " + who + " " + licTxt).toLowerCase()) + '">' +
+        '<p class="r-row-t">' + esc(c.title) + ' <span class="r-chip">case</span></p>' +
+        '<p class="r-row-c">' + esc(c.caption || "") + "</p>" +
+        '<p class="r-row-m">' + (who ? esc(who) : "no author recorded") +
+        '<span class="sep">·</span>' + esc(licTxt) +
+        '<span class="sep">·</span>' + link(c.page, "file page") + "</p></div>";
+    }).join("");
+
+    var discRows = entries.filter(function (e) { return /^disc-case-/.test(e.id); }).map(function (e) {
+      return '<div class="r-row" data-s="' + esc((e.title + " " + e.owner + " " + e.licence).toLowerCase()) + '">' +
+        '<p class="r-row-t">' + esc(e.title) + ' <span class="r-chip">case</span></p>' +
+        '<p class="r-row-m">' + esc(e.owner || "no author recorded") + '<span class="sep">·</span>' +
+        (e.licence_url ? link(e.licence_url, e.licence) : esc(e.licence)) +
+        '<span class="sep">·</span>' + link(e.url, "the file on this site") + "</p></div>";
+    }).join("");
+
+    var noPic = cases.filter(function (c) { return !c.src; }).length;
+    var discCount = entries.filter(function (e) { return /^disc-case-/.test(e.id); }).length;
+    out.push('<div class="r-group"><p class="r-org">Case pictures (' + (commonsCases ? cases.filter(function (c) { return c.src; }).length : 0) + " from Wikimedia Commons, " + entries.filter(function (e) { return /^disc-case-/.test(e.id); }).length + " from published papers)</p>" +
+      commonsCases + discRows +
+      '<p class="r-count" style="margin:10px 0 0">' + noPic + " of the " + (cases.length + discCount) + " teaching cases carry no picture, so there is nothing to credit for them. The case text is the site's own.</p></div>");
+
+    if (ladderList.length) {
+      out.push('<div class="r-group"><p class="r-org">Imaging ladders (' + ladderList.length + ")</p>" +
+        ladderList.map(function (l) {
+          var creditLine = l.credit_line ? l.credit_line : "";
+          return '<div class="r-row" data-s="' + esc(((l.pathology || l.id) + " " + (l.licence || "") + " " + creditLine).toLowerCase()) + '">' +
+            '<p class="r-row-t">' + esc(l.pathology || l.id) + ' <span class="r-chip">' + esc(l.licence || "licence not recorded") + "</span></p>" +
+            '<p class="r-row-m">' + (creditLine ? esc(creditLine) : '<span class="r-chip warn">no credit line recorded</span>') +
+            (l.article ? '<span class="sep">·</span>' + link(l.article, "source article") : "") + "</p></div>";
+        }).join("") + "</div>");
+    }
+
+    document.getElementById("pictures-body").innerHTML = out.join("");
+
+    /* ---------- written sources ---------- */
+    var auditByUrl = {};
+    entries.forEach(function (e) { if (e.type === "article source") auditByUrl[norm(e.url)] = e; });
+    var totalRefs = 0;
+    var textBody = written.map(function (a) {
+      var refs = a.refs || [];
+      totalRefs += refs.length;
+      if (!refs.length) return "";
+      var inner = refs.map(function (r) {
+        var aud = auditByUrl[norm(r.url)];
+        return '<div class="r-row" data-s="' + esc(((r.label || "") + " " + (aud ? aud.licence : "")).toLowerCase()) + '">' +
+          '<p class="r-row-c" style="margin:0 0 3px">' + esc(r.label || r.url) + "</p>" +
+          '<p class="r-row-m">' + link(r.url, "source") +
+          (aud ? '<span class="sep">·</span>' + (aud.licence_url ? link(aud.licence_url, aud.licence) : esc(aud.licence)) : '<span class="sep">·</span>licence not in the audit') +
+          "</p></div>";
+      }).join("");
+      return '<details class="r-det" data-s="' + esc((a.title + " " + (a.topic || "")).toLowerCase()) + '"><summary>' + esc(a.title) + " (" + refs.length + ")</summary>" + inner + "</details>";
+    }).join("");
+
+    document.getElementById("text-body").innerHTML =
+      '<p class="r-count">' + written.length + " written articles, " + totalRefs + " sources in total. The other " + channelItems.length +
+      " items in the Articles section are Dr. Zahraa Jamal's own channel material and are listed above.</p>" + textBody;
+
+    /* ---------- code and site files ---------- */
+    var codeRows = entries.filter(function (e) { return e.type === "code"; });
+    var assetRows = entries.filter(function (e) { return e.type === "site asset"; });
+    var html = codeRows.map(function (e) {
+      return '<div class="r-row" data-s="' + esc((e.title + " " + e.owner + " " + e.licence).toLowerCase()) + '">' +
+        '<p class="r-row-t">' + esc(e.title) + ' <span class="r-chip ok">' + esc(e.licence) + "</span></p>" +
+        '<p class="r-row-m">' + esc(e.owner || "") + (e.licence_url ? '<span class="sep">·</span>' + link(e.licence_url, "licence text") : "") +
+        '<span class="sep">·</span>' + esc(e.use === "hosts" ? "shipped with the site, header kept" : (e.use || "")) + "</p></div>";
+    }).join("");
+    if (assetRows.length) {
+      html += '<div class="r-row" data-s="' + esc(("site icons and screenshots own work " + assetRows.map(function (e) { return e.title; }).join(" ")).toLowerCase()) + '">' +
+        '<p class="r-row-t">Icons and screenshots <span class="r-chip ok">own work</span></p>' +
+        '<p class="r-row-m">' + assetRows.length + ' files, rendered from the same 3D model. The model credit above covers them; no separate licence applies.</p></div>';
+    }
+    document.getElementById("code-body").innerHTML = html;
+
+    /* ---------- search across the page ---------- */
+    var input = document.getElementById("search");
+    var count = document.getElementById("search-count");
+    function apply() {
+      var q = (input.value || "").trim().toLowerCase();
+      var rows = Array.prototype.slice.call(document.querySelectorAll(".r-row"));
+      var shown = 0;
+      rows.forEach(function (el) {
+        var ok = !q || (el.getAttribute("data-s") || "").indexOf(q) > -1;
+        el.classList.toggle("r-hide", !ok);
+        if (ok) shown++;
+      });
+      Array.prototype.slice.call(document.querySelectorAll("details.r-det")).forEach(function (d) {
+        if (!q) { d.classList.remove("r-hide"); d.open = false; return; }
+        var selfMatch = (d.getAttribute("data-s") || "").indexOf(q) > -1;
+        var inner = d.querySelector(".r-row:not(.r-hide)");
+        var on = !!(selfMatch || inner);
+        d.classList.toggle("r-hide", !on);
+        d.open = on;
+      });
+      count.textContent = q ? "Showing " + shown + " of " + rows.length + " entries." : rows.length + " entries on this page.";
+    }
+    /* a deep link to #pictures and friends must land after the lists are built, not before */
+    if (location.hash) {
+      var target = document.getElementById(location.hash.slice(1));
+      if (target) target.scrollIntoView();
+    }
+    input.addEventListener("input", apply);
+    var qp = /[?&]q=([^&]*)/.exec(location.search);
+    if (qp) { try { input.value = decodeURIComponent(qp[1].replace(/\+/g, " ")); } catch (e) {} }
+    apply();
+  }
+})();
+</script>
+</body>
+</html>

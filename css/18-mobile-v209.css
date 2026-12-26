@@ -1,0 +1,16 @@
+#re209-sheet{position:fixed;inset:auto 0 0;margin:0 auto;width:min(100%,520px);max-width:100%;max-height:80dvh;box-sizing:border-box;border:1px solid var(--re-border,#aab8c4);border-radius:20px 20px 0 0;padding:20px 20px max(20px,env(safe-area-inset-bottom));background:var(--re-surface,#fff);color:var(--re-ink,#172b3b);overflow:auto;z-index:10000}
+#re209-sheet::backdrop{background:rgba(12,24,36,.48)}
+#re209-sheet h2{font-size:19px;margin:0 0 12px}
+#re209-sheet button{font:inherit;min-height:44px;padding:10px 16px;border:1px solid #8397a7;border-radius:10px;background:transparent;color:inherit;cursor:pointer}
+#re209-sheet div{display:grid;gap:8px;margin-top:14px}
+html[data-theme="night"] #re209-sheet,html[data-theme="dark"] #re209-sheet{background:#192832;color:#e8f1f5}
+#sh-hero .re208-actions .re209-open{display:none}
+@media(max-width:899px){#sh-hero .re208-actions:has(.re209-open)>button:not(.re209-open){display:none}#sh-hero .re208-actions .re209-open{display:block}}
+#sh-sec-tools .re209-open{display:none}
+#re209-sheet .re-handle{display:block;width:64px;height:24px;margin:-12px auto 4px;touch-action:none;cursor:grab;position:relative}
+#re209-sheet .re-handle::after{content:'';position:absolute;top:9px;left:10px;right:10px;height:5px;border-radius:5px;background:currentColor;opacity:.35}
+@media(max-width:899px){#sh-sec-tools .re208-actions:has(.re209-open)>button:not(.re209-open){display:none}#sh-sec-tools .re208-actions .re209-open{display:block}}
+
+/* Keep the sheet grip separate from the action grid. */
+#re209-sheet .re-handle{display:block;margin:-12px auto 4px;}
+#re209-sheet > div:last-child{display:grid;gap:8px;}

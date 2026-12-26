@@ -1,0 +1,11 @@
+/* Workspace controls: compact entry points; original viewer controls remain authoritative. */
+#sh-hero .re208-actions {display:flex;flex-wrap:wrap;gap:8px;pointer-events:auto}
+#sh-hero .re208-actions button {font:inherit;font-size:13px;font-weight:600;padding:10px 14px;min-height:42px;border:1px solid var(--sh-line,#dce5eb);border-radius:10px;background:var(--sh-panel,#fff);color:var(--sh-ink,#162a38);cursor:pointer}
+#sh-hero .re208-actions button:first-child {background:#1d6fa5;color:white;border-color:#1d6fa5}
+#sh-toolsheet .sh-ts-panel {max-height:75dvh;display:flex;flex-direction:column}
+#sh-toolsheet .sh-ts-body {overflow-y:auto;overscroll-behavior:contain}
+#sh-toolsheet .sh-ts-head {flex-shrink:0}
+html[data-theme="dark"] #sh-toolsheet .sh-ts-head,html[data-theme="dark"] #sh-toolsheet .sh-ts-body {background:#101c26;color:#d6e2ec}
+html[data-theme="dark"] #sh-toolsheet .sh-ts-head b {color:#e8eef4}
+html[data-theme="dark"] #sh-toolsheet .sh-ts-chip {background:#172733;color:#d6e2ec;border-color:#344552}
+#sh-toolsheet .sh-ts-chip {min-height:40px}

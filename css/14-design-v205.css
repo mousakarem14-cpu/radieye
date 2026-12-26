@@ -1,0 +1,33 @@
+/* v205: first visual pass, scoped to anatomy viewer and organ sheet.
+   Layout and behavior remain v204; this is not the complete reference UI. */
+html[data-theme="light"] #viewer, html[data-theme="light"] #organ {
+  --re-paper: #f4f6f8; --re-surface: #fff; --re-ink: #1e2a36;
+  --re-muted: #586673; --re-blue: #1d6fa5; --re-border: #d8e1e7;
+  --acc: var(--re-blue); --acc2: #15577f; --txt: var(--re-ink);
+  --mut: var(--re-muted); --line: var(--re-border); --bg: var(--re-paper); --bg2: var(--re-surface);
+}
+html[data-theme="night"] #viewer, html[data-theme="night"] #organ {
+  --re-paper: #101c25; --re-surface: #192832; --re-ink: #e8f1f5;
+  --re-muted: #a4b7c3; --re-blue: #51c5d5; --re-border: #30434e;
+  --acc: var(--re-blue); --acc2: #80d8e3; --txt: var(--re-ink);
+  --mut: var(--re-muted); --line: var(--re-border); --bg: var(--re-paper); --bg2: var(--re-surface);
+}
+html[data-theme] #viewer.active > .topbar, html[data-theme] #organ .sheet {
+  background: var(--re-surface); color: var(--re-ink); border-color: var(--re-border);
+}
+html[data-theme] #viewer #viewer-host {
+  background: radial-gradient(ellipse at 50% 36%, var(--re-surface), var(--re-paper) 80%);
+  border-radius: 14px; border: 1px solid var(--re-border); overflow: hidden;
+}
+html[data-theme] #viewer .chip, html[data-theme] #organ #o-tabs button {
+  border-radius: 9px; border-color: var(--re-border); color: var(--re-ink);
+  background: var(--re-surface);
+}
+html[data-theme] #viewer .chip[aria-pressed="true"], html[data-theme] #viewer .chip.on,
+html[data-theme] #organ #o-tabs button[aria-selected="true"] {
+  background: var(--re-blue); color: var(--re-paper); border-color: var(--re-blue);
+}
+html[data-theme="light"] #viewer .chip[aria-pressed="true"], html[data-theme="light"] #viewer .chip.on,
+html[data-theme="light"] #organ #o-tabs button[aria-selected="true"] { color: #fff; }
+html[data-theme] #organ .organ-name, html[data-theme] #viewer .topbar .title b { color: var(--re-ink); }
+html[data-theme] #organ .sheet { border: 1px solid var(--re-border); }

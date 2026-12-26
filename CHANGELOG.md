@@ -1,3 +1,35 @@
+## v221 - 2026-12-26
+- **Merge with the v228 branch.** v220 is the base and four behaviours are ported from the branch that left the main line after v217; nothing else is taken from it, and the single `css/app.css` of that branch is not adopted. The twenty-one stylesheets stay, with one new `css/22-v221.css` for the two rules the merge needed.
+- **Idle prefetch (from v228).** The 3D library is fetched once the page is idle, unless the reader is on data saver or a slow connection. The models are not prefetched.
+- **Starting and leaving the estimate (v227, v228).** With no projection picked, the Chest X-Ray button in the blend control starts the chest projection itself and the reason line under it says so. While the estimate is showing, the body labels step aside instead of pointing at a body that is no longer there. Returning to 3D Anatomy puts the whole standing body back: the pose, the orientation, the isolation, the camera and the layers as they were.
+- **Reasons for switched-off controls (v226).** A control that is switched off carries a line saying what unlocks it: the blend control on a view that cannot show the estimate, and in the dissection screen "Put back a layer" at the first step, "Peel deeper" at the last step, and a layer's opacity slider while that layer is off.
+- **Content is the union of the two trees.** 50 organs with their teaching text and 100 organ questions, 16 cases, 6 error cases, 15 projections, 88 images, 10 topics, 8 physiology joints, 80 articles, 50 organ lessons, 8 ladders, 19 pending region captions and 213 permission rows. Both trees carried the same content, so nothing had to be chosen between them; the one field that differed, the shape of the coronary arteries on the body map, keeps v220's value.
+- **One rights page: `rights.html`.** The credits sheet and the "Sources & review" sheet were two half-answers behind one icon. They are now one page, reachable from the same icon on every top bar, from the menu entry "Rights, sources and review", from the model credit line and from the share sheet footer. Nothing about licences is drawn inside the app any more, so there is one place to read and one place to correct.
+- **What the page carries.** The ownership statement in English and Arabic; the four open questions first, before any credit; her own 58 channel items grouped into YouTube and Telegram, each linking to the original; the 3D body with the BodyParts3D and MakeHuman licence wording, the attribution the licence asks for and what is not established about the release; the pictures (88 organ pictures grouped by organ, 15 inside articles, 15 case pictures, 8 ladders) each with author, licence, licence link and file page; the written articles with their reference lists; three.js; corrections. A search box filters all of it, `?q=` deep-links a search and `?theme=light|night` sets the palette.
+- **Honest about the gaps, in the page itself.** Organ mesh provenance (no lung and no spleen in BodyParts3D, so the set is not purely BodyParts3D); the nine unchecked pictures, named, with the four where the audit's credit line names a different author than its licence row; no clinical or physiotherapy review; and the fact that the audit file covers 54 of the 88 organ pictures, the rest being listed from `data.json`, while the two fonts and the rest of `vendor/` have no licence recorded anywhere in the project. No licence, author or source was invented for any of them.
+- **Generated in the browser** from `data.json`, `content/permissions.json`, `content/feed.json` and `content/ladders.json`, so the page cannot drift from the audit. `rights.html` is in the service worker precache; `sitemap.xml` lists it; `tools/e2e_smoke.mjs` now checks that the menu opens it and that it renders.
+- Removed with the two sheets: `openSources()`, `openCredits()`, `loadCredits()` and their markup. The two menu entries became one.
+- The page title, `APP_VERSION`, the service worker cache (`radieye-v221`), the manifest and the README all report v221.
+
+## v220 - 2026-12-26
+- Body map: the coronary arteries shape is smaller, so tapping the middle of the heart opens the heart.
+- Smoke test updated for the current menu, map, blend easing, density probe and channel credit.
+
+## v219 - 2026-12-26
+- One welcome step: the card shown after the gate is removed.
+- Imaging lab: an image that fails to load shows a message instead of a broken picture.
+
+## v218 - 2026-12-26
+- Offline cache: added 9 linked scripts and stylesheets that `sw.js` did not precache; `tools/audit_app.py` now checks this.
+- Imaging lab: back button, tabs, contrast bar, clinical note and thumbnails follow the theme instead of fixed white.
+
+## v217 - 2026-12-25
+- **Dissection screen.** Opens from "Dissect the model" under the 3D block and from "Dissection & layers". The model stays in view (above the controls on a phone, beside them on a wide screen). Controls are in three parts: depth steps (Surface, Muscles, Organs, Skeleton) with peel and put back; per-layer switch, opacity and "Only"; structure search. Code: `js/v217-dissect.js`, `css/21-dissect-v217.css`.
+- **Whole-body framing.** The Explore model block now lays the canvas over its own box and fits the whole body. Before, the chest framing was applied to it, which zoomed in on a phone and drew the model outside its column on a desktop.
+- A stray literal `\n` before `</body>` is gone.
+- The dashed connector from the organ label to the imaging block is gone; the label and its dot stay inside the model block.
+- Offline cache: `sw.js` listed `js/v203-find.js`, which does not exist, so the service worker could not install. It now lists `js/v202-find.js`.
+
 ## v202 - 2026-12-24
 - **Find the organ.** A chip at the corner of the body map opens a short tap exercise: the panel names an organ, the reader taps it on a plain outline of the body, and the answer is marked in green. Eight organs a round, no organ asked twice, the ones missed in an earlier round come up first, and the score is kept for the round. Misses are stored in `radieye_find_missed`. Escape or Close ends it and returns focus to the chip. The map behind it is untouched: the panel draws its own copy of the outline, so the reader's colouring, layer and selection stay as they were.
 - **Clean-up.** `css/10-obsidian.css` was linked by nothing and is gone, with the comment in `css/00-tokens.css` that pointed at it. The repeated "Not for diagnosis" line in `README.md` is stated once. The page title, `APP_VERSION`, the service worker cache (`radieye-v202`), the manifest and the README all report v202; the v201 single file that circulated reported v201 in the title while the code still said v199.

@@ -1,5 +1,5 @@
 // RadiEye service worker. Bump CACHE whenever index.html, vendor files or models change.
-const CACHE = "radieye-v203";
+const CACHE = "radieye-v221";
 /* v172: the models get their own cache. A model file only changes when its name changes, so a version bump
    has no reason to throw 22 MB of GLBs away: CACHE is cleared on activate, MODEL_CACHE is not. The precache
    list below is unchanged - it is split at install time, not rewritten. */
@@ -7,8 +7,20 @@ const MODEL_CACHE = "radieye-models-v1";
 const IMG_CACHE = "radieye-img-v1";   // pictures from Wikimedia Commons that the user has already opened
 const IMG_MAX = 60;
 const CORE = [
+  "./v175-ladders.js",
+  "./css/17-workspace-v208.css",
+  "./css/14-design-v205.css",
+  "./css/15-workspace-v206.css",
+  "./css/16-workspace-v207.css",
+  "./css/18-mobile-v209.css",
+  "./js/v209-mobile-tools.js",
+  "./css/19-editorial-v214.css",
+  "./css/20-workspace-v215.css",
   "./",
   "./index.html",
+  "./js/v217-dissect.js",
+  "./css/21-dissect-v217.css",
+  "./css/22-v221.css",
   "./perf.js",
   "./css/00-tokens.css",
   "./css/01-base.css",
@@ -25,7 +37,7 @@ const CORE = [
   "./css/08-v156.css",
   "./css/09-late.css", "./css/11-control-panel.css",
   "./css/13-find.css",
-  "./js/v203-find.js",
+  "./js/v202-find.js",
   "./js/ar-dicts.js",
   "./js/tables.js",
   "./js/store.js",
@@ -33,6 +45,7 @@ const CORE = [
   "./v108-joints.js",
   "./v169-panel.js",
   "./dicom-viewer.html",
+  "./rights.html",
   "./articles.js",
   "./content/feed.json",
   "./manifest.webmanifest",

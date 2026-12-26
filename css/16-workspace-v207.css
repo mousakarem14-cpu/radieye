@@ -1,0 +1,23 @@
+/* v207: paired model / imaging workspace. The live canvas remains in its original host. */
+#sh-hero { --re-gap:12px; }
+#sh-hero .sh-sec { pointer-events:auto; }
+#sh-hero .sh-sec-model { pointer-events:none; }
+#sh-hero .sh-sec-model #sh-blend { pointer-events:auto; }
+#sh-hero .sh-sec-imaging #sh-hero-img { min-height:0 !important; }
+#sh-hero .sh-sec-imaging #sh-hero-img img { max-height:42dvh; object-fit:contain !important; }
+#sh-hero .sh-sec-h { font-size:12px; letter-spacing:0; text-transform:none; }
+#sh-hero .sh-sec-p { font-size:14px; }
+@media (min-width:900px) {
+  #sh-hero { display:grid !important; grid-template-columns:minmax(0, 1.35fr) minmax(0, 1fr); grid-template-rows:auto auto auto; gap:var(--re-gap); align-content:start; align-items:start; }
+  #sh-hero .sh-sec-model { grid-column:1; grid-row:1 / 3; margin:0 !important; }
+  #sh-hero .sh-sec-imaging { grid-column:2; grid-row:1; margin:0; }
+  #sh-hero .sh-sec-desc { grid-column:2; grid-row:2; margin:0; }
+  #sh-hero .sh-sec-tools { grid-column:1 / -1; grid-row:3; }
+  #sh-hero .sh-sec-model .sh-hero-3d { height:clamp(320px, 55dvh, 660px) !important; }
+  #sh-hero .sh-sec-imaging #sh-hero-img img { max-height:46dvh; }
+}
+@media (max-width:899px) {
+  #sh-hero .sh-sec-model .sh-hero-3d { height:clamp(230px, 42dvh, 400px) !important; }
+  #sh-hero .sh-sec { margin-bottom:8px; }
+  #sh-hero .sh-sec-tools .sh-ts-chip { min-height:36px; }
+}

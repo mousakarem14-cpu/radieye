@@ -1,0 +1,14 @@
+/* v221: the rules the merge needed. The file structure stays as it is: this is the
+   twenty-second stylesheet, linked after 21-dissect-v217.css and precached in sw.js. */
+
+/* v227: on the X-ray estimate the body labels do not line up with what is drawn, so they step aside. */
+body.sh.sh-on-film .sh-hero-organ { display: none !important; }
+
+/* v226: a reason line under a control that is switched off, in the dissection screen. */
+#dx .dx-why {
+  margin: 6px 0 0;
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--mut, #8ba3ae);
+}
+#dx .dx-row .dx-why { margin: 2px 0 0; grid-column: 1 / -1; }
