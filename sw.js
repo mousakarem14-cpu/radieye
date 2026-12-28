@@ -1,9 +1,9 @@
 // RadiEye service worker. Bump CACHE whenever index.html, vendor files or models change.
-const CACHE = "radieye-home-v44";
+const CACHE = "radieye-home-v48";
 /* v172: the models get their own cache. A model file only changes when its name changes, so a version bump
    has no reason to throw 22 MB of GLBs away: CACHE is cleared on activate, MODEL_CACHE is not. The precache
    list below is unchanged - it is split at install time, not rewritten. */
-const MODEL_CACHE = "radieye-models-v1";
+const MODEL_CACHE = "radieye-models-v2";
 const IMG_CACHE = "radieye-img-v1";   // pictures from Wikimedia Commons that the user has already opened
 const IMG_MAX = 60;
 const CORE = [
@@ -36,7 +36,7 @@ const CORE = [
   "./icons/apple-touch-icon.png",
   "./icons/logo-mark-dark.png",
   "./icons/logo-mark-light.png",
-  "./icons/logo-full-dark.png", "./icons/logo-full-light.png", "./css/identity.css", "./js/movement-draft.js", "./screenshots/body-still.png",
+  "./icons/logo-full-dark.png", "./icons/logo-full-light.png", "./css/identity.css", "./css/identity-screens.css", "./css/tracks.css", "./css/model-first.css", "./js/tracks.js", "./js/movement-draft.js", "./screenshots/body-still.png",
   "./vendor/three/three.module.js",
   "./vendor/three/addons/controls/OrbitControls.js",
   "./vendor/three/addons/loaders/GLTFLoader.js",
@@ -81,7 +81,7 @@ self.addEventListener("activate", (e) => {
 
 // Files that change with every release. Everything else this app ships (models, vendor
 // libraries, icons) is versionless, so it stays cache first.
-const APP_FILES = ["", "index.html", "app.html", "dicom-viewer.html", "articles.js", "perf.js", "v107-modes.js", "v108-joints.js", "v169-panel.js", "content/feed.json", "manifest.webmanifest", "sw.js",
+const APP_FILES = ["", "index.html", "app.html", "dicom-viewer.html", "articles.js", "perf.js", "v107-modes.js", "v108-joints.js", "v169-panel.js", "content/feed.json", "data.json", "manifest.webmanifest", "sw.js",
   /* these change with every release too: serving them cache-first against a fresh shell is
      exactly how a page ends up half old and half new, which reads to a visitor as broken */
   "js/tools.js", "js/tables.js", "css/identity.css", "css/app.css",

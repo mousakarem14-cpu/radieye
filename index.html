@@ -16,17 +16,17 @@ function setStill(){var d=document.documentElement.classList.contains("day"),w=d
  i.srcset="./welcome-390"+t+".jpg 780w,./welcome-1280"+t+".jpg 2560w";i.src="./welcome-390"+t+".jpg";
  i.onerror=function(){var r=document.getElementById("wstill");if(r)r.classList.add("failed")}}
 function setLogo(){var d=document.documentElement.classList.contains("day"),w=document.getElementById("lgweb"),i=document.getElementById("lgimg");
- if(w)w.srcset=d?"./icons/logo-light.webp":"./icons/logo-dark.webp";
- if(i)i.src=d?"./icons/logo-full-light.png":"./icons/logo-full-dark.png"}</script>
+ if(w)w.srcset=d?"./icons/radieye-logo.jpg":"./icons/radieye-logo.jpg";
+ if(i)i.src=d?"./icons/radieye-logo.jpg":"./icons/radieye-logo.jpg"}</script>
 <link rel="manifest" href="./manifest.webmanifest">
 <script>try{var _th=localStorage.getItem("radieye_theme"),_hr=new Date().getHours();if(_th?_th==="light":(_hr>=7&&_hr<19))document.documentElement.classList.add("day");document.documentElement.dataset.theme=document.documentElement.classList.contains("day")?"day":"night"}catch(e){}</script>
 <style>
-:root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--a:#5eead4}
+:root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--a:#7fc9dc}
 *{box-sizing:border-box}html,body{margin:0;height:100%}
-body{overflow:hidden;color:#eaf4f5;font:14px system-ui,sans-serif;background:radial-gradient(120% 80% at 50% 35%,#20384a,#081017 75%) #081017}
+body{overflow:hidden;color:#eaf4f5;font:14px system-ui,sans-serif;background:radial-gradient(120% 80% at 50% 35%,#20384a,#0b1016 75%) #0b1016}
 canvas{position:fixed;inset:0;touch-action:none}
 #lgw,#lgimg{display:block;width:min(72vw,360px);height:auto}
-#wstill{position:fixed;inset:0;z-index:1;display:none;pointer-events:none;background:radial-gradient(120% 80% at 50% 35%,#20384a,#081017 75%) #081017}
+#wstill{position:fixed;inset:0;z-index:1;display:none;pointer-events:none;background:radial-gradient(120% 80% at 50% 35%,#20384a,#0b1016 75%) #0b1016}
 html.day #wstill{background:radial-gradient(120% 80% at 50% 35%,#f4f8fa,#e6edf1 75%) #eef2f4}
 #wstill.failed .ws{display:none}
 body.w #wstill{display:block}
@@ -54,7 +54,7 @@ canvas{transition:opacity .6s}body:is(.h,.x) canvas{opacity:.25}
 .t:nth-child(1){--c:calc(100% + 6px) calc(100% + 6px)}.t:nth-child(2){--c:-6px calc(100% + 6px)}.t:nth-child(3){--c:calc(100% + 6px) -6px}.t:nth-child(4){--c:-6px -6px}
 .t svg{width:52px;height:52px;fill:none;stroke:var(--a);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #grid #core{position:absolute;left:50%;top:50%;translate:-50% -50%;width:104px;height:104px;border-radius:50%;background:var(--a);color:#05201d;font-weight:700}
-#shell{width:min(420px,100%);gap:10px}#shell h2{margin:0;text-transform:capitalize}#shell i{height:90px;border:1px dashed #5eead466;border-radius:18px;background:#0e1c26b0}
+#shell{width:min(420px,100%);gap:10px}#shell h2{margin:0;text-transform:capitalize}#shell i{height:90px;border:1px dashed #7fc9dc66;border-radius:18px;background:#0e1c26b0}
 header{z-index:6;position:fixed;top:0;inset-inline:0;display:flex;justify-content:space-between;gap:6px;padding:calc(8px + env(safe-area-inset-top,0px)) 10px 8px;pointer-events:none}
 header button{font-size:12.5px;padding:8px 10px;min-height:40px;white-space:nowrap}
 button{pointer-events:auto;font:inherit;color:inherit;background:rgba(20,38,50,.62);border:1px solid rgba(130,220,215,.2);border-radius:14px;padding:10px 14px;backdrop-filter:blur(14px);cursor:pointer;transition:.25s}
@@ -75,9 +75,9 @@ small{position:fixed;left:12px;bottom:calc(80px + env(safe-area-inset-bottom,0px
 #find{display:none;gap:6px}body.find #find{display:grid}body.find #shell i{display:none}
 #q{font:inherit;padding:13px;border-radius:14px;border:1px solid var(--a);background:#0e1c26;color:#fff}
 #hits{display:grid;gap:6px;max-height:50vh;overflow:auto}#hits button{text-align:start;text-transform:capitalize}
-html.day body{color:#0f2630;background:radial-gradient(120% 80% at 50% 35%,#fff,#cfdfe3 75%) #cfdfe3}
-html.day :is(button,.panel,#q,#shell i){background-color:#ffffffc7;color:#0f2630}html.day :is(button[aria-pressed=true],#grid #core){background:#0d8279;color:#fff}
-html.day{--a:#0d8279;color-scheme:light}html.day #welcome{text-shadow:0 1px 8px #fff}
+html.day body{color:#0f2d42;background:radial-gradient(120% 80% at 50% 35%,#fff,#cfdfe3 75%) #cfdfe3}
+html.day :is(button,.panel,#q,#shell i){background-color:#ffffffc7;color:#0f2d42}html.day :is(button[aria-pressed=true],#grid #core){background:#2e7f98;color:#fff}
+html.day{--a:#2e7f98;color-scheme:light}html.day #welcome{text-shadow:0 1px 8px #fff}
 .t svg{width:62px;height:62px;stroke-width:1.8}.t svg .f{fill:var(--a);fill-opacity:.2;stroke:none}
 #sheet button::before{content:"";display:block;width:22px;height:22px;margin:0 auto 4px;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
 #sheet [data-t=skin]{--i:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><circle cx='12' cy='5' r='3'/><path d='M8 9h8l2 7h-3v7H9v-7H6z'/></svg>")}
@@ -96,8 +96,8 @@ small{inset-inline-start:12px;left:auto}
 #sheet{grid-template-columns:repeat(6,1fr);gap:4px}#sheet button{font-size:11px}#sheet #more{--i:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z'/></svg>")}
 #list{display:none;gap:8px;max-height:65vh;overflow:auto}body.list #list{display:grid}body.list #find{display:none}#list button{text-align:start;min-height:48px}
 #sweepline{position:fixed;left:0;right:0;height:44px;margin-top:-22px;display:none;z-index:2;touch-action:none;cursor:ns-resize}
-#sweepline::before{content:"";position:absolute;left:0;right:0;top:21px;height:2px;background:#8ff5e4;box-shadow:0 0 14px 3px #5eead4aa}
-#fr{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;background:#081017;padding-top:env(safe-area-inset-top,0px)}#fr[hidden]{display:none}
+#sweepline::before{content:"";position:absolute;left:0;right:0;top:21px;height:2px;background:#8ff5e4;box-shadow:0 0 14px 3px #7fc9dcaa}
+#fr{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;background:#0b1016;padding-top:env(safe-area-inset-top,0px)}#fr[hidden]{display:none}
 #fr div{display:flex;justify-content:space-between;align-items:center;padding:8px 12px}#fr iframe{flex:1;border:0;width:100%}
 @media(min-width:900px){#card{left:auto;right:auto;inset-inline-end:90px;width:340px;margin:0;bottom:auto;top:80px}}
 @media(prefers-reduced-motion:reduce){canvas,.panel{transition:none!important}}
@@ -155,12 +155,14 @@ body.w #mb{display:none}
 #mc{display:block;margin-inline-start:auto;min-width:44px;min-height:44px;border-radius:50%}
 #bubbles{display:grid;grid-template-columns:repeat(3,1fr);gap:18px 8px;max-width:420px;margin:14px auto 0}
 #bubbles button{background:none;border:0;padding:0;backdrop-filter:none;display:grid;justify-items:center;align-content:start;gap:7px;font-size:12px;line-height:1.25;animation:bub .42s cubic-bezier(.3,1.6,.5,1) backwards;animation-delay:calc(var(--n)*28ms)}
-#bubbles i{width:68px;height:68px;border-radius:50%;display:grid;place-items:center;border:1px solid #5eead466;background:radial-gradient(circle at 35% 30%,#1f4a50,#0e1f29 70%);box-shadow:0 8px 22px #0007;transition:transform .15s}
+#bubbles i{width:68px;height:68px;border-radius:50%;display:grid;place-items:center;border:1px solid #7fc9dc66;background:radial-gradient(circle at 35% 30%,#1f4a50,#0e1f29 70%);box-shadow:0 8px 22px #0007;transition:transform .15s}
 #bubbles button:active i{transform:scale(.9)}
 #bubbles svg{width:30px;height:30px;fill:none;stroke:var(--a);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-html.day #menu{background:rgba(233,242,244,.93)}html.day #bubbles i{background:#fff;border-color:#0d827966}html.day #bubbles button{background:none}
+html.day #menu{background:rgba(233,242,244,.93)}html.day #bubbles i{background:#fff;border-color:#2e7f9866}html.day #bubbles button{background:none}
 @media(prefers-reduced-motion:reduce){#bubbles button{animation:none}}
-</style><link rel="stylesheet" href="./css/identity.css"><link rel="stylesheet" href="./css/d3.css"></head><body>
+</style><link rel="stylesheet" href="./css/identity.css"><link rel="stylesheet" href="./css/d3.css">
+<link rel="stylesheet" href="./css/tracks.css">
+<link rel="stylesheet" href="./css/model-first.css"></head><body>
 
 <div id="wstill" aria-hidden="true">
 <picture class="ws" id="wstillpic"><source id="wstillweb" type="image/webp" sizes="100vw"><img id="wstillimg" sizes="100vw" alt=""></picture>
@@ -172,14 +174,14 @@ setStill();</script>
 <div id="grid" hidden></div></div>
 <div id="shell"><h2 id="st" dir="auto"></h2><div id="find"><input id="q" type="search" aria-label="Search" placeholder="Search a part…"><div id="hits"></div></div><div id="list"></div></div></div>
 <div id="tools"><button data-v="0" data-t="front">Front</button><button data-v="1" data-t="side">Side</button><button data-v="2" data-t="back_v">Back</button><button id="sweep" aria-pressed="false" data-t="xray">X-ray</button><button id="angle" aria-pressed="false" data-t="angle">Angle</button><button id="perf" aria-pressed="false" data-t="lite">Lite</button></div><div id="read" role="status"></div>
-<header id="hd"><a id="brand" href="#" aria-label="RadiEye Anatomy"><img id="lgmark" src="./icons/logo-mark.jpg" alt="RadiEye Anatomy" decoding="async"></a><nav id="nav" aria-label="Main"><button type="button" data-grp="lab3d">Anatomy</button><button type="button" data-grp="imaging">Imaging</button><button type="button" data-grp="radiation">Radiation</button><button type="button" data-grp="cases">Cases</button><button type="button" data-grp="learning">Learning</button><button type="button" data-grp="progress">Progress</button></nav><div id="hright"><button id="sbtn" type="button" aria-label="Search a part"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="./icons/ic-search.svg#ic-search"></use></svg><span>Search</span></button><button id="day" type="button" aria-label="Day or night"><span id="daylbl">Night</span></button><button id="lang" type="button" aria-label="Language" style="padding:9px 4px">EN</button><button id="reset" data-t="reset" type="button">Reset view</button><button id="back" data-t="home" type="button">Home</button><button id="mb" aria-haspopup="dialog" aria-expanded="false" type="button">Menu</button></div></header>
+<header id="hd"><a id="brand" href="#" aria-label="RadiEye Anatomy"><img id="lgmark" src="./icons/radieye-logo.jpg" alt="RadiEye Anatomy" decoding="async"></a><nav id="nav" aria-label="Main"><button type="button" data-grp="lab3d">Anatomy</button><button type="button" data-grp="imaging">Imaging</button><button type="button" data-grp="radiation">Radiation</button><button type="button" data-grp="cases">Cases</button><button type="button" data-grp="learning">Learning</button><button type="button" data-grp="progress">Progress</button></nav><div id="hright"><button id="sbtn" type="button" aria-label="Search a part"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="./icons/ic-search.svg#ic-search"></use></svg><span>Search</span></button><button id="day" type="button" aria-label="Day or night"><span id="daylbl">Night</span></button><button id="lang" type="button" aria-label="Language" style="padding:9px 4px">EN</button><button id="reset" data-t="reset" type="button">Reset view</button><button id="back" data-t="home" type="button">Home</button><button id="mb" aria-haspopup="dialog" aria-expanded="false" type="button">Menu</button></div></header>
 <div id="msg" role="status" style="z-index:4;pointer-events:none">Loading the body…</div>
 
 <div id="filmframe" aria-hidden="true"></div>
-<div id="home"><img id="homestill" alt="Muscle layer of the body" decoding="async"><div id="hshadow" aria-hidden="true"></div><div id="hero"><button id="toolbtn" type="button" aria-expanded="false" aria-controls="tools4" aria-label="Tools"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="./icons/ic-layers.svg#ic-layers"></use></svg><span class="tbc">Tools</span></button><div class="tools4" id="tools4"><button class="tool" type="button" data-tool="layers"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="./icons/ic-layers.svg#ic-layers"></use></svg><span>Layers</span></button><button class="tool" type="button" data-tool="poses"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="./icons/ic-poses.svg#ic-poses"></use></svg><span>Poses</span></button><button class="tool" type="button" data-tool="imaging"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="./icons/ic-imaging.svg#ic-imaging"></use></svg><span>Imaging</span></button><button class="tool" type="button" data-tool="dicom"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="./icons/ic-dicom.svg#ic-dicom"></use></svg><span>DICOM</span></button></div></div><nav id="cards" aria-label="Sections"><button class="card" type="button" data-tool="articles" style="animation-delay:0.00s"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="./icons/ic-articles.svg#ic-articles"></use></svg><span><b>Articles</b><span class="d">Read and filter by topic</span></span></button><button class="card" type="button" data-tool="cases" style="animation-delay:0.05s"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="./icons/ic-cases.svg#ic-cases"></use></svg><span><b>Clinical cases</b><span class="d">Worked cases and findings</span></span></button><button class="card" type="button" data-tool="ladders" style="animation-delay:0.10s"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="./icons/ic-ladders.svg#ic-ladders"></use></svg><span><b>Imaging ladders</b><span class="d">Step through sequences</span></span></button><button class="card" type="button" data-tool="positioning" style="animation-delay:0.15s"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="./icons/ic-positioning.svg#ic-positioning"></use></svg><span><b>Positioning</b><span class="d">Projections and criteria</span></span></button><button class="card" type="button" data-tool="physio" style="animation-delay:0.20s"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="./icons/ic-physiology.svg#ic-physiology"></use></svg><span><b>Physiology</b><span class="d">Joints and normal ranges</span></span></button><button class="card" type="button" data-tool="topics" style="animation-delay:0.25s"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="./icons/ic-topics.svg#ic-topics"></use></svg><span><b>Topics</b><span class="d">Browse by subject</span></span></button><button class="card" type="button" data-tool="lab" style="animation-delay:0.30s"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="./icons/ic-lab.svg#ic-lab"></use></svg><span><b>Learning Lab</b><span class="d">Quizzes and weak points</span></span></button><button class="card" type="button" data-tool="progress" style="animation-delay:0.35s"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="./icons/ic-progress.svg#ic-progress"></use></svg><span><b>Progress</b><span class="d">Your history and goals</span></span></button></nav></div><div class="panel" id="card"><b id="name" dir="auto"></b><p id="fn" dir="auto"></p><div><button data-x data-t="xray">X-ray</button><button data-tool="cases" data-t="cases">Cases</button><button data-tool="topics" data-t="learn">Learning</button></div><div id="cardrow"><button id="cardpos" data-tool="positioning" data-t="positions">Imaging positions</button><button id="cardlab" data-tool="lab">Imaging lab</button></div><button id="iso">Isolate</button></div>
+<div id="home"><img id="homestill" alt="Muscle layer of the body" decoding="async"><div id="hshadow" aria-hidden="true"></div><div id="hero"><button id="toolbtn" type="button" aria-expanded="false" aria-controls="tools4" aria-label="Tools"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="./icons/ic-layers.svg#ic-layers"></use></svg><span class="tbc" data-en="Tools">Tools</span></button><div class="tools4" id="tools4"><button class="tool" type="button" data-tool="layers"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="./icons/ic-layers.svg#ic-layers"></use></svg><span data-en="Layers">Layers</span></button><button class="tool" type="button" data-tool="poses"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="./icons/ic-poses.svg#ic-poses"></use></svg><span data-en="Poses">Poses</span></button><button class="tool" type="button" data-tool="imaging"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="./icons/ic-imaging.svg#ic-imaging"></use></svg><span data-en="Imaging">Imaging</span></button><button class="tool" type="button" data-tool="dicom"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="./icons/ic-dicom.svg#ic-dicom"></use></svg><span data-en="DICOM">DICOM</span></button></div></div><nav id="cards" aria-label="Sections"><button class="card" type="button" data-tool="articles" style="animation-delay:0.00s"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="./icons/ic-articles.svg#ic-articles"></use></svg><span><b data-en="Articles">Articles</b><span class="d">Read and filter by topic</span></span></button><button class="card" type="button" data-tool="cases" style="animation-delay:0.05s"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="./icons/ic-cases.svg#ic-cases"></use></svg><span><b data-en="Clinical cases">Clinical cases</b><span class="d">Worked cases and findings</span></span></button><button class="card" type="button" data-tool="ladders" style="animation-delay:0.10s"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="./icons/ic-ladders.svg#ic-ladders"></use></svg><span><b data-en="Imaging ladders">Imaging ladders</b><span class="d">Step through sequences</span></span></button><button class="card" type="button" data-tool="positioning" style="animation-delay:0.15s"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="./icons/ic-positioning.svg#ic-positioning"></use></svg><span><b data-en="Positioning">Positioning</b><span class="d">Projections and criteria</span></span></button><button class="card" type="button" data-tool="physio" style="animation-delay:0.20s"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="./icons/ic-physiology.svg#ic-physiology"></use></svg><span><b data-en="Physiology">Physiology</b><span class="d">Joints and normal ranges</span></span></button><button class="card" type="button" data-tool="topics" style="animation-delay:0.25s"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="./icons/ic-topics.svg#ic-topics"></use></svg><span><b data-en="Topics">Topics</b><span class="d">Browse by subject</span></span></button><button class="card" type="button" data-tool="lab" style="animation-delay:0.30s"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="./icons/ic-lab.svg#ic-lab"></use></svg><span><b data-en="Learning Lab">Learning Lab</b><span class="d">Quizzes and weak points</span></span></button><button class="card" type="button" data-tool="progress" style="animation-delay:0.35s"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="./icons/ic-progress.svg#ic-progress"></use></svg><span><b data-en="Progress">Progress</b><span class="d">Your history and goals</span></span></button></nav></div><div class="panel" id="card"><b id="name" dir="auto"></b><p id="fn" dir="auto"></p><div><button data-x data-t="xray">X-ray</button><button data-tool="cases" data-t="cases">Cases</button><button data-tool="topics" data-t="learn">Learning</button></div><div id="cardrow"><button id="cardpos" data-tool="positioning" data-t="positions">Imaging positions</button><button id="cardlab" data-tool="lab">Imaging lab</button></div><button id="iso">Isolate</button></div>
 <nav class="panel" id="sheet"></nav>
-<section class="panel" id="drawer" aria-label="Tool"><div id="dhead"><b id="dtitle"></b><button id="dclose" type="button" data-t="close">Close</button></div><div id="dbody"></div></section>
-<div id="sweepline"></div><div id="fr" hidden><div><b id="ft"></b><button id="fx" data-t="close">Close</button></div><iframe title="RadiEye tool"></iframe></div>
+<section class="panel" id="drawer" aria-label="Tool"><div id="dhead"><b id="dtitle"></b><button id="dclose" class="back-model" type="button" data-t="backmodel">← Back to model</button></div><div id="dbody"></div></section>
+<div id="sweepline"></div><div id="fr" hidden><div><b id="ft"></b><button id="fx" class="back-model" data-t="backmodel">← Back to model</button></div><iframe title="RadiEye tool"></iframe></div>
 <footer id="credits" class="credits" aria-label="Credits"><b data-t="cr_t">Credits and licences</b><br><span data-t="cr_b">3D model: BodyParts3D (DBCLS), CC BY 4.0, adapted with MakeHuman (CC0) and Open Anatomy 3D. Images and cases keep their own licences.</span> <a data-t="cr_l" href="./ATTRIBUTION.md" target="_blank" rel="noopener">Full attribution list</a> <a href="./rights.html">Permissions and sources</a></footer>
 <script src="./js/dicom.js" defer></script>
 <script src="./js/tools.js" defer></script>
@@ -202,13 +204,13 @@ async function loadEngine(){
 const $=i=>document.getElementById(i),Q=s=>document.querySelectorAll(s);
 const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
 const SEX=new URLSearchParams(location.search).get("sex")==="female"?"female":"male";
-const T={en:{skin:"Skin",muscles:"Muscles",skeleton:"Bones",organs:"Organs",vessels:"Vessels",more:"Tools",cases:"Cases",learn:"Learning",img:"Imaging",anat:"Anatomy",home:"Home",reset:"Reset view",front:"Front",side:"Side",back_v:"Back",angle:"Angle",lite:"Lite",xray:"X-ray",iso:"Isolate",search:"Search",ph:"Search a part…",close:"Close",loading:"Loading the body…",fail:"The 3D body could not load on this device.",tap:"Tap 3 points: end, corner, end",approx:"° (approximate, on the model)",nox:"X-ray view needs a newer graphics chip.",
+const T={en:{skin:"Skin",muscles:"Muscles",skeleton:"Bones",organs:"Organs",vessels:"Vessels",more:"Tools",cases:"Cases",learn:"Learning",img:"Imaging",anat:"Anatomy",home:"Home",reset:"Reset view",front:"Front",side:"Side",back_v:"Back",angle:"Angle",lite:"Lite",xray:"X-ray",iso:"Isolate",search:"Search",ph:"Search a part…",close:"Close",backmodel:"← Back to model",loading:"Loading the body…",fail:"The 3D body could not load on this device.",tap:"Tap 3 points: end, corner, end",approx:"° (approximate, on the model)",nox:"X-ray view needs a newer graphics chip.",
  layers:"3D layers",poses:"Poses and movement",imaging:"3D imaging",dicom:"DICOM viewer",ladders:"Modality ladders",positioning:"Imaging positions",lab:"Imaging lab",quiz:"Quiz",spotter:"Spotter",topics:"Topics",articles:"Articles",physio:"Movement",progress:"Progress",female:"Female model",male:"Male model",cta:"Tap the figure to enter",cr_t:"Credits and licences",cr_b:"3D model: BodyParts3D (DBCLS), CC BY 4.0, adapted with MakeHuman (CC0) and Open Anatomy 3D. Images and cases keep their own licences.",cr_l:"Full attribution list",positions:"Imaging positions"}};
 let cine=false,setSplit=()=>{},lang="en",pick=null,pickSet=new Set(),goal=null,iso=null,measuring=false,screen="welcome",G={},bandFocus=null,frameD=0;const selSubs=[],laySubs=[];
 T.ar=Object.assign(T.ar||{},AR_UI||{});
 const t=k=>(T[lang]&&T[lang][k])||T.en[k]||k;
 const C={skin:0xd9a58a,muscles:0x3b1410,skeleton:0xe8dfca,organs:0xc4706f,vessels:0xc93a3a};
-const want={skin:.1,muscles:1,skeleton:1,organs:1,vessels:0};
+const want={skin:0,muscles:1,skeleton:1,organs:1,vessels:0};
 const label=n=>(STRUCTURES[n]&&STRUCTURES[n][lang])||n.replace(/_l$/," (left)").replace(/_r$/," (right)").replace(/_/g," ");
 for(const k in C){const b=document.createElement("button");b.dataset.t=k;b.setAttribute("aria-pressed",want[k]>0);
  b.onclick=()=>{const v=b.getAttribute("aria-pressed")!="true";b.setAttribute("aria-pressed",v);want[k]=v?(k=="skin"?.1:1):0;clear();laySubs.forEach(f=>{try{f()}catch(e){}})};$("sheet").append(b)}
@@ -221,7 +223,7 @@ function paintCard(){if(!pick)return;const n=pick.userData.name,s=STRUCTURES[n];
  const L=window.RadiEyeTools&&window.RadiEyeTools.lab,lb=$("cardlab");
  if(lb){const c=L?L.forPart(n).length:0;lb.style.display=c?"":"none";lb.textContent="Imaging lab"+(c?" · "+c:"")}}
 function words(){document.documentElement.lang=lang;document.documentElement.dir=lang=="ar"?"rtl":"ltr";
- Q("#nav button").forEach(function(b){if(!b.dataset.en)b.dataset.en=b.textContent.trim();var k=b.dataset.en,tr=T[lang]&&(T[lang][k]||T[lang][b.dataset.grp||b.dataset.tool]);b.textContent=tr||k});Q("[data-t]").forEach(e=>e.textContent=t(e.dataset.t));$("q").placeholder=t("ph");paintCard();if(screen!="welcome"&&screen!="home"&&screen!="anat")title()}
+ Q("#nav button").forEach(function(b){if(!b.dataset.en)b.dataset.en=b.textContent.trim();var k=b.dataset.en,tr=T[lang]&&(T[lang][k]||T[lang][b.dataset.grp||b.dataset.tool]);b.textContent=tr||k});Q("[data-t]").forEach(e=>e.textContent=t(e.dataset.t));$("q").placeholder=t("ph");paintCard();if(screen!="welcome"&&screen!="home"&&screen!="anat")title()};trAll()
 
 
 $("day").onclick=()=>{const d=document.documentElement.classList.toggle("day");document.documentElement.dataset.theme=d?"day":"night";store.set("radieye_theme",d?"light":"dark");setLogo();setStill();setHomeStill();const L=$("daylbl");if(L)L.textContent=d?"Day":"Night"};
@@ -273,7 +275,7 @@ $("homestill").onclick=()=>{if(screen=="home")go("anat")};$("wstill").onclick=()
    the overlay still enters. Controls keep their own taps. */
 addEventListener("pointerup",e=>{if(screen!="welcome"||cine)return;if(e.target&&e.target.closest&&e.target.closest("button,a"))return;enterApp()});$("back").onclick=()=>go("home");
 /* v240: the language control was a label, so Arabic could not be reached; it now switches */
-$("lang").onclick=()=>{lang=lang=="en"?"ar":"en";$("lang").textContent=lang=="en"?"EN":"AR";words()};
+$("lang").onclick=()=>{lang=lang=="en"?"ar":"en";$("lang").textContent=lang=="en"?"EN":"AR";words();trAll()};
 Q("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
 Q("[data-tool]").forEach(b=>b.onclick=()=>{if(document.body.classList.contains("toolopen"))closeTools();open_(b.dataset.tool)});
 /* v241: on a phone the four tools live behind one button under the logo */
@@ -335,7 +337,7 @@ async function start(){
 const box=new THREE.Box3().setFromObject(body),size=box.getSize(new THREE.Vector3()),sc=2/size.y,c=box.getCenter(new THREE.Vector3());
  body.scale.setScalar(sc);body.position.set(-c.x*sc,-box.min.y*sc,-c.z*sc);
  const floor=new THREE.Mesh(new THREE.CircleGeometry(1,64),new THREE.ShadowMaterial({opacity:.35}));floor.rotation.x=-PI/2;floor.receiveShadow=true;S.add(floor);
- const ring=new THREE.Mesh(new THREE.RingGeometry(.56,.57,96),new THREE.MeshBasicMaterial({color:0x5eead4,transparent:true,opacity:.35}));ring.rotation.x=-PI/2;ring.position.y=.002;S.add(ring);
+ const ring=new THREE.Mesh(new THREE.RingGeometry(.56,.57,96),new THREE.MeshBasicMaterial({color:0x7fc9dc,transparent:true,opacity:.35}));ring.rotation.x=-PI/2;ring.position.y=.002;S.add(ring);
  const home=()=>{const ph=innerWidth<=820,b=document.body.classList,hh=(b.contains("h")||b.contains("lab3")||b.contains("sheet3"))&&ph;return {t:new THREE.Vector3(0,hh?.82:.93,0),p:new THREE.Vector3(0,hh?1.22:(ph?1.0:1.05),Math.max(hh?5.4:(ph?5.2:4.3),2.4/cam.aspect))}};
  const meshes=[];body.traverse(o=>{if(o.isMesh)meshes.push(o)});
  function fit(){R.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();try{dirty=true}catch(e){}}
@@ -364,8 +366,8 @@ const ray=new THREE.Raycaster();let down;
   if(measuring){if(hit)mark(hit.point);return}if(!hit){clear();return}select(hit.object,false)});
  const marks=new THREE.Group();S.add(marks);let P=[];
  function wipe(){marks.clear();P=[];$("read").textContent=measuring?t("tap"):""}
- function mark(p){if(P.length==3)wipe();P.push(p.clone());const d=new THREE.Mesh(new THREE.SphereGeometry(.014,12,12),new THREE.MeshBasicMaterial({color:0x5eead4,depthTest:false}));d.position.copy(p);d.renderOrder=2;marks.add(d);
-  if(P.length>1){const l=new THREE.Line(new THREE.BufferGeometry().setFromPoints(P.slice(-2)),new THREE.LineBasicMaterial({color:0x5eead4,depthTest:false}));l.renderOrder=2;marks.add(l)}
+ function mark(p){if(P.length==3)wipe();P.push(p.clone());const d=new THREE.Mesh(new THREE.SphereGeometry(.014,12,12),new THREE.MeshBasicMaterial({color:0x7fc9dc,depthTest:false}));d.position.copy(p);d.renderOrder=2;marks.add(d);
+  if(P.length>1){const l=new THREE.Line(new THREE.BufferGeometry().setFromPoints(P.slice(-2)),new THREE.LineBasicMaterial({color:0x7fc9dc,depthTest:false}));l.renderOrder=2;marks.add(l)}
   if(P.length==3)$("read").textContent=(P[0].clone().sub(P[1]).angleTo(P[2].clone().sub(P[1]))*180/PI).toFixed(1)+t("approx")}
  $("angle").onclick=()=>{measuring=!measuring;$("angle").setAttribute("aria-pressed",measuring);stopSweep(true);clear();wipe()};
  $("iso").onclick=()=>{iso=iso?null:pick};
@@ -568,7 +570,7 @@ const ray=new THREE.Raycaster();let down;
    /* v240: solid layers leave the transparent pass, which is most of the fill cost on a phone */
    if(to>=0.999&&m.opacity>0.995){if(m.transparent){m.transparent=false;m.needsUpdate=true}}
    else if(!m.transparent){m.transparent=true;m.needsUpdate=true}
-   m.emissive.setHex(focusOn(o)?(document.documentElement.classList.contains("day")?0x0a6f66:0x0d4a42):0)});
+   m.emissive.setHex(focusOn(o)?(document.documentElement.classList.contains("day")?0x2e7f98:0x1f5f74):0)});
   if(k<1){k=Math.min(1,k+dt/1.6);const e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;sv=k>=1?st:from+(st-from)*e}
   if(slicing)slicePlane();
   if(!work&&firstFrame)return;
@@ -589,6 +591,7 @@ document.addEventListener("radeye-first-frame",()=>document.body.classList.add("
 const CIRCLES=[
  {k:"lab3d",ic:"M9 3h6M10 3v6L4 20h16L14 9V3M7 15h10",t:"3D anatomy lab"},
  {k:"imaging",ic:"M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10",t:"Imaging"},
+ {k:"radiation",ic:"M12 12m-3 0a3 3 0 106 0a3 3 0 10-6 0M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1",t:"Radiation"},
  {k:"cases",ic:"M7 5h10v14H7zM9 3h6v4H9zM10 10h4M10 14h4",t:"Cases"},
  {k:"learning",ic:"M4 6h7v13H4zM13 6h7v13h-7zM4 6l8-3 8 3",t:"Learning"},
  {k:"progress",ic:"M4 20V9M10 20V4M16 20v-7M22 20H2",t:"Progress"}
@@ -603,22 +606,24 @@ const GROUP_MENU={
 };
 [...CIRCLES].forEach((c,n)=>{const b=document.createElement("button");b.style.setProperty("--n",n);
  b.innerHTML='<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+c.ic+'"/></svg></i><span></span>';
- b.lastChild.textContent=c.t;b.dataset.group=c.k;
+ b.lastChild.textContent=c.t;b.lastChild.dataset.en=c.t;b.dataset.group=c.k;
  b.onclick=()=>{showMenu(false);openGroup(c.k)};$("bubbles").append(b)});
+function trAll(){Q("[data-en]").forEach(function(e){var en=e.dataset.en;e.textContent=(T[lang]&&T[lang][en])||en})}
 function openGroup(k){
  const g=GROUP_MENU[k];if(!g)return;
  const a=window.RadiEye3D;
  if(a&&a.parts&&a.parts().length){go("anat")}
  document.body.classList.add("tool");
  const t=$("dtitle"),b=$("dbody"),c=$("dclose");
- if(t)t.textContent=g.t;
+ if(t)t.textContent=(T[lang]&&T[lang][g.t])||g.t;
  if(c)c.onclick=()=>{document.body.classList.remove("tool");const r=$("read");if(r)r.textContent="";if(window.RadiEye3D&&window.RadiEye3D.reframe)window.RadiEye3D.reframe()};
  if(b){
-  b.innerHTML='<p class="dsel">'+(a?"On the one model":"The model loads when you enter")+'</p><div class="dlist">'+
-   g.items.map(it=>'<div class="drow"><b>'+it[1]+'</b><span class="sub">'+it[2]+'</span>'+
-     '<button type="button" data-go-tool="'+it[0]+'">Open</button></div>').join("")+'</div>'+
-   '<button type="button" id="dbackmenu">Back to the menu</button>';
+  b.innerHTML='<p class="dsel" data-en="'+(a?"On the one model":"The model loads when you enter")+'">'+(a?"On the one model":"The model loads when you enter")+'</p><div class="dlist">'+
+   g.items.map(it=>'<div class="drow"><b data-en="'+it[1]+'">'+it[1]+'</b><span class="sub" data-en="'+it[2]+'">'+it[2]+'</span>'+
+     '<button type="button" data-en="Open" data-go-tool="'+it[0]+'">Open</button></div>').join("")+'</div>'+
+   '<button type="button" id="dbackmenu" data-en="Back to the menu">Back to the menu</button>';
   const bm=$("dbackmenu");if(bm)bm.onclick=()=>{document.body.classList.remove("tool");showMenu(true)};
+  trAll();
   b.querySelectorAll("[data-go-tool]").forEach(btn=>btn.onclick=()=>{
    const key=btn.getAttribute("data-go-tool");
    if(key=="sex"){location.search="?sex="+(SEX=="male"?"female":"male");return}
@@ -650,4 +655,5 @@ if("serviceWorker" in navigator&&location.protocol!="file:"){
   setInterval(()=>{reg.update().catch(()=>{})},30*60*1000);
   addEventListener("online",()=>reg.update().catch(()=>{}));
  }).catch(()=>{})}
-</script></body></html>
+</script><script src="./js/tracks.js"></script>
+</body></html>

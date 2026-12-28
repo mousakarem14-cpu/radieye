@@ -1,4 +1,3 @@
-@import url("identity.css");@import url("identity-screens.css");
 :root:root{--bg:#0d141e;--bg2:#1b212b;--glass:rgba(27,33,43,.8);--line:rgba(255,255,255,.09);--acc:#7fc9dc;--acc2:#a8e4f4;--txt:#eef3f8;--mut:#9fb0c3;--r:20px}
 :root:root[data-theme="light"]{--bg:#f5f7f9;--bg2:#ffffff;--glass:rgba(255,255,255,.85);--line:rgba(28,42,54,.1);--acc:#2e7f98;--acc2:#135e7c;--txt:#1c2a36;--mut:#526273}
 html body :is(.item,.sh-sec:not(.sh-sec-model)){border-radius:var(--r);box-shadow:0 10px 26px rgba(0,0,0,.18);backdrop-filter:blur(14px)}

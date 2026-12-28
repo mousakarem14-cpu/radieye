@@ -1,0 +1,298 @@
+{
+  "schema": "radieye.specialties/1",
+  "status": "Structure only. No clinical content has been written. Every specialty needs its reviewer before content is added.",
+  "specialties": [
+    {
+      "id": "neuro",
+      "title": "Neuroradiology",
+      "existing": {
+        "cases": [
+          "Acute Epidural Hematoma",
+          "Acute Subdural Hematoma",
+          "Acute Ischemic Stroke"
+        ],
+        "ladders": [
+          "ischemic-stroke"
+        ],
+        "videos": [
+          "Brain imaging: lectures 1-2"
+        ]
+      },
+      "gaps": [
+        "Tumours",
+        "White-matter and demyelinating disease",
+        "Spine MRI beyond disc disease"
+      ],
+      "reviewer": "Consultant neuroradiologist"
+    },
+    {
+      "id": "msk",
+      "title": "Musculoskeletal",
+      "existing": {
+        "cases": [
+          "Scaphoid Waist Fracture",
+          "Tibial Plateau Fracture",
+          "Anterior Shoulder Dislocation",
+          "Distal Radius (Colles) Fracture"
+        ],
+        "ladders": [
+          "lumbar-disc"
+        ],
+        "videos": [
+          "Spine imaging: lectures 3-5"
+        ]
+      },
+      "gaps": [
+        "Joint MRI",
+        "Bone and soft-tissue tumours",
+        "Paediatric fractures"
+      ],
+      "reviewer": "Consultant musculoskeletal radiologist"
+    },
+    {
+      "id": "chest",
+      "title": "Chest and thoracic",
+      "existing": {
+        "cases": [
+          "Tension Pneumothorax",
+          "Lobar Pneumonia"
+        ],
+        "ladders": [
+          "pneumothorax-ccby",
+          "pneumothorax-bullae"
+        ],
+        "videos": []
+      },
+      "gaps": [
+        "High-resolution CT of the lung",
+        "Interstitial lung disease",
+        "Chest tumours"
+      ],
+      "reviewer": "Consultant thoracic radiologist"
+    },
+    {
+      "id": "cardio",
+      "title": "Cardiovascular and vascular",
+      "existing": {
+        "cases": [
+          "Acute Pulmonary Embolism (PE)"
+        ],
+        "ladders": [
+          "pulmonary-embolism"
+        ],
+        "videos": []
+      },
+      "gaps": [
+        "Cardiac CT and MRI",
+        "Aortic disease",
+        "Venous thrombosis"
+      ],
+      "reviewer": "Consultant cardiovascular or vascular radiologist"
+    },
+    {
+      "id": "abdo",
+      "title": "Abdominal and gastrointestinal",
+      "existing": {
+        "cases": [
+          "Small Bowel Obstruction",
+          "Acute Appendicitis",
+          "Acute Cholecystitis",
+          "Acute Pancreatitis",
+          "Pneumoperitoneum (Perforated Viscus)"
+        ],
+        "ladders": [
+          "appendicitis",
+          "pneumoperitoneum",
+          "small-bowel-obstruction"
+        ],
+        "videos": []
+      },
+      "gaps": [
+        "Liver lesions",
+        "Inflammatory bowel disease",
+        "Colorectal imaging"
+      ],
+      "reviewer": "Consultant abdominal radiologist"
+    },
+    {
+      "id": "gu",
+      "title": "Genitourinary",
+      "existing": {
+        "cases": [
+          "Urolithiasis (Renal Calculi)"
+        ],
+        "ladders": [],
+        "videos": []
+      },
+      "gaps": [
+        "Renal masses",
+        "Prostate imaging",
+        "Bladder imaging"
+      ],
+      "reviewer": "Consultant genitourinary radiologist"
+    },
+    {
+      "id": "us",
+      "title": "Ultrasound",
+      "existing": {
+        "cases": [
+          "Acute Cholecystitis",
+          "Acute Appendicitis"
+        ],
+        "ladders": [],
+        "videos": [
+          "Ultrasound physics review: lectures 1-2",
+          "Ultrasound equipment: lectures 1-5"
+        ]
+      },
+      "gaps": [
+        "Obstetric ultrasound",
+        "Vascular ultrasound",
+        "Paediatric ultrasound"
+      ],
+      "reviewer": "Consultant ultrasound radiologist"
+    },
+    {
+      "id": "physics",
+      "title": "Physics, technique and radiation protection",
+      "existing": {
+        "cases": [],
+        "ladders": [],
+        "videos": [
+          "Radiation risks: lectures 2 and 4",
+          "Special radiographic examinations: lecture 1"
+        ],
+        "topics": [
+          "radiation",
+          "ct_window"
+        ]
+      },
+      "gaps": [
+        "Dose optimisation by protocol",
+        "Radiation safety for staff"
+      ],
+      "reviewer": "Medical physicist"
+    },
+    {
+      "id": "head",
+      "title": "Head and neck",
+      "existing": {
+        "cases": [],
+        "ladders": [],
+        "videos": [
+          "Radiography of the skull: lectures 1-3 and 5",
+          "Salivary glands: lecture 6"
+        ]
+      },
+      "gaps": [
+        "Sinuses and orbit",
+        "Thyroid and neck masses"
+      ],
+      "reviewer": "Consultant head and neck radiologist"
+    },
+    {
+      "id": "emerg",
+      "title": "Emergency and trauma",
+      "existing": {
+        "cases": [
+          "Tension Pneumothorax",
+          "Acute Epidural Hematoma",
+          "Pneumoperitoneum (Perforated Viscus)"
+        ],
+        "ladders": [],
+        "videos": []
+      },
+      "gaps": [
+        "Whole-body trauma imaging",
+        "Trauma imaging protocols"
+      ],
+      "reviewer": "Consultant emergency radiologist"
+    },
+    {
+      "id": "breast",
+      "title": "Breast",
+      "existing": {
+        "cases": [],
+        "ladders": [],
+        "videos": []
+      },
+      "gaps": [
+        "Mammography",
+        "Breast ultrasound",
+        "Breast MRI"
+      ],
+      "reviewer": "Consultant breast radiologist"
+    },
+    {
+      "id": "paeds",
+      "title": "Paediatric",
+      "existing": {
+        "cases": [],
+        "ladders": [],
+        "videos": []
+      },
+      "gaps": [
+        "Child-specific positioning and dose",
+        "Common paediatric conditions"
+      ],
+      "reviewer": "Consultant paediatric radiologist"
+    },
+    {
+      "id": "ir",
+      "title": "Interventional",
+      "existing": {
+        "cases": [],
+        "ladders": [],
+        "videos": []
+      },
+      "gaps": [
+        "Angiography basics",
+        "Image-guided procedures",
+        "Consent and safety"
+      ],
+      "reviewer": "Consultant interventional radiologist"
+    },
+    {
+      "id": "nuc",
+      "title": "Nuclear and molecular imaging",
+      "existing": {
+        "cases": [],
+        "ladders": [],
+        "videos": []
+      },
+      "gaps": [
+        "Radiopharmaceutical basics",
+        "PET and SPECT principles"
+      ],
+      "reviewer": "Consultant nuclear medicine physician"
+    },
+    {
+      "id": "onc",
+      "title": "Oncology imaging",
+      "existing": {
+        "cases": [],
+        "ladders": [],
+        "videos": []
+      },
+      "gaps": [
+        "Staging conventions",
+        "Response assessment"
+      ],
+      "reviewer": "Consultant oncology radiologist"
+    },
+    {
+      "id": "obgyn",
+      "title": "Obstetric and gynaecological",
+      "existing": {
+        "cases": [],
+        "ladders": [],
+        "videos": []
+      },
+      "gaps": [
+        "Early pregnancy imaging",
+        "Pelvic ultrasound"
+      ],
+      "reviewer": "Consultant obstetric radiologist"
+    }
+  ]
+}

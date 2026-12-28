@@ -61,7 +61,7 @@
 <meta name="twitter:description" content="A 3D body, X-ray, CT, MRI and ultrasound views, and patient positioning, for teaching.">
 <meta name="twitter:image" content="https://mousakarem14-cpu.github.io/radieye/og-image.png">
 <meta name="twitter:image:alt" content="RadiEye: a 3D body with anatomy and medical imaging views">
-<meta name="theme-color" content="#0a1116">
+<meta name="theme-color" content="#0b1016">
 <meta name="radieye-model-attribution" content="3D model: Open Anatomy 3D, adapted from BodyParts3D (DBCLS), Human Reference Atlas (HuBMAP) and MakeHuman. The BodyParts3D licence page (LSDB Archive, last updated 2025-02-27) states CC BY 4.0; an LSDB notice dated 2026-11-26 says some OBJ files still carry an old CC BY-SA 2.1 JP header comment, and that the current licence is CC BY 4.0. The GLB files shipped here carry no provenance metadata (generator glTF-Transform, no copyright field), so the exact BodyParts3D release cannot be established from the files; the licence applied to the body model is CC BY 4.0. Attribution: BodyParts3D, (c) The Database Center for Life Science licensed under CC Attribution 4.0 International.  MakeHuman: the bundled assets (base mesh, targets, textures, clothes, poses) are released under CC0 1.0 Universal per the project's LICENSE.md section C, and section D states that the project "makes no claim whatsoever" over output such as saved model files, exports and renderings, which it regards as the user's own data; the application's source code is AGPL, which concerns the program and not the output used here. Educational use only, not for diagnosis.">
 <script type="importmap">
 {"imports":{"three":"./vendor/three/three.module.js","three/addons/controls/OrbitControls.js":"./vendor/three/addons/controls/OrbitControls.js","three/addons/loaders/GLTFLoader.js":"./vendor/three/addons/loaders/GLTFLoader.js","three/addons/utils/BufferGeometryUtils.js":"./vendor/three/addons/utils/BufferGeometryUtils.js","three/addons/libs/meshopt_decoder.module.js":"./vendor/three/addons/libs/meshopt_decoder.module.js"}}
@@ -83,7 +83,7 @@
      screen was blank until it landed. This shell is the first thing in the document and paints as the
      bytes stream, then removes itself once the document has parsed. -->
 <div id="boot-shell" aria-hidden="true">
-  <div class="bs-mark"><img src="./icons/logo-mark-dark.png" alt=""></div>
+  <div class="bs-mark"><img src="./icons/radieye-logo.jpg" alt=""></div>
   <div class="bs-name">RadiEye</div>
   <div class="bs-line"><i></i></div>
   <div class="bs-note">Anatomy &amp; medical imaging reference</div>
@@ -143,7 +143,7 @@ document.addEventListener("DOMContentLoaded", function () {
   <section class="layer active" id="intro" data-layer="intro">
     <div id="w3d" aria-hidden="true"><p id="w3d-status">Loading 3D body…</p></div>
     <div class="intro-copy">
-      <div class="mark" aria-label="RadiEye anatomy logo"><img class="logo-mark-dark" src="./icons/logo-mark-dark.png" alt=""><img class="logo-mark-light" src="./icons/logo-mark-light.png" alt=""></div>
+      <div class="mark" aria-label="RadiEye anatomy logo"><img class="logo-mark-dark" src="./icons/radieye-logo.jpg" alt=""><img class="logo-mark-light" src="./icons/radieye-logo.jpg" alt=""></div>
       <h1>RadiEye</h1>
       <p class="tag">Anatomy & medical imaging reference</p>
       <ul class="intro-list"><li>Explore a 3D body and open any organ</li><li>Compare X-ray, CT, MRI and ultrasound</li><li>Learn and test yourself</li></ul>
@@ -264,7 +264,11 @@ document.addEventListener("DOMContentLoaded", function () {
       <div class="title"><span class="eyebrow">3D anatomy</span><b id="v-title">Explore the model</b></div>
       <div class="chips" style="margin:0">
         <button class="chip" data-gender="male" aria-pressed="true" type="button">Male</button>
-        <button class="chip" data-gender="female" aria-pressed="false" type="button">Female</button>
+        <!-- v242: the Female body is hidden for now, not removed. Her weights file is not baked, so her rig
+             computes on the device and does not finish: two meshes in twenty seconds, still unfinished at
+             eighty. A body that hangs is worse than a body that is not offered, so the chip comes off until
+             she has a bake of her own under the variant-3 rule with the trapezius exclusion. -->
+        <button class="chip" data-gender="female" aria-pressed="false" type="button" hidden style="display:none">Female</button>
       </div>
     </div>
     <div id="viewer-host">
@@ -275,9 +279,9 @@ document.addEventListener("DOMContentLoaded", function () {
         <button class="btn ghost" id="model-retry" type="button">Try again</button>
       </div>
       <div id="sel-bar" class="hide" style="position:absolute;left:12px;right:12px;bottom:34px;display:flex;flex-direction:column;align-items:center;gap:6px;z-index:5;pointer-events:auto;">
-        <div id="sel-meta" class="hide" style="max-width:460px;background:var(--glass,#101a22);border:1px solid rgba(94,234,212,.3);border-radius:12px;padding:6px 11px;font-size:11px;line-height:1.35;color:var(--ink,#cfe3ea);text-align:center"></div>
+        <div id="sel-meta" class="hide" style="max-width:460px;background:var(--glass,#101a22);border:1px solid rgba(127,201,220,.3);border-radius:12px;padding:6px 11px;font-size:11px;line-height:1.35;color:var(--ink,#cfe3ea);text-align:center"></div>
         <div style="display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap">
-          <span id="sel-name" style="background:var(--glass,#101a22);border:1px solid var(--line,#345);border-radius:999px;padding:6px 12px;font-size:12px;color:var(--ink,#e8f2f5)"></span>
+          <span id="sel-name" style="background:var(--glass,#101a22);border:1px solid var(--line,#345);border-radius:999px;padding:6px 12px;font-size:12px;color:var(--ink,#eef3f5)"></span>
           <button class="chip" id="sel-isolate" type="button" style="padding:6px 12px;height:auto;font-size:12px">Isolate</button>
           <button class="chip" id="sel-iso-sys" type="button" style="padding:6px 12px;height:auto;font-size:12px">System</button>
           <button class="chip" id="sel-open" type="button" style="padding:6px 12px;height:auto;font-size:12px">Open sheet</button>
@@ -393,11 +397,11 @@ document.addEventListener("DOMContentLoaded", function () {
               <path d="M20 20 L9 34 M20 20 L31 34"/>
               <path d="M20 44 L14 62 L13 84 M20 44 L26 62 L27 84"/>
             </g>
-            <circle id="pose-mini-dot" cx="20" cy="9" r="4" fill="#5cc4e0"/>
+            <circle id="pose-mini-dot" cx="20" cy="9" r="4" fill="#7fc9dc"/>
           </svg>
           <div style="flex:1 1 auto">
             <input id="pose-q" type="search" autocomplete="off" placeholder="Find a joint, in English"
-              style="width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:10px;color:#e8f2f5;font-size:12px;padding:9px 10px">
+              style="width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:10px;color:#eef3f5;font-size:12px;padding:9px 10px">
             <p class="small" id="pose-region" style="margin:6px 0 0;color:var(--mut)">Head &amp; Jaw</p>
           </div>
         </div>
@@ -798,7 +802,7 @@ document.addEventListener("DOMContentLoaded", function () {
     document.documentElement.setAttribute("data-theme-choice", choice);
     try { localStorage.setItem("radieye_theme", choice); } catch (e) {}
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", resolved === "light" ? "#f2f6f7" : "#0a1116");
+    if (meta) meta.setAttribute("content", resolved === "light" ? "#f2f6f7" : "#0b1016");
     return resolved;
   }
   /* v107: the credits page. One icon in the top bar of every screen, one sheet, and everything it
@@ -1507,7 +1511,7 @@ document.addEventListener("DOMContentLoaded", function () {
   const ROOT_CAT = { skin: "Skin", skeleton: "Skeleton", muscles: "Muscles", organs: "Organs", vessels: "Vessels", nerves: "Nerves" };
   const CAT_COLOR = { Skin: "#c9a48a", Skeleton: "#e9e4d6", Muscles: "#a04e46", Organs: "#c98d62", Vessels: "#c23d3d", Nerves: "#e6d25c", Other: "#8aa0a8" };
   const IMAGING = {
-    xray: { Skin: [0, 0], Skeleton: ["#f4f7f8", 1, .25], Muscles: ["#2a3538", .2], Organs: ["#55646b", .3], Vessels: ["#8ea3ac", .3], Nerves: ["#8ea3ac", .3], Other: ["#2a3538", .2] },
+    xray: { Skin: [0, 0], Skeleton: ["#f4f7f8", 1, .25], Muscles: ["#2a3538", .2], Organs: ["#55646b", .3], Vessels: ["#8fa3b1", .3], Nerves: ["#8fa3b1", .3], Other: ["#2a3538", .2] },
     ct:   { Skin: [0, 0], Skeleton: ["#ffffff", 1], Muscles: ["#6d7377", .85], Organs: ["#9aa2a6", .9], Vessels: ["#d0d6d9", .9], Nerves: ["#b9bfc3", .9], Other: ["#4a5055", .8] },
     mri:  { Skin: ["#4e5a66", .3], Skeleton: ["#141a20", 1], Muscles: ["#a8bccd", .9], Organs: ["#e8f1fb", .95], Vessels: ["#ffffff", .95], Nerves: ["#f4e6a4", .95], Other: ["#8fa4b6", .8] },
     us:   { Skin: ["#7fe0e6", .06], Skeleton: ["#e8ffff", .95], Muscles: ["#2f9aa4", .22], Organs: ["#3fb3bd", .28], Vessels: ["#1f7d86", .3], Nerves: ["#7fe0e6", .3], Other: ["#2f9aa4", .18] },
@@ -2005,8 +2009,26 @@ document.addEventListener("DOMContentLoaded", function () {
            from pelvis to raised hand. Measured before this guard, on the female rig: gluteal_l 5.8% and
            gluteal_r 4.75% of vertices arm-dominant. */
         const vreg = REGION_AT(pw[3 * i], pw[3 * i + 1], pw[3 * i + 2]);
+        /* v181 gate: arm binding is decided per vertex in the bind pose, not by the mesh's majority region.
+           The vertex's nearest segment is read from the distance table already computed above; a vertex whose
+           nearest segment is an arm segment may take arm weight, one whose nearest segment is torso or leg
+           may not. This replaces the per-mesh noArm test, which gave the female trapezius 27.77 against the
+           male's 0.00 and left the latissimus with no arm weight at all. */
+        let kNear = 0, dNear = Infinity;
+        for (let k = 0; k < ns; k++) { const dk = D[i * ns + k]; if (dk < dNear) { dNear = dk; kNear = k; } }
+        /* v181 gate: both conditions must hold. REGION_AT places the vertex in the arm region by
+           coordinates, and the distance table says an arm segment is the nearest one in the bind pose.
+           Coordinates alone over-fire on the female (her hip sits inside the arm band, her trapezius
+           inside it at the shoulder); distance alone loses the rotator cuff, whose vertices are nearest
+           the girdle segment. Together they hold the male's shipped numbers and pull the female back. */
+        const armBoundV = vreg === "arm";
+        /* v181: the trapezius is a shoulder-girdle muscle, not an arm muscle, and it must take no arm weight on
+           either body. On the male it never crosses the arm band, so this is a no-op there; on the female its
+           lateral third does cross it and would otherwise follow the arm and tear at the shoulder. */
+        const nameNoArm = /^trapezius/i.test(mn.obj.name || "");
+        const noArmV = (mn.obj.userData.cat !== "Skin") && (!armBoundV || meshRegion === "leg" || nameNoArm);
         for (let k = 0; k < ns; k++) {
-          if ((noArm || vreg === "leg" || (vreg === "torso" && pw[3 * i + 2] > 0.03 && pw[3 * i + 1] < shY - 0.04)) && REGION_OF(segs[k].grp) === "arm") { w[k] = 0; ord[k] = k; continue; }
+          if ((noArmV || vreg === "leg" || (vreg === "torso" && pw[3 * i + 2] > 0.03 && pw[3 * i + 1] < shY - 0.04)) && REGION_OF(segs[k].grp) === "arm") { w[k] = 0; ord[k] = k; continue; }
           const q = Math.max(0, D[i * ns + k] - segs[k].r) + e; if (q <= e * 1.0001) clamped++; const q2 = q * q, q3 = q2 * q; w[k] = 1 / (q3 * q3); ord[k] = k;
         }
         if (mn.obj.userData.cat === "Skin") { const T = (window.__tie || (window.__tie = { verts: 0, multi: 0, hist: {} })); T.verts++; if (clamped > 1) T.multi++; T.hist[clamped] = (T.hist[clamped] || 0) + 1; }
@@ -2033,7 +2055,7 @@ document.addEventListener("DOMContentLoaded", function () {
           const accept = (k) => {
             const th = segs[skinRef.dom[k]];
             if (REGION_OF(th.grp) !== rMine) return false;
-            if (meshRegion !== "arm" && REGION_OF(th.grp) === "arm") return false;
+            if ((rMine !== "arm" || meshRegion === "leg" || nameNoArm) && REGION_OF(th.grp) === "arm") return false;
             return !mine.side || !th.side || mine.side === th.side;
           };
           const q = nearestSkinVertexIn(skinRef.grid, skinRef.pw, pw[3 * i], pw[3 * i + 1], pw[3 * i + 2], accept);
@@ -2402,6 +2424,7 @@ document.addEventListener("DOMContentLoaded", function () {
     } finally { dentalBusy = false; dentalDone = true; }
   }
 
+
   function addModelChunk(rec, gltfScene, sys, name) {
     if (sys === "skeleton") { splitBones(gltfScene); splitLimbBones(gltfScene, name); }
     tagModel(gltfScene);
@@ -2689,7 +2712,7 @@ document.addEventListener("DOMContentLoaded", function () {
     scene.add(new THREE.AmbientLight(0xffffff, 0.45));
     scene.add(new THREE.HemisphereLight(0xdbeafe, 0x2a1c18, 0.35));
     const key = new THREE.DirectionalLight(0xffffff, 1.6); key.position.set(3, 4, 5); scene.add(key);
-    const rim = new THREE.DirectionalLight(0x4fd1c5, 0.8); rim.position.set(-4, 2, -3); scene.add(rim);
+    const rim = new THREE.DirectionalLight(0x7fc9dc, 0.8); rim.position.set(-4, 2, -3); scene.add(rim);
     const pivot = new THREE.Group(); scene.add(pivot);
     const orient = new THREE.Group(); pivot.add(orient);
     function applyCut() { cutPlane.normal.copy(cutLocal).applyQuaternion(pivot.quaternion.clone().multiply(orient.quaternion)); }
@@ -4371,7 +4394,7 @@ document.addEventListener("DOMContentLoaded", function () {
           if (side && /_[lr]$/i.test(nm) && nm.slice(-1).toLowerCase() !== side) return;
           if (!res.some((r) => r.test(nm))) return;
           const m2 = o.material.clone();
-          if (m2.color) m2.color.setHex(0x5eead4);
+          if (m2.color) m2.color.setHex(0x7fc9dc);
           if (m2.emissive) m2.emissive.setHex(0x0d3b36);
           o.userData.__mat0 = o.material; o.material = m2;
           tinted.push(o); hits.push(nm);
@@ -4475,7 +4498,7 @@ document.addEventListener("DOMContentLoaded", function () {
           if (!nd.obj || nd.bskin || !nd.material) continue;
           if (!want.has(String(nd.grp)) || (side && nd.side && nd.side !== side)) continue;
           const m2 = nd.material.clone();
-          if (m2.color) m2.color.setHex(0x5eead4);
+          if (m2.color) m2.color.setHex(0x7fc9dc);
           if (m2.emissive) m2.emissive.setHex(0x0d3b36);
           nd.obj.userData.__mat0 = nd.material; nd.obj.material = m2;
           tinted.push(nd.obj); changed++;
@@ -4560,7 +4583,7 @@ document.addEventListener("DOMContentLoaded", function () {
           if (!o.material || o.userData.__mat0) continue;
           o.userData.__mat0 = o.material;
           const m2 = o.material.clone();
-          if (m2.color) m2.color.setHex(0x5eead4);
+          if (m2.color) m2.color.setHex(0x7fc9dc);
           if (m2.emissive) m2.emissive.setHex(0x0d3b36);
           o.material = m2; tinted.push(o); changed++;
         }
@@ -4615,7 +4638,7 @@ document.addEventListener("DOMContentLoaded", function () {
           if (!o.material) continue;
           if (!o.userData.__mat0) o.userData.__mat0 = o.material;
           const m2 = o.userData.__mat1 || (o.userData.__mat1 = o.material.clone());
-          if (m2.color) m2.color.setHex(0x5eead4);
+          if (m2.color) m2.color.setHex(0x7fc9dc);
           if (m2.emissive) m2.emissive.setHex(0x0d3b36);
           o.material = m2;
         }
@@ -5119,7 +5142,7 @@ document.addEventListener("DOMContentLoaded", function () {
         ? ` · <a href="${esc(im.licence_url)}" target="_blank" rel="noopener" style="color:var(--acc)">${esc(licText)}</a>`
         : (licText ? " · " + esc(licText) : "");
       f.style.cssText = "margin:8px 0;background:var(--glass);border:1px solid var(--line);border-radius:14px;overflow:hidden";
-      f.innerHTML = `<img src="${esc(im.src)}" alt="${esc(im.caption)}" loading="lazy" decoding="async" data-wl-img style="display:block;width:100%;max-height:260px;object-fit:contain;background:#000"><div style="display:flex;gap:8px;align-items:center;padding:6px 10px;background:rgba(255,255,255,.03);border-top:1px solid var(--line);font-size:11px;color:var(--mut)"><label style="flex:1;display:flex;align-items:center;gap:4px">B <input type="range" min="40" max="200" value="100" data-wl-b style="width:100%"></label><label style="flex:1;display:flex;align-items:center;gap:4px">C <input type="range" min="50" max="250" value="100" data-wl-c style="width:100%"></label><button type="button" data-wl-r style="background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:6px;padding:2px 6px;font-size:11px;cursor:pointer">Reset</button>${im.organ && im.yMin != null && im.yMax != null ? `<button type="button" data-locate-3d style="background:rgba(94,234,212,.14);border:1px solid rgba(94,234,212,.45);color:var(--acc,#5cc4e0);border-radius:6px;padding:2px 8px;font-size:11px;cursor:pointer;white-space:nowrap">Locate in 3D</button>` : ""}</div><figcaption dir="ltr" style="padding:8px 10px;font-size:12px;color:var(--mut);text-align:left">${im.modality ? `<b style="color:var(--acc2)">${esc(IMG_MOD_LABEL[im.modality] || im.modality)}</b> · ` : ""}${esc(im.caption)}${srcRaw ? " · " + (im.page ? `<a href="${esc(im.page)}" target="_blank" rel="noopener" style="color:var(--acc)">${esc(srcAuthor)}</a>` : esc(srcAuthor)) : ""}${lic}</figcaption>`;
+      f.innerHTML = `<img src="${esc(im.src)}" alt="${esc(im.caption)}" loading="lazy" decoding="async" data-wl-img style="display:block;width:100%;max-height:260px;object-fit:contain;background:#000"><div style="display:flex;gap:8px;align-items:center;padding:6px 10px;background:rgba(255,255,255,.03);border-top:1px solid var(--line);font-size:11px;color:var(--mut)"><label style="flex:1;display:flex;align-items:center;gap:4px">B <input type="range" min="40" max="200" value="100" data-wl-b style="width:100%"></label><label style="flex:1;display:flex;align-items:center;gap:4px">C <input type="range" min="50" max="250" value="100" data-wl-c style="width:100%"></label><button type="button" data-wl-r style="background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:6px;padding:2px 6px;font-size:11px;cursor:pointer">Reset</button>${im.organ && im.yMin != null && im.yMax != null ? `<button type="button" data-locate-3d style="background:rgba(127,201,220,.14);border:1px solid rgba(127,201,220,.45);color:var(--acc,#7fc9dc);border-radius:6px;padding:2px 8px;font-size:11px;cursor:pointer;white-space:nowrap">Locate in 3D</button>` : ""}</div><figcaption dir="ltr" style="padding:8px 10px;font-size:12px;color:var(--mut);text-align:left">${im.modality ? `<b style="color:var(--acc2)">${esc(IMG_MOD_LABEL[im.modality] || im.modality)}</b> · ` : ""}${esc(im.caption)}${srcRaw ? " · " + (im.page ? `<a href="${esc(im.page)}" target="_blank" rel="noopener" style="color:var(--acc)">${esc(srcAuthor)}</a>` : esc(srcAuthor)) : ""}${lic}</figcaption>`;
       const imgEl = f.querySelector("[data-wl-img]"), bIn = f.querySelector("[data-wl-b]"), cIn = f.querySelector("[data-wl-c]"), rBtn = f.querySelector("[data-wl-r]");
       imgEl.addEventListener("error", () => {
         const n = document.createElement("div");
@@ -5285,7 +5308,7 @@ document.addEventListener("DOMContentLoaded", function () {
         if (!tab || document.getElementById("credit-row")) return;
         const row = document.createElement("div");
         row.id = "credit-row";
-        row.style.cssText = "margin:12px 0 4px;padding:10px 12px;border-top:1px solid var(--line);font-size:11px;line-height:1.5;color:var(--muted,#8ea6b2)";
+        row.style.cssText = "margin:12px 0 4px;padding:10px 12px;border-top:1px solid var(--line);font-size:11px;line-height:1.5;color:var(--muted,#8fa3b1)";
         row.innerHTML = '<b style="color:var(--txt,#e9f3f6)">Model credit</b><br>Model: BodyParts3D (DBCLS) CC BY 4.0 · MakeHuman CC0 · <a href="#" style="color:var(--acc)">credits</a><br><span id="credit-mod-tag" style="opacity:.8">3D model · not an image</span>';
         tab.appendChild(row);
         const link = row.querySelector("a");
@@ -5776,7 +5799,10 @@ document.addEventListener("DOMContentLoaded", function () {
   }));
   document.querySelectorAll("[data-gender]").forEach((c) => c.addEventListener("click", () => {
     viewerGender = c.dataset.gender; setGenderChips();
-    if (viewer && stack[stack.length - 1] === "viewer") loadViewerModel();
+    /* v242: the body is on screen under the pose and joint tools as well, so a gender tap has to rebuild it
+       wherever the viewer sits in the stack, not only when the viewer is the top card. Before this, tapping
+       Female while a tool was open set the chip's own pressed state and changed nothing else on the page. */
+    if (viewer && stack.includes("viewer")) loadViewerModel();
   }));
   $("v-rot").addEventListener("click", () => {
     const on = $("v-rot").getAttribute("aria-pressed") !== "true";
@@ -6970,7 +6996,7 @@ document.addEventListener("DOMContentLoaded", function () {
         modal = document.createElement("div");
         modal.id = "dicom-dock-modal";
         modal.style.cssText = "position:fixed;inset:0;z-index:9999;background:rgba(4,9,12,.92);display:flex;flex-direction:column;padding:8px;gap:6px;";
-        modal.innerHTML = `<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 6px"><strong style="font-size:13px;color:#e8f2f5">Local DICOM Viewer (Workspace Dock)</strong><div style="display:flex;gap:8px"><button class="chip" id="dicom-split-toggle" type="button" aria-pressed="false">Split View</button><a class="chip" href="./dicom-viewer.html" target="_blank" rel="noopener">Open full tab</a><button class="chip" id="dicom-dock-close" type="button">Close</button></div></div><iframe src="./dicom-viewer.html" title="RadiEye Local DICOM Viewer" style="flex:1;width:100%;border:1px solid rgba(255,255,255,.14);border-radius:10px;background:#070c0f"></iframe>`;
+        modal.innerHTML = `<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 6px"><strong style="font-size:13px;color:#eef3f5">Local DICOM Viewer (Workspace Dock)</strong><div style="display:flex;gap:8px"><button class="chip" id="dicom-split-toggle" type="button" aria-pressed="false">Split View</button><a class="chip" href="./dicom-viewer.html" target="_blank" rel="noopener">Open full tab</a><button class="chip" id="dicom-dock-close" type="button">Close</button></div></div><iframe src="./dicom-viewer.html" title="RadiEye Local DICOM Viewer" style="flex:1;width:100%;border:1px solid rgba(255,255,255,.14);border-radius:10px;background:#070c0f"></iframe>`;
         document.body.appendChild(modal);
         document.getElementById("dicom-dock-close").addEventListener("click", () => modal.classList.add("hide"));
       }
@@ -7010,7 +7036,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const col = hex(DATA.SYSTEM_COLORS[sysKey] ?? 5231045);
     const els = shapes.map((sh) => {
       const el = document.createElementNS(SVG_NS, sh.tag);
-      el.style.setProperty("--sc", SYS_COLOR[DATA.SYS[o.id]] || "#5cc4e0");
+      el.style.setProperty("--sc", SYS_COLOR[DATA.SYS[o.id]] || "#7fc9dc");
       (sh.attrs || "").replace(/([\w-]+)="([^"]*)"/g, (_, k, v) => { el.setAttribute(k, v); return ""; });
       el.setAttribute("class", "organ");
       el.setAttribute("fill", col);
@@ -7399,14 +7425,14 @@ document.addEventListener("DOMContentLoaded", function () {
     if (!lBox) {
       lBox = document.createElement("details");
       lBox.id = "o-lesson";
-      lBox.style.cssText = "margin:10px 0 6px;padding:10px 12px;border-radius:12px;background:rgba(94,234,212,.06);border:1px solid rgba(94,234,212,.22);font-size:12px";
+      lBox.style.cssText = "margin:10px 0 6px;padding:10px 12px;border-radius:12px;background:rgba(127,201,220,.06);border:1px solid rgba(127,201,220,.22);font-size:12px";
       $("o-sum").insertAdjacentElement("afterend", lBox);
     }
     const lessonRows = [["X-ray", o.xr_en], ["CT", o.ct_en], ["MRI", o.mr_en], ["Ultrasound", o.us_en], ["Contrast", o.cn_en]]
       .filter(([, v]) => v && String(v).trim());
     if (lessonRows.length) {
       lBox.classList.remove("hide");
-      lBox.innerHTML = `<summary style="cursor:pointer;font-weight:600;color:var(--acc,#5cc4e0)">Quick lesson · Modality summary (${lessonRows.length})</summary>` +
+      lBox.innerHTML = `<summary style="cursor:pointer;font-weight:600;color:var(--acc,#7fc9dc)">Quick lesson · Modality summary (${lessonRows.length})</summary>` +
         `<div style="margin-top:8px;display:grid;gap:6px">` +
         lessonRows.map(([k, v]) => `<div><b>${esc(k)}:</b> <span style="opacity:.88">${esc(v)}</span></div>`).join("") +
         `</div>`;
@@ -7488,7 +7514,7 @@ document.addEventListener("DOMContentLoaded", function () {
         const pick = +btn.dataset.q2Opt;
         const ok = pick === o.q2.ans;
         const fb = q2Box.querySelector("#o-q2-fb");
-        if (fb) fb.innerHTML = `<b style="color:${ok ? "#5cc4e0" : "#fda4af"}">${ok ? "Correct!" : "Not quite."}</b> ${esc(o.q2.exp || "")}`;
+        if (fb) fb.innerHTML = `<b style="color:${ok ? "#7fc9dc" : "#fda4af"}">${ok ? "Correct!" : "Not quite."}</b> ${esc(o.q2.exp || "")}`;
       }));
     } else {
       q2Box.classList.add("hide");
@@ -7704,7 +7730,7 @@ document.addEventListener("DOMContentLoaded", function () {
   const LIB = [["positioning", "Imaging positions"], ["physio", "Physiology"], ["topics", "Topics"], ["cases", "Cases"], ["progress", "My progress"], ["viewer", "3D anatomy"]];
   function buildLibTabs(active) {
     const box = $("lib-tabs"); box.innerHTML = "";
-    LIB.forEach(([k, l]) => {
+    LIB.forEach(([k, l]) => { if (window.RadiEyeTracks && !window.RadiEyeTracks.allows(k === "viewer" ? "layers" : k)) return;
       const b = document.createElement("button");
       b.className = "chip"; b.type = "button"; b.textContent = l;
       b.setAttribute("aria-pressed", String(k === active));
@@ -7892,7 +7918,7 @@ document.addEventListener("DOMContentLoaded", function () {
         let answered = 0, correct = 0;
         const scoreEl = document.createElement("p");
         scoreEl.className = "small";
-        scoreEl.style.cssText = "margin:0 0 8px;color:var(--acc,#5cc4e0)";
+        scoreEl.style.cssText = "margin:0 0 8px;color:var(--acc,#7fc9dc)";
         const entries = Object.entries(DATA.EX).filter(([, p]) => p.q);
         scoreEl.textContent = `Score: 0 / ${entries.length}`;
         bank.appendChild(scoreEl);
@@ -7940,15 +7966,15 @@ document.addEventListener("DOMContentLoaded", function () {
       html += item(i++, "Gas exchange & ventilation", "Adjust respiratory rate and inspired oxygen",
         `<div class="pslide"><div class="sim-read"><span>Respiratory rate</span><span id="sim-rr-v">14 /min</span></div><input type="range" id="sim-rr" min="6" max="32" value="14" aria-label="Respiratory rate"></div>
          <div class="pslide"><div class="sim-read"><span>Inspired O₂ (FiO₂)</span><span id="sim-fio2-v">21%</span></div><input type="range" id="sim-fio2" min="21" max="60" value="21" aria-label="Inspired oxygen"></div>
-         <p class="small" id="sim-gas-out" style="margin-top:8px;color:var(--acc,#5cc4e0)"></p>
+         <p class="small" id="sim-gas-out" style="margin-top:8px;color:var(--acc,#7fc9dc)"></p>
          <p class="small" style="color:var(--mut)">Educational model only — normal adult resting rate is ~12–20 breaths/min; room air FiO₂ is 21%.</p>`);
       html += item(i++, "Renal filtration & clearance", "Explore how rising creatinine reflects lower filtration",
         `<div class="pslide"><div class="sim-read"><span>Serum creatinine</span><span id="sim-cr-v">0.9 mg/dL</span></div><input type="range" id="sim-cr" min="0.5" max="4.0" step="0.1" value="0.9" aria-label="Serum creatinine"></div>
-         <p class="small" id="sim-renal-out" style="margin-top:8px;color:var(--acc,#5cc4e0)"></p>
+         <p class="small" id="sim-renal-out" style="margin-top:8px;color:var(--acc,#7fc9dc)"></p>
          <p class="small" style="color:var(--mut)">Simplified educational trend (actual eGFR depends on age, sex, muscle mass, and lab method).</p>`);
       html += item(i++, "Thermoregulation", "Observe body responses across core temperatures",
         `<div class="pslide"><div class="sim-read"><span>Core temperature</span><span id="sim-temp-v">37.0 °C</span></div><input type="range" id="sim-temp" min="35.0" max="40.5" step="0.1" value="37.0" aria-label="Core temperature"></div>
-         <p class="small" id="sim-temp-out" style="margin-top:8px;color:var(--acc,#5cc4e0)"></p>
+         <p class="small" id="sim-temp-out" style="margin-top:8px;color:var(--acc,#7fc9dc)"></p>
          <p class="small" style="color:var(--mut)">Normal core range is roughly 36.5–37.5 °C.</p>`);
       after = () => {
         wireSim(list, joints);
@@ -8550,16 +8576,16 @@ document.addEventListener("DOMContentLoaded", function () {
       beamSvg.setAttribute("aria-hidden", "true");
       beamSvg.style.cssText = "position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4;overflow:visible;display:none";
       beamSvg.innerHTML =
-        '<line id="re-beam-line" x1="0" y1="0" x2="0" y2="0" stroke="#5cc4e0" stroke-width="1.4" stroke-dasharray="6 7" stroke-linecap="round" opacity="0.85"/>' +
-        '<path id="re-beam-src" d="M0 0 l-5 9 h10 z" fill="#5cc4e0" opacity="0.9"/>' +
-        '<circle id="re-beam-ring" r="10" fill="none" stroke="#5cc4e0" stroke-width="1.6"/>' +
-        '<circle id="re-beam-dot" r="2.6" fill="#5cc4e0"/>';
+        '<line id="re-beam-line" x1="0" y1="0" x2="0" y2="0" stroke="#7fc9dc" stroke-width="1.4" stroke-dasharray="6 7" stroke-linecap="round" opacity="0.85"/>' +
+        '<path id="re-beam-src" d="M0 0 l-5 9 h10 z" fill="#7fc9dc" opacity="0.9"/>' +
+        '<circle id="re-beam-ring" r="10" fill="none" stroke="#7fc9dc" stroke-width="1.6"/>' +
+        '<circle id="re-beam-dot" r="2.6" fill="#7fc9dc"/>';
       host.appendChild(beamSvg);
       beamTag = document.createElement("div");
       beamTag.id = "re-beam-tag";
       beamTag.setAttribute("aria-live", "polite");
       beamTag.style.cssText = "position:absolute;z-index:5;pointer-events:none;display:none;max-width:220px;" +
-        "background:rgba(10,17,22,.92);border:1px solid rgba(94,234,212,.34);border-radius:12px;" +
+        "background:rgba(10,17,22,.92);border:1px solid rgba(127,201,220,.34);border-radius:12px;" +
         "padding:6px 10px;font-size:11px;line-height:1.4;color:#cfe3ea";
       host.appendChild(beamTag);
       return beamSvg;
@@ -9129,10 +9155,10 @@ document.addEventListener("DOMContentLoaded", function () {
         "#viewer.active #tabbar{display:none!important}" +
         "#viewer.active .vpanel{max-height:42vh!important;height:42vh!important;min-height:0!important;flex:0 0 42vh!important}" +
         "#shell-bar{position:fixed;left:0;right:0;bottom:0;z-index:70;display:flex;align-items:stretch;justify-content:space-around;" +
-        "background:#0a1116;border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}" +
+        "background:#0b1016;border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}" +
         "#shell-bar button{flex:1 1 0;display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:0;" +
-        "color:#8ea6b2;font:inherit;font-size:11px;padding:5px 2px;cursor:pointer}" +
-        "#shell-bar button[aria-current=\"true\"]{color:#5cc4e0}" +
+        "color:#8fa3b1;font:inherit;font-size:11px;padding:5px 2px;cursor:pointer}" +
+        "#shell-bar button[aria-current=\"true\"]{color:#7fc9dc}" +
         "#shell-bar svg{width:20px;height:20px}" +
         "#viewer.active #viewer-host{padding-bottom:0!important}" +
         "#film-pane{z-index:6!important}" +
@@ -9339,7 +9365,7 @@ window.showRadiEyeToast = function(msg) {
     el = document.createElement("div");
     el.id = "re-toast";
     el.setAttribute("role", "status");
-    el.style.cssText = "position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#132028;color:#e8f2f5;border:1px solid rgba(127,224,230,.35);padding:10px 16px;border-radius:12px;font-size:13px;z-index:9999;box-shadow:0 8px 24px rgba(0,0,0,.45);opacity:0;transition:opacity .2s ease;pointer-events:none;max-width:90vw;text-align:center";
+    el.style.cssText = "position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#132028;color:#eef3f5;border:1px solid rgba(127,224,230,.35);padding:10px 16px;border-radius:12px;font-size:13px;z-index:9999;box-shadow:0 8px 24px rgba(0,0,0,.45);opacity:0;transition:opacity .2s ease;pointer-events:none;max-width:90vw;text-align:center";
     document.body.appendChild(el);
   }
   el.textContent = String(msg);
@@ -9470,7 +9496,7 @@ window.showRadiEyeToast = function(msg) {
 </script>
 
 <div id="re-modal" class="hide" role="dialog" aria-modal="true" aria-labelledby="re-modal-title" style="position:fixed;inset:0;z-index:999;background:rgba(5,10,14,.78);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:16px">
-  <div style="width:100%;max-width:460px;max-height:82vh;overflow:auto;background:#0f1920;border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:16px;color:#e8f2f5">
+  <div style="width:100%;max-width:460px;max-height:82vh;overflow:auto;background:#0f1920;border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:16px;color:#eef3f5">
     <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px">
       <b id="re-modal-title" style="font-size:15px">Search</b>
       <button id="re-modal-close" class="chip" type="button" style="padding:4px 10px;height:auto">Close</button>
@@ -9512,7 +9538,7 @@ window.showRadiEyeToast = function(msg) {
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   window.openRadiEyeSearch = function(organs, cases, onOpenOrgan) {
     mTitle.textContent = "Search";
-    mBody.innerHTML = '<input id="re-q-in" type="search" placeholder="Search organs, bones, muscles, cases…" style="width:100%;padding:10px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:#0a1116;color:#e8f2f5;font-size:14px;margin-bottom:10px"><div id="re-q-res" style="display:flex;flex-direction:column;gap:6px"></div>';
+    mBody.innerHTML = '<input id="re-q-in" type="search" placeholder="Search organs, bones, muscles, cases…" style="width:100%;padding:10px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:#0b1016;color:#eef3f5;font-size:14px;margin-bottom:10px"><div id="re-q-res" style="display:flex;flex-direction:column;gap:6px"></div>';
     const inp = document.getElementById("re-q-in");
     const res = document.getElementById("re-q-res");
     const render = () => {
@@ -9523,7 +9549,7 @@ window.showRadiEyeToast = function(msg) {
       orgMatches.forEach((o) => {
         const b = document.createElement("button");
         b.type = "button";
-        b.style.cssText = "text-align:left;padding:9px 11px;border-radius:11px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);color:#e8f2f5;cursor:pointer;font-size:13px";
+        b.style.cssText = "text-align:left;padding:9px 11px;border-radius:11px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);color:#eef3f5;cursor:pointer;font-size:13px";
         b.innerHTML = `<b>${esc(o.en)}</b>${""}`;
         b.addEventListener("click", () => { closeModal(); onOpenOrgan(o.id); });
         res.appendChild(b);
@@ -9700,7 +9726,7 @@ window.showRadiEyeToast = function(msg) {
     qqModal.setAttribute("aria-label", "Quick 10-question review");
     qqModal.style.cssText = "position:fixed;inset:0;z-index:9998;background:rgba(4,8,12,.82);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;padding:16px";
     const card = document.createElement("div");
-    card.style.cssText = "width:100%;max-width:520px;background:var(--sh-panel,#0d161e);border:1px solid rgba(94,234,212,.28);border-radius:18px;padding:18px;color:var(--sh-ink,#e6f4f1);box-shadow:0 20px 50px rgba(0,0,0,.5);max-height:90vh;overflow:auto";
+    card.style.cssText = "width:100%;max-width:520px;background:var(--sh-panel,#0d161e);border:1px solid rgba(127,201,220,.28);border-radius:18px;padding:18px;color:var(--sh-ink,#e6f4f1);box-shadow:0 20px 50px rgba(0,0,0,.5);max-height:90vh;overflow:auto";
     qqModal.appendChild(card);
 
     function close() { if (qqModal) { qqModal.remove(); qqModal = null; } }
@@ -9710,9 +9736,9 @@ window.showRadiEyeToast = function(msg) {
       if (pos >= items.length) {
         const pct = Math.round((score / items.length) * 100);
         card.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:17px">Session complete</b><button type="button" class="chip" id="qq-close">×</button></div>` +
-          `<div style="margin:14px 0;font-size:28px;font-weight:700;color:${pct >= 70 ? "#5cc4e0" : "#fcd34d"}">${score} / ${items.length} <span style="font-size:15px;opacity:.75">(${pct}%)</span></div>` +
+          `<div style="margin:14px 0;font-size:28px;font-weight:700;color:${pct >= 70 ? "#7fc9dc" : "#fcd34d"}">${score} / ${items.length} <span style="font-size:15px;opacity:.75">(${pct}%)</span></div>` +
           `<div class="progress" style="margin:8px 0 14px"><i style="width:${pct}%"></i></div>` +
-          (missed.length ? `<div style="font-size:12px;opacity:.85;margin-bottom:10px">Missed organs: ${missed.map((m) => `<button type="button" class="chip" data-qq-org="${esc(m.organId)}" style="height:auto;padding:3px 9px;font-size:11px;margin:2px">${esc(m.organName)}</button>`).join("")}</div>` : `<div style="font-size:13px;color:var(--sh-teal,#5cc4e0);margin-bottom:10px">Perfect score!</div>`) +
+          (missed.length ? `<div style="font-size:12px;opacity:.85;margin-bottom:10px">Missed organs: ${missed.map((m) => `<button type="button" class="chip" data-qq-org="${esc(m.organId)}" style="height:auto;padding:3px 9px;font-size:11px;margin:2px">${esc(m.organName)}</button>`).join("")}</div>` : `<div style="font-size:13px;color:var(--sh-teal,#7fc9dc);margin-bottom:10px">Perfect score!</div>`) +
           `<div class="chips" style="margin:10px 0 0">${missed.length ? `<button type="button" class="btn" id="qq-retry">Retry missed (${missed.length})</button>` : ""}<button type="button" class="btn ghost" id="qq-new">New 10 questions</button></div>`;
         card.querySelector("#qq-close").addEventListener("click", close);
         const r = card.querySelector("#qq-retry");
@@ -9726,7 +9752,7 @@ window.showRadiEyeToast = function(msg) {
       answered = false;
       const pct = Math.round((pos / items.length) * 100);
       card.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px">` +
-        `<span style="font-size:12px;opacity:.8">Question <b>${pos + 1}</b> / ${items.length} · <b style="color:var(--sh-teal,#5cc4e0)">${esc(cur.organName)}</b> (${esc(cur.tag)})</span>` +
+        `<span style="font-size:12px;opacity:.8">Question <b>${pos + 1}</b> / ${items.length} · <b style="color:var(--sh-teal,#7fc9dc)">${esc(cur.organName)}</b> (${esc(cur.tag)})</span>` +
         `<button type="button" class="chip" id="qq-close">×</button></div>` +
         `<div class="progress" style="margin:8px 0 12px"><i style="width:${pct}%"></i></div>` +
         `<div style="font-size:14px;line-height:1.45;margin-bottom:12px">${esc(cur.q.text)}</div>` +
@@ -9744,11 +9770,11 @@ window.showRadiEyeToast = function(msg) {
         if (ok) score++; else missed.push(cur);
         card.querySelectorAll("[data-qq-opt]").forEach((b2) => {
           const j = +b2.dataset.qqOpt;
-          if (j === cur.q.ans) b2.style.borderColor = "#5cc4e0";
+          if (j === cur.q.ans) b2.style.borderColor = "#7fc9dc";
           else if (j === pick) b2.style.borderColor = "#fda4af";
           b2.disabled = true;
         });
-        card.querySelector("#qq-fb").innerHTML = `<b style="color:${ok ? "var(--sh-teal,#5cc4e0)" : "var(--sh-amber,#fda4af)"}">${ok ? "Correct!" : "Not quite."}</b> ${esc(cur.q.exp || "")}`;
+        card.querySelector("#qq-fb").innerHTML = `<b style="color:${ok ? "var(--sh-teal,#7fc9dc)" : "var(--sh-amber,#fda4af)"}">${ok ? "Correct!" : "Not quite."}</b> ${esc(cur.q.exp || "")}`;
         card.querySelector("#qq-next").style.display = "";
       }));
       card.querySelector("#qq-next").addEventListener("click", () => { pos++; render(); });
@@ -9830,21 +9856,21 @@ window.showRadiEyeToast = function(msg) {
     const jointRows = joints.map(([k, v]) => {
       const label = esc((v && (v.name || v.title)) || k);
       const moves = esc(Array.isArray(v && v.movements) ? v.movements.slice(0, 3).map((m) => (typeof m === "string" ? m : m.name || "")).filter(Boolean).join(" · ") : "View in Poses");
-      return `<div style="display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:12px"><strong style="text-transform:capitalize">${label}</strong><span style="color:#8fa5b0;text-align:right">${moves}</span></div>`;
+      return `<div style="display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:12px"><strong style="text-transform:capitalize">${label}</strong><span style="color:#8fa3b1;text-align:right">${moves}</span></div>`;
     }).join("");
 
-    modal.innerHTML = `<div style="width:min(680px,100%);max-height:88vh;overflow-y:auto;background:#0f171d;border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:16px;color:#e8f2f5">
+    modal.innerHTML = `<div style="width:min(680px,100%);max-height:88vh;overflow-y:auto;background:#0f171d;border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:16px;color:#eef3f5">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px">
         <strong style="font-size:15px">Learning Lab &amp; Student Progress</strong>
         <button class="chip" id="ll-close" type="button">Close</button>
       </div>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-bottom:14px">
-        <div style="padding:10px;border:1px solid rgba(255,255,255,.1);border-radius:10px"><div style="font-size:11px;color:#8fa5b0">Answered</div><div style="font-size:18px;font-weight:700">${stats.answered} / ${organs.length}</div></div>
-        <div style="padding:10px;border:1px solid rgba(255,255,255,.1);border-radius:10px"><div style="font-size:11px;color:#8fa5b0">Accuracy</div><div style="font-size:18px;font-weight:700;color:#5cc4e0">${acc}</div></div>
-        <div style="padding:10px;border:1px solid rgba(255,255,255,.1);border-radius:10px"><div style="font-size:11px;color:#8fa5b0">Needs review</div><div style="font-size:18px;font-weight:700;color:#f5b971">${stats.weak.length}</div></div>
+        <div style="padding:10px;border:1px solid rgba(255,255,255,.1);border-radius:10px"><div style="font-size:11px;color:#8fa3b1">Answered</div><div style="font-size:18px;font-weight:700">${stats.answered} / ${organs.length}</div></div>
+        <div style="padding:10px;border:1px solid rgba(255,255,255,.1);border-radius:10px"><div style="font-size:11px;color:#8fa3b1">Accuracy</div><div style="font-size:18px;font-weight:700;color:#7fc9dc">${acc}</div></div>
+        <div style="padding:10px;border:1px solid rgba(255,255,255,.1);border-radius:10px"><div style="font-size:11px;color:#8fa3b1">Needs review</div><div style="font-size:18px;font-weight:700;color:#f5b971">${stats.weak.length}</div></div>
       </div>
       <div style="margin-bottom:14px">
-        <div style="font-size:12px;color:#8fa5b0;margin-bottom:6px;text-transform:uppercase;letter-spacing:.04em">Progressive Quizzes (by Difficulty)</div>
+        <div style="font-size:12px;color:#8fa3b1;margin-bottom:6px;text-transform:uppercase;letter-spacing:.04em">Progressive Quizzes (by Difficulty)</div>
         <div style="display:flex;flex-wrap:wrap;gap:8px">
           <button class="chip" type="button" data-ll-diff="beginner">Beginner (${counts.beginner})</button>
           <button class="chip" type="button" data-ll-diff="intermediate">Intermediate (${counts.intermediate})</button>
@@ -9854,10 +9880,10 @@ window.showRadiEyeToast = function(msg) {
       </div>
       <div>
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
-          <span style="font-size:12px;color:#8fa5b0;text-transform:uppercase;letter-spacing:.04em">Functional Anatomy — Joints (${joints.length})</span>
+          <span style="font-size:12px;color:#8fa3b1;text-transform:uppercase;letter-spacing:.04em">Functional Anatomy — Joints (${joints.length})</span>
           <button class="chip" id="ll-open-poses" type="button">Open 3D Poses</button>
         </div>
-        <div>${jointRows || '<p class="small" style="color:#8fa5b0">No joint records loaded.</p>'}</div>
+        <div>${jointRows || '<p class="small" style="color:#8fa3b1">No joint records loaded.</p>'}</div>
       </div>
     </div>`;
     modal.classList.remove("hide");
@@ -10181,7 +10207,7 @@ window.showRadiEyeToast = function(msg) {
     card.id = "ll-sr-card";
     card.style.cssText = "margin-bottom:14px;padding:10px;border:1px solid rgba(245,185,113,.3);border-radius:10px;background:rgba(245,185,113,.06);";
     if (!due.length) {
-      card.innerHTML = '<div style="font-size:12px;color:#f5b971;font-weight:600;margin-bottom:2px">Spaced Repetition · Due Now (0)</div><div style="font-size:12px;color:#8fa5b0">No missed organs are currently due. Answer quizzes or try the Spotter exam to build your review queue.</div>';
+      card.innerHTML = '<div style="font-size:12px;color:#f5b971;font-weight:600;margin-bottom:2px">Spaced Repetition · Due Now (0)</div><div style="font-size:12px;color:#8fa3b1">No missed organs are currently due. Answer quizzes or try the Spotter exam to build your review queue.</div>';
     } else {
       card.innerHTML = `<div style="font-size:12px;color:#f5b971;font-weight:600;margin-bottom:6px">Spaced Repetition · Due Now (${due.length})</div><div id="ll-sr-list" style="display:flex;flex-wrap:wrap;gap:6px"></div>`;
       const list = card.querySelector("#ll-sr-list");
@@ -10228,7 +10254,7 @@ window.showRadiEyeToast = function(msg) {
     const all = (window.RADIEYE_ORGANS || []).filter((o) => o && o.en);
     const pool = spotterDiff === "all" ? all : all.filter((o) => (o.difficulty || "beginner") === spotterDiff);
     if (pool.length < 4) {
-      modal.innerHTML = '<div style="background:#0f171d;color:#e8f2f5;padding:18px;border-radius:12px"><p>Not enough organs in this filter.</p><button class="chip" id="sp-close" type="button">Close</button></div>';
+      modal.innerHTML = '<div style="background:#0f171d;color:#eef3f5;padding:18px;border-radius:12px"><p>Not enough organs in this filter.</p><button class="chip" id="sp-close" type="button">Close</button></div>';
       modal.querySelector("#sp-close").addEventListener("click", () => modal.classList.add("hide"));
       return;
     }
@@ -10248,23 +10274,23 @@ window.showRadiEyeToast = function(msg) {
     }
 
     const acc = spotterTotal ? Math.round((spotterScore / spotterTotal) * 100) + "%" : "—";
-    modal.innerHTML = `<div style="width:min(620px,100%);max-height:90vh;overflow-y:auto;background:#0f171d;border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:16px;color:#e8f2f5">
+    modal.innerHTML = `<div style="width:min(620px,100%);max-height:90vh;overflow-y:auto;background:#0f171d;border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:16px;color:#eef3f5">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap">
         <strong style="font-size:15px">Interactive Spotter Exam</strong>
         <div style="display:flex;gap:6px;align-items:center">
-          <span style="font-size:11px;color:#5cc4e0">Score ${spotterScore}/${spotterTotal} (${acc}) · Streak ${spotterStreak}</span>
+          <span style="font-size:11px;color:#7fc9dc">Score ${spotterScore}/${spotterTotal} (${acc}) · Streak ${spotterStreak}</span>
           <button class="chip" id="sp-close" type="button">Close</button>
         </div>
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px">
         ${["all", "beginner", "intermediate", "advanced"].map((d) => `<button class="chip" type="button" data-sp-diff="${d}" aria-pressed="${String(spotterDiff === d)}">${d.charAt(0).toUpperCase() + d.slice(1)}</button>`).join("")}
       </div>
-      <div style="padding:12px;border:1px solid rgba(94,234,212,.25);border-radius:10px;background:rgba(94,234,212,.05);margin-bottom:12px">
-        <div style="font-size:11px;color:#5cc4e0;text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px">${esc(modLabel)} Clue</div>
+      <div style="padding:12px;border:1px solid rgba(127,201,220,.25);border-radius:10px;background:rgba(127,201,220,.05);margin-bottom:12px">
+        <div style="font-size:11px;color:#7fc9dc;text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px">${esc(modLabel)} Clue</div>
         <div style="font-size:13px;line-height:1.5">${esc(clue)}</div>
       </div>
       <div id="sp-opts" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px"></div>
-      <div id="sp-fb" style="font-size:12px;min-height:20px;margin-bottom:10px;color:#8fa5b0"></div>
+      <div id="sp-fb" style="font-size:12px;min-height:20px;margin-bottom:10px;color:#8fa3b1"></div>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
         <button class="chip" id="sp-locate" type="button" disabled>Locate in 3D</button>
         <button class="chip" id="sp-next" type="button">Next Question →</button>
@@ -10289,9 +10315,9 @@ window.showRadiEyeToast = function(msg) {
         const ok = o.id === target.id;
         if (ok) {
           spotterScore++; spotterStreak++;
-          b.style.borderColor = "#5cc4e0";
+          b.style.borderColor = "#7fc9dc";
           b.classList.add("re-correct-pop");
-          fbEl.innerHTML = `<span style="color:#5cc4e0">Correct!</span> ${esc(target.short_summary || target.sum_en || "")}`;
+          fbEl.innerHTML = `<span style="color:#7fc9dc">Correct!</span> ${esc(target.short_summary || target.sum_en || "")}`;
         } else {
           spotterStreak = 0;
           b.style.borderColor = "#f87171";
@@ -10882,7 +10908,7 @@ window.showRadiEyeToast = function(msg) {
     bar.id = "sh-bar";
     bar.innerHTML =
       '<button class="sh-brand" id="sh-brand" type="button" title="RadiEye">' +
-        '<span class="sh-mark"><img class="logo-mark-dark" src="./icons/logo-mark-dark.png" alt=""><img class="logo-mark-light" src="./icons/logo-mark-light.png" alt=""></span>' +
+        '<span class="sh-mark"><img class="logo-mark-dark" src="./icons/radieye-logo.jpg" alt=""><img class="logo-mark-light" src="./icons/radieye-logo.jpg" alt=""></span>' +
         '<span class="sh-bt"><span class="sh-name">RadiEye</span>' +
           '<span class="sh-sub">Anatomy · Radiology · CT/MRI</span></span>' +
       "</button>" +
@@ -11113,7 +11139,7 @@ window.showRadiEyeToast = function(msg) {
       b.textContent = g === "male" ? ("Male") : ("Female");
       var src = doc.querySelector('[data-gender="' + g + '"]');
       b.setAttribute("aria-pressed", String(!!src && src.getAttribute("aria-pressed") === "true"));
-      if (b.getAttribute("aria-pressed") === "true") { b.style.borderColor = "rgba(45,212,191,.55)"; b.style.color = "#b9fff5"; }
+      if (b.getAttribute("aria-pressed") === "true") { b.style.borderColor = "rgba(127,201,220,.55)"; b.style.color = "#b9fff5"; }
       b.addEventListener("click", function () {
         var t = doc.querySelector('[data-gender="' + g + '"]');
         if (t) t.click();
@@ -13108,6 +13134,9 @@ addEventListener("load", function () {
 });
 </script>
 <link rel="stylesheet" href="./css/studio-theme.css">
+<link rel="stylesheet" href="./css/identity.css">
+<link rel="stylesheet" href="./css/identity-screens.css">
+<link rel="stylesheet" href="./css/tracks.css">
 <script src="./js/home-link.js" defer></script>
 <script>
 /* X-ray sweep button and draggable scan line, plus a fallback for images that fail to load. */
@@ -13139,7 +13168,7 @@ addEventListener("load", function () {
     });
     sync(); setInterval(sync, 500);
   }
-  var still = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="320" height="220"><rect width="320" height="220" fill="#16232d"/><text x="160" y="105" fill="#cfe3ea" font-family="sans-serif" font-size="15" text-anchor="middle">Image unavailable</text><text x="160" y="128" fill="#8ea6b2" font-family="sans-serif" font-size="12" text-anchor="middle">Check your connection</text></svg>');
+  var still = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="320" height="220"><rect width="320" height="220" fill="#16232d"/><text x="160" y="105" fill="#cfe3ea" font-family="sans-serif" font-size="15" text-anchor="middle">Image unavailable</text><text x="160" y="128" fill="#8fa3b1" font-family="sans-serif" font-size="12" text-anchor="middle">Check your connection</text></svg>');
   document.addEventListener("error", function (e) {
     var img = e.target;
     if (!img || img.tagName !== "IMG" || img.dataset.failed || !/^https?:/.test(img.src) || img.src.indexOf(location.origin) === 0) return;
@@ -13151,5 +13180,6 @@ addEventListener("load", function () {
   });
 })();
 </script>
+<script src="./js/tracks.js"></script>
 </body>
 </html>

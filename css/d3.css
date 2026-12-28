@@ -50,7 +50,9 @@ body.h::after{display:none}         /* and no scan line */
 #mb,#back{display:none!important}
 /* v242: the phone menu. The dialog had no styling at all, so on a phone the only route to the
    six header groups opened an empty box. */
-#menu{position:fixed;inset:0;z-index:90;background:rgba(6,12,16,.72);display:flex;align-items:flex-start;justify-content:center;padding:92px 18px 24px}
+#menu{position:fixed;inset:0;z-index:90;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:84px 18px 84px;overflow:auto}
+html.day #menu{background:var(--bg)}
+body:has(#menu:not([hidden])) #brand img{filter:none}
 #menu[hidden]{display:none}
 #menu #mc{position:absolute;top:22px;inset-inline-end:22px;width:44px;height:44px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--txt);font-size:15px;line-height:1}
 #menu #bubbles{width:100%;max-width:420px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:10px;display:grid;gap:8px;box-shadow:0 18px 40px rgba(0,0,0,.45)}
@@ -367,3 +369,12 @@ body.h #home{opacity:1;animation:none}
   #homestill{position:fixed!important;inset:56px 0 84px!important;width:100%!important;
    height:calc(100vh - 140px)!important;object-fit:contain!important;object-position:50% 50%!important}
 }
+
+/* ---------- v242: the desktop header had no room left ----------
+   The Track chip joined the right cluster and the row ran out: at 1280 "Reset view" was cut off
+   at the window edge, at 1100 it sat 256 px outside it. Two steps, no clipping and nothing hidden:
+   between 1200 and 1399 the six group chips sit closer together, which returns the 90 px the row
+   needs; below 1200 the six groups go behind the Menu button that the phone layout already uses,
+   so every group is still one tap away. The track chip and the search field keep their size. */
+@media (min-width:1200px) and (max-width:1399px){#nav{gap:6px}}
+@media (min-width:821px) and (max-width:1199px){#nav{display:none}#mb{display:inline-flex!important}}
