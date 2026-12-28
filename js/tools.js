@@ -639,13 +639,19 @@
      every organ as well. The pool is now the six film faults plus both organ questions for all
      fifty organs, and each item's options are shuffled once per session with the answer index
      remapped, so the right answer is not always in the same place. */
-  var quizPool = null;
+  var quizPool = null, quizSet = null, QUIZ_N = 10;
+  function shuffleIdx(n) {
+    var idx = [];
+    for (var i = 0; i < n; i++) idx.push(i);
+    for (var i = n - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = idx[i]; idx[i] = idx[j]; idx[j] = t; }
+    return idx;
+  }
   function shuffleOpts(opts, ans) {
-    var idx = opts.map(function (_, i) { return i; });
-    for (var i = idx.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = idx[i]; idx[i] = idx[j]; idx[j] = t; }
+    var idx = shuffleIdx(opts.length);
     return { opts: idx.map(function (i) { return opts[i]; }), ans: idx.indexOf(ans) };
   }
-  function quizItems() {
+  /* the whole bank: the six film faults plus both organ questions for all fifty organs */
+  function quizPoolBuild() {
     if (quizPool) return quizPool;
     /* do not cache a pool built before the data arrived: it would lock the quiz to the six
        film faults for the whole session */
@@ -653,18 +659,27 @@
     var out = [];
     ((DATA && DATA.ERR_CASES) || []).forEach(function (q) {
       if (!q || !q.opts || typeof q.ans !== "number") return;
-      var sh = shuffleOpts(q.opts, q.ans);
-      out.push({ proj: q.proj, scenario: q.scenario, opts: sh.opts, ans: sh.ans, why: q.why });
+      out.push({ proj: q.proj, scenario: q.scenario, opts: q.opts, ans: q.ans, why: q.why });
     });
     ((DATA && DATA.ORGANS) || []).forEach(function (o) {
       [o.q, o.q2].forEach(function (qq) {
         if (!qq || !qq.text || !qq.opts || typeof qq.ans !== "number") return;
-        var sh = shuffleOpts(qq.opts, qq.ans);
-        out.push({ proj: o.en || o.id, scenario: qq.text, opts: sh.opts, ans: sh.ans, why: qq.exp || "" });
+        out.push({ proj: o.en || o.id, scenario: qq.text, opts: qq.opts, ans: qq.ans, why: qq.exp || "" });
       });
     });
     quizPool = out;
     return quizPool;
+  }
+  /* one sitting is ten questions drawn at random from the bank, with the options shuffled */
+  function quizItems() {
+    if (quizSet) return quizSet;
+    var all = quizPoolBuild();
+    if (!all.length) return [];
+    quizSet = shuffleIdx(all.length).slice(0, Math.min(QUIZ_N, all.length)).map(function (i) {
+      var q = all[i], sh = shuffleOpts(q.opts, q.ans);
+      return { proj: q.proj, scenario: q.scenario, opts: sh.opts, ans: sh.ans, why: q.why };
+    });
+    return quizSet;
   }
 
   function renderQuiz() {
@@ -675,9 +690,9 @@
     if (qz.i >= items.length) {
       body.innerHTML = '<p class="dsel">Done: <b>' + qz.right + " / " + items.length + "</b> right.</p>" +
         '<button type="button" id="dquizagain">Start again</button>' +
-        '<p class="dnote">Film faults and organ questions, mixed.</p>';
+        '<p class="dnote">Ten questions drawn from the film faults and the organ bank. Start again for a fresh ten.</p>';
       var ag = $("dquizagain");
-      if (ag) ag.onclick = function () { qz = { i: 0, pick: -1, right: 0, done: 0 }; quizPool = null; renderQuiz(); };
+      if (ag) ag.onclick = function () { qz = { i: 0, pick: -1, right: 0, done: 0 }; quizSet = null; renderQuiz(); };
       return;
     }
     var q = items[qz.i];
