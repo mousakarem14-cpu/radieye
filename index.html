@@ -94,7 +94,19 @@ small{inset-inline-start:12px;left:auto}
 #core{display:grid;place-content:center;justify-items:center;line-height:1.2}#core svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
 #card p{margin:6px 0 0;font-size:12.5px;line-height:1.4;opacity:.8}
 #sheet{grid-template-columns:repeat(6,1fr);gap:4px}#sheet button{font-size:11px}#sheet #more{--i:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z'/></svg>")}
-#list{display:none;gap:8px;max-height:65vh;overflow:auto}body.list #list{display:grid}body.list #find{display:none}#list button{text-align:start;min-height:48px}
+#list{display:none;gap:8px;max-height:65vh;overflow:auto;scrollbar-width:thin}body.list #list{display:grid}body.list #find{display:none}#list button{text-align:start;min-height:48px}
+/* v246: five of the fifteen tools sit below the fold on a phone, so the list fades at its edge
+   and says how many more there are. The shell also starts below the header, so the title is
+   never cut by it. */
+body.x #ov,body.list #ov{padding-top:calc(96px + env(safe-area-inset-top,0px));align-content:start}
+#list.more{-webkit-mask-image:linear-gradient(#000 calc(100% - 30px),transparent);mask-image:linear-gradient(#000 calc(100% - 30px),transparent)}
+#listcue{display:none;justify-self:center;font-size:11.5px;opacity:.7;padding:2px 0 0}
+body.list #listcue.on{display:block}
+body.frtool #ov{display:none}
+/* v246: the full-app panel follows the page's theme, its own header bar included */
+html.day #fr{background:#eef2f4}
+html.day #fr>div{background:#fff;border-bottom:1px solid #d7e3e8}
+html.day #fr b{color:#0f2d42}
 #sweepline{position:fixed;left:0;right:0;height:44px;margin-top:-22px;display:none;z-index:2;touch-action:none;cursor:ns-resize}
 #sweepline::before{content:"";position:absolute;left:0;right:0;top:21px;height:2px;background:#8ff5e4;box-shadow:0 0 14px 3px #7fc9dcaa}
 #fr{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;background:#0b1016;padding-top:env(safe-area-inset-top,0px)}#fr[hidden]{display:none}
@@ -173,7 +185,7 @@ setStill();</script>
 <div id="ov"><div id="welcome"></div><script>(function(){setLogo()})();</script>
 <div id="menu" role="dialog" aria-modal="true" aria-label="All tools" hidden><button id="mc" aria-label="Close menu">✕</button><div id="bubbles"></div>
 <div id="grid" hidden></div></div>
-<div id="shell"><h2 id="st" dir="auto"></h2><div id="find"><input id="q" type="search" aria-label="Search" placeholder="Search a part…"><div id="hits"></div></div><div id="list"></div></div></div>
+<div id="shell"><h2 id="st" dir="auto"></h2><div id="find"><input id="q" type="search" aria-label="Search" placeholder="Search a part…"><div id="hits"></div></div><div id="list"></div><div id="listcue" aria-hidden="true"></div></div></div>
 <div id="tools"><button data-v="0" data-t="front">Front</button><button data-v="1" data-t="side">Side</button><button data-v="2" data-t="back_v">Back</button><button id="sweep" aria-pressed="false" data-t="xray">X-ray</button><button id="angle" aria-pressed="false" data-t="angle">Angle</button><button id="perf" aria-pressed="false" data-t="lite">Lite</button><button id="reset" data-t="reset" type="button">Reset view</button></div><div id="read" role="status"></div>
 <header id="hd"><a id="brand" href="#" aria-label="RadiEye Anatomy"><img id="lgmark" src="./icons/radieye-logo.jpg" alt="RadiEye Anatomy" decoding="async"></a><nav id="nav" aria-label="Main"><button type="button" data-grp="lab3d">Anatomy</button><button type="button" data-grp="imaging">Imaging</button><button type="button" data-grp="radiation">Radiation</button><button type="button" data-grp="cases">Cases</button><button type="button" data-grp="learning">Learning</button><button type="button" data-grp="progress">Progress</button></nav><div id="hright"><button id="sbtn" type="button" aria-label="Search a part"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="./icons/ic-search.svg#ic-search"></use></svg><span data-en="Search">Search</span></button><button id="day" type="button" aria-label="Day or night"><span id="daylbl">Night</span></button><button id="lang" type="button" aria-label="Language" style="padding:9px 4px">EN</button><button id="back" data-t="home" type="button">Home</button><button id="mb" aria-haspopup="dialog" aria-expanded="false" type="button"><span data-en="Menu">Menu</span></button></div></header>
 <div id="msg" role="status" style="z-index:4;pointer-events:none">Loading the body…</div>
@@ -207,9 +219,9 @@ const $=i=>document.getElementById(i),Q=s=>document.querySelectorAll(s);
 const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
 const SEX=new URLSearchParams(location.search).get("sex")==="female"?"female":"male";
 const T={en:{skin:"Skin",muscles:"Muscles",skeleton:"Bones",organs:"Organs",vessels:"Vessels",more:"Tools",cases:"Cases",learn:"Learning",img:"Imaging",anat:"Anatomy",home:"Home",day:"Day",night:"Night",reset:"Reset view",front:"Front",side:"Side",back_v:"Back",angle:"Angle",lite:"Lite",xray:"X-ray",iso:"Isolate",search:"Search",ph:"Search a part…",close:"Close",backmodel:"← Back to model",loading:"Loading the body…",fail:"The 3D body could not load on this device.",tap:"Tap 3 points: end, corner, end",approx:"° (approximate, on the model)",nox:"X-ray view needs a newer graphics chip.",
- layers:"3D layers",poses:"Poses and movement",imaging:"3D imaging",dicom:"DICOM viewer",ladders:"Modality ladders",positioning:"Imaging positions",lab:"Imaging lab",quiz:"Quiz",spotter:"Spotter",topics:"Topics",articles:"Articles",physio:"Movement",progress:"Progress",female:"Female model",male:"Male model",cta:"Tap the figure to enter",cr_t:"Credits and licences",cr_b:"3D model: BodyParts3D (DBCLS), CC BY 4.0, adapted with MakeHuman (CC0) and Open Anatomy 3D. Images and cases keep their own licences.",cr_l:"Full attribution list",positions:"Imaging positions"}};
+ layers:"3D layers",poses:"Poses and movement",imaging:"3D imaging",dicom:"DICOM viewer",ladders:"Modality ladders",positioning:"Imaging positions",lab:"Imaging lab",quiz:"Quiz",spotter:"Spotter",topics:"Topics",articles:"Articles",physio:"Movement",progress:"Progress",female:"Female model",male:"Male model",cta:"Tap the figure to enter",cr_t:"Credits and licences",cr_b:"3D model: BodyParts3D (DBCLS), CC BY 4.0, adapted with MakeHuman (CC0) and Open Anatomy 3D. Images and cases keep their own licences.",cr_l:"Full attribution list",positions:"Imaging positions",scrollmore:"Scroll for more"}};
 let cine=false,setSplit=()=>{},lang="en",pick=null,pickSet=new Set(),goal=null,iso=null,measuring=false,screen="welcome",G={},bandFocus=null,frameD=0;const selSubs=[],laySubs=[];
-T.ar=Object.assign(T.ar||{},AR_UI||{});
+T.ar=Object.assign(T.ar||{},AR_UI||{});T.ar.scrollmore=T.ar.scrollmore||"مرّر للمزيد";
 const t=k=>(T[lang]&&T[lang][k])||T.en[k]||k;
 const C={skin:0xd9a58a,muscles:0x3b1410,skeleton:0xe8dfca,organs:0xc4706f,vessels:0xc93a3a};
 /* v242: the muscle red reads at about 1.6:1 against the night background, which is the dim
@@ -237,7 +249,7 @@ function words(){document.documentElement.lang=lang;var _dl=document.getElementB
  Q("#nav button").forEach(function(b){if(!b.dataset.en)b.dataset.en=b.textContent.trim();var k=b.dataset.en,tr=T[lang]&&(T[lang][k]||T[lang][b.dataset.grp||b.dataset.tool]);b.textContent=tr||k});Q("[data-t]").forEach(e=>e.textContent=t(e.dataset.t));$("q").placeholder=t("ph");paintCard();if(screen!="welcome"&&screen!="home"&&screen!="anat")title()};trAll()
 
 
-$("day").onclick=()=>{const d=document.documentElement.classList.toggle("day");document.documentElement.dataset.theme=d?"day":"night";store.set("radieye_theme",d?"light":"dark");setLogo();setStill();setHomeStill();const L=$("daylbl");if(L)L.textContent=d?t("day"):t("night");if(window.__radieyeNight)window.__radieyeNight()};
+$("day").onclick=()=>{const d=document.documentElement.classList.toggle("day");document.documentElement.dataset.theme=d?"day":"night";store.set("radieye_theme",d?"light":"dark");setLogo();setStill();setHomeStill();const L=$("daylbl");if(L)L.textContent=d?t("day"):t("night");if(window.__radieyeNight)window.__radieyeNight();try{const d=frame&&frame.contentDocument;if(d){const day=document.documentElement.classList.contains("day");d.documentElement.classList.toggle("day",day);d.documentElement.dataset.theme=day?"day":"night";d.documentElement.setAttribute("data-theme",day?"light":"dark");d.documentElement.setAttribute("data-theme-choice",day?"light":"dark")}}catch(e){}};
 
 function clear(){iso=null;pick=null;pickSet.clear();$("card").classList.remove("on");selSubs.forEach(f=>{try{f(null)}catch(e){}});pubScene()}
 /* ---- screens ---- */
@@ -259,7 +271,7 @@ function screenIn(s){
 function go(s){screen=s;if(s=="anat")need3D();const v={welcome:"w",home:"h",anat:""}[s];document.body.className=v===undefined?"x"+(s=="search"?" find":" list"):v;
  if(ctlRef){ctlRef.autoRotate=s=="welcome"&&!matchMedia("(prefers-reduced-motion: reduce)").matches;ctlRef.autoRotateSpeed=1.2}
  if(s!="anat"){measuring=false;$("angle").setAttribute("aria-pressed",false);stopSweep(true)}
- if(v===undefined){title();if(GROUPS[s])$("list").replaceChildren(...GROUPS[s].map(k=>btn(k,()=>open_(k))),...(s=="tools"?[btn(SEX=="male"?"female":"male",()=>location.search="?sex="+(SEX=="male"?"female":"male"))]:[]))}
+ if(v===undefined){title();if(GROUPS[s]){$("list").replaceChildren(...GROUPS[s].map(k=>btn(k,()=>open_(k))),...(s=="tools"?[btn(SEX=="male"?"female":"male",()=>location.search="?sex="+(SEX=="male"?"female":"male"))]:[]));$("list").scrollTop=0;requestAnimationFrame(listCue)}}
  /* v243: going back keeps the selection. Home hides the card and leaves the camera where it is,
     so stepping back to the body returns to the same part, framed the same way. Only the start
     screen drops it. */
@@ -267,6 +279,13 @@ function go(s){screen=s;if(s=="anat")need3D();const v={welcome:"w",home:"h",anat
  if(s=="home"){$("card").classList.remove("on");setHomeStill()}
  if(s=="anat"&&pick)$("card").classList.add("on");screenIn(s)}
 function btn(k,f){const b=document.createElement("button");b.dataset.t=k;b.textContent=t(k);b.onclick=f;return b}
+/* v246: the list says how much of itself is out of sight, and says it again as it scrolls */
+function listCue(){const l=$("list"),c=$("listcue");if(!l||!c)return;
+ const over=Math.max(0,l.scrollHeight-l.clientHeight);if(over<=4){l.classList.remove("more");c.classList.remove("on");c.textContent="";return}
+ const per=l.scrollHeight/Math.max(1,l.children.length),hidden=Math.max(1,l.children.length-Math.round(l.clientHeight/per));
+ l.classList.add("more");c.classList.add("on");c.textContent=t("scrollmore")+" · "+hidden+" ↓"}
+$("list")&&$("list").addEventListener("scroll",listCue,{passive:true});
+addEventListener("resize",listCue);
 /* ---- tools from the full app, opened over the stage ---- */
 const frame=$("fr").querySelector("iframe");let paused=false;
 function open_(k){
@@ -274,8 +293,16 @@ function open_(k){
  if(!started){need3D().then(()=>open_(k)).catch(()=>{});return}
  /* v232: a ported tool opens as a panel over the one model, never as a second model */
  if(window.RadiEyeTools&&window.RadiEyeTools[k]&&window.RadiEye3D){go("anat");window.RadiEyeTools[k].open();return}
- stopSweep(true);paused=true;$("ft").textContent=t(k);$("ft").dataset.t=k;frame.src="./app.html?t="+Date.now()+"#tool="+k;$("fr").hidden=false}
-$("fx").onclick=()=>{$("fr").hidden=true;frame.src="about:blank";paused=false};
+ stopSweep(true);paused=true;closeTools();document.body.classList.add("frtool");
+ $("ft").textContent=t(k);$("ft").dataset.t=k;
+ /* v246: the full-app route is a document of its own, so the theme is handed to it rather than
+    inherited; without this it opens dark on a light page. */
+ frame.onload=()=>{try{const d=frame.contentDocument;if(!d)return;const day=document.documentElement.classList.contains("day");
+  d.documentElement.classList.toggle("day",day);d.documentElement.dataset.theme=day?"day":"night";
+  /* the full app reads its own palette from data-theme, so both are set */
+  d.documentElement.setAttribute("data-theme",day?"light":"dark");d.documentElement.setAttribute("data-theme-choice",day?"light":"dark")}catch(e){}};
+ frame.src="./app.html?t="+Date.now()+"#tool="+k;$("fr").hidden=false}
+$("fx").onclick=()=>{$("fr").hidden=true;frame.src="about:blank";paused=false;document.body.classList.remove("frtool")};
 addEventListener("keydown",e=>{if(e.key!="Escape")return;if(!$("fr").hidden)$("fx").click();else if(document.body.classList.contains("tool")&&window.RadiEyeTools){const T=window.RadiEyeTools;Object.keys(T).forEach(k=>{try{T[k].close&&T[k].close()}catch(e){}})}});
 let resetView=()=>{},stopSweep=()=>{};
 addEventListener("pointerdown",e=>{const b=e.target.closest&&e.target.closest("button");if(!b||b.disabled)return;const r=b.getBoundingClientRect(),d=document.createElement("span");d.className="rip";d.style.left=(e.clientX-r.left)+"px";d.style.top=(e.clientY-r.top)+"px";b.appendChild(d);setTimeout(()=>d.remove(),650)});
