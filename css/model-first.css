@@ -12,3 +12,11 @@
   #fr{inset:auto 0 0 0;height:62vh;height:62dvh;border-radius:22px 22px 0 0}
 }
 @media (prefers-reduced-motion: reduce){ .back-model{transition:none} }
+
+@media (min-width:900px){
+  /* Trial 8: on a desktop the layer icons are a rail on the left and the tools open beside it */
+  #sheet{position:fixed;left:20px;right:auto;top:50%;bottom:auto;transform:translateY(-50%);width:96px;padding:10px;display:grid;grid-template-columns:1fr;grid-auto-rows:auto;gap:8px;border-radius:20px}
+  #sheet button{min-height:64px}
+  .tools4{position:fixed;left:132px;right:auto;top:50%;bottom:auto;transform:translateY(-50%);display:flex;flex-direction:column;gap:12px;justify-content:flex-start;align-items:stretch}
+  .tools4 .tool{min-width:0;width:112px}
+}
