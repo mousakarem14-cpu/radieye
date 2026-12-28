@@ -168,12 +168,20 @@ html[data-lab="1"] #sheet3,html[data-sheet="1"] #lab3{display:none!important}
 #sheet3 .muted{color:var(--mut);font-size:14px;line-height:1.5}
 .shpills{margin-top:14px}
 .shpills .pill{background:none;font:inherit;font-size:13px;cursor:pointer}
-.shorgs{margin-top:18px;flex:1 1 auto;min-height:88px;overflow:auto;display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start}
+.shorgs{margin-top:14px;flex:0 0 auto;min-height:0;max-height:84px;overflow-y:auto;overflow-x:hidden;display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start}
 .shread,.shcmp,.shpills,.shcol>h2,.shcol>p,.shtest{flex:none}
 .shorgs button{padding:7px 11px;border-radius:999px;border:1px solid var(--line);background:none;
  color:var(--mut);font:inherit;font-size:12px}
 .shorgs button[aria-pressed=true]{border-color:var(--acc);color:var(--acc)}
 .shread{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+/* v247: the organ's stored picture, with its own credit and licence under it */
+.shpic{margin:14px 0 0}
+.shpic img{display:block;margin:0 auto;max-width:100%;max-height:min(26vh,240px);width:auto;height:auto;border-radius:12px;border:1px solid var(--line);background:#000}
+.shpic figcaption{display:grid;gap:3px;margin-top:8px;font-size:11.5px;line-height:1.45;opacity:.85}
+.shcap{opacity:1}
+.shsrc{color:var(--acc);text-decoration:none}
+.shsrc:hover{text-decoration:underline}
+.shnone{margin-top:10px;font-size:12px}
 .shread b{font-size:16px}
 .shnote{margin-top:12px;font-size:12px;color:var(--mut);line-height:1.5}
 .shcmp{margin-top:16px;display:grid;gap:8px}

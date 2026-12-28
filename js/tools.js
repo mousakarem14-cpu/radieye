@@ -1358,12 +1358,28 @@
       return '<button type="button" data-sh-organ="' + esc(x.id) + '"' + (x.id === shOrgan ? ' aria-pressed="true"' : "") + ">" + esc(x.en) + "</button>";
     }).join("") + "</div>";
     if (shMode === "read" && o) {
-      html += '<div class="shread"><b>' + esc(o.en) + "</b>" +
-        '<p class="muted">' + esc(o.sum_en || "") + "</p>" +
+      var modName = (SH_MODS.filter(function (m) { return m[0] === shMod; })[0] || ["", "X-ray"])[1];
+      /* v247: the picture comes first, under the organ's name, so it is on screen without a
+         scroll; the reading text follows it. */
+      html += '<div class="shread"><b>' + esc(o.en) + "</b>";
+      var pics0 = im[({ xr: "x-ray", ct: "ct", mr: "mri", us: "us" })[shMod] || "x-ray"] || [];
+      if (pics0.length) {
+        var p0 = pics0[0];
+        html += '<figure class="shpic"><img src="' + esc(p0.src) + '" alt="' + esc(p0.caption || o.en) + '" decoding="async">' +
+          "<figcaption>" +
+          (p0.caption ? '<span class="shcap">' + esc(p0.caption) + "</span>" : "") +
+          (p0.source ? '<span class="shcred">' + esc(p0.source) + "</span>" : "") +
+          (p0.page ? '<a class="shsrc" href="' + esc(p0.page) + '" target="_blank" rel="noopener">Source: the file page on Wikimedia Commons' +
+            (p0.licence ? " · " + esc(p0.licence) : "") + "</a>" : (p0.licence ? '<span class="shcred">' + esc(p0.licence) + "</span>" : "")) +
+          "</figcaption></figure>";
+      } else {
+        html += '<p class="shnote shnone">No ' + esc(modName) + " picture is stored for this organ.</p>";
+      }
+      html += '<p class="muted">' + esc(o.sum_en || "") + "</p>" +
         '<p class="muted">' + esc((shMod === "ct" ? o.ct_en : o.xr_en) || "") + "</p>" +
         '<p class="shnote">' + (shMod === "us"
           ? "This body has no ultrasound weighting. Stored ultrasound images still open here."
-          : "The stage shows the organ on the one body, with the " + (SH_MODS.filter(function (m) { return m[0] === shMod; })[0] || ["", "X-ray"])[1] + " weighting applied to it.") + "</p></div>";
+          : "The stage shows the organ on the one body, with the " + modName + " weighting applied to it.") + "</p></div>";
     }
     if (shMode === "compare" && o) {
       html += '<div class="shcmp">' + SH_MODS.map(function (m) {
@@ -1380,6 +1396,15 @@
       }
     }
     left.innerHTML = html;
+    /* v247: the picture is the point of the read view, so the column opens on it rather than
+       leaving it under the fold on a short sheet */
+    try {
+      var _fig = left.querySelector(".shpic");
+      if (_fig) {
+        var _lr = left.getBoundingClientRect(), _fr = _fig.getBoundingClientRect();
+        if (_fr.bottom > _lr.bottom - 6) left.scrollTop = Math.max(0, _fig.offsetTop - 10);
+      }
+    } catch (e) {}
 
     var r = '<p class="eyebrow">Test yourself</p>';
     if (shMode === "answer" && shQ) {
