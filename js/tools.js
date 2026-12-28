@@ -1060,6 +1060,11 @@
     }).join("");
   }
 
+  /* v242: an item that points at someone else's work where no licence could be established.
+     It opens as an outbound link with a plain line saying it is not ours, and it never shows an
+     author name borrowed from the channel. */
+  var EXTERNAL_LIC = /^external source/i;
+
   function approvedArticles() {
     if (!feedCache) return [];
     return (feedCache.articles || []).filter(function (x) { return x && x.status === "approved"; });
@@ -1079,10 +1084,16 @@
     if (artId) {
       var one = list.filter(function (x) { return x.id === artId; })[0];
       if (one) {
+        var ext = EXTERNAL_LIC.test(one.licence || "");
+        var extHttps = ext && /^https:\/\//i.test(one.url || "");
         var html = '<div class="drow"><b>' + esc(one.title) + "</b>" +
           '<span class="sub">' + esc([one.topic, one.date, one.reading_minutes ? one.reading_minutes + " min" : ""].filter(Boolean).join(" · ")) + "</span>" +
           (one.summary_en ? '<span class="sub">' + esc(one.summary_en) + "</span>" : "") +
-          blocksHtml(one.body) +
+          (ext
+            ? (one.summary_ar ? '<span class="sub" dir="rtl" lang="ar">' + esc(one.summary_ar) + "</span>" : "") +
+              '<p class="dnote">External source: this links to work published elsewhere. It was not written for RadiEye and is not hosted here.</p>' +
+              (extHttps ? '<a class="art-link" href="' + esc(one.url) + '" target="_blank" rel="noopener noreferrer">Open the source \u2197</a>' : "")
+            : blocksHtml(one.body)) +
           '<button type="button" data-artback="1">All articles</button></div>' +
           '<p class="labcred">' + esc(one.source || "") + (one.licence ? " · " + esc(one.licence) : "") + "</p>";
         body.innerHTML = html;

@@ -33,8 +33,12 @@
   // Free licences only, plus "original" for text written for RadiEye itself.
   // Share-alike (CC BY-SA), non-commercial and no-derivatives licences are
   // refused on purpose: they would bind the site's own content.
-  var ALLOWED_LICENCE = /^(cc by( \d\.\d)?|cc0|public domain|original|owner's own work)$/i;
+  var ALLOWED_LICENCE = /^(cc by( \d\.\d)?|cc0|public domain|original|owner's own work|external source - no licence established)$/i;
   var ORIGINAL = /^original$/i;
+  /* v242: an item that points at someone else's work, where no licence could be established.
+     It is published as an outbound link with a plain line saying whose it is not, and it never
+     borrows an author name from the channel credit. */
+  var EXTERNAL = /^external source/i;
   var MAX_ITEMS = 200;
   var LANG_KEY = "radieye_articles_lang";
   /* v101: the one place the channel credit is written. Every item carries its own source and
@@ -198,7 +202,7 @@
       source: text(raw.source) || "Europe PMC",
       kind: text(raw.kind),
       
-      author: text(raw.author) || CREDIT.author,
+      author: EXTERNAL.test(licence) ? "" : (text(raw.author) || CREDIT.author),
       /* an item that names its own author keeps that name alone; only an item with no author at
          all falls back to the channel credit, Arabic name included */
       
@@ -385,7 +389,7 @@
     /* v105: the Arabic line is shown only when the Arabic is the author's own words - her
        Telegram lessons and quoted posts, which carry licence "author permission". Arabic written
        for the site is kept in the data but is not rendered until it has been reviewed. */
-    var hersAr = it.licence === "owner's own work";
+    var hersAr = it.licence === "owner's own work" || EXTERNAL.test(it.licence);
     var note = hersAr && it.summary_en && it.summary_ar
       ? '<p class="art-sum-ar" dir="rtl" lang="ar">' + esc(it.summary_ar) + "</p>"
       : "";
@@ -395,12 +399,15 @@
       : '<a class="art-link" href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer">' + esc(L.read) + " ↗</a>";
     /* v101: every imported item says who wrote it and where it came from, on the card itself. */
     var credit = it.author ? creditHtml(it, L, "") : "";
+    var external = EXTERNAL.test(it.licence)
+      ? '<p class="art-ext">External source: this links to work published elsewhere, not written for RadiEye.</p>'
+      : "";
     return '<article class="art-card rise' + (matchesFilter(it) ? "" : " art-off") + '" data-art-topic="' + esc(it.topic) + '" style="--i:' + Math.min(idx + 1, 10) + '">' +
       '<div class="art-top"><span class="art-journal">' + (meta.length ? meta.join(" · ") : esc(it.source)) + "</span>" +
       '<time class="art-date" datetime="' + esc(it.date) + '">' + esc(it.date || L.noDate) + "</time></div>" +
       '<h3 class="art-title">' + esc(it.title) + "</h3>" +
       '<p class="art-pending-badge">' + esc(L.pending) + "</p>" +
-      '<p class="art-sum">' + esc(sum) + "</p>" + note + credit + link +
+      '<p class="art-sum">' + esc(sum) + "</p>" + note + external + credit + link +
       "</article>";
   }
 
