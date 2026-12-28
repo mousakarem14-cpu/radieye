@@ -1,9 +1,9 @@
-#boot-shell { position: fixed; inset: 0; z-index: 5000; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; background: #0a1116; color: #e6eef1; font: 15px/1.5 "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-  #boot-shell .bs-mark { width: 54px; height: 54px; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 26px; color: #05191b; background: #4fd1c5; }
+#boot-shell { position: fixed; inset: 0; z-index: 5000; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; background: #0b1016; color: #e6eef1; font: 15px/1.5 "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  #boot-shell .bs-mark { width: 54px; height: 54px; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 26px; color: #0b1016; background: #7fc9dc; }
   #boot-shell .bs-name { font-weight: 800; font-size: 22px; letter-spacing: .01em; }
-  #boot-shell .bs-line { width: 168px; height: 3px; border-radius: 99px; background: rgba(79, 209, 197, .18); overflow: hidden; }
-  #boot-shell .bs-line i { display: block; width: 40%; height: 100%; border-radius: 99px; background: #4fd1c5; animation: bsRun 1.1s cubic-bezier(.2, .8, .2, 1) infinite; }
-  #boot-shell .bs-note { font-size: 12.5px; color: #8ea3ac; }
+  #boot-shell .bs-line { width: 168px; height: 3px; border-radius: 99px; background: rgba(127,201,220, .18); overflow: hidden; }
+  #boot-shell .bs-line i { display: block; width: 40%; height: 100%; border-radius: 99px; background: #7fc9dc; animation: bsRun 1.1s cubic-bezier(.2, .8, .2, 1) infinite; }
+  #boot-shell .bs-note { font-size: 12.5px; color: #8fa3b1; }
   @keyframes bsRun { 0% { transform: translateX(-110%); } 100% { transform: translateX(300%); } }
   @media (prefers-reduced-motion: reduce) { #boot-shell .bs-line i { animation: none; width: 100%; } }
 

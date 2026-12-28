@@ -1,7 +1,7 @@
 /* v107: three palettes plus follow-the-device. Every surface the app draws reads these tokens;
    the handful of rules that still hardcode a colour are overridden at the bottom of this block. */
 html[data-theme="night"] {
-  --bg: #04080a; --bg2: #070e12; --glass: rgba(8, 16, 20, .86); --line: rgba(79, 209, 197, .13);
+  --bg: #04080a; --bg2: #070e12; --glass: rgba(8, 16, 20, .86); --line: rgba(127,201,220, .13);
   --acc: #3fae9f; --acc2: #78cfc6; --txt: #b9c8ce; --mut: #6d7f87; --warn: #cf9a5e; --ok: #63b487; --bad: #d0736f;
 }
 html[data-theme="light"] {

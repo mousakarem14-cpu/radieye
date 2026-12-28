@@ -1,18 +1,19 @@
-:root:root{--bg:#0d141e;--bg2:#1b212b;--glass:rgba(27,33,43,.8);--line:rgba(255,255,255,.09);--acc:#5cc4e0;--acc2:#a8e4f4;--txt:#eef3f8;--mut:#9fb0c3;--r:20px}
-:root:root[data-theme="light"]{--bg:#f5f7f9;--bg2:#ffffff;--glass:rgba(255,255,255,.85);--line:rgba(28,42,54,.1);--acc:#1d7fa6;--acc2:#135e7c;--txt:#1c2a36;--mut:#526273}
+@import url("identity.css");@import url("identity-screens.css");
+:root:root{--bg:#0d141e;--bg2:#1b212b;--glass:rgba(27,33,43,.8);--line:rgba(255,255,255,.09);--acc:#7fc9dc;--acc2:#a8e4f4;--txt:#eef3f8;--mut:#9fb0c3;--r:20px}
+:root:root[data-theme="light"]{--bg:#f5f7f9;--bg2:#ffffff;--glass:rgba(255,255,255,.85);--line:rgba(28,42,54,.1);--acc:#2e7f98;--acc2:#135e7c;--txt:#1c2a36;--mut:#526273}
 html body :is(.item,.sh-sec:not(.sh-sec-model)){border-radius:var(--r);box-shadow:0 10px 26px rgba(0,0,0,.18);backdrop-filter:blur(14px)}
 html[data-theme="light"] body :is(.item,.sh-sec:not(.sh-sec-model)){box-shadow:0 8px 22px rgba(28,42,54,.08)}
 @keyframes rs-in{from{opacity:0;transform:perspective(800px) translateY(24px) rotateX(-18deg)}}
 .item{transition:scale .2s}
 .item:active{scale:.98}
-html body .sh-mark{width:44px;height:30px;border:0;box-shadow:none;background:url(../icons/logo-mark-dark.png) center/contain no-repeat}
-html[data-theme="light"] body .sh-mark{background:url(../icons/logo-mark-light.png) center/contain no-repeat}
+html body .sh-mark{width:44px;height:30px;border:0;box-shadow:none;background:url(../icons/radieye-logo.jpg) center/contain no-repeat}
+html[data-theme="light"] body .sh-mark{background:url(../icons/radieye-logo.jpg) center/contain no-repeat}
 html body .sh-mark svg{display:none}
-html body #intro .mark{width:220px;height:200px;margin-inline:auto;border:0;box-shadow:none;font-size:0;background:url(../icons/logo-full-dark.png) center/contain no-repeat}
-html[data-theme="light"] body #intro .mark{background:url(../icons/logo-full-light.png) center/contain no-repeat}
+html body #intro .mark{width:220px;height:200px;margin-inline:auto;border:0;box-shadow:none;font-size:0;background:url(../icons/radieye-logo.jpg) center/contain no-repeat}
+html[data-theme="light"] body #intro .mark{background:url(../icons/radieye-logo.jpg) center/contain no-repeat}
 html[data-theme="light"] body #viewer-status{background:rgba(255,255,255,.94)!important;color:#1c2a36!important}
 html body #intro .intro-copy h1,html body #intro .intro-list{display:none}
 html body #intro .mark{width:190px;height:170px;margin-bottom:0}
-html body #sh-brand .sh-mark{background:url(../icons/logo-mark-dark.png) center/contain no-repeat!important;box-shadow:none!important;border:0!important}
-html[data-theme="light"] body #sh-brand .sh-mark{background-image:url(../icons/logo-mark-light.png)!important}
+html body #sh-brand .sh-mark{background:url(../icons/radieye-logo.jpg) center/contain no-repeat!important;box-shadow:none!important;border:0!important}
+html[data-theme="light"] body #sh-brand .sh-mark{background-image:url(../icons/radieye-logo.jpg)!important}
 html body #intro .mark img,html body .sh-mark img{display:none!important}

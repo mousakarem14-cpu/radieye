@@ -8,7 +8,7 @@
 #dx button{font:inherit;color:inherit;cursor:pointer;background:var(--bg2);border:1px solid var(--line);border-radius:10px;min-height:40px;padding:6px 12px}
 #dx button:disabled{opacity:.4;cursor:default}
 #dx button:focus-visible,#dx input:focus-visible,#dx summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-#dx .dx-done{background:var(--acc);border-color:var(--acc);color:#041016;font-weight:600}
+#dx .dx-done{background:var(--acc);border-color:var(--acc);color:#0b1016;font-weight:600}
 #dx .dx-main{flex:1;min-height:0;display:flex;flex-direction:column}
 #dx .dx-stage{position:relative;flex:1 1 48%;min-height:0;overflow:hidden}
 #dx #viewer-host{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;margin:0!important;padding:0!important;clip-path:none!important;transform:none!important;opacity:1!important;visibility:visible!important}
@@ -33,7 +33,7 @@
 #dx .dx-toggle i{width:34px;height:20px;border-radius:20px;background:var(--line);position:relative;flex:none}
 #dx .dx-toggle i::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:14px;height:14px;border-radius:50%;background:var(--mut)}
 #dx .dx-toggle[aria-pressed="true"] i{background:var(--acc)}
-#dx .dx-toggle[aria-pressed="true"] i::after{inset-inline-start:17px;background:#041016}
+#dx .dx-toggle[aria-pressed="true"] i::after{inset-inline-start:17px;background:#0b1016}
 #dx .dx-toggle small{color:var(--mut)}
 #dx .dx-solo{min-height:32px;font-size:12px}
 #dx .dx-row input{width:100%;accent-color:var(--acc);min-height:28px}
@@ -51,7 +51,7 @@
   #dx .dx-panel{flex:0 0 380px;border-top:0;border-inline-start:1px solid var(--line)}
 }
 /* entry button on the model card */
-#sh-hero .dx-entry{position:relative;z-index:7;order:3;margin-top:8px;min-height:44px;width:100%;border-radius:12px;border:1px solid var(--acc,#3fd0c9);background:var(--acc,#3fd0c9);color:#041016;font:inherit;font-weight:600;cursor:pointer}
+#sh-hero .dx-entry{position:relative;z-index:7;order:3;margin-top:8px;min-height:44px;width:100%;border-radius:12px;border:1px solid var(--acc,#3fd0c9);background:var(--acc,#3fd0c9);color:#0b1016;font:inherit;font-weight:600;cursor:pointer}
 #dx #sel-bar{top:auto!important;bottom:8px!important}
 #dx #sel-name,#dx #sel-isolate,#dx #sel-clear{display:none!important}
 #dx #sel-bar:has(#sel-open.hide){display:none!important}

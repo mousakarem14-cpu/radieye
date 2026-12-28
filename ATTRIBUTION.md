@@ -139,3 +139,11 @@ Attribution shown for the model: BodyParts3D, © The Database Center for Life Sc
 | Urolithiasis (Renal Calculi) | James Heilman, MD · Wikimedia Commons (CC BY-SA 3.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/3mmstone.png?width=960 |
 | Anterior Shoulder Dislocation | James Heilman, MD · Wikimedia Commons (CC BY-SA 4.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/AnterDisAP.png?width=960 |
 | Distal Radius (Colles) Fracture | Lucien Monfils · Wikimedia Commons (CC BY-SA 4.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/Colles%27_Fracture_of_Radius.jpg?width=960 |
+
+## Fonts
+
+| Font | Source | Licence | File |
+|---|---|---|---|
+| JetBrains Mono (variable, latin subset) | https://fonts.google.com/specimen/JetBrains+Mono | SIL Open Font License 1.1 | fonts/jetbrains-mono-latin.woff2 |
+| Inter (400, 500, 600, 700; latin) | https://fonts.google.com/specimen/Inter | SIL Open Font License 1.1 | fonts/inter-*.woff2 |
+| IBM Plex Sans Arabic (400-700; arabic and latin) | https://fonts.google.com/specimen/IBM+Plex+Sans+Arabic | SIL Open Font License 1.1 | fonts/ibm-plex-sans-arabic-*.woff2 |
