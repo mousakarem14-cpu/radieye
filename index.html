@@ -628,7 +628,12 @@ function openGroup(k){
  }
 }
 Q("[data-grp]").forEach(b=>b.onclick=()=>{showMenu(false);openGroup(b.getAttribute("data-grp"))});
-function showMenu(on){$("menu").hidden=!on;$("mb").setAttribute("aria-expanded",on);(on?$("mc"):$("mb")).focus()}
+function showMenu(on){var m=$("menu");
+ /* v242: the dialog lived inside the splash overlay, which is display:none once the site is
+    open, so on a phone the only route to the six header groups opened an invisible box.
+    Move it out to the body the first time it is needed. */
+ if(m&&m.parentElement!==document.body)document.body.appendChild(m);
+ m.hidden=!on;$("mb").setAttribute("aria-expanded",on);(on?$("mc"):$("mb")).focus()}
 $("mb").onclick=()=>showMenu(true);$("mc").onclick=()=>showMenu(false);
 $("menu").onclick=e=>{if(e.target.id=="menu"||e.target.id=="bubbles")showMenu(false)};
 addEventListener("keydown",e=>{if(e.key=="Escape"&&!$("menu").hidden)showMenu(false)});

@@ -48,6 +48,14 @@ body.h::after{display:none}         /* and no scan line */
 #sbtn{min-width:230px;justify-content:flex-start}
 #sbtn .ic{width:16px;height:16px;stroke:currentColor;stroke-width:2}
 #mb,#back{display:none!important}
+/* v242: the phone menu. The dialog had no styling at all, so on a phone the only route to the
+   six header groups opened an empty box. */
+#menu{position:fixed;inset:0;z-index:90;background:rgba(6,12,16,.72);display:flex;align-items:flex-start;justify-content:center;padding:92px 18px 24px}
+#menu[hidden]{display:none}
+#menu #mc{position:absolute;top:22px;inset-inline-end:22px;width:44px;height:44px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--txt);font-size:15px;line-height:1}
+#menu #bubbles{width:100%;max-width:420px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:10px;display:grid;gap:8px;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+#menu #bubbles button{width:100%;padding:15px 16px;border-radius:12px;border:1px solid var(--line);background:none;color:var(--txt);font:inherit;font-size:15px;text-align:start}
+#menu #bubbles button:hover{border-color:var(--acc);color:var(--acc)}
 #reset{display:none}
 body.x #reset{display:inline-flex}
 
@@ -117,6 +125,9 @@ body.h .credits{display:none}
   #hd{left:20px;right:20px;top:20px;height:62px;gap:10px}
   #brand img{width:62px;height:62px;border-radius:18px}
   #nav{display:none}
+  /* v242: the six header groups are hidden on a phone, and the menu button that holds them was
+     hidden with !important higher up, so no route to the groups existed on mobile at all. */
+  #mb{display:inline-flex!important;margin-inline-start:0}
   #hright{gap:8px}
   #hright button{height:34px;padding:0 11px;font-size:11px}
   #sbtn{min-width:0;width:34px;padding:0;justify-content:center}
