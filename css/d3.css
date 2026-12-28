@@ -199,6 +199,12 @@ html[data-lab="1"] #sheet3,html[data-sheet="1"] #lab3{display:none!important}
    border-left:0;border-right:0;border-bottom:0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px))}
   #shleft h2{font-size:20px;margin:10px 0 4px}
   #shleft .shorgs{max-height:96px;flex:none;overflow-y:auto}
+  /* v248: on a phone the reading block comes before the organ chips, so the sheet opens on the
+     organ's name with its summary and the top of its picture, not on a wall of chips */
+  #shleft{display:flex;flex-direction:column}
+  #shleft .shread{order:1}
+  #shleft .shtest{order:2}
+  #shleft .shorgs{order:3;margin-top:18px}
   #shright{display:none}
   .shtest{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}
   .shtest .opt{padding:11px 13px;font-size:14px}

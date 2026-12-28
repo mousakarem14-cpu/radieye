@@ -1362,6 +1362,9 @@
       /* v247: the picture comes first, under the organ's name, so it is on screen without a
          scroll; the reading text follows it. */
       html += '<div class="shread"><b>' + esc(o.en) + "</b>";
+      /* the summary line comes before the picture, so the name, what the organ is, and the top of
+         its picture are all on screen together on a phone */
+      html += '<p class="muted">' + esc(o.sum_en || "") + "</p>";
       var pics0 = im[({ xr: "x-ray", ct: "ct", mr: "mri", us: "us" })[shMod] || "x-ray"] || [];
       if (pics0.length) {
         var p0 = pics0[0];
@@ -1375,8 +1378,7 @@
       } else {
         html += '<p class="shnote shnone">No ' + esc(modName) + " picture is stored for this organ.</p>";
       }
-      html += '<p class="muted">' + esc(o.sum_en || "") + "</p>" +
-        '<p class="muted">' + esc((shMod === "ct" ? o.ct_en : o.xr_en) || "") + "</p>" +
+      html += '<p class="muted">' + esc((shMod === "ct" ? o.ct_en : o.xr_en) || "") + "</p>" +
         '<p class="shnote">' + (shMod === "us"
           ? "This body has no ultrasound weighting. Stored ultrasound images still open here."
           : "The stage shows the organ on the one body, with the " + modName + " weighting applied to it.") + "</p></div>";
@@ -1396,15 +1398,6 @@
       }
     }
     left.innerHTML = html;
-    /* v247: the picture is the point of the read view, so the column opens on it rather than
-       leaving it under the fold on a short sheet */
-    try {
-      var _fig = left.querySelector(".shpic");
-      if (_fig) {
-        var _lr = left.getBoundingClientRect(), _fr = _fig.getBoundingClientRect();
-        if (_fr.bottom > _lr.bottom - 6) left.scrollTop = Math.max(0, _fig.offsetTop - 10);
-      }
-    } catch (e) {}
 
     var r = '<p class="eyebrow">Test yourself</p>';
     if (shMode === "answer" && shQ) {
