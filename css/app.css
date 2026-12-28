@@ -3296,3 +3296,17 @@ html.re-embed.re-embed body{--accent:#5eead4;--teal:#5eead4;--cyan:#5eead4;--re-
 html.re-embed[data-theme="light"] body{background:radial-gradient(120% 80% at 50% 35%,#fff,#cfdfe3 75%) fixed #cfdfe3!important}
 html.re-embed[data-theme="light"] body :is(.item,.art-card,.panel,figure,.chip,.btn.ghost,input.search){background:#ffffffc7!important;color:#0f2630!important}
 html.re-embed[data-theme="light"] body :is(.chip.on,.chip[aria-pressed="true"],.chip[aria-selected="true"],.btn:not(.ghost)){background:#0d8279!important;border-color:#0d8279!important;color:#fff!important}
+/* v241: the phone sheet is hardcoded dark (#0b161c, !important), so in day mode it was dark
+   text on a dark panel. Light theme gets its own surface and readable controls on top. */
+@media (max-width: 899px){
+  html[data-theme="light"] #viewer.active .vpanel{ background: var(--bg2) !important; color: var(--txt) !important;
+    border-top-color: rgba(13,42,54,.14) !important; box-shadow: 0 -8px 24px rgba(13,42,54,.10) !important; }
+  html[data-theme="light"] #viewer.active .vpanel button{ background: rgba(13,42,54,.06) !important; color: var(--txt) !important;
+    border: 1px solid rgba(13,42,54,.16) !important; }
+  html[data-theme="light"] #viewer.active .vpanel .chip{ background: var(--acc) !important; color: #fff !important; border-color: transparent !important; }
+  html[data-theme="light"] #sheet-head{ background: var(--bg2) !important; color: var(--txt) !important; border-bottom-color: rgba(13,42,54,.12) !important; }
+  html[data-theme="light"] #sheet-head *{ color: var(--txt) !important; }
+  html[data-theme="light"] #ped-big{ background: var(--bg2) !important; border-color: rgba(13,42,54,.14) !important; box-shadow: 0 -6px 18px rgba(13,42,54,.10) !important; }
+  html[data-theme="light"] #viewer.active .vpanel .ped-top,html[data-theme="light"] #viewer.active .vpanel b,
+  html[data-theme="light"] #viewer.active .vpanel span{ color: var(--txt) !important; }
+}
