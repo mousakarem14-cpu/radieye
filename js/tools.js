@@ -1297,7 +1297,7 @@
         '<p class="muted">' + esc(o.sum_en || "") + "</p>" +
         '<p class="muted">' + esc((shMod === "ct" ? o.ct_en : o.xr_en) || "") + "</p>" +
         '<p class="shnote">' + (shMod === "us"
-          ? "Ultrasound is a list entry in the comps only: this model has no ultrasound weighting, so the chip is here for completeness and says so rather than pretending."
+          ? "This body has no ultrasound weighting. Stored ultrasound images still open here."
           : "The stage shows the organ on the one body, with the " + (SH_MODS.filter(function (m) { return m[0] === shMod; })[0] || ["", "X-ray"])[1] + " weighting applied to it.") + "</p></div>";
     }
     if (shMode === "compare" && o) {

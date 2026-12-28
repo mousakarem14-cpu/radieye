@@ -594,12 +594,12 @@ const CIRCLES=[
  {k:"progress",ic:"M4 20V9M10 20V4M16 20v-7M22 20H2",t:"Progress"}
 ];
 const GROUP_MENU={
- lab3d:{t:"3D anatomy lab",items:[["lab3","Body Lab","on the model"],["layers","3D layers","on the model"],["positioning","Imaging positions","on the model"],["lab","Imaging lab","on the model"],["poses","Positions and poses","old screen"],["sheet","Organ sheet","on the model"],["dissect","Dissection","on the model"],["muscle","Muscle atlas","on the model"],["teeth","Teeth","on the model"],["sex","Switch male and female","reloads the body"]]},
- radiation:{t:"Radiation",items:[["radiation","Dose per study and the kVp / mAs simulator","this panel"]]},
- imaging:{t:"Imaging",items:[["imaging","X-ray, CT and MRI on the selection","on the model"],["ladders","Modality ladders","on the model"],["lab","Imaging lab","on the model"],["dicom","DICOM viewer","on the model"],["measure","Measurements","on the model"]]},
- cases:{t:"Cases",items:[["cases","Cases","on the model"],["spotter","Spotter","on the model"]]},
- learning:{t:"Learning",items:[["sheet","Organ sheet","on the model"],["quiz","Quiz","on the model"],["topics","Topics","on the model"],["articles","Articles","on the model"],["physio","Movement","on the model"]]},
- progress:{t:"Progress",items:[["progress","Progress","on the model"],["review","Review due","this session"]]}
+ lab3d:{t:"3D anatomy lab",items:[["lab3","Body Lab","Layers, poses and dissection"],["layers","3D layers","Turn skin, muscle, bone and organs on or off"],["positioning","Imaging positions","Projections and what each one shows"],["lab","Imaging lab","Practise positioning on the body"],["poses","Positions and poses","Move the body through its normal ranges"],["sheet","Organ sheet","One organ at a time, on the model"],["dissect","Dissection","Peel from skin to the deep structures"],["muscle","Muscle atlas","Muscles by region and action"],["teeth","Teeth","Dental anatomy and numbering"],["sex","Switch male and female","Reload the body as the other sex"]]},
+ radiation:{t:"Radiation",items:[["radiation","Dose per study","Dose for each study, with a kVp and mAs simulator"]]},
+ imaging:{t:"Imaging",items:[["imaging","X-ray, CT and MRI","See the selection in the modality you pick"],["ladders","Modality ladders","Step through the sequence for a finding"],["lab","Imaging lab","Practise positioning on the body"],["dicom","DICOM viewer","Open a scan from this device"],["measure","Measurements","Measure on the model"]]},
+ cases:{t:"Cases",items:[["cases","Cases","Worked cases and their findings"],["spotter","Spotter","Find the abnormality on the model"]]},
+ learning:{t:"Learning",items:[["sheet","Organ sheet","One organ at a time, on the model"],["quiz","Quiz","Questions with the answer explained"],["topics","Topics","Browse by subject"],["articles","Articles","Read and filter by topic"],["physio","Movement","Joints and normal ranges"]]},
+ progress:{t:"Progress",items:[["progress","Progress","What you have worked through"],["review","Review due","Questions to go back over"]]}
 };
 [...CIRCLES].forEach((c,n)=>{const b=document.createElement("button");b.style.setProperty("--n",n);
  b.innerHTML='<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+c.ic+'"/></svg></i><span></span>';
@@ -617,7 +617,6 @@ function openGroup(k){
   b.innerHTML='<p class="dsel">'+(a?"On the one model":"The model loads when you enter")+'</p><div class="dlist">'+
    g.items.map(it=>'<div class="drow"><b>'+it[1]+'</b><span class="sub">'+it[2]+'</span>'+
      '<button type="button" data-go-tool="'+it[0]+'">Open</button></div>').join("")+'</div>'+
-   '<p class="dnote">Everything marked "on the model" runs on the one body behind this panel. The rest are still the old screens and say so rather than pretending.</p>'+
    '<button type="button" id="dbackmenu">Back to the menu</button>';
   const bm=$("dbackmenu");if(bm)bm.onclick=()=>{document.body.classList.remove("tool");showMenu(true)};
   b.querySelectorAll("[data-go-tool]").forEach(btn=>btn.onclick=()=>{
