@@ -1,0 +1,1946 @@
+/* RadiEye v232: tools over the one model.
+   A tool is a panel that drives the single viewer in index.html through window.RadiEye3D:
+   it reads the student's selection, camera and layers, and changes them in place.
+   Nothing here loads a model of its own.
+   First tool ported: Imaging positions. The other tools keep the legacy route until they are ported. */
+(function () {
+  "use strict";
+  var EX = null, DATA = null, loading = null, showAll = false, bound = false;
+
+  /* The projection's own view: azimuth in degrees from the front, elevation in degrees.
+     AP and PA differ in beam direction and patient position, not in the view of the body,
+     so both are frontal here and the difference is written out on the card. */
+  var VIEW = {
+    pa: [0, 0], lat: [90, 0], axial: [0, 12], shoulderap: [15, 0], obl: [45, 0],
+    wristpa: [0, 0], lumbarap: [0, 0], abdoerect: [0, 0], ap: [0, 0], kneeap: [0, 0],
+    apankle: [0, 0], elbowap: [0, 0], latlumbar: [90, 0], clavap: [0, 0], kneelat: [90, 0]
+  };
+  /* Which projections belong to a region. Keys are the data.json EX keys. */
+  var REGION = {
+    chest: ["pa", "lat"], cspine: ["axial"], shoulder: ["shoulderap"], clavicle: ["clavap"],
+    elbow: ["elbowap"], wrist: ["wristpa"], hand: ["obl"], lumbar: ["lumbarap", "latlumbar"],
+    abdomen: ["abdoerect"], pelvis: ["ap"], knee: ["kneeap", "kneelat"], ankle: ["apankle"]
+  };
+  /* Part name (the model's own mesh name) to the regions it can be imaged in. */
+  var PARTS = [
+    [/^(ribs|lung|chest_muscles|intercostals|breast)_/, ["chest"]],
+    [/^(sternum|heart|spine_thoracic|thymus|esophagus|trachea|bronchi|pulmonary_vessels|vena_cava_superior|arteries_thorax|veins_thorax)$/, ["chest"]],
+    [/^(spine_cervical|spinal_cord|cranial_nerves|larynx|pharynx)$/, ["cspine"]],
+    [/^neck_muscles_/, ["cspine"]],
+    [/^(skull|mandible|teeth|brain|brainstem|cerebellum|pituitary|salivary_glands|tongue|eye_l|eye_r)$/, []],
+    [/^(scapula|rotator_cuff|deltoid|shoulder_muscles|humerus)_/, ["shoulder"]],
+    [/^clavicle_/, ["clavicle"]],
+    [/^upper_arm_muscles_/, ["elbow"]],
+    [/^forearm_/, ["elbow", "wrist"]],
+    [/^hand_/, ["hand", "wrist"]],
+    [/^(spine_lumbar|abdominal_muscles)$/, ["lumbar"]],
+    [/^(back_muscles|iliopsoas)_/, ["lumbar"]],
+    [/^(liver|stomach|colon|small_intestine|pancreas|spleen|gallbladder|appendix)$/, ["abdomen"]],
+    [/^(kidney|ureter|adrenal)_/, ["abdomen"]],
+    [/^(aorta|vena_cava_inferior|arteries_abdomen|veins_abdomen)$/, ["abdomen"]],
+    [/^(pelvis|bladder|uterus|prostate|reproductive|vagina|fallopian_tubes|pelvic_floor)$/, ["pelvis"]],
+    [/^(gluteal|ovary)_/, ["pelvis"]],
+    [/^(femur|patella|quadriceps|hamstrings)_/, ["knee"]],
+    [/^(lower_leg|calf|shin_muscles)_/, ["knee", "ankle"]],
+    [/^foot_/, ["ankle"]]
+  ];
+
+  function $(id) { return document.getElementById(id); }
+  function api() { return window.RadiEye3D || null; }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  function loadEx() {
+    if (EX) return Promise.resolve(EX);
+    if (loading) return loading;
+    loading = fetch("./data.json", { cache: "force-cache" })
+      .then(function (r) { return r.json(); })
+      .then(function (d) { DATA = d || {}; EX = (d && d.EX) || {}; return EX; })
+      .catch(function () { DATA = {}; EX = {}; return EX; });
+    return loading;
+  }
+
+  function regionsFor(name) {
+    if (!name) return [];
+    var out = [];
+    PARTS.forEach(function (p) {
+      if (p[0].test(name)) p[1].forEach(function (r) { if (out.indexOf(r) < 0) out.push(r); });
+    });
+    return out;
+  }
+  function projsFor(name) {
+    var out = [];
+    regionsFor(name).forEach(function (r) {
+      (REGION[r] || []).forEach(function (k) { if (out.indexOf(k) < 0) out.push(k); });
+    });
+    return out;
+  }
+
+  function row(k, p) {
+    var specs = (p.specs || []).map(function (s) {
+      return "<i>" + esc(s[0]) + "</i><span>" + esc(s[1]) + "</span>";
+    }).join("");
+    return '<div class="drow" data-proj="' + esc(k) + '">' +
+      "<b>" + esc(p.title) + "</b>" +
+      '<span class="sub">' + esc(p.summary_en || "") + "</span>" +
+      '<div class="kv">' + specs + "</div>" +
+      '<span class="sub">Criteria: ' + esc(p.criteria_en || "") + "</span>" +
+      '<button type="button" data-apply="' + esc(k) + '">Apply to the model</button>' +
+      "</div>";
+  }
+
+  function render() {
+    var body = $("dbody"), a = api();
+    if (!body || !a) return;
+    var sel = a.selected();
+    var keys = sel ? projsFor(sel.name) : [];
+    var all = Object.keys(EX || {});
+    var list = (showAll || !keys.length) ? all : keys;
+    var head = '<p class="dsel">' + (sel
+      ? "Selected on the model: <b>" + esc(sel.label) + "</b>"
+      : "Tap a part on the model. The projections for that part come first.") + "</p>";
+    if (keys.length) head += '<p class="dnote">' + keys.length + " projection" + (keys.length > 1 ? "s" : "") + " for this part.</p>";
+    if (!all.length) {
+      body.innerHTML = head + '<p class="dnote">Loading the projection list…</p>';
+      return;
+    }
+    var rows = list.map(function (k) { return EX && EX[k] ? row(k, EX[k]) : ""; }).join("");
+    var toggle = '<button type="button" id="dshowall" aria-pressed="' + (showAll ? "true" : "false") + '">' +
+      (showAll ? "Only this part" : "Show all 15 projections") + "</button>";
+    body.innerHTML = head + '<div class="dlist">' + rows + "</div>" + toggle +
+      '<p class="dnote">The model turns to the projection\'s view and shows an X-ray collimated to the part you selected. It cannot show patient positioning, so the position, CR and criteria are written out here. Teaching reference only, not for clinical use.</p>';
+    body.querySelectorAll("[data-apply]").forEach(function (b) {
+      b.onclick = function () { apply(b.getAttribute("data-apply")); };
+    });
+    var t = $("dshowall");
+    if (t) t.onclick = function () { showAll = !showAll; render(); };
+  }
+
+  function apply(k) {
+    var a = api(), v = VIEW[k] || [0, 0], p = EX && EX[k];
+    if (!a) return;
+    a.project(v[0], v[1]);
+    var r = $("read");
+    if (r && p) r.textContent = p.title + " · collimated";
+    render();
+  }
+
+  /* the drawer sits above the layer bar, not under it: its height is measured, not guessed */
+  function measureBar() {
+    var bar = $("sheet");
+    if (!bar) return;
+    var h = Math.round(bar.getBoundingClientRect().height);
+    if (h > 0) document.documentElement.style.setProperty("--sheet-h", h + "px");
+  }
+  function open() {
+    var a = api();
+    if (!a) return;
+    showAll = false;
+    measureBar();
+    if (!open.bound) { open.bound = true; addEventListener("resize", measureBar); }
+    document.body.classList.add("tool");
+    var t = $("dtitle");
+    if (t) t.textContent = "Imaging positions";
+    var c = $("dclose");
+    if (c) c.onclick = close;
+    if (!bound) { bound = true; a.onSelect(function () { render(); }); }
+    render();
+    loadEx().then(render);
+    requestAnimationFrame(function () { if (a.reframe) a.reframe(); });
+  }
+  function close() {
+    document.body.classList.remove("tool");
+    var r = $("read");
+    if (r) r.textContent = "";
+    var a = api();
+    if (a && a.reframe) a.reframe();
+  }
+
+  /* ---------- 3D layers ----------------------------------------------------
+     The five layers the model is built from, with their own opacity, plus the parts
+     that sit in the layer of whatever the student has selected. The bar at the bottom
+     of the screen and this panel drive the same state through window.RadiEye3D. */
+  var LAYERS = [["skin", "Skin"], ["muscles", "Muscles"], ["skeleton", "Bones"], ["organs", "Organs"], ["vessels", "Vessels"]];
+  var layBound = false;
+
+  function renderLayers() {
+    var body = $("dbody"), a = api();
+    if (!body || !a) return;
+    var st = a.layers(), sel = a.selected();
+    var html = '<p class="dsel">' + (sel
+      ? "Selected on the model: <b>" + esc(sel.label) + "</b>"
+      : "Tap a part on the model and it shows up here with its own layer.") + "</p>";
+    html += '<div class="dlist">';
+    LAYERS.forEach(function (p) {
+      var k = p[0], n = p[1], v = st[k] || 0, pc = Math.round(v * 100);
+      html += '<div class="lrow" data-layer="' + k + '">' +
+        '<div class="lhead"><b>' + n + ' <span class="sub">' + (v > 0 ? pc + "%" : "off") + '</span></b>' +
+        '<span class="lacts"><button type="button" data-only="' + k + '">Only</button>' +
+        '<button type="button" data-tog="' + k + '">' + (v > 0 ? "Hide" : "Show") + "</button></span></div>" +
+        '<input type="range" min="0" max="100" step="5" value="' + pc + '" aria-label="' + n + ' opacity"></div>';
+    });
+    html += "</div>";
+    /* the parts of the selected part's layer, or of the first layer that is showing,
+       so the panel is useful before anything has been tapped */
+    var sys = sel ? sel.sys : (LAYERS.filter(function (p) { return (st[p[0]] || 0) > 0; })[0] || LAYERS[2])[0];
+    var list = a.parts().filter(function (p) { return p.sys === sys; }).slice(0, 120);
+    if (list.length) {
+      html += '<p class="dnote">' + list.length + " parts in the " + esc(sys) +
+        " layer. Tap one to put it on the model.</p><div class=\"plist\">" +
+        list.map(function (p) {
+          return '<button type="button" data-part="' + esc(p.name) + '"' + (sel && p.name === sel.name ? ' aria-pressed="true"' : "") + ">" + esc(p.label) + "</button>";
+        }).join("") + "</div>";
+    }
+    html += '<p class="dnote">The layers are the model\'s own five. This panel and the bar at the bottom of the screen are one state: change it in either place and the other follows.</p>';
+    body.innerHTML = html;
+
+    body.querySelectorAll("[data-only]").forEach(function (b) {
+      b.onclick = function () { a.onlyLayer(b.getAttribute("data-only")); renderLayers(); };
+    });
+    body.querySelectorAll("[data-tog]").forEach(function (b) {
+      b.onclick = function () {
+        var k = b.getAttribute("data-tog"), on = (a.layers()[k] || 0) > 0;
+        a.setOpacity(k, on ? 0 : (k === "skin" ? 0.1 : 1));
+        renderLayers();
+      };
+    });
+    body.querySelectorAll("input[type=range]").forEach(function (r) {
+      r.oninput = function () {
+        var k = r.closest(".lrow").getAttribute("data-layer");
+        a.setOpacity(k, (+r.value) / 100);
+        var head = r.closest(".lrow").querySelector(".sub");
+        if (head) head.textContent = +r.value > 0 ? r.value + "%" : "off";
+      };
+      r.onchange = function () { renderLayers(); };
+    });
+    body.querySelectorAll("[data-part]").forEach(function (b) {
+      b.onclick = function () { a.select(b.getAttribute("data-part")); renderLayers(); };
+    });
+  }
+
+  function openLayers() {
+    var a = api();
+    if (!a) return;
+    document.body.classList.add("tool");
+    measureBar();
+    if (!open.bound) { open.bound = true; addEventListener("resize", measureBar); }
+    var t = $("dtitle");
+    if (t) t.textContent = "3D layers";
+    var c = $("dclose");
+    if (c) c.onclick = close;
+    if (!layBound) {
+      layBound = true;
+      a.onSelect(function () { if (document.body.classList.contains("tool") && $("dtitle") && $("dtitle").textContent === "3D layers") renderLayers(); });
+      if (a.onLayers) a.onLayers(function () { if (document.body.classList.contains("tool") && $("dtitle") && $("dtitle").textContent === "3D layers") renderLayers(); });
+    }
+    renderLayers();
+    requestAnimationFrame(function () { if (a.reframe) a.reframe(); });
+  }
+
+  /* ---------- 3D imaging ---------------------------------------------------
+     One accumulation pass, three weightings, acting on whatever the student has selected.
+     The model is surface geometry, so these read like each modality without being slices. */
+  var MODS = [
+    ["xray", "X-ray", "Bone and air weighted: what a plain film shows."],
+    ["ct", "CT", "Bone weighted hard, soft tissue flattened to grey: a CT window."],
+    ["mri", "MRI", "Soft tissue weighted, bone dark: a T1-like window."]
+  ];
+  var imgBound = false;
+
+  var imgSlice = false, imgDepth = 50;
+
+  function renderImaging() {
+    var body = $("dbody"), a = api();
+    if (!body || !a) return;
+    var sel = a.selected(), cur = a.modality ? a.modality() : "xray";
+    var st = a.slice ? a.slice() : { on: false, depth: .5 };
+    imgSlice = !!st.on;
+    var html = '<p class="dsel">' + (sel
+      ? "Selected on the model: <b>" + esc(sel.label) + "</b>"
+      : "Nothing selected: the field covers the whole body. Tap a part to narrow it.") + "</p>";
+    html += '<div class="dlist">';
+    MODS.forEach(function (m) {
+      html += '<div class="drow"><b>' + m[1] + "</b><span class=\"sub\">" + esc(m[2]) + "</span>" +
+        '<button type="button" data-mod="' + m[0] + '"' + (cur === m[0] && !imgSlice ? ' aria-pressed="true"' : "") + ">" +
+        (cur === m[0] && !imgSlice ? "Showing" : "Show " + m[1]) + "</button></div>";
+    });
+    html += "</div>";
+    html += '<div class="drow"><b>Cut a plane through it</b>' +
+      '<span class="sub">' + (imgSlice
+        ? "The model is cut at the depth below and the near half is taken away, so you look into the body. Rotate or zoom and the cut follows your view."
+        : "Take a section through the part instead of a projection: a plane at the depth you choose.") + "</span>" +
+      (imgSlice ? '<label class="sub" style="display:flex;align-items:center;gap:8px">Depth<input type="range" min="0" max="100" step="1" value="' + Math.round((st.depth || .5) * 100) + '" data-depth aria-label="Cut depth" style="flex:1"></label>' : "") +
+      '<button type="button" data-slice="' + (imgSlice ? "off" : "on") + '">' + (imgSlice ? "Stop the cut" : "Cut a plane") + "</button></div>";
+    html += '<p class="dnote">' + (imgSlice
+      ? "What you see in a cut is the model's surface where the plane passes through it: the shape of the organs and bones at that depth, which is what a section shows. It is not a CT or MRI image: the model holds no voxel data, so there is no grey tissue texture inside the cut."
+      : "The field is drawn where the selected part is, so the modality is applied to that part and not to a second body. These three are weighted renderings of the model's surface that read like each modality; they are not voxel slices. Cut a plane through the part for a real section.") + "</p>";
+    body.innerHTML = html;
+    body.querySelectorAll("[data-mod]").forEach(function (b) {
+      b.onclick = function () {
+        var k = b.getAttribute("data-mod"), m = MODS.filter(function (x) { return x[0] === k; })[0];
+        if (a.sliceOn && imgSlice) a.sliceOn(false);
+        a.setModality(k);
+        var r = $("read");
+        if (r) r.textContent = (m ? m[1] : k) + " · collimated";
+        renderImaging();
+      };
+    });
+    var sb = body.querySelector("[data-slice]");
+    if (sb) sb.onclick = function () {
+      var on = sb.getAttribute("data-slice") === "on";
+      if (a.sliceOn) a.sliceOn(on);
+      var r = $("read");
+      if (r) r.textContent = on ? "Section · cut plane" : "";
+      renderImaging();
+      if (on && a.sliceDepth) a.sliceDepth((imgDepth || 50) / 100);
+    };
+    var sd = body.querySelector("[data-depth]");
+    if (sd) sd.oninput = function () {
+      imgDepth = +sd.value || 50;
+      if (a.sliceDepth) a.sliceDepth(imgDepth / 100);
+    };
+  }
+
+  function openImaging() {
+    var a = api();
+    if (!a) return;
+    document.body.classList.add("tool");
+    measureBar();
+    if (!open.bound) { open.bound = true; addEventListener("resize", measureBar); }
+    var t = $("dtitle");
+    if (t) t.textContent = "3D imaging";
+    var c = $("dclose");
+    if (c) c.onclick = close;
+    if (!imgBound) {
+      imgBound = true;
+      a.onSelect(function () { if (document.body.classList.contains("tool") && $("dtitle") && $("dtitle").textContent === "3D imaging") renderImaging(); });
+    }
+    renderImaging();
+    requestAnimationFrame(function () { if (a.reframe) a.reframe(); });
+  }
+
+
+  /* ---------- Imaging lab --------------------------------------------------
+     The stored images, by the organ the student has selected on the model, with
+     their own captions, authors and licences. The reverse direction matters as
+     much: every image can put its organ back on the one model. */
+  /* The model's meshes are finer than the organs the images are filed under, so
+     an organ owns every mesh that belongs to it. */
+  var ORGAN_MESH = {
+    abdominal_muscles: ["abdominal_muscles"], adrenal: ["adrenal_l", "adrenal_r"], aorta: ["aorta"],
+    appendix: ["appendix"], back_muscles: ["back_muscles_l", "back_muscles_r"], bladder: ["bladder"],
+    bowel: ["colon", "small_intestine"], brain: ["brain"], calf: ["calf_l", "calf_r"],
+    carotid: ["carotid_l", "carotid_r"], cerebellum: ["cerebellum"], cervical_spine: ["spine_cervical"],
+    clavicle: ["clavicle_l", "clavicle_r"], coronary_arteries: ["coronary_arteries"],
+    deltoid: ["deltoid_l", "deltoid_r"], diaphragm: ["diaphragm"], esophagus: ["esophagus"],
+    femur: ["femur_l", "femur_r"], forearm: ["forearm_l", "forearm_r"],
+    forearm_muscles: ["forearm_muscles_l", "forearm_muscles_r"], gallbladder: ["gallbladder"],
+    gluteal: ["gluteal_l", "gluteal_r"], hamstrings: ["hamstrings_l", "hamstrings_r"],
+    hand_bones: ["hand_l", "hand_r"], heart: ["heart"], humerus: ["humerus_l", "humerus_r"],
+    kidneys: ["kidney_l", "kidney_r"], knee_leg: ["patella_l", "patella_r", "lower_leg_l", "lower_leg_r"],
+    liver: ["liver"], lumbar_spine: ["spine_lumbar"], lungs: ["lung_l", "lung_r", "bronchi"],
+    mandible: ["mandible"], pancreas: ["pancreas"], pectorals: ["chest_muscles_l", "chest_muscles_r"],
+    pelvis: ["pelvis"], pulmonary_vessels: ["pulmonary_vessels"], quadriceps: ["quadriceps_l", "quadriceps_r"],
+    ribs_sternum: ["ribs_l", "ribs_r", "sternum"], rotator_cuff: ["rotator_cuff_l", "rotator_cuff_r"],
+    scapula: ["scapula_l", "scapula_r"], skull: ["skull"], spinal_cord: ["spinal_cord"], spleen: ["spleen"],
+    stomach: ["stomach"], thoracic_spine: ["spine_thoracic"], thyroid: [], trachea: ["trachea"],
+    trapezius: ["trapezius_l", "trapezius_r"],
+    upper_arm_muscles: ["upper_arm_muscles_l", "upper_arm_muscles_r"],
+    vena_cava: ["vena_cava_inferior", "vena_cava_superior"]
+  };
+  var MESH_ORGAN = {};
+  Object.keys(ORGAN_MESH).forEach(function (o) { ORGAN_MESH[o].forEach(function (m) { MESH_ORGAN[m] = o; }); });
+  var MOD_ORDER = ["X-ray", "CT", "MRI", "US", "Contrast"];
+  function modName(m) { return m === "US" ? "Ultrasound" : m; }
+  function organOf(name) { return (name && MESH_ORGAN[name]) || null; }
+  function images() { return (DATA && DATA.IMAGES) || []; }
+  function imgsFor(organ) {
+    return images().filter(function (x) { return x && x.organ === organ && x.src; });
+  }
+  function organName(id) {
+    var o = ((DATA && DATA.ORGANS) || []).filter(function (x) { return x.id === id; })[0];
+    return o ? o.en : String(id || "").replace(/_/g, " ");
+  }
+  function organsWithImages() {
+    var seen = [];
+    images().forEach(function (x) { if (x && x.organ && x.src && seen.indexOf(x.organ) < 0) seen.push(x.organ); });
+    return seen;
+  }
+
+  var labOrgan = "", labMod = "", labSrc = "", labContrast = 100, labBound = false;
+
+  function labChips(host) {
+    var ids = organsWithImages();
+    var html = '<div class="labs">' + ids.map(function (id) {
+      return '<button type="button" data-organ="' + esc(id) + '"' + (id === labOrgan ? ' aria-pressed="true"' : "") + ">" +
+        esc(organName(id)) + "</button>";
+    }).join("") + "</div>";
+    return html;
+  }
+
+  function renderLab() {
+    var body = $("dbody"), a = api();
+    if (!body || !a) return;
+    var sel = a.selected(), names = a.selectedNames ? a.selectedNames() : (sel ? [sel.name] : []);
+    var organ = "";
+    names.forEach(function (n) { if (!organ && organOf(n)) organ = organOf(n); });
+    if (organ) labOrgan = organ;
+    var mine = labOrgan ? imgsFor(labOrgan) : [];
+    var html = '<p class="dsel">' + (sel
+      ? "Selected on the model: <b>" + esc(sel.label) + "</b>" + (names.length > 1 ? " (" + names.length + " parts)" : "")
+      : "Tap a part on the model. The images stored for that organ come up here.") + "</p>";
+
+    if (!images().length) {
+      body.innerHTML = html + '<p class="dnote">Loading the image library…</p>';
+      return;
+    }
+
+    if (labOrgan && mine.length) {
+      var mods = MOD_ORDER.filter(function (m) { return mine.some(function (x) { return x.modality === m; }); });
+      mine.forEach(function (x) { if (mods.indexOf(x.modality) < 0) mods.push(x.modality); });
+      if (mods.indexOf(labMod) < 0) labMod = mods[0];
+      var pool = mine.filter(function (x) { return x.modality === labMod; });
+      var pick = pool.filter(function (x) { return x.src === labSrc; })[0] || pool[0];
+      labSrc = pick.src;
+      var idx = pool.indexOf(pick) + 1;
+      html += '<div class="labtabs" role="tablist">' + mods.map(function (m) {
+        var n = mine.filter(function (x) { return x.modality === m; }).length;
+        return '<button type="button" role="tab" data-mod="' + esc(m) + '" aria-pressed="' + (m === labMod ? "true" : "false") + '">' +
+          esc(modName(m)) + (n > 1 ? " " + n : "") + "</button>";
+      }).join("") + "</div>";
+      html += '<div class="labstage"><img alt="' + esc(pick.caption || modName(labMod)) + '" src="' + esc(pick.src) +
+        '" style="filter:contrast(' + labContrast + '%)"></div>';
+      html += '<div class="drow"><b>' + esc(modName(labMod)) + " · " + esc(organName(labOrgan)) +
+        (pool.length > 1 ? " · " + idx + " / " + pool.length : "") + "</b>" +
+        (pick.caption ? '<span class="sub">' + esc(pick.caption) + "</span>" : "") +
+        '<label class="sub" style="display:flex;align-items:center;gap:8px">Contrast' +
+        '<input type="range" min="60" max="150" step="1" value="' + labContrast + '" data-labcontrast aria-label="Contrast" style="flex:1"></label>' +
+        '<button type="button" data-onmodel="' + esc(labOrgan) + '">Show it on the model</button></div>';
+      var cred = [pick.author || pick.source || "", pick.licence || ""].filter(Boolean).join(" · ");
+      html += '<p class="labcred">' + esc(cred) +
+        (pick.licence_url ? ' · <a href="' + esc(pick.licence_url) + '" target="_blank" rel="noopener">licence</a>' : "") +
+        (pick.page ? ' · <a href="' + esc(pick.page) + '" target="_blank" rel="noopener">source image</a>' : "") + "</p>";
+      if (!(ORGAN_MESH[labOrgan] || []).length) {
+        html += '<p class="dnote">This organ has no separate mesh on the model, so the images stand on their own here.</p>';
+      }
+      html += '<p class="dnote">Stored reference images, each under its own licence and shown with its author. They are not generated from the model: the model shows where the organ is, the image shows what it looks like. Teaching reference only.</p>';
+      html += '<p class="dnote">Other organs with images</p>' + labChips();
+    } else if (labOrgan) {
+      html += '<p class="dnote">No stored image for <b>' + esc(organName(labOrgan)) + "</b> yet. Nothing is invented to fill the gap.</p>";
+      html += '<p class="dnote">Pick an organ that has images</p>' + labChips();
+    } else {
+      html += '<p class="dnote">Pick an organ and its stored images open here.</p>' + labChips();
+    }
+    body.innerHTML = html;
+
+    body.querySelectorAll("[data-mod]").forEach(function (b) {
+      b.onclick = function () { labMod = b.getAttribute("data-mod"); labSrc = ""; renderLab(); };
+    });
+    body.querySelectorAll("[data-organ]").forEach(function (b) {
+      b.onclick = function () {
+        var id = b.getAttribute("data-organ"), meshes = ORGAN_MESH[id] || [];
+        labOrgan = id; labMod = ""; labSrc = "";
+        if (meshes.length && a.selectMany) a.selectMany(meshes);
+        renderLab();
+      };
+    });
+    var sl = body.querySelector("[data-labcontrast]");
+    if (sl) sl.oninput = function () {
+      labContrast = +sl.value || 100;
+      var im = body.querySelector(".labstage img");
+      if (im) im.style.filter = "contrast(" + labContrast + "%)";
+    };
+    var om = body.querySelector("[data-onmodel]");
+    if (om) om.onclick = function () {
+      var meshes = ORGAN_MESH[om.getAttribute("data-onmodel")] || [];
+      if (meshes.length && a.selectMany) a.selectMany(meshes);
+    };
+  }
+
+  function openLab() {
+    var a = api();
+    if (!a) return;
+    labOrgan = ""; labMod = ""; labSrc = "";
+    document.body.classList.add("tool");
+    measureBar();
+    if (!open.bound) { open.bound = true; addEventListener("resize", measureBar); }
+    var t = $("dtitle");
+    if (t) t.textContent = "Imaging lab";
+    var c = $("dclose");
+    if (c) c.onclick = close;
+    if (!labBound) {
+      labBound = true;
+      a.onSelect(function () {
+        if (document.body.classList.contains("tool") && $("dtitle") && $("dtitle").textContent === "Imaging lab") { labMod = ""; labSrc = ""; renderLab(); }
+      });
+    }
+    renderLab();
+    if (innerWidth <= 820) { var rb0 = $("reset"); if (rb0) rb0.click(); }
+    loadEx().then(renderLab);
+    requestAnimationFrame(function () { if (a.reframe) a.reframe(); });
+  }
+
+
+  /* ---------- Modality ladders ---------------------------------------------
+     One pathology, seen through the modalities in the order a student meets them.
+     The content is the verified ladder set, each step with its own author, licence
+     and what it cannot show. The model stays behind the panel; this is reading. */
+  var LAD = null, ladLoad = null, ladId = "", ladBound = false;
+
+  function loadLadders() {
+    if (LAD) return Promise.resolve(LAD);
+    if (ladLoad) return ladLoad;
+    ladLoad = fetch("./content/ladders.json", { cache: "force-cache" })
+      .then(function (r) { return r.json(); })
+      .then(function (d) { LAD = (d && d.ladders) || []; return LAD; })
+      .catch(function () { LAD = []; return LAD; });
+    return ladLoad;
+  }
+
+  function ladderDetail(L) {
+    var html = '<div class="drow"><b>' + esc(L.pathology) + "</b>" +
+      '<span class="sub">' + L.steps.length + " step" + (L.steps.length > 1 ? "s" : "") +
+      (L.same_patient ? " · one patient through every modality" : "") + "</span>" +
+      '<button type="button" data-ladback="1">All ladders</button></div>';
+    L.steps.forEach(function (st, i) {
+      var img = st.file ? './' + esc(st.file) : (st.remote_src ? esc(st.remote_src) : "");
+      html += '<div class="drow"><b>' + (i + 1) + ". " + esc(st.modality_display || st.modality) + "</b>";
+      if (img) html += '<div class="labstage"><img alt="' + esc(st.modality_display || st.modality) + '" src="' + img + '" loading="lazy"></div>';
+      else html += '<span class="sub">Image not supplied for this step.</span>';
+      html += '<span class="sub"><b>Shows:</b> ' + esc(st.shows) + "</span>" +
+        '<span class="sub"><b>Cannot show:</b> ' + esc(st.cannot_show) + "</span>" +
+        (st.wrongly_expected ? '<span class="sub"><b>Commonly expected wrongly:</b> ' + esc(st.wrongly_expected) + "</span>" : "") +
+        (st.note ? '<span class="sub">' + esc(st.note) + "</span>" : "") +
+        '<p class="labcred">' + esc(st.author || "") + (st.author ? " · " : "") +
+        (st.licence_url ? '<a href="' + esc(st.licence_url) + '" target="_blank" rel="noopener">' + esc(st.licence || "licence") + "</a>" : esc(st.licence || "")) +
+        (st.source_url ? ' · <a href="' + esc(st.source_url) + '" target="_blank" rel="noopener">source</a>' : "") + "</p></div>";
+    });
+    if (L.credit_line) html += '<p class="labcred">' + esc(L.credit_line) + "</p>";
+    var links = [L.article ? '<a href="' + esc(L.article) + '" target="_blank" rel="noopener">Article</a>' : "",
+      L.doi ? '<a href="' + esc(L.doi) + '" target="_blank" rel="noopener">DOI</a>' : ""].filter(Boolean).join(" · ");
+    if (links) html += '<p class="labcred">' + links + "</p>";
+    return html;
+  }
+
+  function renderLadders() {
+    var body = $("dbody");
+    if (!body) return;
+    if (!LAD) { body.innerHTML = '<p class="dnote">Loading the ladders…</p>'; return; }
+    if (ladId) {
+      var L = LAD.filter(function (x) { return x.id === ladId; })[0];
+      if (L) {
+        body.innerHTML = ladderDetail(L);
+        var back = body.querySelector("[data-ladback]");
+        if (back) back.onclick = function () { ladId = ""; renderLadders(); };
+        return;
+      }
+      ladId = "";
+    }
+    body.innerHTML = '<p class="dsel">One case through X-ray, CT and MRI, in the order a student meets them. ' +
+      LAD.length + " ladders, each with its own authors and licences.</p>" +
+      '<div class="dlist">' + LAD.map(function (L) {
+        return '<div class="drow"><b>' + esc(L.pathology) + "</b>" +
+          '<span class="sub">' + L.steps.map(function (st) { return esc(st.modality_display || st.modality); }).join(" → ") + "</span>" +
+          '<button type="button" data-lad="' + esc(L.id) + '">Open the ladder</button></div>';
+      }).join("") + "</div>" +
+      '<p class="dnote">Every step says what it shows and what it cannot show, because the teaching point is usually the limit of the modality before it. Teaching reference only.</p>';
+    body.querySelectorAll("[data-lad]").forEach(function (b) {
+      b.onclick = function () { ladId = b.getAttribute("data-lad"); renderLadders(); };
+    });
+  }
+
+  function openLadders() {
+    var a = api();
+    if (!a) return;
+    ladId = "";
+    document.body.classList.add("tool");
+    measureBar();
+    if (!open.bound) { open.bound = true; addEventListener("resize", measureBar); }
+    var t = $("dtitle");
+    if (t) t.textContent = "Modality ladders";
+    var c = $("dclose");
+    if (c) c.onclick = close;
+    renderLadders();
+    loadLadders().then(renderLadders);
+    requestAnimationFrame(function () { if (a.reframe) a.reframe(); });
+  }
+
+  /* ---------- Cases ---------------------------------------------------------
+     The case set, each with its own image, the finding, the normal to compare with,
+     the pearl, and the organ it belongs to so the case can put that organ on the model. */
+  var caseId = "";
+
+  function cases() { return (DATA && DATA.CASES) || []; }
+
+  function renderCases() {
+    var body = $("dbody"), a = api();
+    if (!body) return;
+    var list = cases();
+    if (!list.length) { body.innerHTML = '<p class="dnote">Loading the cases…</p>'; return; }
+    if (caseId) {
+      var c = list.filter(function (x) { return x.title === caseId; })[0];
+      if (c) {
+        var meshes = (ORGAN_MESH[c.organ] || []);
+        var html = '<div class="drow"><b>' + esc(c.title) + "</b>" +
+          '<span class="sub">' + esc(c.modality || "") + (c.difficulty ? " · " + esc(c.difficulty) : "") + "</span>" +
+          (c.src ? '<div class="labstage"><img alt="' + esc(c.title) + '" src="' + esc(c.src) + '"></div>' : "") +
+          '<span class="sub"><b>Finding:</b> ' + esc(c.finding || "") + "</span>" +
+          (c.normalCompare ? '<span class="sub"><b>Compare with normal:</b> ' + esc(c.normalCompare) + "</span>" : "") +
+          (c.pearl ? '<span class="sub"><b>Pearl:</b> ' + esc(c.pearl) + "</span>" : "") +
+          (meshes.length ? '<button type="button" data-caseorgan="' + esc(c.organ) + '">Show this organ on the model</button>' : "") +
+          '<button type="button" data-caseback="1">All cases</button>' +
+          '<p class="labcred">' + esc(c.source || "") + (c.page ? ' · <a href="' + esc(c.page) + '" target="_blank" rel="noopener">source image</a>' : "") + "</p></div>" +
+          '<p class="dnote">The case is a stored image with its own licence; the model is the anatomy it sits in. Teaching reference only, not for diagnosis.</p>';
+        body.innerHTML = html;
+        var om = body.querySelector("[data-caseorgan]");
+        if (om) om.onclick = function () { var m = ORGAN_MESH[om.getAttribute("data-caseorgan")] || []; if (m.length && a && a.selectMany) a.selectMany(m); };
+        var bk = body.querySelector("[data-caseback]");
+        if (bk) bk.onclick = function () { caseId = ""; renderCases(); };
+        return;
+      }
+      caseId = "";
+    }
+    body.innerHTML = '<p class="dsel">' + list.length + " cases. Tap one for the image, the finding and the normal to compare with.</p>" +
+      '<div class="dlist">' + list.map(function (c) {
+        return '<div class="drow"><b>' + esc(c.title) + "</b>" +
+          '<span class="sub">' + esc(c.modality || "") + (c.organ ? " · " + esc(organName(c.organ)) : "") + "</span>" +
+          '<button type="button" data-case="' + esc(c.title) + '">Open the case</button></div>';
+      }).join("") + "</div>";
+    body.querySelectorAll("[data-case]").forEach(function (b) {
+      b.onclick = function () { caseId = b.getAttribute("data-case"); renderCases(); };
+    });
+  }
+
+  function openCases() {
+    var a = api();
+    if (!a) return;
+    caseId = "";
+    document.body.classList.add("tool");
+    measureBar();
+    if (!open.bound) { open.bound = true; addEventListener("resize", measureBar); }
+    var t = $("dtitle");
+    if (t) t.textContent = "Cases";
+    var c = $("dclose");
+    if (c) c.onclick = close;
+    renderCases();
+    loadEx().then(renderCases);
+    requestAnimationFrame(function () { if (a.reframe) a.reframe(); });
+  }
+
+  /* ---------- Quiz ----------------------------------------------------------
+     The positioning error set: a bad film, what is wrong with it, and why. One
+     question at a time, answered on the panel, scored as you go. */
+  var qz = { i: 0, pick: -1, right: 0, done: 0 };
+
+  function quizItems() { return (DATA && DATA.ERR_CASES) || []; }
+
+  function renderQuiz() {
+    var body = $("dbody");
+    if (!body) return;
+    var items = quizItems();
+    if (!items.length) { body.innerHTML = '<p class="dnote">Loading the questions…</p>'; return; }
+    if (qz.i >= items.length) {
+      body.innerHTML = '<p class="dsel">Done: <b>' + qz.right + " / " + items.length + "</b> right.</p>" +
+        '<button type="button" id="dquizagain">Start again</button>' +
+        '<p class="dnote">These are positioning faults: what you see on the film and what to do about it.</p>';
+      var ag = $("dquizagain");
+      if (ag) ag.onclick = function () { qz = { i: 0, pick: -1, right: 0, done: 0 }; renderQuiz(); };
+      return;
+    }
+    var q = items[qz.i];
+    var html = '<p class="dsel">Question ' + (qz.i + 1) + " of " + items.length +
+      (qz.done ? " · " + qz.right + " right so far" : "") + "</p>" +
+      '<div class="drow"><b>' + esc(q.proj || "") + "</b><span class=\"sub\">" + esc(q.scenario || "") + "</span></div>";
+    /* answered: the verdict comes before the options, so it is read without scrolling */
+    if (qz.pick >= 0) {
+      html += '<div class="drow"><b>' + (qz.pick === q.ans ? "Right." : "Not quite. The answer is " + String.fromCharCode(65 + q.ans) + ".") + "</b>" +
+        '<span class="sub">' + esc(q.why || "") + "</span>" +
+        '<button type="button" id="dquiznext">' + (qz.i + 1 >= items.length ? "See the score" : "Next question") + "</button></div>";
+    }
+    html += '<div class="dlist">' + (q.opts || []).map(function (o, k) {
+      var btn = "";
+      if (qz.pick < 0) btn = '<button type="button" data-opt="' + k + '">Choose</button>';
+      else if (k === q.ans) btn = '<button type="button" aria-pressed="true">Correct answer</button>';
+      else if (k === qz.pick) btn = '<button type="button" aria-pressed="false">Your answer</button>';
+      return '<div class="drow"><span class="sub">' + String.fromCharCode(65 + k) + ". " + esc(o) + "</span>" + btn + "</div>";
+    }).join("") + "</div>";
+    body.innerHTML = html;
+    body.querySelectorAll("[data-opt]").forEach(function (b) {
+      b.onclick = function () {
+        if (qz.pick >= 0) return;
+        qz.pick = +b.getAttribute("data-opt");
+        qz.done = 1;
+        if (qz.pick === q.ans) qz.right++;
+        renderQuiz();
+      };
+    });
+    var nx = $("dquiznext");
+    if (nx) nx.onclick = function () { qz.i++; qz.pick = -1; renderQuiz(); };
+  }
+
+  function openQuiz() {
+    var a = api();
+    if (!a) return;
+    qz = { i: 0, pick: -1, right: 0, done: 0 };
+    document.body.classList.add("tool");
+    measureBar();
+    if (!open.bound) { open.bound = true; addEventListener("resize", measureBar); }
+    var t = $("dtitle");
+    if (t) t.textContent = "Quiz";
+    var c = $("dclose");
+    if (c) c.onclick = close;
+    renderQuiz();
+    loadEx().then(renderQuiz);
+    requestAnimationFrame(function () { if (a.reframe) a.reframe(); });
+  }
+
+
+  /* ---------- DICOM ---------------------------------------------------------
+     One frame, read on the device, drawn in the panel while the model stays behind it.
+     The reader is the one the local viewer already ships (js/dicom.js); this panel is not a
+     second viewer, it is the same file opened where the student is already working. */
+  var dic = null, dicName = "", dicWL = 0, dicWW = 0, dicInv = false, dicBound = false;
+
+  function dicMeta(d) {
+    return [["Modality", d.meta.modality], ["Study", d.meta.study], ["Series", d.meta.series],
+      ["Size", d.cols + " x " + d.rows], ["Transfer syntax", d.meta.ts], ["Instance", d.instance || "-"],
+      ["Window", Math.round(dicWL) + " / " + Math.round(dicWW)], ["File", dicName || "-"]];
+  }
+
+  function renderDicom() {
+    var body = $("dbody"), a = api();
+    if (!body) return;
+    var sel = a && a.selected();
+    var html = '<p class="dsel">' + (sel
+      ? "Selected on the model: <b>" + esc(sel.label) + "</b>"
+      : "Tap a part on the model if you want the anatomy behind this study.") + "</p>";
+    html += '<div class="drow"><b>Open a DICOM file</b>' +
+      '<span class="sub">Read on this device. Nothing is uploaded and no file leaves the browser.</span>' +
+      '<input type="file" id="dcmfile" accept=".dcm,application/dicom,image/*" style="font-size:12px;color:var(--txt)"></div>';
+    if (dic) {
+      html += '<div class="drow"><div style="display:grid;place-items:center;background:#000;border-radius:12px;overflow:hidden;padding:6px"><canvas id="dcmcv" style="max-width:100%;max-height:30vh;width:auto;height:auto;display:block"></canvas></div>' +
+        '<label class="sub" style="display:flex;align-items:center;gap:8px">Window<input type="range" id="dcmww" min="1" max="' + Math.max(2, Math.round(dic.max - dic.min)) + '" value="' + Math.round(dicWW) + '" style="flex:1"></label>' +
+        '<label class="sub" style="display:flex;align-items:center;gap:8px">Level<input type="range" id="dcmwl" min="' + Math.round(dic.min) + '" max="' + Math.round(dic.max) + '" value="' + Math.round(dicWL) + '" style="flex:1"></label>' +
+        '<div class="kv">' + dicMeta(dic).map(function (r) { return "<i>" + esc(r[0]) + "</i><span>" + esc(r[1]) + "</span>"; }).join("") + "</div>" +
+        '<button type="button" id="dcminv" aria-pressed="' + (dicInv ? "true" : "false") + '">Invert grey</button></div>';
+    }
+    html += '<p class="dnote">This is one frame, drawn where you are already working. It is not registered to the model: a single file carries no position that ties it to the mesh, so the model shows the anatomy and the frame shows the image. For multi-frame studies and MPR, the full local viewer is still there and still works.</p>' +
+      '<p class="dnote"><a href="./dicom-viewer.html" target="_blank" rel="noopener">Open the full local viewer</a></p>';
+    body.innerHTML = html;
+    body.scrollTop = 0; /* the file control and the selection stay in view, not the tail of the card */
+    var f = $("dcmfile");
+    if (f) f.onchange = function () {
+      var file = f.files && f.files[0];
+      if (!file) return;
+      dicName = file.name;
+      var rd = new FileReader();
+      rd.onload = function () {
+        var D = window.RadiEyeDicom;
+        if (!D) { dic = null; renderDicom(); return; }
+        D.parse(rd.result).then(function (d) {
+          dic = d; dicWL = d.wl; dicWW = d.ww; dicInv = !!d.invertPhotometric;
+          renderDicom();
+        }).catch(function (e) {
+          var b = $("dbody");
+          if (b) b.insertAdjacentHTML("afterbegin", '<p class="dnote">That file could not be read: ' + esc(e && e.message) + "</p>");
+        });
+      };
+      rd.readAsArrayBuffer(file);
+    };
+    if (dic) {
+      var cv = $("dcmcv");
+      if (cv && window.RadiEyeDicom) window.RadiEyeDicom.render(cv, dic, dicWL, dicWW);
+      var ww = $("dcmww"), wl = $("dcmwl"), iv = $("dcminv");
+      var redraw = function () { if (cv) window.RadiEyeDicom.render(cv, dic, dicWL, dicWW); };
+      if (ww) ww.oninput = function () { dicWW = Math.max(1, +ww.value || 1); redraw(); };
+      if (wl) wl.oninput = function () { dicWL = +wl.value || 0; redraw(); };
+      if (iv) iv.onclick = function () { dicInv = !dicInv; dic.invertPhotometric = dicInv; iv.setAttribute("aria-pressed", dicInv ? "true" : "false"); redraw(); };
+    }
+  }
+
+  function openDicom() {
+    var a = api();
+    if (!a) return;
+    document.body.classList.add("tool");
+    measureBar();
+    if (!open.bound) { open.bound = true; addEventListener("resize", measureBar); }
+    var t = $("dtitle");
+    if (t) t.textContent = "DICOM viewer";
+    var c = $("dclose");
+    if (c) c.onclick = close;
+    renderDicom();
+    requestAnimationFrame(function () { if (a.reframe) a.reframe(); });
+  }
+
+
+  /* ---------- Dissection ---------------------------------------------------
+     The depth ladder: superficial to deep, each step a set of layers that stay on.
+     It drives the same five layers the bottom bar and the 3D layers panel drive, so
+     there is one state, and the model is never cut away from the student. */
+  var DISSECT = [
+    ["Skin and surface", { skin: .1, muscles: 0, skeleton: 0, organs: 0, vessels: 0 }],
+    ["Muscles", { skin: 0, muscles: 1, skeleton: 0, organs: 0, vessels: 0 }],
+    ["Muscles and organs", { skin: 0, muscles: .35, skeleton: 0, organs: 1, vessels: 0 }],
+    ["Organs and vessels", { skin: 0, muscles: 0, skeleton: 0, organs: 1, vessels: 1 }],
+    ["Bones", { skin: 0, muscles: 0, skeleton: 1, organs: 0, vessels: 0 }],
+    ["Everything", { skin: .1, muscles: 1, skeleton: 1, organs: 1, vessels: 1 }]
+  ];
+  var disStep = -1;
+
+  function applyStep(i) {
+    var a = api();
+    if (!a || !a.setOpacity) return;
+    var w = DISSECT[i][1];
+    Object.keys(w).forEach(function (k) {
+      var v = w[k];
+      if (k === "skin") a.setOpacity("skin", v > 0 ? .1 : 0);
+      else a.setOpacity(k, v);
+    });
+    disStep = i;
+    renderDissect();
+  }
+
+  function renderDissect() {
+    var body = $("dbody"), a = api();
+    if (!body || !a) return;
+    var sel = a.selected(), st = a.layers ? a.layers() : {};
+    var html = '<p class="dsel">' + (sel
+      ? "Selected on the model: <b>" + esc(sel.label) + "</b>"
+      : "Tap a part to dissect around it; the steps work on the whole body otherwise.") + "</p>";
+    html += '<p class="dnote">Superficial to deep. Each step sets which layers stay on; the model stays whole and turns as you drive it.</p>';
+    html += '<div class="dlist">' + DISSECT.map(function (d, i) {
+      var on = disStep === i;
+      return '<div class="drow"><b>' + (i + 1) + ". " + esc(d[0]) + "</b>" +
+        '<span class="sub">' + Object.keys(d[1]).filter(function (k) { return d[1][k] > 0; }).join(", ") + "</span>" +
+        '<button type="button" data-step="' + i + '"' + (on ? ' aria-pressed="true"' : "") + ">" + (on ? "Showing" : "Go to this depth") + "</button></div>";
+    }).join("") + "</div>";
+    html += '<div class="drow"><b>Layers</b>' + LAYERS.map(function (l) {
+      var v = Math.round((st[l[0]] || 0) * 100);
+      return '<label class="sub" style="display:flex;align-items:center;gap:8px">' + l[1] +
+        '<input type="range" data-lay="' + l[0] + '" min="0" max="100" step="5" value="' + v + '" style="flex:1" aria-label="' + l[1] + ' opacity"></label>';
+    }).join("") +
+      '<button type="button" id="dxreset">Show everything again</button></div>';
+    body.innerHTML = html;
+    body.querySelectorAll("[data-step]").forEach(function (b) {
+      b.onclick = function () { applyStep(+b.getAttribute("data-step")); };
+    });
+    body.querySelectorAll("[data-lay]").forEach(function (r) {
+      r.oninput = function () {
+        var k = r.getAttribute("data-lay"), v = (+r.value || 0) / 100;
+        a.setOpacity(k, k === "skin" && v > 0 ? Math.max(.1, v) : v);
+        disStep = -1;
+      };
+    });
+    var rs = $("dxreset");
+    if (rs) rs.onclick = function () { applyStep(DISSECT.length - 1); };
+  }
+
+  function openDissect() {
+    var a = api();
+    if (!a) return;
+    document.body.classList.add("tool");
+    measureBar();
+    if (!open.bound) { open.bound = true; addEventListener("resize", measureBar); }
+    var t = $("dtitle");
+    if (t) t.textContent = "Dissection";
+    var c = $("dclose");
+    if (c) c.onclick = close;
+    if (!layBound) {
+      layBound = true;
+      a.onSelect(function () { if (document.body.classList.contains("tool") && $("dtitle") && $("dtitle").textContent === "Dissection") renderDissect(); });
+    }
+    renderDissect();
+    requestAnimationFrame(function () { if (a.reframe) a.reframe(); });
+  }
+
+  /* ---------- Spotter -------------------------------------------------------
+     A structure is lit on the one model and the student names it. The question is
+     built from the model's own parts, so it cannot drift from what is on screen. */
+  var sp = { target: "", opts: [], pick: -1, right: 0, asked: 0 };
+
+  function spParts() {
+    var a = api();
+    if (!a || !a.parts) return [];
+    return a.parts().filter(function (p) { return p.name && p.name.indexOf("skin") !== 0; });
+  }
+
+  function spAsk(keepTarget) {
+    var list = spParts();
+    if (!list.length) return;
+    var a = api();
+    if (!keepTarget || !sp.target) {
+      var t = list[Math.floor(Math.random() * list.length)];
+      sp.target = t.name;
+    }
+    var target = list.filter(function (p) { return p.name === sp.target; })[0] || list[0];
+    sp.target = target.name;
+    /* distractors from the same system first, so the choice is a real one */
+    var same = list.filter(function (p) { return p.name !== sp.target && p.sys === target.sys; });
+    var other = list.filter(function (p) { return p.name !== sp.target && p.sys !== target.sys; });
+    var pool = same.length >= 3 ? same : same.concat(other);
+    pool = pool.sort(function () { return Math.random() - .5; }).slice(0, 3);
+    sp.opts = [target].concat(pool).sort(function () { return Math.random() - .5; });
+    sp.pick = -1;
+    if (a.select) a.select(sp.target);
+  }
+
+  function renderSpotter() {
+    var body = $("dbody"), a = api();
+    if (!body || !a) return;
+    if (!sp.target) spAsk(false);
+    var answered = sp.pick >= 0;
+    var target = spParts().filter(function (p) { return p.name === sp.target; })[0];
+    var html = '<p class="dsel">' + (target
+      ? "The lit structure on the model: <b>what is it?</b>"
+      : "The model is still loading its parts.") + "</p>";
+    if (answered) {
+      html += '<div class="drow"><b>' + (sp.opts[sp.pick].name === sp.target ? "Right." : "Not quite. It is " + esc(target ? target.label : sp.target) + ".") + "</b>" +
+        '<span class="sub">Score ' + sp.right + " of " + sp.asked + "</span>" +
+        '<button type="button" id="spnext">Next structure</button></div>';
+    }
+    html += '<div class="dlist">' + sp.opts.map(function (o, i) {
+      var btn = "";
+      if (!answered) btn = '<button type="button" data-sp="' + i + '">This one</button>';
+      else if (o.name === sp.target) btn = '<button type="button" aria-pressed="true">Correct</button>';
+      else if (i === sp.pick) btn = '<button type="button" aria-pressed="false">Your answer</button>';
+      return '<div class="drow"><span class="sub">' + esc(o.label) + "</span>" + btn + "</div>";
+    }).join("") + "</div>";
+    html += '<div class="drow"><b>Spot the part you have selected</b>' +
+      '<span class="sub">Pick a part on the model, then ask about that one instead of a random structure.</span>' +
+      '<button type="button" id="spmine">Ask about my selection</button></div>';
+    html += '<p class="dnote">The lit structure is isolated on the one model, so what you name is what you see. Nothing here loads a second body.</p>';
+    body.innerHTML = html;
+    body.querySelectorAll("[data-sp]").forEach(function (b) {
+      b.onclick = function () {
+        if (sp.pick >= 0) return;
+        sp.pick = +b.getAttribute("data-sp"); sp.asked++;
+        if (sp.opts[sp.pick].name === sp.target) sp.right++;
+        renderSpotter();
+      };
+    });
+    var nx = $("spnext");
+    if (nx) nx.onclick = function () { spAsk(false); renderSpotter(); };
+    var mine = $("spmine");
+    if (mine) mine.onclick = function () {
+      var sel = a.selected();
+      if (!sel) { renderSpotter(); return; }
+      sp.target = sel.name; spAsk(true); renderSpotter();
+    };
+  }
+
+  function openSpotter() {
+    var a = api();
+    if (!a) return;
+    sp = { target: "", opts: [], pick: -1, right: 0, asked: 0 };
+    document.body.classList.add("tool");
+    measureBar();
+    if (!open.bound) { open.bound = true; addEventListener("resize", measureBar); }
+    var t = $("dtitle");
+    if (t) t.textContent = "Spotter";
+    var c = $("dclose");
+    if (c) c.onclick = close;
+    renderSpotter();
+    requestAnimationFrame(function () { if (a.reframe) a.reframe(); });
+  }
+
+  /* ---------- Topics and Articles -------------------------------------------
+     Reading, on the same page as the body: the topic can put its region on the
+     model, the article opens with its source and licence. No second renderer. */
+  var TOPIC_REGION = {
+    chest: ["lung_l", "lung_r", "ribs_l", "ribs_r", "heart", "sternum"],
+    spine: ["spine_cervical", "spine_thoracic", "spine_lumbar"],
+    abdomen: ["liver", "stomach", "colon", "small_intestine", "kidney_l", "kidney_r", "pancreas", "spleen"],
+    skull: ["skull", "mandible"]
+  };
+  var topicId = "", artId = "", feedCache = null;
+
+  function topics() {
+    var t = (DATA && DATA.TOPICS) || {};
+    return Object.keys(t).map(function (k) { return { id: k, d: t[k] }; });
+  }
+
+  function renderTopics() {
+    var body = $("dbody"), a = api();
+    if (!body) return;
+    var list = topics();
+    if (!list.length) { body.innerHTML = '<p class="dnote">Loading the topics…</p>'; return; }
+    if (topicId) {
+      var t = list.filter(function (x) { return x.id === topicId; })[0];
+      if (t) {
+        var meshes = TOPIC_REGION[t.id] || [];
+        var html = '<div class="drow"><b>' + esc(t.d.name) + "</b>" +
+          '<span class="sub">' + esc(t.d.summary || "") + "</span>" +
+          (t.d.notes ? '<span class="sub">' + esc(t.d.notes) + "</span>" : "") +
+          (meshes.length ? '<button type="button" data-topicregion="1">Show this region on the model</button>' : "") +
+          '<button type="button" data-topicback="1">All topics</button></div>';
+        (t.d.links || []).forEach(function (l) {
+          html += '<p class="labcred"><a href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.label || l.url) + "</a></p>";
+        });
+        html += '<p class="dnote">Reading only. Where a topic names a region, the button puts that region on the one model so the words and the body are on the same screen.</p>';
+        body.innerHTML = html;
+        var rg = body.querySelector("[data-topicregion]");
+        if (rg) rg.onclick = function () { var m = TOPIC_REGION[t.id] || []; if (m.length && a && a.selectMany) a.selectMany(m); };
+        var bk = body.querySelector("[data-topicback]");
+        if (bk) bk.onclick = function () { topicId = ""; renderTopics(); };
+        return;
+      }
+      topicId = "";
+    }
+    body.innerHTML = '<p class="dsel">' + list.length + " topics. Tap one to read it, and where it names a region, to put that region on the model.</p>" +
+      '<div class="dlist">' + list.map(function (t) {
+        return '<div class="drow"><b>' + esc(t.d.name) + "</b>" +
+          '<span class="sub">' + esc(t.d.summary || "") + "</span>" +
+          '<button type="button" data-topic="' + esc(t.id) + '">Read</button></div>';
+      }).join("") + "</div>";
+    body.querySelectorAll("[data-topic]").forEach(function (b) {
+      b.onclick = function () { topicId = b.getAttribute("data-topic"); renderTopics(); };
+    });
+  }
+
+  function openTopics() {
+    var a = api();
+    if (!a) return;
+    topicId = "";
+    document.body.classList.add("tool");
+    measureBar();
+    if (!open.bound) { open.bound = true; addEventListener("resize", measureBar); }
+    var t = $("dtitle");
+    if (t) t.textContent = "Topics";
+    var c = $("dclose");
+    if (c) c.onclick = close;
+    renderTopics();
+    loadEx().then(renderTopics);
+    requestAnimationFrame(function () { if (a.reframe) a.reframe(); });
+  }
+
+
+  /* The article body is a list of typed blocks, not prose: {p}, {h}, {list}, {img}, {video},
+     {links}, {telegram}, {postlink}. Render each one instead of coercing the array. */
+  function blocksHtml(blocks) {
+    if (!blocks) return "";
+    if (typeof blocks === "string") return '<span class="sub">' + esc(blocks) + "</span>";
+    return blocks.map(function (b) {
+      if (!b || typeof b !== "object") return "";
+      if (b.h) return '<b style="display:block;margin:6px 0 0">' + esc(b.h) + "</b>";
+      if (b.p) return '<span class="sub">' + esc(b.p) + "</span>";
+      if (b.list && b.list.length) return '<ul class="sub" style="margin:4px 0 0;padding-inline-start:18px">' +
+        b.list.map(function (li) { return "<li>" + esc(li) + "</li>"; }).join("") + "</ul>";
+      if (b.img) return '<span class="sub">Image: ' + esc(b.img.alt || "") + (b.img.caption ? " - " + esc(b.img.caption) : "") + "</span>";
+      if (b.video) return '<p class="labcred"><a href="https://www.youtube.com/watch?v=' + esc(b.video.id) + '" target="_blank" rel="noopener">Video: ' + esc(b.video.title || b.video.id) + "</a></p>";
+      if (b.links && b.links.length) return '<p class="labcred">' + b.links.map(function (l) {
+        return '<a href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.label || l.url) + "</a>";
+      }).join(" · ") + "</p>";
+      if (b.telegram) return '<p class="labcred">Telegram post ' + esc(b.telegram) + "</p>";
+      if (b.postlink) return '<p class="labcred">Telegram post ' + esc(b.postlink) + "</p>";
+      return "";
+    }).join("");
+  }
+
+  function approvedArticles() {
+    if (!feedCache) return [];
+    return (feedCache.articles || []).filter(function (x) { return x && x.status === "approved"; });
+  }
+
+  function renderArticles() {
+    var body = $("dbody");
+    if (!body) return;
+    if (!feedCache) {
+      body.innerHTML = '<p class="dnote">Loading the articles…</p>';
+      fetch("./content/feed.json", { cache: "force-cache" }).then(function (r) { return r.json(); })
+        .then(function (d) { feedCache = d || {}; renderArticles(); })
+        .catch(function () { feedCache = {}; renderArticles(); });
+      return;
+    }
+    var list = approvedArticles();
+    if (artId) {
+      var one = list.filter(function (x) { return x.id === artId; })[0];
+      if (one) {
+        var html = '<div class="drow"><b>' + esc(one.title) + "</b>" +
+          '<span class="sub">' + esc([one.topic, one.date, one.reading_minutes ? one.reading_minutes + " min" : ""].filter(Boolean).join(" · ")) + "</span>" +
+          (one.summary_en ? '<span class="sub">' + esc(one.summary_en) + "</span>" : "") +
+          blocksHtml(one.body) +
+          '<button type="button" data-artback="1">All articles</button></div>' +
+          '<p class="labcred">' + esc(one.source || "") + (one.licence ? " · " + esc(one.licence) : "") + "</p>";
+        body.innerHTML = html;
+        var bk = body.querySelector("[data-artback]");
+        if (bk) bk.onclick = function () { artId = ""; renderArticles(); };
+        return;
+      }
+      artId = "";
+    }
+    body.innerHTML = '<p class="dsel">' + list.length + " approved articles, each with its own source and licence.</p>" +
+      '<div class="dlist">' + list.map(function (x) {
+        return '<div class="drow"><b>' + esc(x.title) + "</b>" +
+          '<span class="sub">' + esc([x.topic, x.reading_minutes ? x.reading_minutes + " min" : ""].filter(Boolean).join(" · ")) + "</span>" +
+          '<button type="button" data-art="' + esc(x.id) + '">Read</button></div>';
+      }).join("") + "</div>";
+    body.querySelectorAll("[data-art]").forEach(function (b) {
+      b.onclick = function () { artId = b.getAttribute("data-art"); renderArticles(); };
+    });
+  }
+
+  function openArticles() {
+    var a = api();
+    if (!a) return;
+    artId = "";
+    document.body.classList.add("tool");
+    measureBar();
+    if (!open.bound) { open.bound = true; addEventListener("resize", measureBar); }
+    var t = $("dtitle");
+    if (t) t.textContent = "Articles";
+    var c = $("dclose");
+    if (c) c.onclick = close;
+    renderArticles();
+    requestAnimationFrame(function () { if (a.reframe) a.reframe(); });
+  }
+
+  /* ---------- Movement and Progress -----------------------------------------
+     Movement is the reference range per joint, with the joint put on the model, so a
+     student reads the numbers against the body. It does not animate: his tree has no
+     pose rig, and a panel that claimed to move the body would be lying.
+     Progress is this session only, honestly labelled: quiz and spotter scores as they
+     happen, nothing stored, nothing invented. */
+  var JOINT_MESH = {
+    neck: ["spine_cervical"], back: ["spine_lumbar"],
+    shoulder: ["humerus_l", "humerus_r", "scapula_l", "scapula_r", "clavicle_l", "clavicle_r"],
+    elbow: ["humerus_l", "humerus_r", "forearm_l", "forearm_r"],
+    wrist: ["hand_l", "hand_r", "forearm_l", "forearm_r"],
+    hip: ["pelvis", "femur_l", "femur_r"], knee: ["patella_l", "patella_r", "femur_l", "femur_r", "lower_leg_l", "lower_leg_r"],
+    ankle: ["foot_l", "foot_r", "lower_leg_l", "lower_leg_r"]
+  };
+  var jointId = "";
+
+  function joints() {
+    var j = (DATA && DATA.PHYS_JOINTS) || {};
+    return Object.keys(j).map(function (k) { return { id: k, d: j[k] }; });
+  }
+
+  function renderMovement() {
+    var body = $("dbody"), a = api();
+    if (!body) return;
+    var list = joints();
+    if (!list.length) { body.innerHTML = '<p class="dnote">Loading the joint ranges…</p>'; return; }
+    if (jointId) {
+      var j = list.filter(function (x) { return x.id === jointId; })[0];
+      if (j) {
+        var html = '<div class="drow"><b>' + esc(j.d.name) + "</b>" +
+          '<div class="kv">' + (j.d.ranges || []).map(function (r) {
+            return "<i>" + esc(r[0]) + "</i><span>" + r[1][0] + " to " + r[1][1] + " degrees</span>";
+          }).join("") + "</div>" +
+          (j.d.info ? '<span class="sub">' + esc(j.d.info) + "</span>" : "") +
+          '<button type="button" data-joint="1">Put this joint on the model</button>' +
+          '<button type="button" data-jointback="1">All joints</button></div>' +
+          '<p class="dnote">Reference ranges, shown against the joint itself. This panel does not animate the body: the model in this build has no pose rig, so it shows where the joint is and what it should do, not a moving limb.</p>';
+        body.innerHTML = html;
+        var jb = body.querySelector("[data-joint]");
+        if (jb) jb.onclick = function () { var m = JOINT_MESH[j.id] || []; if (m.length && a && a.selectMany) a.selectMany(m); };
+        var bk = body.querySelector("[data-jointback]");
+        if (bk) bk.onclick = function () { jointId = ""; renderMovement(); };
+        return;
+      }
+      jointId = "";
+    }
+    body.innerHTML = '<p class="dsel">' + list.length + " joints, each with its reference range and its place on the body.</p>" +
+      '<div class="dlist">' + list.map(function (j) {
+        return '<div class="drow"><b>' + esc(j.d.name) + "</b>" +
+          '<span class="sub">' + (j.d.ranges || []).map(function (r) { return esc(r[0]) + " " + r[1][0] + "-" + r[1][1] + "°"; }).join(" · ") + "</span>" +
+          '<button type="button" data-jointrow="' + esc(j.id) + '">Open</button></div>';
+      }).join("") + "</div>";
+    body.querySelectorAll("[data-jointrow]").forEach(function (b) {
+      b.onclick = function () { jointId = b.getAttribute("data-jointrow"); renderMovement(); };
+    });
+  }
+
+  function openMovement() {
+    var a = api();
+    if (!a) return;
+    jointId = "";
+    document.body.classList.add("tool");
+    measureBar();
+    if (!open.bound) { open.bound = true; addEventListener("resize", measureBar); }
+    var t = $("dtitle");
+    if (t) t.textContent = "Movement";
+    var c = $("dclose");
+    if (c) c.onclick = close;
+    renderMovement();
+    loadEx().then(renderMovement);
+    requestAnimationFrame(function () { if (a.reframe) a.reframe(); });
+  }
+
+  function renderProgress() {
+    var body = $("dbody"), a = api();
+    if (!body) return;
+    var rev = (DATA && DATA.REVIEW) || {};
+    var html = '<p class="dsel">This session, on this device.</p>';
+    html += '<div class="dlist">' +
+      '<div class="drow"><b>Spotter</b><span class="sub">' + (sp.asked ? sp.right + " right of " + sp.asked + " asked" : "nothing asked yet") + "</span></div>" +
+      '<div class="drow"><b>Quiz</b><span class="sub">' + (qz.done ? qz.right + " right of " + qz.i + (qz.pick >= 0 ? "" : "") + " answered" : "nothing answered yet") + "</span></div>" +
+      '<div class="drow"><b>Model</b><span class="sub">' + (a && a.parts ? a.parts().length + " structures loaded" : "loading") + (a && a.selected ? ", " + (a.selected() ? "1 selected" : "nothing selected") : "") + "</span></div>" +
+      "</div>";
+    html += '<p class="dnote">Scores live in this tab only: nothing is stored and nothing is sent anywhere. The clinical review status of the content is: ' + esc(rev.status || "not stated") + ".</p>";
+    body.innerHTML = html;
+  }
+
+  function openProgress() {
+    var a = api();
+    if (!a) return;
+    document.body.classList.add("tool");
+    measureBar();
+    if (!open.bound) { open.bound = true; addEventListener("resize", measureBar); }
+    var t = $("dtitle");
+    if (t) t.textContent = "Progress";
+    var c = $("dclose");
+    if (c) c.onclick = close;
+    renderProgress();
+    loadEx().then(renderProgress);
+    requestAnimationFrame(function () { if (a.reframe) a.reframe(); });
+  }
+  /* ---------- Organ sheet ---------------------------------------------------
+     The comp's working screen: one organ, three columns. Left: the organ, its
+     modes (Read / Compare / Answer) and the modality chips. Middle: the stage,
+     which is this one model. Right: TEST YOURSELF. On a phone three columns
+     cannot exist, so the organ panel becomes the drawer, the stage keeps the
+     top of the screen and the test sits under it, as the Phone artboards stack
+     their cards. Nothing here loads a second model. */
+  var SH_MODS = [["xr", "X-ray", "xray"], ["ct", "CT", "ct"], ["mr", "MRI", "mri"], ["us", "US", null]];
+  var shOrgan = "", shMode = "read", shMod = "xr", shQ = null, shScore = { right: 0, asked: 0 }, shBound = false;
+
+  function shOrgans() { return (DATA && DATA.ORGANS) || []; }
+  function shOrganData(id) {
+    return shOrgans().filter(function (o) { return o.id === id; })[0] || null;
+  }
+  function shImgs(organ) {
+    var out = {};
+    images().forEach(function (x) {
+      if (!x || x.organ !== organ || !x.src) return;
+      var m = String(x.modality || "").toLowerCase();
+      (out[m] = out[m] || []).push(x);
+    });
+    return out;
+  }
+  function shMeshes(organ) {
+    var names = [];
+    api() && api().parts().forEach(function (p) { if (organOf(p.name) === organ) names.push(p.name); });
+    return names;
+  }
+  function shRoot() {
+    var r = $("sheet3");
+    if (r) return r;
+    r = document.createElement("div");
+    r.id = "sheet3";
+    r.innerHTML = '<section class="shcol" id="shleft" aria-label="Organ"></section>' +
+      '<section class="shstage" id="shstage" aria-hidden="true"></section>' +
+      '<section class="shcol" id="shright" aria-label="Test yourself"></section>';
+    document.body.appendChild(r);
+    return r;
+  }
+
+  function shQuestion() {
+    var list = shOrgans().filter(function (o) { return o.en; });
+    if (list.length < 4) return null;
+    /* the question asks about the organ on the stage, so that organ is always an option */
+    var right = shOrganData(shOrgan) || list[0];
+    var opts = [right], guard = 0;
+    while (opts.length < 4 && guard++ < 200) {
+      var c = list[Math.floor(Math.random() * list.length)];
+      if (opts.indexOf(c) < 0) opts.push(c);
+    }
+    opts.sort(function () { return Math.random() - .5; });
+    return { organ: right.id, name: right.en, opts: opts.map(function (o) { return o.en; }), ans: opts.map(function (o) { return o.en; }).indexOf(right.en), pick: -1 };
+  }
+
+  function renderSheet() {
+    var a = api(), left = $("shleft"), right = $("shright");
+    if (!left || !right) return;
+    var o = shOrganData(shOrgan) || shOrgans()[0] || null;
+    if (o && !shOrgan) shOrgan = o.id;
+    var im = o ? shImgs(o.id) : {};
+    var html = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="./icons/ic-bone.svg#ic-bone"></use></svg>' +
+      '<h2>Organ sheet</h2><p class="muted">One organ: read, compare, answer</p>' +
+      '<div class="shpills">' + ["read", "compare", "answer"].map(function (m) {
+        return '<button type="button" class="pill' + (shMode === m ? " on" : "") + '" data-sh-mode="' + m + '">' +
+          m.charAt(0).toUpperCase() + m.slice(1) + "</button>";
+      }).join("") + "</div>" +
+      '<div class="shpills">' + SH_MODS.map(function (m) {
+        return '<button type="button" class="pill' + (shMod === m[0] ? " on" : "") + '" data-sh-mod="' + m[0] + '">' + m[1] + "</button>";
+      }).join("") + "</div>";
+    /* the organ list: the sheet works on one organ at a time */
+    html += '<div class="shorgs">' + shOrgans().map(function (x) {
+      return '<button type="button" data-sh-organ="' + esc(x.id) + '"' + (x.id === shOrgan ? ' aria-pressed="true"' : "") + ">" + esc(x.en) + "</button>";
+    }).join("") + "</div>";
+    if (shMode === "read" && o) {
+      html += '<div class="shread"><b>' + esc(o.en) + "</b>" +
+        '<p class="muted">' + esc(o.sum_en || "") + "</p>" +
+        '<p class="muted">' + esc((shMod === "ct" ? o.ct_en : o.xr_en) || "") + "</p>" +
+        '<p class="shnote">' + (shMod === "us"
+          ? "Ultrasound is a list entry in the comps only: this model has no ultrasound weighting, so the chip is here for completeness and says so rather than pretending."
+          : "The stage shows the organ on the one body, with the " + (SH_MODS.filter(function (m) { return m[0] === shMod; })[0] || ["", "X-ray"])[1] + " weighting applied to it.") + "</p></div>";
+    }
+    if (shMode === "compare" && o) {
+      html += '<div class="shcmp">' + SH_MODS.map(function (m) {
+        var k = m[1].toLowerCase(), n = (im[k] || []).length;
+        return '<div class="shrow"><b>' + m[1] + "</b><span class=\"muted\">" + (n ? n + " stored image" + (n > 1 ? "s" : "") : "no stored image") + "</span>" +
+          '<button type="button" data-sh-mod="' + m[0] + '">Show on the model</button></div>';
+      }).join("") + "</div>";
+    }
+    if (shMode === "answer") {
+      if (!shQ) shQ = shQuestion();
+      if (shQ) {
+        html += '<div class="shread"><b>Question ' + (shScore.asked + 1) + "</b>" +
+          '<p class="muted">Which organ is selected on the model?</p></div>';
+      }
+    }
+    left.innerHTML = html;
+
+    var r = '<p class="eyebrow">Test yourself</p>';
+    if (shMode === "answer" && shQ) {
+      r += '<p class="muted">' + esc(shQ.name ? "Spot it on the body, then answer." : "") + "</p>";
+      r += shQ.opts.map(function (t, i) {
+        var cls = "opt";
+        if (shQ.pick >= 0) {
+          if (i === shQ.ans) cls += " ok";
+          else if (i === shQ.pick) cls += " no";
+        }
+        return '<button type="button" class="' + cls + '" data-sh-opt="' + i + '"><b>' + "ABCD"[i] + "</b>&nbsp;" + esc(t) + "</button>";
+      }).join("");
+      r += '<div class="shfoot"><span class="muted">' + (shQ.pick < 0 ? "Pick one" : (shQ.pick === shQ.ans ? "Right" : "Not quite")) +
+        " · " + shScore.right + " of " + shScore.asked + '</span><button type="button" class="btn2" id="shnext">Next</button></div>';
+    } else if (shMode === "compare") {
+      r += '<p class="muted">The same organ across the four modalities the comps list. Choose one on the left to put it on the body.</p>';
+    } else {
+      r += '<p class="muted">Switch to Answer to test yourself on the organ on the stage.</p>';
+    }
+    /* a phone cannot hold three columns: the test goes under the organ panel,
+       in the same single scrolling sheet the Phone artboards use */
+    if (innerWidth <= 820) {
+      right.innerHTML = "";
+      left.insertAdjacentHTML("beforeend", '<div class="shtest">' + r + "</div>");
+    } else {
+      right.innerHTML = r;
+    }
+
+    left.querySelectorAll("[data-sh-organ]").forEach(function (b) {
+      b.onclick = function () {
+        shOrgan = b.getAttribute("data-sh-organ");
+        var names = shMeshes(shOrgan);
+        if (a && names.length && a.selectMany) a.selectMany(names);
+        if (shMode === "answer") shQ = shQuestion();
+        renderSheet();
+      };
+    });
+    left.querySelectorAll("[data-sh-mode]").forEach(function (b) {
+      b.onclick = function () {
+        shMode = b.getAttribute("data-sh-mode");
+        if (shMode === "answer") {
+          var nm = shMeshes(shOrgan);
+          if (a && nm.length && a.selectMany) a.selectMany(nm);
+          shQ = shQuestion();
+        }
+        renderSheet();
+      };
+    });
+    left.querySelectorAll("[data-sh-mod]").forEach(function (b) {
+      b.onclick = function () {
+        shMod = b.getAttribute("data-sh-mod");
+        var map = (SH_MODS.filter(function (m) { return m[0] === shMod; })[0] || [])[2];
+        if (map && a && a.setModality) a.setModality(map);
+        renderSheet();
+      };
+    });
+    $("sheet3").querySelectorAll("[data-sh-opt]").forEach(function (b) {
+      b.onclick = function () {
+        if (!shQ || shQ.pick >= 0) return;
+        shQ.pick = +b.getAttribute("data-sh-opt");
+        shScore.asked++;
+        if (shQ.pick === shQ.ans) shScore.right++;
+        renderSheet();
+      };
+    });
+    var nx = $("shnext");
+    if (nx) nx.onclick = function () { shQ = shQuestion(); renderSheet(); };
+  }
+
+  function openSheet() {
+    var a = api();
+    if (!a) return;
+    document.body.classList.remove("h", "w", "x", "tool");
+    document.body.classList.add("sheet3");
+    document.documentElement.setAttribute("data-sheet", "1");
+    var lb0 = $("lab3"); if (lb0) lb0.hidden = true;
+    document.documentElement.removeAttribute("data-lab");
+    var r = shRoot();
+    r.hidden = false;
+    var d = $("drawer");
+    if (d) d.style.display = "none";
+    var hm = $("home");
+    if (hm) hm.style.display = "none";
+    if (!shBound) {
+      shBound = true;
+      a.onSelect(function () {
+        if (!document.body.classList.contains("sheet3")) return;
+        var sel = a.selected();
+        var o = sel ? organOf(sel.name) : null;
+        if (o && o !== shOrgan) { shOrgan = o; renderSheet(); }
+      });
+    }
+    renderSheet();
+    loadEx().then(function () { renderSheet(); });
+    requestAnimationFrame(function () { if (a.reframe) a.reframe(); });
+  }
+
+  /* ---------- Body Lab ------------------------------------------------------
+     Lab-day / Lab-night: the six modes down the left, the stage in the middle,
+     the lessons by bone on the right. Each mode is something that already works,
+     shown in the comp's layout; the stage is the one model, never a second one.
+     On a phone the six modes become a row and the lessons a sheet, as the Phone
+     artboards stack their cards. */
+  var LAB_MODES = [
+    ["move", "Move", "ic-move"], ["pose", "Pose", "ic-poses"], ["condition", "Condition", "ic-condition"],
+    ["movement", "Movement", "ic-positioning"], ["physiology", "Physiology", "ic-physiology"], ["lessons", "Lessons", "ic-bone"]
+  ];
+  var LAB_BONES = [
+    ["Skull", ["skull", "mandible"]], ["Spine", ["spine_cervical", "spine_thoracic", "spine_lumbar"]],
+    ["Ribs", ["ribs_l", "ribs_r", "sternum"]], ["Pelvis", ["pelvis"]],
+    ["Upper limb", ["humerus_l", "humerus_r", "scapula_l", "scapula_r", "forearm_l", "forearm_r", "hand_l", "hand_r"]],
+    ["Lower limb", ["femur_l", "femur_r", "patella_l", "patella_r", "lower_leg_l", "lower_leg_r", "foot_l", "foot_r"]]
+  ];
+  var labMode = "move", labBound = false;
+
+  function labRoot() {
+    var r = $("lab3");
+    if (r) return r;
+    r = document.createElement("div");
+    r.id = "lab3";
+    r.innerHTML = '<nav id="labnav" aria-label="Lab tools"></nav>' +
+      '<section id="labmain" aria-label="Mode"></section>' +
+      '<aside id="labaside" aria-label="Lessons by bone"></aside>';
+    document.body.appendChild(r);
+    return r;
+  }
+
+  function labSelect(names) {
+    var a = api();
+    if (!a || !names || !names.length) return;
+    var have = a.parts().map(function (p) { return p.name; });
+    var hit = names.filter(function (n) { return have.indexOf(n) >= 0; });
+    if (hit.length && a.selectMany) a.selectMany(hit);
+  }
+
+  function renderLab() {
+    var nav = $("labnav"), main = $("labmain"), aside = $("labaside"), a = api();
+    if (!nav || !main || !aside) return;
+    nav.innerHTML = LAB_MODES.map(function (m) {
+      return '<button type="button" class="tool" data-lab-mode="' + m[0] + '"' + (labMode === m[0] ? ' aria-pressed="true"' : "") + ">" +
+        '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="./icons/' + m[2] + '.svg#' + m[2] + '"></use></svg>' +
+        "<span>" + m[1] + "</span></button>";
+    }).join("");
+
+    var sel = a && a.selected ? a.selected() : null;
+    var h = "";
+    if (labMode === "move") {
+      h = '<p class="eyebrow">Move</p><p class="muted">Drag the body to turn it, pinch or scroll to zoom. The view buttons work on the same model.</p>' +
+        '<div class="labrow">' + [["0", "Front"], ["1", "Side"], ["2", "Back"]].map(function (v) {
+          return '<button type="button" data-lab-view="' + v[0] + '">' + v[1] + "</button>";
+        }).join("") + '<button type="button" data-lab-btn="sweep">X-ray</button>' +
+        '<button type="button" data-lab-btn="angle">Angle</button>' +
+        '<button type="button" data-lab-btn="perf">Lite</button>' +
+        '<button type="button" data-lab-btn="reset">Reset view</button></div>';
+    } else if (labMode === "pose") {
+      h = '<p class="eyebrow">Pose</p><p class="muted">This model has no pose rig: it is one surface, not a skeleton with joints to turn. ' +
+        'So this mode says that plainly rather than moving a limb that cannot move. Movement, next door, shows where each joint is and what it does.</p>';
+    } else if (labMode === "condition") {
+      var cs = cases();
+      h = '<p class="eyebrow">Condition</p><p class="muted">' + cs.length + " worked cases. Open one to put its organ on the body.</p>" +
+        '<div class="lablist">' + cs.map(function (c, i) {
+          return '<div class="labitem"><b>' + esc(c.title) + '</b><span class="muted">' + esc(c.modality) + "</span>" +
+            '<button type="button" data-lab-case="' + i + '">On the model</button></div>';
+        }).join("") + "</div>";
+    } else if (labMode === "movement") {
+      var js = joints();
+      h = '<p class="eyebrow">Movement</p><p class="muted">Reference ranges, with the joint put on the model. No animation: no rig.</p>' +
+        '<div class="lablist">' + js.map(function (j) {
+          return '<div class="labitem"><b>' + esc(j.d.name) + '</b><span class="muted">' +
+            (j.d.ranges || []).map(function (r) { return esc(r[0]) + " " + r[1][0] + "-" + r[1][1] + "°"; }).join(" · ") +
+            '</span><button type="button" data-lab-joint="' + esc(j.id) + '">On the model</button></div>';
+        }).join("") + "</div>";
+    } else if (labMode === "physiology") {
+      var ts = topics();
+      h = '<p class="eyebrow">Physiology</p><p class="muted">' + ts.length + " topics. Each one can put its region on the body.</p>" +
+        '<div class="lablist">' + ts.map(function (t) {
+          return '<div class="labitem"><b>' + esc(t.d.name) + '</b><span class="muted">' + esc(t.d.summary || "") + "</span>" +
+            '<button type="button" data-lab-topic="' + esc(t.id) + '">Region</button></div>';
+        }).join("") + "</div>";
+    } else {
+      h = '<p class="eyebrow">Lessons</p><p class="muted">The lessons live in the tools that already carry them: articles, the quiz, and the Learning Lab.</p>' +
+        '<div class="labrow"><button type="button" data-lab-open="articles">Articles</button>' +
+        '<button type="button" data-lab-open="quiz">Quiz</button>' +
+        '<button type="button" data-lab-open="lab">Learning Lab</button>' +
+        '<button type="button" data-lab-open="sheet">Organ sheet</button></div>';
+    }
+    main.innerHTML = h;
+
+    aside.innerHTML = '<p class="eyebrow">Lessons by bone</p><ol class="brows">' +
+      LAB_BONES.map(function (b) { return '<li><button type="button" data-lab-bone="' + esc(b[0]) + '"><span>' + esc(b[0]) + "</span><span aria-hidden=\"true\">→</span></button></li>"; }).join("") +
+      "</ol>" +
+      '<div class="labcard"><b>' + (sel ? esc(sel.label) : "Nothing selected") + "</b>" +
+      '<p class="muted">' + (sel ? "On the model now." : "Choose a bone to open its lessons.") + "</p></div>";
+
+    /* a phone cannot hold three areas: the lessons join the mode column */
+    if (innerWidth <= 820) {
+      main.insertAdjacentHTML("beforeend", '<div class="lablessons">' + aside.innerHTML + "</div>");
+      aside.innerHTML = "";
+    }
+    nav.querySelectorAll("[data-lab-mode]").forEach(function (b) {
+      b.onclick = function () { labMode = b.getAttribute("data-lab-mode"); renderLab(); };
+    });
+    main.querySelectorAll("[data-lab-view]").forEach(function (b) {
+      b.onclick = function () { var v = document.querySelector('#tools [data-v="' + b.getAttribute("data-lab-view") + '"]'); if (v) v.click(); };
+    });
+    main.querySelectorAll("[data-lab-btn]").forEach(function (b) {
+      b.onclick = function () { var id = b.getAttribute("data-lab-btn"), e = $(id); if (e) e.click(); };
+    });
+    main.querySelectorAll("[data-lab-case]").forEach(function (b) {
+      b.onclick = function () {
+        var c = cases()[+b.getAttribute("data-lab-case")];
+        if (c) labSelect((String(c.organ || "") + "").split(/[,;]/).map(function (x) { return x.trim().toLowerCase().replace(/\s+/g, "_"); }).filter(Boolean));
+      };
+    });
+    main.querySelectorAll("[data-lab-joint]").forEach(function (b) {
+      b.onclick = function () { labSelect(JOINT_MESH[b.getAttribute("data-lab-joint")] || []); };
+    });
+    main.querySelectorAll("[data-lab-topic]").forEach(function (b) {
+      b.onclick = function () { labSelect(TOPIC_REGION[b.getAttribute("data-lab-topic")] || []); };
+    });
+    main.querySelectorAll("[data-lab-open]").forEach(function (b) {
+      b.onclick = function () {
+        var k = b.getAttribute("data-lab-open");
+        closeLab();
+        if (window.RadiEyeTools && window.RadiEyeTools[k] && window.RadiEyeTools[k].open) window.RadiEyeTools[k].open();
+      };
+    });
+    $("lab3").querySelectorAll("[data-lab-bone]").forEach(function (b) {
+      b.onclick = function () {
+        var name = b.getAttribute("data-lab-bone");
+        var pair = LAB_BONES.filter(function (x) { return x[0] === name; })[0];
+        labSelect(pair ? pair[1] : []);
+      };
+    });
+  }
+
+  function closeLab() {
+    document.body.classList.remove("lab3");
+    document.documentElement.removeAttribute("data-lab");
+    var r = $("lab3");
+    if (r) r.hidden = true;
+    var hm = $("home");
+    if (hm) hm.style.display = "";
+    close();
+  }
+
+  function openLab() {
+    var a = api();
+    if (!a) return;
+    document.body.classList.remove("h", "w", "x", "tool");
+    document.body.classList.add("lab3");
+    document.documentElement.setAttribute("data-lab", "1");
+    var sh0 = $("sheet3"); if (sh0) sh0.hidden = true;
+    document.documentElement.removeAttribute("data-sheet");
+    var r = labRoot();
+    r.hidden = false;
+    var d = $("drawer");
+    if (d) d.style.display = "none";
+    var hm = $("home");
+    if (hm) hm.style.display = "none";
+    if (!labBound) {
+      labBound = true;
+      a.onSelect(function () { if (document.body.classList.contains("lab3")) renderLab(); });
+    }
+    renderLab();
+    loadEx().then(renderLab);
+    requestAnimationFrame(function () { if (a.reframe) a.reframe(); });
+  }
+
+  /* ---------- Muscle atlas, Teeth, Measurements, Review due -----------------
+     Four rows that used to hand the student to the old app.html screen. Each of
+     these shows only what this build actually holds, and says so where it holds
+     nothing. */
+  function MUS_REGION(n) {
+    if (/deltoid|shoulder|rotator/.test(n)) return "Shoulder";
+    if (/chest_muscles|pector/.test(n)) return "Chest";
+    if (/intercostal|diaphragm/.test(n)) return "Chest wall";
+    if (/trapezius/.test(n)) return "Upper back";
+    if (/back_muscles|latissimus|erector/.test(n)) return "Back";
+    if (/abdominal|oblique|rectus_ab/.test(n)) return "Abdomen";
+    if (/neck_muscles|sternocleido/.test(n)) return "Neck";
+    if (/pelvic_floor/.test(n)) return "Pelvis";
+    if (/iliopsoas|gluteal/.test(n)) return "Hip";
+    if (/adductors|quadriceps|hamstrings|sartorius/.test(n)) return "Thigh";
+    if (/calf|shin_muscles|tibialis/.test(n)) return "Leg";
+    if (/foot_muscles/.test(n)) return "Foot";
+    if (/hand_muscles/.test(n)) return "Hand";
+    if (/forearm_muscles/.test(n)) return "Forearm";
+    if (/upper_arm_muscles|biceps|triceps|brachialis/.test(n)) return "Arm";
+    return "not stated";
+  }
+  function renderAtlas() {
+    var body = $("dbody"), a = api();
+    if (!body || !a) return;
+    var ms = a.parts().filter(function (p) { return p.sys === "muscles"; });
+    ms.sort(function (x, y) {
+      var r = MUS_REGION(x.name), t = MUS_REGION(y.name);
+      return r === t ? x.label.localeCompare(y.label) : r.localeCompare(t);
+    });
+    body.innerHTML = '<p class="dsel">' + ms.length + " muscles on the one model, each with the region it sits in.</p>" +
+      '<div class="dlist">' + ms.map(function (p) {
+        return '<div class="drow"><b>' + esc(p.label) + '</b><span class="sub">' + MUS_REGION(p.name) + "</span>" +
+          '<button type="button" data-mus="' + esc(p.name) + '">Show</button></div>';
+      }).join("") + "</div>" +
+      '<p class="dnote">Regions are the standard anatomical ones for each muscle. Show selects that muscle on the model.</p>';
+    body.querySelectorAll("[data-mus]").forEach(function (b) {
+      b.onclick = function () {
+        var n = b.getAttribute("data-mus");
+        if (window.RadiEye3D && window.RadiEye3D.selectMany) window.RadiEye3D.selectMany([n]);
+      };
+    });
+  }
+  function openAtlas() {
+    var a = api();
+    if (!a) return;
+    document.body.classList.add("tool");
+    measureBar();
+    var t = $("dtitle"); if (t) t.textContent = "Muscle atlas";
+    var c = $("dclose"); if (c) c.onclick = close;
+    renderAtlas();
+    requestAnimationFrame(function () { if (a.reframe) a.reframe(); });
+  }
+
+  var FDI_UP = [18, 17, 16, 15, 14, 13, 12, 11, 21, 22, 23, 24, 25, 26, 27, 28];
+  var FDI_LO = [48, 47, 46, 45, 44, 43, 42, 41, 31, 32, 33, 34, 35, 36, 37, 38];
+  var FDI_QUAD = { 1: "upper right", 2: "upper left", 3: "lower left", 4: "lower right" };
+  var FDI_POS = { 1: "central incisor", 2: "lateral incisor", 3: "canine", 4: "first premolar",
+    5: "second premolar", 6: "first molar", 7: "second molar", 8: "third molar" };
+  var toothSel = null;
+  function toothRow(r) {
+    return '<p class="arch">' + r.map(function (n) {
+      return '<button type="button" data-tooth="' + n + '" aria-pressed="' + (toothSel === n) + '">' + n + "</button>";
+    }).join("") + "</p>";
+  }
+  function renderTeeth() {
+    var body = $("dbody");
+    if (!body) return;
+    var a = api(), has = !!(a && a.parts && a.parts().some(function (p) { return p.name === "teeth"; }));
+    var one = toothSel ? ("FDI " + toothSel + ": " + FDI_QUAD[Math.floor(toothSel / 10)] + ", " + FDI_POS[toothSel % 10] + ".") : "No tooth selected.";
+    body.innerHTML = '<p class="dsel">Two arches in FDI numbering. Pick a tooth.</p>' +
+      '<div class="fdi">' + toothRow(FDI_UP) + toothRow(FDI_LO) + "</div>" +
+      '<p class="dnote">' + one + "</p>" +
+      '<p class="dnote">This build holds the teeth as one structure on the model' + (has ? "" : ", and that structure was not found") +
+      ". It holds no per-tooth data: no root count, no eruption dates, no per-tooth imaging.</p>" +
+      (has ? '<button type="button" id="thshow">Show the teeth on the model</button>' : "");
+    body.querySelectorAll("[data-tooth]").forEach(function (b) {
+      b.onclick = function () { toothSel = +b.getAttribute("data-tooth"); renderTeeth(); };
+    });
+    var sh = $("thshow");
+    if (sh) sh.onclick = function () { if (window.RadiEye3D && window.RadiEye3D.selectMany) window.RadiEye3D.selectMany(["teeth"]); };
+  }
+  function openTeeth() {
+    var a = api();
+    if (!a) return;
+    document.body.classList.add("tool");
+    measureBar();
+    var t = $("dtitle"); if (t) t.textContent = "Teeth";
+    var c = $("dclose"); if (c) c.onclick = close;
+    renderTeeth();
+    requestAnimationFrame(function () { if (a.reframe) a.reframe(); });
+  }
+
+  function renderMeasure() {
+    var body = $("dbody");
+    if (!body) return;
+    var rows = [["Distance", "not measured", ""], ["Angle", "not measured", "angle"],
+      ["Cobb angle", "not measured", ""], ["Cardiothoracic ratio", "not measured", ""]];
+    body.innerHTML = '<p class="dsel">Nothing is measured on this body yet.</p><div class="dlist">' +
+      rows.map(function (r) {
+        return '<div class="drow"><b>' + r[0] + '</b><span class="sub">' + r[1] + "</span>" +
+          (r[2] ? '<button type="button" data-meas="' + r[2] + '">Start</button>' : "") + "</div>";
+      }).join("") + "</div>" +
+      '<p class="dnote">Angle is the one measurement tool this build has: Start turns it on and it measures on the model. ' +
+      "Distance, Cobb angle and the cardiothoracic ratio have no tool here, so they stay not measured rather than showing a number.</p>";
+    body.querySelectorAll("[data-meas]").forEach(function (b) {
+      b.onclick = function () {
+        close();
+        var ab = $("angle");
+        if (ab && ab.getAttribute("aria-pressed") !== "true") ab.click();
+      };
+    });
+  }
+  function openMeasure() {
+    var a = api();
+    if (!a) return;
+    document.body.classList.add("tool");
+    measureBar();
+    var t = $("dtitle"); if (t) t.textContent = "Measurements";
+    var c = $("dclose"); if (c) c.onclick = close;
+    renderMeasure();
+    requestAnimationFrame(function () { if (a.reframe) a.reframe(); });
+  }
+
+  /* ---------- Review due: a real scheduler -----------------------------------
+     Cards live in IndexedDB on this device, nothing is uploaded. A card is one
+     question from data.json; answering it sets the next due date (short after a
+     miss, longer after each correct answer). The screen shows what is due now and
+     says plainly when nothing has been answered yet. */
+  var RV_DB = "radieye-review", RV_STORE = "cards", rvDb = null, rvBusy = false;
+  function rvOpen() {
+    return new Promise(function (res, rej) {
+      if (rvDb) return res(rvDb);
+      var r = indexedDB.open(RV_DB, 1);
+      r.onupgradeneeded = function () {
+        var db = r.result;
+        if (!db.objectStoreNames.contains(RV_STORE)) db.createObjectStore(RV_STORE, { keyPath: "id" });
+      };
+      r.onsuccess = function () { rvDb = r.result; res(rvDb); };
+      r.onerror = function () { rej(r.error); };
+    });
+  }
+  function rvAll() {
+    return rvOpen().then(function (db) {
+      return new Promise(function (res) {
+        var q = db.transaction(RV_STORE).objectStore(RV_STORE).getAll();
+        q.onsuccess = function () { res(q.result || []); };
+        q.onerror = function () { res([]); };
+      });
+    }).catch(function () { return []; });
+  }
+  function rvPut(card) {
+    return rvOpen().then(function (db) {
+      return new Promise(function (res) {
+        var w = db.transaction(RV_STORE, "readwrite").objectStore(RV_STORE).put(card);
+        w.onsuccess = function () { res(); };
+        w.onerror = function () { res(); };
+      });
+    }).catch(function () {});
+  }
+  /* every question the data holds becomes a card the first time the screen is opened */
+  function rvDeck() {
+    var out = [], org = (DATA && DATA.ORGANS) || [];
+    org.forEach(function (o) {
+      if (o.q && o.q.text) out.push({ id: o.id + ":q1", organ: o.id, organName: o.en, q: o.q.text, opts: o.q.opts, ans: o.q.ans });
+      if (o.q2 && o.q2.text) out.push({ id: o.id + ":q2", organ: o.id, organName: o.en, q: o.q2.text, opts: o.q2.opts, ans: o.q2.ans });
+    });
+    return out;
+  }
+  function rvSeed() {
+    return rvAll().then(function (have) {
+      var seen = {};
+      have.forEach(function (c) { seen[c.id] = 1; });
+      var deck = rvDeck().filter(function (c) { return !seen[c.id]; });
+      return Promise.all(deck.map(function (c) {
+        return rvPut({ id: c.id, organ: c.organ, organName: c.organName, q: c.q, opts: c.opts,
+          ans: c.ans, due: 0, interval: 0, ease: 2.5, reps: 0, lapses: 0 });
+      })).then(function () { return rvAll(); });
+    });
+  }
+  var rvPick = null;
+  function rvDue(cards) { var now = Date.now(); return cards.filter(function (c) { return (c.due || 0) <= now; }); }
+  function renderReview() {
+    var body = $("dbody");
+    if (!body) return;
+    if (rvBusy) return;
+    rvBusy = true;
+    rvSeed().then(function (cards) {
+      rvBusy = false;
+      var due = rvDue(cards).sort(function (a, b) { return (a.due || 0) - (b.due || 0); });
+      var answered = cards.filter(function (c) { return (c.reps || 0) > 0; }).length;
+      var nextAt = cards.filter(function (c) { return (c.due || 0) > Date.now(); })
+        .sort(function (a, b) { return a.due - b.due; })[0];
+      var rv = (DATA && DATA.REVIEW) || {}, org = (DATA && DATA.ORGANS) || [];
+      var undated = org.filter(function (o) { return !o.reviewed_on; }).length;
+      var head = '<p class="dsel">' + (answered
+        ? answered + " of " + cards.length + " questions answered at least once, " + due.length + " due now."
+        : "Nothing has been answered yet. " + cards.length + " questions are waiting to start.") + "</p>";
+      var h = head;
+      if (due.length) {
+        var c = due[0];
+        h += '<div class="dlist"><div class="drow"><b>' + esc(c.q) + "</b><span class=\"sub\">" + esc(c.organName || "") + "</span></div></div>";
+        h += '<div class="rvopts">' + (c.opts || []).map(function (o, i) {
+          return '<button type="button" data-rv-opt="' + i + '">' + esc(o) + "</button>";
+        }).join("") + "</div>";
+        h += '<p class="dnote" id="rvnote">' + (c.reps ? "Seen " + c.reps + " time" + (c.reps === 1 ? "" : "s") + "." : "First time.") + "</p>";
+        if (rvPick !== null && rvPick !== undefined) {
+          h += '<p class="dnote" id="rvsay">' + (rvPick.right ? "Right." : "Not this one: the answer is " + esc((c.opts || [])[c.ans] || "") + ".") + "</p>";
+        }
+      } else {
+        h += '<div class="dlist"><div class="drow"><b>Nothing is due right now</b><span class="sub">' +
+          (nextAt ? "next at " + new Date(nextAt.due).toLocaleString() : "answer a question to start the schedule") + "</span></div></div>";
+      }
+      h += '<div class="dlist">' +
+        '<div class="drow"><b>Questions in the deck</b><span class="sub">' + cards.length + "</span></div>" +
+        '<div class="drow"><b>Answered at least once</b><span class="sub">' + answered + "</span></div>" +
+        '<div class="drow"><b>Due now</b><span class="sub">' + due.length + "</span></div>" +
+        '<div class="drow"><b>Content review status</b><span class="sub">' + esc(rv.status || "not stated") + "</span></div>" +
+        '<div class="drow"><b>Organs with a review date</b><span class="sub">' + (org.length - undated) + " of " + org.length + "</span></div>" +
+        "</div>" +
+        '<p class="dnote">The schedule is stored on this device only, in IndexedDB. Nothing is sent anywhere.</p>';
+      body.innerHTML = h;
+      body.querySelectorAll("[data-rv-opt]").forEach(function (b) {
+        b.onclick = function () {
+          var i = +b.getAttribute("data-rv-opt"), right = i === due[0].ans;
+          rvAnswer(due[0], right).then(function () { rvPick = null; renderReview(); });
+        };
+      });
+      if (due.length && rvPick === null) rvPick = undefined;
+    }).catch(function (e) {
+      rvBusy = false;
+      body.innerHTML = '<p class="dsel">The review schedule could not be opened on this device.</p>' +
+        '<p class="dnote">' + esc(String(e && e.message || e)) + "</p>";
+    });
+  }
+  function rvAnswer(card, right) {
+    var now = Date.now();
+    var c = { id: card.id, organ: card.organ, organName: card.organName, q: card.q, opts: card.opts, ans: card.ans,
+      ease: card.ease || 2.5, interval: card.interval || 0, reps: card.reps || 0, lapses: card.lapses || 0 };
+    if (right) {
+      c.reps = (c.reps || 0) + 1;
+      c.interval = c.reps === 1 ? 1 : (c.reps === 2 ? 3 : Math.round((c.interval || 1) * c.ease));
+      c.ease = Math.min(3, (c.ease || 2.5) + 0.05);
+    } else {
+      c.lapses = (c.lapses || 0) + 1;
+      c.reps = 0;
+      c.interval = 0;
+      c.ease = Math.max(1.3, (c.ease || 2.5) - 0.2);
+    }
+    c.due = now + (right ? c.interval * 86400000 : 600000);
+    c.lastOk = right;
+    rvPick = { right: right };
+    return rvPut(c);
+  }
+  function openReview() {
+    var a = api();
+    if (!a) return;
+    document.body.classList.add("tool");
+    measureBar();
+    var t = $("dtitle"); if (t) t.textContent = "Review due";
+    var c = $("dclose"); if (c) c.onclick = close;
+    renderReview();
+    loadEx().then(renderReview);
+    requestAnimationFrame(function () { if (a.reframe) a.reframe(); });
+  }
+
+  /* ---------- Radiation: dose per study, and kVp / mAs ----------------------
+     Every figure here comes from content/radiation.json, which names the page it was
+     read from and the date it was opened. Where the two UKHSA pages disagree the range
+     is shown, not an average. The sliders are a simulation and say so. */
+  var radKvp = 80, radMas = 10, radData = null;
+  function radLoad() {
+    if (radData) return Promise.resolve(radData);
+    return fetch("./content/radiation.json", { cache: "force-cache" })
+      .then(function (r) { return r.json(); })
+      .then(function (d) { radData = d; return d; })
+      .catch(function () { return null; });
+  }
+  /* A linear 0-10 mSv bar turned the dental film and the chest X-ray into dots, which reads as
+     "nothing" on a screen whose point is that they are small but real. The bar is logarithmic from
+     0.004 mSv (below the smallest study) to 10 mSv, so every study is visible and the ratio between
+     a dental film and a CT is still obvious at a glance. The printed numbers stay as sourced. */
+  var RAD_FLOOR = 0.004;
+  function radBar(v, max) {
+    if (v == null) return 0;
+    var f = Math.log(v / RAD_FLOOR) / Math.log(max / RAD_FLOOR);
+    return Math.max(3, Math.round(100 * Math.min(1, Math.max(0, f))));
+  }
+  function renderRadiation() {
+    var body = $("dbody");
+    if (!body) return;
+    radLoad().then(function (d) {
+      if (!d) { body.innerHTML = '<p class="dsel">The dose table could not be loaded.</p>'; return; }
+      var max = 10; /* CT abdomen and pelvis, the largest study in the table */
+      var bg = d.background.ukAnnual;
+      var rows = d.studies.map(function (st) {
+        var v = st.value != null ? st.value : (st.high != null ? st.high : st.low);
+        var label = st.value != null ? st.value + " mSv"
+          : (st.low != null && st.high != null ? st.low + "\u2013" + st.high + " mSv"
+            : (st.high != null ? "less than " + st.high + " mSv" : "no figure"));
+        var days = v != null ? Math.round(v / bg * 365) : null;
+        var srcs = (st.sources || []).map(function (id) {
+          var x = d.sources.filter(function (y) { return y.id === id; })[0];
+          return x ? x.name.replace(/^.*?\u2014\s*/, "") : "";
+        }).filter(Boolean).join("; ");
+        return '<div class="radrow"><div class="radhead"><b>' + esc(st.name) + '</b><span class="radval">' + label + "</span></div>" +
+          '<div class="radbar"><i style="width:' + radBar(v, max) + '%"></i></div>' +
+          '<div class="radsub">' + (days != null ? days + " days of UK background" : "not shown") +
+          (st.note ? " \u00b7 " + esc(st.note) : "") +
+          (srcs ? " \u00b7 source: " + esc(srcs) : "") + "</div></div>";
+      }).join("");
+      var sim = d.simulation;
+      body.innerHTML =
+        '<p class="dsel">Effective dose per examination on one scale. The bar is the dose, the number is what the source states.</p>' +
+        '<div class="radlist">' + rows + "</div>" +
+        '<p class="dnote">Background: UK average ' + bg + " mSv per year. " + esc(d.background.note) + "</p>" +
+        '<div class="radsim"><b>kVp and mAs</b>' +
+        '<p class="dnote">' + esc(sim.label) + "</p>" +
+        '<label class="radctl">kVp <output id="radkvpv">' + radKvp + '</output><input id="radkvp" type="range" min="' + sim.kvp.min + '" max="' + sim.kvp.max + '" value="' + radKvp + '"></label>' +
+        '<label class="radctl">mAs <output id="radmasv">' + radMas + '</output><input id="radmas" type="range" min="' + sim.mas.min + '" max="' + sim.mas.max + '" value="' + radMas + '"></label>' +
+        '<img id="radimg" src="./assets/ladders/pe_xray.jpg" alt="Sample chest radiograph, showing the simulated effect">' +
+        '<p class="dnote" id="radout"></p></div>' +
+        '<p class="dnote">Sources: ' + d.sources.map(function (s) {
+          return '<a href="' + s.url + '" target="_blank" rel="noopener">' + esc(s.name) + "</a> (" + esc(s.updated) + ", opened " + s.opened + ")";
+        }).join(" \u00b7 ") + "</p>";
+      function upd() {
+        var k = +$("radkvp").value, m = +$("radmas").value;
+        radKvp = k; radMas = m;
+        $("radkvpv").textContent = k; $("radmasv").textContent = m;
+        var rel = Math.pow(k / 80, 2.5) * (m / 10);
+        var bright = (0.45 + 0.55 * Math.min(1, m / 40)).toFixed(2);
+        var con = (1.55 - 0.85 * ((k - 50) / 70)).toFixed(2);
+        $("radimg").style.filter = "brightness(" + bright + ") contrast(" + con + ")";
+        $("radout").textContent = "Relative dose " + rel.toFixed(2) + "\u00d7 the 80 kVp / 10 mAs reference. " +
+          "Density rises with mAs; subject contrast falls as kVp rises. A relative indicator only, not a patient dose.";
+      }
+      ["radkvp", "radmas"].forEach(function (id) { var el = $(id); if (el) el.oninput = upd; });
+      upd();
+    });
+  }
+  function openRadiation() {
+    var a = api();
+    if (!a) return;
+    document.body.classList.add("tool");
+    measureBar();
+    var t = $("dtitle"); if (t) t.textContent = "Radiation";
+    var c = $("dclose"); if (c) c.onclick = close;
+    renderRadiation();
+    requestAnimationFrame(function () { if (a.reframe) a.reframe(); });
+  }
+
+  window.RadiEyeTools = {
+    positioning: { open: open, close: close, forPart: projsFor, render: render },
+    layers: { open: openLayers, close: close, render: renderLayers },
+    imaging: { open: openImaging, close: close, render: renderImaging },
+    lab: { open: openLab, close: close, render: renderLab, forPart: function (n) { return imgsFor(organOf(n)); },
+      warm: function () { loadEx().then(function () { if (window.RadiEye3D && window.RadiEye3D.repaint) window.RadiEye3D.repaint(); }); } },
+    ladders: { open: openLadders, close: close, render: renderLadders },
+    cases: { open: openCases, close: close, render: renderCases },
+    quiz: { open: openQuiz, close: close, render: renderQuiz },
+    dicom: { open: openDicom, close: close, render: renderDicom },
+    dissect: { open: openDissect, close: close, render: renderDissect },
+    spotter: { open: openSpotter, close: close, render: renderSpotter },
+    topics: { open: openTopics, close: close, render: renderTopics },
+    articles: { open: openArticles, close: close, render: renderArticles },
+    physio: { open: openMovement, close: close, render: renderMovement },
+    progress: { open: openProgress, close: close, render: renderProgress },
+    muscle: { open: openAtlas, close: close, render: renderAtlas },
+    teeth: { open: openTeeth, close: close, render: renderTeeth },
+    measure: { open: openMeasure, close: close, render: renderMeasure },
+    review: { open: openReview, close: close, render: renderReview },
+    radiation: { open: openRadiation, close: close, render: renderRadiation },
+    lab3: { open: openLab, close: closeLab, render: renderLab },
+    sheet: { open: openSheet, close: function () { document.documentElement.removeAttribute('data-sheet'); document.body.classList.remove('sheet3'); var r = $('sheet3'); if (r) r.hidden = true; var d = $('drawer'); if (d) d.style.display = ''; var hm = $('home'); if (hm) hm.style.display = ''; close(); }, render: renderSheet }
+  };
+  /* the projection list and the images are only needed once the student is working:
+     fetching data.json on the start screen put 165 KB in the first paint for nothing */
+  document.addEventListener("radeye-first-frame", function () {
+    if (window.RadiEyeTools && window.RadiEyeTools.lab) window.RadiEyeTools.lab.warm();
+  }, { once: true });
+})();

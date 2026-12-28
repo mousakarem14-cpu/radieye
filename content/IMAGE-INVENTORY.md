@@ -17,9 +17,9 @@ None.
 | organ | modalities | count |
 |---|---|---|
 | abdominal_muscles | CT | 1 |
-| adrenal | CT | 1 |
+| adrenal | CT, MRI | 2 |
 | aorta | CT, MRI, US | 3 |
-| appendix | US | 1 |
+| appendix | CT, US | 2 |
 | back_muscles | CT | 1 |
 | bladder | US | 1 |
 | bowel | CT, X-ray | 2 |
@@ -27,40 +27,40 @@ None.
 | calf | US | 1 |
 | carotid | US | 1 |
 | cerebellum | CT, MRI | 2 |
-| cervical_spine | X-ray | 1 |
+| cervical_spine | CT, MRI, X-ray | 3 |
 | clavicle | X-ray | 1 |
 | coronary_arteries | CT, Contrast | 2 |
 | deltoid | MRI | 1 |
 | diaphragm | CT, X-ray | 2 |
-| esophagus | Contrast | 1 |
+| esophagus | CT, Contrast | 2 |
 | femur | MRI, X-ray | 2 |
 | forearm | X-ray | 1 |
 | forearm_muscles | MRI | 1 |
-| gallbladder | US | 1 |
+| gallbladder | CT, MRI, US | 3 |
 | gluteal | CT, MRI | 2 |
 | hamstrings | MRI | 1 |
-| hand_bones | X-ray | 1 |
-| heart | CT, X-ray | 2 |
-| humerus | X-ray | 1 |
-| kidneys | CT, US | 2 |
+| hand_bones | CT, X-ray | 2 |
+| heart | CT, MRI, X-ray | 3 |
+| humerus | MRI, X-ray | 2 |
+| kidneys | CT, MRI, US | 3 |
 | knee_leg | MRI, X-ray | 2 |
-| liver | CT | 1 |
+| liver | CT, MRI, US | 3 |
 | lumbar_spine | CT, MRI, X-ray | 3 |
-| lungs | CT, X-ray | 2 |
-| mandible | X-ray | 1 |
-| pancreas | MRI, US | 2 |
+| lungs | CT, US, X-ray | 3 |
+| mandible | CT, X-ray | 2 |
+| pancreas | CT, US | 3 |
 | pectorals | CT | 1 |
 | pelvis | CT, MRI, X-ray | 3 |
 | pulmonary_vessels | CT, Contrast | 2 |
-| quadriceps | MRI | 1 |
-| ribs_sternum | X-ray | 1 |
-| rotator_cuff | MRI, X-ray | 2 |
-| scapula | X-ray | 1 |
-| skull | CT | 1 |
+| quadriceps | CT, MRI, US | 3 |
+| ribs_sternum | CT, X-ray | 2 |
+| rotator_cuff | MRI, US, X-ray | 3 |
+| scapula | MRI, X-ray | 2 |
+| skull | CT, X-ray | 2 |
 | spinal_cord | MRI | 1 |
 | spleen | CT, US | 2 |
 | stomach | CT, Contrast | 2 |
-| thoracic_spine | X-ray | 1 |
+| thoracic_spine | MRI, X-ray | 2 |
 | thyroid | CT, US | 2 |
 | trachea | CT | 1 |
 | trapezius | MRI | 1 |

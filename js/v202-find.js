@@ -44,7 +44,7 @@
     return out;
   }
   function label(o, ar) {
-    if (!ar) return o.en || o.id;
+    return o.en || o.id;
     var en = (o.en || "").replace(/\s*\([^)]*\)\s*$/, "");
     return (o.ar || o.en || o.id) + (en ? " (" + en + ")" : "");
   }
@@ -83,19 +83,19 @@
 
     var el = document.createElement("div");
     el.id = "find";
-    el.dir = ar ? "rtl" : "ltr";
+    el.dir = "ltr";
     el.setAttribute("role", "dialog");
     el.setAttribute("aria-modal", "true");
     el.setAttribute("aria-labelledby", "find-q");
     el.innerHTML =
       '<header>' +
-        '<button type="button" class="chip" id="find-x">' + (ar ? "إغلاق" : "Close") + "</button>" +
+        '<button type="button" class="chip" id="find-x">' + ("Close") + "</button>" +
         '<b id="find-q"></b>' +
         '<span id="find-score" aria-live="off"></span>' +
       "</header>" +
       '<div class="map-stage" data-mod="xr" dir="ltr"></div>' +
       '<p id="find-msg" aria-live="polite">' +
-        (ar ? "رسم توضيحي بشكل الأشعة، وليس صورة حقيقية" : "Illustration in X-ray style, not a real radiograph") +
+        ("Illustration in X-ray style, not a real radiograph") +
       "</p>";
 
     var svg = document.getElementById("body").cloneNode(true);
@@ -135,18 +135,14 @@
       svg.querySelectorAll(".right").forEach(function (n) { n.classList.remove("right"); });
       if (!queue.length || asked >= ROUNDS) {
         cur = null;
-        q.textContent = ar ? "انتهى" : "Done";
+        q.textContent = "Done";
         scoreEl.textContent = "";
-        msg.textContent = (ar ? "النتيجة: " : "Score: ") + right + " / " + asked;
+        msg.textContent = ("Score: ") + right + " / " + asked;
         return;
       }
       cur = queue.shift();
       asked++;
-      if (ar) {
-        q.textContent = "أين " + (byId[cur].ar || byId[cur].en || byId[cur].id) + "؟";
-        var en = (byId[cur].en || "").replace(/\s*\([^)]*\)\s*$/, "");
-        if (en) { var sub = document.createElement("span"); sub.className = "find-en"; sub.dir = "ltr"; sub.textContent = en; q.appendChild(sub); }
-      } else {
+      {
         q.textContent = "Find the " + (byId[cur].en || byId[cur].id);
       }
       scoreEl.textContent = asked - 1 ? (asked - 1) + "/" + ROUNDS : "";
@@ -163,10 +159,10 @@
       var missed = readMissed().filter(function (id) { return id !== cur; });
       if (ok) {
         right++;
-        msg.textContent = ar ? "صحيح" : "Correct";
+        msg.textContent = "Correct";
       } else {
         missed.push(cur);
-        msg.textContent = ar ? "الموضع الصحيح بالأخضر" : "The right one is shown in green";
+        msg.textContent = "The right one is shown in green";
       }
       writeMissed(missed);
       mark(cur, true);
@@ -187,7 +183,7 @@
     b.id = "find-open";
     b.className = "chip";
     b.addEventListener("click", open);
-    var setLabel = function () { b.textContent = isAr() ? "تعرّف على عضو" : "Find the organ"; };
+    var setLabel = function () { b.textContent = "Find the organ"; };
     setLabel();
     var st = document.getElementById("stage");
     if (st && window.MutationObserver) {

@@ -4,16 +4,16 @@
 (function () {
   const $ = (id) => document.getElementById(id);
   const AR = () => document.documentElement.lang.startsWith("ar") || !!(window.RADIEYE_CONFIG && window.RADIEYE_CONFIG.arabicUI);
-  const T = (en, ar) => (AR() ? ar : en);
-  const CAT_AR = { Skin: "الجلد", Muscles: "العضلات", Organs: "الأعضاء", Skeleton: "الهيكل العظمي", Vessels: "الأوعية", Nerves: "الأعصاب" };
+  const T = (en, ar) => (en);
+  const CAT_AR = {       };
   const ORDER = ["Skin", "Muscles", "Organs", "Vessels", "Nerves", "Skeleton"];
   const SYS = { Organs: "organs", Vessels: "vessels", Nerves: "nerves" };
   /* Depth steps, superficial to deep. Each lists what stays on. */
   const STEPS = [
-    ["Surface", "السطح", ["Skin", "Muscles", "Organs", "Skeleton"]],
-    ["Muscles", "العضلات", ["Muscles", "Organs", "Skeleton"]],
-    ["Organs", "الأعضاء", ["Organs", "Vessels", "Skeleton"]],
-    ["Skeleton", "الهيكل", ["Skeleton"]]
+    
+    
+    
+    
   ];
   let root = null, saved = null, opener = null, timer = 0, sig = "", ro = null, fitTimer = 0;
   const fit = () => { if (saved && window.RADIEYE_FIT_WHOLE && !window.viewer.isolation()) window.RADIEYE_FIT_WHOLE(); };
@@ -54,14 +54,12 @@
       const row = el("div", "dx-row"); row.dataset.layer = cat;
       const tg = btn("", "dx-toggle", () => { endIsolation(); setOn(cat, !isOn(cat)); sync(true); refit(); });
       tg.append(el("i"), el("span", "", name), el("small"));
-      const solo = btn(T("Only", "وحدها"), "dx-solo", () => only(cat));
-      solo.setAttribute("aria-label", T("Show only ", "اعرض فقط ") + name);
+      const solo = btn(T("Only", ""), "dx-solo", () => only(cat));
+      solo.setAttribute("aria-label", T("Show only ", "") + name);
       const r = el("input"); r.type = "range"; r.min = 10; r.max = 100; r.step = 5; r.value = op[cat] ?? 100;
-      r.setAttribute("aria-label", T(name + " opacity", "شفافية " + name));
+      r.setAttribute("aria-label", T(name + " opacity", "" + name));
       r.addEventListener("input", () => { setOpacity(cat, +r.value); sync(); });
-      /* v221: a slider that is switched off carries its reason beside it (the v226 rule). */
-      const rowWhy = el("p", "dx-why"); rowWhy.hidden = true;
-      row.append(tg, solo, r, el("output"), rowWhy);
+      row.append(tg, solo, r, el("output"));
       box.appendChild(row);
     });
   }
@@ -75,32 +73,19 @@
       row.classList.toggle("off", !on);
       row.querySelector(".dx-toggle").setAttribute("aria-pressed", String(on));
       const c = chip(cat);
-      row.querySelector("small").textContent = c && c.dataset.deferred ? T("tap to load", "اضغط للتحميل") : "";
+      row.querySelector("small").textContent = c && c.dataset.deferred ? T("tap to load", "") : "";
       r.disabled = !on; r.value = v;
       row.querySelector("output").textContent = on ? v + "%" : "—";
-      const rowWhy = row.querySelector(".dx-why");
-      rowWhy.hidden = on;
-      rowWhy.textContent = on ? "" : T("Switch the layer on to set its opacity.", "شغّل الطبقة لضبط شفافيتها.");
     });
     const step = currentStep();
     root.querySelectorAll(".dx-step").forEach((b, i) => b.setAttribute("aria-pressed", String(i === step)));
-    const shallower = root.querySelector(".dx-shallower"), deeper = root.querySelector(".dx-deeper");
-    shallower.disabled = step === 0;
-    deeper.disabled = step === STEPS.length - 1;
-    /* v221: a depth button that is switched off says why, rather than sitting grey with no reason. */
-    const navWhy = root.querySelector(".dx-nav-why");
-    if (navWhy) {
-      const why = step === 0 ? T("Nothing to put back: this is the surface, the first step.", "لا شيء لاسترجاعه: هذا هو السطح، الخطوة الأولى.")
-        : step === STEPS.length - 1 ? T("Nothing to peel: the skeleton is the deepest step.", "لا شيء لنزعه: الهيكل العظمي هو أعمق خطوة.")
-        : "";
-      navWhy.textContent = why;
-      navWhy.hidden = !why;
-    }
+    root.querySelector(".dx-shallower").disabled = step === 0;
+    root.querySelector(".dx-deeper").disabled = step === STEPS.length - 1;
     const names = list.filter(isOn).map((c) => T(c, CAT_AR[c]));
     const iso = window.viewer.isolation();
     const status = root.querySelector(".dx-now");
-    const text = iso ? T("Isolated: ", "معزول: ") + (($("sc-en") || {}).textContent || iso[0])
-      : names.length ? T("Showing: ", "الظاهر: ") + names.join(T(", ", "، ")) : T("All layers are hidden", "كل الطبقات مخفية");
+    const text = iso ? T("Isolated: ", "") + (($("sc-en") || {}).textContent || iso[0])
+      : names.length ? T("Showing: ", "") + names.join(T(", ", "")) : T("All layers are hidden", "");
     if (status.textContent !== text) status.textContent = text;
     root.querySelector(".dx-showall").hidden = !iso;
   }
@@ -116,23 +101,23 @@
   }
 
   function build() {
-    root = el("div"); root.id = "dx"; root.dir = AR() ? "rtl" : "ltr";
+    root = el("div"); root.id = "dx"; root.dir = "ltr";
     root.setAttribute("role", "dialog"); root.setAttribute("aria-modal", "true");
-    root.setAttribute("aria-label", T("Dissection", "التشريح الطبقي"));
+    root.setAttribute("aria-label", T("Dissection", ""));
     const head = el("header");
     const titles = el("div", "dx-titles");
     const now = el("span", "dx-now"); now.setAttribute("aria-live", "polite");
-    titles.append(el("h2", "", T("Dissection", "التشريح الطبقي")), now);
-    head.append(titles, btn(T("Reset", "إعادة"), "dx-btn", () => { setStep(0); window.viewer.reset(); refit(); }), btn(T("Done", "تم"), "dx-btn dx-done", close));
+    titles.append(el("h2", "", T("Dissection", "")), now);
+    head.append(titles, btn(T("Reset", ""), "dx-btn", () => { setStep(0); window.viewer.reset(); refit(); }), btn(T("Done", ""), "dx-btn dx-done", close));
 
     const stage = el("div", "dx-stage");
     const views = el("div", "dx-views");
-    [["Front", "أمام", () => window.viewer.setView(0)], ["Side", "جانب", () => window.viewer.setView(-1.5708)],
-      ["Back", "خلف", () => window.viewer.setView(3.1416)], ["+", "+", () => window.viewer.zoom(0.8), "Zoom in", "تكبير"],
-      ["−", "−", () => window.viewer.zoom(1.25), "Zoom out", "تصغير"]].forEach(([en, ar, fn, la, laAr]) => {
+    [ 
+       
+      ].forEach(([en, ar, fn, la, laAr]) => {
       const b = btn(T(en, ar), "", fn); if (la) b.setAttribute("aria-label", T(la, laAr)); views.appendChild(b);
     });
-    const showAll = btn(T("Show all", "إظهار الكل"), "dx-showall", () => { endIsolation(); window.viewer.clearSelect(); sync(true); refit(); });
+    const showAll = btn(T("Show all", ""), "dx-showall", () => { endIsolation(); window.viewer.clearSelect(); sync(true); refit(); });
     stage.append(views, showAll);
 
     const panel = el("div", "dx-panel");
@@ -140,13 +125,12 @@
     const steps = el("div", "dx-steps");
     STEPS.forEach((s, i) => { const b = btn("", "dx-step", () => setStep(i)); b.append(el("b", "", String(i + 1)), el("span", "", T(s[0], s[1]))); steps.appendChild(b); });
     const nav = el("div", "dx-nav");
-    nav.append(btn(T("Put back a layer", "أرجع طبقة"), "dx-btn dx-shallower", () => peel(-1)), btn(T("Peel deeper", "انزع طبقة"), "dx-btn dx-deeper", () => peel(1)));
-    const navWhy = el("p", "dx-why dx-nav-why"); navWhy.hidden = true;
-    depth.append(el("h3", "", T("Depth", "العمق")), steps, nav, navWhy);
+    nav.append(btn(T("Put back a layer", ""), "dx-btn dx-shallower", () => peel(-1)), btn(T("Peel deeper", ""), "dx-btn dx-deeper", () => peel(1)));
+    depth.append(el("h3", "", T("Depth", "")), steps, nav);
 
     const tabs = el("div", "dx-tabs"); tabs.setAttribute("role", "tablist");
     const body = el("div", "dx-body");
-    [["layers", "Layers & opacity", "الطبقات والشفافية"], ["struct", "Find a structure", "ابحث عن تركيب"]].forEach(([k, en, ar]) => {
+    [ ].forEach(([k, en, ar]) => {
       const t = btn(T(en, ar), "", () => selectTab(k)); t.dataset.k = k; t.setAttribute("role", "tab"); t.id = "dx-tab-" + k; t.setAttribute("aria-controls", "dx-pane-" + k);
       t.addEventListener("keydown", (e) => { if (e.key === "ArrowLeft" || e.key === "ArrowRight") { const o = k === "layers" ? "struct" : "layers"; selectTab(o); $("dx-tab-" + o).focus(); e.stopPropagation(); } });
       tabs.appendChild(t);

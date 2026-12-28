@@ -42,7 +42,7 @@
      edit here and nothing else. */
   var CREDIT = {
     author: "Zahraa Jamal",
-    author_ar: "\u0627\u0644\u062a\u0642\u0646\u064a \u0632\u0647\u0631\u0627\u0621 \u062c\u0645\u0627\u0644",
+    
     youtube: "https://youtube.com/@zahraajamal9678",
     telegram: "https://t.me/anatomybyzhr"
   };
@@ -54,7 +54,7 @@
       many: "{n} articles",
       updated: "updated {date}",
       intro: "Teaching articles written for RadiEye from open sources, each with its reference list and image credits. Every one is marked pending clinical review until a clinician signs it off.",
-      toggle: "العربية",
+      
       toggleLabel: "Switch the section labels to Arabic",
       read: "Read the article",
       back: "All articles",
@@ -77,35 +77,7 @@
       filterLabel: "Filter articles by topic",
       notFound: "That article is no longer in the approved list."
     },
-    ar: {
-      eyebrow: "مقالات",
-      one: "مقالة واحدة",
-      many: "{n} مقالات",
-      updated: "آخر تحديث {date}",
-      intro: "مقالات تعليمية مكتوبة لـ RadiEye من مصادر مفتوحة، ومعها قائمة المراجع وحقوق الصور. كل مقال مكتوب عليه أنه في انتظار المراجعة العلمية حتى يعتمده طبيب.",
-      toggle: "English",
-      toggleLabel: "Switch the section labels to English",
-      read: "اقرأ المقال",
-      back: "كل المقالات",
-      source: "المصدر",
-      authors: "المؤلفون",
-      licence: "الترخيص",
-      retrieved: "تاريخ الجلب",
-      translation: "الملخص العربي ترجمة لنص الملخص العلمي.",
-      noDate: "التاريخ غير مسجل",
-      pending: "في انتظار المراجعة العلمية",
-      pendingLong: "هذا المقال مكتوب لـ RadiEye ولم يراجعه طبيب بعد. هو مادة تعليمية وليس بروتوكولًا، ولا يُستخدم في رعاية المرضى.",
-      minutes: "دقائق قراءة",
-      related: "داخل RadiEye",
-      organs: "الأعضاء",
-      cases: "الحالات",
-      refs: "المراجع",
-      refsNote: "الحقائق موثقة من المصادر أدناه، ولا يُنسخ منها نص أو شكل. كل صورة مذكورة تحتها حقوقها وترخيصها.",
-      written: "مكتوب لـ RadiEye",
-      all: "الكل",
-      filterLabel: "تصفية المقالات حسب الموضوع",
-      notFound: "هذا المقال لم يعد في القائمة المعتمدة."
-    }
+    
   };
 
   var items = [];
@@ -113,12 +85,12 @@
   var feedUpdatedAt = "";
   /* v181: the interface is Arabic by default, so the article chrome opens in Arabic too;
      a reader who switched it to English keeps that choice in storage. */
-  var lang = (window.RADIEYE_CONFIG && window.RADIEYE_CONFIG.arabicUI) ? "ar" : "en";
+  var lang = "en";
   var view = { mode: "list", id: "" };
   var topicFilter = "All";
   try {
     var saved = localStorage.getItem(LANG_KEY);
-    if (saved === "ar" || saved === "en") lang = saved;
+    if ((saved === "en")) lang = saved;
   } catch (e) {}
 
   function esc(v) {
@@ -216,20 +188,20 @@
       id: text(raw.id) || url || title,
       title: title,
       topic: text(raw.topic),
-      topic_ar: text(raw.topic_ar),
+      
       journal: text(raw.journal),
       date: isDate(raw.date) ? text(raw.date) : "",
       url: url,
       summary_en: text(raw.summary_en),
-      summary_ar: summary,
+      
       authors: text(raw.authors),
       source: text(raw.source) || "Europe PMC",
       kind: text(raw.kind),
-      title_ar: text(raw.title_ar),
+      
       author: text(raw.author) || CREDIT.author,
       /* an item that names its own author keeps that name alone; only an item with no author at
          all falls back to the channel credit, Arabic name included */
-      author_ar: text(raw.author_ar) || (text(raw.author) ? "" : CREDIT.author_ar),
+      
       author_url: isHttps(raw.author_url) ? text(raw.author_url) : "",
       series: text(raw.series),
       licence: licence,
@@ -274,13 +246,13 @@
   }
   function getLang() { return lang; }
   function setLang(next) {
-    lang = next === "ar" ? "ar" : "en";
+    lang = "en";
     try { localStorage.setItem(LANG_KEY, lang); } catch (e) {}
     return lang;
   }
   var EXTRA_LABELS = {
     en: { creditBy: "By", watch: "Watch the lecture", telegramPost: "The original post on Telegram", openOnTelegram: "Open on Telegram" },
-    ar: { }
+    
   };
   var LABELS_MERGED = false;
   function mergeLabels() {
@@ -290,7 +262,7 @@
       Object.keys(EXTRA_LABELS[k]).forEach(function (x) { if (!LABELS[k][x]) LABELS[k][x] = EXTRA_LABELS[k][x]; });
     });
   }
-  function labels(l) { mergeLabels(); return LABELS[l === "ar" ? "ar" : "en"]; }
+  function labels(l) { mergeLabels(); return LABELS["en"]; }
   function open(id) { view = { mode: "article", id: id }; }
   function close() { view = { mode: "list", id: "" }; }
   function currentView() { return view; }
@@ -373,7 +345,7 @@
   }
 
   function topicLabel(t, l) {
-    if (l !== "ar") return t;
+    return t;
     for (var i = 0; i < items.length; i++) {
       if (items[i].topic === t && items[i].topic_ar) return items[i].topic_ar;
     }

@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "updated": "2026-12-28",
+  "sources": [
+    {
+      "id": "ukhsa-patient-dose",
+      "name": "UK Health Security Agency — Patient dose information: guidance",
+      "updated": "28 September 2026",
+      "url": "https://www.gov.uk/government/publications/medical-radiation-patient-doses/patient-dose-information-guidance",
+      "opened": "2026-12-28"
+    },
+    {
+      "id": "ukhsa-comparisons",
+      "name": "UK Health Security Agency — Ionising radiation: dose comparisons",
+      "updated": "28 September 2026",
+      "url": "https://www.gov.uk/government/publications/ionising-radiation-dose-comparisons/ionising-radiation-dose-comparisons",
+      "opened": "2026-12-28"
+    }
+  ],
+  "background": {
+    "ukAnnual": 2.1,
+    "ukRegionalRange": [1.5, 7.5],
+    "usaAnnual": 6.2,
+    "source": "ukhsa-patient-dose",
+    "note": "UK average = 2.1 mSv per year, regional averages 1.5 to 7.5. The dose-comparisons page states 2.6 mSv as the UK average and 6.2 mSv for the USA; both are shown rather than averaged."
+  },
+  "studies": [
+    { "id": "chest-xr", "name": "Chest X-ray, single PA film", "low": 0.014, "high": 0.02,
+      "sources": ["ukhsa-comparisons", "ukhsa-patient-dose"],
+      "note": "0.014 mSv on the dose-comparisons page, 0.02 mSv on the patient-dose page." },
+    { "id": "panoramic", "name": "Panoramic dental", "value": 0.01,
+      "sources": ["ukhsa-patient-dose"] },
+    { "id": "extremity", "name": "Extremity, limbs and joints except hip", "high": 0.01,
+      "sources": ["ukhsa-patient-dose"], "note": "Stated as less than 0.01 mSv." },
+    { "id": "ct-chest", "name": "CT chest", "low": 6.6, "high": 8,
+      "sources": ["ukhsa-comparisons", "ukhsa-patient-dose"],
+      "note": "6.6 mSv on the dose-comparisons page, 8 mSv on the patient-dose page." },
+    { "id": "ct-abdomen", "name": "CT abdomen and pelvis", "value": 10,
+      "sources": ["ukhsa-patient-dose"] },
+    { "id": "mammography", "name": "Mammography", "value": null,
+      "sources": [],
+      "note": "No effective-dose figure for mammography appears in the sources opened, so none is shown. The UK national diagnostic reference level is 2.5 mGy mean glandular dose, which is a different quantity and is not converted here." }
+  ],
+  "simulation": {
+    "kvp": { "min": 50, "max": 120, "default": 80 },
+    "mas": { "min": 5, "max": 50, "default": 10 },
+    "reference": { "kvp": 80, "mas": 10 },
+    "exponent": 2.5,
+    "label": "A simulation of how kVp and mAs change contrast and density, with a relative dose indicator. Not a physics engine and not an exposure."
+  }
+}

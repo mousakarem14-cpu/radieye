@@ -1,13 +1,13 @@
 /* v169: control centre. It owns no features: every tile presses the app's own button. */
 (function () {
   const AR = !!(window.RADIEYE_CONFIG && window.RADIEYE_CONFIG.arabicUI);
-  const T = (en, ar) => (AR ? ar : en);
+  const T = (en, ar) => (en);
   const GROUPS = [
-    [T("View", "العرض"), "[data-view], [data-orient], #v-reset, #v-quality", true, "view زاوية منظر"],
-    [T("Layers", "الطبقات"), "#layer-chips button", true, "layer طبقة طبقات"],
-    [T("Poses", "الأوضاع"), "[data-preset]", false, "pose وضع حركة"],
-    [T("Sections", "الأقسام"), ".vtabs [data-tab], #dock-positions, #v-dicom-dock", false, "أشعة تصوير قسم"],
-    [T("Study", "المذاكرة"), "#v-learning-lab, #v-spotter-btn, #sr-review, #q-search-btn, #q-prog-btn", false, "مذاكرة كويز مراجعة تقدم"]
+    
+    
+    
+    
+    
   ];
   const KEY = "radieye-pins";
   let pins = [];
@@ -31,8 +31,8 @@
 #cc .s[aria-pressed="true"]{color:var(--warn)}`;
   document.head.appendChild(css);
   const dlg = document.createElement("dialog");
-  dlg.id = "cc"; dlg.setAttribute("aria-label", T("Control centre", "مركز التحكم")); dlg.dir = AR ? "rtl" : "ltr";
-  dlg.innerHTML = `<header><input type="search" placeholder="${T("Search controls…", "دوّر على أي أداة…")}" aria-label="${T("Search controls", "بحث")}"><button type="button">✕</button></header><div></div>`;
+  dlg.id = "cc"; dlg.setAttribute("aria-label", T("Control centre", "")); dlg.dir = "ltr";
+  dlg.innerHTML = `<header><input type="search" placeholder="${T("Search controls…", "")}" aria-label="${T("Search controls", "")}"><button type="button">✕</button></header><div></div>`;
   document.body.appendChild(dlg);
   const q = dlg.querySelector("input"), list = dlg.lastElementChild;
   dlg.querySelector("header button").onclick = () => dlg.close();
@@ -53,7 +53,7 @@
     row.classList.toggle("on", on === "true");
     b.onclick = () => { if (!a.stay) dlg.close(); a.el.click(); if (a.stay) setTimeout(render, 60); };
     const s = document.createElement("button"); s.type = "button"; s.className = "s"; s.textContent = "★";
-    s.setAttribute("aria-label", T("Pin ", "ثبّت ") + a.label); s.setAttribute("aria-pressed", String(pins.includes(a.id)));
+    s.setAttribute("aria-label", T("Pin ", "") + a.label); s.setAttribute("aria-pressed", String(pins.includes(a.id)));
     s.onclick = () => {
       pins = pins.includes(a.id) ? pins.filter((x) => x !== a.id) : pins.concat(a.id);
       try { localStorage.setItem(KEY, JSON.stringify(pins)); } catch (e) {}
@@ -70,19 +70,19 @@
   function render() {
     const top = dlg.scrollTop, all = actions(), term = q.value.trim().toLowerCase();
     list.textContent = "";
-    if (term) section(T("Results", "النتائج"), all.filter((a) => (a.label + " " + a.group + " " + a.words).toLowerCase().includes(term)));
+    if (term) section(T("Results", ""), all.filter((a) => (a.label + " " + a.group + " " + a.words).toLowerCase().includes(term)));
     else {
-      section(T("Pinned", "المثبّت"), all.filter((a) => pins.includes(a.id)));
+      section(T("Pinned", ""), all.filter((a) => pins.includes(a.id)));
       GROUPS.forEach(([g]) => section(g, all.filter((a) => a.group === g)));
     }
-    if (!list.firstChild) list.textContent = T("Nothing matches.", "مفيش نتيجة.");
+    if (!list.firstChild) list.textContent = T("Nothing matches.", "");
     dlg.scrollTop = top;
   }
   function open() { if (dlg.open) return; q.value = ""; render(); dlg.showModal(); dlg.scrollTop = 0; }
   const host = document.getElementById("viewer-host");
   if (!host) return;
   const fab = document.createElement("button");
-  fab.type = "button"; fab.id = "cc-open"; fab.textContent = "⌘"; fab.setAttribute("aria-label", T("Control centre", "مركز التحكم"));
+  fab.type = "button"; fab.id = "cc-open"; fab.textContent = "⌘"; fab.setAttribute("aria-label", T("Control centre", ""));
   fab.addEventListener("pointerdown", (e) => e.stopPropagation());
   fab.onclick = open;
   host.appendChild(fab);

@@ -20,7 +20,7 @@
     var row = media.querySelector(".chips"), copy = document.getElementById("o-copy-link");
     if (row && !media.querySelector("#o-more")) {
       var box = document.createElement("details"), sum = document.createElement("summary"), list = document.createElement("div");
-      box.id = "o-more"; list.className = "chips"; sum.textContent = ar ? "المزيد" : "More";
+      box.id = "o-more"; list.className = "chips"; sum.textContent = "More";
       Array.prototype.slice.call(row.children).forEach(function (c) { if (c.id !== "o-show3d") list.appendChild(c); });
       if (copy) list.appendChild(copy);
       box.append(sum, list); media.appendChild(box);

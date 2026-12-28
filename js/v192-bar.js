@@ -10,7 +10,7 @@
         btns[k].setAttribute("aria-expanded", String(k === name));
       });
     }
-    [["view", "◎", ar ? "العرض" : "View"], ["more", "⋯", ar ? "المزيد" : "More"]].forEach(function (d) {
+    [["view", "◎", "View"], ["more", "⋯", "More"]].forEach(function (d) {
       var b = btns[d[0]] = document.createElement("button");
       b.type = "button"; b.id = "bar-" + d[0]; b.setAttribute("aria-expanded", "false");
       b.innerHTML = '<span aria-hidden="true">' + d[1] + "</span>" + d[2];
@@ -23,7 +23,7 @@
     dock.prepend(btns.view); dock.append(btns.more);
     dock.addEventListener("click", function (e) { if (e.target.closest("[data-dock]")) set(""); });
     var all = document.createElement("button");
-    all.type = "button"; all.className = "chip"; all.id = "bar-all"; all.textContent = ar ? "كل الأدوات" : "All tools";
+    all.type = "button"; all.className = "chip"; all.id = "bar-all"; all.textContent = "All tools";
     all.addEventListener("click", function () { var f = document.getElementById("cc-open"); if (f) f.click(); });
     v.querySelector(".vtabs").appendChild(all);
     v.addEventListener("pointerdown", function (e) { if (e.target.tagName === "CANVAS") set(""); });

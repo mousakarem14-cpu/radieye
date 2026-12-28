@@ -39,7 +39,16 @@
       "difficulty": "intermediate",
       "short_summary": "Primary central control organ (~1.3 kg), protected by the calvarium and CSF.",
       "reviewed_on": null,
-      "review_status": "draft"
+      "review_status": "draft",
+      "examples": [
+        {
+          "title": "Reading the axial T2 slice on this card",
+          "modality": "MRI (T2, axial)",
+          "text": "Begin at the midline: the falx should be straight and the lateral ventricles symmetric. On T2 the CSF is bright, so ventricles and sulci stand out, grey matter is lighter than white matter, and the thalami sit either side of the third ventricle. Here the ventricles are normal in size, the sulci are symmetric and there is no shift. Asymmetry of a ventricle, or an effaced sulcus, is what to look for before any lesion is visible.",
+          "url": "https://commons.wikimedia.org/wiki/File:MRI_T2_Brain_axial_image.jpg",
+          "source": "Wikimedia Commons"
+        }
+      ]
     },
     {
       "id": "thyroid",
@@ -127,7 +136,16 @@
       "difficulty": "intermediate",
       "short_summary": "Paired respiratory organs for gas exchange; right has 3 lobes, left has 2.",
       "reviewed_on": null,
-      "review_status": "draft"
+      "review_status": "draft",
+      "examples": [
+        {
+          "title": "Reading the normal PA chest film on this card",
+          "modality": "X-ray (PA chest)",
+          "text": "Start at the apices and work down both lung fields, then the costophrenic angles, then the mediastinal edges. Here the lungs are evenly lucent with vessels traceable to the periphery, both angles are sharp, and the hemidiaphragms are domed with the gastric bubble under the left. That is the normal baseline. A white area that does not follow a vessel, or a blunted angle, is the thing to explain next.",
+          "url": "https://commons.wikimedia.org/wiki/File:Normal_posteroanterior_(PA)_chest_radiograph_(X-ray).jpg",
+          "source": "Wikimedia Commons"
+        }
+      ]
     },
     {
       "id": "heart",
@@ -168,7 +186,16 @@
       "difficulty": "intermediate",
       "short_summary": "Four-chambered pump, angled toward the left anterior thorax.",
       "reviewed_on": null,
-      "review_status": "draft"
+      "review_status": "draft",
+      "examples": [
+        {
+          "title": "Measuring the heart on this PA film",
+          "modality": "X-ray (PA chest)",
+          "text": "Measure the widest transverse cardiac diameter against the widest internal thoracic diameter: that is the cardiothoracic ratio. Here the heart is under half the thorax. The right border is the right atrium, the left border the left ventricle, with the aortic knuckle above it. Above 0.50 on a PA film is enlargement until proven otherwise; the same heart looks bigger on an AP film, so know the projection before trusting the number.",
+          "url": "https://commons.wikimedia.org/wiki/File:Normal_posteroanterior_(PA)_chest_radiograph_(X-ray).jpg",
+          "source": "Wikimedia Commons"
+        }
+      ]
     },
     {
       "id": "liver",
@@ -209,7 +236,16 @@
       "difficulty": "intermediate",
       "short_summary": "Largest visceral gland in right upper quadrant beneath diaphragm.",
       "reviewed_on": null,
-      "review_status": "draft"
+      "review_status": "draft",
+      "examples": [
+        {
+          "title": "Reading the liver on a contrast CT",
+          "modality": "CT (contrast, axial)",
+          "text": "Find the liver on the patient's right, which is the left of the image, and compare it with the spleen on the other side. Here the liver is homogeneous, its edge is smooth, and the portal and hepatic veins branch through it as darker structures. Both kidneys enhance behind it and the aorta is bright, so this is a contrast phase. A liver darker than the spleen, or a rounded edge, is fatty. This copy is shown in a colour map, so read shapes, not shade.",
+          "url": "https://commons.wikimedia.org/wiki/File:CT_Scan_of_Liver_and_Kidneys_(CECT_Abdomen_and_Pelvis).jpg",
+          "source": "Wikimedia Commons"
+        }
+      ]
     },
     {
       "id": "gallbladder",
@@ -500,7 +536,16 @@
       "difficulty": "beginner",
       "short_summary": "Small intestine (central, valvulae) absorbs nutrients; large intestine absorbs water.",
       "reviewed_on": null,
-      "review_status": "draft"
+      "review_status": "draft",
+      "examples": [
+        {
+          "title": "Reading an obstructed abdomen on the erect film",
+          "modality": "X-ray (erect abdomen)",
+          "text": "Look at the middle of the film for dilated loops, then at the levels inside them. Here several small-bowel loops are dilated centrally, each with a straight horizontal air-fluid level, and the levels sit at different heights in the same loop. That is obstruction rather than ileus: the levels are in the small bowel, they are multiple, and the colon is not distended. Free air under a hemidiaphragm would change the urgency, which is why the erect film includes both diaphragms.",
+          "url": "https://commons.wikimedia.org/wiki/File:Upright_abdominal_X-ray_demonstrating_a_bowel_obstruction.jpg",
+          "source": "Wikimedia Commons"
+        }
+      ]
     },
     {
       "id": "bladder",
@@ -753,7 +798,16 @@
       "difficulty": "beginner",
       "short_summary": "Bony vault protecting the brain, orbits, and inner ear.",
       "reviewed_on": null,
-      "review_status": "draft"
+      "review_status": "draft",
+      "examples": [
+        {
+          "title": "Reading the coronal head CT on this card",
+          "modality": "CT (coronal, non-contrast)",
+          "text": "This slice is coronal through the orbits: the two globes, the ethmoid air cells between them, the nasal septum below, the frontal bone above. Bone is white, air is black, soft tissue grey. The second panel is the scout showing where the slice was taken. Here the two sides match, the septum is midline and the bone is continuous. On a skull study the question is a fracture line, a fluid level in a sinus, or asymmetry.",
+          "url": "https://commons.wikimedia.org/wiki/File:CT_of_a_normal_brain,_coronal_12.png",
+          "source": "Wikimedia Commons"
+        }
+      ]
     },
     {
       "id": "mandible",
@@ -921,7 +975,16 @@
       "difficulty": "intermediate",
       "short_summary": "Seven cervical vertebrae supporting the head; C1 (atlas) and C2 (axis) enable head rotation.",
       "reviewed_on": null,
-      "review_status": "draft"
+      "review_status": "draft",
+      "examples": [
+        {
+          "title": "Checking alignment on the lateral cervical spine",
+          "modality": "X-ray (lateral cervical spine)",
+          "text": "Follow four lines down the neck: the anterior vertebral line, the posterior vertebral line, the spinolaminar line and the posterior spinous line. Each should be a smooth curve with no step. Here all four run cleanly through the vertebrae shown, the disc spaces are even, and the prevertebral soft tissue stays thin in front of the upper vertebrae. A step in any line, or a widened prevertebral space, is a fracture or a haematoma until proven otherwise.",
+          "url": "https://commons.wikimedia.org/wiki/File:X-ray_of_the_cervical_spine_of_a_20_year_old_male_-_lateral.jpg",
+          "source": "Wikimedia Commons"
+        }
+      ]
     },
     {
       "id": "thoracic_spine",
@@ -1005,7 +1068,16 @@
       "difficulty": "intermediate",
       "short_summary": "Five large load-bearing vertebrae; L4–L5 and L5–S1 are the most common sites of disc herniation.",
       "reviewed_on": null,
-      "review_status": "draft"
+      "review_status": "draft",
+      "examples": [
+        {
+          "title": "Reading the AP lumbar spine",
+          "modality": "X-ray (AP lumbar spine)",
+          "text": "Count up from the sacrum and check that the pedicles sit the same distance apart at every level, because rotation destroys that. Here the five lumbar bodies are square, the pedicles are symmetric, the transverse processes are intact and the disc spaces are even from L1 to L5. The film includes the pelvis, so the sacroiliac joints and both hips are read in the same look. A missing pedicle or a widened disc space needs a second view.",
+          "url": "https://commons.wikimedia.org/wiki/File:AP_lumbar_xray.jpg",
+          "source": "Wikimedia Commons"
+        }
+      ]
     },
     {
       "id": "clavicle",
@@ -1173,7 +1245,16 @@
       "difficulty": "beginner",
       "short_summary": "Long bone of the upper arm; radial nerve runs in the spiral groove along the midshaft.",
       "reviewed_on": null,
-      "review_status": "draft"
+      "review_status": "draft",
+      "examples": [
+        {
+          "title": "The radiocapitellar line on this elbow film",
+          "modality": "X-ray (lateral elbow)",
+          "text": "Draw a line down the centre of the radial neck and see where it lands. Here it passes through the middle of the capitellum, which is normal alignment, and that holds in every projection of a normal elbow. If the line misses the capitellum the radial head is dislocated, and that is reported even when no fracture is visible. The same film gives the anterior humeral line: down the front of the humerus, it should cross the middle third of the capitellum.",
+          "url": "https://commons.wikimedia.org/wiki/File:Radiocapitellar_line_-_normal.jpg",
+          "source": "Wikimedia Commons"
+        }
+      ]
     },
     {
       "id": "forearm",
@@ -1257,7 +1338,16 @@
       "difficulty": "beginner",
       "short_summary": "Carpals (8), metacarpals (5), and phalanges (14) per hand.",
       "reviewed_on": null,
-      "review_status": "draft"
+      "review_status": "draft",
+      "examples": [
+        {
+          "title": "Reading the dorsopalmar hand",
+          "modality": "X-ray (DP hand)",
+          "text": "Go round the soft-tissue outline first, then the joints, then the bones. Here every phalanx, metacarpal and carpal bone is intact, the joint spaces are even and the soft tissue is unbroken. Notice the thumb is not in the same projection as the fingers: it lies obliquely, so its joints look slightly rotated. That is normal on a DP hand, and it is why a dedicated thumb view is asked for when the thumb is the question.",
+          "url": "https://commons.wikimedia.org/wiki/File:X-ray_of_normal_hand_by_dorsoplantar_projection.jpg",
+          "source": "Wikimedia Commons"
+        }
+      ]
     },
     {
       "id": "pelvis",
@@ -1299,7 +1389,16 @@
       "difficulty": "intermediate",
       "short_summary": "Closed bony ring formed by innominate bones and sacrum protecting bladder, bowel, and iliac vessels.",
       "reviewed_on": null,
-      "review_status": "draft"
+      "review_status": "draft",
+      "examples": [
+        {
+          "title": "Reading a child's AP pelvis",
+          "modality": "X-ray (AP pelvis, pediatric)",
+          "text": "This is a three-year-old pelvis, so open growth plates are the normal picture: the triradiate cartilage is still open where ilium, ischium and pubis meet, and the symphysis and sacroiliac joints look wide next to an adult. The femoral heads are ossified and sit symmetrically in the acetabula. Draw Shenton's line along the medial femoral neck to the inferior pubic ramus; a broken line or a high hip is the finding to chase.",
+          "url": "https://commons.wikimedia.org/wiki/File:X-ray_of_the_pelvis_of_a_3_year_old_male_-_case_2_-_anteroposterior.jpg",
+          "source": "Wikimedia Commons"
+        }
+      ]
     },
     {
       "id": "femur",
@@ -1383,7 +1482,16 @@
       "difficulty": "intermediate",
       "short_summary": "Weight-bearing tibia, lateral fibula, and sesamoid patella forming the knee and ankle joints.",
       "reviewed_on": null,
-      "review_status": "draft"
+      "review_status": "draft",
+      "examples": [
+        {
+          "title": "Reading the AP knee",
+          "modality": "X-ray (AP knee)",
+          "text": "Read the joint space first, medial and lateral, then the femoral condyles and tibial plateau, then the patella superimposed over the femur. Here the two compartments are equal, the condyles are symmetric and the articular surfaces are smooth. Equal compartments mean the film is not rotated. One narrow compartment is cartilage loss; a vertical lucent line reaching the cortex is a fracture.",
+          "url": "https://commons.wikimedia.org/wiki/File:X-ray_of_a_normal_knee_by_anteroposterior_projection.jpg",
+          "source": "Wikimedia Commons"
+        }
+      ]
     },
     {
       "id": "deltoid",
@@ -2088,7 +2196,7 @@
       "yMax": 160,
       "s": {
         "tag": "ellipse",
-        "attrs": "cx=\"104\" cy=\"148\" rx=\"7\" ry=\"6\""
+        "attrs": "cx=\"104\" cy=\"148\" rx=\"10\" ry=\"8\""
       },
       "sum_en": "Supply the myocardium directly from the aortic root (LCA: LAD/LCx, and RCA).",
       "xr_en": "Occasionally shows heavy coronary calcification on lateral CXR.",
@@ -2408,6 +2516,10 @@
         [
           "SID",
           "180 cm"
+        ],
+        [
+          "IR",
+          "35×43 cm"
         ]
       ],
       "criteria_en": "Superimposed posterior ribs, open retrocardiac and retrosternal spaces.",
@@ -2513,7 +2625,7 @@
       ],
       "criteria_en": "Open IP and MCP joints with minimal metacarpal overlap.",
       "collimation": "Include fingertips to distal radius/ulna (~2.5 cm proximal to wrist).",
-      "exposure": "50–60 kVp, ~2–4 mAs, tabletop (no grid) — educational reference only; follow local protocol.",
+      "exposure": "50–60 kVp, ~2–4 mAs, tabletop (no grid) for the hand — educational reference only; follow local protocol.",
       "q": {
         "text": "What degree of oblique rotation is used for a PA oblique hand?",
         "opts": [
@@ -2544,7 +2656,7 @@
       ],
       "criteria_en": "All carpal bones plus distal radius and ulna clearly visible.",
       "collimation": "Mid-metacarpals distally to distal quarter of radius and ulna.",
-      "exposure": "50–60 kVp, ~2–4 mAs, tabletop (no grid) — educational reference only; follow local protocol.",
+      "exposure": "50–60 kVp, ~2–4 mAs, tabletop (no grid) for the wrist — educational reference only; follow local protocol.",
       "q": {
         "text": "Why are fingers slightly flexed on a PA wrist X-ray?",
         "opts": [
@@ -2664,6 +2776,10 @@
         [
           "SID",
           "102 cm"
+        ],
+        [
+          "IR",
+          "18×24 cm"
         ]
       ],
       "criteria_en": "Symmetric femoral/tibial condyles and open femorotibial joint space.",
@@ -2703,7 +2819,7 @@
       ],
       "criteria_en": "Tibiotalar joint open (mortise view), fibula and talus clear, both malleoli and about 5 cm of distal tibia/fibula included.",
       "collimation": "Include distal 5 cm of tibia/fibula through talus and calcaneal base.",
-      "exposure": "55–65 kVp, ~3–6 mAs, tabletop (no grid) — educational reference only; follow local protocol.",
+      "exposure": "55–65 kVp, ~3–6 mAs, tabletop (no grid) for the ankle — educational reference only; follow local protocol.",
       "q": {
         "text": "How much medial leg rotation turns an AP ankle into a mortise view?",
         "opts": [
@@ -2738,7 +2854,7 @@
       ],
       "criteria_en": "Open elbow joint, radial head slightly overlapping the ulna, epicondyles in profile, distal humerus and proximal forearm included.",
       "collimation": "Include distal humerus and proximal radius/ulna (~8 cm above and below joint).",
-      "exposure": "55–65 kVp, ~3–6 mAs, tabletop (no grid) — educational reference only; follow local protocol.",
+      "exposure": "55–65 kVp, ~3–6 mAs, tabletop (no grid) for the elbow — educational reference only; follow local protocol.",
       "q": {
         "text": "How must the humeral epicondyles sit for a true AP elbow?",
         "opts": [
@@ -2829,7 +2945,7 @@
           "Lateral flexed 20°–30°"
         ],
         [
-          "Angulation",
+          "CR",
           "5°–7° Cephalad"
         ],
         [
@@ -3231,11 +3347,11 @@
         },
         {
           "label": "Myelography, Lec 3",
-          "url": "https://youtu.be/vpokfjEhJw8"
+          "url": "https://youtu.be/Ql7p3SUmhHI"
         },
         {
           "label": "X-ray and CT Spine, Lec 4",
-          "url": "https://youtu.be/RYvOeRzEKLg"
+          "url": "https://youtu.be/i6Jz9qz9LsY"
         }
       ]
     },
@@ -3250,11 +3366,11 @@
         },
         {
           "label": "Radiation Risk, Lec 2–3",
-          "url": "https://youtu.be/3yqWs3s53Ag"
+          "url": "https://youtu.be/tx07hA_qqWM"
         },
         {
           "label": "Radiation Risk, Lec 4",
-          "url": "https://youtu.be/-C_nwNkajo8"
+          "url": "https://youtu.be/Qh3v6tAEKAc"
         }
       ]
     },
@@ -3265,11 +3381,11 @@
       "links": [
         {
           "label": "Brain MRI, Lec 2",
-          "url": "https://youtu.be/Ql7p3SUmhHI"
+          "url": "https://youtu.be/vpokfjEhJw8"
         },
         {
           "label": "MRI of Cervical and Lumbar Spine, Lec 5",
-          "url": "https://youtu.be/sK_nrNhauNw"
+          "url": "https://youtu.be/3yqWs3s53Ag"
         }
       ]
     },
@@ -3280,51 +3396,27 @@
       "links": [
         {
           "label": "Ultrasound Physics Review, Lec 1",
-          "url": "https://youtu.be/h4x24GPgQmI"
-        },
-        {
-          "label": "Ultrasound Physics Review, Lec 2",
           "url": "https://youtu.be/pRscG6gjsQs"
         },
         {
-          "label": "Ultrasound Equipment, Lec 1",
-          "url": "https://youtu.be/tx07hA_qqWM"
+          "label": "Ultrasound Physics Review, Lec 2",
+          "url": "https://youtu.be/h4x24GPgQmI"
         },
         {
-          "label": "Ultrasound Equipment, Lec 2",
+          "label": "Ultrasound Equipment, Lec 1",
           "url": "https://youtu.be/V3O3ymCh9es"
         },
         {
-          "label": "Ultrasound Equipment, Lec 3",
+          "label": "Ultrasound Equipment, Lec 2",
           "url": "https://youtu.be/PLqRB7OXzFw"
         },
         {
+          "label": "Ultrasound Equipment, Lec 3",
+          "url": "https://youtu.be/sK_nrNhauNw"
+        },
+        {
           "label": "Ultrasound Equipment, Lec 4",
-          "url": "https://youtu.be/Qh3v6tAEKAc"
-        },
-        {
-          "label": "Ultrasound Equipment, Lec 5",
-          "url": "https://youtu.be/IN2GAuI9egQ"
-        },
-        {
-          "label": "Ultrasound Equipment, Lec 6",
-          "url": "https://youtu.be/nyz6lTfy1o8"
-        },
-        {
-          "label": "Ultrasound Equipment, Lec 7",
-          "url": "https://youtu.be/HcyBNdApgRc"
-        },
-        {
-          "label": "Ultrasound Equipment, Lec 8",
-          "url": "https://youtu.be/gpYc12NEmik"
-        },
-        {
-          "label": "Ultrasound Equipment, Lec 9",
-          "url": "https://youtu.be/ekyI1V2z0Ns"
-        },
-        {
-          "label": "Ultrasound Equipment, Lec 10",
-          "url": "https://youtu.be/QdvI4eaRxuQ"
+          "url": "https://youtu.be/VNjtA8-X740"
         }
       ]
     },
@@ -3358,19 +3450,19 @@
       "links": [
         {
           "label": "Radiography of Skull, Lec 1",
-          "url": "https://youtu.be/nqgyp7umBuo"
+          "url": "https://youtu.be/4KLGFuoTrKU"
         },
         {
           "label": "Radiography of Skull, Lec 2",
-          "url": "https://youtu.be/jnAECoZ9LwY"
-        },
-        {
-          "label": "Radiography of Skull, Lec 3",
           "url": "https://youtu.be/SqsdUoKyGt8"
         },
         {
+          "label": "Radiography of Skull, Lec 3",
+          "url": "https://youtu.be/jnAECoZ9LwY"
+        },
+        {
           "label": "Radiography of Skull, Lec 5",
-          "url": "https://youtu.be/4KLGFuoTrKU"
+          "url": "https://youtu.be/nqgyp7umBuo"
         }
       ]
     },
@@ -3381,11 +3473,11 @@
       "links": [
         {
           "label": "Special Radiographic Examinations, Lec 1",
-          "url": "https://youtu.be/i6Jz9qz9LsY"
+          "url": "https://youtu.be/RYvOeRzEKLg"
         },
         {
           "label": "Salivary Glands, Lec 6",
-          "url": "https://youtu.be/VNjtA8-X740"
+          "url": "https://youtu.be/-C_nwNkajo8"
         }
       ]
     }
@@ -3397,6 +3489,16 @@
       "finding": "Absent peripheral vascular markings, visible visceral pleural line, hyperlucent hemithorax, contralateral mediastinal shift.",
       "normalCompare": "Normal PA chest shows vascular markings extending to the chest wall and midline trachea.",
       "pearl": "Emergency! Do not delay decompression for CT if hemodynamically unstable.",
+      "q": {
+        "text": "On an erect chest film, which finding turns a pneumothorax into a tension pneumothorax?",
+        "opts": [
+          "Mediastinal shift away from the hyperlucent side",
+          "A visible visceral pleural line",
+          "A small apical lucency only"
+        ],
+        "ans": 0,
+        "exp": "The pleural line and absent markings only say there is air in the pleural space. Tension is the pressure: the mediastinum is pushed to the other side. Without shift it is a simple pneumothorax, however large."
+      },
       "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Pneumothorax_CXR.jpg?width=960",
       "page": "https://commons.wikimedia.org/wiki/File:Pneumothorax_CXR.jpg",
       "source": "Wikimedia Commons (CC BY-SA 2.5)",
@@ -3411,6 +3513,16 @@
       "finding": "Biconvex (lens-shaped) hyperdense collection not crossing cranial sutures; often associated with temporal bone fracture.",
       "normalCompare": "Subdural hemorrhage is typically crescent-shaped and can cross sutures.",
       "pearl": "Classically linked to middle meningeal artery injury; may present with a lucid interval.",
+      "q": {
+        "text": "Which shape and boundary pattern on CT points to an epidural rather than a subdural collection?",
+        "opts": [
+          "Biconvex, stopping at the cranial sutures",
+          "Crescentic, crossing the sutures",
+          "A wedge inside the brain parenchyma"
+        ],
+        "ans": 0,
+        "exp": "An epidural haematoma is arterial and strips the dura from bone, so it is lens-shaped and cannot cross a suture where the dura is tethered. A subdural is venous, spreads along the surface and crosses sutures but stops at the falx."
+      },
       "src": "https://commons.wikimedia.org/wiki/Special:FilePath/EpiduralHematoma.jpg?width=960",
       "page": "https://commons.wikimedia.org/wiki/File:EpiduralHematoma.jpg",
       "source": "Wikimedia Commons (CC BY-SA 4.0, James Heilman, MD)",
@@ -3425,6 +3537,16 @@
       "finding": "Central dilated loops (>3 cm) with valvulae conniventes and multiple air-fluid levels.",
       "normalCompare": "Normal bowel shows minimal gas without step-ladder air-fluid levels or marked dilation.",
       "pearl": "Look for a transition point on CT to help identify adhesion, hernia, or mass.",
+      "q": {
+        "text": "On an erect abdominal film, which pattern means obstruction rather than ileus?",
+        "opts": [
+          "Dilated central loops with multiple air-fluid levels and little colonic gas",
+          "Generalised gas throughout small bowel and colon",
+          "A single gastric bubble with normal calibre bowel"
+        ],
+        "ans": 0,
+        "exp": "Obstruction distends the bowel upstream of the block, so the loops are central and the levels sit at different heights, while the colon beyond is empty. Ileus distends everything, colon included, without a transition."
+      },
       "src": "https://commons.wikimedia.org/wiki/Special:FilePath/1._Bowel-obstruction-x-ray.jpg?width=960",
       "page": "https://commons.wikimedia.org/wiki/File:1._Bowel-obstruction-x-ray.jpg",
       "source": "Wikimedia Commons (CC BY-SA 4.0, Igboeze)",
@@ -3439,6 +3561,16 @@
       "finding": "Crescent-shaped (concave) hyperdense extra-axial collection that crosses cranial sutures but respects dural reflections (falx/tentorium).",
       "normalCompare": "Normal brain shows symmetric sulci closely apposed to the inner table of the skull with midline septum pellucidum.",
       "pearl": "Unlike epidural hematoma (lens-shaped, arterial), subdural hematomas typically result from torn bridging veins.",
+      "q": {
+        "text": "Which feature on CT favours a subdural over an epidural haematoma?",
+        "opts": [
+          "Crescent shape that crosses sutures but stops at the falx",
+          "Lens shape that stops at sutures",
+          "Hyperdensity confined to one gyrus"
+        ],
+        "ans": 0,
+        "exp": "Blood in the subdural space spreads freely over the hemisphere, so it crosses sutures and is stopped only by the dural reflections, the falx and the tentorium. The lens shape that respects sutures belongs to the epidural."
+      },
       "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Ct-scan_of_the_brain_with_an_subdural_hematoma.jpg?width=960",
       "page": "https://commons.wikimedia.org/wiki/File:Ct-scan_of_the_brain_with_an_subdural_hematoma.jpg",
       "source": "Wikimedia Commons (CC BY-SA 3.0, Lucien Monfils)",
@@ -3453,6 +3585,16 @@
       "finding": "Intraluminal low-attenuation filling defect within the pulmonary artery; possible saddle embolus and RV/LV ratio > 1.0.",
       "normalCompare": "Normal CTPA shows homogeneous bright contrast filling all lobar and segmental pulmonary arteries.",
       "pearl": "RV/LV ratio > 0.9–1.0 on axial CT indicates acute right heart strain and higher short-term risk.",
+      "q": {
+        "text": "What is the direct sign of pulmonary embolism on a CT pulmonary angiogram?",
+        "opts": [
+          "A low-attenuation filling defect inside the contrast-filled pulmonary artery",
+          "A wedge-shaped opacity at the lung base",
+          "A widened mediastinum"
+        ],
+        "ans": 0,
+        "exp": "The clot itself is the filling defect. A wedge-shaped peripheral opacity is Hampton's hump, an indirect sign of infarction, and a raised right-to-left ventricular ratio reports strain rather than the clot."
+      },
       "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Pulmonary_embolism_CTPA.JPEG?width=960",
       "page": "https://commons.wikimedia.org/wiki/File:Pulmonary_embolism_CTPA.JPEG",
       "source": "Wikimedia Commons (CC BY 2.0, Myat & Ahsan)",
@@ -3467,6 +3609,16 @@
       "finding": "Crescent of free intraperitoneal air beneath the right (and sometimes left) hemidiaphragm.",
       "normalCompare": "Normal erect CXR shows homogeneous soft-tissue liver density directly under the right hemidiaphragm.",
       "pearl": "Patient should sit upright for ~10 minutes prior to exposure; left lateral decubitus is used if unable to stand.",
+      "q": {
+        "text": "On an erect chest film, what does free intraperitoneal air look like?",
+        "opts": [
+          "A thin crescent of lucency under a hemidiaphragm that does not follow bowel",
+          "A round lucency inside the stomach bubble",
+          "A horizontal line across the liver"
+        ],
+        "ans": 0,
+        "exp": "Free air rises to the highest point, which is under the diaphragm, and it outlines the outside of the bowel rather than sitting inside it. The gastric bubble is inside the stomach, and a horizontal line in the liver is not air."
+      },
       "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Pneumoperitoneum_chest_X-ray.jpg?width=960",
       "page": "https://commons.wikimedia.org/wiki/File:Pneumoperitoneum_chest_X-ray.jpg",
       "source": "Wikimedia Commons (CC BY 2.0, Bill Rhodes)",
@@ -3481,6 +3633,16 @@
       "finding": "Non-compressible dilated appendix (> 6 mm diameter), wall thickening (> 2 mm), periappendiceal fat stranding, possible appendicolith.",
       "normalCompare": "Normal appendix is < 6 mm, compressible, often air-filled without surrounding fat inflammation.",
       "pearl": "In pregnant patients or children, start with ultrasound (or MRI) to avoid ionizing radiation.",
+      "q": {
+        "text": "Which measurement is the usual threshold for an abnormal appendix?",
+        "opts": [
+          "Diameter greater than 6 mm",
+          "Length greater than 6 cm",
+          "Wall thickness greater than 1 mm"
+        ],
+        "ans": 0,
+        "exp": "A normal appendix is under 6 mm and compressible. Wall thickening over 2 mm, fat stranding and an appendicolith support the diagnosis, but the diameter is the number to quote."
+      },
       "src": "https://commons.wikimedia.org/wiki/Special:FilePath/CT_scan_of_the_abdomen_showing_acute_appendicitis.jpg?width=960",
       "page": "https://commons.wikimedia.org/wiki/File:CT_scan_of_the_abdomen_showing_acute_appendicitis.jpg",
       "source": "Wikimedia Commons (CC BY-SA 4.0, Cerevisae)",
@@ -3495,6 +3657,16 @@
       "finding": "Gallstones with gallbladder wall thickening (> 3 mm), pericholecystic fluid, and positive sonographic Murphy sign.",
       "normalCompare": "Normal fasting gallbladder is thin-walled (< 3 mm) with anechoic bile and no focal tenderness.",
       "pearl": "Ultrasound is first-line; hepatobiliary (HIDA) scan is reserved for equivocal cases.",
+      "q": {
+        "text": "Which combination supports acute cholecystitis on ultrasound?",
+        "opts": [
+          "Stones with wall thickening over 3 mm, pericholecystic fluid and a positive Murphy sign",
+          "Stones in a thin-walled gallbladder with no tenderness",
+          "Sludge alone with a normal wall"
+        ],
+        "ans": 0,
+        "exp": "Stones alone are common and prove nothing. The diagnosis needs inflammation: a wall over 3 mm, fluid around the gallbladder, and focal tenderness over it during the scan."
+      },
       "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Acute_cholecystitis_as_seen_on_ultrasound_axial_view.jpg?width=960",
       "page": "https://commons.wikimedia.org/wiki/File:Acute_cholecystitis_as_seen_on_ultrasound_axial_view.jpg",
       "source": "Wikimedia Commons (CC BY-SA 4.0, Cerevisae)",
@@ -3509,6 +3681,16 @@
       "finding": "Radiolucent fracture line across the scaphoid waist; early films may be occult with subtle scaphoid fat-pad obliteration.",
       "normalCompare": "Normal scaphoid shows smooth cortical margins and clear parallel soft-tissue fat stripe.",
       "pearl": "Retrograde blood supply places proximal-pole fractures at high risk of avascular necrosis (AVN).",
+      "q": {
+        "text": "Why is a scaphoid waist fracture dangerous even when the first film looks normal?",
+        "opts": [
+          "Its blood supply enters distally, so a proximal fracture risks avascular necrosis",
+          "It always dislocates the wrist",
+          "It heals too fast to be seen"
+        ],
+        "ans": 0,
+        "exp": "The scaphoid is fed from its distal end, so a break at the waist cuts off the proximal pole. That is why a tender scaphoid with a normal film is immobilised and re-imaged rather than discharged."
+      },
       "src": "https://commons.wikimedia.org/wiki/Special:FilePath/X-ray_of_scaphoid_fracture.png?width=960",
       "page": "https://commons.wikimedia.org/wiki/File:X-ray_of_scaphoid_fracture.png",
       "source": "Wikimedia Commons (CC BY 3.0, Gilo1969)",
@@ -3523,6 +3705,16 @@
       "finding": "Straight fat-fluid level in the suprapatellar pouch above the joint space, indicating marrow fat leakage.",
       "normalCompare": "Normal lateral knee shows no suprapatellar effusion or layered lucency.",
       "pearl": "CT is recommended to map articular step-off and depression before surgical fixation.",
+      "q": {
+        "text": "What does a straight fat-fluid level in the suprapatellar pouch mean after knee trauma?",
+        "opts": [
+          "Marrow fat has escaped into the joint, so an intra-articular fracture is present",
+          "A simple effusion with no fracture",
+          "Air has entered through a wound"
+        ],
+        "ans": 0,
+        "exp": "Fat floats on blood. Marrow fat only reaches the joint through broken bone, so a lipohaemarthrosis on a horizontal-beam lateral is a fracture sign even when the fracture line is not visible."
+      },
       "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Lipohemarthrosis.png?width=960",
       "page": "https://commons.wikimedia.org/wiki/File:Lipohemarthrosis.png",
       "source": "Wikimedia Commons (CC BY-SA 3.0, Doc James)",
@@ -3538,6 +3730,16 @@
       "finding": "Homogeneous airspace consolidation confined to a lobe with visible air bronchograms and no significant volume loss.",
       "normalCompare": "Normal lung parenchyma appears radiolucent with crisp vascular markings and clear costophrenic angles.",
       "pearl": "Use the silhouette sign to localize the lobe: loss of right heart border indicates right middle lobe; loss of hemidiaphragm suggests lower lobe.",
+      "q": {
+        "text": "Consolidation with air bronchograms and no volume loss, and the right heart border is lost. Which lobe is it?",
+        "opts": [
+          "Right middle lobe",
+          "Right lower lobe",
+          "Left upper lobe"
+        ],
+        "ans": 0,
+        "exp": "The silhouette sign localises by what disappears. The right middle lobe touches the right heart border, so the border goes. A lower-lobe process erases the hemidiaphragm instead."
+      },
       "src": "",
       "page": "",
       "source": "",
@@ -3552,6 +3754,16 @@
       "finding": "CT excludes hemorrhage and may show early loss of gray-white differentiation or hyperdense MCA sign; MRI DWI shows restricted diffusion (bright).",
       "normalCompare": "Normal brain shows symmetric gray-white matter differentiation, patent cisterns, and no diffusion restriction.",
       "pearl": "Non-contrast CT is always first-line to rule out hemorrhage rapidly before reperfusion therapy.",
+      "q": {
+        "text": "Why is a non-contrast CT the first study in suspected acute stroke?",
+        "opts": [
+          "To exclude haemorrhage before any reperfusion decision",
+          "To show the infarct within the first minutes",
+          "To measure the length of the clot"
+        ],
+        "ans": 0,
+        "exp": "Treatment thins the blood, so bleeding must be excluded first, and CT does that within minutes. Early ischaemia may show only loss of grey-white differentiation; the infarct itself is seen on diffusion MRI."
+      },
       "src": "",
       "page": "",
       "source": "",
@@ -3566,6 +3778,16 @@
       "finding": "Focal or diffuse pancreatic enlargement with peripancreatic fat stranding, fluid collections, or non-enhancing necrotic areas.",
       "normalCompare": "Normal pancreas has smooth lobulated margins, uniform enhancement, and clean surrounding retroperitoneal fat.",
       "pearl": "Early CT is often reserved for diagnostic uncertainty or suspected complications; diagnosis is primarily clinical and biochemical (lipase).",
+      "q": {
+        "text": "When is CT most useful in acute pancreatitis?",
+        "opts": [
+          "When the diagnosis is unclear or a complication such as necrosis is suspected",
+          "On the first day in every patient",
+          "Only after surgery"
+        ],
+        "ans": 0,
+        "exp": "The diagnosis is clinical and biochemical, with lipase. Early CT rarely changes management and underestimates necrosis, which takes days to declare itself."
+      },
       "src": "",
       "page": "",
       "source": "",
@@ -3580,6 +3802,16 @@
       "finding": "High-attenuation calcified focus along the renal pelvis or ureter, often with upstream hydronephrosis and perinephric fat stranding.",
       "normalCompare": "Normal collecting system is symmetric with no radiopaque stones, no pelvicalyceal dilation, and clean perinephric fat.",
       "pearl": "Non-contrast low-dose CT is the gold standard for stone detection; ultrasound is preferred first-line in pregnancy and children.",
+      "q": {
+        "text": "Which is the first-line test for a suspected ureteric stone in a healthy non-pregnant adult?",
+        "opts": [
+          "Non-contrast CT of the kidneys, ureters and bladder",
+          "Intravenous urography",
+          "A plain abdominal film alone"
+        ],
+        "ans": 0,
+        "exp": "Non-contrast CT finds almost every stone whatever its composition, shows obstruction and gives the alternative diagnosis. Plain film misses radiolucent stones; ultrasound is the first choice in pregnancy and in children."
+      },
       "src": "",
       "page": "",
       "source": "",
@@ -3594,6 +3826,16 @@
       "finding": "Humeral head displaced anteriorly and inferiorly (subcoracoid) relative to the glenoid fossa, leaving an empty glenoid.",
       "normalCompare": "Normal AP and Y-views show the humeral head centered symmetrically over the glenoid fossa.",
       "pearl": "Always inspect for associated Hill-Sachs impaction fracture (posterolateral humeral head) and bony Bankart lesion (anteroinferior glenoid).",
+      "q": {
+        "text": "On a scapular Y view, where does the humeral head sit in an anterior dislocation?",
+        "opts": [
+          "Anterior and inferior to the glenoid",
+          "Centred on the glenoid",
+          "Posterior to the glenoid"
+        ],
+        "ans": 0,
+        "exp": "The Y shows the glenoid as the centre of the Y. In an anterior dislocation the head moves forward and down, usually under the coracoid. Centred on the glenoid is the normal shoulder."
+      },
       "src": "",
       "page": "",
       "source": "",
@@ -3608,6 +3850,16 @@
       "finding": "Extra-articular distal radius fracture with dorsal angulation, dorsal displacement, and shortening producing the classic dinner-fork deformity.",
       "normalCompare": "Normal lateral wrist shows slight volar tilt of the distal radius articular surface (~11°).",
       "pearl": "Evaluate distal radioulnar joint alignment, radial inclination, and associated ulnar styloid avulsion fracture.",
+      "q": {
+        "text": "Which deformity describes a Colles fracture?",
+        "opts": [
+          "Dorsal angulation and dorsal displacement of the distal fragment",
+          "Volar angulation and volar displacement of the distal fragment",
+          "An intra-articular fragment with no displacement"
+        ],
+        "ans": 0,
+        "exp": "Colles is dorsal: the distal fragment tilts and shifts backwards, giving the dinner-fork shape. Volar angulation is a Smith fracture, the reverse injury."
+      },
       "src": "",
       "page": "",
       "source": "",
@@ -3764,7 +4016,7 @@
       "yMax": 430,
       "src": "https://commons.wikimedia.org/wiki/Special:FilePath/X-ray_of_a_normal_knee_by_anteroposterior_projection.jpg?width=960",
       "caption": "Normal knee radiograph — anteroposterior (AP) projection.",
-      "source": "Wikimedia Commons (CC0 1.0)",
+      "source": "Mikael Häggström, M.D. · Wikimedia Commons (CC0 1.0)",
       "page": "https://commons.wikimedia.org/wiki/File:X-ray_of_a_normal_knee_by_anteroposterior_projection.jpg",
       "license_status": "verified_in_source_text",
       "reviewed_on": null,
@@ -3778,7 +4030,7 @@
       "yMax": 352,
       "src": "https://commons.wikimedia.org/wiki/Special:FilePath/X-ray_of_a_normal_knee_by_lateral_projection.jpg?width=960",
       "caption": "Normal knee radiograph — lateral projection showing distal femur, patella, and proximal tibia.",
-      "source": "Wikimedia Commons (CC0 1.0)",
+      "source": "Mikael Häggström, M.D. · Wikimedia Commons (CC0 1.0)",
       "page": "https://commons.wikimedia.org/wiki/File:X-ray_of_a_normal_knee_by_lateral_projection.jpg",
       "license_status": "verified_in_source_text",
       "reviewed_on": null,
@@ -3804,7 +4056,7 @@
       "modality": "X-ray",
       "src": "https://commons.wikimedia.org/wiki/Special:FilePath/X-ray_of_normal_hand_by_dorsoplantar_projection.jpg?width=960",
       "caption": "Dorsoplantar radiograph of a normal hand showing carpal, metacarpal, and phalangeal bones",
-      "source": "Wikimedia Commons (CC0)",
+      "source": "Mikael Häggström, M.D. · Wikimedia Commons (CC0 1.0)",
       "page": "https://commons.wikimedia.org/wiki/File:X-ray_of_normal_hand_by_dorsoplantar_projection.jpg",
       "yMin": 260,
       "yMax": 298,
@@ -3817,8 +4069,8 @@
       "organ": "skull",
       "modality": "CT",
       "src": "https://commons.wikimedia.org/wiki/Special:FilePath/CT_of_a_normal_brain,_coronal_12.png?width=960",
-      "caption": "Coronal non-contrast CT of a normal head and cranial vault",
-      "source": "Wikimedia Commons (CC0)",
+      "caption": "Coronal non-contrast CT through the orbits: the globes, the ethmoid air cells, the nasal septum and the frontal bone, with a scout panel showing where the slice was taken. For the vault, see the plain skull film on this card.",
+      "source": "Mikael Häggström, M.D. · Wikimedia Commons (CC0 1.0)",
       "page": "https://commons.wikimedia.org/wiki/File:CT_of_a_normal_brain,_coronal_12.png",
       "yMin": 12,
       "yMax": 68,
@@ -3846,7 +4098,7 @@
       "modality": "X-ray",
       "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Y-projection_X-ray_of_a_normal_shoulder.jpg?width=960",
       "caption": "Scapular Y-view radiograph of a normal shoulder (glenoid, coracoid, acromion, humeral head)",
-      "source": "Wikimedia Commons (CC0)",
+      "source": "Mikael Häggström · Wikimedia Commons (CC0 1.0)",
       "page": "https://commons.wikimedia.org/wiki/File:Y-projection_X-ray_of_a_normal_shoulder.jpg",
       "yMin": 102,
       "yMax": 152,
@@ -3902,7 +4154,7 @@
       "modality": "CT",
       "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Drawing_and_CT_Scan_of_Normal_Epiglottis_and_Surrounding_Structures.png?width=960",
       "caption": "Sagittal CT and labeled anatomy of normal pharynx, epiglottis, trachea, and esophagus",
-      "source": "Wikimedia Commons (Public domain)",
+      "source": "Carl Ernest Bock and Mikael Häggström · Wikimedia Commons (Public domain)",
       "page": "https://commons.wikimedia.org/wiki/File:Drawing_and_CT_Scan_of_Normal_Epiglottis_and_Surrounding_Structures.png",
       "yMin": 72,
       "yMax": 120,
@@ -3997,11 +4249,11 @@
     },
     {
       "organ": "pancreas",
-      "modality": "MRI",
+      "modality": "CT",
       "yMin": 198,
       "yMax": 214,
       "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Normal_Pancreas_VS_Pancreatic_Agenesis.png?width=960",
-      "caption": "MRI comparison of a normal pancreas versus dorsal pancreatic agenesis.",
+      "caption": "Axial contrast CT comparison: a normal pancreas (top) against dorsal pancreatic agenesis (bottom), where only the head and uncinate process formed.",
       "source": "ChocChocsugarsugar · Wikimedia Commons (CC BY-SA 4.0)",
       "page": "https://commons.wikimedia.org/wiki/File:Normal_Pancreas_VS_Pancreatic_Agenesis.png",
       "license_status": "verified_in_source_text",
@@ -4128,7 +4380,7 @@
       "yMax": 66,
       "src": "https://commons.wikimedia.org/wiki/Special:FilePath/MRI_brain_sagittal_section.jpg?width=960",
       "caption": "Midline sagittal brain MRI cleanly showing the normal cerebellum, fourth ventricle, and brainstem.",
-      "source": "Wikimedia Commons (CC BY-SA 2.0)",
+      "source": "everyone's idle · Wikimedia Commons (CC BY-SA 2.0)",
       "page": "https://commons.wikimedia.org/wiki/File:MRI_brain_sagittal_section.jpg",
       "license_status": "verified_in_source_text",
       "reviewed_on": null,
@@ -4170,7 +4422,7 @@
       "yMax": 144,
       "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Subacromial_Impingement_with_Supraspinatus_Rupture.jpg?width=960",
       "caption": "Shoulder MRI demonstrating subacromial impingement with a partial supraspinatus tendon tear (teaching example).",
-      "source": "Wikimedia Commons (CC BY-SA 4.0)",
+      "source": "RSatUSZ · Wikimedia Commons (CC BY-SA 4.0)",
       "page": "https://commons.wikimedia.org/wiki/File:Subacromial_Impingement_with_Supraspinatus_Rupture.jpg",
       "license_status": "verified_in_source_text",
       "reviewed_on": null,
@@ -4183,7 +4435,7 @@
       "yMin": 356,
       "yMax": 428,
       "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Achillessehnenruptur_Sono.jpg?width=960",
-      "caption": "Ultrasound of an Achilles tendon rupture showing tendon fiber discontinuity (red line; teaching example).",
+      "caption": "Achilles tendon rupture: longitudinal ultrasound of the tendon on the right, with the red line at the tear, beside the lateral ankle radiograph from the same examination on the left.",
       "source": "Hellerhoff · Wikimedia Commons (CC BY-SA 3.0)",
       "page": "https://commons.wikimedia.org/wiki/File:Achillessehnenruptur_Sono.jpg",
       "license_status": "verified_in_source_text",
@@ -4254,7 +4506,7 @@
       "yMax": 152,
       "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Subacromial_Impingement_with_Supraspinatus_Rupture.jpg?width=960",
       "caption": "Coronal shoulder MRI showing the lateral deltoid muscle contour and subdeltoid space alongside supraspinatus impingement (teaching example).",
-      "source": "Wikimedia Commons (CC BY-SA 4.0)",
+      "source": "RSatUSZ · Wikimedia Commons (CC BY-SA 4.0)",
       "page": "https://commons.wikimedia.org/wiki/File:Subacromial_Impingement_with_Supraspinatus_Rupture.jpg",
       "license_status": "verified_in_source_text",
       "reviewed_on": null,
@@ -4322,7 +4574,7 @@
       "modality": "CT",
       "src": "https://commons.wikimedia.org/wiki/Special:FilePath/CT_of_a_normal_abdomen_and_pelvis,_axial_plane_1.png?width=960",
       "page": "https://commons.wikimedia.org/wiki/File:CT_of_a_normal_abdomen_and_pelvis,_axial_plane_1.png",
-      "caption": "Normal axial CT at the level of the heart: both lungs, the four cardiac chambers, descending aorta and vertebral body.",
+      "caption": "Normal axial CT at the level of the heart: both lungs, the cardiac chambers seen at this slice, the descending aorta and the vertebral body.",
       "source": "Mikael Häggström, M.D. · Wikimedia Commons (CC0 1.0)",
       "licence": "CC0 1.0",
       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
@@ -4407,7 +4659,7 @@
       "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Computed_tomography_of_human_brain_(14).png?width=960",
       "page": "https://commons.wikimedia.org/wiki/File:Computed_tomography_of_human_brain_(14).png",
       "caption": "Normal non-contrast head CT at the level of the lateral ventricles: grey and white matter, ventricles, falx and skull vault.",
-      "source": "Mikael Häggström, M.D. · Wikimedia Commons (CC0 1.0)",
+      "source": "Department of Radiology, Uppsala University Hospital (uploaded by Mikael Häggström) · Wikimedia Commons (CC0 1.0)",
       "licence": "CC0 1.0",
       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
       "yMin": 16,
@@ -4421,7 +4673,7 @@
       "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Computed_tomography_of_human_brain_(8).png?width=960",
       "page": "https://commons.wikimedia.org/wiki/File:Computed_tomography_of_human_brain_(8).png",
       "caption": "Normal non-contrast head CT through the posterior fossa: both cerebellar hemispheres and the brainstem, with the orbits in front.",
-      "source": "Mikael Häggström, M.D. · Wikimedia Commons (CC0 1.0)",
+      "source": "Department of Radiology, Uppsala University Hospital (uploaded by Mikael Häggström) · Wikimedia Commons (CC0 1.0)",
       "licence": "CC0 1.0",
       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
       "yMin": 42,
@@ -4848,6 +5100,132 @@
       "reviewed_on": null,
       "licence": "CC BY-SA 4.0",
       "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+      "organ": "skull",
+      "modality": "X-ray",
+      "yMin": 12,
+      "yMax": 68,
+      "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Cephalometric_radiograph.JPG?width=960",
+      "caption": "Lateral skull radiograph: the vault, the base of the skull, the facial bones and the mandible in profile, with the soft-tissue outline of the face in front of them.",
+      "source": "ANUG · Wikimedia Commons (CC BY-SA 4.0)",
+      "page": "https://commons.wikimedia.org/wiki/File:Cephalometric_radiograph.JPG",
+      "license_status": "verified_in_source_text",
+      "reviewed_on": null,
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+      "organ": "mandible",
+      "modality": "CT",
+      "yMin": 55,
+      "yMax": 82,
+      "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Stafne_defect_CT_axial.jpg?width=960",
+      "caption": "Axial CT at the level of the mandible: the body and both rami with the teeth in place. The arrow marks a Stafne defect, a harmless rounded cavity in the inner cortex below the mandibular canal.",
+      "source": "Coronation Dental Specialty Group · Wikimedia Commons (CC BY 3.0)",
+      "page": "https://commons.wikimedia.org/wiki/File:Stafne_defect_CT_axial.jpg",
+      "license_status": "verified_in_source_text",
+      "reviewed_on": null,
+      "licence": "CC BY 3.0",
+      "licence_url": "https://creativecommons.org/licenses/by/3.0"
+    },
+    {
+      "organ": "hand_bones",
+      "modality": "CT",
+      "yMin": 260,
+      "yMax": 298,
+      "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Carpal-boss-ct-sag.jpg?width=960",
+      "caption": "Two sagittal CT reformats through the wrist: the carpal bones and the bases of the metacarpals. The arrow points to a carpal boss, a bony bump where the second and third metacarpals meet the carpus.",
+      "source": "Hellerhoff · Wikimedia Commons (CC BY-SA 3.0)",
+      "page": "https://commons.wikimedia.org/wiki/File:Carpal-boss-ct-sag.jpg",
+      "license_status": "verified_in_source_text",
+      "reviewed_on": null,
+      "licence": "CC BY-SA 3.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+      "organ": "scapula",
+      "modality": "MRI",
+      "yMin": 102,
+      "yMax": 152,
+      "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Shoulder_MRI_141806.png?width=960",
+      "caption": "Axial shoulder MRI: the glenoid and the body of the scapula behind the humeral head, with the deltoid and the rotator cuff muscles wrapped around them.",
+      "source": "Nevit Dilmen · Wikimedia Commons (CC BY-SA 3.0)",
+      "page": "https://commons.wikimedia.org/wiki/File:Shoulder_MRI_141806.png",
+      "license_status": "verified_in_source_text",
+      "reviewed_on": null,
+      "licence": "CC BY-SA 3.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+      "organ": "humerus",
+      "modality": "MRI",
+      "yMin": 108,
+      "yMax": 195,
+      "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Okkulte_Fraktur_Humerus_Roentgen_MRT.jpg?width=960",
+      "caption": "An occult fracture of the humeral head: the radiograph (left) looks normal, while the MRI (centre and right) shows the bone oedema and the fracture line. This is the case MRI is ordered for.",
+      "source": "Hellerhoff · Wikimedia Commons (CC BY-SA 3.0)",
+      "page": "https://commons.wikimedia.org/wiki/File:Okkulte_Fraktur_Humerus_Roentgen_MRT.jpg",
+      "license_status": "verified_in_source_text",
+      "reviewed_on": null,
+      "licence": "CC BY-SA 3.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+      "organ": "ribs_sternum",
+      "modality": "CT",
+      "yMin": 106,
+      "yMax": 190,
+      "src": "https://commons.wikimedia.org/wiki/Special:FilePath/PfracturedribCT.png?width=960",
+      "caption": "Axial chest CT: the ribs in cross-section around the lungs, with a fracture of one rib circled at the back. The sternum sits in front, where the two sides of the rib cage meet.",
+      "source": "James Heilman, MD · Wikimedia Commons (CC BY-SA 3.0)",
+      "page": "https://commons.wikimedia.org/wiki/File:PfracturedribCT.png",
+      "license_status": "verified_in_source_text",
+      "reviewed_on": null,
+      "licence": "CC BY-SA 3.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+      "organ": "quadriceps",
+      "modality": "CT",
+      "yMin": 284,
+      "yMax": 352,
+      "src": "https://commons.wikimedia.org/wiki/Special:FilePath/CT_scan_of_right_thigh,_showing_inflammatory_stranding_and_low_attenuation_in_vastus_latralis_(arrow).webp?width=960",
+      "caption": "Coronal CT of the thigh: the quadriceps group around the femur. The arrow marks the vastus lateralis, one of the four muscles of the group, with inflamed tissue around it.",
+      "source": "GA Naqvi, SA Malik and W Jan · Wikimedia Commons (CC BY 4.0)",
+      "page": "https://commons.wikimedia.org/wiki/File:CT_scan_of_right_thigh,_showing_inflammatory_stranding_and_low_attenuation_in_vastus_latralis_(arrow).webp",
+      "license_status": "verified_in_source_text",
+      "reviewed_on": null,
+      "licence": "CC BY 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0"
+    },
+    {
+      "organ": "quadriceps",
+      "modality": "US",
+      "yMin": 284,
+      "yMax": 352,
+      "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Ultrasound_img_of_vastus_lateralis_strain_1.png?width=960",
+      "caption": "Ultrasound along the thigh: the layered fibres of the vastus lateralis, with a tear and a dark fluid collection between the layers.",
+      "source": "Jmarchn · Wikimedia Commons (CC BY-SA 3.0)",
+      "page": "https://commons.wikimedia.org/wiki/File:Ultrasound_img_of_vastus_lateralis_strain_1.png",
+      "license_status": "verified_in_source_text",
+      "reviewed_on": null,
+      "licence": "CC BY-SA 3.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+      "organ": "esophagus",
+      "modality": "CT",
+      "yMin": 88,
+      "yMax": 182,
+      "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Nut_in_the_esophagus_CT_57.png?width=960",
+      "caption": "Axial CT of the chest at the level of the oesophagus: it lies in front of the spine, between the trachea and the aorta. The bright oval inside it is a swallowed nut, and the dark crescent is air.",
+      "source": "Jmarchn · Wikimedia Commons (CC BY-SA 3.0)",
+      "page": "https://commons.wikimedia.org/wiki/File:Nut_in_the_esophagus_CT_57.png",
+      "license_status": "verified_in_source_text",
+      "reviewed_on": null,
+      "licence": "CC BY-SA 3.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
     }
   ],
   "REVIEW": {

@@ -1,5 +1,5 @@
 // RadiEye service worker. Bump CACHE whenever index.html, vendor files or models change.
-const CACHE = "radieye-v221";
+const CACHE = "radieye-home-v43";
 /* v172: the models get their own cache. A model file only changes when its name changes, so a version bump
    has no reason to throw 22 MB of GLBs away: CACHE is cleared on activate, MODEL_CACHE is not. The precache
    list below is unchanged - it is split at install time, not rewritten. */
@@ -7,63 +7,51 @@ const MODEL_CACHE = "radieye-models-v1";
 const IMG_CACHE = "radieye-img-v1";   // pictures from Wikimedia Commons that the user has already opened
 const IMG_MAX = 60;
 const CORE = [
-  "./v175-ladders.js",
-  "./css/17-workspace-v208.css",
-  "./css/14-design-v205.css",
-  "./css/15-workspace-v206.css",
-  "./css/16-workspace-v207.css",
-  "./css/18-mobile-v209.css",
-  "./js/v209-mobile-tools.js",
-  "./css/19-editorial-v214.css",
-  "./css/20-workspace-v215.css",
   "./",
   "./index.html",
+  "./app.html",
+  "./js/tables.js",
+  "./js/tools.js", "./js/dicom.js",
+  "./data.json",
   "./js/v217-dissect.js",
-  "./css/21-dissect-v217.css",
-  "./css/22-v221.css",
-  "./perf.js",
-  "./css/00-tokens.css",
-  "./css/01-base.css",
-  "./css/02-theme.css",
-  "./css/03-fx.css",
-  "./css/04-v76.css",
-  "./css/12-v191.css",
+  "./css/app.css", "./perf.js",
   "./js/v192-bar.js",
   "./js/v194-card.js",
   "./js/v195-card.js",
-  "./css/05-v80.css",
-  "./css/06-v147.css",
-  "./css/07-v155.css",
-  "./css/08-v156.css",
-  "./css/09-late.css", "./css/11-control-panel.css",
-  "./css/13-find.css",
   "./js/v202-find.js",
-  "./js/ar-dicts.js",
-  "./js/tables.js",
   "./js/store.js",
   "./v107-modes.js",
   "./v108-joints.js",
   "./v169-panel.js",
   "./dicom-viewer.html",
-  "./rights.html",
   "./articles.js",
   "./content/feed.json",
+  "./icons/logo-dark.webp","./icons/logo-light.webp",
+  "./welcome-390.webp","./welcome-1280.webp","./welcome-390-light.webp","./welcome-1280-light.webp",
+  "./welcome-390.jpg","./welcome-1280.jpg","./welcome-390-light.jpg","./welcome-1280-light.jpg",
   "./manifest.webmanifest",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
   "./icons/icon-maskable-512.png",
   "./icons/apple-touch-icon.png",
+  "./icons/logo-mark-dark.png",
+  "./icons/logo-mark-light.png",
+  "./icons/logo-full-dark.png", "./icons/logo-full-light.png", "./css/identity.css", "./js/movement-draft.js", "./screenshots/body-still.png",
   "./vendor/three/three.module.js",
   "./vendor/three/addons/controls/OrbitControls.js",
   "./vendor/three/addons/loaders/GLTFLoader.js",
   "./vendor/three/addons/utils/BufferGeometryUtils.js",
   "./vendor/three/addons/libs/meshopt_decoder.module.js",
   "./vendor/dicom/codec-loader.js",
+  "./css/studio-theme.css",
+  "./js/home-link.js",
+  "./studio-motion.js",
+  "./v175-ladders.js",
   // v87: a profile that has only ever opened the male body still gets the female skin offline,
   // and either plain skin (no decoder needed) if the compressed layers cannot be read.
   "./models/v86/female-skin.glb",
   "./models/v86/male-skin-plain.glb",
-  "./models/v86/female-skin-plain.glb"
+  "./models/v86/female-skin-plain.glb",
 ];
 
 const MODELS = CORE.filter((u) => u.indexOf("./models/") === 0);
@@ -72,11 +60,15 @@ const SHELL = CORE.filter((u) => u.indexOf("./models/") !== 0);
 self.addEventListener("install", (e) => {
   e.waitUntil(
     caches.open(CACHE)
-      .then((c) => c.addAll(SHELL))
+      .then((c) => Promise.allSettled(SHELL.map((u) => c.add(u))))
       .then(() => caches.open(MODEL_CACHE))
-      .then((c) => c.addAll(MODELS))
+      .then((c) => Promise.allSettled(MODELS.map((u) => c.add(u))))
       .then(() => self.skipWaiting())
   );
+});
+
+self.addEventListener("message", (e) => {
+  if (e.data && e.data.type === "SKIP_WAITING") self.skipWaiting();
 });
 
 self.addEventListener("activate", (e) => {
@@ -89,7 +81,13 @@ self.addEventListener("activate", (e) => {
 
 // Files that change with every release. Everything else this app ships (models, vendor
 // libraries, icons) is versionless, so it stays cache first.
-const APP_FILES = ["", "index.html", "dicom-viewer.html", "articles.js", "perf.js", "v107-modes.js", "v108-joints.js", "v169-panel.js", "content/feed.json", "manifest.webmanifest", "sw.js"];
+const APP_FILES = ["", "index.html", "app.html", "dicom-viewer.html", "articles.js", "perf.js", "v107-modes.js", "v108-joints.js", "v169-panel.js", "content/feed.json", "manifest.webmanifest", "sw.js",
+  /* these change with every release too: serving them cache-first against a fresh shell is
+     exactly how a page ends up half old and half new, which reads to a visitor as broken */
+  "js/tools.js", "js/tables.js", "css/identity.css", "css/app.css",
+  "welcome-390.webp", "welcome-1280.webp", "welcome-390-light.webp", "welcome-1280-light.webp",
+  "welcome-390.jpg", "welcome-1280.jpg", "welcome-390-light.jpg", "welcome-1280-light.jpg",
+  "icons/logo-dark.webp", "icons/logo-light.webp"];
 
 function appPath(url) {
   const scope = new URL(self.registration.scope);
