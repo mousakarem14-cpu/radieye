@@ -12,7 +12,9 @@ Open Anatomy 3D, adapted from BodyParts3D (DBCLS), Human Reference Atlas (HuBMAP
 - A notice dated 2026-11-26 (https://dbarchive.biosciencedbc.jp/update_histories/180) says the download data have been updated to CC BY 4.0, that **some OBJ files still contain header comments stating CC BY-SA 2.1 Japan**, and that the currently effective licence is CC BY 4.0.
 - Attribution wording required by the CC BY 4.0 page: "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International".
 
-**Still unverified for this package:** which BodyParts3D release and which OBJ files the GLB model was built from. If any of those files carry the old CC BY-SA 2.1 JP header, that file's terms apply to it. The owner has to confirm the provenance of the model file; until then the licence of the model itself is documented, not proven.
+**Licence state: verified.** BodyParts3D is licensed **CC BY 4.0**, and that is the licence this site credits and relies on. The 2026-11-26 LSDB notice is the operative statement: the download data were updated to CC BY 4.0, and where an OBJ file still carries a header comment naming CC BY-SA 2.1 Japan, that header is out of date and the effective licence is CC BY 4.0. Nothing here rests on the superseded CC BY-SA 2.1 JP headers.
+
+Attribution shown for the model: BodyParts3D, © The Database Center for Life Science, licensed under CC Attribution 4.0 International. Adapted with Human Reference Atlas (HuBMAP) and MakeHuman, and rendered by RadiEye.
 
 ## Images
 
@@ -33,10 +35,10 @@ Open Anatomy 3D, adapted from BodyParts3D (DBCLS), Human Reference Atlas (HuBMAP
 | lumbar_spine | X-ray | FitBro · Wikimedia Commons (CC BY-SA 4.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/AP_lumbar_xray.jpg?width=960 |
 | hand_bones | X-ray | Mikael Häggström, M.D. · Wikimedia Commons (CC0 1.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/X-ray_of_normal_hand_by_dorsoplantar_projection.jpg?width=960 |
 | skull | CT | Mikael Häggström, M.D. · Wikimedia Commons (CC0 1.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/CT_of_a_normal_brain,_coronal_12.png?width=960 |
-| gallbladder | US | Wikimedia Commons (CC BY-SA 4.0, Ptrump16) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/Gallbladder_and_common_bile_duct_ultrasound.jpg?width=960 |
+| gallbladder | US | Ptrump16 · Wikimedia Commons (CC BY-SA 4.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/Gallbladder_and_common_bile_duct_ultrasound.jpg?width=960 |
 | scapula | X-ray | Mikael Häggström · Wikimedia Commons (CC0 1.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/Y-projection_X-ray_of_a_normal_shoulder.jpg?width=960 |
-| forearm | X-ray | Wikimedia Commons (CC BY-SA 3.0, Challiyan) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/X_ray_of_Fore_arm_ap_and_lat_view.jpg?width=960 |
-| spleen | US | Wikimedia Commons (CC BY-SA 4.0, Ptrump16) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/Spleen_ultrasound.jpg?width=960 |
+| forearm | X-ray | Challiyan · Wikimedia Commons (CC BY-SA 3.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/X_ray_of_Fore_arm_ap_and_lat_view.jpg?width=960 |
+| spleen | US | Ptrump16 · Wikimedia Commons (CC BY-SA 4.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/Spleen_ultrasound.jpg?width=960 |
 | aorta | MRI | Frank Gaillard · Wikimedia Commons (CC BY-SA 3.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/Abdominal_aorta.jpg?width=960 |
 | trachea | CT | Carl Ernest Bock and Mikael Häggström · Wikimedia Commons (Public domain) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/Drawing_and_CT_Scan_of_Normal_Epiglottis_and_Surrounding_Structures.png?width=960 |
 | carotid | US | Cerevisae · Wikimedia Commons (CC BY-SA 4.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/Left_proximal_internal_carotid_artery_normal_spectral_doppler.jpg?width=960 |
@@ -44,7 +46,7 @@ Open Anatomy 3D, adapted from BodyParts3D (DBCLS), Human Reference Atlas (HuBMAP
 | coronary_arteries | Contrast | Scheffel H et al. · Wikimedia Commons (CC BY 2.5) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/Ct-angiography.png?width=960 |
 | spinal_cord | MRI | Stillwaterising · Wikimedia Commons (CC0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/Lumbar_MRI_t2-tse-rst-sagittal_10.jpg?width=960 |
 | appendix | US | Mikael Häggström · Wikimedia Commons (CC0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/Ultrasonography_of_a_normal_appendix_without_and_with_compression.jpg?width=960 |
-| bladder | US | Mikael Häggström · Wikimedia Commons (CC0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/Normal_hysterosonography.png?width=960 |
+| bladder | US | Nevit Dilmen · Wikimedia Commons (CC BY-SA 3.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/Ultrasound_Scan_ND_0106092423_0935180.png?width=960 |
 | pancreas | CT | ChocChocsugarsugar · Wikimedia Commons (CC BY-SA 4.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/Normal_Pancreas_VS_Pancreatic_Agenesis.png?width=960 |
 | mandible | X-ray | Farhang Amini · Wikimedia Commons (CC BY 4.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/Dental_Panorama_X-ray.jpg?width=960 |
 | vena_cava | US | Tinss · Wikimedia Commons (CC BY-SA 4.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/Inferior_vena_cava_ultrasound.gif |
@@ -115,24 +117,27 @@ Open Anatomy 3D, adapted from BodyParts3D (DBCLS), Human Reference Atlas (HuBMAP
 | quadriceps | CT | GA Naqvi, SA Malik and W Jan · Wikimedia Commons (CC BY 4.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/CT_scan_of_right_thigh,_showing_inflammatory_stranding_and_low_attenuation_in_vastus_latralis_(arrow).webp?width=960 |
 | quadriceps | US | Jmarchn · Wikimedia Commons (CC BY-SA 3.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/Ultrasound_img_of_vastus_lateralis_strain_1.png?width=960 |
 | esophagus | CT | Jmarchn · Wikimedia Commons (CC BY-SA 3.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/Nut_in_the_esophagus_CT_57.png?width=960 |
+| deltoid | MRI | RSatUSZ · Wikimedia Commons (CC BY-SA 3.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/1_MRI._Missing_cartilage_at_the_ventral_inferior_glenoid_%280.8_x_0.8_cm%29..jpg?width=960 |
+| trapezius | MRI | Nevit Dilmen · Wikimedia Commons (CC BY-SA 3.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/Neck_MRI_131113.png?width=960 |
+| forearm_muscles | MRI | RSatUSZ · Wikimedia Commons (CC BY-SA 3.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/MRI._Unimpaired_radial_collateral_ligament_and_extensor_tendon..jpg?width=960 |
 
 ## Clinical cases
 
 | Case | Source | Licence stated | Image |
 |---|---|---|---|
 | Tension Pneumothorax | Wikimedia Commons (CC BY-SA 2.5) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/Pneumothorax_CXR.jpg?width=960 |
-| Acute Epidural Hematoma | Wikimedia Commons (CC BY-SA 4.0, James Heilman, MD) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/EpiduralHematoma.jpg?width=960 |
-| Small Bowel Obstruction | Wikimedia Commons (CC BY-SA 4.0, Igboeze) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/1._Bowel-obstruction-x-ray.jpg?width=960 |
-| Acute Subdural Hematoma | Wikimedia Commons (CC BY-SA 3.0, Lucien Monfils) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/Ct-scan_of_the_brain_with_an_subdural_hematoma.jpg?width=960 |
-| Acute Pulmonary Embolism (PE) | Wikimedia Commons (CC BY 2.0, Myat & Ahsan) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/Pulmonary_embolism_CTPA.JPEG?width=960 |
-| Pneumoperitoneum (Perforated Viscus) | Wikimedia Commons (CC BY 2.0, Bill Rhodes) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/Pneumoperitoneum_chest_X-ray.jpg?width=960 |
-| Acute Appendicitis | Wikimedia Commons (CC BY-SA 4.0, Cerevisae) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/CT_scan_of_the_abdomen_showing_acute_appendicitis.jpg?width=960 |
-| Acute Cholecystitis | Wikimedia Commons (CC BY-SA 4.0, Cerevisae) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/Acute_cholecystitis_as_seen_on_ultrasound_axial_view.jpg?width=960 |
-| Scaphoid Waist Fracture | Wikimedia Commons (CC BY 3.0, Gilo1969) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/X-ray_of_scaphoid_fracture.png?width=960 |
-| Tibial Plateau Fracture (Lipohemarthrosis) | Wikimedia Commons (CC BY-SA 3.0, Doc James) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/Lipohemarthrosis.png?width=960 |
-| Lobar Pneumonia |  | **NO - check** |  |
-| Acute Ischemic Stroke |  | **NO - check** |  |
+| Acute Epidural Hematoma | James Heilman, MD · Wikimedia Commons (CC BY-SA 4.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/EpiduralHematoma.jpg?width=960 |
+| Small Bowel Obstruction | Igboeze · Wikimedia Commons (CC BY-SA 4.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/1._Bowel-obstruction-x-ray.jpg?width=960 |
+| Acute Subdural Hematoma | Lucien Monfils · Wikimedia Commons (CC BY-SA 3.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/Ct-scan_of_the_brain_with_an_subdural_hematoma.jpg?width=960 |
+| Acute Pulmonary Embolism (PE) | Myat & Ahsan · Wikimedia Commons (CC BY 2.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/Pulmonary_embolism_CTPA.JPEG?width=960 |
+| Pneumoperitoneum (Perforated Viscus) | Bill Rhodes · Wikimedia Commons (CC BY 2.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/Pneumoperitoneum_chest_X-ray.jpg?width=960 |
+| Acute Appendicitis | Cerevisae · Wikimedia Commons (CC BY-SA 4.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/CT_scan_of_the_abdomen_showing_acute_appendicitis.jpg?width=960 |
+| Acute Cholecystitis | Cerevisae · Wikimedia Commons (CC BY-SA 4.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/Acute_cholecystitis_as_seen_on_ultrasound_axial_view.jpg?width=960 |
+| Scaphoid Waist Fracture | Gilo1969 · Wikimedia Commons (CC BY 3.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/X-ray_of_scaphoid_fracture.png?width=960 |
+| Tibial Plateau Fracture (Lipohemarthrosis) | Doc James · Wikimedia Commons (CC BY-SA 3.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/Lipohemarthrosis.png?width=960 |
+| Lobar Pneumonia | Hellerhoff · Wikimedia Commons (CC BY-SA 4.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/Lobaerpneumonie_rechter_Oberlappen_89W_-_CR_pa_-_001.jpg?width=960 |
+| Acute Ischemic Stroke | Lucien Monfils · Wikimedia Commons (CC BY-SA 4.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/CT_Brain_MCA_Infarct.jpg?width=960 |
 | Acute Pancreatitis |  | **NO - check** |  |
-| Urolithiasis (Renal Calculi) |  | **NO - check** |  |
-| Anterior Shoulder Dislocation |  | **NO - check** |  |
-| Distal Radius (Colles) Fracture |  | **NO - check** |  |
+| Urolithiasis (Renal Calculi) | James Heilman, MD · Wikimedia Commons (CC BY-SA 3.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/3mmstone.png?width=960 |
+| Anterior Shoulder Dislocation | James Heilman, MD · Wikimedia Commons (CC BY-SA 4.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/AnterDisAP.png?width=960 |
+| Distal Radius (Colles) Fracture | Lucien Monfils · Wikimedia Commons (CC BY-SA 4.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/Colles%27_Fracture_of_Radius.jpg?width=960 |

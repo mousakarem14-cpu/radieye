@@ -352,6 +352,12 @@ button:focus-visible,a:focus-visible,[role="button"]:focus-visible,input:focus-v
 .art-credit a{ color: var(--acc2); text-decoration: none; }
 .art-credit-lg{ margin: 2px 0 12px; font-size: 12.5px; }
 .art-ext{ margin: 6px 0 0; font-size: 11.5px; line-height: 1.5; color: var(--mut); border-left: 2px solid rgba(94,234,212,.45); padding-left: 8px; }
+.art-thumb{ position: relative; display: block; line-height: 0; border-radius: 12px; overflow: hidden; background: #0b161c; }
+.art-thumb img{ width: 100%; height: auto; display: block; }
+.art-thumb-miss .art-thumb{ display: none; }
+.art-play{ position: absolute; inset: 0; margin: auto; width: 54px; height: 38px; border-radius: 9px; background: rgba(0,0,0,.62); }
+.art-play::after{ content: ""; position: absolute; inset: 0; margin: auto; width: 0; height: 0; border-left: 13px solid #fff; border-top: 8px solid transparent; border-bottom: 8px solid transparent; }
+html[data-theme="light"] .art-thumb{ background: #e6edf1; }
 .art-embed{ margin: 14px 0; padding: 0; }
 .art-frame{ position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: #05090c; border: 1px solid var(--line); }
 .art-frame iframe{ position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }

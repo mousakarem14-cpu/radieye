@@ -30,12 +30,12 @@ None.
 | cervical_spine | CT, MRI, X-ray | 3 |
 | clavicle | X-ray | 1 |
 | coronary_arteries | CT, Contrast | 2 |
-| deltoid | MRI | 1 |
+| deltoid | MRI | 2 |
 | diaphragm | CT, X-ray | 2 |
 | esophagus | CT, Contrast | 2 |
 | femur | MRI, X-ray | 2 |
 | forearm | X-ray | 1 |
-| forearm_muscles | MRI | 1 |
+| forearm_muscles | MRI | 2 |
 | gallbladder | CT, MRI, US | 3 |
 | gluteal | CT, MRI | 2 |
 | hamstrings | MRI | 1 |
@@ -63,6 +63,6 @@ None.
 | thoracic_spine | MRI, X-ray | 2 |
 | thyroid | CT, US | 2 |
 | trachea | CT | 1 |
-| trapezius | MRI | 1 |
+| trapezius | MRI | 2 |
 | upper_arm_muscles | MRI | 1 |
 | vena_cava | CT, US | 2 |

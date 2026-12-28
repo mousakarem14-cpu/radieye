@@ -33,7 +33,7 @@
   // Free licences only, plus "original" for text written for RadiEye itself.
   // Share-alike (CC BY-SA), non-commercial and no-derivatives licences are
   // refused on purpose: they would bind the site's own content.
-  var ALLOWED_LICENCE = /^(cc by( \d\.\d)?|cc0|public domain|original|owner's own work|external source - no licence established)$/i;
+  var ALLOWED_LICENCE = /^(cc by( \d\.\d)?|cc0|public domain|original|owner's own work|external source\s*[-\u2013\u2014]\s*no licence established)$/i;
   var ORIGINAL = /^original$/i;
   /* v242: an item that points at someone else's work, where no licence could be established.
      It is published as an outbound link with a plain line saying whose it is not, and it never
@@ -197,6 +197,7 @@
       date: isDate(raw.date) ? text(raw.date) : "",
       url: url,
       summary_en: text(raw.summary_en),
+      summary_ar: summary,
       
       authors: text(raw.authors),
       source: text(raw.source) || "Europe PMC",
@@ -297,8 +298,12 @@
       /* v101: an embedded player pointing at the original video. Nothing is re-hosted: the
          iframe is YouTube's own player on the nocookie host, and the caption names the channel. */
       if (b.video && b.video.id && /^[\w-]{6,20}$/.test(b.video.id)) {
-        out.push('<figure class="art-embed"><div class="art-frame"><iframe src="https://www.youtube-nocookie.com/embed/' +
-          esc(b.video.id) + '" title="' + esc(b.video.title || L.watch) + '" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>' +
+        /* v242: a player that cannot load leaves an empty black box in the middle of the page,
+           which is what a phone showed. A thumbnail that links out to the lecture cannot: if the
+           picture itself fails, the whole frame is dropped instead of standing there empty. */
+        out.push('<figure class="art-embed"><a class="art-thumb" href="https://www.youtube.com/watch?v=' + esc(b.video.id) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(b.video.title || L.watch) + '">' +
+          '<img src="https://i.ytimg.com/vi/' + esc(b.video.id) + '/hqdefault.jpg" alt="" loading="lazy" onerror="this.closest(\'figure\').classList.add(\'art-thumb-miss\')">' +
+          '<span class="art-play" aria-hidden="true"></span></a>' +
           '<figcaption class="art-embed-cap">' + esc(L.watch) + ' \u00b7 <a href="https://www.youtube.com/watch?v=' + esc(b.video.id) + '" target="_blank" rel="noopener noreferrer">YouTube</a></figcaption></figure>');
         return;
       }
@@ -389,8 +394,8 @@
     /* v105: the Arabic line is shown only when the Arabic is the author's own words - her
        Telegram lessons and quoted posts, which carry licence "author permission". Arabic written
        for the site is kept in the data but is not rendered until it has been reviewed. */
-    var hersAr = it.licence === "owner's own work" || EXTERNAL.test(it.licence);
-    var note = hersAr && it.summary_en && it.summary_ar
+    var hersAr = it.licence === "owner's own work" || ORIGINAL.test(it.licence) || EXTERNAL.test(it.licence);
+    var note = hersAr && it.summary_ar
       ? '<p class="art-sum-ar" dir="rtl" lang="ar">' + esc(it.summary_ar) + "</p>"
       : "";
     var openable = it.is_original || (it.body && it.body.length);

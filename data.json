@@ -2802,7 +2802,7 @@
       "specs": [
         [
           "Position",
-          "Supine, foot vertical"
+          "Supine, leg extended, foot vertical and dorsiflexed, no rotation (true AP)"
         ],
         [
           "CR",
@@ -2817,7 +2817,7 @@
           "18×24 cm"
         ]
       ],
-      "criteria_en": "Tibiotalar joint open (mortise view), fibula and talus clear, both malleoli and about 5 cm of distal tibia/fibula included.",
+      "criteria_en": "Tibiotalar joint space even, with the talar dome and tibial plafond slightly overlapping and the fibula overlapping the distal tibia. The lateral clear space is not opened on a true AP: that needs the mortise view, 15°–20° medial rotation of the leg. Both malleoli and about 5 cm of distal tibia and fibula included.",
       "collimation": "Include distal 5 cm of tibia/fibula through talus and calcaneal base.",
       "exposure": "55–65 kVp, ~3–6 mAs, tabletop (no grid) for the ankle — educational reference only; follow local protocol.",
       "q": {
@@ -3525,7 +3525,7 @@
       },
       "src": "https://commons.wikimedia.org/wiki/Special:FilePath/EpiduralHematoma.jpg?width=960",
       "page": "https://commons.wikimedia.org/wiki/File:EpiduralHematoma.jpg",
-      "source": "Wikimedia Commons (CC BY-SA 4.0, James Heilman, MD)",
+      "source": "James Heilman, MD · Wikimedia Commons (CC BY-SA 4.0)",
       "caption": "Non-contrast head CT showing acute epidural hematoma with skull fracture",
       "organ": "brain",
       "difficulty": "intermediate",
@@ -3549,7 +3549,7 @@
       },
       "src": "https://commons.wikimedia.org/wiki/Special:FilePath/1._Bowel-obstruction-x-ray.jpg?width=960",
       "page": "https://commons.wikimedia.org/wiki/File:1._Bowel-obstruction-x-ray.jpg",
-      "source": "Wikimedia Commons (CC BY-SA 4.0, Igboeze)",
+      "source": "Igboeze · Wikimedia Commons (CC BY-SA 4.0)",
       "caption": "Abdominal radiograph showing dilated bowel loops with air-fluid levels",
       "organ": "bowel",
       "difficulty": "intermediate",
@@ -3573,7 +3573,7 @@
       },
       "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Ct-scan_of_the_brain_with_an_subdural_hematoma.jpg?width=960",
       "page": "https://commons.wikimedia.org/wiki/File:Ct-scan_of_the_brain_with_an_subdural_hematoma.jpg",
-      "source": "Wikimedia Commons (CC BY-SA 3.0, Lucien Monfils)",
+      "source": "Lucien Monfils · Wikimedia Commons (CC BY-SA 3.0)",
       "caption": "Head CT showing acute crescent-shaped subdural hematoma",
       "organ": "brain",
       "difficulty": "intermediate",
@@ -3597,7 +3597,7 @@
       },
       "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Pulmonary_embolism_CTPA.JPEG?width=960",
       "page": "https://commons.wikimedia.org/wiki/File:Pulmonary_embolism_CTPA.JPEG",
-      "source": "Wikimedia Commons (CC BY 2.0, Myat & Ahsan)",
+      "source": "Myat & Ahsan · Wikimedia Commons (CC BY 2.0)",
       "caption": "CT pulmonary angiography (CTPA) confirming saddle pulmonary embolism",
       "organ": "pulmonary_vessels",
       "difficulty": "advanced",
@@ -3621,7 +3621,7 @@
       },
       "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Pneumoperitoneum_chest_X-ray.jpg?width=960",
       "page": "https://commons.wikimedia.org/wiki/File:Pneumoperitoneum_chest_X-ray.jpg",
-      "source": "Wikimedia Commons (CC BY 2.0, Bill Rhodes)",
+      "source": "Bill Rhodes · Wikimedia Commons (CC BY 2.0)",
       "caption": "Erect chest radiograph showing free air beneath the diaphragm (pneumoperitoneum)",
       "organ": "stomach",
       "difficulty": "advanced",
@@ -3645,7 +3645,7 @@
       },
       "src": "https://commons.wikimedia.org/wiki/Special:FilePath/CT_scan_of_the_abdomen_showing_acute_appendicitis.jpg?width=960",
       "page": "https://commons.wikimedia.org/wiki/File:CT_scan_of_the_abdomen_showing_acute_appendicitis.jpg",
-      "source": "Wikimedia Commons (CC BY-SA 4.0, Cerevisae)",
+      "source": "Cerevisae · Wikimedia Commons (CC BY-SA 4.0)",
       "caption": "Abdominal CT demonstrating enlarged appendix suggestive of acute appendicitis",
       "organ": "appendix",
       "difficulty": "intermediate",
@@ -3669,7 +3669,7 @@
       },
       "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Acute_cholecystitis_as_seen_on_ultrasound_axial_view.jpg?width=960",
       "page": "https://commons.wikimedia.org/wiki/File:Acute_cholecystitis_as_seen_on_ultrasound_axial_view.jpg",
-      "source": "Wikimedia Commons (CC BY-SA 4.0, Cerevisae)",
+      "source": "Cerevisae · Wikimedia Commons (CC BY-SA 4.0)",
       "caption": "Ultrasound axial view showing gallbladder wall thickening and gallstones",
       "organ": "gallbladder",
       "difficulty": "intermediate",
@@ -3693,7 +3693,7 @@
       },
       "src": "https://commons.wikimedia.org/wiki/Special:FilePath/X-ray_of_scaphoid_fracture.png?width=960",
       "page": "https://commons.wikimedia.org/wiki/File:X-ray_of_scaphoid_fracture.png",
-      "source": "Wikimedia Commons (CC BY 3.0, Gilo1969)",
+      "source": "Gilo1969 · Wikimedia Commons (CC BY 3.0)",
       "caption": "Wrist radiograph demonstrating a fracture across the scaphoid waist",
       "organ": "hand_bones",
       "difficulty": "intermediate",
@@ -3717,7 +3717,7 @@
       },
       "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Lipohemarthrosis.png?width=960",
       "page": "https://commons.wikimedia.org/wiki/File:Lipohemarthrosis.png",
-      "source": "Wikimedia Commons (CC BY-SA 3.0, Doc James)",
+      "source": "Doc James · Wikimedia Commons (CC BY-SA 3.0)",
       "caption": "Horizontal-beam lateral knee radiograph showing fat-fluid level (lipohemarthrosis)",
       "organ": "knee_leg",
       "difficulty": "intermediate",
@@ -3740,12 +3740,12 @@
         "ans": 0,
         "exp": "The silhouette sign localises by what disappears. The right middle lobe touches the right heart border, so the border goes. A lower-lobe process erases the hemidiaphragm instead."
       },
-      "src": "",
-      "page": "",
-      "source": "",
-      "caption": "Lobar consolidation with air bronchograms",
+      "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Lobaerpneumonie_rechter_Oberlappen_89W_-_CR_pa_-_001.jpg?width=960",
+      "page": "https://commons.wikimedia.org/wiki/File:Lobaerpneumonie_rechter_Oberlappen_89W_-_CR_pa_-_001.jpg",
+      "source": "Hellerhoff · Wikimedia Commons (CC BY-SA 4.0)",
+      "caption": "PA chest radiograph: homogeneous consolidation of the right upper lobe with air bronchograms, the lobar pneumonia pattern.",
       "difficulty": "intermediate",
-      "reviewed_on": null
+      "reviewed_on": "2026-12-28"
     },
     {
       "title": "Acute Ischemic Stroke",
@@ -3764,12 +3764,12 @@
         "ans": 0,
         "exp": "Treatment thins the blood, so bleeding must be excluded first, and CT does that within minutes. Early ischaemia may show only loss of grey-white differentiation; the infarct itself is seen on diffusion MRI."
       },
-      "src": "",
-      "page": "",
-      "source": "",
-      "caption": "Hyperdense MCA sign / restricted diffusion on DWI",
+      "src": "https://commons.wikimedia.org/wiki/Special:FilePath/CT_Brain_MCA_Infarct.jpg?width=960",
+      "page": "https://commons.wikimedia.org/wiki/File:CT_Brain_MCA_Infarct.jpg",
+      "source": "Lucien Monfils · Wikimedia Commons (CC BY-SA 4.0)",
+      "caption": "Axial non-contrast head CT: hypodensity in the left middle cerebral artery territory with loss of the grey-white boundary, an established MCA infarct.",
       "difficulty": "intermediate",
-      "reviewed_on": null
+      "reviewed_on": "2026-12-28"
     },
     {
       "title": "Acute Pancreatitis",
@@ -3812,12 +3812,12 @@
         "ans": 0,
         "exp": "Non-contrast CT finds almost every stone whatever its composition, shows obstruction and gives the alternative diagnosis. Plain film misses radiolucent stones; ultrasound is the first choice in pregnancy and in children."
       },
-      "src": "",
-      "page": "",
-      "source": "",
-      "caption": "Obstructing ureteric calculus with upstream hydronephrosis",
+      "src": "https://commons.wikimedia.org/wiki/Special:FilePath/3mmstone.png?width=960",
+      "page": "https://commons.wikimedia.org/wiki/File:3mmstone.png",
+      "source": "James Heilman, MD · Wikimedia Commons (CC BY-SA 3.0)",
+      "caption": "Axial non-contrast CT at the level of the kidneys: a 3 mm high-attenuation calculus in the left kidney, marked with an arrow.",
       "difficulty": "intermediate",
-      "reviewed_on": null
+      "reviewed_on": "2026-12-28"
     },
     {
       "title": "Anterior Shoulder Dislocation",
@@ -3836,12 +3836,12 @@
         "ans": 0,
         "exp": "The Y shows the glenoid as the centre of the Y. In an anterior dislocation the head moves forward and down, usually under the coracoid. Centred on the glenoid is the normal shoulder."
       },
-      "src": "",
-      "page": "",
-      "source": "",
-      "caption": "Subcoracoid displacement of the humeral head",
+      "src": "https://commons.wikimedia.org/wiki/Special:FilePath/AnterDisAP.png?width=960",
+      "page": "https://commons.wikimedia.org/wiki/File:AnterDisAP.png",
+      "source": "James Heilman, MD · Wikimedia Commons (CC BY-SA 4.0)",
+      "caption": "AP shoulder radiograph: the humeral head lies anteriorly and inferiorly, subcoracoid, and the glenoid is empty.",
       "difficulty": "intermediate",
-      "reviewed_on": null
+      "reviewed_on": "2026-12-28"
     },
     {
       "title": "Distal Radius (Colles) Fracture",
@@ -3860,12 +3860,12 @@
         "ans": 0,
         "exp": "Colles is dorsal: the distal fragment tilts and shifts backwards, giving the dinner-fork shape. Volar angulation is a Smith fracture, the reverse injury."
       },
-      "src": "",
-      "page": "",
-      "source": "",
-      "caption": "Dorsally angulated distal radius fracture",
+      "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Colles%27_Fracture_of_Radius.jpg?width=960",
+      "page": "https://commons.wikimedia.org/wiki/File:Colles%27_Fracture_of_Radius.jpg",
+      "source": "Lucien Monfils · Wikimedia Commons (CC BY-SA 4.0)",
+      "caption": "PA and lateral wrist radiographs: distal radius fracture with dorsal angulation and displacement, the Colles pattern.",
       "difficulty": "intermediate",
-      "reviewed_on": null
+      "reviewed_on": "2026-12-28"
     }
   ],
   "IMAGES": [
@@ -4084,7 +4084,7 @@
       "modality": "US",
       "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Gallbladder_and_common_bile_duct_ultrasound.jpg?width=960",
       "caption": "Normal gallbladder and common bile duct on abdominal ultrasound",
-      "source": "Wikimedia Commons (CC BY-SA 4.0, Ptrump16)",
+      "source": "Ptrump16 · Wikimedia Commons (CC BY-SA 4.0)",
       "page": "https://commons.wikimedia.org/wiki/File:Gallbladder_and_common_bile_duct_ultrasound.jpg",
       "yMin": 188,
       "yMax": 206,
@@ -4097,13 +4097,13 @@
       "organ": "scapula",
       "modality": "X-ray",
       "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Y-projection_X-ray_of_a_normal_shoulder.jpg?width=960",
-      "caption": "Scapular Y-view radiograph of a normal shoulder (glenoid, coracoid, acromion, humeral head)",
+      "caption": "Scapular Y-view radiograph of the shoulder (glenoid, coracoid, acromion, humeral head). The film itself shows no bony abnormality; it was taken in a patient with recurrent shoulder dislocation.",
       "source": "Mikael Häggström · Wikimedia Commons (CC0 1.0)",
       "page": "https://commons.wikimedia.org/wiki/File:Y-projection_X-ray_of_a_normal_shoulder.jpg",
       "yMin": 102,
       "yMax": 152,
       "license_status": "verified_in_source_text",
-      "reviewed_on": null,
+      "reviewed_on": "2026-12-28",
       "licence": "CC0",
       "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
     },
@@ -4112,7 +4112,7 @@
       "modality": "X-ray",
       "src": "https://commons.wikimedia.org/wiki/Special:FilePath/X_ray_of_Fore_arm_ap_and_lat_view.jpg?width=960",
       "caption": "AP and lateral radiograph of the forearm (radius and ulna)",
-      "source": "Wikimedia Commons (CC BY-SA 3.0, Challiyan)",
+      "source": "Challiyan · Wikimedia Commons (CC BY-SA 3.0)",
       "page": "https://commons.wikimedia.org/wiki/File:X_ray_of_Fore_arm_ap_and_lat_view.jpg",
       "yMin": 192,
       "yMax": 265,
@@ -4126,7 +4126,7 @@
       "modality": "US",
       "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Spleen_ultrasound.jpg?width=960",
       "caption": "Normal homogeneous spleen as seen on abdominal ultrasound",
-      "source": "Wikimedia Commons (CC BY-SA 4.0, Ptrump16)",
+      "source": "Ptrump16 · Wikimedia Commons (CC BY-SA 4.0)",
       "page": "https://commons.wikimedia.org/wiki/File:Spleen_ultrasound.jpg",
       "yMin": 178,
       "yMax": 199,
@@ -4211,11 +4211,11 @@
       "yMin": 72,
       "yMax": 225,
       "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Lumbar_MRI_t2-tse-rst-sagittal_10.jpg?width=960",
-      "caption": "Sagittal T2-weighted lumbar MRI showing the distal spinal cord and conus medullaris.",
+      "caption": "Sagittal T2-weighted lumbar MRI showing the distal spinal cord and conus medullaris. The bright area at the L5-S1 facet joint is degenerative change, not normal anatomy (teaching example).",
       "source": "Stillwaterising · Wikimedia Commons (CC0)",
       "page": "https://commons.wikimedia.org/wiki/File:Lumbar_MRI_t2-tse-rst-sagittal_10.jpg",
       "license_status": "verified_in_source_text",
-      "reviewed_on": null,
+      "reviewed_on": "2026-12-28",
       "licence": "CC0",
       "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
     },
@@ -4238,14 +4238,14 @@
       "modality": "US",
       "yMin": 252,
       "yMax": 272,
-      "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Normal_hysterosonography.png?width=960",
-      "caption": "Pelvic ultrasound (sonohysterography) showing the normal anechoic urinary bladder anteriorly (bottom right).",
-      "source": "Mikael Häggström · Wikimedia Commons (CC0)",
-      "page": "https://commons.wikimedia.org/wiki/File:Normal_hysterosonography.png",
+      "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Ultrasound_Scan_ND_0106092423_0935180.png?width=960",
+      "caption": "Transabdominal ultrasound of the urinary tract: a large anechoic fluid-filled structure with posterior acoustic enhancement, consistent with a full urinary bladder.",
+      "source": "Nevit Dilmen · Wikimedia Commons (CC BY-SA 3.0)",
+      "page": "https://commons.wikimedia.org/wiki/File:Ultrasound_Scan_ND_0106092423_0935180.png",
       "license_status": "verified_in_source_text",
-      "reviewed_on": null,
-      "licence": "CC0",
-      "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+      "reviewed_on": "2026-12-28",
+      "licence": "CC BY-SA 3.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
     },
     {
       "organ": "pancreas",
@@ -4855,11 +4855,11 @@
       "yMin": 184,
       "yMax": 236,
       "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Lumbar_MRI_t2-tse-rst-sagittal_10.jpg?width=960",
-      "caption": "Sagittal MRI of the lumbar spine: vertebrae, discs, canal and the roots of the cauda equina. A spine study, shown along its length rather than isolated.",
+      "caption": "Sagittal T2-weighted MRI of the lumbar spine: vertebrae, discs, canal and the cauda equina roots, with a high-signal degenerative lesion at the L5-S1 facet joint (teaching example).",
       "source": "Stillwaterising · Wikimedia Commons (CC0)",
       "page": "https://commons.wikimedia.org/wiki/File:Lumbar_MRI_t2-tse-rst-sagittal_10.jpg",
       "license_status": "verified_in_source_text",
-      "reviewed_on": null,
+      "reviewed_on": "2026-12-28",
       "licence": "CC0",
       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
     },
@@ -5224,6 +5224,48 @@
       "page": "https://commons.wikimedia.org/wiki/File:Nut_in_the_esophagus_CT_57.png",
       "license_status": "verified_in_source_text",
       "reviewed_on": null,
+      "licence": "CC BY-SA 3.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+      "organ": "deltoid",
+      "modality": "MRI",
+      "yMin": 106,
+      "yMax": 152,
+      "src": "https://commons.wikimedia.org/wiki/Special:FilePath/1_MRI._Missing_cartilage_at_the_ventral_inferior_glenoid_%280.8_x_0.8_cm%29..jpg?width=960",
+      "caption": "Axial PD MRI of the shoulder: the deltoid wraps the humeral head and forms the lateral contour of the shoulder, and the calipers mark a 0.8 cm cartilage defect at the ventral inferior glenoid (teaching example).",
+      "source": "RSatUSZ · Wikimedia Commons (CC BY-SA 3.0)",
+      "page": "https://commons.wikimedia.org/wiki/File:1_MRI._Missing_cartilage_at_the_ventral_inferior_glenoid_(0.8_x_0.8_cm)..jpg",
+      "license_status": "verified_in_source_text",
+      "reviewed_on": "2026-12-28",
+      "licence": "CC BY-SA 3.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+      "organ": "trapezius",
+      "modality": "MRI",
+      "yMin": 78,
+      "yMax": 156,
+      "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Neck_MRI_131113.png?width=960",
+      "caption": "Axial T1 MRI of the neck: the trapezius lies superficial and posterior on both sides, over the posterior cervical muscles, and the cervical cord shows a syrinx (teaching example).",
+      "source": "Nevit Dilmen · Wikimedia Commons (CC BY-SA 3.0)",
+      "page": "https://commons.wikimedia.org/wiki/File:Neck_MRI_131113.png",
+      "license_status": "verified_in_source_text",
+      "reviewed_on": "2026-12-28",
+      "licence": "CC BY-SA 3.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+      "organ": "forearm_muscles",
+      "modality": "MRI",
+      "yMin": 194,
+      "yMax": 265,
+      "src": "https://commons.wikimedia.org/wiki/Special:FilePath/MRI._Unimpaired_radial_collateral_ligament_and_extensor_tendon..jpg?width=960",
+      "caption": "Coronal elbow MRI: the extensor tendon origin and the forearm extensor group are labelled lateral to the joint, with an intact radial collateral ligament (teaching example).",
+      "source": "RSatUSZ · Wikimedia Commons (CC BY-SA 3.0)",
+      "page": "https://commons.wikimedia.org/wiki/File:MRI._Unimpaired_radial_collateral_ligament_and_extensor_tendon..jpg",
+      "license_status": "verified_in_source_text",
+      "reviewed_on": "2026-12-28",
       "licence": "CC BY-SA 3.0",
       "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
     }
