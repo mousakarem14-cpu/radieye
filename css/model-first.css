@@ -31,3 +31,6 @@
 @media (max-width:380px){
   #trackbtn{max-width:74px}
 }
+
+/* Reset view lives in the view column, where the header has no room for it on a phone */
+#tools #reset{display:inline-flex;margin-top:6px;white-space:nowrap;font-size:10px;padding:8px 4px}
