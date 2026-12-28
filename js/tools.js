@@ -1293,7 +1293,7 @@
      top of the screen and the test sits under it, as the Phone artboards stack
      their cards. Nothing here loads a second model. */
   var SH_MODS = [["xr", "X-ray", "xray"], ["ct", "CT", "ct"], ["mr", "MRI", "mri"], ["us", "US", null]];
-  var shOrgan = "", shMode = "read", shMod = "xr", shQ = null, shScore = { right: 0, asked: 0 }, shBound = false, shStoreBound = false;
+  var shOrgan = "", shPart = "", shMode = "read", shMod = "xr", shQ = null, shScore = { right: 0, asked: 0 }, shBound = false, shStoreBound = false;
 
   function shOrgans() { return (DATA && DATA.ORGANS) || []; }
   function shOrganData(id) {
@@ -1342,7 +1342,7 @@
   function renderSheet() {
     var a = api(), left = $("shleft"), right = $("shright");
     if (!left || !right) return;
-    var o = shOrganData(shOrgan) || shOrgans()[0] || null;
+    var o = shOrgan ? (shOrganData(shOrgan) || shOrgans()[0] || null) : null;
     if (o && !shOrgan) shOrgan = o.id;
     var im = o ? shImgs(o.id) : {};
     var html = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="./icons/ic-bone.svg#ic-bone"></use></svg>' +
@@ -1355,6 +1355,10 @@
         return '<button type="button" class="pill' + (shMod === m[0] ? " on" : "") + '" data-sh-mod="' + m[0] + '">' + m[1] + "</button>";
       }).join("") + "</div>";
     /* the organ list: the sheet works on one organ at a time */
+    if (!shOrgan && shPart) {
+      html += '<div class="shread"><b>' + esc(shPart.replace(/_/g, " ")) + "</b>" +
+        '<p class="shnote shnone">This part is not filed under an organ in the site\'s data, so it has no organ sheet. Tap an organ on the model, or choose one below.</p></div>';
+    }
     html += '<div class="shorgs">' + shOrgans().map(function (x) {
       return '<button type="button" data-sh-organ="' + esc(x.id) + '"' + (x.id === shOrgan ? ' aria-pressed="true"' : "") + ">" + esc(x.en) + "</button>";
     }).join("") + "</div>";
@@ -1496,13 +1500,19 @@
     var S0 = window.RadiEyeShared;
     if (S0) {
       var now = S0.get();
-      if (now && now.organ) shOrgan = now.organ;
+      if (now && now.organ) { shOrgan = now.organ; shPart = ""; }
+      else if (now && now.structure) { shOrgan = ""; shPart = now.structure; }
       if (!shStoreBound) {
         shStoreBound = true;
         S0.on(function (ev) {
           if (ev.changed.indexOf("organ") < 0 && ev.changed.indexOf("structure") < 0) return;
           var o = ev.state.organ;
-          if (o && o !== shOrgan) { shOrgan = o; if (document.body.classList.contains("sheet3")) renderSheet(); }
+          /* v249: a part the data files under no organ is named as such, instead of leaving the
+             sheet on whatever organ was open before */
+          shPart = (!o && ev.state.structure) ? ev.state.structure : "";
+          if (o) shOrgan = o;
+          else if (shPart) shOrgan = "";
+          if (document.body.classList.contains("sheet3")) renderSheet();
         });
       }
     }
