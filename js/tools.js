@@ -635,7 +635,34 @@
      question at a time, answered on the panel, scored as you go. */
   var qz = { i: 0, pick: -1, right: 0, done: 0 };
 
-  function quizItems() { return (DATA && DATA.ERR_CASES) || []; }
+  /* v242: the quiz drew only the six positioning faults, while the data carries a question on
+     every organ as well. The pool is now the six film faults plus both organ questions for all
+     fifty organs, and each item's options are shuffled once per session with the answer index
+     remapped, so the right answer is not always in the same place. */
+  var quizPool = null;
+  function shuffleOpts(opts, ans) {
+    var idx = opts.map(function (_, i) { return i; });
+    for (var i = idx.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = idx[i]; idx[i] = idx[j]; idx[j] = t; }
+    return { opts: idx.map(function (i) { return opts[i]; }), ans: idx.indexOf(ans) };
+  }
+  function quizItems() {
+    if (quizPool) return quizPool;
+    var out = [];
+    ((DATA && DATA.ERR_CASES) || []).forEach(function (q) {
+      if (!q || !q.opts || typeof q.ans !== "number") return;
+      var sh = shuffleOpts(q.opts, q.ans);
+      out.push({ proj: q.proj, scenario: q.scenario, opts: sh.opts, ans: sh.ans, why: q.why });
+    });
+    ((DATA && DATA.ORGANS) || []).forEach(function (o) {
+      [o.q, o.q2].forEach(function (qq) {
+        if (!qq || !qq.text || !qq.opts || typeof qq.ans !== "number") return;
+        var sh = shuffleOpts(qq.opts, qq.ans);
+        out.push({ proj: o.en || o.id, scenario: qq.text, opts: sh.opts, ans: sh.ans, why: qq.exp || "" });
+      });
+    });
+    quizPool = out;
+    return quizPool;
+  }
 
   function renderQuiz() {
     var body = $("dbody");
@@ -647,7 +674,7 @@
         '<button type="button" id="dquizagain">Start again</button>' +
         '<p class="dnote">These are positioning faults: what you see on the film and what to do about it.</p>';
       var ag = $("dquizagain");
-      if (ag) ag.onclick = function () { qz = { i: 0, pick: -1, right: 0, done: 0 }; renderQuiz(); };
+      if (ag) ag.onclick = function () { qz = { i: 0, pick: -1, right: 0, done: 0 }; quizPool = null; renderQuiz(); };
       return;
     }
     var q = items[qz.i];

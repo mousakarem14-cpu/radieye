@@ -362,4 +362,8 @@ body.h #home{opacity:1;animation:none}
   #cards .card .ic{width:26px;height:26px}
   #cards .card b{font-size:12px}
   #cards .card .d{display:none}
+  /* v242: the home figure is his photo, not the model. In landscape it is boxed between the
+     header and the section strip so the whole body shows instead of running under the cards. */
+  #homestill{position:fixed!important;inset:56px 0 84px!important;width:100%!important;
+   height:calc(100vh - 140px)!important;object-fit:contain!important;object-position:50% 50%!important}
 }
