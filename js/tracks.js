@@ -35,8 +35,15 @@
   function current() { var s = saved(); return TRACKS[s] ? s : "all"; }
   function label() {
     var b = document.getElementById("trackbtn");
-    if (b) b.textContent = "Track: " + TRACKS[current()].name;
+    if (!b) return;
+    /* a phone has no room for the prefix: the chip shows the track name alone, and
+       the full "Track: ..." label comes back from 430 up */
+    var narrow = window.matchMedia && matchMedia("(max-width:429px)").matches;
+    b.textContent = narrow ? TRACKS[current()].name : "Track: " + TRACKS[current()].name;
   }
+  try {
+    matchMedia("(max-width:429px)").addEventListener("change", function () { label(); });
+  } catch (e) { addEventListener("resize", function () { label(); }); }
   function apply(id) {
     var key = TRACKS[id] ? id : "all";
     var show = {};

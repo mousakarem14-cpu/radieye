@@ -26,8 +26,8 @@
   #hd{gap:6px}
   #hright{gap:4px}
   #hright button{padding:0 7px}
-  #trackbtn{max-width:96px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  #trackbtn{max-width:104px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 }
 @media (max-width:380px){
-  #trackbtn{max-width:70px}
+  #trackbtn{max-width:74px}
 }
