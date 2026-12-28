@@ -313,14 +313,18 @@ async function start(){
  await loadEngine();
  const MOB=innerWidth<=820,DPRCAP=MOB?1.5:2;const R=new THREE.WebGLRenderer({antialias:!MOB,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,DPRCAP));R.toneMapping=THREE.ACESFilmicToneMapping;R.shadowMap.enabled=true;document.body.prepend(R.domElement);
  const S=new THREE.Scene(),cam=new THREE.PerspectiveCamera(32,1,.05,50),ctl=new OrbitControls(cam,R.domElement);ctl.enableDamping=true;ctl.minDistance=.3;ctl.maxDistance=16;ctl.enablePan=true;ctlRef=ctl;
- const PI=Math.PI;S.add(new THREE.HemisphereLight(0xdcefff,0x2a1c18,.75*PI));
- const key=new THREE.DirectionalLight(0xfff1e4,1.5*PI);key.position.set(2,4,3);key.castShadow=true;key.shadow.mapSize.set(MOB?512:1024,MOB?512:1024);S.add(key);
- const rim=new THREE.DirectionalLight(0x5eead4,1.1*PI);rim.position.set(-3,2,-3);S.add(rim);
+ /* v240: matte, natural light. Key from the upper left so the body's own shading matches the
+    home shadow, a neutral sky, and a warm fill instead of the teal rim that flattened it. */
+ const PI=Math.PI;S.add(new THREE.HemisphereLight(0xf4f6f8,0x3a2620,.62*PI));
+ const key=new THREE.DirectionalLight(0xfff3e6,1.55*PI);key.position.set(-2.2,3.6,2.8);key.castShadow=true;key.shadow.mapSize.set(MOB?512:1024,MOB?512:1024);S.add(key);
+ const rim=new THREE.DirectionalLight(0xffe4cc,.5*PI);rim.position.set(2.6,1.1,-2.4);S.add(rim);
  const body=new THREE.Group();S.add(body);
  const L=new GLTFLoader();await MeshoptDecoder.ready;L.setMeshoptDecoder(MeshoptDecoder);
  const loaded=await Promise.all(Object.keys(C).map(k=>L.loadAsync("./models/v86/"+SEX+"-"+k+".glb")));
  Object.keys(C).forEach((k,i)=>{const g=loaded[i].scene;G[k]=g;body.add(g);
-  g.traverse(o=>{if(o.isMesh){if(!o.geometry.attributes.normal)o.geometry.computeVertexNormals();o.material=new THREE.MeshStandardMaterial({color:C[k],roughness:k=="skeleton"?.55:.48,metalness:.03,transparent:want[k]<1,opacity:want[k],side:k=="skeleton"?THREE.DoubleSide:THREE.FrontSide});o.userData.layer=k;o.castShadow=k=="skeleton";o.userData.name=(o.name||o.parent.name).replace(/_\d+$/,"")}})});
+  g.traverse(o=>{if(o.isMesh){if(!o.geometry.attributes.normal)o.geometry.computeVertexNormals();
+   /* a touch of tonal variation per part, so the body is not one flat colour; colour only, no cost */
+   const nm=o.name||"";let h=0;for(let i=0;i<nm.length;i++)h=(h*31+nm.charCodeAt(i))%997;const tint=(h%7-3)/300;o.material=new THREE.MeshStandardMaterial({color:C[k],roughness:1,metalness:0,transparent:want[k]<1,opacity:want[k],side:k=="skeleton"?THREE.DoubleSide:THREE.FrontSide});o.userData.layer=k;o.castShadow=k=="skeleton";o.userData.name=(o.name||o.parent.name).replace(/_\d+$/,"");if(tint)o.material.color.offsetHSL(0,0,tint)}})});
  R.localClippingEnabled=true;const mP=new THREE.Plane(new THREE.Vector3(1,0,0),0),sP=new THREE.Plane(new THREE.Vector3(-1,0,0),0);body.traverse(o=>{if(o.isMesh&&o.material){o.material.clippingPlanes=[o.userData.layer=="skeleton"?sP:mP];o.userData.bp=o.material.clippingPlanes}});setSplit=(a,b)=>{mP.constant=a;sP.constant=b};setSplit(0,0);
 const box=new THREE.Box3().setFromObject(body),size=box.getSize(new THREE.Vector3()),sc=2/size.y,c=box.getCenter(new THREE.Vector3());
  body.scale.setScalar(sc);body.position.set(-c.x*sc,-box.min.y*sc,-c.z*sc);
