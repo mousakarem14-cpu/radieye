@@ -20,3 +20,14 @@
   .tools4{position:fixed;left:132px;right:auto;top:50%;bottom:auto;transform:translateY(-50%);display:flex;flex-direction:column;gap:12px;justify-content:flex-start;align-items:stretch}
   .tools4 .tool{min-width:0;width:112px}
 }
+
+@media (max-width:430px){
+  /* the phone header: the track chip yields first, so Menu is never pushed off the edge */
+  #hd{gap:6px}
+  #hright{gap:4px}
+  #hright button{padding:0 7px}
+  #trackbtn{max-width:96px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+}
+@media (max-width:380px){
+  #trackbtn{max-width:70px}
+}
