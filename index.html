@@ -262,9 +262,10 @@ addEventListener("keydown",e=>{if(e.key!="Escape")return;if(!$("fr").hidden)$("f
 let resetView=()=>{},stopSweep=()=>{};
 addEventListener("pointerdown",e=>{const b=e.target.closest&&e.target.closest("button");if(!b||b.disabled)return;const r=b.getBoundingClientRect(),d=document.createElement("span");d.className="rip";d.style.left=(e.clientX-r.left)+"px";d.style.top=(e.clientY-r.top)+"px";b.appendChild(d);setTimeout(()=>d.remove(),650)});
 async function enterApp(){if(screen!="welcome"||cine)return;cine=true;
- /* v240: the home is a still, so entering it must not fetch or build the body. The models
-    load the first time a screen actually draws them (the figure, a 3D tool, the anatomy screen). */
- document.body.classList.add("cine");if(ctlRef)ctlRef.autoRotate=false;const t0=performance.now();(function step(now){const k=Math.min(1,(now-t0)/1200),e=k*k*(3-2*k);setSplit(3*e,3*e);if(k<1)requestAnimationFrame(step);else setTimeout(()=>{document.body.classList.remove("cine");cine=false;go("home")},350)})(t0)}
+ /* v240: the home is a still, so the tap starts the transition at once. The splash and the home
+    are on screen together for one 220 ms cross-fade; nothing waits for a model that is not shown. */
+ document.body.classList.add("enter");if(ctlRef)ctlRef.autoRotate=false;
+ setTimeout(()=>{go("home");document.body.classList.remove("enter");cine=false},220)}
 addEventListener("keydown",e=>{if((e.key=="Enter"||e.key==" ")&&screen=="welcome"){e.preventDefault();enterApp()}});
 $("ov").onclick=()=>{if(screen=="welcome")enterApp()};
 $("homestill").onclick=()=>{if(screen=="home")go("anat")};$("wstill").onclick=()=>{if(screen=="welcome")enterApp()};

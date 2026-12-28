@@ -292,3 +292,14 @@ html[data-still="render"] #homestill{inset:19% 0 1%;height:80%;object-position:4
 html.day body.h #hshadow{display:block}
 @media (max-width:600px){#hshadow{left:50%;width:38%;height:4.6%;bottom:18.4%;transform:translateX(-52%) rotate(-8deg) skewX(-15deg)}}
 @media (min-width:821px){#hshadow{left:50%;width:21%;height:4%;bottom:5%;transform:translateX(-58%) rotate(-8deg) skewX(-15deg)}}
+/* v240: a real cross-fade on the tap - splash out and home in together, no display:none
+   until the fade has finished */
+#wstill,#ov{transition:opacity .22s cubic-bezier(0,0,.2,1)}
+body.enter #wstill,body.enter #ov{opacity:0}
+body.enter #home{display:block}
+body.enter #homestill{display:block}
+body.enter>canvas{visibility:hidden}
+@keyframes hfade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+body.enter #home{animation:hfade .22s cubic-bezier(0,0,.2,1) both}
+@media (prefers-reduced-motion: reduce){#wstill,#ov{transition:none}body.enter #home{animation:none}}
+body.h #home{opacity:1;animation:none}
