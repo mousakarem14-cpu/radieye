@@ -267,11 +267,11 @@
               const codecName = COMPRESSED_TS[tsUid] || tsUid;
               if (!CODECS[tsUid]) {
                 throw new Error(
-                  `Compressed DICOM (${codecName}, UID ${tsUid}) needs a codec adapter registered on window.RADIEYE_DICOM_CODECS["${tsUid}"].`
+                  "This image is stored as " + codecName + " compressed data, which this viewer cannot open. Re-export it as uncompressed DICOM or as JPEG, then open it again."
                 );
               }
               encapsulatedFrames = extractEncapsulatedFrames(bytes, dv, off);
-              if (!encapsulatedFrames.length) throw new Error(`No encapsulated pixel frames found for ${codecName}.`);
+              if (!encapsulatedFrames.length) throw new Error("This file says it holds " + codecName + " image data but none was found in it.");
               break;
             }
             // Skip undefined-length sequence safely until sequence delimitation item (fffe,e0dd)
@@ -293,7 +293,7 @@
             else if (tsUid === "1.2.840.10008.1.2.2") throw new Error("Explicit VR Big Endian is not supported.");
             else if (COMPRESSED_TS[tsUid] && !CODECS[tsUid]) {
               throw new Error(
-                `Compressed DICOM (${COMPRESSED_TS[tsUid]}) requires a codec adapter registered on window.RADIEYE_DICOM_CODECS["${tsUid}"].`
+                "This image is stored as " + COMPRESSED_TS[tsUid] + " compressed data, which this viewer cannot open. Re-export it as uncompressed DICOM or as JPEG, then open it again."
               );
             }
           }
