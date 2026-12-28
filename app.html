@@ -2315,10 +2315,98 @@ document.addEventListener("DOMContentLoaded", function () {
   }
   window.__needSystem = needSystem;
 
+  /* v218: dental layer. The shipped mandible is a 424-vertex decimated shell; it does not enclose the
+     lower tooth roots, so root tips show under the chin and the chin reads as a flat wedge. The same
+     BodyParts3D element (FJ3289) is loaded at source resolution and its geometry is swapped into the
+     existing "mandible" mesh, which keeps the jaw rig, the picking and the structure list working
+     unchanged. The fused "teeth" mesh is then replaced by 28 per-tooth meshes so one tooth can be
+     named and picked, with the lower fourteen following the jaw. Both files sit in the model's own
+     space, so neither takes a transform. */
+  let dentalBusy = false, dentalDone = false;
+  const DENTAL_TEETH = [
+      ["tooth_11", "Right upper central incisor (11)", "القاطع المركزي العلوي الأيمن", "Cuts and shears food; one straight root."],
+      ["tooth_12", "Right upper lateral incisor (12)", "القاطع الجانبي العلوي الأيمن", "Cuts and shears food; one straight root."],
+      ["tooth_13", "Right upper canine (13)", "الناب العلوي الأيمن", "Tears tough food; the longest root in the arch."],
+      ["tooth_14", "Right upper first premolar (14)", "الضاحك الأول العلوي الأيمن", "Crushes food between the arches; the upper first often has two roots."],
+      ["tooth_15", "Right upper second premolar (15)", "الضاحك الثاني العلوي الأيمن", "Crushes food between the arches; the upper first often has two roots."],
+      ["tooth_16", "Right upper first permanent molar (16)", "الطاحن الأول العلوي الأيمن", "Grinds food into a bolus; three roots in the upper jaw, two in the lower."],
+      ["tooth_17", "Right upper second permanent molar (17)", "الطاحن الثاني العلوي الأيمن", "Grinds food into a bolus; three roots in the upper jaw, two in the lower."],
+      ["tooth_21", "Left upper central incisor (21)", "القاطع المركزي العلوي الأيسر", "Cuts and shears food; one straight root."],
+      ["tooth_22", "Left upper lateral incisor (22)", "القاطع الجانبي العلوي الأيسر", "Cuts and shears food; one straight root."],
+      ["tooth_23", "Left upper canine (23)", "الناب العلوي الأيسر", "Tears tough food; the longest root in the arch."],
+      ["tooth_24", "Left upper first premolar (24)", "الضاحك الأول العلوي الأيسر", "Crushes food between the arches; the upper first often has two roots."],
+      ["tooth_25", "Left upper second premolar (25)", "الضاحك الثاني العلوي الأيسر", "Crushes food between the arches; the upper first often has two roots."],
+      ["tooth_26", "Left upper first permanent molar (26)", "الطاحن الأول العلوي الأيسر", "Grinds food into a bolus; three roots in the upper jaw, two in the lower."],
+      ["tooth_27", "Left upper second permanent molar (27)", "الطاحن الثاني العلوي الأيسر", "Grinds food into a bolus; three roots in the upper jaw, two in the lower."],
+      ["tooth_31", "Left lower central incisor (31)", "القاطع المركزي السفلي الأيسر", "Cuts and shears food; one straight root."],
+      ["tooth_32", "Left lower lateral incisor (32)", "القاطع الجانبي السفلي الأيسر", "Cuts and shears food; one straight root."],
+      ["tooth_33", "Left lower canine (33)", "الناب السفلي الأيسر", "Tears tough food; the longest root in the arch."],
+      ["tooth_34", "Left lower first premolar (34)", "الضاحك الأول السفلي الأيسر", "Crushes food between the arches; the upper first often has two roots."],
+      ["tooth_35", "Left lower second premolar (35)", "الضاحك الثاني السفلي الأيسر", "Crushes food between the arches; the upper first often has two roots."],
+      ["tooth_36", "Left lower first permanent molar (36)", "الطاحن الأول السفلي الأيسر", "Grinds food into a bolus; three roots in the upper jaw, two in the lower."],
+      ["tooth_37", "Left lower second permanent molar (37)", "الطاحن الثاني السفلي الأيسر", "Grinds food into a bolus; three roots in the upper jaw, two in the lower."],
+      ["tooth_41", "Right lower central incisor (41)", "القاطع المركزي السفلي الأيمن", "Cuts and shears food; one straight root."],
+      ["tooth_42", "Right lower lateral incisor (42)", "القاطع الجانبي السفلي الأيمن", "Cuts and shears food; one straight root."],
+      ["tooth_43", "Right lower canine (43)", "الناب السفلي الأيمن", "Tears tough food; the longest root in the arch."],
+      ["tooth_44", "Right lower first premolar (44)", "الضاحك الأول السفلي الأيمن", "Crushes food between the arches; the upper first often has two roots."],
+      ["tooth_45", "Right lower second premolar (45)", "الضاحك الثاني السفلي الأيمن", "Crushes food between the arches; the upper first often has two roots."],
+      ["tooth_46", "Right lower first permanent molar (46)", "الطاحن الأول السفلي الأيمن", "Grinds food into a bolus; three roots in the upper jaw, two in the lower."],
+      ["tooth_47", "Right lower second permanent molar (47)", "الطاحن الثاني السفلي الأيمن", "Grinds food into a bolus; three roots in the upper jaw, two in the lower."],
+  ];
+  async function attachDental(scene) {
+    if (dentalBusy || dentalDone) return;
+    dentalBusy = true;
+    try {
+      const [mRes, tRes] = await Promise.all([
+        loadSystemGlb("./models/v86/mandible.glb", "mandible-hi").catch(() => null),
+        loadSystemGlb("./models/v86/teeth.glb", "teeth-hi").catch(() => null),
+      ]);
+      const oldMand = scene.getObjectByName("mandible");
+      if (mRes && oldMand) {
+        let geo = null;
+        mRes.scene.traverse((o) => { if (!geo && o.isMesh) geo = o.geometry; });
+        if (geo) {
+          oldMand.geometry = geo;
+          oldMand.position.set(0, 0, 0);
+          oldMand.quaternion.identity();
+          oldMand.scale.set(1, 1, 1);
+          oldMand.updateMatrix();
+        }
+      }
+      if (tRes) {
+        DENTAL_TEETH.forEach(([k, en, ar, fn]) => {
+          if (!STRUCTURES[k]) STRUCTURES[k] = { en, ar, sys: "skeleton", fn };
+          MESH_SYSTEM[k] = "skeleton";
+        });
+        const root = tRes.scene;
+        root.name = "teeth-dental";
+        root.traverse((o) => {
+          if (!o.isMesh) return;
+          o.userData.cat = "Skeleton";
+          const mm = /^tooth_(\d)(\d)$/.exec(o.name || "");
+          if (mm) {
+            o.userData.limbGrp = (+mm[1] === 3 || +mm[1] === 4) ? "jaw" : "head";
+            o.userData.label = (STRUCTURES[o.name] || {}).en || o.name;
+          } else {
+            o.userData.limbGrp = "head";
+          }
+        });
+        const old = [];
+        scene.traverse((o) => { if (o.isMesh && o.name === "teeth") old.push(o); });
+        const host = (old[0] && old[0].parent) || scene;
+        host.add(root);
+        old.forEach((o) => { o.visible = false; });
+      }
+    } catch (err) {
+      console.warn("RadiEye: the dental layer did not load.", err);
+    } finally { dentalBusy = false; dentalDone = true; }
+  }
+
   function addModelChunk(rec, gltfScene, sys, name) {
     if (sys === "skeleton") { splitBones(gltfScene); splitLimbBones(gltfScene, name); }
     tagModel(gltfScene);
     if (sys === "skeleton") attachSpine(gltfScene);
+    if (sys === "skeleton") attachDental(gltfScene);
     rec.scene.add(gltfScene);
     rec.systems.add(sys);
     if (rec.onChunk) rec.onChunk(sys, gltfScene);
