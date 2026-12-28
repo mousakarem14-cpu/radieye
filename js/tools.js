@@ -647,6 +647,9 @@
   }
   function quizItems() {
     if (quizPool) return quizPool;
+    /* do not cache a pool built before the data arrived: it would lock the quiz to the six
+       film faults for the whole session */
+    if (!DATA || !((DATA.ORGANS || []).length)) return [];
     var out = [];
     ((DATA && DATA.ERR_CASES) || []).forEach(function (q) {
       if (!q || !q.opts || typeof q.ans !== "number") return;
@@ -672,7 +675,7 @@
     if (qz.i >= items.length) {
       body.innerHTML = '<p class="dsel">Done: <b>' + qz.right + " / " + items.length + "</b> right.</p>" +
         '<button type="button" id="dquizagain">Start again</button>' +
-        '<p class="dnote">These are positioning faults: what you see on the film and what to do about it.</p>';
+        '<p class="dnote">Film faults and organ questions, mixed.</p>';
       var ag = $("dquizagain");
       if (ag) ag.onclick = function () { qz = { i: 0, pick: -1, right: 0, done: 0 }; quizPool = null; renderQuiz(); };
       return;
