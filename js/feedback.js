@@ -617,7 +617,9 @@
       row.appendChild(bub);
       logEl.appendChild(row);
     }
-    logEl.scrollTop = logEl.scrollHeight;
+    /* the greeting is the first thing a person sees: show it from its own top, not
+       scrolled to its last line, which cut the starter questions on a short phone */
+    logEl.scrollTop = log.length <= 1 ? 0 : logEl.scrollHeight;
   }
 
   function actionRow(list) {

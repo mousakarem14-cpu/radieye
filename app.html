@@ -149,7 +149,7 @@ document.addEventListener("DOMContentLoaded", function () {
       <ul class="intro-list"><li>Explore a 3D body and open any organ</li><li>Compare X-ray, CT, MRI and ultrasound</li><li>Learn and test yourself</li></ul>
       <div class="intro-actions"><button class="btn" id="enter" type="button">Enter workspace</button><button class="btn ghost" id="enter-heart" type="button">Start with the heart</button></div>
     </div>
-    <p class="disc">Interactive teaching reference for radiology students, radiographers and clinicians. Not for clinical diagnosis.<br><span class="re-contact">Questions: <a href="mailto:mousakarem14@gmail.com?subject=RadiEye%20question">mousakarem14@gmail.com</a> · <a href="#" id="report-problem">Report a problem</a></span></p>
+    <p class="disc">Interactive teaching reference for radiology students, radiographers and clinicians. Not for clinical diagnosis.<br><span class="re-contact">Questions: <a href="mailto:radieye.anatomy@gmail.com?subject=RadiEye%20question">radieye.anatomy@gmail.com</a> · <a href="#" id="report-problem">Report a problem</a></span></p>
   </section>
 
   <!-- 1: map -->
@@ -477,7 +477,7 @@ document.addEventListener("DOMContentLoaded", function () {
   //           Leave it null to keep progress on this device only.
   window.RADIEYE_CONFIG = {
     arabicUI: (function () { try { return localStorage.getItem("radieye_lang") === "ar"; } catch (e) { return false; } })(),
-    contactEmail: "mousakarem14@gmail.com",
+    contactEmail: "radieye.anatomy@gmail.com",
     firebase: null
     // firebase: { apiKey: "...", authDomain: "radieye-anatomy.firebaseapp.com", projectId: "radieye-anatomy", storageBucket: "...", messagingSenderId: "...", appId: "..." }
   };
@@ -1032,7 +1032,7 @@ document.addEventListener("DOMContentLoaded", function () {
       <p class="small" style="line-height:1.5;margin:0 0 8px"><b>Educational use only:</b> RadiEye is not for clinical diagnosis. Never upload or enter real patient-identifiable data.</p>
       <p class="small" style="line-height:1.5;margin:0 0 8px"><b>Local storage by default:</b> Progress, quiz answers, saved poses and your study streak stay on this device (<code>localStorage</code>). Cloud sync (Firebase) is disabled unless you configure your own project.</p>
       <p class="small" style="line-height:1.5;margin:0 0 10px"><b>Imported files:</b> Pose JSON imports are parsed locally in your browser with a 512 KB limit and key sanitization.</p>
-      <p class="small" style="line-height:1.5;margin:0 0 10px"><b>Contact:</b> <a href="mailto:mousakarem14@gmail.com?subject=RadiEye%20question">mousakarem14@gmail.com</a> · <a href="#" id="priv-report">Report a problem</a>. The report form fills in the section, the app version and your browser, and you see and can edit the whole message before anything is sent.</p>
+      <p class="small" style="line-height:1.5;margin:0 0 10px"><b>Contact:</b> <a href="mailto:radieye.anatomy@gmail.com?subject=RadiEye%20question">radieye.anatomy@gmail.com</a> · <a href="#" id="priv-report">Report a problem</a>. The report form fills in the section, the app version and your browser, and you see and can edit the whole message before anything is sent.</p>
       <button type="button" class="chip" id="priv-wipe" style="border-color:#f87171;color:#fecaca">Delete all local data</button>
     </div>`;
     d.addEventListener("click", (e) => { if (e.target === d) d.remove(); });
@@ -1213,7 +1213,7 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 
   function reportProblemUrl(where) {
-    const email = (window.RADIEYE_CONFIG && window.RADIEYE_CONFIG.contactEmail) || "mousakarem14@gmail.com";
+    const email = (window.RADIEYE_CONFIG && window.RADIEYE_CONFIG.contactEmail) || "radieye.anatomy@gmail.com";
     const body = [
       "Section: " + (where || lastSection || "the app"),
       "App version: RadiEye " + APP_VERSION,
