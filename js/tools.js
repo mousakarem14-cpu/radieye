@@ -122,7 +122,7 @@
   function apply(k) {
     var a = api(), v = VIEW[k] || [0, 0], p = EX && EX[k];
     if (!a) return;
-    a.project(v[0], v[1]);
+    a.project(v[0], v[1], null, k);
     var r = $("read");
     if (r && p) r.textContent = p.title + " · collimated";
     render();
@@ -1283,7 +1283,7 @@
      top of the screen and the test sits under it, as the Phone artboards stack
      their cards. Nothing here loads a second model. */
   var SH_MODS = [["xr", "X-ray", "xray"], ["ct", "CT", "ct"], ["mr", "MRI", "mri"], ["us", "US", null]];
-  var shOrgan = "", shMode = "read", shMod = "xr", shQ = null, shScore = { right: 0, asked: 0 }, shBound = false;
+  var shOrgan = "", shMode = "read", shMod = "xr", shQ = null, shScore = { right: 0, asked: 0 }, shBound = false, shStoreBound = false;
 
   function shOrgans() { return (DATA && DATA.ORGANS) || []; }
   function shOrganData(id) {
@@ -1462,6 +1462,21 @@
         var o = sel ? organOf(sel.name) : null;
         if (o && o !== shOrgan) { shOrgan = o; renderSheet(); }
       });
+    }
+    /* v243: the sheet opens on the organ the scene says is in hand, and follows it while open,
+       so it can never show Brain while the model has the heart selected. */
+    var S0 = window.RadiEyeShared;
+    if (S0) {
+      var now = S0.get();
+      if (now && now.organ) shOrgan = now.organ;
+      if (!shStoreBound) {
+        shStoreBound = true;
+        S0.on(function (ev) {
+          if (ev.changed.indexOf("organ") < 0 && ev.changed.indexOf("structure") < 0) return;
+          var o = ev.state.organ;
+          if (o && o !== shOrgan) { shOrgan = o; if (document.body.classList.contains("sheet3")) renderSheet(); }
+        });
+      }
     }
     renderSheet();
     loadEx().then(function () { renderSheet(); });
@@ -1992,7 +2007,11 @@
   }
 
   window.RadiEyeTools = {
-    positioning: { open: open, close: close, forPart: projsFor, render: render },
+    positioning: { open: open, close: close, forPart: projsFor, render: render, apply: function (k) { apply(k); } },
+    /* v243: the one place a mesh name and the organ it belongs to are joined, read by the
+       scene state so the model, the sheet and imaging name the same organ */
+    organOf: organOf,
+    meshesOfOrgan: function (o) { return (ORGAN_MESH[o] || []).slice(); },
     layers: { open: openLayers, close: close, render: renderLayers },
     imaging: { open: openImaging, close: close, render: renderImaging },
     lab: { open: openLab, close: close, render: renderLab, forPart: function (n) { return imgsFor(organOf(n)); },

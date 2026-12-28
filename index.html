@@ -190,6 +190,7 @@ setStill();</script>
 <script type="module">
 import { AR_UI } from "./js/ar-dicts.js";
 import {STRUCTURES} from "./js/tables.js";
+import { shared as SCENE } from "./js/shared-state.js";
 /* v233: nothing three.js-shaped is fetched until the student enters the working screen.
    The start screen is a still of this same model, so first paint carries no engine, no
    loader, no decoder and no model. */
@@ -218,9 +219,12 @@ function syncNightColors(){const day=document.documentElement.classList.contains
  nightMats.forEach(m=>{m.color.setHex(day?C.muscles:MUSCLE_NIGHT);const t=m.userData.tint||0;if(t)m.color.offsetHSL(0,0,t)})}
 window.__radieyeNight=syncNightColors;
 const want={skin:0,muscles:1,skeleton:1,organs:1,vessels:0};
+/* v243: the scene every tool reads. start() installs the real publisher once the model is up;
+   anything that changes what the student is looking at calls it. */
+let pubScene=()=>{};
 const label=n=>(STRUCTURES[n]&&STRUCTURES[n][lang])||n.replace(/_l$/," (left)").replace(/_r$/," (right)").replace(/_/g," ");
 for(const k in C){const b=document.createElement("button");b.dataset.t=k;b.setAttribute("aria-pressed",want[k]>0);
- b.onclick=()=>{const v=b.getAttribute("aria-pressed")!="true";b.setAttribute("aria-pressed",v);want[k]=v?(k=="skin"?.1:1):0;clear();laySubs.forEach(f=>{try{f()}catch(e){}})};$("sheet").append(b)}
+ b.onclick=()=>{const v=b.getAttribute("aria-pressed")!="true";b.setAttribute("aria-pressed",v);want[k]=v?(k=="skin"?.1:1):0;clear();laySubs.forEach(f=>{try{f()}catch(e){}});pubScene()};$("sheet").append(b)}
 {const b=document.createElement("button");b.id="more";b.dataset.t="more";b.onclick=()=>go("tools");$("sheet").append(b)}
 function paintCard(){if(!pick)return;const n=pick.userData.name,s=STRUCTURES[n];$("name").textContent=label(n);$("fn").textContent=(lang=="en"&&s&&s.fn)||"";
  /* v232: the model routes the student into the tool that applies to the part in hand */
@@ -235,7 +239,7 @@ function words(){document.documentElement.lang=lang;var _dl=document.getElementB
 
 $("day").onclick=()=>{const d=document.documentElement.classList.toggle("day");document.documentElement.dataset.theme=d?"day":"night";store.set("radieye_theme",d?"light":"dark");setLogo();setStill();setHomeStill();const L=$("daylbl");if(L)L.textContent=d?t("day"):t("night");if(window.__radieyeNight)window.__radieyeNight()};
 
-function clear(){iso=null;pick=null;pickSet.clear();$("card").classList.remove("on");selSubs.forEach(f=>{try{f(null)}catch(e){}})}
+function clear(){iso=null;pick=null;pickSet.clear();$("card").classList.remove("on");selSubs.forEach(f=>{try{f(null)}catch(e){}});pubScene()}
 /* ---- screens ---- */
 const GROUPS={img:["imaging","lab","ladders","positioning","dicom"],cases:["cases","quiz","spotter"],learn:["topics","articles","physio","progress"],
  tools:["layers","poses","imaging","lab","ladders","positioning","dicom","cases","quiz","spotter","topics","articles","physio","progress"]};
@@ -256,7 +260,12 @@ function go(s){screen=s;if(s=="anat")need3D();const v={welcome:"w",home:"h",anat
  if(ctlRef){ctlRef.autoRotate=s=="welcome"&&!matchMedia("(prefers-reduced-motion: reduce)").matches;ctlRef.autoRotateSpeed=1.2}
  if(s!="anat"){measuring=false;$("angle").setAttribute("aria-pressed",false);stopSweep(true)}
  if(v===undefined){title();if(GROUPS[s])$("list").replaceChildren(...GROUPS[s].map(k=>btn(k,()=>open_(k))),...(s=="tools"?[btn(SEX=="male"?"female":"male",()=>location.search="?sex="+(SEX=="male"?"female":"male"))]:[]))}
- if(s=="home"||s=="welcome"){clear();resetView()}if(s=="home")setHomeStill();screenIn(s)}
+ /* v243: going back keeps the selection. Home hides the card and leaves the camera where it is,
+    so stepping back to the body returns to the same part, framed the same way. Only the start
+    screen drops it. */
+ if(s=="welcome"){clear();resetView()}
+ if(s=="home"){$("card").classList.remove("on");setHomeStill()}
+ if(s=="anat"&&pick)$("card").classList.add("on");screenIn(s)}
 function btn(k,f){const b=document.createElement("button");b.dataset.t=k;b.textContent=t(k);b.onclick=f;return b}
 /* ---- tools from the full app, opened over the stage ---- */
 const frame=$("fr").querySelector("iframe");let paused=false;
@@ -314,7 +323,8 @@ function paintHits(){var h=$("hits");if(!h)return;
   var t=document.createElement("span"),m=document.createElement("small");
   t.textContent=x.t||x.a||"";m.textContent=x.sec||"";b.appendChild(t);b.appendChild(m);
   b.onclick=function(){var k=x.key||"";
-   if(k.indexOf("organ:")===0)open_("sheet");
+   /* v243: a search hit names an organ; the same store the sheet and the model read carries it */
+   if(k.indexOf("organ:")===0){try{window.RadiEyeSelectOrgan&&window.RadiEyeSelectOrgan(k.slice(6))}catch(e){}open_("sheet")}
    else if(k.indexOf("case:")===0)open_("cases");
    else if(k.indexOf("topic:")===0)open_("topics");
    else if(k.indexOf("article:")===0)open_("articles");
@@ -360,7 +370,7 @@ const box=new THREE.Box3().setFromObject(body),size=box.getSize(new THREE.Vector
   frameD=d;
   goal={t:aim,p:aim.clone().add(dir.multiplyScalar(d))};
   /* v232: a new part means the collimated film and the open panel both follow it */
-  bandFocus=null;selSubs.forEach(f=>{try{f(pick)}catch(e){}})}
+  bandFocus=null;selSubs.forEach(f=>{try{f(pick)}catch(e){}});pubScene()}
  const parts=new Map();meshes.forEach(o=>{if(o.userData.layer!="skin"&&!parts.has(o.userData.name))parts.set(o.userData.name,o)});
  list=()=>{const q=$("q").value.trim().toLowerCase();$("hits").replaceChildren(...[...parts].filter(([n])=>[label(n),STRUCTURES[n]?.en,STRUCTURES[n]?.ar,n].some(x=>x&&x.toLowerCase().includes(q))).slice(0,30).map(([n,o])=>{const b=document.createElement("button");b.textContent=label(n);b.onclick=()=>{go("anat");select(o,true)};return b}))};
  if(screen=="search")list();
@@ -397,9 +407,52 @@ const ray=new THREE.Raycaster();let down;
   mri:{mu:[["skeleton",1.1],["muscles",2.8],["organs",3.4],["skin",1.3],["vessels",1.5]],g:2.6,k:.88}
  },AIR=/^(lung_|bronchi|trachea|larynx|pharynx)/;
  let modality="xray";
+ /* v243: the scene the whole screen shares. Seven fields, one publisher, one follower:
+    the model, the organ sheet, imaging, the section cut and a projection all read this record,
+    so none of them can disagree about what the student has in hand. */
+ const camAngles=()=>{const d=new THREE.Vector3().copy(cam.position).sub(ctl.target);const r=d.length()||1;
+  return {az:Math.round(Math.atan2(d.x,d.z)*180/PI),el:Math.round(Math.asin(Math.max(-1,Math.min(1,d.y/r)))*180/PI),dist:+r.toFixed(2)}};
+ const organOfName=n=>(window.RadiEyeTools&&window.RadiEyeTools.organOf)?window.RadiEyeTools.organOf(n):null;
+ pubScene=extra=>{const patch={structure:pick?pick.userData.name:null,organ:pick?organOfName(pick.userData.name):null,
+  layers:{...want},view:modality,camera:camAngles(),cut:{on:!!(slicing||sv>0),level:+(slicing?sliceT:sv).toFixed(3)}};
+  if(extra)Object.assign(patch,extra);SCENE.set(patch,"model")};
+ const samePick=list=>{if(list.length!==pickSet.size)return false;return list.every(n=>{const o=parts.get(n);return o&&pickSet.has(o)})};
+ SCENE.on(ev=>{
+  if(ev.source==="model"||ev.source==="seed")return;
+  const st=ev.state,ch=ev.changed;
+  /* the selection: one store, so a hit in search, an organ in the sheet and the model agree */
+  if(ch.indexOf("structure")>=0){
+   const n=st.structure;
+   if(n&&parts.has(n)){if(!pick||pick.userData.name!==n||pickSet.size!==1)select(parts.get(n),true)}
+   else if(!n&&pick)clear()}
+  else if(ch.indexOf("organ")>=0){
+   const ms=(st.organ&&window.RadiEyeTools&&window.RadiEyeTools.meshesOfOrgan)?window.RadiEyeTools.meshesOfOrgan(st.organ):[];
+   const list=ms.filter(n=>parts.has(n));
+   if(list.length){if(!samePick(list)){if(list.length===1)select(parts.get(list[0]),true);else window.RadiEye3D.selectMany(list)}}
+   else if(pick)clear()}
+  /* the layers, with the opacity each one is set to */
+  if(ch.indexOf("layers")>=0&&st.layers){let hit=false;
+   Object.keys(want).forEach(k=>{if(typeof st.layers[k]=="number"&&want[k]!==st.layers[k]){want[k]=st.layers[k];hit=true;
+    const b=document.querySelector('#sheet [data-t="'+k+'"]');if(b)b.setAttribute("aria-pressed",want[k]>0?"true":"false")}});
+   if(hit){dirty=true;laySubs.forEach(f=>{try{f()}catch(e){}})};
+   paintCard()}
+  /* the imaging weighting */
+  if(ch.indexOf("view")>=0&&st.view&&MOD[st.view]&&st.view!==modality){modality=st.view;bandFocus=iso||pick||null;
+   if(!(sv>0))setSweep(1,true);dirty=true;if(window.RadiEyeTools)Object.keys(window.RadiEyeTools).forEach(k=>{try{const t=window.RadiEyeTools[k];if(t&&t.render&&document.body.classList.contains("tool"))t.render()}catch(e){}})}
+  /* the section: on, and how deep */
+  if(ch.indexOf("cut")>=0&&st.cut){if(st.cut.on){slicing=true;sliceSetup();sliceT=Math.max(0,Math.min(1,+st.cut.level||0));slicePlane();bandFocus=iso||pick||null;if(!(sv>0))setSweep(1,true)}
+   else{slicing=false;stopSweep(true);bandFocus=null}dirty=true}
+  /* the view the student is looking from */
+  if(ch.indexOf("camera")>=0&&st.camera&&st.camera.az!=null){const r=st.camera.dist||cam.position.distanceTo(ctl.target);
+   const A=st.camera.az*PI/180,E=(st.camera.el||0)*PI/180,t2=ctl.target.clone();
+   goal={t:t2,p:t2.clone().add(new THREE.Vector3(Math.sin(A)*Math.cos(E),Math.sin(E),Math.cos(A)*Math.cos(E)).multiplyScalar(r))}}
+  /* the projection, applied through the same door the positioning panel uses */
+  if(ch.indexOf("projection")>=0&&st.projection&&window.RadiEyeTools&&window.RadiEyeTools.positioning&&window.RadiEyeTools.positioning.apply){
+   try{window.RadiEyeTools.positioning.apply(st.projection)}catch(e){}}
+ });
  let sv=0,st=0,from=0,k=1,sig="";
  const line=$("sweepline");
- function setSweep(to,now){if(to&&!xok){$("read").textContent=t("nox");return}from=sv;st=to;k=0;if(now||matchMedia("(prefers-reduced-motion: reduce)").matches){sv=to;k=1}$("sweep").setAttribute("aria-pressed",to>0)}
+ function setSweep(to,now){if(to&&!xok){$("read").textContent=t("nox");return}from=sv;st=to;k=0;if(now||matchMedia("(prefers-reduced-motion: reduce)").matches){sv=to;k=1}$("sweep").setAttribute("aria-pressed",to>0);pubScene()}
  stopSweep=now=>{if(sv||st)setSweep(0,now)};
  $("sweep").onclick=()=>{bandFocus=null;setSweep(st>0?0:1)};
  document.querySelector("[data-x]").onclick=()=>{clear();resetView();setSweep(1)};
@@ -487,6 +540,15 @@ const ray=new THREE.Raycaster();let down;
   const need=r/.68/free;
   return need/(2*Math.tan(cam.fov*PI/360))};
  window.__dbg={R:()=>R,S:()=>S,meshes:()=>meshes,cam:()=>cam};
+ /* v243: one selection. A search hit names an organ from data.json, the model knows it by mesh
+  name, so this is the single place the two are joined; the store then carries it to every tool. */
+ window.RadiEyeSelectOrgan=function(id){
+  if(!parts.size||!id)return false;
+  const names=[...parts.keys()];
+  let hit=names.filter(n=>n===id);
+  if(!hit.length){const s=id.replace(/s$/,"");hit=names.filter(n=>n===s||n.indexOf(s+"_")===0)}
+  if(!hit.length)return false;
+  return hit.length===1?window.RadiEye3D.select(hit[0]):window.RadiEye3D.selectMany(hit)};
  window.RadiEye3D={
   selected:()=>pick?{name:pick.userData.name,label:label(pick.userData.name),sys:sysOf(pick.userData.name),layer:pick.userData.layer}:null,
   parts:()=>[...parts].map(([n,o])=>({name:n,label:label(n),sys:sysOf(n)||o.userData.layer})),
@@ -501,14 +563,14 @@ const ray=new THREE.Raycaster();let down;
    const c=box.getCenter(new THREE.Vector3()),r=box.getSize(new THREE.Vector3()).length();
    const d=Math.max(1,r*3.2,fitDistance(r)),fo=frameOffset(d),aim=c.clone();aim.x-=fo.x;aim.y-=fo.y;
    frameD=d;goal={t:aim,p:aim.clone().add(new THREE.Vector3(0,0,1).multiplyScalar(d))};
-   bandFocus=null;selSubs.forEach(f=>{try{f(pick)}catch(e){}});return true},
+   bandFocus=null;selSubs.forEach(f=>{try{f(pick)}catch(e){}});pubScene();return true},
   selectedNames:()=>[...pickSet].map(o=>o.userData.name),
   clear:()=>clear(),
   layers:()=>({...want}),
   setLayer:(k,v)=>{const b=document.querySelector('#sheet [data-t="'+k+'"]');if(b&&(b.getAttribute("aria-pressed")=="true")!=!!v)b.click()},
   camera:()=>({pos:cam.position.toArray(),target:ctl.target.toArray()}),
   /* the projection's own view, framed on the part in hand; layers are left exactly as they are */
-  project:(az,el,name)=>{
+  project:(az,el,name,key)=>{
    const focus=name?(typeof name=="string"?parts.get(name):name):(iso||pick);
    const box=focus?new THREE.Box3().setFromObject(focus):null;
    const target=box?box.getCenter(new THREE.Vector3()):ctl.target.clone();
@@ -517,16 +579,16 @@ const ray=new THREE.Raycaster();let down;
    const d=Math.max(2.6,Math.min(9,Math.max(r*4.2,fitDistance(r)))),A=az*PI/180,E=(el||0)*PI/180;
    const aim=target.clone();const fo=frameOffset(d);aim.x-=fo.x;aim.y-=fo.y;frameD=d;
    goal={t:aim,p:aim.clone().add(new THREE.Vector3(Math.sin(A)*Math.cos(E),Math.sin(E),Math.cos(A)*Math.cos(E)).multiplyScalar(d))};
-   bandFocus=focus||null;if(!(sv>0))setSweep(1,true);return true},
+   bandFocus=focus||null;if(!(sv>0))setSweep(1,true);if(key)SCENE.set({projection:key},"model");return true},
   collimate:()=>bandFocus?bandOf(bandFocus):null,
   /* v232: 3D imaging. The modality changes the weighting of the one accumulation pass;
      with nothing selected the field covers the whole body instead of a part. */
-  setModality:m=>{if(!MOD[m])return false;modality=m;bandFocus=iso||pick||null;if(!(sv>0))setSweep(1,true);return true},
+  setModality:m=>{if(!MOD[m])return false;modality=m;bandFocus=iso||pick||null;if(!(sv>0))setSweep(1,true);pubScene();return true},
   repaint:()=>{paintCard()},
   modality:()=>modality,
   /* v232: cut a plane through the model. Depth runs 0 to 1 across the selected part. */
-  sliceOn:v=>{slicing=!!v;if(slicing){sliceSetup();slicePlane();bandFocus=iso||pick||null;setSweep(1,true)}else{bandFocus=null}return slicing},
-  sliceDepth:t=>{sliceT=Math.max(0,Math.min(1,+t||0));slicePlane();return sliceT},
+  sliceOn:v=>{slicing=!!v;if(slicing){sliceSetup();slicePlane();bandFocus=iso||pick||null;setSweep(1,true)}else{bandFocus=null}pubScene();return slicing},
+  sliceDepth:t=>{sliceT=Math.max(0,Math.min(1,+t||0));slicePlane();pubScene();return sliceT},
   slice:()=>({on:slicing,depth:sliceT}),
   bounds:()=>{if(!bandFocus)return null;const b=new THREE.Box3().setFromObject(bandFocus),c=b.getCenter(new THREE.Vector3()),z=b.getSize(new THREE.Vector3());return{name:bandFocus.userData.name,min:b.min.toArray().map(v=>+v.toFixed(3)),max:b.max.toArray().map(v=>+v.toFixed(3)),size:z.toArray().map(v=>+v.toFixed(3)),verts:(bandFocus.geometry&&bandFocus.geometry.attributes.position)?bandFocus.geometry.attributes.position.count:0}},
   reset:()=>{bandFocus=null;resetView()},
@@ -542,11 +604,15 @@ const ray=new THREE.Raycaster();let down;
   /* v232: the layers panel drives the same five layers the bottom bar drives */
   setOpacity:(k,v)=>{if(!(k in want))return false;const x=Math.max(0,Math.min(1,+v||0));want[k]=x;
    const b=document.querySelector('#sheet [data-t="'+k+'"]');if(b)b.setAttribute("aria-pressed",x>0?"true":"false");
-   laySubs.forEach(f=>{try{f()}catch(e){}});return true},
+   laySubs.forEach(f=>{try{f()}catch(e){}});pubScene();return true},
   onlyLayer:k=>{if(!(k in want))return false;Object.keys(want).forEach(x=>{want[x]=x===k?(x=="skin"?.1:1):0;
    const b=document.querySelector('#sheet [data-t="'+x+'"]');if(b)b.setAttribute("aria-pressed",x===k?"true":"false")});
-   laySubs.forEach(f=>{try{f()}catch(e){}});return true}
+   laySubs.forEach(f=>{try{f()}catch(e){}});pubScene();return true}
  };
+ /* v243: seed the record with what the screen already shows, so a tool opened first is never blind */
+ SCENE.set({structure:pick?pick.userData.name:null,organ:pick?organOfName(pick.userData.name):null,layers:{...want},view:modality,
+  camera:camAngles(),cut:{on:!!(slicing||sv>0),level:+(slicing?sliceT:sv).toFixed(3)},projection:null,pose:null},"seed");
+ window.RadiEyeScene=()=>SCENE.get();
  let last=performance.now(),firstFrame=false,dirty=true;
  /* v240: a phone that is not being touched is not being drawn. Anything that can change the
     picture marks the frame dirty; without a mark the loop returns before touching the GPU,
@@ -565,7 +631,7 @@ const ray=new THREE.Raycaster();let down;
   const p=REDUCED()?1:Math.min(1,(tnow-goal._t0)/CAM_MS);
   const e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
   ctl.target.copy(goal._ft).lerp(goal.t,e);cam.position.copy(goal._fp).lerp(goal.p,e);
-  if(p>=1)goal=null}
+  if(p>=1){goal=null;pubScene()}}
   const focus=iso||pick,focusOn=o=>iso?o===iso:(pickSet.size>1?pickSet.has(o):o===focus);
   meshes.forEach(o=>{const m=o.material,l=o.userData.layer;
    if(m.opacity!==undefined&&m.userData._o===undefined)m.userData._o=m.opacity;

@@ -1,32 +1,40 @@
-/* RadiEye shared state (v189, behind the shared-state flag).
+/* RadiEye scene state (v243).
  *
- * One record of what every section is looking at: the selected structure, the organ it
- * belongs to, the pose, the projection, the open layer and the body. A section publishes
- * what it changed; every other section follows. Nothing here touches the DOM, so the same
- * store can be read from the 3D screen, the organ sheet, a section list or a test.
- *
- * Off by default. index.html loads this file only when ?share=1 (or radieye.shared=1 in
- * localStorage), so the default screen is unchanged when the flag is not set.
+ * One record of what the working screen is looking at. Every tool reads it and every tool
+ * writes to it, so the model, the organ sheet, imaging, the section cut and a projection
+ * cannot disagree about what the student has in hand.
  *
  * Fields:
- *   structure  a structure key from js/tables.js, e.g. "heart" or "kidney_l"
- *   organ      an organ id from DATA.ORGANS, e.g. "heart" or "kidney"
- *   pose       the joint angles object the app keeps in POSE
- *   projection a projection key from PROJECTIONS, e.g. "pa" or "lumbarap"
- *   layer      a layer name: Skin, Skeleton, Muscles, Organs, Vessels, Nerves
- *   gender     "male" or "female"
- *   orient     "stand", "supine", "lateral" ...
+ *   structure   the part selected on the model, a mesh name such as "heart" or "kidney_l"
+ *   organ       the organ that part belongs to, from data.json, e.g. "kidney"
+ *   layers      the five layers and the opacity each one is set to
+ *   view        the imaging weighting in use: "xray", "ct" or "mri"
+ *   camera      where the student is looking from: azimuth and elevation in degrees, distance
+ *   pose        the joint angles of the body, when a pose is set; null on the bare model
+ *   cut         the section: { on: true|false, level: 0..1 }
+ *   projection  the projection key last applied, e.g. "pa"; null until one is applied
  *
- * Sources, used to stop a section from answering its own change:
+ * Two more fields are kept because the full app (app.html) already reads them:
+ *   gender      "male" or "female"
+ *   orient      "stand", "supine", "lateral" ...
+ *
+ * Sources, so a section never answers its own change:
  *   "model"    the 3D screen changed it
  *   "organ"    the organ sheet changed it
  *   "section"  a section list changed it
- *   "seed"     the value the app already had when the store was created
+ *   "tool"     a tool panel changed it
+ *   "seed"     the value the screen already had when the store was created
+ *
+ * Nothing here touches the DOM. The same record can be read from the 3D screen, a tool
+ * panel, the iframe route or a test.
  */
 (function () {
   "use strict";
-  var FIELDS = ["structure", "organ", "pose", "projection", "layer", "gender", "orient"];
-  var state = { structure: null, organ: null, pose: null, projection: null, layer: null, gender: null, orient: null };
+  var FIELDS = ["structure", "organ", "layers", "view", "camera", "pose", "cut", "projection", "gender", "orient"];
+  var state = {
+    structure: null, organ: null, layers: null, view: null, camera: null,
+    pose: null, cut: null, projection: null, gender: null, orient: null
+  };
   var subs = [];
   var seq = 0;
 
@@ -41,12 +49,13 @@
 
   function get() {
     var o = {};
-    FIELDS.forEach(function (f) { o[f] = state[f]; });
-    o.seq = seq;
+    FIELDS.forEach(function (f) {
+      var v = state[f];
+      o[f] = (v && typeof v === "object") ? JSON.parse(JSON.stringify(v)) : v;
+    });
     return o;
   }
 
-  /* set(patch, source) returns the field names that actually changed. */
   function set(patch, source) {
     if (!patch) return [];
     var changed = [];
@@ -58,9 +67,9 @@
     });
     if (!changed.length) return [];
     seq++;
-    var event = { state: get(), changed: changed, source: source || "unknown" };
+    var event = { state: get(), changed: changed, source: source || "unknown", seq: seq };
     subs.slice().forEach(function (fn) {
-      try { fn(event); } catch (e) { console.warn("RadiEye shared state: a subscriber threw.", e); }
+      try { fn(event); } catch (e) { console.warn("RadiEye scene state: a subscriber threw.", e); }
     });
     return changed;
   }
@@ -71,15 +80,22 @@
     return function () { var i = subs.indexOf(fn); if (i >= 0) subs.splice(i, 1); };
   }
 
-  /* One line a person can read, used by the status line and by the release check. */
+  /* One line a person can read, used by a test and by the release check. */
   function describe() {
     var bits = [];
     if (state.organ) bits.push("organ " + state.organ);
     else if (state.structure) bits.push("structure " + state.structure);
+    else bits.push("nothing selected");
+    if (state.view) bits.push("view " + state.view);
     if (state.projection) bits.push("projection " + state.projection);
-    if (state.layer) bits.push("layer " + state.layer);
-    if (state.orient) bits.push(state.orient);
-    return bits.length ? bits.join(" · ") : "nothing selected";
+    if (state.cut && state.cut.on) bits.push("section " + Math.round((state.cut.level || 0) * 100) + "%");
+    if (state.layers) {
+      var on = Object.keys(state.layers).filter(function (k) { return state.layers[k] > 0; });
+      bits.push("layers " + (on.length ? on.join("+") : "none"));
+    }
+    if (state.camera) bits.push("from " + Math.round(state.camera.az) + "°/" + Math.round(state.camera.el) + "°");
+    if (state.pose) bits.push("posed");
+    return bits.join(" · ");
   }
 
   window.RadiEyeShared = { get: get, set: set, on: on, describe: describe, fields: FIELDS.slice() };
