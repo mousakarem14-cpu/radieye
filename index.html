@@ -162,7 +162,8 @@ html.day #menu{background:rgba(233,242,244,.93)}html.day #bubbles i{background:#
 @media(prefers-reduced-motion:reduce){#bubbles button{animation:none}}
 </style><link rel="stylesheet" href="./css/identity.css"><link rel="stylesheet" href="./css/d3.css">
 <link rel="stylesheet" href="./css/tracks.css">
-<link rel="stylesheet" href="./css/model-first.css"></head><body>
+<link rel="stylesheet" href="./css/model-first.css">
+<link rel="stylesheet" href="./css/feedback.css"></head><body>
 
 <div id="wstill" aria-hidden="true">
 <picture class="ws" id="wstillpic"><source id="wstillweb" type="image/webp" sizes="100vw"><img id="wstillimg" sizes="100vw" alt=""></picture>
@@ -664,4 +665,13 @@ if("serviceWorker" in navigator&&location.protocol!="file:"){
   addEventListener("online",()=>reg.update().catch(()=>{}));
  }).catch(()=>{})}
 </script><script src="./js/tracks.js"></script>
+<!-- feedback: one launcher and an empty panel; js/feedback.js builds the conversation and the report -->
+<div id="fbroot">
+  <button id="fblaunch" type="button" aria-expanded="false" aria-controls="fbpanel">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H8l-5 3 1.6-4.3A8 8 0 0 1 13 4a8 8 0 0 1 8 8Z"/><path d="M9 11h.01M13 11h.01M17 11h.01"/></svg>
+    <span>Help</span>
+  </button>
+  <section id="fbpanel" role="dialog" aria-label="RadiEye help" hidden></section>
+</div>
+<script src="./js/feedback.js" defer></script>
 </body></html>
