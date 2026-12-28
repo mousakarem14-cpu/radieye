@@ -646,6 +646,11 @@
     for (var i = n - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = idx[i]; idx[i] = idx[j]; idx[j] = t; }
     return idx;
   }
+  function quizOrder(q) {
+    if (!q.order) q.order = shuffleIdx(q.opts.length);
+    return q.order.map(function (i) { return q.opts[i]; });
+  }
+  function quizAnswerAt(q) { return quizOrder(q).indexOf(q.ansText); }
   function shuffleOpts(opts, ans) {
     var idx = shuffleIdx(opts.length);
     return { opts: idx.map(function (i) { return opts[i]; }), ans: idx.indexOf(ans) };
@@ -676,8 +681,10 @@
     var all = quizPoolBuild();
     if (!all.length) return [];
     quizSet = shuffleIdx(all.length).slice(0, Math.min(QUIZ_N, all.length)).map(function (i) {
-      var q = all[i], sh = shuffleOpts(q.opts, q.ans);
-      return { proj: q.proj, scenario: q.scenario, opts: sh.opts, ans: sh.ans, why: q.why };
+      var q = all[i];
+      /* v244: the bank stores the right answer at index 0 in all hundred questions, so the panel
+         keeps the answer as its text and draws its own order, held per question. */
+      return { proj: q.proj, scenario: q.scenario, opts: q.opts.slice(), ansText: String(q.opts[q.ans]), why: q.why, order: null };
     });
     return quizSet;
   }
@@ -699,16 +706,17 @@
     var html = '<p class="dsel">Question ' + (qz.i + 1) + " of " + items.length +
       (qz.done ? " · " + qz.right + " right so far" : "") + "</p>" +
       '<div class="drow"><b>' + esc(q.proj || "") + "</b><span class=\"sub\">" + esc(q.scenario || "") + "</span></div>";
+    var shown = quizOrder(q), right = quizAnswerAt(q);
     /* answered: the verdict comes before the options, so it is read without scrolling */
     if (qz.pick >= 0) {
-      html += '<div class="drow"><b>' + (qz.pick === q.ans ? "Right." : "Not quite. The answer is " + String.fromCharCode(65 + q.ans) + ".") + "</b>" +
+      html += '<div class="drow"><b>' + (qz.pick === right ? "Right." : "Not quite. The answer is " + String.fromCharCode(65 + right) + ".") + "</b>" +
         '<span class="sub">' + esc(q.why || "") + "</span>" +
         '<button type="button" id="dquiznext">' + (qz.i + 1 >= items.length ? "See the score" : "Next question") + "</button></div>";
     }
-    html += '<div class="dlist">' + (q.opts || []).map(function (o, k) {
+    html += '<div class="dlist">' + shown.map(function (o, k) {
       var btn = "";
       if (qz.pick < 0) btn = '<button type="button" data-opt="' + k + '">Choose</button>';
-      else if (k === q.ans) btn = '<button type="button" aria-pressed="true">Correct answer</button>';
+      else if (k === right) btn = '<button type="button" aria-pressed="true">Correct answer</button>';
       else if (k === qz.pick) btn = '<button type="button" aria-pressed="false">Your answer</button>';
       return '<div class="drow"><span class="sub">' + String.fromCharCode(65 + k) + ". " + esc(o) + "</span>" + btn + "</div>";
     }).join("") + "</div>";
@@ -718,7 +726,8 @@
         if (qz.pick >= 0) return;
         qz.pick = +b.getAttribute("data-opt");
         qz.done = 1;
-        if (qz.pick === q.ans) qz.right++;
+        /* marked on the text of the option, never on the slot the bank stored it in */
+        if (shown[qz.pick] === q.ansText) qz.right++;
         renderQuiz();
       };
     });
@@ -1326,7 +1335,7 @@
       if (opts.indexOf(c) < 0) opts.push(c);
     }
     opts.sort(function () { return Math.random() - .5; });
-    return { organ: right.id, name: right.en, opts: opts.map(function (o) { return o.en; }), ans: opts.map(function (o) { return o.en; }).indexOf(right.en), pick: -1 };
+    return { organ: right.id, name: right.en, opts: opts.map(function (o) { return o.en; }), ansText: right.en, pick: -1 };
   }
 
   function renderSheet() {
@@ -1378,12 +1387,12 @@
       r += shQ.opts.map(function (t, i) {
         var cls = "opt";
         if (shQ.pick >= 0) {
-          if (i === shQ.ans) cls += " ok";
+          if (shQ.opts[i] === shQ.ansText) cls += " ok";
           else if (i === shQ.pick) cls += " no";
         }
         return '<button type="button" class="' + cls + '" data-sh-opt="' + i + '"><b>' + "ABCD"[i] + "</b>&nbsp;" + esc(t) + "</button>";
       }).join("");
-      r += '<div class="shfoot"><span class="muted">' + (shQ.pick < 0 ? "Pick one" : (shQ.pick === shQ.ans ? "Right" : "Not quite")) +
+      r += '<div class="shfoot"><span class="muted">' + (shQ.pick < 0 ? "Pick one" : (shQ.opts[shQ.pick] === shQ.ansText ? "Right" : "Not quite")) +
         " · " + shScore.right + " of " + shScore.asked + '</span><button type="button" class="btn2" id="shnext">Next</button></div>';
     } else if (shMode === "compare") {
       r += '<p class="muted">The same organ across the four modalities the comps list. Choose one on the left to put it on the body.</p>';
@@ -1432,7 +1441,7 @@
         if (!shQ || shQ.pick >= 0) return;
         shQ.pick = +b.getAttribute("data-sh-opt");
         shScore.asked++;
-        if (shQ.pick === shQ.ans) shScore.right++;
+        if (shQ.opts[shQ.pick] === shQ.ansText) shScore.right++;
         renderSheet();
       };
     });
@@ -1819,8 +1828,8 @@
   function rvDeck() {
     var out = [], org = (DATA && DATA.ORGANS) || [];
     org.forEach(function (o) {
-      if (o.q && o.q.text) out.push({ id: o.id + ":q1", organ: o.id, organName: o.en, q: o.q.text, opts: o.q.opts, ans: o.q.ans });
-      if (o.q2 && o.q2.text) out.push({ id: o.id + ":q2", organ: o.id, organName: o.en, q: o.q2.text, opts: o.q2.opts, ans: o.q2.ans });
+      if (o.q && o.q.text) out.push({ id: o.id + ":q1", organ: o.id, organName: o.en, q: o.q.text, opts: o.q.opts, ans: o.q.ans, ansText: String(o.q.opts[o.q.ans]) });
+      if (o.q2 && o.q2.text) out.push({ id: o.id + ":q2", organ: o.id, organName: o.en, q: o.q2.text, opts: o.q2.opts, ans: o.q2.ans, ansText: String(o.q2.opts[o.q2.ans]) });
     });
     return out;
   }
@@ -1831,11 +1840,11 @@
       var deck = rvDeck().filter(function (c) { return !seen[c.id]; });
       return Promise.all(deck.map(function (c) {
         return rvPut({ id: c.id, organ: c.organ, organName: c.organName, q: c.q, opts: c.opts,
-          ans: c.ans, due: 0, interval: 0, ease: 2.5, reps: 0, lapses: 0 });
+          ans: c.ans, ansText: c.ansText, due: 0, interval: 0, ease: 2.5, reps: 0, lapses: 0 });
       })).then(function () { return rvAll(); });
     });
   }
-  var rvPick = null;
+  var rvPick = null, rvShown = [];
   function rvDue(cards) { var now = Date.now(); return cards.filter(function (c) { return (c.due || 0) <= now; }); }
   function renderReview() {
     var body = $("dbody");
@@ -1857,12 +1866,15 @@
       if (due.length) {
         var c = due[0];
         h += '<div class="dlist"><div class="drow"><b>' + esc(c.q) + "</b><span class=\"sub\">" + esc(c.organName || "") + "</span></div></div>";
-        h += '<div class="rvopts">' + (c.opts || []).map(function (o, i) {
-          return '<button type="button" data-rv-opt="' + i + '">' + esc(o) + "</button>";
+        /* v244: the same fix as the quiz: the card's answer is its text, and the order is drawn
+           here, so the right option is not always the first one the bank happens to store */
+        rvShown = shuffleIdx((c.opts || []).length).map(function (k) { return (c.opts || [])[k]; });
+        h += '<div class="rvopts">' + rvShown.map(function (o, k) {
+          return '<button type="button" data-rv-opt="' + k + '">' + esc(o) + "</button>";
         }).join("") + "</div>";
         h += '<p class="dnote" id="rvnote">' + (c.reps ? "Seen " + c.reps + " time" + (c.reps === 1 ? "" : "s") + "." : "First time.") + "</p>";
         if (rvPick !== null && rvPick !== undefined) {
-          h += '<p class="dnote" id="rvsay">' + (rvPick.right ? "Right." : "Not this one: the answer is " + esc((c.opts || [])[c.ans] || "") + ".") + "</p>";
+          h += '<p class="dnote" id="rvsay">' + (rvPick.right ? "Right." : "Not this one: the answer is " + esc(c.ansText || (c.opts || [])[c.ans] || "") + ".") + "</p>";
         }
       } else {
         h += '<div class="dlist"><div class="drow"><b>Nothing is due right now</b><span class="sub">' +
@@ -1879,7 +1891,8 @@
       body.innerHTML = h;
       body.querySelectorAll("[data-rv-opt]").forEach(function (b) {
         b.onclick = function () {
-          var i = +b.getAttribute("data-rv-opt"), right = i === due[0].ans;
+          var k = +b.getAttribute("data-rv-opt"), card = due[0];
+          var right = !!(rvShown[k] !== undefined && rvShown[k] === (card.ansText || (card.opts || [])[card.ans]));
           rvAnswer(due[0], right).then(function () { rvPick = null; renderReview(); });
         };
       });
