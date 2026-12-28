@@ -1,5 +1,5 @@
 // RadiEye service worker. Bump CACHE whenever index.html, vendor files or models change.
-const CACHE = "radieye-home-v52";
+const CACHE = "radieye-home-v53";
 /* v172: the models get their own cache. A model file only changes when its name changes, so a version bump
    has no reason to throw 22 MB of GLBs away: CACHE is cleared on activate, MODEL_CACHE is not. The precache
    list below is unchanged - it is split at install time, not rewritten. */
@@ -36,7 +36,45 @@ const CORE = [
   "./icons/apple-touch-icon.png",
   "./icons/logo-mark-dark.png",
   "./icons/logo-mark-light.png",
-  "./icons/logo-full-dark.png", "./icons/logo-full-light.png", "./css/identity.css", "./css/identity-screens.css", "./css/tracks.css", "./css/model-first.css", "./js/tracks.js", "./js/movement-draft.js", "./screenshots/body-still.png",
+  "./icons/logo-full-dark.png", "./icons/logo-full-light.png", "./css/identity.css", "./css/identity-screens.css", "./css/tracks.css", "./css/model-first.css", "./js/tracks.js", "./screenshots/body-still.png",
+  "./css/d3.css",
+  "./js/ar-dicts.js",
+  "./icons/radieye-logo.jpg",
+  "./rights.html",
+  "./assets/home-body.jpg",
+  "./assets/home-body-keyed.webp",
+  "./assets/home-body-3q.webp",
+  "./icons/ic-articles.svg",
+  "./icons/ic-bone.svg",
+  "./icons/ic-cases.svg",
+  "./icons/ic-condition.svg",
+  "./icons/ic-dicom.svg",
+  "./icons/ic-imaging.svg",
+  "./icons/ic-lab.svg",
+  "./icons/ic-ladders.svg",
+  "./icons/ic-layers.svg",
+  "./icons/ic-move.svg",
+  "./icons/ic-physiology.svg",
+  "./icons/ic-poses.svg",
+  "./icons/ic-positioning.svg",
+  "./icons/ic-progress.svg",
+  "./icons/ic-review.svg",
+  "./icons/ic-search.svg",
+  "./icons/ic-spotter.svg",
+  "./icons/ic-topics.svg",
+  "./fonts/ibm-plex-sans-arabic-400-arabic.woff2",
+  "./fonts/ibm-plex-sans-arabic-400-latin.woff2",
+  "./fonts/ibm-plex-sans-arabic-500-arabic.woff2",
+  "./fonts/ibm-plex-sans-arabic-500-latin.woff2",
+  "./fonts/ibm-plex-sans-arabic-600-arabic.woff2",
+  "./fonts/ibm-plex-sans-arabic-600-latin.woff2",
+  "./fonts/ibm-plex-sans-arabic-700-arabic.woff2",
+  "./fonts/ibm-plex-sans-arabic-700-latin.woff2",
+  "./fonts/inter-400-latin.woff2",
+  "./fonts/inter-500-latin.woff2",
+  "./fonts/inter-600-latin.woff2",
+  "./fonts/inter-700-latin.woff2",
+  "./fonts/jetbrains-mono-latin.woff2",
   "./vendor/three/three.module.js",
   "./vendor/three/addons/controls/OrbitControls.js",
   "./vendor/three/addons/loaders/GLTFLoader.js",
@@ -45,7 +83,6 @@ const CORE = [
   "./vendor/dicom/codec-loader.js",
   "./css/studio-theme.css",
   "./js/home-link.js",
-  "./studio-motion.js",
   "./v175-ladders.js",
   // v87: a profile that has only ever opened the male body still gets the female skin offline,
   // and either plain skin (no decoder needed) if the compressed layers cannot be read.
@@ -84,7 +121,7 @@ self.addEventListener("activate", (e) => {
 const APP_FILES = ["", "index.html", "app.html", "dicom-viewer.html", "articles.js", "perf.js", "v107-modes.js", "v108-joints.js", "v169-panel.js", "content/feed.json", "data.json", "manifest.webmanifest", "sw.js",
   /* these change with every release too: serving them cache-first against a fresh shell is
      exactly how a page ends up half old and half new, which reads to a visitor as broken */
-  "js/tools.js", "js/tables.js", "css/identity.css", "css/app.css",
+  "js/tools.js", "js/tables.js", "js/tracks.js", "js/dicom.js", "js/ar-dicts.js", "css/identity.css", "css/app.css", "css/d3.css", "css/model-first.css", "css/tracks.css",
   "welcome-390.webp", "welcome-1280.webp", "welcome-390-light.webp", "welcome-1280-light.webp",
   "welcome-390.jpg", "welcome-1280.jpg", "welcome-390-light.jpg", "welcome-1280-light.jpg",
   "icons/logo-dark.webp", "icons/logo-light.webp"];
