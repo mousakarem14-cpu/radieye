@@ -36,11 +36,16 @@
   function label() {
     var b = document.getElementById("trackbtn");
     if (!b) return;
+    var tr = window.__radieyeT || function (s) { return s; };
+    var ar = document.documentElement.lang === "ar";
+    var name = ar ? tr(TRACKS[current()].name) : TRACKS[current()].name;
     /* a phone has no room for the prefix: the chip shows the track name alone, and
-       the full "Track: ..." label comes back from 430 up */
+       the full label comes back from 460 up */
     var narrow = window.matchMedia && matchMedia("(max-width:459px)").matches;
-    b.textContent = narrow ? TRACKS[current()].name : "Track: " + TRACKS[current()].name;
+    if (ar) b.textContent = narrow ? name : tr("Track") + ": " + name;
+    else b.textContent = narrow ? name : "Track: " + name;
   }
+  window.__radieyeRelabel = label;
   try {
     matchMedia("(max-width:459px)").addEventListener("change", function () { label(); });
   } catch (e) { addEventListener("resize", function () { label(); }); }

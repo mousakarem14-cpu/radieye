@@ -174,7 +174,7 @@ setStill();</script>
 <div id="grid" hidden></div></div>
 <div id="shell"><h2 id="st" dir="auto"></h2><div id="find"><input id="q" type="search" aria-label="Search" placeholder="Search a part…"><div id="hits"></div></div><div id="list"></div></div></div>
 <div id="tools"><button data-v="0" data-t="front">Front</button><button data-v="1" data-t="side">Side</button><button data-v="2" data-t="back_v">Back</button><button id="sweep" aria-pressed="false" data-t="xray">X-ray</button><button id="angle" aria-pressed="false" data-t="angle">Angle</button><button id="perf" aria-pressed="false" data-t="lite">Lite</button><button id="reset" data-t="reset" type="button">Reset view</button></div><div id="read" role="status"></div>
-<header id="hd"><a id="brand" href="#" aria-label="RadiEye Anatomy"><img id="lgmark" src="./icons/radieye-logo.jpg" alt="RadiEye Anatomy" decoding="async"></a><nav id="nav" aria-label="Main"><button type="button" data-grp="lab3d">Anatomy</button><button type="button" data-grp="imaging">Imaging</button><button type="button" data-grp="radiation">Radiation</button><button type="button" data-grp="cases">Cases</button><button type="button" data-grp="learning">Learning</button><button type="button" data-grp="progress">Progress</button></nav><div id="hright"><button id="sbtn" type="button" aria-label="Search a part"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="./icons/ic-search.svg#ic-search"></use></svg><span>Search</span></button><button id="day" type="button" aria-label="Day or night"><span id="daylbl">Night</span></button><button id="lang" type="button" aria-label="Language" style="padding:9px 4px">EN</button><button id="back" data-t="home" type="button">Home</button><button id="mb" aria-haspopup="dialog" aria-expanded="false" type="button">Menu</button></div></header>
+<header id="hd"><a id="brand" href="#" aria-label="RadiEye Anatomy"><img id="lgmark" src="./icons/radieye-logo.jpg" alt="RadiEye Anatomy" decoding="async"></a><nav id="nav" aria-label="Main"><button type="button" data-grp="lab3d">Anatomy</button><button type="button" data-grp="imaging">Imaging</button><button type="button" data-grp="radiation">Radiation</button><button type="button" data-grp="cases">Cases</button><button type="button" data-grp="learning">Learning</button><button type="button" data-grp="progress">Progress</button></nav><div id="hright"><button id="sbtn" type="button" aria-label="Search a part"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="./icons/ic-search.svg#ic-search"></use></svg><span data-en="Search">Search</span></button><button id="day" type="button" aria-label="Day or night"><span id="daylbl">Night</span></button><button id="lang" type="button" aria-label="Language" style="padding:9px 4px">EN</button><button id="back" data-t="home" type="button">Home</button><button id="mb" aria-haspopup="dialog" aria-expanded="false" type="button"><span data-en="Menu">Menu</span></button></div></header>
 <div id="msg" role="status" style="z-index:4;pointer-events:none">Loading the body…</div>
 
 <div id="filmframe" aria-hidden="true"></div>
@@ -204,7 +204,7 @@ async function loadEngine(){
 const $=i=>document.getElementById(i),Q=s=>document.querySelectorAll(s);
 const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
 const SEX=new URLSearchParams(location.search).get("sex")==="female"?"female":"male";
-const T={en:{skin:"Skin",muscles:"Muscles",skeleton:"Bones",organs:"Organs",vessels:"Vessels",more:"Tools",cases:"Cases",learn:"Learning",img:"Imaging",anat:"Anatomy",home:"Home",reset:"Reset view",front:"Front",side:"Side",back_v:"Back",angle:"Angle",lite:"Lite",xray:"X-ray",iso:"Isolate",search:"Search",ph:"Search a part…",close:"Close",backmodel:"← Back to model",loading:"Loading the body…",fail:"The 3D body could not load on this device.",tap:"Tap 3 points: end, corner, end",approx:"° (approximate, on the model)",nox:"X-ray view needs a newer graphics chip.",
+const T={en:{skin:"Skin",muscles:"Muscles",skeleton:"Bones",organs:"Organs",vessels:"Vessels",more:"Tools",cases:"Cases",learn:"Learning",img:"Imaging",anat:"Anatomy",home:"Home",day:"Day",night:"Night",reset:"Reset view",front:"Front",side:"Side",back_v:"Back",angle:"Angle",lite:"Lite",xray:"X-ray",iso:"Isolate",search:"Search",ph:"Search a part…",close:"Close",backmodel:"← Back to model",loading:"Loading the body…",fail:"The 3D body could not load on this device.",tap:"Tap 3 points: end, corner, end",approx:"° (approximate, on the model)",nox:"X-ray view needs a newer graphics chip.",
  layers:"3D layers",poses:"Poses and movement",imaging:"3D imaging",dicom:"DICOM viewer",ladders:"Modality ladders",positioning:"Imaging positions",lab:"Imaging lab",quiz:"Quiz",spotter:"Spotter",topics:"Topics",articles:"Articles",physio:"Movement",progress:"Progress",female:"Female model",male:"Male model",cta:"Tap the figure to enter",cr_t:"Credits and licences",cr_b:"3D model: BodyParts3D (DBCLS), CC BY 4.0, adapted with MakeHuman (CC0) and Open Anatomy 3D. Images and cases keep their own licences.",cr_l:"Full attribution list",positions:"Imaging positions"}};
 let cine=false,setSplit=()=>{},lang="en",pick=null,pickSet=new Set(),goal=null,iso=null,measuring=false,screen="welcome",G={},bandFocus=null,frameD=0;const selSubs=[],laySubs=[];
 T.ar=Object.assign(T.ar||{},AR_UI||{});
@@ -222,11 +222,11 @@ function paintCard(){if(!pick)return;const n=pick.userData.name,s=STRUCTURES[n];
  /* the lab chip only appears for a part that actually has a stored image, and says how many */
  const L=window.RadiEyeTools&&window.RadiEyeTools.lab,lb=$("cardlab");
  if(lb){const c=L?L.forPart(n).length:0;lb.style.display=c?"":"none";lb.textContent="Imaging lab"+(c?" · "+c:"")}}
-function words(){document.documentElement.lang=lang;document.documentElement.dir=lang=="ar"?"rtl":"ltr";
+function words(){document.documentElement.lang=lang;var _dl=document.getElementById("daylbl");if(_dl)_dl.textContent=document.documentElement.classList.contains("day")?t("day"):t("night");document.documentElement.dir=lang=="ar"?"rtl":"ltr";
  Q("#nav button").forEach(function(b){if(!b.dataset.en)b.dataset.en=b.textContent.trim();var k=b.dataset.en,tr=T[lang]&&(T[lang][k]||T[lang][b.dataset.grp||b.dataset.tool]);b.textContent=tr||k});Q("[data-t]").forEach(e=>e.textContent=t(e.dataset.t));$("q").placeholder=t("ph");paintCard();if(screen!="welcome"&&screen!="home"&&screen!="anat")title()};trAll()
 
 
-$("day").onclick=()=>{const d=document.documentElement.classList.toggle("day");document.documentElement.dataset.theme=d?"day":"night";store.set("radieye_theme",d?"light":"dark");setLogo();setStill();setHomeStill();const L=$("daylbl");if(L)L.textContent=d?"Day":"Night"};
+$("day").onclick=()=>{const d=document.documentElement.classList.toggle("day");document.documentElement.dataset.theme=d?"day":"night";store.set("radieye_theme",d?"light":"dark");setLogo();setStill();setHomeStill();const L=$("daylbl");if(L)L.textContent=d?t("day"):t("night")};
 
 function clear(){iso=null;pick=null;pickSet.clear();$("card").classList.remove("on");selSubs.forEach(f=>{try{f(null)}catch(e){}})}
 /* ---- screens ---- */
@@ -275,7 +275,7 @@ $("homestill").onclick=()=>{if(screen=="home")go("anat")};$("wstill").onclick=()
    the overlay still enters. Controls keep their own taps. */
 addEventListener("pointerup",e=>{if(screen!="welcome"||cine)return;if(e.target&&e.target.closest&&e.target.closest("button,a"))return;enterApp()});$("back").onclick=()=>go("home");
 /* v240: the language control was a label, so Arabic could not be reached; it now switches */
-$("lang").onclick=()=>{lang=lang=="en"?"ar":"en";$("lang").textContent=lang=="en"?"EN":"AR";words();trAll()};
+$("lang").onclick=()=>{lang=lang=="en"?"ar":"en";$("lang").textContent=lang=="en"?"EN":t("English");words();trAll();if(window.__radieyeRelabel)window.__radieyeRelabel()};
 Q("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
 Q("[data-tool]").forEach(b=>b.onclick=()=>{if(document.body.classList.contains("toolopen"))closeTools();open_(b.dataset.tool)});
 /* v241: on a phone the four tools live behind one button under the logo */
@@ -608,6 +608,7 @@ const GROUP_MENU={
  b.innerHTML='<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+c.ic+'"/></svg></i><span></span>';
  b.lastChild.textContent=c.t;b.lastChild.dataset.en=c.t;b.dataset.group=c.k;
  b.onclick=()=>{showMenu(false);openGroup(c.k)};$("bubbles").append(b)});
+window.__radieyeT=t;
 function trAll(){Q("[data-en]").forEach(function(e){var en=e.dataset.en;e.textContent=(T[lang]&&T[lang][en])||en})}
 function openGroup(k){
  const g=GROUP_MENU[k];if(!g)return;
