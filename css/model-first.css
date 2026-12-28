@@ -34,3 +34,6 @@
 
 /* Reset view lives in the view column, where the header has no room for it on a phone */
 #tools #reset{display:inline-flex;margin-top:6px;font-size:10px;line-height:1.25;padding:8px 4px;text-align:center;white-space:normal;height:auto;min-height:44px}
+
+/* night: the header labels sat at about 4.6:1, which is thin for 11px text on a phone */
+html:not(.day) #hright, html:not(.day) #hright button{color:#a9bccc}

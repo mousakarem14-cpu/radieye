@@ -210,6 +210,12 @@ let cine=false,setSplit=()=>{},lang="en",pick=null,pickSet=new Set(),goal=null,i
 T.ar=Object.assign(T.ar||{},AR_UI||{});
 const t=k=>(T[lang]&&T[lang][k])||T.en[k]||k;
 const C={skin:0xd9a58a,muscles:0x3b1410,skeleton:0xe8dfca,organs:0xc4706f,vessels:0xc93a3a};
+/* v242: the muscle red reads at about 1.6:1 against the night background, which is the dim
+   body the review saw. Night gets a lifted red; day keeps the approved one. */
+const MUSCLE_NIGHT=0x9c4433;const nightMats=[];
+function syncNightColors(){const day=document.documentElement.classList.contains("day");
+ nightMats.forEach(m=>{m.color.setHex(day?C.muscles:MUSCLE_NIGHT);const t=m.userData.tint||0;if(t)m.color.offsetHSL(0,0,t)})}
+window.__radieyeNight=syncNightColors;
 const want={skin:0,muscles:1,skeleton:1,organs:1,vessels:0};
 const label=n=>(STRUCTURES[n]&&STRUCTURES[n][lang])||n.replace(/_l$/," (left)").replace(/_r$/," (right)").replace(/_/g," ");
 for(const k in C){const b=document.createElement("button");b.dataset.t=k;b.setAttribute("aria-pressed",want[k]>0);
@@ -226,7 +232,7 @@ function words(){document.documentElement.lang=lang;var _dl=document.getElementB
  Q("#nav button").forEach(function(b){if(!b.dataset.en)b.dataset.en=b.textContent.trim();var k=b.dataset.en,tr=T[lang]&&(T[lang][k]||T[lang][b.dataset.grp||b.dataset.tool]);b.textContent=tr||k});Q("[data-t]").forEach(e=>e.textContent=t(e.dataset.t));$("q").placeholder=t("ph");paintCard();if(screen!="welcome"&&screen!="home"&&screen!="anat")title()};trAll()
 
 
-$("day").onclick=()=>{const d=document.documentElement.classList.toggle("day");document.documentElement.dataset.theme=d?"day":"night";store.set("radieye_theme",d?"light":"dark");setLogo();setStill();setHomeStill();const L=$("daylbl");if(L)L.textContent=d?t("day"):t("night")};
+$("day").onclick=()=>{const d=document.documentElement.classList.toggle("day");document.documentElement.dataset.theme=d?"day":"night";store.set("radieye_theme",d?"light":"dark");setLogo();setStill();setHomeStill();const L=$("daylbl");if(L)L.textContent=d?t("day"):t("night");if(window.__radieyeNight)window.__radieyeNight()};
 
 function clear(){iso=null;pick=null;pickSet.clear();$("card").classList.remove("on");selSubs.forEach(f=>{try{f(null)}catch(e){}})}
 /* ---- screens ---- */
@@ -332,7 +338,8 @@ async function start(){
  Object.keys(C).forEach((k,i)=>{const g=loaded[i].scene;G[k]=g;body.add(g);
   g.traverse(o=>{if(o.isMesh){if(!o.geometry.attributes.normal)o.geometry.computeVertexNormals();
    /* a touch of tonal variation per part, so the body is not one flat colour; colour only, no cost */
-   const nm=o.name||"";let h=0;for(let i=0;i<nm.length;i++)h=(h*31+nm.charCodeAt(i))%997;const tint=(h%7-3)/300;o.material=new THREE.MeshStandardMaterial({color:C[k],roughness:1,metalness:0,transparent:want[k]<1,opacity:want[k],side:k=="skeleton"?THREE.DoubleSide:THREE.FrontSide});o.userData.layer=k;o.castShadow=k=="skeleton";o.userData.name=(o.name||o.parent.name).replace(/_\d+$/,"");if(tint)o.material.color.offsetHSL(0,0,tint)}})});
+   const nm=o.name||"";let h=0;for(let i=0;i<nm.length;i++)h=(h*31+nm.charCodeAt(i))%997;const tint=(h%7-3)/300;o.material=new THREE.MeshStandardMaterial({color:C[k],roughness:1,metalness:0,transparent:want[k]<1,opacity:want[k],side:k=="skeleton"?THREE.DoubleSide:THREE.FrontSide});o.userData.layer=k;o.castShadow=k=="skeleton";o.userData.name=(o.name||o.parent.name).replace(/_\d+$/,"");if(tint)o.material.color.offsetHSL(0,0,tint);if(k==="muscles"){o.material.userData.tint=tint;nightMats.push(o.material)}}})});
+ syncNightColors();
  R.localClippingEnabled=true;const mP=new THREE.Plane(new THREE.Vector3(1,0,0),0),sP=new THREE.Plane(new THREE.Vector3(-1,0,0),0);body.traverse(o=>{if(o.isMesh&&o.material){o.material.clippingPlanes=[o.userData.layer=="skeleton"?sP:mP];o.userData.bp=o.material.clippingPlanes}});setSplit=(a,b)=>{mP.constant=a;sP.constant=b};setSplit(0,0);
 const box=new THREE.Box3().setFromObject(body),size=box.getSize(new THREE.Vector3()),sc=2/size.y,c=box.getCenter(new THREE.Vector3());
  body.scale.setScalar(sc);body.position.set(-c.x*sc,-box.min.y*sc,-c.z*sc);
