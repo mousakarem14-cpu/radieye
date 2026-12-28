@@ -2,6 +2,8 @@
    thread. Arabic is normalised before matching, and English abbreviations are expanded,
    so "pe" finds "pulmonary embolism" and "قلب" finds the heart whether or not the
    hamza or the taa marbuta was typed. Nothing here touches the DOM. */
+/* the Arabic synonyms and the dictionary wording, generated from js/ar-dicts.js */
+importScripts("./ar-alias.js");
 var AR_MARKS = /[\u064B-\u0652\u0670\u0640\u06D6-\u06ED]/g;
 var AR_ALEF = /[\u0622\u0623\u0625\u0671]/g;
 
@@ -40,8 +42,14 @@ function build() {
     var rows = [];
     (data.ORGANS || []).forEach(function (o) {
       var ar = typeof o.ar === "string" ? o.ar : (o.ar && o.ar.en) || null;
+      /* v242: the Arabic a student actually types, from the dictionary's own tables:
+         AR_ALIAS holds the synonyms (الدماغ for المخ) and AR_TERMS the Unified Medical
+         Dictionary wording, so a synonym or a phrase like عضلة القلب reaches the organ. */
+      var aliases = (self.AR_ALIAS && self.AR_ALIAS[o.id]) || [];
+      var term = (self.AR_TERMS && self.AR_TERMS[o.id]) || null;
+      var arMore = aliases.concat(term ? [term.label, term.dict, term.en] : []).filter(Boolean).join(" ");
       rows.push(entry(o.en, ar, "Organ", "organ:" + o.id,
-        [o.sum_en, o.short_summary, o.ct_en, o.xr_en, o.mr_en, o.us_en, typeof o.ar === "string" ? o.ar : ""].join(" ")));
+        [o.sum_en, o.short_summary, o.ct_en, o.xr_en, o.mr_en, o.us_en, typeof o.ar === "string" ? o.ar : "", arMore].join(" ")));
       if (o.q && o.q.text) rows.push(entry(o.q.text, null, "Question", "organ:" + o.id, ""));
       if (o.q2 && o.q2.text) rows.push(entry(o.q2.text, null, "Question", "organ:" + o.id, ""));
     });
