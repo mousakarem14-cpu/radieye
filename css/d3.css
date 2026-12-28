@@ -282,3 +282,13 @@ body.h>canvas{visibility:hidden}
 /* wide screens, no headline: the figure sits in the left column under the tools row,
    clear of the card grid, instead of floating in the middle with empty space around it */
 @media (min-width:821px){#homestill{inset:19% 0 1%;height:80%;object-position:40% 50%}}
+/* v240: his photo is the default still again; the render sits behind ?still=render */
+html[data-still="render"] #homestill{inset:19% 0 1%;height:80%;object-position:40% 50%}
+/* day mode: a soft cast shadow under the figure, light from the upper left, so it falls
+   down and to the right. Night has no shadow. */
+#hshadow{position:fixed;z-index:0;pointer-events:none;display:none;
+ background:radial-gradient(ellipse at 50% 50%,rgba(30,16,12,.52),rgba(30,16,12,.26) 44%,rgba(30,16,12,0) 76%);
+ filter:blur(7px);transform-origin:50% 50%}
+html.day body.h #hshadow{display:block}
+@media (max-width:600px){#hshadow{left:50%;width:38%;height:4.6%;bottom:18.4%;transform:translateX(-52%) rotate(-8deg) skewX(-15deg)}}
+@media (min-width:821px){#hshadow{left:50%;width:21%;height:4%;bottom:5%;transform:translateX(-58%) rotate(-8deg) skewX(-15deg)}}
