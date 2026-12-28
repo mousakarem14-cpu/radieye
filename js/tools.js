@@ -58,8 +58,8 @@
     if (loading) return loading;
     loading = fetch("./data.json", { cache: "force-cache" })
       .then(function (r) { return r.json(); })
-      .then(function (d) { DATA = d || {}; EX = (d && d.EX) || {}; return EX; })
-      .catch(function () { DATA = {}; EX = {}; return EX; });
+      .then(function (d) { DATA = d || {}; EX = (d && d.EX) || {}; REG = (d && d.REG) || {}; return EX; })
+      .catch(function () { DATA = {}; EX = {}; REG = {}; return EX; });
     return loading;
   }
 
@@ -352,6 +352,7 @@
     vena_cava: ["vena_cava_inferior", "vena_cava_superior"]
   };
   var MESH_ORGAN = {};
+  var REG = {};
   Object.keys(ORGAN_MESH).forEach(function (o) { ORGAN_MESH[o].forEach(function (m) { MESH_ORGAN[m] = o; }); });
   var MOD_ORDER = ["X-ray", "CT", "MRI", "US", "Contrast"];
   function modName(m) { return m === "US" ? "Ultrasound" : m; }
@@ -2042,6 +2043,8 @@
     /* v243: the one place a mesh name and the organ it belongs to are joined, read by the
        scene state so the model, the sheet and imaging name the same organ */
     organOf: organOf,
+    /* v249: the region the model's own data gives the organ this part belongs to */
+    regionOf: function (n) { var o = organOf(n); return (o && REG[o]) || ""; },
     meshesOfOrgan: function (o) { return (ORGAN_MESH[o] || []).slice(); },
     layers: { open: openLayers, close: close, render: renderLayers },
     imaging: { open: openImaging, close: close, render: renderImaging },
