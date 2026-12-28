@@ -16,7 +16,7 @@ None.
 
 | organ | modalities | count |
 |---|---|---|
-| abdominal_muscles | CT | 1 |
+| abdominal_muscles | CT, MRI | 2 |
 | adrenal | CT, MRI | 2 |
 | aorta | CT, MRI, US | 3 |
 | appendix | CT, US | 2 |
@@ -30,10 +30,10 @@ None.
 | cervical_spine | CT, MRI, X-ray | 3 |
 | clavicle | X-ray | 1 |
 | coronary_arteries | CT, Contrast | 2 |
-| deltoid | MRI | 2 |
+| deltoid | MRI | 1 |
 | diaphragm | CT, X-ray | 2 |
 | esophagus | CT, Contrast | 2 |
-| femur | MRI, X-ray | 2 |
+| femur | X-ray | 1 |
 | forearm | X-ray | 1 |
 | forearm_muscles | MRI | 2 |
 | gallbladder | CT, MRI, US | 3 |
@@ -51,7 +51,7 @@ None.
 | pancreas | CT, US | 3 |
 | pectorals | CT | 1 |
 | pelvis | CT, MRI, X-ray | 3 |
-| pulmonary_vessels | CT, Contrast | 2 |
+| pulmonary_vessels | CT | 1 |
 | quadriceps | CT, MRI, US | 3 |
 | ribs_sternum | CT, X-ray | 2 |
 | rotator_cuff | MRI, US, X-ray | 3 |

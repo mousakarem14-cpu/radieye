@@ -333,3 +333,33 @@ body.h #home{opacity:1;animation:none}
   body.h.toolopen #hero .tools4 .tool span{white-space:nowrap}
   body.h.toolopen #homestill{object-position:62% 50%}
 }
+
+/* ---------- landscape phones and tablets (844x390, 800x360) ----------
+   v242: the desktop layout put a 473 px card grid into a 390 px viewport, on top of the body,
+   and left the four tool icons floating in the middle of the screen with nothing around them.
+   Landscape gets its own arrangement: a compact header, the tools as a small block bottom-left,
+   and the sections as one horizontal strip along the bottom that never runs off the edge. */
+@media (max-height:520px){
+  #hd{top:8px;left:12px;right:12px;height:46px;gap:8px}
+  #brand img{width:40px;height:40px;border-radius:12px}
+  #hright{gap:6px}
+  #hright button{height:30px;padding:0 9px;font-size:11px}
+  #sbtn{min-width:0;width:32px;padding:0;justify-content:center}
+  #sbtn span{display:none}
+  /* the headline goes, the tools stay: they live inside #hero, so hiding the container took
+     the four tool icons with it. */
+  #hero h1,#hero .sub,#hero p{display:none}
+  #hero{position:fixed;left:12px;top:auto;bottom:10px;width:auto;z-index:3}
+  #hero .tools4,#tools4{position:fixed;left:12px;bottom:10px;top:auto;right:auto;display:grid;
+   grid-template-columns:1fr 1fr;gap:6px;width:104px;justify-content:initial}
+  #tools4 .tool{font-size:9px;gap:3px;padding:6px 2px}
+  #tools4 .tool .ic{width:20px;height:20px}
+
+  #cards{position:fixed;left:126px;right:12px;top:auto;bottom:10px;width:auto;display:flex;gap:8px;
+   overflow-x:auto;padding:0 0 4px;scroll-snap-type:x mandatory;grid-template-columns:none}
+  #cards .card{flex:0 0 152px;grid-template-columns:auto 1fr;align-items:center;justify-items:start;
+   gap:8px;padding:10px 12px;border-radius:14px;text-align:start}
+  #cards .card .ic{width:26px;height:26px}
+  #cards .card b{font-size:12px}
+  #cards .card .d{display:none}
+}

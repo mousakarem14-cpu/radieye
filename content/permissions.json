@@ -24,8 +24,8 @@
     "links + reproduces": "a link to the original, and a 236-character excerpt of the original text is stored and shown"
   },
   "summary": {
-    "total": 251,
-    "clean": 251,
+    "total": 261,
+    "clean": 261,
     "attribution missing": 0,
     "permission unverified": 0,
     "must come out": 0,
@@ -45,8 +45,8 @@
         "must come out": 0
       },
       "image": {
-        "total": 118,
-        "clean": 118,
+        "total": 128,
+        "clean": 128,
         "attribution missing": 0,
         "permission unverified": 0,
         "must come out": 0
@@ -4960,6 +4960,40 @@
       "status": "clean",
       "action": "",
       "note": "page: https://commons.wikimedia.org/wiki/File:Colles%27_Fracture_of_Radius.jpg"
+    },
+    {
+      "id": "img-abdominal-muscles-mri-spigelian",
+      "group": "image",
+      "type": "image",
+      "title": "Axial T2-weighted MRI of the lower abdomen showing a Spigelian hernia (arrow) passing through the left anterior abdominal wall, with the rectus abdominis and the oblique muscle layers in view.",
+      "owner": "MBq",
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Spieghel-hernia_MRI.png?width=960",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "licence_verified": "Wikimedia Commons file page, 2026-12-28",
+      "use": "hosts",
+      "attribution_required": "Author, licence name and a link to the licence (CC0 and public domain: none)",
+      "attribution_shown": "MBq · Wikimedia Commons (CC BY-SA 4.0)",
+      "status": "clean",
+      "action": "",
+      "note": "page: https://commons.wikimedia.org/wiki/File:Spieghel-hernia_MRI.png"
+    },
+    {
+      "id": "img-spinal-cord-mri-cervical-c67",
+      "group": "image",
+      "type": "image",
+      "title": "Sagittal T2-weighted MRI of the cervical spine: the cord is outlined against bright CSF, with a C6-C7 disc herniation narrowing the canal at that level.",
+      "owner": "Anthonp",
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/C6-C7-disc-herniation-cevical-mri-scan.jpg?width=960",
+      "licence": "CC BY-SA 3.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "licence_verified": "Wikimedia Commons file page, 2026-12-28",
+      "use": "hosts",
+      "attribution_required": "Author, licence name and a link to the licence (CC0 and public domain: none)",
+      "attribution_shown": "Anthonp · Wikimedia Commons (CC BY-SA 3.0)",
+      "status": "clean",
+      "action": "",
+      "note": "page: https://commons.wikimedia.org/wiki/File:C6-C7-disc-herniation-cevical-mri-scan.jpg"
     }
   ],
   "reaudited": {

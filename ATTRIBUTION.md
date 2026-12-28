@@ -44,7 +44,7 @@ Attribution shown for the model: BodyParts3D, © The Database Center for Life Sc
 | carotid | US | Cerevisae · Wikimedia Commons (CC BY-SA 4.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/Left_proximal_internal_carotid_artery_normal_spectral_doppler.jpg?width=960 |
 | esophagus | Contrast | Hellerhoff / Anka Friedrich · Wikimedia Commons (CC BY 4.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/Normal_barium_swallow_animation.gif |
 | coronary_arteries | Contrast | Scheffel H et al. · Wikimedia Commons (CC BY 2.5) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/Ct-angiography.png?width=960 |
-| spinal_cord | MRI | Stillwaterising · Wikimedia Commons (CC0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/Lumbar_MRI_t2-tse-rst-sagittal_10.jpg?width=960 |
+| spinal_cord | MRI | Anthonp · Wikimedia Commons (CC BY-SA 3.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/C6-C7-disc-herniation-cevical-mri-scan.jpg?width=960 |
 | appendix | US | Mikael Häggström · Wikimedia Commons (CC0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/Ultrasonography_of_a_normal_appendix_without_and_with_compression.jpg?width=960 |
 | bladder | US | Nevit Dilmen · Wikimedia Commons (CC BY-SA 3.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/Ultrasound_Scan_ND_0106092423_0935180.png?width=960 |
 | pancreas | CT | ChocChocsugarsugar · Wikimedia Commons (CC BY-SA 4.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/Normal_Pancreas_VS_Pancreatic_Agenesis.png?width=960 |
@@ -52,7 +52,7 @@ Attribution shown for the model: BodyParts3D, © The Database Center for Life Sc
 | vena_cava | US | Tinss · Wikimedia Commons (CC BY-SA 4.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/Inferior_vena_cava_ultrasound.gif |
 | pancreas | US | Ptrump16 · Wikimedia Commons (CC BY-SA 4.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/Pancreas_ultrasound_normal.jpg?width=960 |
 | clavicle | X-ray | Jto410 · Wikimedia Commons (CC BY-SA 3.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/AP_radiograph_demonstrating_companion_shadow_of_the_clavicle.jpg?width=960 |
-| pulmonary_vessels | Contrast | Aung Myat & Arif Ahsan · Wikimedia Commons (CC BY 2.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/Pulmonary_embolism_CTPA.JPEG?width=960 |
+| pulmonary_vessels | CT | Aung Myat & Arif Ahsan · Wikimedia Commons (CC BY 2.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/Pulmonary_embolism_CTPA.JPEG?width=960 |
 | thyroid | US | Nevit Dilmen · Wikimedia Commons (CC BY-SA 3.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/Thyroid_ultrasound_110316083054_0832120.jpg?width=960 |
 | adrenal | CT | Guerrisi et al., 2013 · Wikimedia Commons (CC BY 4.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/CT_of_adrenal_adenoma.jpg?width=960 |
 | bowel | X-ray | Doc James · Wikimedia Commons (CC BY-SA 3.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/Upright_abdominal_X-ray_demonstrating_a_bowel_obstruction.jpg?width=960 |
@@ -64,8 +64,8 @@ Attribution shown for the model: BodyParts3D, © The Database Center for Life Sc
 | pectorals | CT | Jto410 · Wikimedia Commons (CC BY-SA 3.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/CT_pyomyositis.jpg?width=960 |
 | upper_arm_muscles | MRI | RSatUSZ · Wikimedia Commons (CC BY-SA 3.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/MRI._rupture_of_the_distal_biceps_tendon..jpg?width=960 |
 | abdominal_muscles | CT | Mikael Häggström · Wikimedia Commons (CC0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/CT_of_rectus_sheath_hematomas.png?width=960 |
+| abdominal_muscles | MRI | MBq · Wikimedia Commons (CC BY-SA 4.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/Spieghel-hernia_MRI.png?width=960 |
 | gluteal | MRI | Kamal et al., 2008 · Wikimedia Commons (CC BY 2.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/Pyomyositis_MRI.jpg?width=960 |
-| deltoid | MRI | RSatUSZ · Wikimedia Commons (CC BY-SA 4.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/Subacromial_Impingement_with_Supraspinatus_Rupture.jpg?width=960 |
 | trapezius | MRI | Lukelahood · Wikimedia Commons (CC BY-SA 4.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/T1-Weighted_MRI_FSHD_left_lower_trapezius.jpg?width=960 |
 | forearm_muscles | MRI | Dr. Harry Gouvas · Wikimedia Commons (CC BY-SA 3.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/Epicondylitis_in_MRI.JPG?width=960 |
 | quadriceps | MRI | Jto410 · Wikimedia Commons (CC BY-SA 3.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/Diabetic_Myonecrosis_Ax_T2_MRI.JPG?width=960 |
@@ -89,10 +89,8 @@ Attribution shown for the model: BodyParts3D, © The Database Center for Life Sc
 | diaphragm | CT | Ptrump16 · Wikimedia Commons (CC BY-SA 4.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/COR-2-STND-CHEST-LUNGS.jpg?width=960 |
 | gluteal | CT | Mikael Häggström, M.D. · Wikimedia Commons (CC0 1.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/CT_of_a_normal_abdomen_and_pelvis,_axial_plane_240.png?width=960 |
 | back_muscles | CT | Mikael Häggström, M.D. · Wikimedia Commons (CC0 1.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/CT_of_a_normal_abdomen_and_pelvis,_axial_plane_120.png?width=960 |
-| pulmonary_vessels | CT | Aung Myat & Arif Ahsan · Wikimedia Commons (CC BY 2.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/Pulmonary_embolism_CTPA.JPEG?width=960 |
 | lumbar_spine | MRI | Stillwaterising · Wikimedia Commons (CC0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/Lumbar_MRI_t2-tse-rst-sagittal_10.jpg?width=960 |
 | pelvis | MRI | Kamal et al., 2008 · Wikimedia Commons (CC BY 2.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/Pyomyositis_MRI.jpg?width=960 |
-| femur | MRI | Jto410 · Wikimedia Commons (CC BY-SA 3.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/Diabetic_Myonecrosis_Ax_T2_MRI.JPG?width=960 |
 | knee_leg | MRI | Ptrump16 · Wikimedia Commons (CC BY-SA 4.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/Knee_MRI_PD_TSE_FS_Sagittal.jpg?width=960 |
 | heart | MRI | MBq · Wikimedia Commons (CC0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/Cardiomr_dcm.jpg?width=960 |
 | cervical_spine | MRI | Stillwaterising · Wikimedia Commons (CC BY-SA 3.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/Cervical_Spine_MRI_showing_degenerative_changes.jpg?width=960 |

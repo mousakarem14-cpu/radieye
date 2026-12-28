@@ -4210,14 +4210,14 @@
       "modality": "MRI",
       "yMin": 72,
       "yMax": 225,
-      "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Lumbar_MRI_t2-tse-rst-sagittal_10.jpg?width=960",
-      "caption": "Sagittal T2-weighted lumbar MRI showing the distal spinal cord and conus medullaris. The bright area at the L5-S1 facet joint is degenerative change, not normal anatomy (teaching example).",
-      "source": "Stillwaterising · Wikimedia Commons (CC0)",
-      "page": "https://commons.wikimedia.org/wiki/File:Lumbar_MRI_t2-tse-rst-sagittal_10.jpg",
+      "src": "https://commons.wikimedia.org/wiki/Special:FilePath/C6-C7-disc-herniation-cevical-mri-scan.jpg?width=960",
+      "caption": "Sagittal T2-weighted MRI of the cervical spine: the cord is outlined against bright CSF, with a C6-C7 disc herniation narrowing the canal at that level.",
+      "source": "Anthonp · Wikimedia Commons (CC BY-SA 3.0)",
+      "page": "https://commons.wikimedia.org/wiki/File:C6-C7-disc-herniation-cevical-mri-scan.jpg",
       "license_status": "verified_in_source_text",
-      "reviewed_on": "2026-12-28",
-      "licence": "CC0",
-      "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+      "reviewed_on": null,
+      "licence": "CC BY-SA 3.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
     },
     {
       "organ": "appendix",
@@ -4319,11 +4319,11 @@
     },
     {
       "organ": "pulmonary_vessels",
-      "modality": "Contrast",
+      "modality": "CT",
       "yMin": 124,
       "yMax": 158,
       "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Pulmonary_embolism_CTPA.JPEG?width=960",
-      "caption": "CT pulmonary angiography (CTPA) demonstrating bilateral pulmonary arteries with a saddle embolus filling defect (teaching example).",
+      "caption": "CT pulmonary angiogram: the pulmonary trunk splitting into the left and right pulmonary arteries, with a saddle embolus as a dark filling defect at the split (coronal reconstruction above, axial slice below). A chest study done to look for clot, not to teach the vessels. This study was taken for a suspected clot and it found a saddle embolus, so the filling defect in the pulmonary arteries is the point of the image, not the normal anatomy around it.",
       "source": "Aung Myat & Arif Ahsan · Wikimedia Commons (CC BY 2.0)",
       "page": "https://commons.wikimedia.org/wiki/File:Pulmonary_embolism_CTPA.JPEG",
       "license_status": "verified_in_source_text",
@@ -4486,6 +4486,20 @@
       "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
     },
     {
+      "organ": "abdominal_muscles",
+      "modality": "MRI",
+      "yMin": 176,
+      "yMax": 248,
+      "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Spieghel-hernia_MRI.png?width=960",
+      "caption": "Axial T2-weighted MRI of the lower abdomen showing a Spigelian hernia (arrow) passing through the left anterior abdominal wall, with the rectus abdominis and the oblique muscle layers in view.",
+      "source": "MBq · Wikimedia Commons (CC BY-SA 4.0)",
+      "page": "https://commons.wikimedia.org/wiki/File:Spieghel-hernia_MRI.png",
+      "license_status": "verified_in_source_text",
+      "reviewed_on": null,
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
       "organ": "gluteal",
       "modality": "MRI",
       "yMin": 244,
@@ -4498,20 +4512,6 @@
       "reviewed_on": null,
       "licence": "CC BY 2.0",
       "licence_url": "https://creativecommons.org/licenses/by/2.0"
-    },
-    {
-      "organ": "deltoid",
-      "modality": "MRI",
-      "yMin": 106,
-      "yMax": 152,
-      "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Subacromial_Impingement_with_Supraspinatus_Rupture.jpg?width=960",
-      "caption": "Coronal shoulder MRI showing the lateral deltoid muscle contour and subdeltoid space alongside supraspinatus impingement (teaching example).",
-      "source": "RSatUSZ · Wikimedia Commons (CC BY-SA 4.0)",
-      "page": "https://commons.wikimedia.org/wiki/File:Subacromial_Impingement_with_Supraspinatus_Rupture.jpg",
-      "license_status": "verified_in_source_text",
-      "reviewed_on": null,
-      "licence": "CC BY-SA 4.0",
-      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
     },
     {
       "organ": "trapezius",
@@ -4836,20 +4836,6 @@
       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
     },
     {
-      "organ": "pulmonary_vessels",
-      "modality": "CT",
-      "yMin": 124,
-      "yMax": 158,
-      "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Pulmonary_embolism_CTPA.JPEG?width=960",
-      "caption": "CT pulmonary angiogram: the pulmonary trunk splitting into the left and right pulmonary arteries, with a saddle embolus as a dark filling defect at the split (coronal reconstruction above, axial slice below). A chest study done to look for clot, not to teach the vessels. This study was taken for a suspected clot and it found a saddle embolus, so the filling defect in the pulmonary arteries is the point of the image, not the normal anatomy around it.",
-      "source": "Aung Myat & Arif Ahsan · Wikimedia Commons (CC BY 2.0)",
-      "page": "https://commons.wikimedia.org/wiki/File:Pulmonary_embolism_CTPA.JPEG",
-      "license_status": "verified_in_source_text",
-      "reviewed_on": null,
-      "licence": "CC BY 2.0",
-      "licence_url": "https://creativecommons.org/licenses/by/2.0"
-    },
-    {
       "organ": "lumbar_spine",
       "modality": "MRI",
       "yMin": 184,
@@ -4876,20 +4862,6 @@
       "reviewed_on": null,
       "licence": "CC BY 2.0",
       "licence_url": "https://creativecommons.org/licenses/by/2.0"
-    },
-    {
-      "organ": "femur",
-      "modality": "MRI",
-      "yMin": 274,
-      "yMax": 352,
-      "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Diabetic_Myonecrosis_Ax_T2_MRI.JPG?width=960",
-      "caption": "MRI through the thigh, with the femur inside the muscle compartment. A limb study; the bone is shown in its soft-tissue bed, not on its own. This study was taken for diabetic muscle infarction; the femoral shaft shown here is normal and incidental.",
-      "source": "Jto410 · Wikimedia Commons (CC BY-SA 3.0)",
-      "page": "https://commons.wikimedia.org/wiki/File:Diabetic_Myonecrosis_Ax_T2_MRI.JPG",
-      "license_status": "verified_in_source_text",
-      "reviewed_on": null,
-      "licence": "CC BY-SA 3.0",
-      "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
     },
     {
       "organ": "knee_leg",
