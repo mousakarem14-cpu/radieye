@@ -303,3 +303,22 @@ body.enter>canvas{visibility:hidden}
 body.enter #home{animation:hfade .22s cubic-bezier(0,0,.2,1) both}
 @media (prefers-reduced-motion: reduce){#wstill,#ov{transition:none}body.enter #home{animation:none}}
 body.h #home{opacity:1;animation:none}
+/* v241: phones get one tool button under the logo instead of a row of four.
+   The row itself is untouched on wide screens. */
+#toolbtn{display:none}
+@media (max-width:820px){
+  body.h #toolbtn{display:flex;position:fixed;left:20px;top:92px;width:62px;height:62px;z-index:4;
+   flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:18px;
+   border:1px solid var(--line);background:var(--card);color:var(--txt);padding:0;cursor:pointer}
+  #toolbtn .ic{width:24px;height:24px}
+  #toolbtn .tbc{font-size:9px;letter-spacing:.02em;color:var(--mut);line-height:1}
+  body.h #toolbtn[aria-expanded="true"]{border-color:var(--acc);color:var(--acc)}
+  body.h #hero .tools4{display:none}
+  body.h.toolopen #hero .tools4{display:grid;grid-template-columns:1fr 1fr;gap:8px;
+   position:fixed;left:14px;top:164px;bottom:auto;right:auto;width:172px;padding:10px;border-radius:18px;
+   border:1px solid var(--line);background:var(--card);z-index:4;box-shadow:0 12px 30px rgba(0,0,0,.10)}
+  body.h.toolopen #hero .tools4 .tool{min-height:58px;gap:6px;min-width:0;padding:8px 4px;font-size:10.5px}
+  body.h.toolopen #hero .tools4 .tool .ic{width:22px;height:22px}
+  body.h.toolopen #hero .tools4 .tool span{white-space:nowrap}
+  body.h.toolopen #homestill{object-position:62% 50%}
+}
