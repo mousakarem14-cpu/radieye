@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Write the build line the pages show, derived from the pages themselves.
+"""Write the build line the pages show, derived from what actually ships.
+
+The id covers the two pages, data.json and every stylesheet, so a commit that only changes the
+content data or the CSS still moves the line instead of leaving a live change invisible.
 
 The old line carried a commit sha patched in by hand after the commit existed, so it lagged by one
 version the moment anything else shipped. This writes a build id that is a hash of the shipped page
@@ -13,7 +16,7 @@ a hand-kept constant could, and two different builds can never carry the same nu
 import hashlib, re, sys, datetime, pathlib, subprocess
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-FILES = ["index.html", "app.html"]
+FILES = ["index.html", "app.html", "data.json"] + sorted(str(p.relative_to(ROOT)) for p in (ROOT / "css").glob("*.css"))
 def commit_ordinal():
     """The number this commit will have once it lands: commits on HEAD, plus itself."""
     try:
