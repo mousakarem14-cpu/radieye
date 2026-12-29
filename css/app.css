@@ -3351,7 +3351,11 @@ html[data-poses="1"] #sheet-toggle{display:none!important}
 
 /* v277: on the poses screen the plate takes the height the joystick bar leaves, and the sweep chip
    moves out of the plate into the section's flow, so nothing floats over the body. */
-html[data-poses="1"] .pose-plate-wrap{height:calc(100dvh - 102px - var(--jbar,120px))!important;min-height:220px}
+/* v290: the plate leaves the bar's own space and nothing else. It used to leave --jbar, which grew
+   by the strip's height whenever the strip opened, so the body shrank every time the joint list
+   was opened. The strip is a sheet over the plate now, so the plate's height is the same open or
+   shut and the body never moves. */
+html[data-poses="1"] .pose-plate-wrap{height:calc(100dvh - 102px - var(--jbarh,193px))!important}
 /* the X-ray sweep is an imaging control, not a pose control: on the poses screen the plate fills
    the viewport, so a chip inside it would sit on the body */
 html[data-poses="1"] #sweep-btn{display:none!important}

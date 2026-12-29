@@ -22,8 +22,8 @@
   document.documentElement.setAttribute("data-theme-choice", stored);
 })();
 </script>
-<meta name="radieye-build" content="v290 · 2026-12-29 21:28 UTC · 252e229">
-<script>window.RADIEYE_BUILD="v290 · 2026-12-29 21:28 UTC · 252e229";</script>
+<meta name="radieye-build" content="v291 · 2026-12-29 22:03 UTC · c26bba3">
+<script>window.RADIEYE_BUILD="v291 · 2026-12-29 22:03 UTC · c26bba3";</script>
 <title>RadiEye v230 — Anatomy &amp; Medical Imaging</title>
 <meta name="description" content="Interactive anatomy and medical imaging reference: a 3D body, X-ray, CT, MRI and ultrasound views, and patient positioning. For teaching, not for diagnosis.">
 <link rel="manifest" href="./manifest.webmanifest">
@@ -6474,15 +6474,10 @@ document.addEventListener("DOMContentLoaded", function () {
       /* the strip is fixed inside the same positioned ancestor as the bar, so its offset is the
          bar's own height, not a distance measured from the viewport */
       try { jEls.list.style.bottom = Math.round(barEl.getBoundingClientRect().height) + "px"; } catch (e) {}
-      var listOpen = jEls.list && jEls.list.getAttribute("data-open") === "1";
-      if (!listOpen) { document.documentElement.style.setProperty("--jbar", barH + "px"); return; }
-      requestAnimationFrame(function () {
-        var lt = jEls.list.getBoundingClientRect().top;
-        if (typeof jFitStrip === "function") jFitStrip();
-        var lt2 = jEls.list.getBoundingClientRect().top;
-        var top = (lt2 > 0 && lt2 < barTop) ? lt2 : barTop;
-        document.documentElement.style.setProperty("--jbar", Math.round(window.innerHeight - top) + "px");
-      });
+      /* v290: the strip no longer adds its height to what the plate has to leave. It is a sheet over
+         the lower part of the plate, so --jbar is the bar's own space in both states and the plate's
+         height never changes when the strip opens or closes. */
+      document.documentElement.style.setProperty("--jbar", barH + "px");
     } catch (e) {}
   }
   function jKey(axis) {
@@ -13961,8 +13956,8 @@ html[data-poses="1"] h3.sh-sec-h{position:relative;z-index:6;margin:0 10px -14px
 /* v287: the joint strip is one column of folded groups, capped in height, so the model stays in view */
 #jlist{grid-template-columns:1fr!important;max-height:36vh!important;overflow:auto!important;gap:0;
   -webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 12px),rgba(0,0,0,.35));mask-image:linear-gradient(to bottom,#000 calc(100% - 12px),rgba(0,0,0,.35))}
-/* the plate keeps a floor of its own, so an open strip cannot squeeze the body to nothing */
-html[data-poses="1"] .pose-plate-wrap{min-height:25vh!important}
+/* v290: no floor and no reserved band. The plate is the same height open or shut; the strip is a
+   sheet over it, so there is nothing to squeeze and nothing to protect. */
 #jlist .jgrp{display:flex;align-items:center;gap:8px;width:100%;margin:2px 0;padding:8px 10px;border:0;border-radius:10px;background:rgba(127,201,220,.10);color:#cfe6ee;font:inherit;font-weight:650;font-size:12px;text-align:start}
 #jlist .jgrp i{font-style:normal;font-weight:400;font-size:11px;color:#9fb6c2;direction:rtl}
 #jlist .jgrp em{margin-inline-start:auto;font-style:normal;font-size:11px;color:#7fc9dc}
