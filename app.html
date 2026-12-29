@@ -22,8 +22,8 @@
   document.documentElement.setAttribute("data-theme-choice", stored);
 })();
 </script>
-<meta name="radieye-build" content="v286 · 2026-12-29 20:58 UTC · b2d81a7">
-<script>window.RADIEYE_BUILD="v286 · 2026-12-29 20:58 UTC · b2d81a7";</script>
+<meta name="radieye-build" content="v286 · 2026-12-29 21:04 UTC · 298eb96">
+<script>window.RADIEYE_BUILD="v286 · 2026-12-29 21:04 UTC · 298eb96";</script>
 <title>RadiEye v230 — Anatomy &amp; Medical Imaging</title>
 <meta name="description" content="Interactive anatomy and medical imaging reference: a 3D body, X-ray, CT, MRI and ultrasound views, and patient positioning. For teaching, not for diagnosis.">
 <link rel="manifest" href="./manifest.webmanifest">
@@ -6460,6 +6460,20 @@ document.addEventListener("DOMContentLoaded", function () {
     return bits.join(" · ");
   }
 
+  /* v287: an open strip is part of the space the plate has to leave, or the strip sits over the body.
+     The plate is sized from --jbar, so the strip's own height is added to it while it is open. */
+  function jSyncSpace() {
+    try {
+      var top = jEls.wrap.getBoundingClientRect().top;
+      var listOpen = jEls.list && jEls.list.getAttribute("data-open") === "1";
+      if (listOpen) {
+        var lt = jEls.list.getBoundingClientRect().top;
+        if (lt > 0 && lt < top) top = lt;
+      }
+      var h = Math.round(window.innerHeight - top);
+      document.documentElement.style.setProperty("--jbar", h + "px");
+    } catch (e) {}
+  }
   function jKey(axis) {
     if (!axis) return null;
     /* a joint the body has one of carries its own key, with no side prefix */
@@ -6584,6 +6598,7 @@ document.addEventListener("DOMContentLoaded", function () {
           jEls.list.style.setProperty("--jbar", hh + "px");
           try { document.documentElement.style.setProperty("--jbar", hh + "px"); } catch (e) {}
           jEls.name.setAttribute("aria-expanded", open ? "true" : "false");
+          setTimeout(jSyncSpace, 0);
         }
       }) : null;
     } catch (e) {}
@@ -6592,13 +6607,47 @@ document.addEventListener("DOMContentLoaded", function () {
     jDraw();
     return jEls;
   }
+  /* v287: the list is grouped by region and each group folds, so the strip never covers the model
+     it is about. A group opens on its own when it holds the joint in hand; the rest stay shut. */
+  var JGROUP = [
+    ["arm", "Shoulder & arm", "الكتف والذراع", ["shoulder", "elbow", "forearm", "wrist"]],
+    ["hand", "Hand", "اليد", ["thumb_cmc", "thumb_mcp", "thumb_ip", "mcp2", "mcp3", "mcp4", "mcp5", "pip2", "pip3", "pip4", "pip5", "dip2", "dip3", "dip4", "dip5"]],
+    ["spine", "Spine", "العمود الفقري", ["cervical", "thoracic", "lumbar"]],
+    ["jaw", "Jaw", "الفك", ["jaw"]],
+    ["hipknee", "Hip & knee", "الورك والركبة", ["hip", "knee"]],
+    ["foot", "Ankle & foot", "الكاحل والقدم", ["ankle", "ankle_inversion", "toes"]]
+  ];
+  var jOpenGroup = null;
+  function jGroupOf(id) {
+    for (var i = 0; i < JGROUP.length; i++) if (JGROUP[i][3].indexOf(id) >= 0) return JGROUP[i][0];
+    return null;
+  }
   function jRenderList() {
     if (!jEls || !jData) return;
-    jEls.list.innerHTML = jData.joints.map(function (j) {
-      var can = jCanBreak(j.id);
-      return '<button type="button" role="option" data-j="' + j.id + '" aria-selected="' + (j.id === jJoint) + '">' +
-        esc(j.name) + '<i class="jbadge' + (can ? " can" : "") + '">' + esc(jt(can ? "breaks" : "warns only")) + "</i></button>";
+    if (!jOpenGroup) jOpenGroup = jGroupOf(jJoint);
+    var byId = {};
+    jData.joints.forEach(function (j) { byId[j.id] = j; });
+    var html = JGROUP.map(function (g) {
+      var rows = g[3].filter(function (id) { return byId[id]; });
+      if (!rows.length) return "";
+      var open = jOpenGroup === g[0];
+      var head = '<button type="button" class="jgrp" data-g="' + g[0] + '" aria-expanded="' + open + '">' +
+        esc(g[1]) + '<i>' + esc(g[2]) + "</i><em>" + rows.length + (open ? " ▾" : " ▸") + "</em></button>";
+      var body = rows.map(function (id) {
+        var j = byId[id], can = jCanBreak(id);
+        return '<button type="button" class="jrow" role="option" data-j="' + id + '" aria-selected="' + (id === jJoint) + '"' + (open ? "" : " hidden") + ">" +
+          esc(j.name) + '<span>' + esc(j.ar || "") + '</span><i class="jbadge' + (can ? " can" : "") + '">' + esc(jt(can ? "breaks" : "warns only")) + "</i></button>";
+      }).join("");
+      return head + body;
     }).join("");
+    jEls.list.innerHTML = html;
+    jEls.list.querySelectorAll("[data-g]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var g = b.getAttribute("data-g");
+        jOpenGroup = (jOpenGroup === g) ? "" : g;
+        jRenderList();
+      });
+    });
     jEls.list.querySelectorAll("[data-j]").forEach(function (b) {
       b.addEventListener("click", function () {
         jJoint = b.getAttribute("data-j");
@@ -6606,6 +6655,7 @@ document.addEventListener("DOMContentLoaded", function () {
         jRenderList(); jDraw(); jPublish();
       });
     });
+    if (typeof jSyncSpace === "function") setTimeout(jSyncSpace, 0);
   }
   function jDrag() {
     var pad = jEls.pad, knob = jEls.knob, active = false;
@@ -13859,6 +13909,17 @@ html[data-poses="1"] h3.sh-sec-h{position:relative;z-index:6;margin:0 10px -14px
 .msheet .mpanel{grid-auto-rows:min-content;align-content:start}
 .msheet .mpanel>button{min-height:44px;overflow:visible}
 .msheet .mpanel>button>span{display:block}
+/* v287: the joint strip is one column of folded groups, capped in height, so the model stays in view */
+#jlist{grid-template-columns:1fr!important;max-height:26vh!important;overflow:auto!important;gap:0}
+/* the plate keeps a floor of its own, so an open strip cannot squeeze the body to nothing */
+html[data-poses="1"] .pose-plate-wrap{min-height:30vh!important}
+#jlist .jgrp{display:flex;align-items:center;gap:8px;width:100%;margin:2px 0;padding:8px 10px;border:0;border-radius:10px;background:rgba(127,201,220,.10);color:#cfe6ee;font:inherit;font-weight:650;font-size:12px;text-align:start}
+#jlist .jgrp i{font-style:normal;font-weight:400;font-size:11px;color:#9fb6c2;direction:rtl}
+#jlist .jgrp em{margin-inline-start:auto;font-style:normal;font-size:11px;color:#7fc9dc}
+#jlist .jrow{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;padding:8px 12px;text-align:start}
+#jlist .jrow span{margin-inline-start:auto;font-size:11px;color:#9fb6c2;direction:rtl}
+#jlist .jrow .jbadge{margin-inline-start:0}
+#jlist .jrow[hidden]{display:none}
 </style>
 </body>
 </html>

@@ -520,7 +520,8 @@
      "movement": "horizontal_adduction",
      "reason": "No openly licensed normative values found."
     }
-   ]
+   ],
+   "ar": "مفصل الكتف"
   },
   {
    "id": "elbow",
@@ -820,7 +821,8 @@
      ]
     }
    ],
-   "unsourced": []
+   "unsourced": [],
+   "ar": "مفصل المرفق"
   },
   {
    "id": "forearm",
@@ -1166,7 +1168,8 @@
      ]
     }
    ],
-   "unsourced": []
+   "unsourced": [],
+   "ar": "الساعد: المفصل الكعبري الزندي"
   },
   {
    "id": "wrist",
@@ -1345,11 +1348,12 @@
      "movement": "dart_throwers_motion",
      "reason": "Composite functional motion; only paywalled or NC-licensed sources found."
     }
-   ]
+   ],
+   "ar": "مفصل الرسغ"
   },
   {
    "id": "mcp2",
-   "name": "MCP2 joint",
+   "name": "MCP 2 (metacarpophalangeal)",
    "repo": {
     "l": {
      "flexion_extension_arc": [
@@ -1400,11 +1404,12 @@
      "movement": "flexion",
      "reason": "Per-direction value not in any open source read; only a combined arc exists (josr2019)."
     }
-   ]
+   ],
+   "ar": "المفصل السنعي السلامي 2"
   },
   {
    "id": "mcp3",
-   "name": "MCP3 joint",
+   "name": "MCP 3 (metacarpophalangeal)",
    "repo": {
     "l": {
      "flexion_extension_arc": [
@@ -1455,11 +1460,12 @@
      "movement": "flexion",
      "reason": "Per-direction value not in any open source read; only a combined arc exists (josr2019)."
     }
-   ]
+   ],
+   "ar": "المفصل السنعي السلامي 3"
   },
   {
    "id": "mcp4",
-   "name": "MCP4 joint",
+   "name": "MCP 4 (metacarpophalangeal)",
    "repo": {
     "l": {
      "flexion_extension_arc": [
@@ -1510,11 +1516,12 @@
      "movement": "flexion",
      "reason": "Per-direction value not in any open source read; only a combined arc exists (josr2019)."
     }
-   ]
+   ],
+   "ar": "المفصل السنعي السلامي 4"
   },
   {
    "id": "mcp5",
-   "name": "MCP5 joint",
+   "name": "MCP 5 (metacarpophalangeal)",
    "repo": {
     "l": {
      "flexion_extension_arc": [
@@ -1565,11 +1572,12 @@
      "movement": "flexion",
      "reason": "Per-direction value not in any open source read; only a combined arc exists (josr2019)."
     }
-   ]
+   ],
+   "ar": "المفصل السنعي السلامي 5"
   },
   {
    "id": "pip2",
-   "name": "PIP2 joint",
+   "name": "PIP 2 (proximal interphalangeal)",
    "repo": {
     "l": {
      "flexion_extension_arc": [
@@ -1620,11 +1628,12 @@
      "movement": "flexion",
      "reason": "Per-direction value not in any open source read; only a combined arc exists (josr2019)."
     }
-   ]
+   ],
+   "ar": "المفصل السلامي الداني 2"
   },
   {
    "id": "pip3",
-   "name": "PIP3 joint",
+   "name": "PIP 3 (proximal interphalangeal)",
    "repo": {
     "l": {
      "flexion_extension_arc": [
@@ -1675,11 +1684,12 @@
      "movement": "flexion",
      "reason": "Per-direction value not in any open source read; only a combined arc exists (josr2019)."
     }
-   ]
+   ],
+   "ar": "المفصل السلامي الداني 3"
   },
   {
    "id": "pip4",
-   "name": "PIP4 joint",
+   "name": "PIP 4 (proximal interphalangeal)",
    "repo": {
     "l": {
      "flexion_extension_arc": [
@@ -1730,11 +1740,12 @@
      "movement": "flexion",
      "reason": "Per-direction value not in any open source read; only a combined arc exists (josr2019)."
     }
-   ]
+   ],
+   "ar": "المفصل السلامي الداني 4"
   },
   {
    "id": "pip5",
-   "name": "PIP5 joint",
+   "name": "PIP 5 (proximal interphalangeal)",
    "repo": {
     "l": {
      "flexion_extension_arc": [
@@ -1785,11 +1796,12 @@
      "movement": "flexion",
      "reason": "Per-direction value not in any open source read; only a combined arc exists (josr2019)."
     }
-   ]
+   ],
+   "ar": "المفصل السلامي الداني 5"
   },
   {
    "id": "dip2",
-   "name": "DIP2 joint",
+   "name": "DIP 2 (distal interphalangeal)",
    "repo": {
     "l": {
      "flexion_extension_arc": [
@@ -1840,11 +1852,12 @@
      "movement": "flexion",
      "reason": "Per-direction value not in any open source read; only a combined arc exists (josr2019)."
     }
-   ]
+   ],
+   "ar": "المفصل السلامي القاصي 2"
   },
   {
    "id": "dip3",
-   "name": "DIP3 joint",
+   "name": "DIP 3 (distal interphalangeal)",
    "repo": {
     "l": {
      "flexion_extension_arc": [
@@ -1895,11 +1908,12 @@
      "movement": "flexion",
      "reason": "Per-direction value not in any open source read; only a combined arc exists (josr2019)."
     }
-   ]
+   ],
+   "ar": "المفصل السلامي القاصي 3"
   },
   {
    "id": "dip4",
-   "name": "DIP4 joint",
+   "name": "DIP 4 (distal interphalangeal)",
    "repo": {
     "l": {
      "flexion_extension_arc": [
@@ -1950,11 +1964,12 @@
      "movement": "flexion",
      "reason": "Per-direction value not in any open source read; only a combined arc exists (josr2019)."
     }
-   ]
+   ],
+   "ar": "المفصل السلامي القاصي 4"
   },
   {
    "id": "dip5",
-   "name": "DIP5 joint",
+   "name": "DIP 5 (distal interphalangeal)",
    "repo": {
     "l": {
      "flexion_extension_arc": [
@@ -2005,11 +2020,12 @@
      "movement": "flexion",
      "reason": "Per-direction value not in any open source read; only a combined arc exists (josr2019)."
     }
-   ]
+   ],
+   "ar": "المفصل السلامي القاصي 5"
   },
   {
    "id": "thumb_cmc",
-   "name": "Thumb",
+   "name": "Thumb · carpometacarpal (CMC)",
    "repo": {
     "l": {
      "flexion": [
@@ -2132,11 +2148,12 @@
      "movement": "adduction",
      "reason": "No openly licensed normative values found."
     }
-   ]
+   ],
+   "ar": "الإبهام · المفصل الرسغي السنعي"
   },
   {
    "id": "thumb_mcp",
-   "name": "Thumb",
+   "name": "Thumb · metacarpophalangeal (MCP)",
    "repo": {
     "l": {
      "flexion": [
@@ -2187,11 +2204,12 @@
      "movement": "extension",
      "reason": "No openly licensed normative values found."
     }
-   ]
+   ],
+   "ar": "الإبهام · المفصل السنعي السلامي"
   },
   {
    "id": "thumb_ip",
-   "name": "Thumb",
+   "name": "Thumb · interphalangeal (IP)",
    "repo": {
     "l": {
      "flexion": [
@@ -2262,7 +2280,8 @@
      ]
     }
    ],
-   "unsourced": []
+   "unsourced": [],
+   "ar": "الإبهام · المفصل السلامي"
   },
   {
    "id": "hip",
