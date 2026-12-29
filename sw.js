@@ -1,5 +1,5 @@
 // RadiEye service worker. Bump CACHE whenever index.html, vendor files or models change.
-const CACHE = "radieye-home-450d6aec52";
+const CACHE = "radieye-home-deea48be42";
 /* v172: the models get their own cache. A model file only changes when its name changes, so a version bump
    has no reason to throw 22 MB of GLBs away: CACHE is cleared on activate, MODEL_CACHE is not. The precache
    list below is unchanged - it is split at install time, not rewritten. */
@@ -93,6 +93,9 @@ const CORE = [
   "./models/v86/female-skin.glb",
   "./models/v86/male-skin-plain.glb",
   "./models/v86/female-skin-plain.glb",
+  // v296: the rig's weights, gzipped. 544 KB in the model cache instead of 10.5 MB of JSON at rig time.
+  "./models/v86/weights-v172-male.json.gz",
+  "./models/v86/weights-v172-female.json.gz",
 ];
 
 const MODELS = CORE.filter((u) => u.indexOf("./models/") === 0);

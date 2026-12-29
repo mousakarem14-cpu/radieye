@@ -22,8 +22,8 @@
   document.documentElement.setAttribute("data-theme-choice", stored);
 })();
 </script>
-<meta name="radieye-build" content="v295 · 2026-12-29 22:13 UTC · 21ff025">
-<script>window.RADIEYE_BUILD="v295 · 2026-12-29 22:13 UTC · 21ff025";</script>
+<meta name="radieye-build" content="v296 · 2026-12-29 22:15 UTC · 2baca50">
+<script>window.RADIEYE_BUILD="v296 · 2026-12-29 22:15 UTC · 2baca50";</script>
 <title>RadiEye v230 — Anatomy &amp; Medical Imaging</title>
 <meta name="description" content="Interactive anatomy and medical imaging reference: a 3D body, X-ray, CT, MRI and ultrasound views, and patient positioning. For teaching, not for diagnosis.">
 <link rel="manifest" href="./manifest.webmanifest">
@@ -1901,10 +1901,26 @@ document.addEventListener("DOMContentLoaded", function () {
          weights there instead of reading the file it is about to rewrite. */
       if (window.__WEIGHTS_LIVE !== true) {
         try {
-          const r = await fetch(WEIGHTS_FILE(bakeGender), { cache: "force-cache" });
-          __L("fetch " + bakeGender + " " + r.status);
-          if (r.ok) {
-            const raw = await r.json();
+          /* v296: the weights ship gzipped as well. 5,215,613 bytes of JSON is 258,614 gzipped for the
+             male file and 285,734 for the female one, and the decompressed bytes are identical to the
+             .json (verified with cmp against the live file before shipping). DecompressionStream is in
+             every browser this app targets; where it is missing the plain .json is fetched instead. */
+          let raw = null;
+          if (typeof DecompressionStream === "function") {
+            try {
+              const rz = await fetch(WEIGHTS_FILE(bakeGender) + ".gz", { cache: "force-cache" });
+              if (rz.ok && rz.body) {
+                raw = await new Response(rz.body.pipeThrough(new DecompressionStream("gzip"))).json();
+                __L("fetch-gz " + bakeGender + " " + rz.status);
+              }
+            } catch (_gzErr) { __L("fetch-gz-err " + (_gzErr && _gzErr.message)); }
+          }
+          if (!raw) {
+            const r = await fetch(WEIGHTS_FILE(bakeGender), { cache: "force-cache" });
+            __L("fetch " + bakeGender + " " + r.status);
+            if (r.ok) raw = await r.json();
+          }
+          if (raw) {
             const dec = {};
             const unb64 = (b2) => { const s2 = atob(b2), u = new Uint8Array(s2.length); for (let i = 0; i < s2.length; i++) u[i] = s2.charCodeAt(i); return u; };
             Object.keys(raw).forEach((k2) => { if (raw[k2] && raw[k2].n && raw[k2].j && raw[k2].w) dec[k2] = { n: raw[k2].n, j: unb64(raw[k2].j), w: unb64(raw[k2].w) }; });
