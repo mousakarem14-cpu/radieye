@@ -82,7 +82,9 @@ small{position:fixed;left:12px;bottom:calc(80px + env(safe-area-inset-bottom,0px
 #iso{width:100%;margin-top:6px}
 #filmframe{position:fixed;display:none;pointer-events:none;z-index:3;border:1px solid var(--acc);border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.35) inset}
 #read{position:fixed;left:12px;top:calc(70px + env(safe-area-inset-top,0px));max-width:60%;pointer-events:none;color:var(--a);font-weight:700}
-#find{display:none;gap:6px}body.find #find{display:grid}body.find #shell i{display:none}
+#find{display:none;gap:6px;grid-template-columns:1fr auto;align-items:center}body.find #find{display:grid}
+#find #hits{grid-column:1 / -1}
+#qclose{padding:12px 14px;min-height:46px;font-size:13px}body.find #shell i{display:none}
 #q{font:inherit;padding:13px;border-radius:14px;border:1px solid var(--a);background:#0e1c26;color:#fff}
 #hits{display:grid;gap:6px;max-height:50vh;overflow:auto}#hits button{text-align:start;text-transform:capitalize}
 html.day body{color:#0f2d42;background:radial-gradient(120% 80% at 50% 35%,#fff,#cfdfe3 75%) #cfdfe3}
@@ -199,6 +201,7 @@ html.day #menu{background:rgba(233,242,244,.93)}html.day #bubbles i{background:#
 </style><link rel="stylesheet" href="./css/identity.css"><link rel="stylesheet" href="./css/d3.css">
 <link rel="stylesheet" href="./css/tracks.css">
 <link rel="stylesheet" href="./css/model-first.css">
+<link rel="stylesheet" href="./css/23-v253.css">
 <link rel="stylesheet" href="./css/feedback.css"></head><body>
 
 <div id="wstill" aria-hidden="true">
@@ -213,7 +216,7 @@ setStill();</script>
 </div><script>(function(){setLogo()})();</script>
 <div id="menu" role="dialog" aria-modal="true" aria-label="All tools" hidden><button id="mc" aria-label="Close menu">✕</button><div id="bubbles"></div>
 <div id="grid" hidden></div></div>
-<div id="shell"><h2 id="st" dir="auto"></h2><div id="find"><input id="q" type="search" aria-label="Search" placeholder="Search a part…"><div id="hits"></div></div><div id="list"></div><div id="listcue" aria-hidden="true"></div></div></div>
+<div id="shell"><h2 id="st" dir="auto"></h2><div id="find"><input id="q" type="search" aria-label="Search" placeholder="Search a part…"><button id="qclose" type="button" data-t="close">Close</button><div id="hits"></div></div><div id="list"></div><div id="listcue" aria-hidden="true"></div></div></div>
 <div id="tools"><button data-v="0" data-t="front">Front</button><button data-v="1" data-t="side">Side</button><button data-v="2" data-t="back_v">Back</button><button id="sweep" aria-pressed="false" data-t="xray">X-ray</button><button id="angle" aria-pressed="false" data-t="angle">Angle</button><button id="perf" aria-pressed="false" data-t="lite">Lite</button><button id="reset" data-t="reset" type="button">Reset view</button></div><div id="read" role="status"></div>
 <header id="hd"><i id="sexbadge" hidden></i><a id="brand" href="#" aria-label="RadiEye Anatomy"><img id="lgmark" src="./icons/radieye-logo.jpg" alt="RadiEye Anatomy" decoding="async"></a><nav id="nav" aria-label="Main"><button type="button" data-grp="lab3d">Anatomy</button><button type="button" data-grp="imaging">Imaging</button><button type="button" data-grp="radiation">Radiation</button><button type="button" data-grp="cases">Cases</button><button type="button" data-grp="learning">Learning</button><button type="button" data-grp="progress">Progress</button></nav><div id="hright"><button id="sbtn" type="button" aria-label="Search a part"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="./icons/ic-search.svg#ic-search"></use></svg><span data-en="Search">Search</span></button><button id="day" type="button" aria-label="Day or night"><span id="daylbl">Night</span></button><button id="lang" type="button" aria-label="Language" style="padding:9px 4px">EN</button><button id="back" data-t="home" type="button">Home</button><button id="mb" aria-haspopup="dialog" aria-expanded="false" type="button"><span data-en="Menu">Menu</span></button></div></header>
 <div id="msg" role="status" style="z-index:4;pointer-events:none">Loading the body…</div>
@@ -369,9 +372,20 @@ function closeTools(){document.body.classList.remove("toolopen");const t=$("tool
 $("toolbtn").onclick=e=>{e.stopPropagation();const open=!document.body.classList.contains("toolopen");
  document.body.classList.toggle("toolopen",open);$("toolbtn").setAttribute("aria-expanded",String(open))};
 addEventListener("keydown",e=>{if(e.key==="Escape"&&document.body.classList.contains("toolopen"))closeTools()});
+/* v253: Escape is the way out of every overlay, not only some of them */
+addEventListener("keydown",e=>{
+ if(e.key!=="Escape")return;
+ if(document.getElementById("cands")&&!document.getElementById("cands").hidden){hideCands();return}
+ if(closeSearch())return;
+ if(document.body.classList.contains("tool")){const d=document.getElementById("dclose");if(d)d.click();return}
+ if(!document.getElementById("fr").hidden){const x=document.getElementById("fx");if(x)x.click()}
+});
 addEventListener("pointerdown",e=>{if(!document.body.classList.contains("toolopen"))return;if(e.target.closest&&(e.target.closest("#tools4")||e.target.closest("#toolbtn")))return;closeTools()},true);
 const coreBtn=$("core");if(coreBtn)coreBtn.onclick=()=>{go("search");$("q").value="";list()};
 $("sbtn").onclick=()=>{go("search");$("q").value="";list()};
+/* v253: the search overlay closes the way a panel should: a button, and Escape */
+function closeSearch(){if(screen!=="search")return false;$("q").value="";sHits=[];paintHits();go(pick?"anat":"home");return true}
+$("qclose")&&($("qclose").onclick=closeSearch);
 let list=()=>{};$("q").oninput=()=>{list();askSearch()};
 /* v239: the same box also searches the content, off the main thread. The worker indexes
    data.json and content/feed.json, normalises Arabic and expands abbreviations; the part
@@ -389,6 +403,9 @@ function paintHits(){var h=$("hits");if(!h)return;
  h.querySelectorAll(".hitsec").forEach(function(b){b.remove()});
  /* the part list is capped so the content hits are not pushed off the screen */
  if(sHits.length){var pb=[...h.querySelectorAll("button:not(.hitsec)")];pb.slice(10).forEach(function(b){b.remove()})}
+ /* v253: the same key can come back twice (an organ matches by name and by one of its own
+    questions), so the list shows each result once */
+ var _seen={};sHits=sHits.filter(function(x){var k=(x.key||"")+"|"+(x.t||x.a||"");if(_seen[k])return false;_seen[k]=1;return true});
  sHits.forEach(function(x){var b=document.createElement("button");b.className="hitsec";
   var t=document.createElement("span"),m=document.createElement("small");
   t.textContent=x.t||x.a||"";m.textContent=x.sec||"";b.appendChild(t);b.appendChild(m);
@@ -491,7 +508,14 @@ const marks=new THREE.Group();S.add(marks);let P=[];
   if(P.length>1){const l=new THREE.Line(new THREE.BufferGeometry().setFromPoints(P.slice(-2)),new THREE.LineBasicMaterial({color:0x7fc9dc,depthTest:false}));l.renderOrder=2;marks.add(l)}
   if(P.length==3)$("read").textContent=(P[0].clone().sub(P[1]).angleTo(P[2].clone().sub(P[1]))*180/PI).toFixed(1)+t("approx")}
  $("angle").onclick=()=>{measuring=!measuring;$("angle").setAttribute("aria-pressed",measuring);stopSweep(true);clear();wipe()};
- $("iso").onclick=()=>{iso=iso?null:pick};
+ $("iso").onclick=()=>{
+  iso=iso?null:pick;
+  $("iso").setAttribute("aria-pressed",iso?"true":"false");
+  /* v253: an isolated part in a whole-body frame was a sliver in an empty canvas; reframe() never
+     comes closer than the whole-body fit, so isolating fits the part itself and aims it into the
+     free strip beside the panel, and letting go frames it in its surroundings again */
+  {const f=pick;if(f)goal=(()=>{const b=new THREE.Box3().setFromObject(f),c=b.getCenter(new THREE.Vector3()),r=b.getSize(new THREE.Vector3()).length(),d=iso?Math.max(.35,fitDistance(r)*1.15):Math.max(1.8,r*3.2,fitDistance(r)),dir=cam.position.clone().sub(ctl.target).normalize(),fo=frameOffset(d),aim=c.clone();aim.x-=fo.x;aim.y-=fo.y;frameD=d;return{t:aim,p:aim.clone().add(dir.multiplyScalar(d))}})()}
+ };
  Q("[data-v]").forEach(b=>b.onclick=()=>{const m=ctl.target.clone(),d=cam.position.distanceTo(m),a=b.dataset.v*PI/2;goal={t:m,p:m.clone().add(new THREE.Vector3(Math.sin(a)*d,0,Math.cos(a)*d))}});
  $("perf").onclick=()=>{const v=$("perf").getAttribute("aria-pressed")!="true";$("perf").setAttribute("aria-pressed",v);R.setPixelRatio(v?1:Math.min(devicePixelRatio,DPRCAP));key.castShadow=!v;sig="";fit()};
  /* ---- X-ray sweep: RadiEye's thickness estimate (Beer-Lambert), ported from the app viewer ---- */

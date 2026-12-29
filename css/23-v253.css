@@ -1,0 +1,14 @@
+/* v253: the Help chip, the layer rail and the Body Lab nav all claim the same column.
+
+   In Arabic the inline-start column is the right-hand one, so the Help chip, the layer rail and
+   the lab's mode strip stacked on top of each other. The rail was also centred vertically, which
+   carried its top edge under the chip on any window shorter than about 735px, in both languages.
+   Now the rail starts below the chip at a fixed offset and the lab reserves the rail's column. */
+
+@media (min-width:900px){
+  /* the rail: below the Help chip (100 + 44) and never taller than the space left under it */
+  #sheet{top:190px;bottom:auto;transform:none;max-height:calc(100vh - 300px);overflow:auto;overscroll-behavior:contain}
+  /* the Body Lab: its first column starts past the rail, its top below the chip */
+  #lab3:not([hidden]){padding-inline-start:172px;padding-block-start:180px}
+  #labnav{max-height:calc(100vh - 380px);overflow:auto}
+}

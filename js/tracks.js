@@ -81,7 +81,10 @@
       var id = b.getAttribute("data-track-id");
       store(id); apply(id); close(wrap);
     });
-    wrap.addEventListener("keydown", function (e) { if (e.key === "Escape") close(wrap); });
+    /* v253: the dialog listens on the document, because Escape goes to whatever has focus and
+       the dialog itself often does not */
+    var onEsc = function (e) { if (e.key === "Escape") { close(wrap); document.removeEventListener("keydown", onEsc, true); } };
+    document.addEventListener("keydown", onEsc, true);
     document.body.appendChild(wrap);
     var first = wrap.querySelector(".tp-card"); if (first) first.focus();
   }
