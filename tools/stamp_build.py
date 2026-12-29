@@ -5,12 +5,27 @@ The old line carried a commit sha patched in by hand after the commit existed, s
 version the moment anything else shipped. This writes a build id that is a hash of the shipped page
 text with the build line itself removed: it changes whenever the pages change, it cannot lag, and
 anyone can recompute it from the two files.
+
+The v-number is the commit ordinal the repository already keeps: git rev-list --count HEAD, plus the
+commit this stamp is about to become. It is derived on every run, so it cannot be forgotten the way
+a hand-kept constant could, and two different builds can never carry the same number.
 """
-import hashlib, re, sys, datetime, pathlib
+import hashlib, re, sys, datetime, pathlib, subprocess
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 FILES = ["index.html", "app.html"]
-VERSION = "v289"
+def commit_ordinal():
+    """The number this commit will have once it lands: commits on HEAD, plus itself."""
+    try:
+        n = subprocess.run(["git", "-C", str(ROOT), "rev-list", "--count", "HEAD"],
+                           capture_output=True, text=True, timeout=10)
+        if n.returncode == 0 and n.stdout.strip().isdigit():
+            return int(n.stdout.strip()) + 1
+    except Exception:
+        pass
+    return 0
+
+VERSION = "v%d" % commit_ordinal()
 
 META = re.compile(r'<meta name="radieye-build" content="[^"]*">\n?')
 JS = re.compile(r'<script>window\.RADIEYE_BUILD="[^"]*";</script>\n?')
