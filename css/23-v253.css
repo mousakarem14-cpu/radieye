@@ -12,3 +12,10 @@
   #lab3:not([hidden]){padding-inline-start:172px;padding-block-start:180px}
   #labnav{max-height:calc(100vh - 230px);overflow:auto}
 }
+
+/* v256: on a phone the Help pill sat straight on top of the Tools button: 62x44 of its 62x62 was
+   covered, leaving an 8px sliver to tap, and elementFromPoint at the button's centre returned the
+   pill. It moves down the inline-start edge, below the button, where nothing interactive sits. */
+@media (max-width:820px){
+  html body #fblaunch{top:calc(166px + env(safe-area-inset-top, 0px))}
+}
