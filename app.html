@@ -4189,7 +4189,27 @@ document.addEventListener("DOMContentLoaded", function () {
         };
         paint(0);
         return new Promise((res) => requestAnimationFrame(() => setTimeout(async () => {
-          const ok = await ensureRig(paint);
+          /* v257: a body whose rig never finished used to sit there with a progress line and nothing
+             else said. The limit is measured rather than guessed: at 390 with the CPU throttled to a
+             quarter speed the female rig took 5.6 s, so 12 s sits above twice the slow case and only
+             fires where the build really has not finished. */
+          const RIG_LIMIT_MS = 12000;
+          let timedOut = false;
+          const limit = new Promise((r) => setTimeout(() => { timedOut = true; r(false); }, RIG_LIMIT_MS));
+          const build = ensureRig(paint);
+          let ok = await Promise.race([build, limit]);
+          if (timedOut) {
+            const line = "Pose tools are not available on this device: the rig did not finish in " +
+              Math.round(RIG_LIMIT_MS / 1000) + " seconds.";
+            if (window.RadiEyeJoint && window.RadiEyeJoint.note) window.RadiEyeJoint.note(line);
+            document.querySelectorAll("#pose-sliders input[type=range]").forEach((r) => { r.disabled = true; });
+            /* if it does finish late, the tools come back rather than staying off for the session */
+            build.then((done) => {
+              if (!done) return;
+              if (window.RadiEyeJoint && window.RadiEyeJoint.note) window.RadiEyeJoint.note("");
+              document.querySelectorAll("#pose-sliders input[type=range]").forEach((r) => { r.disabled = false; });
+            }).catch(() => {});
+          }
           if (msg) {
             msg.classList.remove("loading"); msg.style.removeProperty("--p");
             /* v136: only the model can say whether the pose tools work, so nothing is claimed before it is up */
@@ -6319,7 +6339,7 @@ document.addEventListener("DOMContentLoaded", function () {
     if (!document.getElementById("jstick-css")) {
       var st = document.createElement("style");
       st.id = "jstick-css";
-      st.textContent = ["/* v255: the joint joystick, docked under the canvas so it never covers the body. */", "#jstick{position:relative;display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 10px 0;", "  padding:8px 10px;border-radius:14px;background:rgba(12,20,28,.86);border:1px solid rgba(127,201,220,.22);", "  color:#eaf3f6;font:inherit;font-size:12px}", "#jstick #jname{display:block;flex:1 1 130px;min-width:120px;text-align:start;background:none;border:0;", "  color:#eaf3f6;font:inherit;font-weight:650;font-size:12.5px;padding:2px 0;cursor:pointer}", "#jstick #jname b{display:block;font-size:12.5px}", "#jstick #jname span{display:block;font-size:11px;color:#9fb6c2;margin-top:2px}", "#jstick #jpad{position:relative;width:104px;height:104px;flex:0 0 104px;border-radius:12px;", "  border:1px solid rgba(127,201,220,.25);", "  background:radial-gradient(circle at 50% 50%,rgba(127,201,220,.10),rgba(127,201,220,.02));touch-action:none;cursor:grab}", "#jstick #jpad i{position:absolute;background:rgba(127,201,220,.28)}", "#jstick #jkx{left:8px;right:8px;top:50%;height:1px}", "#jstick #jky{top:8px;bottom:8px;left:50%;width:1px}", "#jstick #jknob{position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;", "  background:#7fc9dc;box-shadow:0 0 0 4px rgba(127,201,220,.18)}", "#jstick #jread{flex:1 1 120px;min-width:110px;line-height:1.35}", "#jstick #jread .jsrc{display:block;margin-top:4px;color:#9fb6c2;font-size:10.5px}", "#jstick .jbrk{display:block;margin-top:3px;color:#ffb37a;font-style:normal;font-size:11px}", "#jstick .jwarn{display:block;margin-top:3px;color:#9fb6c2;font-style:normal;font-size:11px}", "#jstick #jlist{flex:1 1 100%;max-height:170px;overflow:auto;display:grid;", "  grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:2px}", "#jstick #jlist[hidden]{display:none}", "#jstick #jlist button{text-align:start;background:none;border:0;color:#cfe3ea;font:inherit;font-size:11.5px;", "  padding:5px 6px;border-radius:8px;cursor:pointer}", "#jstick #jlist button[aria-selected=\"true\"]{background:rgba(127,201,220,.16);color:#fff}","#jstick .jbadge{font-style:normal;font-size:10px;color:#8fb0bd;margin-inline-start:6px}","#jstick .jbadge.can{color:#ffb37a}"].join("\n");
+      st.textContent = ["/* v255: the joint joystick, docked under the canvas so it never covers the body. */", "#jstick{position:relative;display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 10px 0;", "  padding:8px 10px;border-radius:14px;background:rgba(12,20,28,.86);border:1px solid rgba(127,201,220,.22);", "  color:#eaf3f6;font:inherit;font-size:12px}", "#jstick #jname{display:block;flex:1 1 130px;min-width:120px;text-align:start;background:none;border:0;", "  color:#eaf3f6;font:inherit;font-weight:650;font-size:12.5px;padding:2px 0;cursor:pointer}", "#jstick #jname b{display:block;font-size:12.5px}", "#jstick #jname span{display:block;font-size:11px;color:#9fb6c2;margin-top:2px}", "#jstick #jpad{position:relative;width:104px;height:104px;flex:0 0 104px;border-radius:12px;", "  border:1px solid rgba(127,201,220,.25);", "  background:radial-gradient(circle at 50% 50%,rgba(127,201,220,.10),rgba(127,201,220,.02));touch-action:none;cursor:grab}", "#jstick #jpad i{position:absolute;background:rgba(127,201,220,.28)}", "#jstick #jkx{left:8px;right:8px;top:50%;height:1px}", "#jstick #jky{top:8px;bottom:8px;left:50%;width:1px}", "#jstick #jknob{position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;", "  background:#7fc9dc;box-shadow:0 0 0 4px rgba(127,201,220,.18)}", "#jstick #jread{flex:1 1 120px;min-width:110px;line-height:1.35}", "#jstick #jread .jsrc{display:block;margin-top:4px;color:#9fb6c2;font-size:10.5px}", "#jstick .jbrk{display:block;margin-top:3px;color:#ffb37a;font-style:normal;font-size:11px}", "#jstick .jwarn{display:block;margin-top:3px;color:#9fb6c2;font-style:normal;font-size:11px}", "#jstick #jlist{flex:1 1 100%;max-height:170px;overflow:auto;display:grid;", "  grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:2px}", "#jstick #jlist[hidden]{display:none}", "#jstick #jlist button{text-align:start;background:none;border:0;color:#cfe3ea;font:inherit;font-size:11.5px;", "  padding:5px 6px;border-radius:8px;cursor:pointer}", "#jstick #jlist button[aria-selected=\"true\"]{background:rgba(127,201,220,.16);color:#fff}","#jstick .jbadge{font-style:normal;font-size:10px;color:#8fb0bd;margin-inline-start:6px}","#jstick .jbadge.can{color:#ffb37a}","#jstick #jnote{flex:1 1 100%;margin:6px 0 0;color:#ffb37a;font-size:11px;line-height:1.35}","#jstick #jnote[hidden]{display:none}"].join("\n");
       document.head.appendChild(st);
     }
     var wrap = document.createElement("div");
@@ -6327,6 +6347,7 @@ document.addEventListener("DOMContentLoaded", function () {
     wrap.innerHTML = '<button id="jname" type="button" aria-expanded="false" aria-controls="jlist"></button>' +
       '<div id="jpad" role="application" aria-label="Joint joystick"><i id="jkx"></i><i id="jky"></i><b id="jknob"></b></div>' +
       '<div id="jread" role="status"></div>' +
+      '<p id="jnote" role="status" hidden></p>' +
       '<div id="jlist" role="listbox" hidden></div>';
     if (vh && vh.parentNode === host) host.insertBefore(wrap, vh.nextSibling);
     else host.appendChild(wrap);
@@ -6455,7 +6476,22 @@ document.addEventListener("DOMContentLoaded", function () {
     },
     limits: function () { return jData; },
     breakNow: function () { return jBreakNow(); },
-    joints: function () { return Object.keys(JAXES); }
+    joints: function () { return Object.keys(JAXES); },
+    note: function (text) {
+      jBuild();
+      var n = document.getElementById("jnote");
+      if (!n) return false;
+      n.textContent = text || "";
+      n.hidden = !text;
+      var pad = document.getElementById("jpad"), nm = document.getElementById("jname");
+      [pad, nm].forEach(function (e) {
+        if (!e) return;
+        e.style.pointerEvents = text ? "none" : "";
+        e.style.opacity = text ? ".45" : "";
+        e.setAttribute("aria-disabled", text ? "true" : "false");
+      });
+      return true;
+    }
   };
   function buildPoseUI() {
     const box = $("pose-sliders"), tabs = $("pose-tabs");
