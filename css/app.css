@@ -449,7 +449,7 @@ html[data-theme="light"] .art-thumb{ background: #e6edf1; }
 #probe-out .tbar{ display: inline-block; height: 6px; border-radius: 3px; margin-left: 7px; vertical-align: middle; background: linear-gradient(90deg, rgba(127,201,220, .9), rgba(127,201,220, .35)); }
 #probe-out .unk{ color: var(--warn); }
 #probe-sum{ margin: 6px 0 0; color: var(--mut); }
-#probe-warn{ margin: 4px 0 0; color: var(--warn); }
+.probe-warn{ margin: 4px 0 0; color: var(--warn); }
 body.proj-plate #sel-bar{ left: auto !important; right: 10px !important; bottom: 12px !important; align-items: flex-end !important; max-width: 44% !important; }
 body.proj-plate #sel-bar > div{ justify-content: flex-end !important; }
 body.proj-plate.blend-film #sel-bar{ display: none !important; }

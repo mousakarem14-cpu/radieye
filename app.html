@@ -67,6 +67,10 @@
 {"imports":{"three":"./vendor/three/three.module.js","three/addons/controls/OrbitControls.js":"./vendor/three/addons/controls/OrbitControls.js","three/addons/loaders/GLTFLoader.js":"./vendor/three/addons/loaders/GLTFLoader.js","three/addons/utils/BufferGeometryUtils.js":"./vendor/three/addons/utils/BufferGeometryUtils.js","three/addons/libs/meshopt_decoder.module.js":"./vendor/three/addons/libs/meshopt_decoder.module.js"}}
 </script>
 <link rel="stylesheet" href="./css/app.css">
+<link rel="stylesheet" href="./css/studio-theme.css">
+<link rel="stylesheet" href="./css/identity.css">
+<link rel="stylesheet" href="./css/identity-screens.css">
+<link rel="stylesheet" href="./css/tracks.css">
 <!-- v107: opt-in performance overlay, only when the page is opened with ?perf=1 -->
 <script>if(/[?&]perf=1\b/.test(location.search)){var _ps=document.createElement("script");_ps.src="./perf.js";_ps.defer=true;document.head.appendChild(_ps);}</script>
 <script src="./v107-modes.js" defer></script>
@@ -5760,6 +5764,8 @@ document.addEventListener("DOMContentLoaded", function () {
      not written before then either, so a control cannot claim a state about a model that is not up. */
   function setDockReady(on) {
     window.__modelReady = !!on;
+    /* v278: the sweep label is bound to this event, so it has to be announced when readiness changes. */
+    try { window.dispatchEvent(new Event("radeye-model-ready")); } catch (e) {}
     const dock = document.getElementById("vdock");
     if (!dock) return;
     dock.dataset.ready = on ? "true" : "false";
@@ -7402,13 +7408,13 @@ document.addEventListener("DOMContentLoaded", function () {
       const why = res.reason === "outside" ? "That point is beside the plate. The plate is the picture; a tap outside it is not a ray through the body."
         : res.reason === "no-plate" ? "Pick a projection first: without a plate there is no beam to follow."
         : "The model is not loaded yet.";
-      probeOut.innerHTML = '<p id="probe-warn">' + esc(why) + "</p>";
+      probeOut.innerHTML = '<p class="probe-warn">' + esc(why) + "</p>";
       return;
     }
     const rows = res.rows || [];
     let html = "";
     if (!rows.length) {
-      html += '<p id="probe-warn">The ray crosses nothing the model has a mesh for at that point.</p>';
+      html += '<p class="probe-warn">The ray crosses nothing the model has a mesh for at that point.</p>';
     } else {
       /* v99x: a bare 0.044 says nothing about whether that is thick. Every thickness carries a bar
          against the thickest thing on this same ray, so 0.044 beside 0.107 reads as a third. */
@@ -7425,7 +7431,7 @@ document.addEventListener("DOMContentLoaded", function () {
       const sum = rows.reduce((a, r) => a + r.share, 0);
       html += '<p id="probe-sum">' + rows.length + " structures · shares add to " + sum.toFixed(1) + "% · total attenuation " + res.total.toFixed(2) + " · film value here " + Math.round(res.v * 100) + "% of white · tap at " + res.px + ", " + res.py + "</p>";
       const uncat = rows.filter((r) => !r.known).length;
-      if (uncat) html += '<p id="probe-warn">' + uncat + " of these has no category in the model and is listed as it is, not dropped.</p>";
+      if (uncat) html += '<p class="probe-warn">' + uncat + " of these has no category in the model and is listed as it is, not dropped.</p>";
     }
     probeOut.innerHTML = html;
   }
@@ -13719,10 +13725,6 @@ addEventListener("load", function () {
   }, 3000);
 });
 </script>
-<link rel="stylesheet" href="./css/studio-theme.css">
-<link rel="stylesheet" href="./css/identity.css">
-<link rel="stylesheet" href="./css/identity-screens.css">
-<link rel="stylesheet" href="./css/tracks.css">
 <script src="./js/home-link.js" defer></script>
 <script>
 /* X-ray sweep button and draggable scan line, plus a fallback for images that fail to load. */
@@ -13736,7 +13738,8 @@ addEventListener("load", function () {
     host.appendChild(line); host.appendChild(btn);
     var sync = function () {
       var on = !!(window.viewer && window.viewer.getSweep && window.viewer.getSweep() > 0);
-      var text = (on ? "Show model" : "X-ray sweep");
+      var text = on ? (ar() ? "إظهار المجسم" : "Show model")
+                    : (ar() ? "مسح بالأشعة" : "X-ray sweep");
       if (btn.textContent !== text) btn.textContent = text;
       btn.setAttribute("aria-pressed", String(on));
     };
@@ -13752,7 +13755,12 @@ addEventListener("load", function () {
       var r = host.querySelector("canvas").getBoundingClientRect();
       window.viewer.sweep(Math.max(0.02, Math.min(1, (e.clientY - r.top) / r.height)), true);
     });
-    sync(); setInterval(sync, 500);
+    /* v278: this used to re-run every 500 ms for the life of the page. It now syncs on the events
+       that actually change the sweep, with a bootstrap timer that stops as soon as the model is up. */
+    sync();
+    line.addEventListener("pointerup", sync);
+    window.addEventListener("radeye-model-ready", sync);
+    var _sT = setInterval(function () { if (window.viewer && window.__modelReady) { sync(); clearInterval(_sT); } }, 1000);
   }
   var still = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="320" height="220"><rect width="320" height="220" fill="#16232d"/><text x="160" y="105" fill="#cfe3ea" font-family="sans-serif" font-size="15" text-anchor="middle">Image unavailable</text><text x="160" y="128" fill="#8fa3b1" font-family="sans-serif" font-size="12" text-anchor="middle">Check your connection</text></svg>');
   document.addEventListener("error", function (e) {
