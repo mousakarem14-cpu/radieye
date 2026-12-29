@@ -446,7 +446,13 @@ async function start(){
    /* a touch of tonal variation per part, so the body is not one flat colour; colour only, no cost */
    const nm=o.name||"";let h=0;for(let i=0;i<nm.length;i++)h=(h*31+nm.charCodeAt(i))%997;const tint=(h%7-3)/300;o.material=new THREE.MeshStandardMaterial({color:C[k],roughness:1,metalness:0,transparent:want[k]<1,opacity:want[k],side:k=="skeleton"?THREE.DoubleSide:THREE.FrontSide});o.userData.layer=k;o.castShadow=k=="skeleton";o.userData.name=(o.name||o.parent.name).replace(/_\d+$/,"");if(tint)o.material.color.offsetHSL(0,0,tint);if(k==="muscles"){o.material.userData.tint=tint;nightMats.push(o.material)}}})});
  syncNightColors();
- R.localClippingEnabled=true;const mP=new THREE.Plane(new THREE.Vector3(1,0,0),0),sP=new THREE.Plane(new THREE.Vector3(-1,0,0),0);body.traverse(o=>{if(o.isMesh&&o.material){o.material.clippingPlanes=[o.userData.layer=="skeleton"?sP:mP];o.userData.bp=o.material.clippingPlanes}});setSplit=(a,b)=>{mP.constant=a;sP.constant=b};setSplit(0,0);
+ R.localClippingEnabled=true;const mP=new THREE.Plane(new THREE.Vector3(1,0,0),0),sP=new THREE.Plane(new THREE.Vector3(-1,0,0),0);body.traverse(o=>{if(o.isMesh&&o.material){o.material.clippingPlanes=[o.userData.layer=="skeleton"?sP:mP];o.userData.bp=o.material.clippingPlanes}});setSplit=(a,b)=>{mP.constant=a;sP.constant=b};
+ /* v261: every mesh carries a half-body clipping plane, bones on one side of the midline and
+    every other layer on the other. That is the split comparison, and it was switched on at
+    load with both planes at 0, so the body was always drawn as two halves: skeleton on the
+    left, muscle on the right. The model is two units tall, so 9 clears the whole body; nothing
+    calls setSplit to turn the comparison on, so the body loads whole. */
+setSplit(9,9);
 const box=new THREE.Box3().setFromObject(body),size=box.getSize(new THREE.Vector3()),sc=2/size.y,c=box.getCenter(new THREE.Vector3());
  body.scale.setScalar(sc);body.position.set(-c.x*sc,-box.min.y*sc,-c.z*sc);
  const floor=new THREE.Mesh(new THREE.CircleGeometry(1,64),new THREE.ShadowMaterial({opacity:.35}));floor.rotation.x=-PI/2;floor.receiveShadow=true;S.add(floor);
