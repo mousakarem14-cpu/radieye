@@ -1,5 +1,5 @@
 // RadiEye service worker. Bump CACHE whenever index.html, vendor files or models change.
-const CACHE = "radieye-home-52490007fa";
+const CACHE = "radieye-home-0c793d8beb";
 /* v172: the models get their own cache. A model file only changes when its name changes, so a version bump
    has no reason to throw 22 MB of GLBs away: CACHE is cleared on activate, MODEL_CACHE is not. The precache
    list below is unchanged - it is split at install time, not rewritten. */
@@ -11,7 +11,7 @@ const CORE = [
   "./index.html",
   "./app.html",
   "./js/tables.js",
-  "./js/tools.js", "./js/dicom.js", "./js/shared-state.js",
+  "./js/tools.js", "./js/misses.js", "./js/dicom.js", "./js/shared-state.js",
   "./data.json",
   "./joint-limits.json",
   "./js/v217-dissect.js",
@@ -125,7 +125,7 @@ self.addEventListener("activate", (e) => {
 const APP_FILES = ["", "index.html", "app.html", "dicom-viewer.html", "articles.js", "perf.js", "v107-modes.js", "v108-joints.js", "v169-panel.js", "content/feed.json", "data.json", "joint-limits.json", "manifest.webmanifest", "sw.js",
   /* these change with every release too: serving them cache-first against a fresh shell is
      exactly how a page ends up half old and half new, which reads to a visitor as broken */
-  "js/tools.js", "js/shared-state.js", "js/tables.js", "js/tracks.js", "js/dicom.js", "js/ar-dicts.js", "css/identity.css", "css/app.css", "css/d3.css", "css/model-first.css", "css/tracks.css",
+  "js/tools.js", "js/misses.js", "js/shared-state.js", "js/tables.js", "js/tracks.js", "js/dicom.js", "js/ar-dicts.js", "css/identity.css", "css/app.css", "css/d3.css", "css/model-first.css", "css/tracks.css",
   "css/23-v253.css", "css/feedback.css", "js/feedback.js",
   "welcome-390.webp", "welcome-1280.webp", "welcome-390-light.webp", "welcome-1280-light.webp",
   "welcome-390.jpg", "welcome-1280.jpg", "welcome-390-light.jpg", "welcome-1280-light.jpg",

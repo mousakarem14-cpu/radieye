@@ -1572,9 +1572,23 @@
     if (!have.length) { labSay("The 3D body is still loading, so " + what + " cannot be shown yet. Try again in a moment."); return false; }
     var hit = names.filter(function (n) { return have.indexOf(n) >= 0; });
     var miss = names.filter(function (n) { return have.indexOf(n) < 0; });
-    if (miss.length) { try { console.warn("RadiEye lab: no mesh matches " + miss.join(", ") + (label ? " (row: " + label + ")" : "")); } catch (e) {} }
+    if (miss.length) {
+      try { console.warn("RadiEye lab: no mesh matches " + miss.join(", ") + (label ? " (row: " + label + ")" : "")); } catch (e) {}
+      /* v273: a miss is a record, not a dead end. It goes to the device's own record with the screen
+         and the row that asked for it, and from there it can be exported or opened as an issue. */
+      try {
+        if (window.RadiEyeMiss) miss.forEach(function (n) {
+          window.RadiEyeMiss.record({ name: n, screen: "lab · condition", state: label || "" });
+        });
+      } catch (e) {}
+    }
     if (!hit.length) {
       labSay("Nothing on the model matches " + names.join(", ") + ", so there is nothing to show. The name is not in the model's part list.");
+      try {
+        if (window.RadiEyeMiss) names.forEach(function (n) {
+          window.RadiEyeMiss.record({ name: n, screen: "lab · condition", state: label || "" });
+        });
+      } catch (e) {}
       return false;
     }
     if (a.selectMany) a.selectMany(hit);
@@ -1634,7 +1648,14 @@
         '<button type="button" data-lab-open="lab">Learning Lab</button>' +
         '<button type="button" data-lab-open="sheet">Organ sheet</button></div>';
     }
+    /* v273: the record has a door of its own, with the count on it, so it is never invisible */
+    var missN = 0;
+    try { missN = (window.RadiEyeMiss && window.RadiEyeMiss.count) ? window.RadiEyeMiss.count() : 0; } catch (e) {}
+    h += '<p class="labmiss"><button type="button" id="lab-miss-open">Missing from the model' +
+      (missN ? " (" + missN + ")" : "") + "</button></p>";
     main.innerHTML = h;
+    var lmo = $("lab-miss-open");
+    if (lmo) lmo.onclick = function () { try { window.RadiEyeMiss.open(); } catch (e) {} };
 
     aside.innerHTML = '<p class="eyebrow">Lessons by bone</p><ol class="brows">' +
       LAB_BONES.map(function (b) { return '<li><button type="button" data-lab-bone="' + esc(b[0]) + '"><span>' + esc(b[0]) + "</span><span aria-hidden=\"true\">→</span></button></li>"; }).join("") +
