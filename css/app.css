@@ -3317,3 +3317,34 @@ html.re-embed[data-theme="light"] body :is(.chip.on,.chip[aria-pressed="true"],.
   html[data-theme="light"] #viewer.active .vpanel .ped-top,html[data-theme="light"] #viewer.active .vpanel b,
   html[data-theme="light"] #viewer.active .vpanel span{ color: var(--txt) !important; }
 }
+
+/* v270: the level control, in the black margin around the X-ray plate. Vertical when the film
+   leaves black at the sides, horizontal when it leaves black above and below. */
+#xr-level{position:absolute;z-index:7;display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:14px;
+  background:rgba(8,16,22,.8);border:1px solid rgba(127,201,220,.3);color:#cfe3ea;font:inherit;font-size:11px;
+  pointer-events:auto;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+#xr-level[hidden]{display:none}
+#xr-level .xr-lv-l{font-weight:650;letter-spacing:.04em;text-transform:uppercase;font-size:9.5px;color:#9fb6c2}
+#xr-level input[type=range]{-webkit-appearance:none;appearance:none;background:transparent;margin:0;touch-action:none}
+#xr-level.v{flex-direction:column}
+#xr-level.v{padding:6px 4px;gap:4px}
+#xr-level.v .xr-lv-l{display:none}
+#xr-level.v input[type=range]{writing-mode:vertical-lr;direction:rtl;width:22px;height:var(--lvlen,180px)}
+#xr-level.h{flex-direction:row}
+#xr-level.h input[type=range]{width:var(--lvlen,200px);height:26px}
+#xr-level input[type=range]::-webkit-slider-runnable-track{background:rgba(127,201,220,.24);border-radius:99px}
+#xr-level.v input[type=range]::-webkit-slider-runnable-track{width:4px}
+#xr-level.h input[type=range]::-webkit-slider-runnable-track{height:4px}
+#xr-level input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;
+  background:#7fc9dc;box-shadow:0 0 0 3px rgba(127,201,220,.22);margin-top:-6px}
+#xr-level.h input[type=range]::-webkit-slider-thumb{margin-top:0;margin-left:-6px}
+#xr-level button{background:none;border:1px solid rgba(127,201,220,.36);color:#cfe3ea;border-radius:9px;
+  padding:4px 8px;font:inherit;font-size:10.5px;cursor:pointer;white-space:nowrap}
+#xr-level.v button{padding:3px 4px;font-size:9px;line-height:1;border-radius:7px}
+#xr-level button:hover{border-color:#7fc9dc;color:#eaf3f6}
+
+/* v271: on the poses screen the viewer's tools panel was a 42vh sheet with its tabs hidden, so it
+   opened empty over the body and its floating toggle sat on the model. The screen has its own
+   controls, so the panel and its toggle do not belong on it. */
+html[data-poses="1"] #viewer.active .vpanel{display:none!important}
+html[data-poses="1"] #sheet-toggle{display:none!important}

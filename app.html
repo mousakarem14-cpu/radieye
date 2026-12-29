@@ -5448,7 +5448,16 @@ document.addEventListener("DOMContentLoaded", function () {
         sync();
       });
       document.body.appendChild(tb);
-      try { if (localStorage.getItem(KEY) === "0") window.__setSheet(false); } catch (e) {}
+      /* v271: the stored value used to be read one way only - "0" closed it, and anything else
+         left it open, so a first visit opened the sheet and the poses screen opened it over the
+         body. It is read both ways now, and the poses screen always starts with it closed. */
+      var saved = null;
+      try { saved = localStorage.getItem(KEY); } catch (e) {}
+      var onPoses = false;
+      try { onPoses = document.documentElement.getAttribute("data-poses") === "1"; } catch (e) {}
+      if (onPoses) window.__setSheet(false);
+      else if (saved === "1") window.__setSheet(true);
+      else if (saved === "0") window.__setSheet(false);
       sync();
       window.__syncSheetToggle = sync;
     }
@@ -5932,6 +5941,84 @@ document.addEventListener("DOMContentLoaded", function () {
     if (k) pickProjection(k);
     return k;
   };
+  /* v270: the level control.
+     The black margin around the plate is dead space, so it holds the one control this screen is
+     missing: the display window the projection already sets. The slider moves hi - the value where
+     the film goes white - so up darkens and down brightens. The plate opens on the projection's own
+     value from PROJ_WINDOW, and Reset puts that value back, so a student cannot end up lost in a
+     black or a white plate. The control lies along the margin it sits in: vertical when the film
+     leaves black at the sides, horizontal when it leaves black above and below. */
+  var XR_LEVEL_MIN = 0.06, XR_LEVEL_MAX = 0.60, xrLevelKey = null;
+  function xrLevelDefault() { var w = xrLevelKey && PROJ_WINDOW[xrLevelKey]; return w ? w.hi : null; }
+  function xrLevelApply(hi) {
+    var w = xrLevelKey && PROJ_WINDOW[xrLevelKey];
+    if (!w || !viewer) return;
+    viewer.setWindow({ lo: w.lo, hi: hi, g: w.g });
+    /* setWindow clears the signature but does not ask for a frame on its own, so the picture only
+       changed on the next camera move. The control has to request the redraw itself. */
+    try { if (viewer.invalidate) viewer.invalidate(); } catch (e) {}
+    try { if (viewer.snap) viewer.snap(); } catch (e) {}
+    var box = document.getElementById("xr-level");
+    if (box) box.setAttribute("data-hi", (+hi).toFixed(3));
+  }
+  function xrLevelEls() {
+    var box = document.getElementById("xr-level");
+    if (box) return box;
+    var host = document.getElementById("viewer-host");
+    if (!host) return null;
+    box = document.createElement("div");
+    box.id = "xr-level";
+    box.innerHTML = '<span class="xr-lv-l">Level</span>' +
+      '<input id="xr-lv-in" type="range" step="0.005" aria-label="X-ray level: up darkens, down brightens">' +
+      '<button id="xr-lv-reset" type="button" title="Back to the projection level">Reset</button>';
+    host.appendChild(box);
+    var inp = box.querySelector("#xr-lv-in");
+    inp.addEventListener("input", function () { xrLevelApply(+inp.value); });
+    box.querySelector("#xr-lv-reset").addEventListener("click", function () {
+      var d = xrLevelDefault();
+      if (d == null) return;
+      inp.value = d;
+      xrLevelApply(d);
+    });
+    return box;
+  }
+  function xrLevelShow(k) {
+    var w = k && PROJ_WINDOW[k];
+    var box = document.getElementById("xr-level");
+    if (!w) { if (box) box.hidden = true; return; }
+    xrLevelKey = k;
+    box = xrLevelEls();
+    if (!box) return;
+    var host = document.getElementById("viewer-host");
+    var inp = box.querySelector("#xr-lv-in");
+    inp.min = String(XR_LEVEL_MIN); inp.max = String(XR_LEVEL_MAX); inp.value = String(w.hi);
+    box.hidden = false;
+    /* the film is the plate aspect inside the canvas, so the black margin is what is left over */
+    var pa = (PROJ_PLATE && PROJ_PLATE[k]) || 0.8;
+    var cw = host ? host.clientWidth : 0, ch = host ? host.clientHeight : 0;
+    if (!cw || !ch) return;
+    var filmW = Math.min(cw, ch * pa), filmH = Math.min(ch, cw / pa);
+    var side = (cw - filmW) / 2, over = (ch - filmH) / 2;
+    /* the control lies along whichever black margin is the wider one */
+    var vert = side > over;
+    box.classList.toggle("v", vert);
+    box.classList.toggle("h", !vert);
+    box.style.left = box.style.right = box.style.top = box.style.bottom = "";
+    box.style.transform = "";
+    if (vert) {
+      box.style.left = "6px";
+      box.style.top = "50%";
+      box.style.transform = "translateY(-50%)";
+      inp.style.setProperty("--lvlen", Math.max(120, Math.min(260, Math.round(filmH * 0.66))) + "px");
+    } else {
+      box.style.left = "50%";
+      box.style.bottom = "6px";
+      box.style.transform = "translateX(-50%)";
+      inp.style.setProperty("--lvlen", Math.max(120, Math.min(280, Math.round(filmW * 0.7))) + "px");
+    }
+    xrLevelApply(w.hi);
+  }
+
   function pickProjection(k) {
     const p = PROJECTIONS[k]; const ex = DATA.EX && DATA.EX[k];
     if (!p || !ex) return;
@@ -6001,6 +6088,9 @@ document.addEventListener("DOMContentLoaded", function () {
       // the pose settles a moment later, so frame the region again once it has
       setTimeout(() => { if (viewer && projPicked === k) viewer.reframe(); }, 500);
       syncBlendUI();
+      /* v270: the plate opens on the projection's own level, and the control in the margin starts
+         from that same number */
+      xrLevelShow(k);
     }
     // 3. what the estimate is, and what it is not
     const line = $("proj-line");
@@ -13096,6 +13186,10 @@ window.showRadiEyeToast = function(msg) {
     }, 900);
     return true;
   }
+
+  /* v271: the poses screen has its own controls and no room for the viewer's tools panel, so it
+     marks itself once, here, and both the stylesheet and the sheet's restore path read it. */
+  if (window.__tool === "poses") { try { document.documentElement.setAttribute("data-poses", "1"); } catch (e) {} }
 
   /* ---------- start ------------------------------------------------------ */
   build();

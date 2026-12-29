@@ -1700,6 +1700,7 @@
     if (r) r.hidden = true;
     var hm = $("home");
     if (hm) hm.style.display = "";
+    labSay("");
     close();
   }
 
@@ -1727,7 +1728,22 @@
     if (lb && !lb.__wired) { lb.__wired = true; lb.onclick = function () { close(); }; }
     renderLab();
     loadEx().then(renderLab);
-    if (!a) labSay("The 3D body is not loaded on this screen yet. The lists work, but a row cannot put anything on the model until the body is loaded - open the 3D view once and come back.");
+    if (!a) {
+      labSay("The 3D body is not loaded on this screen yet. The lists work, but a row cannot put anything on the model until the body is loaded - open the 3D view once and come back.");
+      /* v269: the body can arrive while the lab is open. The note must not be left standing once it
+         does, or a student is told something is missing that is right there. */
+      var tries = 0;
+      var watch = setInterval(function () {
+        tries++;
+        var up = api();
+        if (up) {
+          clearInterval(watch);
+          labSay("");
+          if (!labBound && up.onSelect) { labBound = true; up.onSelect(function () { if (document.body.classList.contains("lab3")) renderLab(); }); }
+          renderLab();
+        } else if (tries > 40 || !document.body.classList.contains("lab3")) clearInterval(watch);
+      }, 1500);
+    }
     requestAnimationFrame(function () { if (a && a.reframe) a.reframe(); });
   }
 
