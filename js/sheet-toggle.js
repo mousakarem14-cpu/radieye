@@ -30,6 +30,7 @@
     var handler = function (e) {
       /* the panel can live inside the handle in the DOM (a strip that slides out of its own bar),
          so a click that came from inside the panel must not reach the toggle */
+      if (e.target && !e.target.isConnected) return;   /* the list was rebuilt by the click */
       if (e.target && panel.contains(e.target)) return;
       if (opts.ignore && e.target && e.target.closest && e.target.closest(opts.ignore)) return;
       e.preventDefault();
