@@ -22,8 +22,8 @@
   document.documentElement.setAttribute("data-theme-choice", stored);
 })();
 </script>
-<meta name="radieye-build" content="v287 · 2026-12-29 21:04 UTC · 298eb96">
-<script>window.RADIEYE_BUILD="v287 · 2026-12-29 21:04 UTC · 298eb96";</script>
+<meta name="radieye-build" content="v288 · 2026-12-29 21:14 UTC · 5148a16">
+<script>window.RADIEYE_BUILD="v288 · 2026-12-29 21:14 UTC · 5148a16";</script>
 <title>RadiEye v230 — Anatomy &amp; Medical Imaging</title>
 <meta name="description" content="Interactive anatomy and medical imaging reference: a 3D body, X-ray, CT, MRI and ultrasound views, and patient positioning. For teaching, not for diagnosis.">
 <link rel="manifest" href="./manifest.webmanifest">
@@ -6464,14 +6464,25 @@ document.addEventListener("DOMContentLoaded", function () {
      The plate is sized from --jbar, so the strip's own height is added to it while it is open. */
   function jSyncSpace() {
     try {
-      var top = jEls.wrap.getBoundingClientRect().top;
+      /* the bar's own space first: the strip is anchored to the bar's top edge, so there is no gap
+         between them, and only then is the strip's height added to what the plate has to leave */
+      var barEl = document.getElementById("jstick") || jEls.wrap;
+      var barTop = barEl.getBoundingClientRect().top;
+      var barH = Math.round(window.innerHeight - barTop);
+      document.documentElement.style.setProperty("--jbarh", barH + "px");
+      /* the strip sits on the bar's top edge; set inline so no later rule can re-anchor it */
+      /* the strip is fixed inside the same positioned ancestor as the bar, so its offset is the
+         bar's own height, not a distance measured from the viewport */
+      try { jEls.list.style.bottom = Math.round(barEl.getBoundingClientRect().height) + "px"; } catch (e) {}
       var listOpen = jEls.list && jEls.list.getAttribute("data-open") === "1";
-      if (listOpen) {
+      if (!listOpen) { document.documentElement.style.setProperty("--jbar", barH + "px"); return; }
+      requestAnimationFrame(function () {
         var lt = jEls.list.getBoundingClientRect().top;
-        if (lt > 0 && lt < top) top = lt;
-      }
-      var h = Math.round(window.innerHeight - top);
-      document.documentElement.style.setProperty("--jbar", h + "px");
+        if (typeof jFitStrip === "function") jFitStrip();
+        var lt2 = jEls.list.getBoundingClientRect().top;
+        var top = (lt2 > 0 && lt2 < barTop) ? lt2 : barTop;
+        document.documentElement.style.setProperty("--jbar", Math.round(window.innerHeight - top) + "px");
+      });
     } catch (e) {}
   }
   function jKey(axis) {
@@ -6618,6 +6629,28 @@ document.addEventListener("DOMContentLoaded", function () {
     ["foot", "Ankle & foot", "الكاحل والقدم", ["ankle", "ankle_inversion", "toes"]]
   ];
   var jOpenGroup = null;
+  /* v287: the strip is cut to a whole number of rows, so a row is never sliced by its own edge. */
+  function jFitStrip() {
+    try {
+      var l = jEls.list;
+      if (!l) return;
+      l.style.height = "";
+      var maxH = Math.round(window.innerHeight * 0.26);
+      var kids = [].filter.call(l.children, function (k) { return !k.hidden; });
+      /* trim to the last row that ends inside the cap, measured from its own offset, so gaps and
+         padding cannot push a row over the edge */
+      var top0 = l.getBoundingClientRect().top;
+      var cut = 0;
+      for (var i = 0; i < kids.length; i++) {
+        /* offsetTop is measured from the positioned ancestor, not from the list, so the row's own
+           box is used against the list's box instead */
+        var bottom = kids[i].getBoundingClientRect().bottom - top0;
+        if (bottom > maxH) break;
+        cut = bottom;
+      }
+      if (cut > 0) l.style.height = cut + "px";
+    } catch (e) {}
+  }
   function jGroupOf(id) {
     for (var i = 0; i < JGROUP.length; i++) if (JGROUP[i][3].indexOf(id) >= 0) return JGROUP[i][0];
     return null;
@@ -6655,6 +6688,7 @@ document.addEventListener("DOMContentLoaded", function () {
         jRenderList(); jDraw(); jPublish();
       });
     });
+    jFitStrip();
     if (typeof jSyncSpace === "function") setTimeout(jSyncSpace, 0);
   }
   function jDrag() {
@@ -13910,13 +13944,17 @@ html[data-poses="1"] h3.sh-sec-h{position:relative;z-index:6;margin:0 10px -14px
 .msheet .mpanel>button{min-height:44px;overflow:visible}
 .msheet .mpanel>button>span{display:block}
 /* v287: the joint strip is one column of folded groups, capped in height, so the model stays in view */
-#jlist{grid-template-columns:1fr!important;max-height:26vh!important;overflow:auto!important;gap:0}
+#jlist{grid-template-columns:1fr!important;max-height:26vh!important;overflow:auto!important;gap:0;
+  -webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 12px),rgba(0,0,0,.35));mask-image:linear-gradient(to bottom,#000 calc(100% - 12px),rgba(0,0,0,.35))}
 /* the plate keeps a floor of its own, so an open strip cannot squeeze the body to nothing */
 html[data-poses="1"] .pose-plate-wrap{min-height:30vh!important}
 #jlist .jgrp{display:flex;align-items:center;gap:8px;width:100%;margin:2px 0;padding:8px 10px;border:0;border-radius:10px;background:rgba(127,201,220,.10);color:#cfe6ee;font:inherit;font-weight:650;font-size:12px;text-align:start}
 #jlist .jgrp i{font-style:normal;font-weight:400;font-size:11px;color:#9fb6c2;direction:rtl}
 #jlist .jgrp em{margin-inline-start:auto;font-style:normal;font-size:11px;color:#7fc9dc}
-#jlist .jrow{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;padding:8px 12px;text-align:start}
+#jlist .jrow{display:flex;flex-wrap:nowrap;align-items:center;gap:2px 8px;padding:0 12px;height:44px;text-align:start}
+#jlist .jrow>*{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#jlist .jrow .jbadge{flex:0 0 auto;overflow:visible}
+#jlist .jgrp{height:36px}
 #jlist .jrow span{margin-inline-start:auto;font-size:11px;color:#9fb6c2;direction:rtl}
 #jlist .jrow .jbadge{margin-inline-start:0}
 #jlist .jrow[hidden]{display:none}
