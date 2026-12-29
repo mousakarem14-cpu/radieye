@@ -1,0 +1,2291 @@
+{
+ "schema": "radieye.joint-limits/1",
+ "about": "Sourced range-of-motion limits for the joint joystick. Every number is a record read from the source named in it; nothing here is a textbook default and nothing is averaged. statistic=total_arc combines two directions and is never shown as a one-way limit. extension_deficit is degrees short of full extension, not an extension angle. The rig keys are the pose keys in app.html: l/r is the side, F<digit><a|b|c> is a finger joint.",
+ "sex_rule": "the joystick shows the record matching the model's sex when one exists, else sex=all, and says which one it is showing; side l is shown and mirrored for r",
+ "sources": {
+  "shoulder2020": {
+   "title": "Shoulder range of movement in the general population: age and gender stratified normative data using a community-based cohort",
+   "authors": null,
+   "year": 2020,
+   "journal": "BMC Musculoskeletal Disorders",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7549223/",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "attribution": "Shoulder range of movement in the general population: age and gender stratified normative data using a community-based cohort, BMC Musculoskeletal Disorders, 2020, licensed CC BY 4.0",
+   "licence_note": "Licence read from the article page."
+  },
+  "cdc": {
+   "title": "Joint Range of Motion Study - Reference Values for Normal Joint Range of Motion",
+   "authors": "Centers for Disease Control and Prevention (Soucie JM et al., Haemophilia 2011)",
+   "year": 2023,
+   "journal": null,
+   "url": "https://archive.cdc.gov/www_cdc_gov/ncbddd/jointrom/index.html",
+   "licence": "Public domain (US Government work)",
+   "licence_url": null,
+   "attribution": "Source: Centers for Disease Control and Prevention, National Center on BirthDefects and Developmental Disabilities, Joint Range of Motion Study",
+   "licence_note": "No licence needed. Cite the CDC page, not the paywalled Haemophilia 2011 article whose tables carry the same numbers."
+  },
+  "peerj2020": {
+   "title": "Validity and reliability of inertial sensors for elbow and wrist range of motion assessment",
+   "authors": "Costa V, Ramirez O, Otero A, Munoz-Garcia D, Uribarri S, Raya R",
+   "year": 2020,
+   "journal": "PeerJ 8:e9687",
+   "url": "https://peerj.com/articles/9687/",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "attribution": "Costa V, Ramirez O, Otero A, Munoz-Garcia D, Uribarri S, Raya R. Validity and reliability of inertial sensors for elbow and wrist range of motion assessment. PeerJ 8:e9687 (2020). Licensed CC BY 4.0",
+   "licence_note": "Page states 'Creative Commons Attribution License' without printing the version; PeerJ applies CC BY 4.0. Confirm version on the licence link before print use."
+  },
+  "josr2019": {
+   "title": "Minimal detectable difference of the finger and wrist range of motion: comparison of goniometry and 3D motion analysis",
+   "authors": "Reissner L, Fischer G, List R, Taylor WR, Giovanoli P, Calcagni M",
+   "year": 2019,
+   "journal": "Journal of Orthopaedic Surgery and Research 14:173",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6558857/",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "attribution": "Reissner L, Fischer G, List R, Taylor WR, Giovanoli P, Calcagni M. Minimal detectable difference of the finger and wrist range of motion. J Orthop Surg Res 14:173 (2019). Licensed CC BY 4.0",
+   "licence_note": "Licence read from the article page."
+  },
+  "cureus2022": {
+   "title": "Assessment of the Effect of Smartphone Usage on the Range of Motion and Fatigability of the Joints and Muscles of the Thumb Among Users: A Cross-Sectional Study in Central India",
+   "authors": null,
+   "year": 2022,
+   "journal": "Cureus",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9012540/",
+   "licence": "CC BY 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+   "attribution": "Assessment of the Effect of Smartphone Usage on the Range of Motion and Fatigability of the Joints and Muscles of the Thumb Among Users, Cureus, 2022, licensed CC BY 3.0",
+   "licence_note": "Licence read from the article page."
+  }
+ },
+ "joints": [
+  {
+   "id": "shoulder",
+   "name": "Shoulder (glenohumeral)",
+   "repo": {
+    "l": {
+     "flexion": [
+      "lsFlex"
+     ],
+     "abduction": [
+      "lsAbd"
+     ],
+     "external_rotation": [
+      "lsRot"
+     ],
+     "internal_rotation": [
+      "lsRot"
+     ],
+     "extension": [
+      "lsFlex"
+     ],
+     "horizontal_abduction": [
+      "lsRot"
+     ],
+     "horizontal_adduction": [
+      "lsRot"
+     ]
+    },
+    "r": {
+     "flexion": [
+      "rsFlex"
+     ],
+     "abduction": [
+      "rsAbd"
+     ],
+     "external_rotation": [
+      "rsRot"
+     ],
+     "internal_rotation": [
+      "rsRot"
+     ],
+     "extension": [
+      "rsFlex"
+     ],
+     "horizontal_abduction": [
+      "rsRot"
+     ],
+     "horizontal_adduction": [
+      "rsRot"
+     ]
+    }
+   },
+   "movements": [
+    {
+     "movement": "flexion",
+     "unit": "degrees",
+     "statistic": "mean",
+     "motion_type": "active",
+     "arc": false,
+     "caveat": null,
+     "records": [
+      {
+       "value": 159.9,
+       "unit": "degrees",
+       "statistic": "mean",
+       "sex": "male",
+       "side": "left",
+       "age_band": "adult_all",
+       "n": 1237,
+       "sd": 18.1,
+       "ci_low": null,
+       "ci_high": null,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "shoulder2020"
+      },
+      {
+       "value": 161.5,
+       "unit": "degrees",
+       "statistic": "mean",
+       "sex": "male",
+       "side": "right",
+       "age_band": "adult_all",
+       "n": 1237,
+       "sd": 18.7,
+       "ci_low": null,
+       "ci_high": null,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "shoulder2020"
+      },
+      {
+       "value": 157.1,
+       "unit": "degrees",
+       "statistic": "mean",
+       "sex": "female",
+       "side": "left",
+       "age_band": "adult_all",
+       "n": 1167,
+       "sd": 18.2,
+       "ci_low": null,
+       "ci_high": null,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "shoulder2020"
+      },
+      {
+       "value": 158.5,
+       "unit": "degrees",
+       "statistic": "mean",
+       "sex": "female",
+       "side": "right",
+       "age_band": "adult_all",
+       "n": 1167,
+       "sd": 19.1,
+       "ci_low": null,
+       "ci_high": null,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "shoulder2020"
+      },
+      {
+       "value": 168.6,
+       "unit": "degrees",
+       "statistic": "mean",
+       "sex": "male",
+       "side": "left",
+       "age_band": "20-24",
+       "n": 97,
+       "sd": 13.1,
+       "ci_low": null,
+       "ci_high": null,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "shoulder2020"
+      },
+      {
+       "value": 170.8,
+       "unit": "degrees",
+       "statistic": "mean",
+       "sex": "male",
+       "side": "right",
+       "age_band": "20-24",
+       "n": 97,
+       "sd": 18.2,
+       "ci_low": null,
+       "ci_high": null,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "shoulder2020"
+      },
+      {
+       "value": 166.4,
+       "unit": "degrees",
+       "statistic": "mean",
+       "sex": "female",
+       "side": "left",
+       "age_band": "20-24",
+       "n": 99,
+       "sd": 10.1,
+       "ci_low": null,
+       "ci_high": null,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "shoulder2020"
+      },
+      {
+       "value": 164.7,
+       "unit": "degrees",
+       "statistic": "mean",
+       "sex": "female",
+       "side": "right",
+       "age_band": "20-24",
+       "n": 99,
+       "sd": 11.1,
+       "ci_low": null,
+       "ci_high": null,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "shoulder2020"
+      }
+     ]
+    },
+    {
+     "movement": "abduction",
+     "unit": "degrees",
+     "statistic": "mean",
+     "motion_type": "active",
+     "arc": false,
+     "caveat": null,
+     "records": [
+      {
+       "value": 149.7,
+       "unit": "degrees",
+       "statistic": "mean",
+       "sex": "male",
+       "side": "left",
+       "age_band": "adult_all",
+       "n": 1237,
+       "sd": 20.3,
+       "ci_low": null,
+       "ci_high": null,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "shoulder2020"
+      },
+      {
+       "value": 151.5,
+       "unit": "degrees",
+       "statistic": "mean",
+       "sex": "male",
+       "side": "right",
+       "age_band": "adult_all",
+       "n": 1237,
+       "sd": 20.1,
+       "ci_low": null,
+       "ci_high": null,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "shoulder2020"
+      },
+      {
+       "value": 147.7,
+       "unit": "degrees",
+       "statistic": "mean",
+       "sex": "female",
+       "side": "left",
+       "age_band": "adult_all",
+       "n": 1167,
+       "sd": 20.0,
+       "ci_low": null,
+       "ci_high": null,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "shoulder2020"
+      },
+      {
+       "value": 149.7,
+       "unit": "degrees",
+       "statistic": "mean",
+       "sex": "female",
+       "side": "right",
+       "age_band": "adult_all",
+       "n": 1167,
+       "sd": 20.3,
+       "ci_low": null,
+       "ci_high": null,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "shoulder2020"
+      },
+      {
+       "value": 158.8,
+       "unit": "degrees",
+       "statistic": "mean",
+       "sex": "male",
+       "side": "left",
+       "age_band": "20-24",
+       "n": 97,
+       "sd": 21.7,
+       "ci_low": null,
+       "ci_high": null,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "shoulder2020"
+      },
+      {
+       "value": 158.4,
+       "unit": "degrees",
+       "statistic": "mean",
+       "sex": "male",
+       "side": "right",
+       "age_band": "20-24",
+       "n": 97,
+       "sd": 25.0,
+       "ci_low": null,
+       "ci_high": null,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "shoulder2020"
+      },
+      {
+       "value": 156.0,
+       "unit": "degrees",
+       "statistic": "mean",
+       "sex": "female",
+       "side": "left",
+       "age_band": "20-24",
+       "n": 99,
+       "sd": 13.8,
+       "ci_low": null,
+       "ci_high": null,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "shoulder2020"
+      },
+      {
+       "value": 156.4,
+       "unit": "degrees",
+       "statistic": "mean",
+       "sex": "female",
+       "side": "right",
+       "age_band": "20-24",
+       "n": 99,
+       "sd": 12.1,
+       "ci_low": null,
+       "ci_high": null,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "shoulder2020"
+      }
+     ]
+    },
+    {
+     "movement": "external_rotation",
+     "unit": "degrees",
+     "statistic": "mean",
+     "motion_type": "active",
+     "arc": false,
+     "caveat": null,
+     "records": [
+      {
+       "value": 55.0,
+       "unit": "degrees",
+       "statistic": "mean",
+       "sex": "male",
+       "side": "left",
+       "age_band": "adult_all",
+       "n": 1237,
+       "sd": 17.9,
+       "ci_low": null,
+       "ci_high": null,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "shoulder2020"
+      },
+      {
+       "value": 56.8,
+       "unit": "degrees",
+       "statistic": "mean",
+       "sex": "male",
+       "side": "right",
+       "age_band": "adult_all",
+       "n": 1237,
+       "sd": 17.6,
+       "ci_low": null,
+       "ci_high": null,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "shoulder2020"
+      },
+      {
+       "value": 58.5,
+       "unit": "degrees",
+       "statistic": "mean",
+       "sex": "female",
+       "side": "left",
+       "age_band": "adult_all",
+       "n": 1167,
+       "sd": 17.7,
+       "ci_low": null,
+       "ci_high": null,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "shoulder2020"
+      },
+      {
+       "value": 60.9,
+       "unit": "degrees",
+       "statistic": "mean",
+       "sex": "female",
+       "side": "right",
+       "age_band": "adult_all",
+       "n": 1167,
+       "sd": 17.9,
+       "ci_low": null,
+       "ci_high": null,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "shoulder2020"
+      },
+      {
+       "value": 58.9,
+       "unit": "degrees",
+       "statistic": "mean",
+       "sex": "male",
+       "side": "left",
+       "age_band": "20-24",
+       "n": 97,
+       "sd": 18.4,
+       "ci_low": null,
+       "ci_high": null,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "shoulder2020"
+      },
+      {
+       "value": 62.3,
+       "unit": "degrees",
+       "statistic": "mean",
+       "sex": "male",
+       "side": "right",
+       "age_band": "20-24",
+       "n": 97,
+       "sd": 15.9,
+       "ci_low": null,
+       "ci_high": null,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "shoulder2020"
+      },
+      {
+       "value": 72.9,
+       "unit": "degrees",
+       "statistic": "mean",
+       "sex": "female",
+       "side": "left",
+       "age_band": "20-24",
+       "n": 99,
+       "sd": 13.2,
+       "ci_low": null,
+       "ci_high": null,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "shoulder2020"
+      },
+      {
+       "value": 73.8,
+       "unit": "degrees",
+       "statistic": "mean",
+       "sex": "female",
+       "side": "right",
+       "age_band": "20-24",
+       "n": 99,
+       "sd": 14.7,
+       "ci_low": null,
+       "ci_high": null,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "shoulder2020"
+      }
+     ]
+    }
+   ],
+   "unsourced": [
+    {
+     "movement": "internal_rotation",
+     "reason": "No openly licensed normative values found."
+    },
+    {
+     "movement": "extension",
+     "reason": "No openly licensed normative values found."
+    },
+    {
+     "movement": "horizontal_abduction",
+     "reason": "No openly licensed normative values found."
+    },
+    {
+     "movement": "horizontal_adduction",
+     "reason": "No openly licensed normative values found."
+    }
+   ]
+  },
+  {
+   "id": "elbow",
+   "name": "Elbow (humeroulnar/humeroradial)",
+   "repo": {
+    "l": {
+     "flexion": [
+      "lElbow"
+     ],
+     "extension_deficit": [
+      "lElbow"
+     ]
+    },
+    "r": {
+     "flexion": [
+      "rElbow"
+     ],
+     "extension_deficit": [
+      "rElbow"
+     ]
+    }
+   },
+   "movements": [
+    {
+     "movement": "flexion",
+     "unit": "degrees",
+     "statistic": "mean",
+     "motion_type": "active",
+     "arc": false,
+     "caveat": null,
+     "records": [
+      {
+       "value": 152.9,
+       "unit": "degrees",
+       "statistic": "mean",
+       "sex": "female",
+       "side": null,
+       "age_band": "2-8",
+       "n": null,
+       "sd": null,
+       "ci_low": 151.5,
+       "ci_high": 154.3,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "cdc"
+      },
+      {
+       "value": 151.4,
+       "unit": "degrees",
+       "statistic": "mean",
+       "sex": "male",
+       "side": null,
+       "age_band": "2-8",
+       "n": null,
+       "sd": null,
+       "ci_low": 150.8,
+       "ci_high": 152.0,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "cdc"
+      },
+      {
+       "value": 149.7,
+       "unit": "degrees",
+       "statistic": "mean",
+       "sex": "female",
+       "side": null,
+       "age_band": "9-19",
+       "n": null,
+       "sd": null,
+       "ci_low": 148.5,
+       "ci_high": 150.9,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "cdc"
+      },
+      {
+       "value": 148.3,
+       "unit": "degrees",
+       "statistic": "mean",
+       "sex": "male",
+       "side": null,
+       "age_band": "9-19",
+       "n": null,
+       "sd": null,
+       "ci_low": 146.8,
+       "ci_high": 149.8,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "cdc"
+      },
+      {
+       "value": 150.0,
+       "unit": "degrees",
+       "statistic": "mean",
+       "sex": "female",
+       "side": null,
+       "age_band": "20-44",
+       "n": null,
+       "sd": null,
+       "ci_low": 149.1,
+       "ci_high": 150.9,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "cdc"
+      },
+      {
+       "value": 144.6,
+       "unit": "degrees",
+       "statistic": "mean",
+       "sex": "male",
+       "side": null,
+       "age_band": "20-44",
+       "n": null,
+       "sd": null,
+       "ci_low": 143.6,
+       "ci_high": 145.6,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "cdc"
+      },
+      {
+       "value": 148.3,
+       "unit": "degrees",
+       "statistic": "mean",
+       "sex": "female",
+       "side": null,
+       "age_band": "45-69",
+       "n": null,
+       "sd": null,
+       "ci_low": 147.3,
+       "ci_high": 149.3,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "cdc"
+      },
+      {
+       "value": 143.5,
+       "unit": "degrees",
+       "statistic": "mean",
+       "sex": "male",
+       "side": null,
+       "age_band": "45-69",
+       "n": null,
+       "sd": null,
+       "ci_low": 142.3,
+       "ci_high": 144.7,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "cdc"
+      },
+      {
+       "value": 150,
+       "unit": "degrees",
+       "statistic": "mean",
+       "sex": "all",
+       "side": null,
+       "age_band": "20-40",
+       "n": 29,
+       "sd": 7,
+       "ci_low": null,
+       "ci_high": null,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "peerj2020"
+      }
+     ]
+    },
+    {
+     "movement": "extension_deficit",
+     "unit": "degrees",
+     "statistic": "mean",
+     "motion_type": "active",
+     "arc": false,
+     "caveat": null,
+     "records": [
+      {
+       "value": 6.8,
+       "unit": "degrees",
+       "statistic": "mean",
+       "sex": "female",
+       "side": null,
+       "age_band": "2-8",
+       "n": null,
+       "sd": null,
+       "ci_low": 5.2,
+       "ci_high": 8.4,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "cdc"
+      },
+      {
+       "value": 2.2,
+       "unit": "degrees",
+       "statistic": "mean",
+       "sex": "male",
+       "side": null,
+       "age_band": "2-8",
+       "n": null,
+       "sd": null,
+       "ci_low": 0.9,
+       "ci_high": 3.5,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "cdc"
+      },
+      {
+       "value": 6.4,
+       "unit": "degrees",
+       "statistic": "mean",
+       "sex": "female",
+       "side": null,
+       "age_band": "9-19",
+       "n": null,
+       "sd": null,
+       "ci_low": 4.7,
+       "ci_high": 8.1,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "cdc"
+      },
+      {
+       "value": 5.3,
+       "unit": "degrees",
+       "statistic": "mean",
+       "sex": "male",
+       "side": null,
+       "age_band": "9-19",
+       "n": null,
+       "sd": null,
+       "ci_low": 3.6,
+       "ci_high": 7.0,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "cdc"
+      },
+      {
+       "value": 4.7,
+       "unit": "degrees",
+       "statistic": "mean",
+       "sex": "female",
+       "side": null,
+       "age_band": "20-44",
+       "n": null,
+       "sd": null,
+       "ci_low": 3.9,
+       "ci_high": 5.5,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "cdc"
+      },
+      {
+       "value": 0.8,
+       "unit": "degrees",
+       "statistic": "mean",
+       "sex": "male",
+       "side": null,
+       "age_band": "20-44",
+       "n": null,
+       "sd": null,
+       "ci_low": 0.1,
+       "ci_high": 1.5,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "cdc"
+      },
+      {
+       "value": 3.6,
+       "unit": "degrees",
+       "statistic": "mean",
+       "sex": "female",
+       "side": null,
+       "age_band": "45-69",
+       "n": null,
+       "sd": null,
+       "ci_low": 2.6,
+       "ci_high": 4.6,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "cdc"
+      },
+      {
+       "value": -0.7,
+       "unit": "degrees",
+       "statistic": "mean",
+       "sex": "male",
+       "side": null,
+       "age_band": "45-69",
+       "n": null,
+       "sd": null,
+       "ci_low": -1.5,
+       "ci_high": 0.1,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "cdc"
+      }
+     ]
+    }
+   ],
+   "unsourced": []
+  },
+  {
+   "id": "forearm",
+   "name": "Forearm (radioulnar)",
+   "repo": {
+    "l": {
+     "pronation": [
+      "lPron"
+     ],
+     "supination": [
+      "lPron"
+     ],
+     "pronation_supination_arc": [
+      "lPron"
+     ]
+    },
+    "r": {
+     "pronation": [
+      "rPron"
+     ],
+     "supination": [
+      "rPron"
+     ],
+     "pronation_supination_arc": [
+      "rPron"
+     ]
+    }
+   },
+   "movements": [
+    {
+     "movement": "pronation",
+     "unit": "degrees",
+     "statistic": "mean",
+     "motion_type": "active",
+     "arc": false,
+     "caveat": null,
+     "records": [
+      {
+       "value": 84.6,
+       "unit": "degrees",
+       "statistic": "mean",
+       "sex": "female",
+       "side": null,
+       "age_band": "2-8",
+       "n": null,
+       "sd": null,
+       "ci_low": 82.8,
+       "ci_high": 86.4,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "cdc"
+      },
+      {
+       "value": 79.6,
+       "unit": "degrees",
+       "statistic": "mean",
+       "sex": "male",
+       "side": null,
+       "age_band": "2-8",
+       "n": null,
+       "sd": null,
+       "ci_low": 78.8,
+       "ci_high": 80.4,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "cdc"
+      },
+      {
+       "value": 81.2,
+       "unit": "degrees",
+       "statistic": "mean",
+       "sex": "female",
+       "side": null,
+       "age_band": "9-19",
+       "n": null,
+       "sd": null,
+       "ci_low": 79.6,
+       "ci_high": 82.8,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "cdc"
+      },
+      {
+       "value": 79.8,
+       "unit": "degrees",
+       "statistic": "mean",
+       "sex": "male",
+       "side": null,
+       "age_band": "9-19",
+       "n": null,
+       "sd": null,
+       "ci_low": 77.8,
+       "ci_high": 81.8,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "cdc"
+      },
+      {
+       "value": 82.0,
+       "unit": "degrees",
+       "statistic": "mean",
+       "sex": "female",
+       "side": null,
+       "age_band": "20-44",
+       "n": null,
+       "sd": null,
+       "ci_low": 81.0,
+       "ci_high": 83.0,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "cdc"
+      },
+      {
+       "value": 76.9,
+       "unit": "degrees",
+       "statistic": "mean",
+       "sex": "male",
+       "side": null,
+       "age_band": "20-44",
+       "n": null,
+       "sd": null,
+       "ci_low": 75.6,
+       "ci_high": 78.2,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "cdc"
+      },
+      {
+       "value": 80.8,
+       "unit": "degrees",
+       "statistic": "mean",
+       "sex": "female",
+       "side": null,
+       "age_band": "45-69",
+       "n": null,
+       "sd": null,
+       "ci_low": 79.7,
+       "ci_high": 81.9,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "cdc"
+      },
+      {
+       "value": 77.7,
+       "unit": "degrees",
+       "statistic": "mean",
+       "sex": "male",
+       "side": null,
+       "age_band": "45-69",
+       "n": null,
+       "sd": null,
+       "ci_low": 76.5,
+       "ci_high": 78.9,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "cdc"
+      },
+      {
+       "value": 64,
+       "unit": "degrees",
+       "statistic": "mean",
+       "sex": "all",
+       "side": null,
+       "age_band": "20-40",
+       "n": 29,
+       "sd": 11,
+       "ci_low": null,
+       "ci_high": null,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "peerj2020"
+      }
+     ]
+    },
+    {
+     "movement": "supination",
+     "unit": "degrees",
+     "statistic": "mean",
+     "motion_type": "active",
+     "arc": false,
+     "caveat": null,
+     "records": [
+      {
+       "value": 93.7,
+       "unit": "degrees",
+       "statistic": "mean",
+       "sex": "female",
+       "side": null,
+       "age_band": "2-8",
+       "n": null,
+       "sd": null,
+       "ci_low": 91.4,
+       "ci_high": 96.0,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "cdc"
+      },
+      {
+       "value": 86.4,
+       "unit": "degrees",
+       "statistic": "mean",
+       "sex": "male",
+       "side": null,
+       "age_band": "2-8",
+       "n": null,
+       "sd": null,
+       "ci_low": 85.3,
+       "ci_high": 87.5,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "cdc"
+      },
+      {
+       "value": 90.0,
+       "unit": "degrees",
+       "statistic": "mean",
+       "sex": "female",
+       "side": null,
+       "age_band": "9-19",
+       "n": null,
+       "sd": null,
+       "ci_low": 88.0,
+       "ci_high": 92.0,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "cdc"
+      },
+      {
+       "value": 87.8,
+       "unit": "degrees",
+       "statistic": "mean",
+       "sex": "male",
+       "side": null,
+       "age_band": "9-19",
+       "n": null,
+       "sd": null,
+       "ci_low": 85.7,
+       "ci_high": 89.9,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "cdc"
+      },
+      {
+       "value": 90.6,
+       "unit": "degrees",
+       "statistic": "mean",
+       "sex": "female",
+       "side": null,
+       "age_band": "20-44",
+       "n": null,
+       "sd": null,
+       "ci_low": 89.2,
+       "ci_high": 92.0,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "cdc"
+      },
+      {
+       "value": 85.0,
+       "unit": "degrees",
+       "statistic": "mean",
+       "sex": "male",
+       "side": null,
+       "age_band": "20-44",
+       "n": null,
+       "sd": null,
+       "ci_low": 83.8,
+       "ci_high": 86.2,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "cdc"
+      },
+      {
+       "value": 87.2,
+       "unit": "degrees",
+       "statistic": "mean",
+       "sex": "female",
+       "side": null,
+       "age_band": "45-69",
+       "n": null,
+       "sd": null,
+       "ci_low": 86.0,
+       "ci_high": 88.4,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "cdc"
+      },
+      {
+       "value": 82.4,
+       "unit": "degrees",
+       "statistic": "mean",
+       "sex": "male",
+       "side": null,
+       "age_band": "45-69",
+       "n": null,
+       "sd": null,
+       "ci_low": 80.9,
+       "ci_high": 83.9,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "cdc"
+      },
+      {
+       "value": 67,
+       "unit": "degrees",
+       "statistic": "mean",
+       "sex": "all",
+       "side": null,
+       "age_band": "20-40",
+       "n": 29,
+       "sd": 14,
+       "ci_low": null,
+       "ci_high": null,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "peerj2020"
+      }
+     ]
+    },
+    {
+     "movement": "pronation_supination_arc",
+     "unit": "degrees",
+     "statistic": "total_arc",
+     "motion_type": "active",
+     "arc": true,
+     "caveat": "3D motion analysis gave 116 deg; goniometer gave 174 deg in the same study. Wide disagreement; treat as unresolved.",
+     "records": [
+      {
+       "value": 116,
+       "unit": "degrees",
+       "statistic": "total_arc",
+       "sex": "all",
+       "side": null,
+       "age_band": "adult",
+       "n": 16,
+       "sd": 10,
+       "ci_low": null,
+       "ci_high": null,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "josr2019"
+      }
+     ]
+    }
+   ],
+   "unsourced": []
+  },
+  {
+   "id": "wrist",
+   "name": "Wrist (radiocarpal/midcarpal)",
+   "repo": {
+    "l": {
+     "flexion": [
+      "lWrist"
+     ],
+     "extension": [
+      "lWrist"
+     ],
+     "radial_deviation": [
+      "lWristDev"
+     ],
+     "ulnar_deviation": [
+      "lWristDev"
+     ],
+     "flexion_extension_arc": [
+      "lWrist"
+     ],
+     "dart_throwers_motion": [
+      "lWristDev"
+     ]
+    },
+    "r": {
+     "flexion": [
+      "rWrist"
+     ],
+     "extension": [
+      "rWrist"
+     ],
+     "radial_deviation": [
+      "rWristDev"
+     ],
+     "ulnar_deviation": [
+      "rWristDev"
+     ],
+     "flexion_extension_arc": [
+      "rWrist"
+     ],
+     "dart_throwers_motion": [
+      "rWristDev"
+     ]
+    }
+   },
+   "movements": [
+    {
+     "movement": "flexion",
+     "unit": "degrees",
+     "statistic": "mean",
+     "motion_type": "active",
+     "arc": false,
+     "caveat": null,
+     "records": [
+      {
+       "value": 82,
+       "unit": "degrees",
+       "statistic": "mean",
+       "sex": "all",
+       "side": null,
+       "age_band": "20-40",
+       "n": 29,
+       "sd": 10,
+       "ci_low": null,
+       "ci_high": null,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "peerj2020"
+      }
+     ]
+    },
+    {
+     "movement": "extension",
+     "unit": "degrees",
+     "statistic": "mean",
+     "motion_type": "active",
+     "arc": false,
+     "caveat": null,
+     "records": [
+      {
+       "value": 68,
+       "unit": "degrees",
+       "statistic": "mean",
+       "sex": "all",
+       "side": null,
+       "age_band": "20-40",
+       "n": 29,
+       "sd": 9,
+       "ci_low": null,
+       "ci_high": null,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "peerj2020"
+      }
+     ]
+    },
+    {
+     "movement": "radial_deviation",
+     "unit": "degrees",
+     "statistic": "mean",
+     "motion_type": "active",
+     "arc": false,
+     "caveat": null,
+     "records": [
+      {
+       "value": 27,
+       "unit": "degrees",
+       "statistic": "mean",
+       "sex": "all",
+       "side": null,
+       "age_band": "20-40",
+       "n": 29,
+       "sd": 7,
+       "ci_low": null,
+       "ci_high": null,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "peerj2020"
+      }
+     ]
+    },
+    {
+     "movement": "ulnar_deviation",
+     "unit": "degrees",
+     "statistic": "mean",
+     "motion_type": "active",
+     "arc": false,
+     "caveat": null,
+     "records": [
+      {
+       "value": 43,
+       "unit": "degrees",
+       "statistic": "mean",
+       "sex": "all",
+       "side": null,
+       "age_band": "20-40",
+       "n": 29,
+       "sd": 8,
+       "ci_low": null,
+       "ci_high": null,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "peerj2020"
+      }
+     ]
+    },
+    {
+     "movement": "flexion_extension_arc",
+     "unit": "degrees",
+     "statistic": "total_arc",
+     "motion_type": "active",
+     "arc": true,
+     "caveat": "Arc combines flexion and extension; do not read as a single-direction limit.",
+     "records": [
+      {
+       "value": 150,
+       "unit": "degrees",
+       "statistic": "total_arc",
+       "sex": "all",
+       "side": null,
+       "age_band": "adult",
+       "n": 20,
+       "sd": 9,
+       "ci_low": null,
+       "ci_high": null,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "josr2019"
+      }
+     ]
+    }
+   ],
+   "unsourced": [
+    {
+     "movement": "dart_throwers_motion",
+     "reason": "Composite functional motion; only paywalled or NC-licensed sources found."
+    }
+   ]
+  },
+  {
+   "id": "mcp2",
+   "name": "MCP2 joint",
+   "repo": {
+    "l": {
+     "flexion_extension_arc": [
+      "lF2a"
+     ],
+     "flexion": [
+      "lF2a"
+     ]
+    },
+    "r": {
+     "flexion_extension_arc": [
+      "rF2a"
+     ],
+     "flexion": [
+      "rF2a"
+     ]
+    }
+   },
+   "movements": [
+    {
+     "movement": "flexion_extension_arc",
+     "unit": "degrees",
+     "statistic": "total_arc",
+     "motion_type": "active",
+     "arc": true,
+     "caveat": "Arc combines flexion and extension.",
+     "records": [
+      {
+       "value": 109,
+       "unit": "degrees",
+       "statistic": "total_arc",
+       "sex": "all",
+       "side": null,
+       "age_band": "adult",
+       "n": 20,
+       "sd": 10,
+       "ci_low": null,
+       "ci_high": null,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "josr2019"
+      }
+     ]
+    }
+   ],
+   "unsourced": [
+    {
+     "movement": "flexion",
+     "reason": "Per-direction value not in any open source read; only a combined arc exists (josr2019)."
+    }
+   ]
+  },
+  {
+   "id": "mcp3",
+   "name": "MCP3 joint",
+   "repo": {
+    "l": {
+     "flexion_extension_arc": [
+      "lF3a"
+     ],
+     "flexion": [
+      "lF3a"
+     ]
+    },
+    "r": {
+     "flexion_extension_arc": [
+      "rF3a"
+     ],
+     "flexion": [
+      "rF3a"
+     ]
+    }
+   },
+   "movements": [
+    {
+     "movement": "flexion_extension_arc",
+     "unit": "degrees",
+     "statistic": "total_arc",
+     "motion_type": "active",
+     "arc": true,
+     "caveat": "Arc combines flexion and extension.",
+     "records": [
+      {
+       "value": 114,
+       "unit": "degrees",
+       "statistic": "total_arc",
+       "sex": "all",
+       "side": null,
+       "age_band": "adult",
+       "n": 20,
+       "sd": 10,
+       "ci_low": null,
+       "ci_high": null,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "josr2019"
+      }
+     ]
+    }
+   ],
+   "unsourced": [
+    {
+     "movement": "flexion",
+     "reason": "Per-direction value not in any open source read; only a combined arc exists (josr2019)."
+    }
+   ]
+  },
+  {
+   "id": "mcp4",
+   "name": "MCP4 joint",
+   "repo": {
+    "l": {
+     "flexion_extension_arc": [
+      "lF4a"
+     ],
+     "flexion": [
+      "lF4a"
+     ]
+    },
+    "r": {
+     "flexion_extension_arc": [
+      "rF4a"
+     ],
+     "flexion": [
+      "rF4a"
+     ]
+    }
+   },
+   "movements": [
+    {
+     "movement": "flexion_extension_arc",
+     "unit": "degrees",
+     "statistic": "total_arc",
+     "motion_type": "active",
+     "arc": true,
+     "caveat": "Arc combines flexion and extension.",
+     "records": [
+      {
+       "value": 113,
+       "unit": "degrees",
+       "statistic": "total_arc",
+       "sex": "all",
+       "side": null,
+       "age_band": "adult",
+       "n": 20,
+       "sd": 11,
+       "ci_low": null,
+       "ci_high": null,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "josr2019"
+      }
+     ]
+    }
+   ],
+   "unsourced": [
+    {
+     "movement": "flexion",
+     "reason": "Per-direction value not in any open source read; only a combined arc exists (josr2019)."
+    }
+   ]
+  },
+  {
+   "id": "mcp5",
+   "name": "MCP5 joint",
+   "repo": {
+    "l": {
+     "flexion_extension_arc": [
+      "lF5a"
+     ],
+     "flexion": [
+      "lF5a"
+     ]
+    },
+    "r": {
+     "flexion_extension_arc": [
+      "rF5a"
+     ],
+     "flexion": [
+      "rF5a"
+     ]
+    }
+   },
+   "movements": [
+    {
+     "movement": "flexion_extension_arc",
+     "unit": "degrees",
+     "statistic": "total_arc",
+     "motion_type": "active",
+     "arc": true,
+     "caveat": "Arc combines flexion and extension.",
+     "records": [
+      {
+       "value": 115,
+       "unit": "degrees",
+       "statistic": "total_arc",
+       "sex": "all",
+       "side": null,
+       "age_band": "adult",
+       "n": 20,
+       "sd": 16,
+       "ci_low": null,
+       "ci_high": null,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "josr2019"
+      }
+     ]
+    }
+   ],
+   "unsourced": [
+    {
+     "movement": "flexion",
+     "reason": "Per-direction value not in any open source read; only a combined arc exists (josr2019)."
+    }
+   ]
+  },
+  {
+   "id": "pip2",
+   "name": "PIP2 joint",
+   "repo": {
+    "l": {
+     "flexion_extension_arc": [
+      "lF2b"
+     ],
+     "flexion": [
+      "lF2b"
+     ]
+    },
+    "r": {
+     "flexion_extension_arc": [
+      "rF2b"
+     ],
+     "flexion": [
+      "rF2b"
+     ]
+    }
+   },
+   "movements": [
+    {
+     "movement": "flexion_extension_arc",
+     "unit": "degrees",
+     "statistic": "total_arc",
+     "motion_type": "active",
+     "arc": true,
+     "caveat": "Arc combines flexion and extension.",
+     "records": [
+      {
+       "value": 118,
+       "unit": "degrees",
+       "statistic": "total_arc",
+       "sex": "all",
+       "side": null,
+       "age_band": "adult",
+       "n": 20,
+       "sd": 6,
+       "ci_low": null,
+       "ci_high": null,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "josr2019"
+      }
+     ]
+    }
+   ],
+   "unsourced": [
+    {
+     "movement": "flexion",
+     "reason": "Per-direction value not in any open source read; only a combined arc exists (josr2019)."
+    }
+   ]
+  },
+  {
+   "id": "pip3",
+   "name": "PIP3 joint",
+   "repo": {
+    "l": {
+     "flexion_extension_arc": [
+      "lF3b"
+     ],
+     "flexion": [
+      "lF3b"
+     ]
+    },
+    "r": {
+     "flexion_extension_arc": [
+      "rF3b"
+     ],
+     "flexion": [
+      "rF3b"
+     ]
+    }
+   },
+   "movements": [
+    {
+     "movement": "flexion_extension_arc",
+     "unit": "degrees",
+     "statistic": "total_arc",
+     "motion_type": "active",
+     "arc": true,
+     "caveat": "Arc combines flexion and extension.",
+     "records": [
+      {
+       "value": 119,
+       "unit": "degrees",
+       "statistic": "total_arc",
+       "sex": "all",
+       "side": null,
+       "age_band": "adult",
+       "n": 20,
+       "sd": 6,
+       "ci_low": null,
+       "ci_high": null,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "josr2019"
+      }
+     ]
+    }
+   ],
+   "unsourced": [
+    {
+     "movement": "flexion",
+     "reason": "Per-direction value not in any open source read; only a combined arc exists (josr2019)."
+    }
+   ]
+  },
+  {
+   "id": "pip4",
+   "name": "PIP4 joint",
+   "repo": {
+    "l": {
+     "flexion_extension_arc": [
+      "lF4b"
+     ],
+     "flexion": [
+      "lF4b"
+     ]
+    },
+    "r": {
+     "flexion_extension_arc": [
+      "rF4b"
+     ],
+     "flexion": [
+      "rF4b"
+     ]
+    }
+   },
+   "movements": [
+    {
+     "movement": "flexion_extension_arc",
+     "unit": "degrees",
+     "statistic": "total_arc",
+     "motion_type": "active",
+     "arc": true,
+     "caveat": "Arc combines flexion and extension.",
+     "records": [
+      {
+       "value": 122,
+       "unit": "degrees",
+       "statistic": "total_arc",
+       "sex": "all",
+       "side": null,
+       "age_band": "adult",
+       "n": 20,
+       "sd": 7,
+       "ci_low": null,
+       "ci_high": null,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "josr2019"
+      }
+     ]
+    }
+   ],
+   "unsourced": [
+    {
+     "movement": "flexion",
+     "reason": "Per-direction value not in any open source read; only a combined arc exists (josr2019)."
+    }
+   ]
+  },
+  {
+   "id": "pip5",
+   "name": "PIP5 joint",
+   "repo": {
+    "l": {
+     "flexion_extension_arc": [
+      "lF5b"
+     ],
+     "flexion": [
+      "lF5b"
+     ]
+    },
+    "r": {
+     "flexion_extension_arc": [
+      "rF5b"
+     ],
+     "flexion": [
+      "rF5b"
+     ]
+    }
+   },
+   "movements": [
+    {
+     "movement": "flexion_extension_arc",
+     "unit": "degrees",
+     "statistic": "total_arc",
+     "motion_type": "active",
+     "arc": true,
+     "caveat": "Arc combines flexion and extension.",
+     "records": [
+      {
+       "value": 105,
+       "unit": "degrees",
+       "statistic": "total_arc",
+       "sex": "all",
+       "side": null,
+       "age_band": "adult",
+       "n": 20,
+       "sd": 7,
+       "ci_low": null,
+       "ci_high": null,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "josr2019"
+      }
+     ]
+    }
+   ],
+   "unsourced": [
+    {
+     "movement": "flexion",
+     "reason": "Per-direction value not in any open source read; only a combined arc exists (josr2019)."
+    }
+   ]
+  },
+  {
+   "id": "dip2",
+   "name": "DIP2 joint",
+   "repo": {
+    "l": {
+     "flexion_extension_arc": [
+      "lF2c"
+     ],
+     "flexion": [
+      "lF2c"
+     ]
+    },
+    "r": {
+     "flexion_extension_arc": [
+      "rF2c"
+     ],
+     "flexion": [
+      "rF2c"
+     ]
+    }
+   },
+   "movements": [
+    {
+     "movement": "flexion_extension_arc",
+     "unit": "degrees",
+     "statistic": "total_arc",
+     "motion_type": "active",
+     "arc": true,
+     "caveat": "Arc combines flexion and extension.",
+     "records": [
+      {
+       "value": 80,
+       "unit": "degrees",
+       "statistic": "total_arc",
+       "sex": "all",
+       "side": null,
+       "age_band": "adult",
+       "n": 20,
+       "sd": 10,
+       "ci_low": null,
+       "ci_high": null,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "josr2019"
+      }
+     ]
+    }
+   ],
+   "unsourced": [
+    {
+     "movement": "flexion",
+     "reason": "Per-direction value not in any open source read; only a combined arc exists (josr2019)."
+    }
+   ]
+  },
+  {
+   "id": "dip3",
+   "name": "DIP3 joint",
+   "repo": {
+    "l": {
+     "flexion_extension_arc": [
+      "lF3c"
+     ],
+     "flexion": [
+      "lF3c"
+     ]
+    },
+    "r": {
+     "flexion_extension_arc": [
+      "rF3c"
+     ],
+     "flexion": [
+      "rF3c"
+     ]
+    }
+   },
+   "movements": [
+    {
+     "movement": "flexion_extension_arc",
+     "unit": "degrees",
+     "statistic": "total_arc",
+     "motion_type": "active",
+     "arc": true,
+     "caveat": "Arc combines flexion and extension.",
+     "records": [
+      {
+       "value": 93,
+       "unit": "degrees",
+       "statistic": "total_arc",
+       "sex": "all",
+       "side": null,
+       "age_band": "adult",
+       "n": 20,
+       "sd": 9,
+       "ci_low": null,
+       "ci_high": null,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "josr2019"
+      }
+     ]
+    }
+   ],
+   "unsourced": [
+    {
+     "movement": "flexion",
+     "reason": "Per-direction value not in any open source read; only a combined arc exists (josr2019)."
+    }
+   ]
+  },
+  {
+   "id": "dip4",
+   "name": "DIP4 joint",
+   "repo": {
+    "l": {
+     "flexion_extension_arc": [
+      "lF4c"
+     ],
+     "flexion": [
+      "lF4c"
+     ]
+    },
+    "r": {
+     "flexion_extension_arc": [
+      "rF4c"
+     ],
+     "flexion": [
+      "rF4c"
+     ]
+    }
+   },
+   "movements": [
+    {
+     "movement": "flexion_extension_arc",
+     "unit": "degrees",
+     "statistic": "total_arc",
+     "motion_type": "active",
+     "arc": true,
+     "caveat": "Arc combines flexion and extension.",
+     "records": [
+      {
+       "value": 84,
+       "unit": "degrees",
+       "statistic": "total_arc",
+       "sex": "all",
+       "side": null,
+       "age_band": "adult",
+       "n": 20,
+       "sd": 13,
+       "ci_low": null,
+       "ci_high": null,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "josr2019"
+      }
+     ]
+    }
+   ],
+   "unsourced": [
+    {
+     "movement": "flexion",
+     "reason": "Per-direction value not in any open source read; only a combined arc exists (josr2019)."
+    }
+   ]
+  },
+  {
+   "id": "dip5",
+   "name": "DIP5 joint",
+   "repo": {
+    "l": {
+     "flexion_extension_arc": [
+      "lF5c"
+     ],
+     "flexion": [
+      "lF5c"
+     ]
+    },
+    "r": {
+     "flexion_extension_arc": [
+      "rF5c"
+     ],
+     "flexion": [
+      "rF5c"
+     ]
+    }
+   },
+   "movements": [
+    {
+     "movement": "flexion_extension_arc",
+     "unit": "degrees",
+     "statistic": "total_arc",
+     "motion_type": "active",
+     "arc": true,
+     "caveat": "Arc combines flexion and extension.",
+     "records": [
+      {
+       "value": 89,
+       "unit": "degrees",
+       "statistic": "total_arc",
+       "sex": "all",
+       "side": null,
+       "age_band": "adult",
+       "n": 20,
+       "sd": 13,
+       "ci_low": null,
+       "ci_high": null,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "josr2019"
+      }
+     ]
+    }
+   ],
+   "unsourced": [
+    {
+     "movement": "flexion",
+     "reason": "Per-direction value not in any open source read; only a combined arc exists (josr2019)."
+    }
+   ]
+  },
+  {
+   "id": "thumb_cmc",
+   "name": "Thumb",
+   "repo": {
+    "l": {
+     "flexion": [
+      "lF1a"
+     ],
+     "extension": [
+      "lF1a"
+     ],
+     "abduction": [
+      "lF1a"
+     ],
+     "adduction": [
+      "lF1a"
+     ],
+     "opposition": [
+      "lF1a"
+     ]
+    },
+    "r": {
+     "flexion": [
+      "rF1a"
+     ],
+     "extension": [
+      "rF1a"
+     ],
+     "abduction": [
+      "rF1a"
+     ],
+     "adduction": [
+      "rF1a"
+     ],
+     "opposition": [
+      "rF1a"
+     ]
+    }
+   },
+   "movements": [
+    {
+     "movement": "flexion",
+     "unit": "degrees",
+     "statistic": "median",
+     "motion_type": "active",
+     "arc": false,
+     "caveat": "Median from a smartphone-user sample, no SD, single centre, no age band. Treat as indicative only; replace when a better open source is found.",
+     "records": [
+      {
+       "value": 17,
+       "unit": "degrees",
+       "statistic": "median",
+       "sex": "all",
+       "side": "right",
+       "age_band": "adult",
+       "n": 137,
+       "sd": null,
+       "ci_low": null,
+       "ci_high": null,
+       "motion_type": "active",
+       "weakest_in_set": true,
+       "source": "cureus2022"
+      }
+     ]
+    },
+    {
+     "movement": "extension",
+     "unit": "degrees",
+     "statistic": "median",
+     "motion_type": "active",
+     "arc": false,
+     "caveat": "Median from a smartphone-user sample, no SD, single centre, no age band. Treat as indicative only; replace when a better open source is found.",
+     "records": [
+      {
+       "value": 45,
+       "unit": "degrees",
+       "statistic": "median",
+       "sex": "all",
+       "side": "right",
+       "age_band": "adult",
+       "n": 137,
+       "sd": null,
+       "ci_low": null,
+       "ci_high": null,
+       "motion_type": "active",
+       "weakest_in_set": true,
+       "source": "cureus2022"
+      }
+     ]
+    },
+    {
+     "movement": "abduction",
+     "unit": "degrees",
+     "statistic": "median",
+     "motion_type": "active",
+     "arc": false,
+     "caveat": "Median from a smartphone-user sample, no SD, single centre, no age band. Treat as indicative only; replace when a better open source is found.",
+     "records": [
+      {
+       "value": 70,
+       "unit": "degrees",
+       "statistic": "median",
+       "sex": "all",
+       "side": "right",
+       "age_band": "adult",
+       "n": 137,
+       "sd": null,
+       "ci_low": null,
+       "ci_high": null,
+       "motion_type": "active",
+       "weakest_in_set": true,
+       "source": "cureus2022"
+      }
+     ]
+    }
+   ],
+   "unsourced": [
+    {
+     "movement": "opposition",
+     "reason": "Measured as a distance (Kapandji index), not degrees; no open normative values found."
+    },
+    {
+     "movement": "adduction",
+     "reason": "No openly licensed normative values found."
+    }
+   ]
+  },
+  {
+   "id": "thumb_mcp",
+   "name": "Thumb",
+   "repo": {
+    "l": {
+     "flexion": [
+      "lF1b"
+     ],
+     "extension": [
+      "lF1b"
+     ]
+    },
+    "r": {
+     "flexion": [
+      "rF1b"
+     ],
+     "extension": [
+      "rF1b"
+     ]
+    }
+   },
+   "movements": [
+    {
+     "movement": "flexion",
+     "unit": "degrees",
+     "statistic": "median",
+     "motion_type": "active",
+     "arc": false,
+     "caveat": "Median from a smartphone-user sample, no SD, single centre, no age band. Treat as indicative only; replace when a better open source is found.",
+     "records": [
+      {
+       "value": 55,
+       "unit": "degrees",
+       "statistic": "median",
+       "sex": "all",
+       "side": "right",
+       "age_band": "adult",
+       "n": 137,
+       "sd": null,
+       "ci_low": null,
+       "ci_high": null,
+       "motion_type": "active",
+       "weakest_in_set": true,
+       "source": "cureus2022"
+      }
+     ]
+    }
+   ],
+   "unsourced": [
+    {
+     "movement": "extension",
+     "reason": "No openly licensed normative values found."
+    }
+   ]
+  },
+  {
+   "id": "thumb_ip",
+   "name": "Thumb",
+   "repo": {
+    "l": {
+     "flexion": [
+      "lF1c"
+     ],
+     "extension": [
+      "lF1c"
+     ]
+    },
+    "r": {
+     "flexion": [
+      "rF1c"
+     ],
+     "extension": [
+      "rF1c"
+     ]
+    }
+   },
+   "movements": [
+    {
+     "movement": "flexion",
+     "unit": "degrees",
+     "statistic": "median",
+     "motion_type": "active",
+     "arc": false,
+     "caveat": "Median from a smartphone-user sample, no SD, single centre, no age band. Treat as indicative only; replace when a better open source is found.",
+     "records": [
+      {
+       "value": 85,
+       "unit": "degrees",
+       "statistic": "median",
+       "sex": "all",
+       "side": "right",
+       "age_band": "adult",
+       "n": 137,
+       "sd": null,
+       "ci_low": null,
+       "ci_high": null,
+       "motion_type": "active",
+       "weakest_in_set": true,
+       "source": "cureus2022"
+      }
+     ]
+    },
+    {
+     "movement": "extension",
+     "unit": "degrees",
+     "statistic": "median",
+     "motion_type": "active",
+     "arc": false,
+     "caveat": "Median from a smartphone-user sample, no SD, single centre, no age band. Treat as indicative only; replace when a better open source is found.",
+     "records": [
+      {
+       "value": 16,
+       "unit": "degrees",
+       "statistic": "median",
+       "sex": "all",
+       "side": "right",
+       "age_band": "adult",
+       "n": 137,
+       "sd": null,
+       "ci_low": null,
+       "ci_high": null,
+       "motion_type": "active",
+       "weakest_in_set": true,
+       "source": "cureus2022"
+      }
+     ]
+    }
+   ],
+   "unsourced": []
+  }
+ ],
+ "unmapped_file_joints": [],
+ "loose_unsourced": [
+  {
+   "joint_id": "hand",
+   "movement": "finger_abduction_adduction",
+   "reason": "No openly licensed normative values found for MCP 2-5."
+  },
+  {
+   "joint_id": "all",
+   "movement": "force_to_failure",
+   "reason": "No movement. Bone failure load and bone mineral density are a separate biomechanics search; nothing read today covers them."
+  }
+ ],
+ "rig_joints_without_source": [
+  "hip",
+  "knee",
+  "ankle",
+  "ankle_inversion",
+  "neck",
+  "trunk",
+  "jaw",
+  "toes"
+ ]
+}

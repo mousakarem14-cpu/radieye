@@ -2992,7 +2992,8 @@ document.addEventListener("DOMContentLoaded", function () {
          or a reload hands back a different record, so both still re-bake. */
       let meshN = 0;
       cur.scene.traverse((o) => { if (o.isMesh) meshN++; });
-      const poseSig = JSON.stringify(P) + "|" + F + "|" + meshN;
+      const jb = (window.RadiEyeJoint && window.RadiEyeJoint.breakNow) ? window.RadiEyeJoint.breakNow() : null;
+      const poseSig = JSON.stringify(P) + "|" + F + "|" + meshN + "|" + (jb ? jb.k + jb.side + jb.over.toFixed(1) : "");
       if (cur.poseSig === poseSig) { if (typeof markDirty === "function") markDirty(); return; }
       if (typeof scheduleFit === "function") scheduleFit();
       const Lm = R(rig.lumP, "y", (P.lRot || 0) * d).multiply(R(rig.lumP, "z", (P.llat || 0) * d)).multiply(R(rig.lumP, "x", F * (P.lFlex || 0) * d));
@@ -3000,20 +3001,36 @@ document.addEventListener("DOMContentLoaded", function () {
       const Nm = Tm.clone().multiply(R(rig.neckP, "y", (P.nRot || 0) * d).multiply(R(rig.neckP, "z", (P.nLat || 0) * d)).multiply(R(rig.neckP, "x", F * (P.nFlex || 0) * d)));
       const Jm = Nm.clone().multiply(R(rig.jawP, "x", -F * (P.jawOpen || 0) * d));
       const W = { fixed: new THREE.Matrix4(), trunk: Lm, thorax: Tm, neck: Nm, head: Nm, jaw: Jm, sides: {} };
+      /* v255: past a sourced limit the bone separates at the joint. The rig already builds the
+         distal groups from the joint's own matrix, so one translation placed at that matrix carries
+         the whole distal chain with it: the forearm, hand and fingers move together at the elbow. */
+      const jbSep = jb ? Math.min(0.09, 0.012 + 0.0016 * jb.over) : 0;
+      const jbShift = (s, a, b) => {
+        if (!jb || jb.side !== s || !a || !b) return null;
+        const dir = b.clone().sub(a);
+        if (dir.lengthSq() < 1e-9) return null;
+        dir.normalize().multiplyScalar(jbSep);
+        return new THREE.Matrix4().makeTranslation(dir.x, dir.y, dir.z);
+      };
       ["l", "r"].forEach((s) => {
         const k = SIDE_KEYS[s], sg = rig.sgn[s];
         const Sh = Tm.clone().multiply(R(rig.sh[s], "z", sg * (P[k.sA] || 0) * d).multiply(R(rig.sh[s], "x", F * (P[k.sF] || 0) * d)).multiply(R(rig.sh[s], "y", sg * (P[k.sR] || 0) * d)));
+        if (jb && jb.k === "shoulder") { const M = jbShift(s, rig.sh[s], rig.el[s]); if (M) Sh.premultiply(M); }
         const Sh6 = Tm.clone().multiply(R(rig.sh[s], "z", sg * (P[k.sA] || 0) * d * 0.7).multiply(R(rig.sh[s], "x", F * (P[k.sF] || 0) * d * 0.7)).multiply(R(rig.sh[s], "y", sg * (P[k.sR] || 0) * d * 0.7)));
         const Sg = Tm.clone().multiply(R(rig.sh[s], "z", sg * (P[k.sA] || 0) * d * 0.3).multiply(R(rig.sh[s], "x", F * (P[k.sF] || 0) * d * 0.3)));
         const El = Sh.clone().multiply(R(rig.el[s], "x", F * (P[k.el] || 0) * d)).multiply(R(rig.el[s], "y", sg * (P[k.pr] || 0) * d));
+        if (jb && jb.k === "elbow") { const M = jbShift(s, rig.el[s], rig.wr[s]); if (M) El.premultiply(M); }
         const hfr = rig.digits && rig.digits[s] && rig.digits[s].hand;
         // With the measured palm frame the wrist bends toward the palm and deviates toward the thumb whatever the hand's rest orientation (male: palm forward, female: palm inward).
         const Wr = hfr
           ? El.clone().multiply(RA(hfr.wrist || rig.wr[s], hfr.k, (P[k.wr] || 0) * d)).multiply(RA(hfr.wrist || rig.wr[s], hfr.kd, (P[k.wD] || 0) * d))
           : El.clone().multiply(R(rig.wr[s], "x", F * (P[k.wr] || 0) * d)).multiply(R(rig.wr[s], "z", sg * (P[k.wD] || 0) * d));
         const Hi = R(rig.hi[s], "z", sg * (P[k.hA] || 0) * d).multiply(R(rig.hi[s], "x", F * (P[k.hF] || 0) * d)).multiply(R(rig.hi[s], "y", sg * (P[k.hR] || 0) * d));
+        if (jb && jb.k === "hip") { const M = jbShift(s, rig.hi[s], rig.kn[s]); if (M) Hi.premultiply(M); }
         const Kn = Hi.clone().multiply(R(rig.kn[s], "x", -F * (P[k.kn] || 0) * d));
+        if (jb && jb.k === "knee") { const M = jbShift(s, rig.kn[s], rig.an[s]); if (M) Kn.premultiply(M); }
         const An = Kn.clone().multiply(R(rig.an[s], "x", F * (P[k.an] || 0) * d)).multiply(R(rig.an[s], "z", sg * (P[k.aI] || 0) * d));
+        if (jb && jb.k === "ankle") { const M = jbShift(s, rig.an[s], rig.footEnd[s]); if (M) An.premultiply(M); }
         W.sides[s] = { shoulder: Sh6, girdle: Sg, arm_upper: Sh, arm_lower: El, hand: Wr, leg_upper: Hi, leg_lower: Kn, foot: An };
         const dg = rig.digits && rig.digits[s];
         if (dg) {
@@ -3030,6 +3047,19 @@ document.addEventListener("DOMContentLoaded", function () {
                   if (sp) m = m.clone().multiply(RA(j.piv, +dn === 1 ? info.k : info.kd, +dn === 1 ? sp : SPREAD_SIGN[dn] * sp));
                 }
                 if (ang) m = m.clone().multiply(RA(j.piv, axis, ang));
+                /* v255: a finger joint separates the same way, along the digit's own axis, so the
+                   phalanx past the joint leaves the one before it */
+                if (jb && jb.k === "digit" && jb.side === s && kind === "hand" && jb.digit &&
+                    String(dn) === jb.digit.dn && "abc"[i] === jb.digit.seg) {
+                  const nx2 = info.chains[dn][i + 1];
+                  if (nx2 && nx2.piv && j.piv) {
+                    const dv = nx2.piv.clone().sub(j.piv);
+                    if (dv.lengthSq() > 1e-9) {
+                      dv.normalize().multiplyScalar(jbSep);
+                      m = new THREE.Matrix4().makeTranslation(dv.x, dv.y, dv.z).multiply(m);
+                    }
+                  }
+                }
                 W.sides[s][j.grp] = m;
               });
             });
@@ -5624,7 +5654,9 @@ document.addEventListener("DOMContentLoaded", function () {
   }
   function ensureViewer() {
     if (viewer) return true;
-    try { viewer = makeViewer($("viewer-host"), { autorotate: false }); return true; }
+    try { viewer = makeViewer($("viewer-host"), { autorotate: false });
+      try { if (window.RadiEyeJoint) window.RadiEyeJoint.open(); } catch (e) {}
+      return true; }
     catch (err) { vStatus.textContent = err.message; vStatus.classList.add("err"); return false; }
   }
   // Fade the hint after the first touch, and show a fade on the right edge of rows that can still scroll.
@@ -6116,6 +6148,315 @@ document.addEventListener("DOMContentLoaded", function () {
       norm.innerHTML = normText(POSE[k], norm.dataset.r ? JSON.parse(norm.dataset.r) : null);
     });
   }
+
+  /* ---- v254: the joint joystick ------------------------------------------------
+     One control for one joint. The joint's name sits beside a pad; tapping the name opens the
+     list; the pad turns that joint. The angle it shows is the pose value the rig already uses,
+     and the limit beside it is a record read from joint-limits.json, with the source named. Where
+     the data has no record the readout says so instead of showing a number.
+
+     Signs are the rig's own: positive flexion, positive abduction, rPron negative = pronation
+     (the PA wrist pose in this file uses -85), wrist deviation positive = radial, and for the
+     digits positive is flexion with spread positive away from the middle finger (thumb: palmar
+     abduction), as the POSE table above states. */
+  /* app.html has no translation function of its own (its AR_UI tables are empty in this
+     build), so the joystick carries its own strings and falls back to English. */
+  var JAR = {};
+  function jt(s) { return (window.RadiEyeLang === "ar" && JAR[s]) || s; }
+  var JAXES = {
+    shoulder: [{ key: "sF", pos: "flexion", neg: "extension" }, { key: "sA", pos: "abduction", neg: "adduction" }],
+    elbow: [{ key: "el", pos: "flexion", neg: "extension" }],
+    forearm: [{ key: "pr", pos: "supination", neg: "pronation" }],
+    wrist: [{ key: "wr", pos: "flexion", neg: "extension" }, { key: "wD", pos: "radial_deviation", neg: "ulnar_deviation" }],
+    thumb_cmc: [{ key: "F1a", pos: "flexion", neg: "extension" }, { key: "F1s", pos: "abduction", neg: "adduction" }],
+    thumb_mcp: [{ key: "F1b", pos: "flexion", neg: "extension" }],
+    thumb_ip: [{ key: "F1c", pos: "flexion", neg: "extension" }]
+  };
+  [2, 3, 4, 5].forEach(function (n) {
+    JAXES["mcp" + n] = [{ key: "F" + n + "a", pos: "flexion", neg: "extension" }];
+    JAXES["pip" + n] = [{ key: "F" + n + "b", pos: "flexion", neg: "extension" }];
+    JAXES["dip" + n] = [{ key: "F" + n + "c", pos: "flexion", neg: "extension" }];
+  });
+  var JSIDE = "r";
+  var jData = null, jLoading = false, jJoint = "elbow", jMoved = 0;
+
+  function jLoad() {
+    if (jData || jLoading) return;
+    jLoading = true;
+    fetch("./joint-limits.json").then(function (r) { return r.json(); }).then(function (d) {
+      jData = d; jRenderList(); jDraw();
+    }).catch(function () { jLoading = false; });
+  }
+  function jJointRec() {
+    if (!jData) return null;
+    return jData.joints.filter(function (j) { return j.id === jJoint; })[0] || null;
+  }
+  /* One record per movement, chosen by a stated rule rather than an average: the record for the
+     model's sex when the source has one, else the pooled one; adult bands before paediatric ones;
+     and among equals the one with the most people in it. */
+  function jPick(mv, sex) {
+    if (!mv || !mv.records || !mv.records.length) return null;
+    var adult = /adult|20-44|20-40|18|45-69|9-19|all/i;
+    var rank = function (r) {
+      var s = 0;
+      if (r.sex === sex) s += 40; else if (r.sex === "all") s += 20;
+      if (/adult/i.test(r.age_band || "")) s += 12;
+      if (/^(20-44|20-40)$/.test(r.age_band || "")) s += 8;
+      if (adult.test(r.age_band || "")) s += 2;
+      if (r.side === "left") s += 1;
+      return s;
+    };
+    var best = mv.records.slice().sort(function (a, b) { return rank(b) - rank(a) || (b.n || 0) - (a.n || 0); })[0];
+    return best;
+  }
+  function jMovement(rec, name) {
+    if (!rec) return null;
+    return rec.movements.filter(function (m) { return m.movement === name; })[0] || null;
+  }
+  function jLimitFor(id, name) {
+    var rec = null;
+    if (jData) rec = jData.joints.filter(function (j) { return j.id === id; })[0] || null;
+    if (!rec) return { state: "none", why: "no record for this joint" };
+    var mv = jMovement(rec, name);
+    if (!mv) return { state: "none", why: "no record for this movement" };
+    var r = jPick(mv, viewerGender);
+    if (!r) return { state: "none", why: "no record" };
+    if (mv.arc) return { state: "arc", value: r.value, record: r, mv: mv };
+    return { state: "ok", value: r.value, record: r, mv: mv };
+  }
+  /* A joint can break only where a one-way sourced limit exists on one of its axes. The picker says
+     which joints those are, so a student is never left thinking a joint broke when it only warned. */
+  function jCanBreak(id) {
+    var axes = JAXES[id] || [];
+    for (var i = 0; i < axes.length; i++) {
+      /* the chain test is the same one the rig uses: a joint with no separate distal part, like the
+         forearm whose radius and ulna are one mesh, cannot break however good its sourced limit is */
+      if (!jChain(axes[i].key)) continue;
+      if (jLimitFor(id, axes[i].pos).state === "ok") return true;
+      if (jLimitFor(id, axes[i].neg).state === "ok") return true;
+    }
+    return false;
+  }
+  function jLimit(name) {
+    var rec = jJointRec();
+    var mv = jMovement(rec, name);
+    if (!mv) return { state: "none", why: "no record for this movement" };
+    var r = jPick(mv, viewerGender);
+    if (!r) return { state: "none", why: "no record" };
+    if (mv.arc) return { state: "arc", value: r.value, record: r, mv: mv, why: "total arc, both directions" };
+    return { state: "ok", value: r.value, record: r, mv: mv };
+  }
+  function jSourceLine(lim) {
+    if (!lim || lim.state === "none") return "";
+    var src = (jData.sources || {})[lim.record.source] || {};
+    return src.attribution || src.title || lim.record.source;
+  }
+  function jDescribe(lim) {
+    if (!lim || lim.state === "none") return jt("no sourced limit");
+    var r = lim.record;
+    var bits = [Math.round(lim.value) + "°"];
+    if (lim.state === "arc") bits.push(jt("total arc, not a one-way limit"));
+    bits.push((r.sex === "all" ? jt("all adults") : r.sex === "female" ? jt("female") : jt("male")) +
+              (r.age_band ? ", " + r.age_band : "") + (r.n ? ", n=" + r.n : ""));
+    return bits.join(" · ");
+  }
+
+  function jKey(axis) {
+    if (!axis) return null;
+    var side = axis.key.charAt(0) === "F" ? JSIDE : JSIDE;
+    if (/^F/.test(axis.key)) return side + axis.key;
+    var map = { sF: "sFlex", sA: "sAbd", sR: "sRot", el: "Elbow", pr: "Pron", wr: "Wrist", wD: "WristDev" };
+    return side + (map[axis.key] || axis.key);
+  }
+
+  function jSetAxis(axis, deg) {
+    var k = jKey(axis);
+    if (!k) return;
+    POSE[k] = Math.round(deg);
+    if (viewer) viewer.refresh();
+    syncSliders();
+    jPublish();
+  }
+  /* the scene record every screen reads: js/shared-state.js exposes it as window.RadiEyeShared,
+     and app.html imports the same module, so the shell sees the joint the student is holding */
+  var jStoreAsked = false;
+  function jPublish() {
+    try {
+      var S = window.RadiEyeShared;
+      if (S && S.set) { S.set({ pose: jState() }, "model"); return; }
+      if (window.__RADIEYE_SHARED_PUB) { window.__RADIEYE_SHARED_PUB({ pose: jState() }, "model"); return; }
+      /* the module that owns the record may not have been loaded on this screen yet, so ask for it
+         once and publish on the next move; it registers itself as window.RadiEyeShared */
+      if (!jStoreAsked) {
+        jStoreAsked = true;
+        import("./js/shared-state.js").then(function () {
+          if (window.RadiEyeShared && window.RadiEyeShared.set) window.RadiEyeShared.set({ pose: jState() }, "model");
+        }).catch(function () {});
+      }
+    } catch (e) {}
+  }
+  function jState() {
+    var rec = jJointRec();
+    var out = { joint: jJoint, jointName: rec ? rec.name : jJoint, side: JSIDE, angles: {}, limits: {} };
+    var axes = JAXES[jJoint] || [];
+    axes.forEach(function (a) {
+      var k = jKey(a);
+      out.angles[k] = POSE[k] || 0;
+      var lim = jLimit(a.pos);
+      out.limits[k] = lim.state === "none" ? null : { value: lim.value, unit: "degrees", statistic: lim.state === "arc" ? "total_arc" : lim.record.statistic, source: lim.record.source, attribution: jSourceLine(lim) };
+    });
+    return out;
+  }
+
+  /* ---- the control ---- */
+  var jEls = null;
+  function jBuild() {
+    if (jEls) return jEls;
+    /* v255: the control sits in the flow under the canvas, not over the model, so nothing it shows
+       covers the body; the joint's name is the joint alone and the movement gets its own line */
+    var vh = document.getElementById("viewer-host");
+    var host = vh && vh.parentNode ? vh.parentNode : document.body;
+    if (!document.getElementById("jstick-css")) {
+      var st = document.createElement("style");
+      st.id = "jstick-css";
+      st.textContent = ["/* v255: the joint joystick, docked under the canvas so it never covers the body. */", "#jstick{position:relative;display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 10px 0;", "  padding:8px 10px;border-radius:14px;background:rgba(12,20,28,.86);border:1px solid rgba(127,201,220,.22);", "  color:#eaf3f6;font:inherit;font-size:12px}", "#jstick #jname{display:block;flex:1 1 130px;min-width:120px;text-align:start;background:none;border:0;", "  color:#eaf3f6;font:inherit;font-weight:650;font-size:12.5px;padding:2px 0;cursor:pointer}", "#jstick #jname b{display:block;font-size:12.5px}", "#jstick #jname span{display:block;font-size:11px;color:#9fb6c2;margin-top:2px}", "#jstick #jpad{position:relative;width:104px;height:104px;flex:0 0 104px;border-radius:12px;", "  border:1px solid rgba(127,201,220,.25);", "  background:radial-gradient(circle at 50% 50%,rgba(127,201,220,.10),rgba(127,201,220,.02));touch-action:none;cursor:grab}", "#jstick #jpad i{position:absolute;background:rgba(127,201,220,.28)}", "#jstick #jkx{left:8px;right:8px;top:50%;height:1px}", "#jstick #jky{top:8px;bottom:8px;left:50%;width:1px}", "#jstick #jknob{position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;", "  background:#7fc9dc;box-shadow:0 0 0 4px rgba(127,201,220,.18)}", "#jstick #jread{flex:1 1 120px;min-width:110px;line-height:1.35}", "#jstick #jread .jsrc{display:block;margin-top:4px;color:#9fb6c2;font-size:10.5px}", "#jstick .jbrk{display:block;margin-top:3px;color:#ffb37a;font-style:normal;font-size:11px}", "#jstick .jwarn{display:block;margin-top:3px;color:#9fb6c2;font-style:normal;font-size:11px}", "#jstick #jlist{flex:1 1 100%;max-height:170px;overflow:auto;display:grid;", "  grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:2px}", "#jstick #jlist[hidden]{display:none}", "#jstick #jlist button{text-align:start;background:none;border:0;color:#cfe3ea;font:inherit;font-size:11.5px;", "  padding:5px 6px;border-radius:8px;cursor:pointer}", "#jstick #jlist button[aria-selected=\"true\"]{background:rgba(127,201,220,.16);color:#fff}","#jstick .jbadge{font-style:normal;font-size:10px;color:#8fb0bd;margin-inline-start:6px}","#jstick .jbadge.can{color:#ffb37a}"].join("\n");
+      document.head.appendChild(st);
+    }
+    var wrap = document.createElement("div");
+    wrap.id = "jstick";
+    wrap.innerHTML = '<button id="jname" type="button" aria-expanded="false" aria-controls="jlist"></button>' +
+      '<div id="jpad" role="application" aria-label="Joint joystick"><i id="jkx"></i><i id="jky"></i><b id="jknob"></b></div>' +
+      '<div id="jread" role="status"></div>' +
+      '<div id="jlist" role="listbox" hidden></div>';
+    if (vh && vh.parentNode === host) host.insertBefore(wrap, vh.nextSibling);
+    else host.appendChild(wrap);
+    jEls = { wrap: wrap, name: wrap.querySelector("#jname"), pad: wrap.querySelector("#jpad"),
+             knob: wrap.querySelector("#jknob"), read: wrap.querySelector("#jread"), list: wrap.querySelector("#jlist") };
+    jEls.name.addEventListener("click", function () {
+      var open = jEls.list.hidden;
+      jEls.list.hidden = !open;
+      jEls.name.setAttribute("aria-expanded", String(open));
+    });
+    jDrag();
+    jLoad();
+    jDraw();
+    return jEls;
+  }
+  function jRenderList() {
+    if (!jEls || !jData) return;
+    jEls.list.innerHTML = jData.joints.map(function (j) {
+      var can = jCanBreak(j.id);
+      return '<button type="button" role="option" data-j="' + j.id + '" aria-selected="' + (j.id === jJoint) + '">' +
+        esc(j.name) + '<i class="jbadge' + (can ? " can" : "") + '">' + esc(jt(can ? "breaks" : "warns only")) + "</i></button>";
+    }).join("");
+    jEls.list.querySelectorAll("[data-j]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        jJoint = b.getAttribute("data-j");
+        jEls.list.hidden = true;
+        jEls.name.setAttribute("aria-expanded", "false");
+        jRenderList(); jDraw(); jPublish();
+      });
+    });
+  }
+  function jDrag() {
+    var pad = jEls.pad, knob = jEls.knob, active = false;
+    var axes = function () { return JAXES[jJoint] || []; };
+    var apply = function (ev) {
+      var r = pad.getBoundingClientRect();
+      var nx = Math.max(-1, Math.min(1, ((ev.clientX - r.left) / r.width) * 2 - 1));
+      var ny = Math.max(-1, Math.min(1, ((ev.clientY - r.top) / r.height) * 2 - 1));
+      knob.style.transform = "translate(" + (nx * r.width / 2 * 0.82) + "px," + (ny * r.height / 2 * 0.82) + "px)";
+      var ax = axes();
+      if (ax[0]) {
+        var limP = jLimit(ax[0].pos), limN = jLimit(ax[0].neg);
+        var span = function (l) { return l && l.state !== "none" ? Math.max(5, l.value) * 1.35 : 90; };
+        var deg = nx >= 0 ? nx * span(limP) : nx * span(limN);
+        jSetAxis(ax[0], deg);
+      }
+      if (ax[1]) {
+        var l2p = jLimit(ax[1].pos), l2n = jLimit(ax[1].neg);
+        var sp2 = function (l) { return l && l.state !== "none" ? Math.max(5, l.value) * 1.35 : 45; };
+        jSetAxis(ax[1], ny >= 0 ? ny * sp2(l2p) : ny * sp2(l2n));
+      }
+      jDraw();
+    };
+    pad.addEventListener("pointerdown", function (ev) { active = true; pad.setPointerCapture(ev.pointerId); apply(ev); });
+    pad.addEventListener("pointermove", function (ev) { if (active) apply(ev); });
+    pad.addEventListener("pointerup", function (ev) { active = false; try { pad.releasePointerCapture(ev.pointerId); } catch (e) {} });
+    pad.addEventListener("pointercancel", function () { active = false; });
+    jEls.recenter = function () {
+      knob.style.transform = "translate(0px,0px)";
+      var ax = axes();
+      ax.forEach(function (a) { jSetAxis(a, 0); });
+      jDraw();
+    };
+  }
+  function jDraw() {
+    if (!jEls) return;
+    var rec = jJointRec();
+    var axes = JAXES[jJoint] || [];
+    var shortName = (rec ? rec.name : jJoint).replace(/\s*\([^)]*\)\s*$/, "");
+    jEls.name.innerHTML = "<b>" + esc(shortName) + "</b>" + (axes[0] ? "<span>" + esc(jt(axes[0].pos)) + "</span>" : "");
+    if (!jData) { jEls.read.textContent = jt("Loading the sourced limits…"); return; }
+    if (!axes.length) { jEls.read.textContent = jt("This joint has no control in this build."); return; }
+    var a = axes[0];
+    var lim = jLimit(a.pos);
+    var k = jKey(a);
+    var deg = POSE[k] || 0;
+    var line = jt(a.pos) + " " + Math.round(deg) + "°";
+    if (lim.state === "none") line += " · " + jt("no sourced limit for this movement");
+    else line += " · " + jt("sourced limit") + " " + jDescribe(lim);
+    var src = jSourceLine(lim);
+    var brk = jBreakNow();
+    var state = "";
+    if (brk) {
+      state = brk.k
+        ? "<em class=\"jbrk\">" + esc(jt("past the sourced limit: the bone separates at the joint")) + "</em>"
+        : "<em class=\"jwarn\">" + esc(jt("past the sourced limit: this joint warns only, it does not split")) + "</em>";
+    }
+    jEls.read.innerHTML = "<b>" + esc(line) + "</b>" + state + (src ? '<span class="jsrc">' + esc(src) + "</span>" : "");
+  }
+  /* A joint only breaks where the file gives a one-way limit and the angle goes past it. An arc
+     record, a joint with no record, and a joint whose distal part is the same mesh as its proximal
+     part (the forearm: one mesh for radius and ulna) warn and do not break. */
+  function jChain(key) {
+    if (key === "sF" || key === "sA" || key === "sR") return "shoulder";
+    if (key === "el") return "elbow";
+    if (key === "wr" || key === "wD") return "wrist";
+    if (/^F[1-5][abc]$/.test(key)) return "digit";
+    return null;
+  }
+  function jBreakNow() {
+    var axes = JAXES[jJoint] || [];
+    for (var i = 0; i < axes.length; i++) {
+      var a = axes[i], k = jKey(a), deg = POSE[k] || 0;
+      var name = deg >= 0 ? a.pos : a.neg;
+      var lim = jLimit(name);
+      if (!lim || lim.state !== "ok") continue;
+      var mag = Math.abs(deg);
+      if (mag > lim.value + 0.5) {
+        var chain = jChain(a.key);
+        return { k: chain, side: JSIDE, over: mag - lim.value, key: k, movement: name,
+                 limit: lim.value, deg: mag, joint: jJoint,
+                 digit: chain === "digit" ? { dn: a.key.charAt(1), seg: a.key.charAt(2) } : null };
+      }
+    }
+    return null;
+  }
+  window.RadiEyeJoint = {
+    open: function () { jBuild(); return true; },
+    setJoint: function (id) { if (JAXES[id]) { jJoint = id; jRenderList(); jDraw(); return true; } return false; },
+    setSide: function (s) { JSIDE = s === "l" ? "l" : "r"; jDraw(); return JSIDE; },
+    state: function () { return jState(); },
+    set: function (axisKey, deg) {
+      var ax = (JAXES[jJoint] || []).filter(function (a) { return a.key === axisKey; })[0];
+      if (!ax) return false;
+      jSetAxis(ax, deg); jDraw(); return true;
+    },
+    limits: function () { return jData; },
+    breakNow: function () { return jBreakNow(); },
+    joints: function () { return Object.keys(JAXES); }
+  };
   function buildPoseUI() {
     const box = $("pose-sliders"), tabs = $("pose-tabs");
     box.innerHTML = ""; tabs.innerHTML = "";
