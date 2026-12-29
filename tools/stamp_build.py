@@ -25,7 +25,11 @@ def commit_ordinal():
         pass
     return 0
 
-VERSION = "v%d" % commit_ordinal()
+# The label continues the sequence the page has been showing, so a derived number never reads as a
+# rollback. The offset is a constant, not a version: the number itself is still derived every run.
+LABEL_OFFSET = 119   # next commit: 171 commits + 119 = v290
+
+VERSION = "v%d" % (commit_ordinal() + LABEL_OFFSET)
 
 META = re.compile(r'<meta name="radieye-build" content="[^"]*">\n?')
 JS = re.compile(r'<script>window\.RADIEYE_BUILD="[^"]*";</script>\n?')
