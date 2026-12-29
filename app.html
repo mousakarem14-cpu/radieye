@@ -149,7 +149,7 @@ document.addEventListener("DOMContentLoaded", function () {
       <ul class="intro-list"><li>Explore a 3D body and open any organ</li><li>Compare X-ray, CT, MRI and ultrasound</li><li>Learn and test yourself</li></ul>
       <div class="intro-actions"><button class="btn" id="enter" type="button">Enter workspace</button><button class="btn ghost" id="enter-heart" type="button">Start with the heart</button></div>
     </div>
-    <p class="disc">Interactive teaching reference for radiology students, radiographers and clinicians. Not for clinical diagnosis.<br><span class="re-contact">Questions: <a href="mailto:radieye.anatomy@gmail.com?subject=RadiEye%20question">radieye.anatomy@gmail.com</a> · <a href="#" id="report-problem">Report a problem</a></span></p>
+    <p class="disc">Interactive teaching reference for radiology students, radiographers and clinicians. Not for clinical diagnosis.<br><span class="re-contact">Questions: open the Help chat, bottom right · <a href="#" id="report-problem">Report a problem</a></span></p>
   </section>
 
   <!-- 1: map -->
@@ -477,7 +477,6 @@ document.addEventListener("DOMContentLoaded", function () {
   //           Leave it null to keep progress on this device only.
   window.RADIEYE_CONFIG = {
     arabicUI: (function () { try { return localStorage.getItem("radieye_lang") === "ar"; } catch (e) { return false; } })(),
-    contactEmail: "radieye.anatomy@gmail.com",
     firebase: null
     // firebase: { apiKey: "...", authDomain: "radieye-anatomy.firebaseapp.com", projectId: "radieye-anatomy", storageBucket: "...", messagingSenderId: "...", appId: "..." }
   };
@@ -763,7 +762,6 @@ document.addEventListener("DOMContentLoaded", function () {
     const stated = (e) => LIC.test(Object.values(e).filter((v) => typeof v === "string").join(" "));
     const imgs = DATA.IMAGES || [], cases = DATA.CASES || [];
     const imgOk = imgs.filter(stated).length, caseOk = cases.filter(stated).length;
-    const email = window.RADIEYE_CONFIG && window.RADIEYE_CONFIG.contactEmail;
     const d = document.createElement("div");
     d.id = "sources-modal";
     d.className = "msheet";
@@ -777,7 +775,7 @@ document.addEventListener("DOMContentLoaded", function () {
       <p class="small" style="line-height:1.5;margin:0 0 8px"><b>Educational use only.</b> RadiEye is not for clinical diagnosis.</p>
       <p class="small" style="line-height:1.5;margin:0 0 8px"><b>Clinical review:</b> ${esc2(rev.status || "educational draft")}. ${reviewers.length ? "Reviewed by " + esc2(reviewers.join(", ")) + (rev.reviewed_on ? " on " + esc2(rev.reviewed_on) : "") + "." : "No clinical reviewer has signed off this content yet."}${imgs.length} entries, ${imgOk} with a licence stated in the source, ${imgs.length - imgOk} still need a check. <b>Cases:</b> ${cases.length}, ${caseOk} with a stated licence.</p>
       <p class="small" style="line-height:1.5;margin:0 0 8px"><a href="./ATTRIBUTION.md" target="_blank" rel="noopener">Full attribution list (ATTRIBUTION.md)</a></p>
-      <p class="small" style="line-height:1.5;margin:0 0 10px"><b>Questions and problems:</b> ${email ? `<a href="mailto:${esc2(email)}?subject=RadiEye%20question">${esc2(email)}</a> · <a href="#" id="src-report">Report a problem</a>` : "No contact address is set up in this copy yet."}</p>
+      <p class="small" style="line-height:1.5;margin:0 0 10px"><b>Questions and problems:</b> open the Help chat, bottom right · <a href="#" id="src-report">Report a problem</a></p>
     </div>`;
     d.addEventListener("click", (e) => { if (e.target === d) d.remove(); });
     document.body.appendChild(d);
@@ -1032,7 +1030,7 @@ document.addEventListener("DOMContentLoaded", function () {
       <p class="small" style="line-height:1.5;margin:0 0 8px"><b>Educational use only:</b> RadiEye is not for clinical diagnosis. Never upload or enter real patient-identifiable data.</p>
       <p class="small" style="line-height:1.5;margin:0 0 8px"><b>Local storage by default:</b> Progress, quiz answers, saved poses and your study streak stay on this device (<code>localStorage</code>). Cloud sync (Firebase) is disabled unless you configure your own project.</p>
       <p class="small" style="line-height:1.5;margin:0 0 10px"><b>Imported files:</b> Pose JSON imports are parsed locally in your browser with a 512 KB limit and key sanitization.</p>
-      <p class="small" style="line-height:1.5;margin:0 0 10px"><b>Contact:</b> <a href="mailto:radieye.anatomy@gmail.com?subject=RadiEye%20question">radieye.anatomy@gmail.com</a> · <a href="#" id="priv-report">Report a problem</a>. The report form fills in the section, the app version and your browser, and you see and can edit the whole message before anything is sent.</p>
+      <p class="small" style="line-height:1.5;margin:0 0 10px"><b>Contact:</b> the Help chat, bottom right of the screen · <a href="#" id="priv-report">Report a problem</a>. There is no mailbox on this site: the report form fills in the section, the app version and your browser, and you see and can edit the whole message before anything leaves the page.</p>
       <button type="button" class="chip" id="priv-wipe" style="border-color:#f87171;color:#fecaca">Delete all local data</button>
     </div>`;
     d.addEventListener("click", (e) => { if (e.target === d) d.remove(); });
@@ -1212,8 +1210,11 @@ document.addEventListener("DOMContentLoaded", function () {
     else { clearOrganHash(); if (stack[stack.length - 1] === "organ") goBackSafe(); }
   });
 
+  /* v272: no mailbox and no address on the site. A problem report opens on the project's own issue
+     form in the person's browser, with the report filled in and visible first; nothing is sent from
+     this page and there is no token in the client. */
+  const REPORT_ISSUE_URL = "https://github.com/mousakarem14-cpu/radieye/issues/new";
   function reportProblemUrl(where) {
-    const email = (window.RADIEYE_CONFIG && window.RADIEYE_CONFIG.contactEmail) || "radieye.anatomy@gmail.com";
     const body = [
       "Section: " + (where || lastSection || "the app"),
       "App version: RadiEye " + APP_VERSION,
@@ -1226,7 +1227,7 @@ document.addEventListener("DOMContentLoaded", function () {
       "What you expected instead:",
       ""
     ].join("\n");
-    return "mailto:" + email + "?subject=" + encodeURIComponent("RadiEye problem report (" + APP_VERSION + ")") + "&body=" + encodeURIComponent(body);
+    return REPORT_ISSUE_URL + "?labels=problem&title=" + encodeURIComponent("RadiEye problem report (" + APP_VERSION + ")") + "&body=" + encodeURIComponent(body);
   }
   function openReportProblem(where) {
     const url = reportProblemUrl(where);
@@ -8078,10 +8079,10 @@ document.addEventListener("DOMContentLoaded", function () {
       note.id = "o-content-status"; note.className = "small"; note.style.cssText = "margin:8px 0 0;color:var(--mut)";
       note.textContent = "Content status: " + (rev.status || "educational draft") + "." + ((rev.reviewers || []).length ? " " + reviewed + "." : "");
       mediaBox.appendChild(note);
-      const email = window.RADIEYE_CONFIG && window.RADIEYE_CONFIG.contactEmail;
-      if (email) {
+      {
         const a = document.createElement("a");
-        a.className = "chip"; a.href = "mailto:" + email + "?subject=" + encodeURIComponent("RadiEye issue: " + o.en) + "&body=" + encodeURIComponent("Organ: " + o.en + "\nWhat looks wrong:\n");
+        a.className = "chip"; a.target = "_blank"; a.rel = "noopener";
+        a.href = "https://github.com/mousakarem14-cpu/radieye/issues/new?labels=feedback&title=" + encodeURIComponent("Organ: " + o.en) + "&body=" + encodeURIComponent("Organ: " + o.en + "\n\nWhat looks wrong:\n");
         a.style.textDecoration = "none"; a.textContent = "Report an issue with this organ";
         row.appendChild(a);
       }

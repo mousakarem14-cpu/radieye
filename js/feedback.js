@@ -1,16 +1,17 @@
 /* RadiEye feedback chat.
-   One static file: no server, no key, nothing leaves the page until the person sends it from
-   their own mail app. The launcher opens a panel; the panel answers from the Q&A base below,
-   which is written from this build. When nothing matches, it composes a report and hands it to
-   the RadiEye address in the person's mail app, with the report visible and copyable first.
+   One static file: no server, no key, nothing leaves the page until the person sends it. The
+   launcher opens a panel; the panel answers from the Q&A base below, which is written from this
+   build. When nothing matches, it composes a report, shows it, and offers to open it as a GitHub
+   issue in the person's own browser - there is no mailbox and no address anywhere on the site.
 
-   To change the address, change RADIEYE_EMAIL. It is the only place it appears.
+   The issue is opened on the repository's own issue form, so nothing is sent from this page and no
+   token exists in the client.
    To add or edit an answer, edit FAQ below: every entry needs q (the question it shows),
    a (the answer), and k (the words that should find it), in Arabic and English. */
 (function () {
   "use strict";
 
-  var RADIEYE_EMAIL = "radieye.anatomy@gmail.com";
+  var ISSUE_URL = "https://github.com/mousakarem14-cpu/radieye/issues/new";
 
   /* ------------------------------------------------------------------ */
   /* The answers. Written from the build, not from what the site might do. */
@@ -39,7 +40,7 @@
       q: { ar: "لقيت غلطة أو حاجة مش شغالة، أبلّغ إزاي؟", en: "I found a mistake or something is broken, how do I report it?" },
       a: {
         ar: "اكتبها هنا في الشات بالتفصيل: الجزء اللي فيه المشكلة، والصفحة اللي إنت عليها، وإيه اللي حصل. هيتعمل تقرير فيه كلامك والصفحة والجهاز، وتقدر تبعته لـRadiEye من تطبيق الإيميل، أو تنسخه وتبعته من أي بريد.",
-        en: "Write it here with the detail: the part involved, the screen you were on, and what happened. A report is put together with your words, the page and the device, and you can send it to RadiEye from your mail app or copy it and send it from any mail."
+        en: "Write it here with the detail: the part involved, the screen you were on, and what happened. A report is put together with your words, the page and the device, and you can open it as a GitHub issue or copy it."
       },
       k: ["غلط", "غلطه", "خطا", "مشكله", "مشكله في", "باج", "عيب", "مش شغال", "مش شغاله", "مش بيعمل", "تصحيح", "wrong", "mistake", "error", "bug", "problem", "not working", "doesn't work", "broken", "report"]
     },
@@ -227,8 +228,8 @@
       id: "who",
       q: { ar: "مين المسؤول عن المحتوى؟", en: "Who is responsible for the content?" },
       a: {
-        ar: "المحتوى منشور باسم RadiEye، والمراجعة الطبية لسه مش موقعة، والموقع بيقول ده على صفحة الحقوق. أي شكوى أو اقتراح بيوصلنا من الشات ده أو على radieye.anatomy@gmail.com.",
-        en: "The content is published under RadiEye. The medical review is not signed off yet, and the site says so on the rights page. A complaint or suggestion reaches us from this chat or at radieye.anatomy@gmail.com."
+        ar: "المحتوى منشور باسم RadiEye، والمراجعة الطبية لسه مش موقعة، والموقع بيقول ده على صفحة الحقوق. أي شكوى أو اقتراح بيوصلنا من الشات ده، ومنه تقدر تفتحه كمسألة على صفحة المشروع.",
+        en: "The content is published under RadiEye. The medical review is not signed off yet, and the site says so on the rights page. A complaint or suggestion reaches us from this chat, and from there you can open it as an issue on the project page."
       },
       k: ["مين المسؤول", "المسؤول عن", "من المسؤول", "responsible", "who runs", "medical review", "مراجعه طبيه", "contact", "ايميل", "email"]
     },
@@ -304,11 +305,11 @@
       sendReport: "Send to RadiEye",
       askOther: "Ask it another way",
       askOtherHint: "Try different words, or pick one of the questions below.",
-      reportIntro: "This is the report. Check it, then open it in your mail app or copy it.",
-      openMail: "Open in mail app",
+      reportIntro: "This is the report. Check it, then open it as a GitHub issue or copy it.",
+      openIssue: "Open it as a GitHub issue",
       copy: "Copy the report",
       copied: "Copied. Paste it into any mail.",
-      reportNote: "There is no server here: the report leaves from your own mail app, and nothing is stored on the site.",
+      reportNote: "There is no server here and no mailbox: the issue opens on the project page in your own browser, and nothing is stored on the site.",
       directReport: "Problem rather than a question? Send a report",
       greeting: "I answer from the site's own help: tools, layers, views, how it runs on a phone, the rights page. If I can't answer, your message goes to RadiEye.",
       close: "Close",
@@ -330,7 +331,7 @@
       askOther: "أسأل بطريقة تانية",
       askOtherHint: "اكتب سؤالك بكلمات تانية، أو اختار من الأسئلة تحت.",
       reportIntro: "ده التقرير اللي هيتبعت. راجعه، بعدين افتحه في تطبيق الإيميل أو انسخه.",
-      openMail: "افتح في تطبيق الإيميل",
+      openIssue: "افتحه كمسألة على GitHub",
       copy: "انسخ التقرير",
       copied: "اتنسخ. الصقه في أي بريد.",
       reportNote: "مفيش سيرفر: التقرير بيخرج من بريدك إنت، ومفيش حاجة بتتسجل على الموقع.",
@@ -483,7 +484,8 @@
       "url " + s.url
     ].join("\n");
     var subject = "RadiEye feedback: " + (last || "a problem on the site").replace(/\s+/g, " ").slice(0, 70);
-    return { body: body, subject: subject, mailto: "mailto:" + RADIEYE_EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body) };
+    var issue = ISSUE_URL + "?labels=feedback&title=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+    return { body: body, subject: subject, issue: issue };
   }
 
   /* ------------------------------------------------------------------ */
@@ -558,7 +560,7 @@
     }
     var m = say("bot", function () { return t("reportIntro"); }, { kind: "report", report: r });
     m.actions = [
-      { label: function () { return t("openMail"); }, primary: true, href: r.mailto },
+      { label: function () { return t("openIssue"); }, primary: true, href: r.issue },
       { label: function () { return t("copy"); }, run: function () { copyReport(r.body); } }
     ];
     render();
