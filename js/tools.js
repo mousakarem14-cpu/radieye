@@ -371,7 +371,7 @@
     return seen;
   }
 
-  var labOrgan = "", labMod = "", labSrc = "", labContrast = 100, labBound = false;
+  var labOrgan = "", labMod = "", labSrc = "", labContrast = 100, imgLabBound = false;
 
   function labChips(host) {
     var ids = organsWithImages();
@@ -382,7 +382,7 @@
     return html;
   }
 
-  function renderLab() {
+  function renderImagingLab() {
     var body = $("dbody"), a = api();
     if (!body || !a) return;
     var sel = a.selected(), names = a.selectedNames ? a.selectedNames() : (sel ? [sel.name] : []);
@@ -438,14 +438,14 @@
     body.innerHTML = html;
 
     body.querySelectorAll("[data-mod]").forEach(function (b) {
-      b.onclick = function () { labMod = b.getAttribute("data-mod"); labSrc = ""; renderLab(); };
+      b.onclick = function () { labMod = b.getAttribute("data-mod"); labSrc = ""; renderImagingLab(); };
     });
     body.querySelectorAll("[data-organ]").forEach(function (b) {
       b.onclick = function () {
         var id = b.getAttribute("data-organ"), meshes = ORGAN_MESH[id] || [];
         labOrgan = id; labMod = ""; labSrc = "";
         if (meshes.length && a.selectMany) a.selectMany(meshes);
-        renderLab();
+        renderImagingLab();
       };
     });
     var sl = body.querySelector("[data-labcontrast]");
@@ -461,7 +461,7 @@
     };
   }
 
-  function openLab() {
+  function openImagingLab() {
     var a = api();
     if (!a) return;
     labOrgan = ""; labMod = ""; labSrc = "";
@@ -472,15 +472,15 @@
     if (t) t.textContent = "Imaging lab";
     var c = $("dclose");
     if (c) c.onclick = close;
-    if (!labBound) {
-      labBound = true;
+    if (!imgLabBound) {
+      imgLabBound = true;
       a.onSelect(function () {
-        if (document.body.classList.contains("tool") && $("dtitle") && $("dtitle").textContent === "Imaging lab") { labMod = ""; labSrc = ""; renderLab(); }
+        if (document.body.classList.contains("tool") && $("dtitle") && $("dtitle").textContent === "Imaging lab") { labMod = ""; labSrc = ""; renderImagingLab(); }
       });
     }
-    renderLab();
+    renderImagingLab();
     if (innerWidth <= 820) { var rb0 = $("reset"); if (rb0) rb0.click(); }
-    loadEx().then(renderLab);
+    loadEx().then(renderImagingLab);
     requestAnimationFrame(function () { if (a.reframe) a.reframe(); });
   }
 
@@ -2133,7 +2133,7 @@
     meshesOfOrgan: function (o) { return (ORGAN_MESH[o] || []).slice(); },
     layers: { open: openLayers, close: close, render: renderLayers },
     imaging: { open: openImaging, close: close, render: renderImaging },
-    lab: { open: openLab, close: close, render: renderLab, forPart: function (n) { return imgsFor(organOf(n)); },
+    lab: { open: openImagingLab, close: close, render: renderImagingLab, forPart: function (n) { return imgsFor(organOf(n)); },
       warm: function () { loadEx().then(function () { if (window.RadiEye3D && window.RadiEye3D.repaint) window.RadiEye3D.repaint(); }); } },
     ladders: { open: openLadders, close: close, render: renderLadders },
     cases: { open: openCases, close: close, render: renderCases },
