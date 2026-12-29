@@ -4196,11 +4196,17 @@ document.addEventListener("DOMContentLoaded", function () {
              quarter speed the female rig took 5.6 s, so 12 s sits above twice the slow case and only
              fires where the build really has not finished. */
           const RIG_LIMIT_MS = 12000;
+          /* v268: the rig is either building, finished, timed out on this device, or failed on this
+             model. The status line used to collapse the first three into the last one, so a slow
+             device was reported as a model that cannot be posed. */
+          try { window.__rigState = "building"; } catch (e) {}
           let timedOut = false;
           const limit = new Promise((r) => setTimeout(() => { timedOut = true; r(false); }, RIG_LIMIT_MS));
           const build = ensureRig(paint);
           let ok = await Promise.race([build, limit]);
+          if (!timedOut) { try { window.__rigState = ok ? "ok" : "failed"; } catch (e) {} }
           if (timedOut) {
+            try { window.__rigState = "timeout"; } catch (e) {}
             const line = "Pose tools are not available on this device: the rig did not finish in " +
               Math.round(RIG_LIMIT_MS / 1000) + " seconds.";
             if (window.RadiEyeJoint && window.RadiEyeJoint.note) window.RadiEyeJoint.note(line);
@@ -4216,7 +4222,8 @@ document.addEventListener("DOMContentLoaded", function () {
             msg.classList.remove("loading"); msg.style.removeProperty("--p");
             /* v136: only the model can say whether the pose tools work, so nothing is claimed before it is up */
             msg.textContent = ok ? "Drag to rotate · pinch or scroll to zoom"
-              : (window.__modelReady ? "Pose tools are not available for this model." : "Preparing the model…");
+              : (timedOut ? "Pose tools are not available on this device: the rig did not finish in " + Math.round(RIG_LIMIT_MS / 1000) + " seconds."
+                : (window.__modelReady ? "Pose tools are not available for this model." : "Preparing the model…"));
           }
           if (bar) { bar.hidden = true; bar.textContent = ""; }
           res(ok);
@@ -5712,8 +5719,27 @@ document.addEventListener("DOMContentLoaded", function () {
       return;
     }
     vStatus.classList.remove("err");
-    vStatus.textContent = rigOk === false ? "Pose tools are not available for this model." : "Drag to rotate · pinch or scroll to zoom";
-    if (rigOk === false) vStatus.classList.add("err");
+    /* v268: three different situations used to print the same sentence. While the rig is still
+       building the line stays neutral, a device that ran out of time says so, and only a rig that
+       genuinely failed for this model blames the model. */
+    if (rigOk === false) {
+      var rs = window.__rigState || "untried";
+      if (rs === "timeout") {
+        vStatus.textContent = "Pose tools are not available on this device: the rig did not finish in 12 seconds.";
+        vStatus.classList.add("err");
+      } else if (rs === "failed") {
+        vStatus.textContent = "Pose tools are not available for this model.";
+        vStatus.classList.add("err");
+      } else if (rs === "building") {
+        vStatus.textContent = "Preparing the pose tools…";
+      } else {
+        /* the rig has not been asked for on this screen: the model itself is fine, so nothing is
+           claimed about the pose tools */
+        vStatus.textContent = "Drag to rotate · pinch or scroll to zoom";
+      }
+    } else {
+      vStatus.textContent = "Drag to rotate · pinch or scroll to zoom";
+    }
     /* v158: frame the model once it is on the plate, so the rest state is fitted as well as a posed one. */
     setTimeout(() => { try { scheduleFit(); } catch (e) {} }, 500);
   }
