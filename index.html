@@ -287,7 +287,7 @@ function words(){document.documentElement.lang=lang;{const sb=document.getElemen
 
 $("day").onclick=()=>{const d=document.documentElement.classList.toggle("day");document.documentElement.dataset.theme=d?"day":"night";store.set("radieye_theme",d?"light":"dark");setLogo();setStill();setHomeStill();const L=$("daylbl");if(L)L.textContent=d?t("day"):t("night");if(window.__radieyeNight)window.__radieyeNight();try{const d=frame&&frame.contentDocument;if(d){const day=document.documentElement.classList.contains("day");d.documentElement.classList.toggle("day",day);d.documentElement.dataset.theme=day?"day":"night";d.documentElement.setAttribute("data-theme",day?"light":"dark");d.documentElement.setAttribute("data-theme-choice",day?"light":"dark")}}catch(e){}};
 
-function clear(){iso=null;pick=null;pickSet.clear();$("card").classList.remove("on");hideCands();selSubs.forEach(f=>{try{f(null)}catch(e){}});pubScene()}
+function clear(){iso=null;pick=null;pickSet.clear();$("card").classList.remove("on");hideCands();selSubs.forEach(f=>{try{f(null)}catch(e){}});pubScene({structure:null,organ:null})}
 /* ---- screens ---- */
 const GROUPS={img:["imaging","lab","ladders","positioning","dicom"],cases:["cases","quiz","spotter"],learn:["topics","articles","physio","progress"],
  tools:["layers","poses","imaging","lab","ladders","positioning","dicom","cases","quiz","spotter","topics","articles","physio","progress"]};
@@ -411,7 +411,15 @@ function paintHits(){var h=$("hits");if(!h)return;
   t.textContent=x.t||x.a||"";m.textContent=x.sec||"";b.appendChild(t);b.appendChild(m);
   b.onclick=function(){var k=x.key||"";
    /* v243: a search hit names an organ; the same store the sheet and the model read carries it */
-   if(k.indexOf("organ:")===0){try{window.RadiEyeSelectOrgan&&window.RadiEyeSelectOrgan(k.slice(6))}catch(e){}open_("sheet")}
+   if(k.indexOf("organ:")===0){var _o=k.slice(6);
+    /* v259: the sheet reads its organ from the store, and the store only got one when the 3D
+       model was already built and a part got picked. On the search route the model can still be
+       unloaded, so the hit put nothing in the store and the sheet opened with no organ at all:
+       no picture, no caption, no credit. The hit names the organ itself, so the sheet opens
+       first and the organ then goes into the store: opening the sheet publishes the scene, and a
+       publish with nothing picked writes organ:null over anything set before it. */
+    try{window.RadiEyeShared&&window.RadiEyeShared.set({organ:_o})}catch(e){}
+    try{window.RadiEyeSelectOrgan&&window.RadiEyeSelectOrgan(_o)}catch(e){}open_("sheet")}
    else if(k.indexOf("case:")===0)open_("cases");
    else if(k.indexOf("topic:")===0)open_("topics");
    else if(k.indexOf("article:")===0)open_("articles");
@@ -540,8 +548,12 @@ const marks=new THREE.Group();S.add(marks);let P=[];
  const camAngles=()=>{const d=new THREE.Vector3().copy(cam.position).sub(ctl.target);const r=d.length()||1;
   return {az:Math.round(Math.atan2(d.x,d.z)*180/PI),el:Math.round(Math.asin(Math.max(-1,Math.min(1,d.y/r)))*180/PI),dist:+r.toFixed(2)}};
  const organOfName=n=>(window.RadiEyeTools&&window.RadiEyeTools.organOf)?window.RadiEyeTools.organOf(n):null;
- pubScene=extra=>{const patch={structure:pick?pick.userData.name:null,organ:pick?organOfName(pick.userData.name):null,
-  layers:{...want},view:modality,camera:camAngles(),cut:{on:!!(slicing||sv>0),level:+(slicing?sliceT:sv).toFixed(3)}};
+ pubScene=extra=>{/* v259: the selection fields are only published when there is a pick. A publish
+  from a layer, a camera move or a sheet opening has nothing to say about the selection, and
+  writing organ:null there wiped the organ a search hit had just put in the store, which is why
+  the organ sheet opened from search with no picture. A real deselect clears through clear(). */
+  const patch={layers:{...want},view:modality,camera:camAngles(),cut:{on:!!(slicing||sv>0),level:+(slicing?sliceT:sv).toFixed(3)}};
+  if(pick){patch.structure=pick.userData.name;patch.organ=organOfName(pick.userData.name)}
   if(extra)Object.assign(patch,extra);SCENE.set(patch,"model")};
  const samePick=list=>{if(list.length!==pickSet.size)return false;return list.every(n=>{const o=parts.get(n);return o&&pickSet.has(o)})};
  SCENE.on(ev=>{
@@ -737,7 +749,11 @@ const marks=new THREE.Group();S.add(marks);let P=[];
    laySubs.forEach(f=>{try{f()}catch(e){}});pubScene();return true}
  };
  /* v243: seed the record with what the screen already shows, so a tool opened first is never blind */
- SCENE.set({structure:pick?pick.userData.name:null,organ:pick?organOfName(pick.userData.name):null,layers:{...want},view:modality,
+ /* v259: the seed keeps an organ the record already holds. Opening the organ sheet from a search hit
+    starts the 3D engine, and the seed used to write organ:null there, which left the sheet with no
+    picture on that route while the tap route (engine already up) showed one. */
+ const seeded=SCENE.get();
+ SCENE.set({structure:pick?pick.userData.name:seeded.structure,organ:pick?organOfName(pick.userData.name):seeded.organ,layers:{...want},view:modality,
   camera:camAngles(),cut:{on:!!(slicing||sv>0),level:+(slicing?sliceT:sv).toFixed(3)},projection:null,pose:null},"seed");
  window.RadiEyeScene=()=>SCENE.get();
  let last=performance.now(),firstFrame=false,dirty=true;
