@@ -29,3 +29,9 @@
   html body #fr > div:first-child{position:sticky;top:0;z-index:3;background:var(--bg,#0d151c)}
   html body #fr iframe{min-height:920px}
 }
+
+/* v258: the welcome still is drawn with object-fit: cover at object-position 50% 40%, so any box
+   whose shape differs from the picture's crops 60% of the overflow from the top. At 768x1024 that
+   was 383px and the figure had no head. The crop now comes from the bottom, so the head is always
+   in the frame, and the srcset above hands a wide box the landscape picture that fits it. */
+html body #wstill #wstillimg{object-position:50% 0%}
