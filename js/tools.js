@@ -1544,19 +1544,43 @@
     if (r) return r;
     r = document.createElement("div");
     r.id = "lab3";
-    r.innerHTML = '<nav id="labnav" aria-label="Lab tools"></nav>' +
+    r.innerHTML = '<button id="labback" type="button">← Back to the model</button>' +
+      '<p id="labnote" role="status" hidden></p>' +
+      '<nav id="labnav" aria-label="Lab tools"></nav>' +
       '<section id="labmain" aria-label="Mode"></section>' +
       '<aside id="labaside" aria-label="Lessons by bone"></aside>';
     document.body.appendChild(r);
     return r;
   }
 
-  function labSelect(names) {
+  /* v269: this used to return silently in every case that can go wrong - no bridge, no names, no
+     mesh match - so a row could do nothing at all with no word to the student. Each outcome now
+     says what happened, misses are named on screen, and they are logged so the data can be fixed. */
+  function labSay(text) {
+    var n = $("labnote");
+    if (!n) return;
+    n.textContent = text || "";
+    n.hidden = !text;
+  }
+  function labSelect(names, label) {
     var a = api();
-    if (!a || !names || !names.length) return;
-    var have = a.parts().map(function (p) { return p.name; });
+    var what = label ? '"' + label + '"' : "This row";
+    if (!names || !names.length) { labSay(what + " names no structure, so there is nothing to put on the model."); return false; }
+    if (!a) { labSay("The 3D body is not loaded on this screen yet, so " + what + " cannot be shown on it. Open the 3D view to load the body, then come back."); return false; }
+    var have = [];
+    try { have = (a.parts() || []).map(function (p) { return p.name; }); } catch (e) { have = []; }
+    if (!have.length) { labSay("The 3D body is still loading, so " + what + " cannot be shown yet. Try again in a moment."); return false; }
     var hit = names.filter(function (n) { return have.indexOf(n) >= 0; });
-    if (hit.length && a.selectMany) a.selectMany(hit);
+    var miss = names.filter(function (n) { return have.indexOf(n) < 0; });
+    if (miss.length) { try { console.warn("RadiEye lab: no mesh matches " + miss.join(", ") + (label ? " (row: " + label + ")" : "")); } catch (e) {} }
+    if (!hit.length) {
+      labSay("Nothing on the model matches " + names.join(", ") + ", so there is nothing to show. The name is not in the model's part list.");
+      return false;
+    }
+    if (a.selectMany) a.selectMany(hit);
+    if (miss.length) labSay("On the model: " + hit.join(", ") + ". Not found in the model: " + miss.join(", ") + ".");
+    else labSay("");
+    return true;
   }
 
   function renderLab() {
@@ -1635,14 +1659,22 @@
     main.querySelectorAll("[data-lab-case]").forEach(function (b) {
       b.onclick = function () {
         var c = cases()[+b.getAttribute("data-lab-case")];
-        if (c) labSelect((String(c.organ || "") + "").split(/[,;]/).map(function (x) { return x.trim().toLowerCase().replace(/\s+/g, "_"); }).filter(Boolean));
+        if (!c) return;
+        var ok = labSelect((String(c.organ || "") + "").split(/[,;]/).map(function (x) { return x.trim().toLowerCase().replace(/\s+/g, "_"); }).filter(Boolean), c.title);
+        /* v269: "On the model" has to put the model in front of the student; when the selection
+           fails the lab stays and says why, so the row is never a dead button */
+        if (ok) close();
       };
     });
     main.querySelectorAll("[data-lab-joint]").forEach(function (b) {
-      b.onclick = function () { labSelect(JOINT_MESH[b.getAttribute("data-lab-joint")] || []); };
+      b.onclick = function () { var jid = b.getAttribute("data-lab-joint");
+        var ok = labSelect(JOINT_MESH[jid] || [], jid);
+        if (ok) close(); };
     });
     main.querySelectorAll("[data-lab-topic]").forEach(function (b) {
-      b.onclick = function () { labSelect(TOPIC_REGION[b.getAttribute("data-lab-topic")] || []); };
+      b.onclick = function () { var tid = b.getAttribute("data-lab-topic");
+        var ok = labSelect(TOPIC_REGION[tid] || [], tid);
+        if (ok) close(); };
     });
     main.querySelectorAll("[data-lab-open]").forEach(function (b) {
       b.onclick = function () {
@@ -1655,7 +1687,8 @@
       b.onclick = function () {
         var name = b.getAttribute("data-lab-bone");
         var pair = LAB_BONES.filter(function (x) { return x[0] === name; })[0];
-        labSelect(pair ? pair[1] : []);
+        var ok = labSelect(pair ? pair[1] : [], name);
+        if (ok) close();
       };
     });
   }
@@ -1671,8 +1704,10 @@
   }
 
   function openLab() {
+    /* v269: this used to return without a word when window.RadiEye3D was absent, so the screen
+       silently refused to open. It opens now and says what is missing; the rows report the same
+       thing when they are used. */
     var a = api();
-    if (!a) return;
     document.body.classList.remove("h", "w", "x", "tool");
     document.body.classList.add("lab3");
     document.documentElement.setAttribute("data-lab", "1");
@@ -1684,13 +1719,16 @@
     if (d) d.style.display = "none";
     var hm = $("home");
     if (hm) hm.style.display = "none";
-    if (!labBound) {
+    if (!labBound && a && a.onSelect) {
       labBound = true;
       a.onSelect(function () { if (document.body.classList.contains("lab3")) renderLab(); });
     }
+    var lb = $("labback");
+    if (lb && !lb.__wired) { lb.__wired = true; lb.onclick = function () { close(); }; }
     renderLab();
     loadEx().then(renderLab);
-    requestAnimationFrame(function () { if (a.reframe) a.reframe(); });
+    if (!a) labSay("The 3D body is not loaded on this screen yet. The lists work, but a row cannot put anything on the model until the body is loaded - open the 3D view once and come back.");
+    requestAnimationFrame(function () { if (a && a.reframe) a.reframe(); });
   }
 
   /* ---------- Muscle atlas, Teeth, Measurements, Review due -----------------
