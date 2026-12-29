@@ -261,7 +261,13 @@ const MUSCLE_NIGHT=0x9c4433;const nightMats=[];
 function syncNightColors(){const day=document.documentElement.classList.contains("day");
  nightMats.forEach(m=>{m.color.setHex(day?C.muscles:MUSCLE_NIGHT);const t=m.userData.tint||0;if(t)m.color.offsetHSL(0,0,t)})}
 window.__radieyeNight=syncNightColors;
-const want={skin:0,muscles:1,skeleton:1,organs:1,vessels:0};
+/* v262: the body always opens on the muscle layer: muscles on, bones off, no film or sweep, no split.
+   Nothing remembers the previous visit, so every entry starts the same way. */
+const want={skin:0,muscles:1,skeleton:0,organs:0,vessels:0};
+function resetLayers(){Object.keys(want).forEach(function(k){want[k]=k==="muscles"?1:0;
+ const b=document.querySelector('#sheet [data-t="'+k+'"]');if(b)b.setAttribute("aria-pressed",want[k]>0?"true":"false")});
+ bandFocus=null;if(typeof stopSweep=="function")stopSweep(true);
+ laySubs.forEach(function(f){try{f()}catch(e){}});if(typeof pubScene=="function")pubScene()}
 /* v243: the scene every tool reads. start() installs the real publisher once the model is up;
    anything that changes what the student is looking at calls it. */
 let pubScene=()=>{};
@@ -304,7 +310,7 @@ function screenIn(s){
  const el=document.querySelector(SCREEN_SEL[s]||"#home");if(!el)return;
  el.classList.remove("scr-in");void el.offsetWidth;el.classList.add("scr-in");
  el.addEventListener("animationend",function(){el.classList.remove("scr-in")},{once:true})}
-function go(s){screen=s;if(s=="anat")need3D();const v={welcome:"w",home:"h",anat:""}[s];document.body.className=v===undefined?"x"+(s=="search"?" find":" list"):v;
+function go(s){screen=s;if(s=="anat"){need3D();resetLayers()}const v={welcome:"w",home:"h",anat:""}[s];document.body.className=v===undefined?"x"+(s=="search"?" find":" list"):v;
  if(ctlRef){ctlRef.autoRotate=s=="welcome"&&!matchMedia("(prefers-reduced-motion: reduce)").matches;ctlRef.autoRotateSpeed=1.2}
  if(s!="anat"){measuring=false;$("angle").setAttribute("aria-pressed",false);stopSweep(true)}
  if(v===undefined){title();if(GROUPS[s]){$("list").replaceChildren(...GROUPS[s].map(k=>btn(k,()=>open_(k))),...(s=="tools"?[btn(SEX=="male"?"female":"male",()=>location.search="?sex="+(SEX=="male"?"female":"male"))]:[]));$("list").scrollTop=0;requestAnimationFrame(listCue)}}
