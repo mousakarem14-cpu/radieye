@@ -3348,3 +3348,12 @@ html.re-embed[data-theme="light"] body :is(.chip.on,.chip[aria-pressed="true"],.
    controls, so the panel and its toggle do not belong on it. */
 html[data-poses="1"] #viewer.active .vpanel{display:none!important}
 html[data-poses="1"] #sheet-toggle{display:none!important}
+
+/* v277: on the poses screen the plate takes the height the joystick bar leaves, and the sweep chip
+   moves out of the plate into the section's flow, so nothing floats over the body. */
+html[data-poses="1"] .pose-plate-wrap{height:calc(100dvh - 102px - var(--jbar,120px))!important;min-height:220px}
+/* the X-ray sweep is an imaging control, not a pose control: on the poses screen the plate fills
+   the viewport, so a chip inside it would sit on the body */
+html[data-poses="1"] #sweep-btn{display:none!important}
+html[data-poses="1"] #sh-sec-model #sh-blend{order:2}
+html[data-poses="1"] #sh-sec-model .dx-entry{order:3}

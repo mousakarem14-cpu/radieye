@@ -6458,7 +6458,7 @@ document.addEventListener("DOMContentLoaded", function () {
     if (!document.getElementById("jstick-css")) {
       var st = document.createElement("style");
       st.id = "jstick-css";
-      st.textContent = ["/* v255: the joint joystick, docked under the canvas so it never covers the body. */", "#jstick{position:fixed;left:0;right:0;bottom:0;z-index:62;display:flex;align-items:center;gap:10px;flex-wrap:wrap;", "  margin:0;padding:14px 12px calc(12px + env(safe-area-inset-bottom,0px));border-radius:16px 16px 0 0;", "  box-shadow:0 -10px 30px rgba(0,0,0,.45);cursor:pointer}", "#jstick::before{content:\"\";position:absolute;top:6px;left:50%;transform:translateX(-50%);width:44px;height:4px;", "  border-radius:99px;background:rgba(127,201,220,.5)}", "  padding:8px 10px;border-radius:14px;background:rgba(12,20,28,.86);border:1px solid rgba(127,201,220,.22);", "  color:#eaf3f6;font:inherit;font-size:12px}", "#jstick #jname{display:block;flex:1 1 130px;min-width:120px;text-align:start;background:none;border:0;", "  color:#eaf3f6;font:inherit;font-weight:650;font-size:12.5px;padding:2px 0;cursor:pointer}", "#jstick #jname b{display:block;font-size:12.5px}", "#jstick #jname span{display:block;font-size:11px;color:#9fb6c2;margin-top:2px}", "#jstick #jpad{position:relative;width:104px;height:104px;flex:0 0 104px;border-radius:12px;", "  border:1px solid rgba(127,201,220,.25);", "  background:radial-gradient(circle at 50% 50%,rgba(127,201,220,.10),rgba(127,201,220,.02));touch-action:none;cursor:grab}", "#jstick #jpad i{position:absolute;background:rgba(127,201,220,.28)}", "#jstick #jkx{left:8px;right:8px;top:50%;height:1px}", "#jstick #jky{top:8px;bottom:8px;left:50%;width:1px}", "#jstick #jknob{position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;", "  background:#7fc9dc;box-shadow:0 0 0 4px rgba(127,201,220,.18)}", "#jstick #jread{flex:1 1 120px;min-width:110px;line-height:1.35}", "#jstick #jread .jsrc{display:block;margin-top:4px;color:#9fb6c2;font-size:10.5px}", "#jstick .jbrk{display:block;margin-top:3px;color:#ffb37a;font-style:normal;font-size:11px}", "#jstick .jwarn{display:block;margin-top:3px;color:#9fb6c2;font-style:normal;font-size:11px}", "#jstick #jlist{position:fixed;left:0;right:0;bottom:var(--jbar,120px);z-index:61;max-height:56vh;overflow:auto;display:grid;", "  grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:2px;padding:12px 12px 16px;", "  background:rgba(9,16,22,.985);border-top:1px solid rgba(127,201,220,.28);box-shadow:0 -14px 34px rgba(0,0,0,.5);", "  transform:translateY(112%);transition:transform .26s ease}", "#jstick #jlist[data-open=\"1\"]{transform:translateY(0)}", "#jstick #jlist button{text-align:start;background:none;border:0;color:#cfe3ea;font:inherit;font-size:11.5px;", "  padding:5px 6px;border-radius:8px;cursor:pointer}", "#jstick #jlist button[aria-selected=\"true\"]{background:rgba(127,201,220,.16);color:#fff}","#jstick .jbadge{font-style:normal;font-size:10px;color:#8fb0bd;margin-inline-start:6px}","#jstick .jbadge.can{color:#ffb37a}","#jstick #jnote{flex:1 1 100%;margin:6px 0 0;color:#ffb37a;font-size:11px;line-height:1.35}","#jstick #jnote[hidden]{display:none}"].join("\n");
+      st.textContent = ["/* v255: the joint joystick, docked under the canvas so it never covers the body. */", "#jstick{position:fixed;left:0;right:0;bottom:0;z-index:62;display:flex;align-items:center;gap:10px;flex-wrap:wrap;", "  margin:0;padding:14px 12px calc(12px + env(safe-area-inset-bottom,0px));border-radius:16px 16px 0 0;background:#0b1016;", "  box-shadow:0 -10px 30px rgba(0,0,0,.45);cursor:pointer}", "#jstick::before{content:\"\";position:absolute;top:6px;left:50%;transform:translateX(-50%);width:44px;height:4px;", "  border-radius:99px;background:rgba(127,201,220,.5)}", "#jstick #jname{display:block;flex:1 1 130px;min-width:120px;text-align:start;background:none;border:0;", "  color:#eaf3f6;font:inherit;font-weight:650;font-size:12.5px;padding:2px 0;cursor:pointer}", "#jstick #jname b{display:block;font-size:12.5px}", "#jstick #jname span{display:block;font-size:11px;color:#9fb6c2;margin-top:2px}", "#jstick #jpad{position:relative;width:104px;height:104px;flex:0 0 104px;border-radius:12px;", "  border:1px solid rgba(127,201,220,.25);", "  background:radial-gradient(circle at 50% 50%,rgba(127,201,220,.10),rgba(127,201,220,.02));touch-action:none;cursor:grab}", "#jstick #jpad i{position:absolute;background:rgba(127,201,220,.28)}", "#jstick #jkx{left:8px;right:8px;top:50%;height:1px}", "#jstick #jky{top:8px;bottom:8px;left:50%;width:1px}", "#jstick #jknob{position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;", "  background:#7fc9dc;box-shadow:0 0 0 4px rgba(127,201,220,.18)}", "#jstick #jread{flex:1 1 120px;min-width:110px;line-height:1.35}", "#jstick #jread .jsrc{display:block;margin-top:4px;color:#9fb6c2;font-size:10.5px}", "#jstick .jbrk{display:block;margin-top:3px;color:#ffb37a;font-style:normal;font-size:11px}", "#jstick .jwarn{display:block;margin-top:3px;color:#9fb6c2;font-style:normal;font-size:11px}", "#jstick #jlist{position:fixed;left:0;right:0;bottom:var(--jbar,120px);z-index:61;max-height:56vh;overflow:auto;display:grid;", "  grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:2px;padding:12px 12px 16px;", "  background:rgba(9,16,22,.985);border-top:1px solid rgba(127,201,220,.28);box-shadow:0 -14px 34px rgba(0,0,0,.5);", "  transform:translateY(140%);opacity:0;visibility:hidden;pointer-events:none;transition:transform .26s ease,opacity .18s ease}", "#jstick #jlist[data-open=\"1\"]{transform:translateY(0);opacity:1;visibility:visible;pointer-events:auto}", "#jstick #jlist button{text-align:start;background:none;border:0;color:#cfe3ea;font:inherit;font-size:11.5px;", "  padding:5px 6px;border-radius:8px;cursor:pointer}", "#jstick #jlist button[aria-selected=\"true\"]{background:rgba(127,201,220,.16);color:#fff}","#jstick .jbadge{font-style:normal;font-size:10px;color:#8fb0bd;margin-inline-start:6px}","#jstick .jbadge.can{color:#ffb37a}","#jstick #jnote{flex:1 1 100%;margin:6px 0 0;color:#ffb37a;font-size:11px;line-height:1.35}","#jstick #jnote[hidden]{display:none}"].join("\n");
       document.head.appendChild(st);
     }
     /* v265: the plate gets a block of its own so the card and joystick can sit under it */
@@ -6493,6 +6493,24 @@ document.addEventListener("DOMContentLoaded", function () {
     /* v274: the bar is the handle. One tap anywhere on it opens the strip of choices, another tap
        closes it, and choosing a joint does not close it. The shared component owns that behaviour
        so every strip and menu in the app behaves the same way. */
+    /* v277: the plate takes the height the bar leaves, and the bar's own height is published on the
+       root so the plate does not have to guess it. */
+    try {
+      /* the space the bar really takes, measured from its top edge to the bottom of the screen: the
+         bar is fixed inside a positioned ancestor, so its own height is not that number */
+      var h = Math.round(window.innerHeight - wrap.getBoundingClientRect().top);
+      document.documentElement.style.setProperty("--jbar", h + "px");
+    } catch (e) {}
+    /* v277: the bar's height changes when the readout wraps, and the plate is sized from it, so it
+       is kept in step rather than measured once */
+    try {
+      if (window.ResizeObserver) {
+        new ResizeObserver(function () {
+          var hh = Math.round(window.innerHeight - wrap.getBoundingClientRect().top);
+          document.documentElement.style.setProperty("--jbar", hh + "px");
+        }).observe(wrap);
+      }
+    } catch (e) {}
     jEls.list.removeAttribute("hidden");
     jEls.list.setAttribute("data-open", "0");
     try {
@@ -6500,7 +6518,9 @@ document.addEventListener("DOMContentLoaded", function () {
       jEls.toggle = window.RadiEyeToggle ? window.RadiEyeToggle.attach({
         panel: jEls.list, handle: wrap, initial: false, label: "Joints",
         onChange: function (open) {
-          jEls.list.style.setProperty("--jbar", Math.round(wrap.offsetHeight || 120) + "px");
+          var hh = Math.round(window.innerHeight - wrap.getBoundingClientRect().top);
+          jEls.list.style.setProperty("--jbar", hh + "px");
+          try { document.documentElement.style.setProperty("--jbar", hh + "px"); } catch (e) {}
           jEls.name.setAttribute("aria-expanded", open ? "true" : "false");
         }
       }) : null;
