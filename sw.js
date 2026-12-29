@@ -1,5 +1,5 @@
 // RadiEye service worker. Bump CACHE whenever index.html, vendor files or models change.
-const CACHE = "radieye-home-d078fc0d8c";
+const CACHE = "radieye-home-4aaf6245d4";
 /* v172: the models get their own cache. A model file only changes when its name changes, so a version bump
    has no reason to throw 22 MB of GLBs away: CACHE is cleared on activate, MODEL_CACHE is not. The precache
    list below is unchanged - it is split at install time, not rewritten. */
@@ -38,6 +38,7 @@ const CORE = [
   "./icons/logo-mark-light.png",
   "./icons/logo-full-dark.png", "./icons/logo-full-light.png", "./css/identity.css", "./css/identity-screens.css", "./css/tracks.css", "./css/model-first.css", "./js/tracks.js", "./screenshots/body-still.png",
   "./css/d3.css",
+  "./css/23-v253.css",
   "./js/ar-dicts.js",
   "./js/feedback.js",
   "./css/feedback.css",

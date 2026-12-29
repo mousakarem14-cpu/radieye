@@ -7,8 +7,8 @@
 
 @media (min-width:900px){
   /* the rail: below the Help chip (100 + 44) and never taller than the space left under it */
-  #sheet{top:190px;bottom:auto;transform:none;max-height:calc(100vh - 300px);overflow:auto;overscroll-behavior:contain}
+  #sheet{top:190px;bottom:auto;transform:none;max-height:calc(100vh - 220px);overflow:auto;overscroll-behavior:contain}
   /* the Body Lab: its first column starts past the rail, its top below the chip */
   #lab3:not([hidden]){padding-inline-start:172px;padding-block-start:180px}
-  #labnav{max-height:calc(100vh - 380px);overflow:auto}
+  #labnav{max-height:calc(100vh - 230px);overflow:auto}
 }
