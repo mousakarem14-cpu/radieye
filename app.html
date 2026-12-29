@@ -22,8 +22,8 @@
   document.documentElement.setAttribute("data-theme-choice", stored);
 })();
 </script>
-<meta name="radieye-build" content="v289 · 2026-12-29 21:21 UTC · d7fe94c">
-<script>window.RADIEYE_BUILD="v289 · 2026-12-29 21:21 UTC · d7fe94c";</script>
+<meta name="radieye-build" content="v289 · 2026-12-29 21:25 UTC · 252e229">
+<script>window.RADIEYE_BUILD="v289 · 2026-12-29 21:25 UTC · 252e229";</script>
 <title>RadiEye v230 — Anatomy &amp; Medical Imaging</title>
 <meta name="description" content="Interactive anatomy and medical imaging reference: a 3D body, X-ray, CT, MRI and ultrasound views, and patient positioning. For teaching, not for diagnosis.">
 <link rel="manifest" href="./manifest.webmanifest">
@@ -6651,9 +6651,12 @@ document.addEventListener("DOMContentLoaded", function () {
       if (cut > 0) l.style.height = cut + "px";
       /* the header says how much of the open group is on screen, so a scroll region is never a
          silent one. The total is read from the attribute, never from the text we overwrite. */
-      var shown = 0;
+      /* count what the eye can see: rows only (headers are not joints), against the list's own
+         bottom edge after the trim, with a couple of pixels of tolerance for subpixel rounding */
+      var shown = 0, lBottom = l.getBoundingClientRect().bottom;
       for (var k = 0; k < kids.length; k++) {
-        if (kids[k].getBoundingClientRect().bottom - top0 <= cut + 1) shown++;
+        if (!kids[k].classList.contains("jrow")) continue;
+        if (kids[k].getBoundingClientRect().bottom <= lBottom + 2) shown++;
       }
       var head = l.querySelector('.jgrp[aria-expanded="true"]');
       if (head) {
