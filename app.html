@@ -23,6 +23,8 @@
 })();
 </script>
 <title>RadiEye v230 — Anatomy &amp; Medical Imaging</title>
+<meta name="radieye-build" content="v284 · 29 Dec 2026 · __BUILD__">
+<script>window.RADIEYE_BUILD="v284 · 29 Dec 2026 · __BUILD__";</script>
 <meta name="description" content="Interactive anatomy and medical imaging reference: a 3D body, X-ray, CT, MRI and ultrasound views, and patient positioning. For teaching, not for diagnosis.">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
@@ -1083,6 +1085,11 @@ document.addEventListener("DOMContentLoaded", function () {
     const panel = document.createElement("div"); panel.className = "mpanel";
     const x = document.createElement("button"); x.type = "button"; x.id = "menu-close"; x.textContent = "✕ Close";
     x.addEventListener("click", closeMenu); panel.appendChild(x);
+    /* v284: a build line a phone can read without dev tools, so a version argument is settled by
+       reading it back rather than by guessing which copy is on the device. */
+    const bst = document.createElement("p"); bst.className = "buildstamp";
+    bst.textContent = "Build " + (window.RADIEYE_BUILD || "unknown");
+    panel.appendChild(bst);
     /* v141: Cases lives in Learn, and the list is grouped by what the reader came to do. */
     const GROUPS = [["Cases and practice", ["guess", "cases", "quickquiz"]], ["Read", ["ladders", "positioning", "physio", "topics", "articles"]], ["Tools", ["viewer", "dicom"]], ["Settings and about", ["appearance", "effects", "sources", "credits", "privacy"]]];
     const AR_GROUP = ["", "", "", ""];
@@ -6150,6 +6157,10 @@ document.addEventListener("DOMContentLoaded", function () {
   document.querySelectorAll("[data-tab]").forEach((b) => b.addEventListener("click", () => {
     document.querySelectorAll("[data-tab]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
     ["layers", "pose", "img"].forEach((t) => $("tab-" + t).classList.toggle("hide", t !== b.dataset.tab));
+    /* v284: the poses rules are scoped to html[data-poses="1"], and that marker used to be set only
+       when the page was loaded with #tool=poses. A student who opens the pose tools from inside the
+       app therefore got the unfixed screen. The marker now follows the screen itself. */
+    syncPosesMarker();
     /* v96: on a wide, short screen the viewer is the smallest thing in the Imaging tab and the pose
        controls are irrelevant there, so the plate gets the height instead of a 328 px strip. */
     document.body.classList.toggle("tab-img", b.dataset.tab === "img");
@@ -6166,6 +6177,36 @@ document.addEventListener("DOMContentLoaded", function () {
     if (b.dataset.tab === "img") syncBlendUI();
   }));
 
+  function syncPosesMarker() {
+    try {
+      /* the tab handler sets aria-pressed on the chips, so that is the screen's own state; the panel
+         has to be open as well, or a remembered tab would leave the marker on with the sheet closed */
+      var chip = document.querySelector('[data-tab="pose"]');
+      var pressed = !!(chip && chip.getAttribute("aria-pressed") === "true");
+      var panel = document.querySelector(".vpanel");
+      var open = !(panel && panel.classList.contains("collapsed"));
+      var on = (window.__tool === "poses") || (pressed && open);
+      var r = document.documentElement;
+      if (on) r.setAttribute("data-poses", "1"); else r.removeAttribute("data-poses");
+    } catch (e) {}
+  }
+  window.__syncPosesMarker = syncPosesMarker;
+  /* v284: the marker is recomputed from the screen itself whenever any class changes, so every way
+     in and out of the pose screen is covered, not just the ones that call it. The call is coalesced
+     into one frame so a burst of class writes costs one check. */
+  (function watchPosesMarker() {
+    var queued = false;
+    function again() {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(function () { queued = false; syncPosesMarker(); });
+    }
+    try {
+      new MutationObserver(again).observe(document.documentElement, { subtree: true, attributes: true, attributeFilter: ["class", "hidden", "style"] });
+    } catch (e) {}
+    document.addEventListener("DOMContentLoaded", syncPosesMarker);
+    syncPosesMarker();
+  })();
   document.querySelectorAll("#tab-pose button, #tab-pose [data-preset]").forEach((b) => b.addEventListener("click", () => { if (viewer) viewer.preparePose(); }, { capture: true }));
   document.querySelectorAll("#tab-pose input[type=range]").forEach((r) => r.addEventListener("pointerdown", () => { if (viewer) viewer.preparePose(); }, { capture: true, passive: true }));
 
@@ -13529,8 +13570,8 @@ window.showRadiEyeToast = function(msg) {
     });
     return sheetEl;
   }
-  function sheetOpen() { sheetBuild().classList.add("on"); }
-  function sheetClose() { if (sheetEl) sheetEl.classList.remove("on"); }
+  function sheetOpen() { sheetBuild().classList.add("on"); try { window.__syncPosesMarker && window.__syncPosesMarker(); } catch (e) {} }
+  function sheetClose() { if (sheetEl) sheetEl.classList.remove("on"); try { window.__syncPosesMarker && window.__syncPosesMarker(); } catch (e) {} }
   function toolsTrigger() {
     var row = doc.getElementById("sh-canvas-actions");
     if (!row || row.querySelector(".sh-tools-btn")) return;
@@ -13792,6 +13833,7 @@ html[data-poses="1"] #sh-blend, html[data-poses="1"] .dx-entry{display:none!impo
 /* v283: the sheet's other sections are not part of this screen either. The imaging panel in
    particular was drawn inside the plate and covered the model from mid-thigh down. */
 html[data-poses="1"] #sh-sec-imaging, html[data-poses="1"] #sh-sec-desc, html[data-poses="1"] #sh-sec-tools{display:none!important}
+.mpanel .buildstamp{order:99;margin:10px 2px 2px;font-size:10.5px;line-height:1.35;color:#7f96a3;letter-spacing:.02em}
 html[data-poses="1"] h3.sh-sec-h{position:relative;z-index:6;margin:0 10px -14px;padding:5px 8px;border-radius:10px;background:rgba(11,16,22,.86);box-shadow:0 2px 10px rgba(0,0,0,.35)}
 </style>
 </body>

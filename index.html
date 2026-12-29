@@ -1,6 +1,8 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>RadiEye Anatomy</title>
+<meta name="radieye-build" content="v284 · 29 Dec 2026 · __BUILD__">
+<script>window.RADIEYE_BUILD="v284 · 29 Dec 2026 · __BUILD__";</script>
 <script>window.RADIEYE_BUILD="radieye-home-v43";
 /* one mark, one still, both chosen from the theme already on <html> before anything is fetched */
 function setHomeStill(){var el=document.getElementById("homestill");if(!el)return;
@@ -252,7 +254,7 @@ const $=i=>document.getElementById(i),Q=s=>document.querySelectorAll(s);
 const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
 const SEX=new URLSearchParams(location.search).get("sex")==="female"?"female":"male";
 const T={en:{skin:"Skin",muscles:"Muscles",skeleton:"Bones",organs:"Organs",vessels:"Vessels",more:"Tools",cases:"Cases",learn:"Learning",img:"Imaging",anat:"Anatomy",home:"Home",day:"Day",night:"Night",reset:"Reset view",front:"Front",side:"Side",back_v:"Back",angle:"Angle",lite:"Lite",xray:"X-ray",iso:"Isolate",search:"Search",ph:"Search a part…",close:"Close",backmodel:"← Back to model",loading:"Loading the body…",fail:"The 3D body could not load on this device.",tap:"Tap 3 points: end, corner, end",approx:"° (approximate, on the model)",nox:"X-ray view needs a newer graphics chip.",
- layers:"3D layers",poses:"Poses and movement",imaging:"3D imaging",dicom:"DICOM viewer",ladders:"Modality ladders",positioning:"Imaging positions",lab:"Imaging lab",quiz:"Quiz",spotter:"Spotter",topics:"Topics",articles:"Articles",physio:"Movement",progress:"Progress",female:"Female model",male:"Male model",cta:"Tap the figure to enter",cr_t:"Credits and licences",cr_b:"3D model: BodyParts3D (DBCLS), CC BY 4.0, adapted with MakeHuman (CC0) and Open Anatomy 3D. Images and cases keep their own licences.",cr_l:"Full attribution list",positions:"Imaging positions",scrollmore:"Scroll for more",enter:"Enter the body",wline:"A 3D body and its imaging, for students of anatomy and radiology.",fmodel:"Female model",mmodel:"Male model",underfinger:"Under your finger",nearest:"nearest"}};
+ layers:"3D layers",poses:"Poses and movement",imaging:"3D imaging",dicom:"DICOM viewer",ladders:"Modality ladders",positioning:"Imaging positions",lab:"Imaging lab",teeth:"Teeth",quiz:"Quiz",spotter:"Spotter",topics:"Topics",articles:"Articles",physio:"Movement",progress:"Progress",female:"Female model",male:"Male model",cta:"Tap the figure to enter",cr_t:"Credits and licences",cr_b:"3D model: BodyParts3D (DBCLS), CC BY 4.0, adapted with MakeHuman (CC0) and Open Anatomy 3D. Images and cases keep their own licences.",cr_l:"Full attribution list",positions:"Imaging positions",scrollmore:"Scroll for more",enter:"Enter the body",wline:"A 3D body and its imaging, for students of anatomy and radiology.",fmodel:"Female model",mmodel:"Male model",underfinger:"Under your finger",nearest:"nearest"}};
 let cine=false,setSplit=()=>{},lang=(store.get("radieye_lang")==="ar"?"ar":"en"),pick=null,pickSet=new Set(),goal=null,iso=null,measuring=false,screen="welcome",G={},bandFocus=null,frameD=0;const selSubs=[],laySubs=[];
 T.ar=Object.assign(T.ar||{},AR_UI||{});T.ar.scrollmore=T.ar.scrollmore||"مرّر للمزيد";T.ar.underfinger=T.ar.underfinger||"تحت إصبعك";T.ar.nearest=T.ar.nearest||"الأقرب";T.ar.enter=T.ar.enter||"ادخل إلى الجسم";T.ar.wline=T.ar.wline||"جسم ثلاثي الأبعاد وتصويره الطبي لطلبة التشريح والأشعة.";T.ar.fmodel=T.ar.fmodel||"النموذج الأنثوي";T.ar.mmodel=T.ar.mmodel||"النموذج الذكوري";
 const t=k=>(T[lang]&&T[lang][k])||T.en[k]||k;
@@ -759,9 +761,33 @@ const marks=new THREE.Group();S.add(marks);let P=[];
   if(!hit.length){const s=id.replace(/s$/,"");hit=names.filter(n=>n===s||n.indexOf(s+"_")===0)}
   if(!hit.length)return false;
   return hit.length===1?window.RadiEye3D.select(hit[0]):window.RadiEye3D.selectMany(hit)};
+ let dentalP=null;
  window.RadiEye3D={
   selected:()=>pick?{name:pick.userData.name,label:label(pick.userData.name),sys:sysOf(pick.userData.name),layer:pick.userData.layer}:null,
   parts:()=>[...parts].map(([n,o])=>({name:n,label:label(n),sys:sysOf(n)||o.userData.layer})),
+  /* v284: the dental layer. The body ships the teeth as one fused mesh, so a single tooth cannot be
+     put on the model; teeth.glb holds each tooth as its own mesh, named tooth_11 to tooth_48 in FDI
+     numbering. Loaded the first time the Teeth tool asks for it, never at load: it is 1.08 MB and
+     nothing else needs it. Returns the number of teeth added, 0 if the file did not load. */
+  dental:()=>{
+   if(!dentalP) dentalP=(async()=>{
+    try{
+     const g=await L.loadAsync("./models/v86/teeth.glb"), root=g.scene, add=[];
+     root.traverse(o=>{ if(o.isMesh && /^tooth_\d\d$/.test((o.name||"").trim())) add.push(o); });
+     const host=(parts.get("teeth")&&parts.get("teeth").parent)||body;
+     add.forEach(o=>{
+      const nm=o.name.trim();
+      if(!o.geometry.attributes.normal) o.geometry.computeVertexNormals();
+      o.material=new THREE.MeshStandardMaterial({color:C.skeleton,roughness:1,metalness:0});
+      o.userData.name=nm; o.userData.layer="skeleton";
+      host.add(o); parts.set(nm,o);
+     });
+     const fused=parts.get("teeth"); if(fused) fused.visible=false;
+     pubScene(); return add.length;
+    }catch(e){ return 0 }
+   })();
+   return dentalP;
+  },
   select:n=>{const o=parts.get(n);if(o){select(o,true);return true}return false},
   /* v232: an organ is several meshes (both kidneys, both lungs); the lab selects the whole organ */
   selectMany:names=>{
@@ -901,6 +927,8 @@ const GROUP_MENU={
  b.lastChild.textContent=c.t;b.lastChild.dataset.en=c.t;b.dataset.group=c.k;
  b.onclick=()=>{showMenu(false);openGroup(c.k)};$("bubbles").append(b)});
 window.__radieyeT=t;
+/* v284: the build line, readable on a phone without dev tools */
+(function(){var m=document.getElementById("menu");if(!m)return;var p=document.createElement("p");p.id="buildstamp";p.textContent="Build "+(window.RADIEYE_BUILD||"unknown");p.style.cssText="margin:8px 14px 14px;font-size:10.5px;line-height:1.35;color:#7f96a3;letter-spacing:.02em";m.appendChild(p);})();
 function trAll(){Q("[data-en]").forEach(function(e){var en=e.dataset.en;e.textContent=(T[lang]&&T[lang][en])||en})}
 function openGroup(k){
  const g=GROUP_MENU[k];if(!g)return;

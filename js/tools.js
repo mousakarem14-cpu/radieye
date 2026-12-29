@@ -1832,19 +1832,45 @@
       return '<button type="button" data-tooth="' + n + '" aria-pressed="' + (toothSel === n) + '">' + n + "</button>";
     }).join("") + "</p>";
   }
+  /* v284: the model ships the teeth as one fused mesh. teeth.glb holds each tooth on its own, and
+     index.html loads it the first time this tool asks, so the picker can put one tooth on the model
+     instead of the whole set. Until it arrives the tool says what it has. */
+  function toothParts() {
+    var a = api();
+    if (!a || !a.parts) return [];
+    return a.parts().filter(function (p) { return /^tooth_\d\d$/.test(p.name); });
+  }
+  function pickTooth(n) {
+    var a = api();
+    if (!a || !a.selectMany) return false;
+    /* third molars are in the FDI grid but not in this mesh set: say so instead of doing nothing */
+    return !!a.selectMany(["tooth_" + n]);
+  }
   function renderTeeth() {
     var body = $("dbody");
     if (!body) return;
-    var a = api(), has = !!(a && a.parts && a.parts().some(function (p) { return p.name === "teeth"; }));
-    var one = toothSel ? ("FDI " + toothSel + ": " + FDI_QUAD[Math.floor(toothSel / 10)] + ", " + FDI_POS[toothSel % 10] + ".") : "No tooth selected.";
+    var a = api(), tp = toothParts(), has = tp.length > 0;
+    var selPart = toothSel ? tp.filter(function (p) { return p.name === "tooth_" + toothSel; })[0] : null;
+    var one = toothSel
+      ? ("FDI " + toothSel + ": " + FDI_QUAD[Math.floor(toothSel / 10)] + ", " + FDI_POS[toothSel % 10] + "." +
+         (selPart ? " On the model now: " + selPart.label + "." : (has ? " This tooth is not in this model's mesh set." : "")))
+      : "No tooth selected.";
     body.innerHTML = '<p class="dsel">Two arches in FDI numbering. Pick a tooth.</p>' +
       '<div class="fdi">' + toothRow(FDI_UP) + toothRow(FDI_LO) + "</div>" +
       '<p class="dnote">' + one + "</p>" +
-      '<p class="dnote">This build holds the teeth as one structure on the model' + (has ? "" : ", and that structure was not found") +
-      ". It holds no per-tooth data: no root count, no eruption dates, no per-tooth imaging.</p>" +
-      (has ? '<button type="button" id="thshow">Show the teeth on the model</button>' : "");
+      (has
+        ? '<p class="dnote">28 teeth, each one its own mesh on the model, numbered in FDI. The name is per tooth. Root count, eruption dates and per-tooth imaging are not in this build.</p>'
+        : '<p class="dnote">Loading the teeth as separate meshes. If they do not arrive, this build holds them as one structure and cannot put a single tooth on the model.</p>') +
+      (has ? '<button type="button" id="thshow">Show the whole set on the model</button>' : "");
     body.querySelectorAll("[data-tooth]").forEach(function (b) {
-      b.onclick = function () { toothSel = +b.getAttribute("data-tooth"); renderTeeth(); };
+      b.onclick = function () {
+        toothSel = +b.getAttribute("data-tooth");
+        if (a && a.dental && !toothParts().length) {
+          a.dental().then(function () { pickTooth(toothSel); renderTeeth(); });
+          return;
+        }
+        pickTooth(toothSel); renderTeeth();
+      };
     });
     var sh = $("thshow");
     if (sh) sh.onclick = function () { if (window.RadiEye3D && window.RadiEye3D.selectMany) window.RadiEye3D.selectMany(["teeth"]); };
@@ -1857,6 +1883,8 @@
     var t = $("dtitle"); if (t) t.textContent = "Teeth";
     var c = $("dclose"); if (c) c.onclick = close;
     renderTeeth();
+    /* the dental layer is 1.08 MB: it is fetched when this tool opens, not at load */
+    if (a.dental && !toothParts().length) a.dental().then(function () { renderTeeth(); });
     requestAnimationFrame(function () { if (a.reframe) a.reframe(); });
   }
 
