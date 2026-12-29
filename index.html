@@ -99,6 +99,17 @@ html.day{--a:#2e7f98;color-scheme:light}html.day #welcome{text-shadow:0 1px 8px 
 
 canvas{transition:opacity .6s,transform .8s cubic-bezier(.2,.8,.2,1)}body.w canvas{transform:translateY(-11%) scale(.74)}
 header button,#tools button,#card button{min-height:44px}
+/* v251: the start screen said nothing and offered no way in, and in night its picture read as a
+   blank page. It now carries a name, one line and one button, and the night picture is lifted. */
+#welcome{display:grid;justify-items:center;gap:10px;text-align:center;max-width:min(560px,92vw);margin:0 auto}
+#welcome h1{margin:0;font-size:clamp(24px,7vw,40px);font-weight:800;letter-spacing:-.6px;text-shadow:0 2px 18px rgba(0,0,0,.55)}
+#welcome p{margin:0;font-size:14px;line-height:1.5;max-width:36ch;opacity:.92;text-shadow:0 1px 12px rgba(0,0,0,.6)}
+#welcome #wenter{margin-top:6px;font-size:15px;padding:13px 22px;min-height:48px;font-weight:700}
+html.day #welcome h1,html.day #welcome p{text-shadow:0 1px 10px rgba(255,255,255,.9)}
+html:not(.day) #wstill img{filter:brightness(1.35) contrast(1.04)}
+html:not(.day) #wstill::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,12,18,.15),rgba(4,12,18,.55));pointer-events:none}
+#sexbadge{position:fixed;inset-inline-start:12px;top:calc(152px + env(safe-area-inset-top,0px));font-style:normal;font-size:10.5px;letter-spacing:1.2px;text-transform:uppercase;opacity:.7;padding:4px 9px;border:1px solid var(--line);border-radius:999px;pointer-events:none;z-index:5}
+#sexbadge[hidden]{display:none}
 /* v250: the header is 82px tall at 390 and 96px at 1280, so a column starting at 62 or 70 ran
    under it: in Arabic the first view chip sat on the language button. Both start at 104 now. */
 #tools{right:auto;inset-inline-end:10px;top:calc(104px + env(safe-area-inset-top,0px))}
@@ -195,12 +206,16 @@ html.day #menu{background:rgba(233,242,244,.93)}html.day #bubbles i{background:#
 <script>/* one still, the theme in use; and never a blank screen if it cannot be fetched */
 setStill();</script>
 </div>
-<div id="ov"><div id="welcome"></div><script>(function(){setLogo()})();</script>
+<div id="ov"><div id="welcome">
+<h1 id="wtitle" dir="auto">RadiEye Anatomy</h1>
+<p id="wline" dir="auto">A 3D body and its imaging, for students of anatomy and radiology.</p>
+<button id="wenter" type="button" data-t="enter">Enter the body</button>
+</div><script>(function(){setLogo()})();</script>
 <div id="menu" role="dialog" aria-modal="true" aria-label="All tools" hidden><button id="mc" aria-label="Close menu">✕</button><div id="bubbles"></div>
 <div id="grid" hidden></div></div>
 <div id="shell"><h2 id="st" dir="auto"></h2><div id="find"><input id="q" type="search" aria-label="Search" placeholder="Search a part…"><div id="hits"></div></div><div id="list"></div><div id="listcue" aria-hidden="true"></div></div></div>
 <div id="tools"><button data-v="0" data-t="front">Front</button><button data-v="1" data-t="side">Side</button><button data-v="2" data-t="back_v">Back</button><button id="sweep" aria-pressed="false" data-t="xray">X-ray</button><button id="angle" aria-pressed="false" data-t="angle">Angle</button><button id="perf" aria-pressed="false" data-t="lite">Lite</button><button id="reset" data-t="reset" type="button">Reset view</button></div><div id="read" role="status"></div>
-<header id="hd"><a id="brand" href="#" aria-label="RadiEye Anatomy"><img id="lgmark" src="./icons/radieye-logo.jpg" alt="RadiEye Anatomy" decoding="async"></a><nav id="nav" aria-label="Main"><button type="button" data-grp="lab3d">Anatomy</button><button type="button" data-grp="imaging">Imaging</button><button type="button" data-grp="radiation">Radiation</button><button type="button" data-grp="cases">Cases</button><button type="button" data-grp="learning">Learning</button><button type="button" data-grp="progress">Progress</button></nav><div id="hright"><button id="sbtn" type="button" aria-label="Search a part"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="./icons/ic-search.svg#ic-search"></use></svg><span data-en="Search">Search</span></button><button id="day" type="button" aria-label="Day or night"><span id="daylbl">Night</span></button><button id="lang" type="button" aria-label="Language" style="padding:9px 4px">EN</button><button id="back" data-t="home" type="button">Home</button><button id="mb" aria-haspopup="dialog" aria-expanded="false" type="button"><span data-en="Menu">Menu</span></button></div></header>
+<header id="hd"><i id="sexbadge" hidden></i><a id="brand" href="#" aria-label="RadiEye Anatomy"><img id="lgmark" src="./icons/radieye-logo.jpg" alt="RadiEye Anatomy" decoding="async"></a><nav id="nav" aria-label="Main"><button type="button" data-grp="lab3d">Anatomy</button><button type="button" data-grp="imaging">Imaging</button><button type="button" data-grp="radiation">Radiation</button><button type="button" data-grp="cases">Cases</button><button type="button" data-grp="learning">Learning</button><button type="button" data-grp="progress">Progress</button></nav><div id="hright"><button id="sbtn" type="button" aria-label="Search a part"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="./icons/ic-search.svg#ic-search"></use></svg><span data-en="Search">Search</span></button><button id="day" type="button" aria-label="Day or night"><span id="daylbl">Night</span></button><button id="lang" type="button" aria-label="Language" style="padding:9px 4px">EN</button><button id="back" data-t="home" type="button">Home</button><button id="mb" aria-haspopup="dialog" aria-expanded="false" type="button"><span data-en="Menu">Menu</span></button></div></header>
 <div id="msg" role="status" style="z-index:4;pointer-events:none">Loading the body…</div>
 
 <div id="filmframe" aria-hidden="true"></div>
@@ -232,9 +247,9 @@ const $=i=>document.getElementById(i),Q=s=>document.querySelectorAll(s);
 const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
 const SEX=new URLSearchParams(location.search).get("sex")==="female"?"female":"male";
 const T={en:{skin:"Skin",muscles:"Muscles",skeleton:"Bones",organs:"Organs",vessels:"Vessels",more:"Tools",cases:"Cases",learn:"Learning",img:"Imaging",anat:"Anatomy",home:"Home",day:"Day",night:"Night",reset:"Reset view",front:"Front",side:"Side",back_v:"Back",angle:"Angle",lite:"Lite",xray:"X-ray",iso:"Isolate",search:"Search",ph:"Search a part…",close:"Close",backmodel:"← Back to model",loading:"Loading the body…",fail:"The 3D body could not load on this device.",tap:"Tap 3 points: end, corner, end",approx:"° (approximate, on the model)",nox:"X-ray view needs a newer graphics chip.",
- layers:"3D layers",poses:"Poses and movement",imaging:"3D imaging",dicom:"DICOM viewer",ladders:"Modality ladders",positioning:"Imaging positions",lab:"Imaging lab",quiz:"Quiz",spotter:"Spotter",topics:"Topics",articles:"Articles",physio:"Movement",progress:"Progress",female:"Female model",male:"Male model",cta:"Tap the figure to enter",cr_t:"Credits and licences",cr_b:"3D model: BodyParts3D (DBCLS), CC BY 4.0, adapted with MakeHuman (CC0) and Open Anatomy 3D. Images and cases keep their own licences.",cr_l:"Full attribution list",positions:"Imaging positions",scrollmore:"Scroll for more",underfinger:"Under your finger",nearest:"nearest"}};
+ layers:"3D layers",poses:"Poses and movement",imaging:"3D imaging",dicom:"DICOM viewer",ladders:"Modality ladders",positioning:"Imaging positions",lab:"Imaging lab",quiz:"Quiz",spotter:"Spotter",topics:"Topics",articles:"Articles",physio:"Movement",progress:"Progress",female:"Female model",male:"Male model",cta:"Tap the figure to enter",cr_t:"Credits and licences",cr_b:"3D model: BodyParts3D (DBCLS), CC BY 4.0, adapted with MakeHuman (CC0) and Open Anatomy 3D. Images and cases keep their own licences.",cr_l:"Full attribution list",positions:"Imaging positions",scrollmore:"Scroll for more",enter:"Enter the body",wline:"A 3D body and its imaging, for students of anatomy and radiology.",fmodel:"Female model",mmodel:"Male model",underfinger:"Under your finger",nearest:"nearest"}};
 let cine=false,setSplit=()=>{},lang="en",pick=null,pickSet=new Set(),goal=null,iso=null,measuring=false,screen="welcome",G={},bandFocus=null,frameD=0;const selSubs=[],laySubs=[];
-T.ar=Object.assign(T.ar||{},AR_UI||{});T.ar.scrollmore=T.ar.scrollmore||"مرّر للمزيد";T.ar.underfinger=T.ar.underfinger||"تحت إصبعك";T.ar.nearest=T.ar.nearest||"الأقرب";
+T.ar=Object.assign(T.ar||{},AR_UI||{});T.ar.scrollmore=T.ar.scrollmore||"مرّر للمزيد";T.ar.underfinger=T.ar.underfinger||"تحت إصبعك";T.ar.nearest=T.ar.nearest||"الأقرب";T.ar.enter=T.ar.enter||"ادخل إلى الجسم";T.ar.wline=T.ar.wline||"جسم ثلاثي الأبعاد وتصويره الطبي لطلبة التشريح والأشعة.";T.ar.fmodel=T.ar.fmodel||"النموذج الأنثوي";T.ar.mmodel=T.ar.mmodel||"النموذج الذكوري";
 const t=k=>(T[lang]&&T[lang][k])||T.en[k]||k;
 const C={skin:0xd9a58a,muscles:0x3b1410,skeleton:0xe8dfca,organs:0xc4706f,vessels:0xc93a3a};
 /* v242: the muscle red reads at about 1.6:1 against the night background, which is the dim
@@ -263,7 +278,7 @@ function paintCard(){if(!pick)return;const n=pick.userData.name,s=STRUCTURES[n];
  /* the lab chip only appears for a part that actually has a stored image, and says how many */
  const L=window.RadiEyeTools&&window.RadiEyeTools.lab,lb=$("cardlab");
  if(lb){const c=L?L.forPart(n).length:0;lb.style.display=c?"":"none";lb.textContent="Imaging lab"+(c?" · "+c:"")}}
-function words(){document.documentElement.lang=lang;var _dl=document.getElementById("daylbl");if(_dl)_dl.textContent=document.documentElement.classList.contains("day")?t("day"):t("night");document.documentElement.dir=lang=="ar"?"rtl":"ltr";
+function words(){document.documentElement.lang=lang;{const sb=document.getElementById("sexbadge");if(sb&&!sb.hidden)sb.textContent=t("fmodel");}var _dl=document.getElementById("daylbl");if(_dl)_dl.textContent=document.documentElement.classList.contains("day")?t("day"):t("night");document.documentElement.dir=lang=="ar"?"rtl":"ltr";
  Q("#nav button").forEach(function(b){if(!b.dataset.en)b.dataset.en=b.textContent.trim();var k=b.dataset.en,tr=T[lang]&&(T[lang][k]||T[lang][b.dataset.grp||b.dataset.tool]);b.textContent=tr||k});Q("[data-t]").forEach(e=>e.textContent=t(e.dataset.t));$("q").placeholder=t("ph");paintCard();if(screen!="welcome"&&screen!="home"&&screen!="anat")title()};trAll()
 
 
@@ -331,6 +346,13 @@ async function enterApp(){if(screen!="welcome"||cine)return;cine=true;
  setTimeout(()=>{go("home");document.body.classList.remove("enter");cine=false},220)}
 addEventListener("keydown",e=>{if((e.key=="Enter"||e.key==" ")&&screen=="welcome"){e.preventDefault();enterApp()}});
 $("ov").onclick=()=>{if(screen=="welcome")enterApp()};
+/* v251: the start screen speaks the same language as the rest of the page, and the model in use is
+   named instead of left to be guessed */
+(function(){
+ const line=$("wline");if(line)line.textContent=t("wline");
+ const badge=$("sexbadge");
+ if(badge){const f=SEX==="female";badge.hidden=!f;badge.textContent=f?t("fmodel"):""}
+})();
 $("homestill").onclick=()=>{if(screen=="home")go("anat")};$("wstill").onclick=()=>{if(screen=="welcome")enterApp()};
 /* v233: the whole start screen is the button, and a tap that lands on the page rather than on
    the overlay still enters. Controls keep their own taps. */
@@ -735,6 +757,10 @@ function need3D(){if(!started){const m=$("msg");if(m){m.style.display="";m.datas
  return begin().then(()=>{started=started||Promise.resolve();return true})}
 /* the still steps aside the moment the real model has drawn its first frame */
 document.addEventListener("radeye-first-frame",()=>document.body.classList.add("ready"),{once:true});
+/* v251: the model switch is a page load with ?sex=, and it used to land back on the start screen
+   with nothing to say what had happened. A sex in the URL goes straight to the body, which also
+   starts the model loading instead of waiting for a tap that the visitor already made. */
+if(new URLSearchParams(location.search).get("sex")){setTimeout(()=>{if(screen==="welcome")go("anat")},0)}
 
 /* ---- his circle menu: one circle per tool, kept as it was ---- */
 /* v236: five circles, the way he grouped them. A circle opens a group, not a tool, so the
