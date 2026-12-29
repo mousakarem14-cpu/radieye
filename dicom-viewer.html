@@ -9,6 +9,16 @@
   <meta name="theme-color" content="#0a1116">
   <style>
     :root { --bg:#070c0f; --panel:#0f171d; --line:rgba(255,255,255,.12); --txt:#e8f2f5; --mut:#8fa5b0; --acc:#5eead4; --warn:#f5b971; --bad:#f87171; }
+    /* v282: the viewer follows the app's day/night choice instead of always being dark. Taken from
+       the v8 patch; the palette is the only part of that patch that was additive. */
+    html.day { --bg:#e9f2f4; --panel:#f7fbfc; --line:rgba(15,40,52,.14); --txt:#0e232c; --mut:#4c6570; --acc:#0e7490; --warn:#b45309; --bad:#b91c1c; }
+    html.day .btn { background:rgba(15,40,52,.05); }
+    html.day .btn[aria-pressed="true"] { color:#06202a; }
+    html.day .card { background:rgba(15,40,52,.03); }
+    /* the drop area keeps its own dark fill from the night palette; in day mode it needs a light one,
+       or the instruction text is dark on black */
+    html.day .drop { background:#f2f9fb; border-color:rgba(15,40,52,.22); }
+    html.day .drop.drag { background:rgba(14,116,144,.08); border-color:var(--acc); }
     * { box-sizing:border-box; }
     body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--txt); min-height:100vh; display:flex; flex-direction:column; }
     header { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 14px; border-bottom:1px solid var(--line); background:var(--panel); flex-wrap:wrap; }
@@ -46,6 +56,7 @@
              max-width:100%; white-space:normal; line-height:1.6; text-align:center; overflow-wrap:anywhere; }
       .drop:not(.hide) ~ .hud-b { display:none; }
   </style>
+  <script>try{var _t=localStorage.getItem("radieye_theme");if(_t==="light"||_t==="day"){document.documentElement.classList.add("day");document.documentElement.setAttribute("data-theme","light");}}catch(e){}</script>
 </head>
 <body>
   <header>
