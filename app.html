@@ -7120,6 +7120,17 @@ document.addEventListener("DOMContentLoaded", function () {
   /* v156: the band of the plate the body has to fit into - below the floating status line and the
      secondary row, above the open sheet or the dock. Everything here is measured, not assumed. */
   function safeBand() {
+    /* v292: on the poses screen the plate IS the frame. The measured band was running from the status
+       line to the bottom of the screen (143-780 at 360x780) while the plate ended at 587, so the body
+       was fitted to 637 px of band inside a 467 px plate and the legs fell below it. The plate's own
+       canvas is the band, which also makes the fit independent of the strip's state. */
+    if (document.documentElement.getAttribute("data-poses") === "1") {
+      const pcv = document.querySelector(".pose-plate canvas") || document.querySelector("#viewer canvas");
+      if (pcv) {
+        const r = pcv.getBoundingClientRect();
+        if (r.height > 160) return { top: Math.round(r.top), bottom: Math.round(r.bottom), h: Math.round(r.height) };
+      }
+    }
     const vh = window.innerHeight || 844;
     let top = 0, bottom = vh;
     const st = document.getElementById("viewer-status");
