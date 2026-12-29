@@ -2709,8 +2709,10 @@ document.addEventListener("DOMContentLoaded", function () {
     host.appendChild(renderer.domElement);
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 100);
-    scene.add(new THREE.AmbientLight(0xffffff, 0.45));
-    scene.add(new THREE.HemisphereLight(0xdbeafe, 0x2a1c18, 0.35));
+    /* v265: at night the body read as a dark shape on a phone. The fill is lifted so the muscle
+       surface and its contours are legible; the key light keeps the form. */
+    scene.add(new THREE.AmbientLight(0xffffff, 0.72));
+    scene.add(new THREE.HemisphereLight(0xdbeafe, 0x2a1c18, 0.5));
     const key = new THREE.DirectionalLight(0xffffff, 1.6); key.position.set(3, 4, 5); scene.add(key);
     const rim = new THREE.DirectionalLight(0x7fc9dc, 0.8); rim.position.set(-4, 2, -3); scene.add(rim);
     const pivot = new THREE.Group(); scene.add(pivot);
@@ -6342,6 +6344,23 @@ document.addEventListener("DOMContentLoaded", function () {
       st.textContent = ["/* v255: the joint joystick, docked under the canvas so it never covers the body. */", "#jstick{position:relative;display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 10px 0;", "  padding:8px 10px;border-radius:14px;background:rgba(12,20,28,.86);border:1px solid rgba(127,201,220,.22);", "  color:#eaf3f6;font:inherit;font-size:12px}", "#jstick #jname{display:block;flex:1 1 130px;min-width:120px;text-align:start;background:none;border:0;", "  color:#eaf3f6;font:inherit;font-weight:650;font-size:12.5px;padding:2px 0;cursor:pointer}", "#jstick #jname b{display:block;font-size:12.5px}", "#jstick #jname span{display:block;font-size:11px;color:#9fb6c2;margin-top:2px}", "#jstick #jpad{position:relative;width:104px;height:104px;flex:0 0 104px;border-radius:12px;", "  border:1px solid rgba(127,201,220,.25);", "  background:radial-gradient(circle at 50% 50%,rgba(127,201,220,.10),rgba(127,201,220,.02));touch-action:none;cursor:grab}", "#jstick #jpad i{position:absolute;background:rgba(127,201,220,.28)}", "#jstick #jkx{left:8px;right:8px;top:50%;height:1px}", "#jstick #jky{top:8px;bottom:8px;left:50%;width:1px}", "#jstick #jknob{position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;", "  background:#7fc9dc;box-shadow:0 0 0 4px rgba(127,201,220,.18)}", "#jstick #jread{flex:1 1 120px;min-width:110px;line-height:1.35}", "#jstick #jread .jsrc{display:block;margin-top:4px;color:#9fb6c2;font-size:10.5px}", "#jstick .jbrk{display:block;margin-top:3px;color:#ffb37a;font-style:normal;font-size:11px}", "#jstick .jwarn{display:block;margin-top:3px;color:#9fb6c2;font-style:normal;font-size:11px}", "#jstick #jlist{flex:1 1 100%;max-height:170px;overflow:auto;display:grid;", "  grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:2px}", "#jstick #jlist[hidden]{display:none}", "#jstick #jlist button{text-align:start;background:none;border:0;color:#cfe3ea;font:inherit;font-size:11.5px;", "  padding:5px 6px;border-radius:8px;cursor:pointer}", "#jstick #jlist button[aria-selected=\"true\"]{background:rgba(127,201,220,.16);color:#fff}","#jstick .jbadge{font-style:normal;font-size:10px;color:#8fb0bd;margin-inline-start:6px}","#jstick .jbadge.can{color:#ffb37a}","#jstick #jnote{flex:1 1 100%;margin:6px 0 0;color:#ffb37a;font-size:11px;line-height:1.35}","#jstick #jnote[hidden]{display:none}"].join("\n");
       document.head.appendChild(st);
     }
+    /* v265: the plate gets a block of its own so the card and joystick can sit under it */
+    var plateWrap = null;
+    if (vh && !vh.parentNode.classList.contains("pose-plate-wrap")) {
+      if (!document.getElementById("pose-plate-css")) {
+        var pst = document.createElement("style");
+        pst.id = "pose-plate-css";
+        pst.textContent = ".pose-plate-wrap{position:relative;height:58vh;margin:8px 10px 0;border-radius:22px;overflow:hidden}" +
+          "#viewer-host.pose-plate{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;" +
+          "margin:0!important;max-height:none!important;clip-path:none!important;right:auto!important;bottom:auto!important;transform:none!important}";
+        document.head.appendChild(pst);
+      }
+      plateWrap = document.createElement("div");
+      plateWrap.className = "pose-plate-wrap";
+      vh.parentNode.insertBefore(plateWrap, vh);
+      plateWrap.appendChild(vh);
+      vh.classList.add("pose-plate");
+    } else if (vh) plateWrap = vh.parentNode;
     var wrap = document.createElement("div");
     wrap.id = "jstick";
     wrap.innerHTML = '<button id="jname" type="button" aria-expanded="false" aria-controls="jlist"></button>' +
@@ -6349,7 +6368,8 @@ document.addEventListener("DOMContentLoaded", function () {
       '<div id="jread" role="status"></div>' +
       '<p id="jnote" role="status" hidden></p>' +
       '<div id="jlist" role="listbox" hidden></div>';
-    if (vh && vh.parentNode === host) host.insertBefore(wrap, vh.nextSibling);
+    if (plateWrap && plateWrap.parentNode) plateWrap.parentNode.insertBefore(wrap, plateWrap.nextSibling);
+    else if (vh && vh.parentNode === host) host.insertBefore(wrap, vh.nextSibling);
     else host.appendChild(wrap);
     jEls = { wrap: wrap, name: wrap.querySelector("#jname"), pad: wrap.querySelector("#jpad"),
              knob: wrap.querySelector("#jknob"), read: wrap.querySelector("#jread"), list: wrap.querySelector("#jlist") };
@@ -9537,6 +9557,14 @@ document.addEventListener("DOMContentLoaded", function () {
         "color:#8fa3b1;font:inherit;font-size:11px;padding:5px 2px;cursor:pointer}" +
         "#shell-bar button[aria-current=\"true\"]{color:#7fc9dc}" +
         "#shell-bar svg{width:20px;height:20px}" +
+        /* v265: the poses plate is wrapped in a block of its own at 58vh, so the body is the
+           biggest thing on the screen and the joint card and joystick flow underneath it instead
+           of sitting on top of it. The plate itself fills the wrapper absolutely, which is how
+           the renderer already sizes its canvas. */
+        ".pose-plate-wrap{position:relative;height:58vh;margin:8px 10px 0;border-radius:22px;overflow:hidden}" +
+        "#viewer-host.pose-plate{position:absolute!important;inset:0!important;width:100%!important;" +
+        "height:100%!important;margin:0!important;max-height:none!important;clip-path:none!important;" +
+        "right:auto!important;bottom:auto!important;transform:none!important}" +
         "#viewer.active #viewer-host{padding-bottom:0!important}" +
         "#film-pane{z-index:6!important}" +
         "#re-beam-path{z-index:8!important}#re-beam-tag{z-index:9!important}";
@@ -12669,6 +12697,10 @@ window.showRadiEyeToast = function(msg) {
 
   function heroFit() {
     if (doc.body.classList.contains("dx")) return false;
+    /* v265: on the poses screen the plate is wrapped in a normal block at 58vh, so the joint card
+       and joystick sit under the body instead of over it. The hero fit positions the plate
+       absolutely against the hero window, which is exactly what put the card on the model. */
+    if (doc.querySelector(".pose-plate-wrap")) return false;
     var wholeSec = doc.getElementById("sh-sec-model");
     if (wholeSec) return fitWholeBody(wholeSec);
     var v = window.viewer;
