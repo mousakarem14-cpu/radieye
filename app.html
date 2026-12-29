@@ -22,8 +22,8 @@
   document.documentElement.setAttribute("data-theme-choice", stored);
 })();
 </script>
-<meta name="radieye-build" content="v288 · 2026-12-29 21:14 UTC · 5148a16">
-<script>window.RADIEYE_BUILD="v288 · 2026-12-29 21:14 UTC · 5148a16";</script>
+<meta name="radieye-build" content="v288 · 2026-12-29 21:20 UTC · d7fe94c">
+<script>window.RADIEYE_BUILD="v288 · 2026-12-29 21:20 UTC · d7fe94c";</script>
 <title>RadiEye v230 — Anatomy &amp; Medical Imaging</title>
 <meta name="description" content="Interactive anatomy and medical imaging reference: a 3D body, X-ray, CT, MRI and ultrasound views, and patient positioning. For teaching, not for diagnosis.">
 <link rel="manifest" href="./manifest.webmanifest">
@@ -6635,7 +6635,7 @@ document.addEventListener("DOMContentLoaded", function () {
       var l = jEls.list;
       if (!l) return;
       l.style.height = "";
-      var maxH = Math.round(window.innerHeight * 0.26);
+      var maxH = Math.round(window.innerHeight * 0.36);
       var kids = [].filter.call(l.children, function (k) { return !k.hidden; });
       /* trim to the last row that ends inside the cap, measured from its own offset, so gaps and
          padding cannot push a row over the edge */
@@ -6649,6 +6649,18 @@ document.addEventListener("DOMContentLoaded", function () {
         cut = bottom;
       }
       if (cut > 0) l.style.height = cut + "px";
+      /* the header says how much of the open group is on screen, so a scroll region is never a
+         silent one. The total is read from the attribute, never from the text we overwrite. */
+      var shown = 0;
+      for (var k = 0; k < kids.length; k++) {
+        if (kids[k].getBoundingClientRect().bottom - top0 <= cut + 1) shown++;
+      }
+      var head = l.querySelector('.jgrp[aria-expanded="true"]');
+      if (head) {
+        var em = head.querySelector("em");
+        var total = parseInt((em && em.getAttribute("data-total")) || "0", 10);
+        if (em && total) em.textContent = shown + "/" + total + " \u25be";
+      }
     } catch (e) {}
   }
   function jGroupOf(id) {
@@ -6665,7 +6677,7 @@ document.addEventListener("DOMContentLoaded", function () {
       if (!rows.length) return "";
       var open = jOpenGroup === g[0];
       var head = '<button type="button" class="jgrp" data-g="' + g[0] + '" aria-expanded="' + open + '">' +
-        esc(g[1]) + '<i>' + esc(g[2]) + "</i><em>" + rows.length + (open ? " ▾" : " ▸") + "</em></button>";
+        esc(g[1]) + '<i>' + esc(g[2]) + '</i><em data-total="' + rows.length + '">' + rows.length + (open ? " ▾" : " ▸") + "</em></button>";
       var body = rows.map(function (id) {
         var j = byId[id], can = jCanBreak(id);
         return '<button type="button" class="jrow" role="option" data-j="' + id + '" aria-selected="' + (id === jJoint) + '"' + (open ? "" : " hidden") + ">" +
@@ -13944,10 +13956,10 @@ html[data-poses="1"] h3.sh-sec-h{position:relative;z-index:6;margin:0 10px -14px
 .msheet .mpanel>button{min-height:44px;overflow:visible}
 .msheet .mpanel>button>span{display:block}
 /* v287: the joint strip is one column of folded groups, capped in height, so the model stays in view */
-#jlist{grid-template-columns:1fr!important;max-height:26vh!important;overflow:auto!important;gap:0;
+#jlist{grid-template-columns:1fr!important;max-height:36vh!important;overflow:auto!important;gap:0;
   -webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 12px),rgba(0,0,0,.35));mask-image:linear-gradient(to bottom,#000 calc(100% - 12px),rgba(0,0,0,.35))}
 /* the plate keeps a floor of its own, so an open strip cannot squeeze the body to nothing */
-html[data-poses="1"] .pose-plate-wrap{min-height:30vh!important}
+html[data-poses="1"] .pose-plate-wrap{min-height:25vh!important}
 #jlist .jgrp{display:flex;align-items:center;gap:8px;width:100%;margin:2px 0;padding:8px 10px;border:0;border-radius:10px;background:rgba(127,201,220,.10);color:#cfe6ee;font:inherit;font-weight:650;font-size:12px;text-align:start}
 #jlist .jgrp i{font-style:normal;font-weight:400;font-size:11px;color:#9fb6c2;direction:rtl}
 #jlist .jgrp em{margin-inline-start:auto;font-style:normal;font-size:11px;color:#7fc9dc}
