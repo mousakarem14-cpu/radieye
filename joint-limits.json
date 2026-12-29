@@ -2263,6 +2263,1127 @@
     }
    ],
    "unsourced": []
+  },
+  {
+   "id": "hip",
+   "name": "Hip (acetabulofemoral)",
+   "ar": "مفصل الورك",
+   "repo": {
+    "l": {
+     "flexion": [
+      "lhFlex"
+     ],
+     "extension": [
+      "lhFlex"
+     ]
+    },
+    "r": {
+     "flexion": [
+      "rhFlex"
+     ],
+     "extension": [
+      "rhFlex"
+     ]
+    }
+   },
+   "movements": [
+    {
+     "movement": "flexion",
+     "unit": "degrees",
+     "statistic": "mean",
+     "motion_type": "active",
+     "arc": false,
+     "caveat": null,
+     "records": [
+      {
+       "value": 140.8,
+       "unit": "degrees",
+       "statistic": "mean",
+       "sex": "female",
+       "side": null,
+       "age_band": "2-8",
+       "n": null,
+       "sd": null,
+       "ci_low": 139.2,
+       "ci_high": 142.4,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "cdc"
+      },
+      {
+       "value": 133.8,
+       "unit": "degrees",
+       "statistic": "mean",
+       "sex": "female",
+       "side": null,
+       "age_band": "20-44",
+       "n": null,
+       "sd": null,
+       "ci_low": 132.5,
+       "ci_high": 135.1,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "cdc"
+      },
+      {
+       "value": 130.8,
+       "unit": "degrees",
+       "statistic": "mean",
+       "sex": "female",
+       "side": null,
+       "age_band": "45-69",
+       "n": null,
+       "sd": null,
+       "ci_low": 129.2,
+       "ci_high": 132.4,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "cdc"
+      },
+      {
+       "value": 134.9,
+       "unit": "degrees",
+       "statistic": "mean",
+       "sex": "female",
+       "side": null,
+       "age_band": "9-19",
+       "n": null,
+       "sd": null,
+       "ci_low": 133.0,
+       "ci_high": 136.8,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "cdc"
+      },
+      {
+       "value": 131.1,
+       "unit": "degrees",
+       "statistic": "mean",
+       "sex": "male",
+       "side": null,
+       "age_band": "2-8",
+       "n": null,
+       "sd": null,
+       "ci_low": 129.4,
+       "ci_high": 132.8,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "cdc"
+      },
+      {
+       "value": 130.4,
+       "unit": "degrees",
+       "statistic": "mean",
+       "sex": "male",
+       "side": null,
+       "age_band": "20-44",
+       "n": null,
+       "sd": null,
+       "ci_low": 129.0,
+       "ci_high": 131.8,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "cdc"
+      },
+      {
+       "value": 127.2,
+       "unit": "degrees",
+       "statistic": "mean",
+       "sex": "male",
+       "side": null,
+       "age_band": "45-69",
+       "n": null,
+       "sd": null,
+       "ci_low": 125.7,
+       "ci_high": 128.7,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "cdc"
+      },
+      {
+       "value": 135.2,
+       "unit": "degrees",
+       "statistic": "mean",
+       "sex": "male",
+       "side": null,
+       "age_band": "9-19",
+       "n": null,
+       "sd": null,
+       "ci_low": 133.0,
+       "ci_high": 137.4,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "cdc"
+      }
+     ]
+    },
+    {
+     "movement": "extension",
+     "unit": "degrees",
+     "statistic": "mean",
+     "motion_type": "active",
+     "arc": false,
+     "caveat": null,
+     "records": [
+      {
+       "value": 26.2,
+       "unit": "degrees",
+       "statistic": "mean",
+       "sex": "female",
+       "side": null,
+       "age_band": "2-8",
+       "n": null,
+       "sd": null,
+       "ci_low": 23.9,
+       "ci_high": 28.5,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "cdc"
+      },
+      {
+       "value": 18.1,
+       "unit": "degrees",
+       "statistic": "mean",
+       "sex": "female",
+       "side": null,
+       "age_band": "20-44",
+       "n": null,
+       "sd": null,
+       "ci_low": 17.0,
+       "ci_high": 19.2,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "cdc"
+      },
+      {
+       "value": 16.7,
+       "unit": "degrees",
+       "statistic": "mean",
+       "sex": "female",
+       "side": null,
+       "age_band": "45-69",
+       "n": null,
+       "sd": null,
+       "ci_low": 15.5,
+       "ci_high": 17.9,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "cdc"
+      },
+      {
+       "value": 20.5,
+       "unit": "degrees",
+       "statistic": "mean",
+       "sex": "female",
+       "side": null,
+       "age_band": "9-19",
+       "n": null,
+       "sd": null,
+       "ci_low": 18.6,
+       "ci_high": 22.4,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "cdc"
+      },
+      {
+       "value": 28.3,
+       "unit": "degrees",
+       "statistic": "mean",
+       "sex": "male",
+       "side": null,
+       "age_band": "2-8",
+       "n": null,
+       "sd": null,
+       "ci_low": 27.2,
+       "ci_high": 29.4,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "cdc"
+      },
+      {
+       "value": 17.4,
+       "unit": "degrees",
+       "statistic": "mean",
+       "sex": "male",
+       "side": null,
+       "age_band": "20-44",
+       "n": null,
+       "sd": null,
+       "ci_low": 16.3,
+       "ci_high": 18.5,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "cdc"
+      },
+      {
+       "value": 13.5,
+       "unit": "degrees",
+       "statistic": "mean",
+       "sex": "male",
+       "side": null,
+       "age_band": "45-69",
+       "n": null,
+       "sd": null,
+       "ci_low": 12.5,
+       "ci_high": 14.5,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "cdc"
+      },
+      {
+       "value": 18.2,
+       "unit": "degrees",
+       "statistic": "mean",
+       "sex": "male",
+       "side": null,
+       "age_band": "9-19",
+       "n": null,
+       "sd": null,
+       "ci_low": 16.6,
+       "ci_high": 19.8,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "cdc"
+      }
+     ]
+    }
+   ],
+   "unsourced": []
+  },
+  {
+   "id": "knee",
+   "name": "Knee (tibiofemoral)",
+   "ar": "مفصل الركبة",
+   "repo": {
+    "l": {
+     "flexion": [
+      "lKnee"
+     ],
+     "extension_deficit": [
+      "lKnee"
+     ]
+    },
+    "r": {
+     "flexion": [
+      "rKnee"
+     ],
+     "extension_deficit": [
+      "rKnee"
+     ]
+    }
+   },
+   "movements": [
+    {
+     "movement": "flexion",
+     "unit": "degrees",
+     "statistic": "mean",
+     "motion_type": "active",
+     "arc": false,
+     "caveat": null,
+     "records": [
+      {
+       "value": 152.6,
+       "unit": "degrees",
+       "statistic": "mean",
+       "sex": "female",
+       "side": null,
+       "age_band": "2-8",
+       "n": null,
+       "sd": null,
+       "ci_low": 151.2,
+       "ci_high": 154.0,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "cdc"
+      },
+      {
+       "value": 141.9,
+       "unit": "degrees",
+       "statistic": "mean",
+       "sex": "female",
+       "side": null,
+       "age_band": "20-44",
+       "n": null,
+       "sd": null,
+       "ci_low": 140.9,
+       "ci_high": 142.9,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "cdc"
+      },
+      {
+       "value": 137.8,
+       "unit": "degrees",
+       "statistic": "mean",
+       "sex": "female",
+       "side": null,
+       "age_band": "45-69",
+       "n": null,
+       "sd": null,
+       "ci_low": 136.5,
+       "ci_high": 139.1,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "cdc"
+      },
+      {
+       "value": 142.3,
+       "unit": "degrees",
+       "statistic": "mean",
+       "sex": "female",
+       "side": null,
+       "age_band": "9-19",
+       "n": null,
+       "sd": null,
+       "ci_low": 140.8,
+       "ci_high": 143.8,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "cdc"
+      },
+      {
+       "value": 147.8,
+       "unit": "degrees",
+       "statistic": "mean",
+       "sex": "male",
+       "side": null,
+       "age_band": "2-8",
+       "n": null,
+       "sd": null,
+       "ci_low": 146.6,
+       "ci_high": 149.0,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "cdc"
+      },
+      {
+       "value": 137.7,
+       "unit": "degrees",
+       "statistic": "mean",
+       "sex": "male",
+       "side": null,
+       "age_band": "20-44",
+       "n": null,
+       "sd": null,
+       "ci_low": 136.5,
+       "ci_high": 138.9,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "cdc"
+      },
+      {
+       "value": 132.9,
+       "unit": "degrees",
+       "statistic": "mean",
+       "sex": "male",
+       "side": null,
+       "age_band": "45-69",
+       "n": null,
+       "sd": null,
+       "ci_low": 131.6,
+       "ci_high": 134.2,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "cdc"
+      },
+      {
+       "value": 142.2,
+       "unit": "degrees",
+       "statistic": "mean",
+       "sex": "male",
+       "side": null,
+       "age_band": "9-19",
+       "n": null,
+       "sd": null,
+       "ci_low": 140.4,
+       "ci_high": 144.0,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "cdc"
+      }
+     ]
+    },
+    {
+     "movement": "extension_deficit",
+     "unit": "degrees",
+     "statistic": "mean",
+     "motion_type": "active",
+     "arc": false,
+     "caveat": "degrees short of full extension, not an extension angle",
+     "records": [
+      {
+       "value": 5.4,
+       "unit": "degrees",
+       "statistic": "mean",
+       "sex": "female",
+       "side": null,
+       "age_band": "2-8",
+       "n": null,
+       "sd": null,
+       "ci_low": 3.9,
+       "ci_high": 6.9,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "cdc"
+      },
+      {
+       "value": 1.6,
+       "unit": "degrees",
+       "statistic": "mean",
+       "sex": "female",
+       "side": null,
+       "age_band": "20-44",
+       "n": null,
+       "sd": null,
+       "ci_low": 1.1,
+       "ci_high": 2.1,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "cdc"
+      },
+      {
+       "value": 1.2,
+       "unit": "degrees",
+       "statistic": "mean",
+       "sex": "female",
+       "side": null,
+       "age_band": "45-69",
+       "n": null,
+       "sd": null,
+       "ci_low": 0.7,
+       "ci_high": 1.7,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "cdc"
+      },
+      {
+       "value": 2.4,
+       "unit": "degrees",
+       "statistic": "mean",
+       "sex": "female",
+       "side": null,
+       "age_band": "9-19",
+       "n": null,
+       "sd": null,
+       "ci_low": 1.5,
+       "ci_high": 3.3,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "cdc"
+      },
+      {
+       "value": 1.6,
+       "unit": "degrees",
+       "statistic": "mean",
+       "sex": "male",
+       "side": null,
+       "age_band": "2-8",
+       "n": null,
+       "sd": null,
+       "ci_low": 0.9,
+       "ci_high": 2.3,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "cdc"
+      },
+      {
+       "value": 1.0,
+       "unit": "degrees",
+       "statistic": "mean",
+       "sex": "male",
+       "side": null,
+       "age_band": "20-44",
+       "n": null,
+       "sd": null,
+       "ci_low": 0.6,
+       "ci_high": 1.4,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "cdc"
+      },
+      {
+       "value": 0.5,
+       "unit": "degrees",
+       "statistic": "mean",
+       "sex": "male",
+       "side": null,
+       "age_band": "45-69",
+       "n": null,
+       "sd": null,
+       "ci_low": 0.1,
+       "ci_high": 0.9,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "cdc"
+      },
+      {
+       "value": 1.8,
+       "unit": "degrees",
+       "statistic": "mean",
+       "sex": "male",
+       "side": null,
+       "age_band": "9-19",
+       "n": null,
+       "sd": null,
+       "ci_low": 0.9,
+       "ci_high": 2.7,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "cdc"
+      }
+     ]
+    }
+   ],
+   "unsourced": [
+    {
+     "movement": "rotation",
+     "reason": "The study measured flexion and extension only; tibial rotation was not measured."
+    }
+   ]
+  },
+  {
+   "id": "ankle",
+   "name": "Ankle (talocrural)",
+   "ar": "مفصل الكاحل",
+   "repo": {
+    "l": {
+     "dorsiflexion": [
+      "lAnkle"
+     ],
+     "plantarflexion": [
+      "lAnkle"
+     ]
+    },
+    "r": {
+     "dorsiflexion": [
+      "rAnkle"
+     ],
+     "plantarflexion": [
+      "rAnkle"
+     ]
+    }
+   },
+   "movements": [
+    {
+     "movement": "dorsiflexion",
+     "unit": "degrees",
+     "statistic": "mean",
+     "motion_type": "active",
+     "arc": false,
+     "caveat": null,
+     "records": [
+      {
+       "value": 24.8,
+       "unit": "degrees",
+       "statistic": "mean",
+       "sex": "female",
+       "side": null,
+       "age_band": "2-8",
+       "n": null,
+       "sd": null,
+       "ci_low": 22.5,
+       "ci_high": 27.1,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "cdc"
+      },
+      {
+       "value": 13.8,
+       "unit": "degrees",
+       "statistic": "mean",
+       "sex": "female",
+       "side": null,
+       "age_band": "20-44",
+       "n": null,
+       "sd": null,
+       "ci_low": 12.9,
+       "ci_high": 14.7,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "cdc"
+      },
+      {
+       "value": 11.6,
+       "unit": "degrees",
+       "statistic": "mean",
+       "sex": "female",
+       "side": null,
+       "age_band": "45-69",
+       "n": null,
+       "sd": null,
+       "ci_low": 10.6,
+       "ci_high": 12.6,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "cdc"
+      },
+      {
+       "value": 17.3,
+       "unit": "degrees",
+       "statistic": "mean",
+       "sex": "female",
+       "side": null,
+       "age_band": "9-19",
+       "n": null,
+       "sd": null,
+       "ci_low": 15.6,
+       "ci_high": 19.0,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "cdc"
+      },
+      {
+       "value": 22.8,
+       "unit": "degrees",
+       "statistic": "mean",
+       "sex": "male",
+       "side": null,
+       "age_band": "2-8",
+       "n": null,
+       "sd": null,
+       "ci_low": 21.3,
+       "ci_high": 24.3,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "cdc"
+      },
+      {
+       "value": 12.7,
+       "unit": "degrees",
+       "statistic": "mean",
+       "sex": "male",
+       "side": null,
+       "age_band": "20-44",
+       "n": null,
+       "sd": null,
+       "ci_low": 11.6,
+       "ci_high": 13.8,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "cdc"
+      },
+      {
+       "value": 11.9,
+       "unit": "degrees",
+       "statistic": "mean",
+       "sex": "male",
+       "side": null,
+       "age_band": "45-69",
+       "n": null,
+       "sd": null,
+       "ci_low": 10.9,
+       "ci_high": 12.9,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "cdc"
+      },
+      {
+       "value": 16.3,
+       "unit": "degrees",
+       "statistic": "mean",
+       "sex": "male",
+       "side": null,
+       "age_band": "9-19",
+       "n": null,
+       "sd": null,
+       "ci_low": 14.9,
+       "ci_high": 17.7,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "cdc"
+      }
+     ]
+    },
+    {
+     "movement": "plantarflexion",
+     "unit": "degrees",
+     "statistic": "mean",
+     "motion_type": "active",
+     "arc": false,
+     "caveat": null,
+     "records": [
+      {
+       "value": 67.1,
+       "unit": "degrees",
+       "statistic": "mean",
+       "sex": "female",
+       "side": null,
+       "age_band": "2-8",
+       "n": null,
+       "sd": null,
+       "ci_low": 64.8,
+       "ci_high": 69.4,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "cdc"
+      },
+      {
+       "value": 62.1,
+       "unit": "degrees",
+       "statistic": "mean",
+       "sex": "female",
+       "side": null,
+       "age_band": "20-44",
+       "n": null,
+       "sd": null,
+       "ci_low": 60.6,
+       "ci_high": 63.6,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "cdc"
+      },
+      {
+       "value": 56.5,
+       "unit": "degrees",
+       "statistic": "mean",
+       "sex": "female",
+       "side": null,
+       "age_band": "45-69",
+       "n": null,
+       "sd": null,
+       "ci_low": 55.0,
+       "ci_high": 58.0,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "cdc"
+      },
+      {
+       "value": 57.3,
+       "unit": "degrees",
+       "statistic": "mean",
+       "sex": "female",
+       "side": null,
+       "age_band": "9-19",
+       "n": null,
+       "sd": null,
+       "ci_low": 54.8,
+       "ci_high": 59.8,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "cdc"
+      },
+      {
+       "value": 55.8,
+       "unit": "degrees",
+       "statistic": "mean",
+       "sex": "male",
+       "side": null,
+       "age_band": "2-8",
+       "n": null,
+       "sd": null,
+       "ci_low": 54.4,
+       "ci_high": 57.2,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "cdc"
+      },
+      {
+       "value": 54.6,
+       "unit": "degrees",
+       "statistic": "mean",
+       "sex": "male",
+       "side": null,
+       "age_band": "20-44",
+       "n": null,
+       "sd": null,
+       "ci_low": 53.2,
+       "ci_high": 56.0,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "cdc"
+      },
+      {
+       "value": 49.4,
+       "unit": "degrees",
+       "statistic": "mean",
+       "sex": "male",
+       "side": null,
+       "age_band": "45-69",
+       "n": null,
+       "sd": null,
+       "ci_low": 47.7,
+       "ci_high": 51.1,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "cdc"
+      },
+      {
+       "value": 52.8,
+       "unit": "degrees",
+       "statistic": "mean",
+       "sex": "male",
+       "side": null,
+       "age_band": "9-19",
+       "n": null,
+       "sd": null,
+       "ci_low": 50.8,
+       "ci_high": 54.8,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "cdc"
+      }
+     ]
+    }
+   ],
+   "unsourced": []
+  },
+  {
+   "id": "ankle_inversion",
+   "name": "Ankle inversion / eversion (subtalar)",
+   "ar": "قلب الكاحل وبسطه",
+   "repo": {
+    "l": {
+     "inversion": [
+      "lAnkleInv"
+     ],
+     "eversion": [
+      "lAnkleInv"
+     ]
+    },
+    "r": {
+     "inversion": [
+      "rAnkleInv"
+     ],
+     "eversion": [
+      "rAnkleInv"
+     ]
+    }
+   },
+   "movements": [],
+   "unsourced": [
+    {
+     "movement": "inversion",
+     "reason": "The CDC study measured five joints and eleven movements; inversion is not among them, and no open normative set has been read."
+    },
+    {
+     "movement": "eversion",
+     "reason": "Same: not in the CDC study, no open normative set read."
+    }
+   ]
+  },
+  {
+   "id": "cervical",
+   "name": "Cervical spine",
+   "ar": "الفقرات العنقية",
+   "repo": {
+    "l": {
+     "flexion": [
+      "nFlex"
+     ],
+     "extension": [
+      "nFlex"
+     ],
+     "lateral_tilt": [
+      "nLat"
+     ],
+     "rotation": [
+      "nRot"
+     ]
+    },
+    "r": {
+     "flexion": [
+      "nFlex"
+     ],
+     "extension": [
+      "nFlex"
+     ],
+     "lateral_tilt": [
+      "nLat"
+     ],
+     "rotation": [
+      "nRot"
+     ]
+    }
+   },
+   "movements": [],
+   "unsourced": [
+    {
+     "movement": "flexion",
+     "reason": "Not in the CDC study, which covered the limbs only. Cervical range needs its own open source; none read yet."
+    },
+    {
+     "movement": "extension",
+     "reason": "Same: not in the CDC study."
+    },
+    {
+     "movement": "lateral_tilt",
+     "reason": "Same: not in the CDC study."
+    },
+    {
+     "movement": "rotation",
+     "reason": "Same: not in the CDC study."
+    }
+   ]
+  },
+  {
+   "id": "thoracic",
+   "name": "Thoracic spine",
+   "ar": "الفقرات الصدرية",
+   "repo": {
+    "l": {
+     "flexion": [
+      "tFlex"
+     ],
+     "extension": [
+      "tFlex"
+     ],
+     "lateral_tilt": [
+      "tLat"
+     ],
+     "rotation": [
+      "tRot"
+     ]
+    },
+    "r": {
+     "flexion": [
+      "tFlex"
+     ],
+     "extension": [
+      "tFlex"
+     ],
+     "lateral_tilt": [
+      "tLat"
+     ],
+     "rotation": [
+      "tRot"
+     ]
+    }
+   },
+   "movements": [],
+   "unsourced": [
+    {
+     "movement": "flexion",
+     "reason": "Not in the CDC study. Thoracic range is usually reported per segment or as a whole-spine value; no open source read yet."
+    },
+    {
+     "movement": "extension",
+     "reason": "Same: not in the CDC study."
+    },
+    {
+     "movement": "lateral_tilt",
+     "reason": "Same: not in the CDC study."
+    },
+    {
+     "movement": "rotation",
+     "reason": "Same: not in the CDC study."
+    }
+   ]
+  },
+  {
+   "id": "lumbar",
+   "name": "Lumbar spine",
+   "ar": "الفقرات القطنية",
+   "repo": {
+    "l": {
+     "flexion": [
+      "lFlex"
+     ],
+     "extension": [
+      "lFlex"
+     ],
+     "lateral_tilt": [
+      "llat"
+     ],
+     "rotation": [
+      "lRot"
+     ]
+    },
+    "r": {
+     "flexion": [
+      "lFlex"
+     ],
+     "extension": [
+      "lFlex"
+     ],
+     "lateral_tilt": [
+      "llat"
+     ],
+     "rotation": [
+      "lRot"
+     ]
+    }
+   },
+   "movements": [],
+   "unsourced": [
+    {
+     "movement": "flexion",
+     "reason": "Not in the CDC study. No open normative set read yet."
+    },
+    {
+     "movement": "extension",
+     "reason": "Same: not in the CDC study."
+    },
+    {
+     "movement": "lateral_tilt",
+     "reason": "Same: not in the CDC study."
+    },
+    {
+     "movement": "rotation",
+     "reason": "Same: not in the CDC study."
+    }
+   ]
+  },
+  {
+   "id": "jaw",
+   "name": "Jaw (temporomandibular)",
+   "ar": "مفصل الفك الصدغي",
+   "repo": {
+    "l": {
+     "opening": [
+      "jawOpen"
+     ]
+    },
+    "r": {
+     "opening": [
+      "jawOpen"
+     ]
+    }
+   },
+   "movements": [],
+   "unsourced": [
+    {
+     "movement": "opening",
+     "reason": "Not in the CDC study. Mouth opening is usually reported in millimetres rather than degrees, so it needs its own source and its own unit."
+    },
+    {
+     "movement": "lateral_excursion",
+     "reason": "No rig axis for it yet, and no open normative set read."
+    }
+   ]
+  },
+  {
+   "id": "toes",
+   "name": "Toes (metatarsophalangeal)",
+   "ar": "مفاصل أصابع القدم",
+   "repo": {
+    "l": {
+     "flexion": [
+      "lT2a"
+     ],
+     "extension": [
+      "lT2a"
+     ]
+    },
+    "r": {
+     "flexion": [
+      "rT2a"
+     ],
+     "extension": [
+      "rT2a"
+     ]
+    }
+   },
+   "movements": [],
+   "unsourced": [
+    {
+     "movement": "flexion",
+     "reason": "Not in the CDC study, which measured the ankle but not the toes."
+    },
+    {
+     "movement": "extension",
+     "reason": "Same: not in the CDC study."
+    }
+   ]
   }
  ],
  "unmapped_file_joints": [],
@@ -2278,14 +3399,5 @@
    "reason": "No movement. Bone failure load and bone mineral density are a separate biomechanics search; nothing read today covers them."
   }
  ],
- "rig_joints_without_source": [
-  "hip",
-  "knee",
-  "ankle",
-  "ankle_inversion",
-  "neck",
-  "trunk",
-  "jaw",
-  "toes"
- ]
+ "rig_joints_without_source": []
 }

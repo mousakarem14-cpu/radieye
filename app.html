@@ -22,9 +22,9 @@
   document.documentElement.setAttribute("data-theme-choice", stored);
 })();
 </script>
+<meta name="radieye-build" content="v286 · 2026-12-29 20:58 UTC · b2d81a7">
+<script>window.RADIEYE_BUILD="v286 · 2026-12-29 20:58 UTC · b2d81a7";</script>
 <title>RadiEye v230 — Anatomy &amp; Medical Imaging</title>
-<meta name="radieye-build" content="v284 · 29 Dec 2026 · 15c7bd2">
-<script>window.RADIEYE_BUILD="v284 · 29 Dec 2026 · 15c7bd2";</script>
 <meta name="description" content="Interactive anatomy and medical imaging reference: a 3D body, X-ray, CT, MRI and ultrasound views, and patient positioning. For teaching, not for diagnosis.">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
@@ -6358,6 +6358,19 @@ document.addEventListener("DOMContentLoaded", function () {
     thumb_mcp: [{ key: "F1b", pos: "flexion", neg: "extension" }],
     thumb_ip: [{ key: "F1c", pos: "flexion", neg: "extension" }]
   };
+  /* v286: the rest of the body. The joystick list was the hand and arm only; the rig has moved the
+     spine, the jaw, the hips, the knees, the ankles and the toes all along, and the pose panel has
+     had sliders for them, so these are the same rig keys the sliders write. noSide marks the joints
+     the body has one of: the key is used as it is, without a left or right prefix. */
+  JAXES.hip = [{ key: "hFlex", pos: "flexion", neg: "extension" }, { key: "hAbd", pos: "abduction", neg: "adduction" }];
+  JAXES.knee = [{ key: "Knee", pos: "flexion", neg: "extension_deficit" }];
+  JAXES.ankle = [{ key: "Ankle", pos: "dorsiflexion", neg: "plantarflexion" }];
+  JAXES.ankle_inversion = [{ key: "AnkleInv", pos: "inversion", neg: "eversion" }];
+  JAXES.cervical = [{ key: "nFlex", noSide: true, pos: "flexion", neg: "extension" }];
+  JAXES.thoracic = [{ key: "tFlex", noSide: true, pos: "flexion", neg: "extension" }];
+  JAXES.lumbar = [{ key: "lFlex", noSide: true, pos: "flexion", neg: "extension" }];
+  JAXES.jaw = [{ key: "jawOpen", noSide: true, pos: "opening", neg: null }];
+  JAXES.toes = [{ key: "T2a", pos: "flexion", neg: "extension" }];
   [2, 3, 4, 5].forEach(function (n) {
     JAXES["mcp" + n] = [{ key: "F" + n + "a", pos: "flexion", neg: "extension" }];
     JAXES["pip" + n] = [{ key: "F" + n + "b", pos: "flexion", neg: "extension" }];
@@ -6449,6 +6462,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
   function jKey(axis) {
     if (!axis) return null;
+    /* a joint the body has one of carries its own key, with no side prefix */
+    if (axis.noSide) return axis.key;
     var side = axis.key.charAt(0) === "F" ? JSIDE : JSIDE;
     if (/^F/.test(axis.key)) return side + axis.key;
     var map = { sF: "sFlex", sA: "sAbd", sR: "sRot", el: "Elbow", pr: "Pron", wr: "Wrist", wD: "WristDev" };
