@@ -1645,7 +1645,7 @@
       h = '<p class="eyebrow">Lessons</p><p class="muted">The lessons live in the tools that already carry them: articles, the quiz, and the Learning Lab.</p>' +
         '<div class="labrow"><button type="button" data-lab-open="articles">Articles</button>' +
         '<button type="button" data-lab-open="quiz">Quiz</button>' +
-        '<button type="button" data-lab-open="lab">Learning Lab</button>' +
+        '<button type="button" data-lab-open="quiz">Learning Lab</button>' +
         '<button type="button" data-lab-open="sheet">Organ sheet</button></div>';
     }
     /* v273: the record has a door of its own, with the count on it, so it is never invisible */
