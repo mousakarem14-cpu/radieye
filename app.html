@@ -13046,6 +13046,31 @@ window.showRadiEyeToast = function(msg) {
     doc.body.classList.remove("sh-lab-open");
   }
 
+  /* v266: the #tool= deep link was dead. The loader in the head read the hash into window.__tool
+     and nothing ever used it, so app.html#tool=positioning opened the Body map and left the 3D body
+     on "Loading model…" for ever, because the engine only starts when the viewer is shown. The link
+     now runs the same tool row the Tools list runs, and starts the body first for the tools that
+     read it. */
+  function deepLink() {
+    var k = window.__tool;
+    if (!k) return false;
+    var t = null;
+    for (var i = 0; i < TOOLS.length; i++) if (TOOLS[i].key === k) t = TOOLS[i];
+    if (!t) return false;
+    var needsBody = k === "positioning" || k === "ladders" || k === "viewer";
+    /* the splash gate has to be passed the way its own button passes it, or the link lands on the
+       intro; the body needs a moment on screen before the section is opened over it */
+    setTimeout(function () {
+      var enter = doc.getElementById("enter");
+      if (enter && enter.offsetParent !== null) { try { enter.click(); } catch (e) {} }
+      setTimeout(function () {
+        if (needsBody) { try { go("viewer"); } catch (e) {} }
+        setTimeout(function () { try { t.run(); } catch (e) {} }, needsBody ? 2200 : 400);
+      }, 600);
+    }, 900);
+    return true;
+  }
+
   /* ---------- start ------------------------------------------------------ */
   build();
   try { LANG = "en"; } catch (e) {}
@@ -13054,6 +13079,7 @@ window.showRadiEyeToast = function(msg) {
   wire();
   renderLeft();
   syncChrome();
+  deepLink();
 
   function start() {
     LANG = ((function () {
