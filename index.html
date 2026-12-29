@@ -457,13 +457,22 @@ const box=new THREE.Box3().setFromObject(body),size=box.getSize(new THREE.Vector
  addEventListener("resize",fit);fit();cam.position.set(2.8,1.5,6);ctl.target.set(0,.93,0);goal=home();$("msg").remove();
  resetView=()=>{bandFocus=null;goal=home()};$("reset").onclick=()=>{clear();stopSweep(true);resetView()};
  ctl.addEventListener("start",()=>goal=null);ctl.autoRotate=screen=="welcome"&&!matchMedia("(prefers-reduced-motion: reduce)").matches;
+ /* v260: a pick frames at least one body region, not just the part. Framing a small organ by
+    its own box put the camera at 1.8 units, which is at the skin: the torso filled the screen,
+    went soft, and the organ read as a blob. The trunk is about 2.2 units tall, so half of it
+    (1.1) is the tightest a pick frames; a part bigger than that frames by its own size. */
+ const PICK_SPAN=1.1;
+ const pickDist=r=>{const span=Math.max(r,PICK_SPAN);
+  /* the span fills about 0.8 of the frame, so a pick reads as a region: a chest for the heart,
+     the whole body for the skeleton, and never the skin of the trunk filling the screen */
+  return Math.max(1.8,span/(2*0.8*Math.tan(cam.fov*Math.PI/360)),fitDistance(span))};
  function select(o,front){stopSweep(true);const k=o.userData.layer;if(!want[k])document.querySelector('#sheet [data-t="'+k+'"]').click();
   clear();pick=o;pickSet=new Set([o]);paintCard();$("card").classList.add("on");
   const b=new THREE.Box3().setFromObject(o),m=b.getCenter(new THREE.Vector3()),r=b.getSize(new THREE.Vector3()).length();
   /* v245: the body is two units tall, so a distance under about 1.8 puts the camera inside the
    trunk: every later tap then lands on whichever mesh fills the screen. A pick keeps enough
    distance to hold the part in its surroundings. */
- const dir=front?new THREE.Vector3(0,0,1):cam.position.clone().sub(ctl.target).normalize(),d=Math.max(1.8,r*3.2,fitDistance(r));
+ const dir=front?new THREE.Vector3(0,0,1):cam.position.clone().sub(ctl.target).normalize(),d=pickDist(r);
   const aim=m.clone();const fo=frameOffset(d);aim.x-=fo.x;aim.y-=fo.y; /* keeps the part in the strip an open panel leaves free */
   frameD=d;
   goal={t:aim,p:aim.clone().add(dir.multiplyScalar(d))};
@@ -665,10 +674,24 @@ const marks=new THREE.Group();S.add(marks);let P=[];
  const sysOf=n=>(STRUCTURES[n]&&STRUCTURES[n].sys)||"";
  /* v232: an open panel covers part of the screen, so a framed part is shifted into the free strip.
     The inset is measured from the panel itself, the same way the layer bar's height is measured. */
- const panelInset=()=>{const dr=$("drawer");if(!dr||!document.body.classList.contains("tool"))return{x:0,y:0};
-  const r=dr.getBoundingClientRect();
-  if(r.height<=0)return{x:0,y:0};
-  return innerWidth>=900?{x:Math.max(0,innerWidth-r.left),y:0}:{x:0,y:Math.max(0,innerHeight-r.top)}};
+ const panelInset=()=>{
+  const dr=$("drawer");
+  if(dr&&document.body.classList.contains("tool")){
+   const r=dr.getBoundingClientRect();
+   if(r.height>0)return innerWidth>=900?{x:Math.max(0,innerWidth-r.left),y:0}:{x:0,y:Math.max(0,innerHeight-r.top)};
+  }
+  /* v260: the organ sheet is a panel too. It is a left column on a wide screen and a bottom sheet
+     on a phone, and a pick made while it is open used to be framed for the whole screen, so the
+     organ sat behind the sheet instead of in the strip that is actually visible. */
+  const sh=$("shleft");
+  if(sh&&document.body.classList.contains("sheet3")){
+   const r=sh.getBoundingClientRect();
+   /* only the phone shape needs this: there the sheet is a bottom sheet and the free strip is what
+      is left above it. On a wide screen the sheet is a left column and the part already sits in the
+      middle, clear of it, so shifting there only pushed the body under the right-hand panels. */
+   if(r.height>0&&r.top>innerHeight*0.3)return{x:0,y:Math.max(0,innerHeight-r.top)};
+  }
+  return{x:0,y:0}};
  const frameOffset=d=>{const ins=panelInset();if(!ins.x&&!ins.y)return{x:0,y:0};
   const visH=2*d*Math.tan(cam.fov*PI/360),visW=visH*cam.aspect;
   return{x:ins.x/2/innerWidth*visW,y:ins.y/2/innerHeight*visH}};
@@ -700,7 +723,7 @@ const marks=new THREE.Group();S.add(marks);let P=[];
    clear();pick=list[0];pickSet=new Set(list);paintCard();$("card").classList.add("on");
    const box=new THREE.Box3();list.forEach(o=>box.expandByObject(o));
    const c=box.getCenter(new THREE.Vector3()),r=box.getSize(new THREE.Vector3()).length();
-   const d=Math.max(1,r*3.2,fitDistance(r)),fo=frameOffset(d),aim=c.clone();aim.x-=fo.x;aim.y-=fo.y;
+   const d=pickDist(r),fo=frameOffset(d),aim=c.clone();aim.x-=fo.x;aim.y-=fo.y;
    frameD=d;goal={t:aim,p:aim.clone().add(new THREE.Vector3(0,0,1).multiplyScalar(d))};
    bandFocus=null;selSubs.forEach(f=>{try{f(pick)}catch(e){}});pubScene();return true},
   selectedNames:()=>[...pickSet].map(o=>o.userData.name),
