@@ -10,7 +10,7 @@ import hashlib, re, sys, datetime, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 FILES = ["index.html", "app.html"]
-VERSION = "v286"
+VERSION = "v287"
 
 META = re.compile(r'<meta name="radieye-build" content="[^"]*">\n?')
 JS = re.compile(r'<script>window\.RADIEYE_BUILD="[^"]*";</script>\n?')
