@@ -99,7 +99,10 @@ html.day{--a:#2e7f98;color-scheme:light}html.day #welcome{text-shadow:0 1px 8px 
 
 canvas{transition:opacity .6s,transform .8s cubic-bezier(.2,.8,.2,1)}body.w canvas{transform:translateY(-11%) scale(.74)}
 header button,#tools button,#card button{min-height:44px}
-#tools{right:auto;inset-inline-end:10px;top:calc(62px + env(safe-area-inset-top,0px))}#read{left:auto;inset-inline-start:12px;top:calc(70px + env(safe-area-inset-top,0px))}
+/* v250: the header is 82px tall at 390 and 96px at 1280, so a column starting at 62 or 70 ran
+   under it: in Arabic the first view chip sat on the language button. Both start at 104 now. */
+#tools{right:auto;inset-inline-end:10px;top:calc(104px + env(safe-area-inset-top,0px))}
+#read{left:auto;inset-inline-start:12px;top:calc(104px + env(safe-area-inset-top,0px))}
 small{inset-inline-start:12px;left:auto}
 #core{display:grid;place-content:center;justify-items:center;line-height:1.2}#core svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
 #card p{margin:6px 0 0;font-size:12.5px;line-height:1.4;opacity:.8}
@@ -165,7 +168,7 @@ body.tool #card{display:none}
 .plist button[aria-pressed=true]{background:var(--acc);color:var(--on-acc);border-color:var(--acc)}
 /* v232: with a panel open the view rail moves into the strip the panel leaves free,
    so no button is half-covered and every one stays tappable */
-body.tool #tools{flex-direction:row;flex-wrap:wrap;justify-content:flex-end;width:calc(100% - 20px);top:calc(64px + env(safe-area-inset-top,0px));inset-inline-end:10px;gap:6px}
+body.tool #tools{flex-direction:row;flex-wrap:wrap;justify-content:flex-end;width:calc(100% - 20px);top:calc(104px + env(safe-area-inset-top,0px));inset-inline-end:10px;gap:6px}
 body.tool #tools button{flex:0 0 auto;min-width:54px;min-height:38px;font-size:11.5px;padding:8px 9px}
 @media(max-width:899px){body.tool #read{top:calc(116px + env(safe-area-inset-top,0px));max-width:calc(100% - 24px);font-size:12px;line-height:1.25}}
 @media(min-width:900px){body.tool #tools{flex-direction:column;flex-wrap:nowrap;width:auto;inset-inline-end:auto;right:calc(382px + 12px);top:74px}}
