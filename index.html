@@ -248,7 +248,7 @@ const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},s
 const SEX=new URLSearchParams(location.search).get("sex")==="female"?"female":"male";
 const T={en:{skin:"Skin",muscles:"Muscles",skeleton:"Bones",organs:"Organs",vessels:"Vessels",more:"Tools",cases:"Cases",learn:"Learning",img:"Imaging",anat:"Anatomy",home:"Home",day:"Day",night:"Night",reset:"Reset view",front:"Front",side:"Side",back_v:"Back",angle:"Angle",lite:"Lite",xray:"X-ray",iso:"Isolate",search:"Search",ph:"Search a part…",close:"Close",backmodel:"← Back to model",loading:"Loading the body…",fail:"The 3D body could not load on this device.",tap:"Tap 3 points: end, corner, end",approx:"° (approximate, on the model)",nox:"X-ray view needs a newer graphics chip.",
  layers:"3D layers",poses:"Poses and movement",imaging:"3D imaging",dicom:"DICOM viewer",ladders:"Modality ladders",positioning:"Imaging positions",lab:"Imaging lab",quiz:"Quiz",spotter:"Spotter",topics:"Topics",articles:"Articles",physio:"Movement",progress:"Progress",female:"Female model",male:"Male model",cta:"Tap the figure to enter",cr_t:"Credits and licences",cr_b:"3D model: BodyParts3D (DBCLS), CC BY 4.0, adapted with MakeHuman (CC0) and Open Anatomy 3D. Images and cases keep their own licences.",cr_l:"Full attribution list",positions:"Imaging positions",scrollmore:"Scroll for more",enter:"Enter the body",wline:"A 3D body and its imaging, for students of anatomy and radiology.",fmodel:"Female model",mmodel:"Male model",underfinger:"Under your finger",nearest:"nearest"}};
-let cine=false,setSplit=()=>{},lang="en",pick=null,pickSet=new Set(),goal=null,iso=null,measuring=false,screen="welcome",G={},bandFocus=null,frameD=0;const selSubs=[],laySubs=[];
+let cine=false,setSplit=()=>{},lang=(store.get("radieye_lang")==="ar"?"ar":"en"),pick=null,pickSet=new Set(),goal=null,iso=null,measuring=false,screen="welcome",G={},bandFocus=null,frameD=0;const selSubs=[],laySubs=[];
 T.ar=Object.assign(T.ar||{},AR_UI||{});T.ar.scrollmore=T.ar.scrollmore||"مرّر للمزيد";T.ar.underfinger=T.ar.underfinger||"تحت إصبعك";T.ar.nearest=T.ar.nearest||"الأقرب";T.ar.enter=T.ar.enter||"ادخل إلى الجسم";T.ar.wline=T.ar.wline||"جسم ثلاثي الأبعاد وتصويره الطبي لطلبة التشريح والأشعة.";T.ar.fmodel=T.ar.fmodel||"النموذج الأنثوي";T.ar.mmodel=T.ar.mmodel||"النموذج الذكوري";
 const t=k=>(T[lang]&&T[lang][k])||T.en[k]||k;
 const C={skin:0xd9a58a,muscles:0x3b1410,skeleton:0xe8dfca,organs:0xc4706f,vessels:0xc93a3a};
@@ -358,7 +358,10 @@ $("homestill").onclick=()=>{if(screen=="home")go("anat")};$("wstill").onclick=()
    the overlay still enters. Controls keep their own taps. */
 addEventListener("pointerup",e=>{if(screen!="welcome"||cine)return;if(e.target&&e.target.closest&&e.target.closest("button,a"))return;enterApp()});$("back").onclick=()=>go("home");
 /* v240: the language control was a label, so Arabic could not be reached; it now switches */
-$("lang").onclick=()=>{lang=lang=="en"?"ar":"en";$("lang").textContent=lang=="en"?"EN":t("English");words();trAll();if(window.__radieyeRelabel)window.__radieyeRelabel()};
+$("lang").onclick=()=>{lang=lang=="en"?"ar":"en";store.set("radieye_lang",lang);$("lang").textContent=lang=="en"?"EN":t("English");words();trAll();if(window.__radieyeRelabel)window.__radieyeRelabel()};
+/* v252: a language chosen once stays chosen. The chrome is put into it at start-up, and the
+   language button says what it will switch to, not what is on now. */
+if(lang!=="en"){$("lang").textContent=t("English");words();trAll()}
 Q("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
 Q("[data-tool]").forEach(b=>b.onclick=()=>{if(document.body.classList.contains("toolopen"))closeTools();open_(b.dataset.tool)});
 /* v241: on a phone the four tools live behind one button under the logo */

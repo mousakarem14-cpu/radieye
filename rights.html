@@ -8,6 +8,21 @@
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
 <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
 <script>
+/* v252: the page speaks the language the site is set to, and turns with it. Same key as the app
+   (radieye_lang), applied before paint so nothing flips after the first frame. */
+(function () {
+  var lang = "en";
+  try { lang = localStorage.getItem("radieye_lang") === "ar" ? "ar" : "en"; } catch (e) {}
+  var q = /[?&]lang=(ar|en)\b/.exec(location.search);
+  if (q) lang = q[1];
+  window.__rl = lang;
+  if (lang === "ar") {
+    document.documentElement.lang = "ar";
+    document.documentElement.dir = "rtl";
+  }
+})();
+</script>
+<script>
 /* Same theme key and same palettes as the app, applied before paint. */
 (function () {
   var stored = "dark";
@@ -102,10 +117,8 @@ details.r-det .r-row { padding-left: 12px; border-left: 1px solid var(--line); b
 
   <div class="r-top">
     <a class="r-back" href="./index.html"><span aria-hidden="true">←</span> RadiEye</a>
-    <div class="r-theme" role="group" aria-label="Theme">
-      <button type="button" class="r-tbtn" data-theme-set="light">Day</button>
-      <button type="button" class="r-tbtn" data-theme-set="dark">Dark</button>
-      <button type="button" class="r-tbtn" data-theme-set="night">Night</button>
+    <div class="r-theme">
+      <button type="button" class="r-tbtn" id="r-theme" aria-label="Day or night"><span id="r-themelbl">Night</span></button>
     </div>
   </div>
 
@@ -223,6 +236,20 @@ details.r-det .r-row { padding-left: 12px; border-left: 1px solid var(--line); b
 
   /* ---------- theme, same key as the app ---------- */
   var themeBtns = document.querySelectorAll("[data-theme-set]");
+  var ar = window.__rl === "ar";
+  var T = {
+    day: ar ? "نهار" : "Day",
+    night: ar ? "ليل" : "Night",
+    title: ar ? "الحقوق والمصادر والمراجعة" : "Rights, sources and review",
+    lede: ar ? "كل صورة ونموذج ومصدر مكتوب يستخدمه الموقع، ومن أين جاء كل منها، والرخصة التي يُستخدم بها، وما لم يثبت بعد." : "Every picture, model and written source the site uses, where each came from, the licence it is used under, and what is still not established."
+  };
+  var h1 = document.querySelector(".r-wrap h1"), lede = document.querySelector(".r-wrap .r-lede");
+  if (ar) {
+    if (h1) h1.textContent = T.title;
+    if (lede) lede.textContent = T.lede;
+    var back = document.querySelector(".r-back");
+    if (back) back.setAttribute("aria-label", "رجوع إلى RadiEye");
+  }
   function setTheme(v, save) {
     if (save !== false) { try { localStorage.setItem("radieye_theme", v); } catch (e) {} }
     var resolved = v;
@@ -231,8 +258,21 @@ details.r-det .r-row { padding-left: 12px; border-left: 1px solid var(--line); b
     document.documentElement.setAttribute("data-theme-choice", v);
     themeBtns.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.themeSet === resolved)); });
   }
-  themeBtns.forEach(function (b) { b.addEventListener("click", function () { setTheme(b.dataset.themeSet); }); });
+  /* one button, the same shape as the app's Day/Night toggle: it says what you get, not what you have */
+  var one = document.getElementById("r-theme");
+  function paintToggle() {
+    var lbl = document.getElementById("r-themelbl");
+    var day = document.documentElement.getAttribute("data-theme") === "light";
+    if (lbl) lbl.textContent = day ? T.night : T.day;
+    if (one) one.setAttribute("aria-label", day ? T.night : T.day);
+  }
+  if (one) one.addEventListener("click", function () {
+    var day = document.documentElement.getAttribute("data-theme") === "light";
+    setTheme(day ? "dark" : "light");
+    paintToggle();
+  });
   setTheme(document.documentElement.getAttribute("data-theme") || "dark", false);
+  paintToggle();
 
   /* ---------- helpers ---------- */
   function esc(s) {
