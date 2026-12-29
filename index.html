@@ -698,6 +698,14 @@ const marks=new THREE.Group();S.add(marks);let P=[];
   /* v260: the organ sheet is a panel too. It is a left column on a wide screen and a bottom sheet
      on a phone, and a pick made while it is open used to be framed for the whole screen, so the
      organ sat behind the sheet instead of in the strip that is actually visible. */
+  /* v264: the part card is a panel too, and on a phone it is a bottom card that covers the lower
+     half of the screen. A pick framed for the whole screen put the part behind the card, so the
+     highlight was drawn where nobody could see it and the tap read as "it did not light up". */
+  const cd=$("card");
+  if(cd&&cd.classList.contains("on")){
+   const r=cd.getBoundingClientRect();
+   if(r.height>0&&r.top>innerHeight*0.3)return{x:0,y:Math.max(0,innerHeight-r.top)};
+  }
   const sh=$("shleft");
   if(sh&&document.body.classList.contains("sheet3")){
    const r=sh.getBoundingClientRect();
