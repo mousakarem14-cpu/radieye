@@ -22,8 +22,8 @@
   document.documentElement.setAttribute("data-theme-choice", stored);
 })();
 </script>
-<meta name="radieye-build" content="v353 · 2026-12-30 20:55 UTC · def74fb">
-<script>window.RADIEYE_BUILD="v353 · 2026-12-30 20:55 UTC · def74fb";</script>
+<meta name="radieye-build" content="v354 · 2026-12-30 20:59 UTC · 49929d7">
+<script>window.RADIEYE_BUILD="v354 · 2026-12-30 20:59 UTC · 49929d7";</script>
 <title>RadiEye — Anatomy &amp; Medical Imaging</title>
 <meta name="description" content="Interactive anatomy and medical imaging reference: a 3D body, X-ray, CT, MRI and ultrasound views, and patient positioning. For teaching, not for diagnosis.">
 <link rel="manifest" href="./manifest.webmanifest">
@@ -1494,6 +1494,9 @@ document.addEventListener("DOMContentLoaded", function () {
     const neckP = new THREE.Vector3(ctr(cer).x, cer.min.y, ctr(cer).z);
     const man = bx.mandible;
     const jawP = man ? new THREE.Vector3(ctr(man).x, man.max.y, fwd > 0 ? man.min.z : man.max.z) : neckP.clone();
+    /* v354: the chin end of the jaw. The segment runs from the hinge down the mandible, which is the
+       direction the jaw opens, rather than through the face. */
+    const jawTip = man ? new THREE.Vector3(ctr(man).x, man.min.y, fwd > 0 ? man.min.z : man.max.z) : neckP.clone();
     const top = (b) => new THREE.Vector3(ctr(b).x, b.max.y, ctr(b).z);
     const bot = (b) => new THREE.Vector3(ctr(b).x, b.min.y, ctr(b).z);
     const sh = {}, el = {}, hi = {}, kn = {}, wr = {}, an = {};
@@ -1551,7 +1554,7 @@ document.addEventListener("DOMContentLoaded", function () {
       { label: "hand and foot skin", share: 0.15, run: (onp) => buildMuscleSkins(nodes, muscleBoxes, onp) },
       { label: "body skin", share: 0.85, run: (onp) => buildBodySkin(nodes, c, onp) },
     ];
-    return { rig: { flex, sgn, lumP, thoP, neckP, jawP, sh, el, hi, kn, wr, an, nodes, bones, digits }, jobs };
+    return { rig: { flex, sgn, lumP, thoP, neckP, jawP, jawTip, sh, el, hi, kn, wr, an, nodes, bones, digits }, jobs };
   }
   /* Rest-space boxes for the hand and foot muscle groups, measured while the scene is still in rest
      space so the chunked pass never touches a live world matrix. */
@@ -1858,6 +1861,10 @@ document.addEventListener("DOMContentLoaded", function () {
       add(c.kn[s], c.an[s], s, "leg_lower");
       add(c.an[s], c.footEnd[s], s, "foot");
     });
+    /* v354: the jaw segment, appended after the left/right loop so indices 0-17 keep their meaning and
+       every baked weight entry already shipped stays valid. Without it the rig's W.jaw had nothing to
+       carry, so jaw-bound muscles followed the head and the fallback weighting pointed at nothing. */
+    add(c.jawP, c.jawTip, null, "jaw");
     const ns = segs.length;
     const segD = (p, s) => {
       const abx = s.b.x - s.a.x, aby = s.b.y - s.a.y, abz = s.b.z - s.a.z;
