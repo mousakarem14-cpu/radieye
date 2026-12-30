@@ -22,8 +22,8 @@
   document.documentElement.setAttribute("data-theme-choice", stored);
 })();
 </script>
-<meta name="radieye-build" content="v305 · 2026-12-30 04:42 UTC · 8407483">
-<script>window.RADIEYE_BUILD="v305 · 2026-12-30 04:42 UTC · 8407483";</script>
+<meta name="radieye-build" content="v306 · 2026-12-30 08:38 UTC · 919c953">
+<script>window.RADIEYE_BUILD="v306 · 2026-12-30 08:38 UTC · 919c953";</script>
 <title>RadiEye v230 — Anatomy &amp; Medical Imaging</title>
 <meta name="description" content="Interactive anatomy and medical imaging reference: a 3D body, X-ray, CT, MRI and ultrasound views, and patient positioning. For teaching, not for diagnosis.">
 <link rel="manifest" href="./manifest.webmanifest">
@@ -5922,6 +5922,10 @@ document.addEventListener("DOMContentLoaded", function () {
        wherever the viewer sits in the stack, not only when the viewer is the top card. Before this, tapping
        Female while a tool was open set the chip's own pressed state and changed nothing else on the page. */
     if (viewer && stack.includes("viewer")) loadViewerModel();
+    /* v306: the bar's sourced number and the strip's badges are built from the loaded body's sex, so a
+       gender tap has to redraw them; before this the bar kept the male row under the female body. */
+    try { if (jEls) { jRenderList(); jDraw(); jPublish(); } } catch (e) {}
+    setTimeout(function () { try { if (jEls) { jRenderList(); jDraw(); jPublish(); } } catch (e) {} }, 600);
   }));
   $("v-rot").addEventListener("click", () => {
     const on = $("v-rot").getAttribute("aria-pressed") !== "true";
@@ -6422,6 +6426,10 @@ document.addEventListener("DOMContentLoaded", function () {
       return s;
     };
     var best = mv.records.slice().sort(function (a, b) { return rank(b) - rank(a) || (b.n || 0) - (a.n || 0); })[0];
+    /* v306: a record written for one sex is not a value for the other. Before this, a female body with no
+       female record silently showed the male number as if it were hers, which is a wrong medical figure
+       presented as sourced. "all" records still serve both. */
+    if (best && sex && best.sex && best.sex !== "all" && best.sex !== sex) return null;
     return best;
   }
   function jMovement(rec, name) {
@@ -6435,7 +6443,7 @@ document.addEventListener("DOMContentLoaded", function () {
     var mv = jMovement(rec, name);
     if (!mv) return { state: "none", why: "no record for this movement" };
     var r = jPick(mv, viewerGender);
-    if (!r) return { state: "none", why: "no record" };
+    if (!r) return { state: "none", why: "no " + (viewerGender === "female" ? "female" : "male") + " value in the source", sexGap: true };
     /* v303: a movement measured in millimetres is a sourced value, but it is not a degree limit the rig
        or the joystick can use. It is reported as its own state so the number is shown with its source
        and nothing feeds millimetres into a rotation. */
@@ -6461,7 +6469,7 @@ document.addEventListener("DOMContentLoaded", function () {
     var mv = jMovement(rec, name);
     if (!mv) return { state: "none", why: "no record for this movement" };
     var r = jPick(mv, viewerGender);
-    if (!r) return { state: "none", why: "no record" };
+    if (!r) return { state: "none", why: "no " + (viewerGender === "female" ? "female" : "male") + " value in the source", sexGap: true };
     if (mv.unit === "mm") return { state: "info", value: r.value, record: r, mv: mv, unit: "mm", why: "measured in millimetres" };
     if (mv.arc) return { state: "arc", value: r.value, record: r, mv: mv, why: "total arc, both directions" };
     return { state: "ok", value: r.value, record: r, mv: mv };
@@ -6768,7 +6776,7 @@ document.addEventListener("DOMContentLoaded", function () {
     var k = jKey(a);
     var deg = POSE[k] || 0;
     var line = jt(a.pos) + " " + Math.round(deg) + "°";
-    if (lim.state === "none") line += " · " + jt("no sourced limit for this movement");
+    if (lim.state === "none") line += " · " + (lim.sexGap ? jt("the source gives no value for this body") : jt("no sourced limit for this movement"));
     else line += " · " + jt("sourced limit") + " " + jDescribe(lim);
     var src = jSourceLine(lim);
     var brk = jBreakNow();
