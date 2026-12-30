@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>RadiEye weights probe (diagnostic, not part of the site)</title>
+<style>body{font:13px/1.5 ui-monospace,monospace;background:#0b1016;color:#cfe6ea;padding:16px}pre{white-space:pre-wrap}</style>
+</head><body>
+<h1>Weights probe</h1>
+<p>Read-only. Not linked from any page, not in the service worker. Loads the shipped skin, skeleton and weights for one
+body and reports the arm-dominant skin vertices in the armpit and flank band. Nothing is written anywhere.</p>
+<pre id="out">running…</pre>
+<script type="importmap">{"imports":{"three":"../vendor/three/three.module.js","three/addons/":"../vendor/three/addons/"}}</script>
+<script type="module">
+/* The bake stores each vertex's four influences as indices into the rig's 18 segments. This is that order,
+   copied from buildBodySkin in app.html: four midline segments, then per side girdle, upper arm, forearm,
+   hand, thigh, shank, foot. */
+const SEGS = ["fixed","trunk","thorax","head",
+  "girdle_l","arm_upper_l","arm_lower_l","hand_l","leg_upper_l","leg_lower_l","foot_l",
+  "girdle_r","arm_upper_r","arm_lower_r","hand_r","leg_upper_r","leg_lower_r","foot_r"];
+const out = document.getElementById("out");
+const log = (o) => { out.textContent = JSON.stringify(o, null, 1); window.__probe = o; };
+
+async function load(gender) {
+  const THREE = await import("../vendor/three/three.module.js");
+  const { GLTFLoader } = await import("../vendor/three/addons/loaders/GLTFLoader.js");
+  const { MeshoptDecoder } = await import("../vendor/three/addons/libs/meshopt_decoder.module.js");
+  const loader = new GLTFLoader();
+  loader.setMeshoptDecoder(MeshoptDecoder);
+  const skel = await loader.loadAsync("../models/v86/" + gender + "-skeleton.glb");
+  const skin = await loader.loadAsync("../models/v86/" + gender + "-skin.glb");
+  const bake = await (await fetch("../models/v86/weights-v172-" + gender + ".json", { cache: "force-cache" })).json();
+  const sk = Object.keys(bake).find(k => /^skin/i.test(k));
+  const e = bake[sk];
+  const unb64 = (s) => { const b = atob(s), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; };
+  const j = unb64(e.j), w = unb64(e.w), n = e.n;
+  // joint centres from the bones the rig itself requires
+  const bone = (nm) => { const o = skel.scene.getObjectByName(nm); if (!o) return null; const v = new THREE.Vector3(); o.getWorldPosition(v); return v; };
+  const shL = bone("humerus_l"), shR = bone("humerus_r"), feL = bone("femur_l"), feR = bone("femur_r");
+  if (!shL || !feL) return { error: "bones missing", found: { shL: !!shL, feL: !!feL } };
+  const shY = (shL.y + shR.y) / 2, shX = (Math.abs(shL.x) + Math.abs(shR.x)) / 2, hipY = (feL.y + feR.y) / 2;
+  let mesh = null;
+  skin.scene.traverse(o => { if (o.isMesh && o.geometry && o.geometry.attributes.position) mesh = o; });
+  if (!mesh) return { error: "no skin mesh" };
+  const pos = mesh.geometry.attributes.position;
+  /* the skin's positions are in the mesh's own space; the bones are in world space, so the probe has to
+     move one into the other or the band lands in the wrong frame */
+  skin.scene.updateMatrixWorld(true);
+  const MW = mesh.matrixWorld;
+  /* the band is the torso slab between hip and shoulder height; the interesting question is how the
+     dominant segment changes with |x| inside it, so the report is a table of |x| bins rather than one
+     arbitrary cut-off */
+  const band = { yLo: hipY - 0.02, yHi: shY + 0.03 };
+  let tot = 0, armAll = 0, xMax = 0;
+  const rows = [];
+  for (let i = 0; i < Math.min(n, pos.count); i++) {
+    let best = -1, bw = -1;
+    for (let k = 0; k < 4; k++) { const ww = w[i * 4 + k]; if (ww > bw) { bw = ww; best = j[i * 4 + k]; } }
+    const g = SEGS[best] || "?";
+    tot++; if (/arm|hand/.test(g)) armAll++;
+    const v = { x: pos.getX(i), y: pos.getY(i), z: pos.getZ(i) };
+    const e2 = MW.elements;
+    const wx = e2[0]*v.x + e2[4]*v.y + e2[8]*v.z + e2[12];
+    const wy = e2[1]*v.x + e2[5]*v.y + e2[9]*v.z + e2[13];
+    const wz = e2[2]*v.x + e2[6]*v.y + e2[10]*v.z + e2[14];
+    const ax = Math.abs(wx);
+    if (ax > xMax) xMax = ax;
+    rows.push({ g, x: ax, y: wy, z: wz });
+  }
+  const BINS = 10, bins = [];
+  for (let b = 0; b < BINS; b++) bins.push({ from: +(xMax * b / BINS).toFixed(3), to: +(xMax * (b + 1) / BINS).toFixed(3), n: 0, arm: 0, hand: 0, groups: {} });
+  rows.forEach(r => {
+    if (r.y < band.yLo || r.y > band.yHi) return;
+    const b = Math.min(BINS - 1, Math.floor(r.x / xMax * BINS));
+    const B = bins[b]; B.n++;
+    if (/^arm/.test(r.g)) B.arm++;
+    if (/^hand/.test(r.g)) B.hand++;
+    B.groups[r.g] = (B.groups[r.g] || 0) + 1;
+  });
+  const rng = (k) => { const v = rows.filter(r => /^arm/.test(r.g)).map(r => r[k]); return v.length ? [Math.min(...v).toFixed(3), Math.max(...v).toFixed(3)] : null; };
+  return { gender, verts: tot, bones: { shY: +shY.toFixed(3), shX: +shX.toFixed(3), hipY: +hipY.toFixed(3), xMax: +xMax.toFixed(3) },
+    band: { yLo: +band.yLo.toFixed(3), yHi: +band.yHi.toFixed(3) },
+    armDominantAllVerts: armAll, pctAll: +(100 * armAll / tot).toFixed(1),
+    armDominantRanges: { y: rng("y"), x: rng("x"), z: rng("z") },
+    torsoSlabBins: bins };
+}
+(async () => {
+  try {
+    const res = [];
+    for (const g of ["male", "female"]) res.push(await load(g));
+    log({ at: new Date().toISOString(), results: res });
+  } catch (e) { log({ error: String(e && e.message || e) }); }
+})();
+</script></body></html>
