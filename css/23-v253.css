@@ -35,3 +35,22 @@
    was 383px and the figure had no head. The crop now comes from the bottom, so the head is always
    in the frame, and the srcset above hands a wide box the landscape picture that fits it. */
 html body #wstill #wstillimg{object-position:50% 0%}
+
+/* v327: the menu sheet on a phone. #menu is display:flex with justify-content:center, and #bubbles
+   is a flex item with flex-basis:auto, so its width:100% fell back to shrink-to-fit: three columns
+   of 46px inside a 360px screen, the 68px circles spilling out of their cells and the labels wrapping
+   and cutting mid-word ("3D anal lab", "Ima", "Rad"). Measured at 360 wide on the served build: the
+   grid 177px wide, columns 46.3px each. It is a full-width block now, with the columns explicitly
+   allowed to shrink so a long label wraps instead of pushing the sheet wider than the screen. */
+#menu > #bubbles{flex:0 0 auto;width:min(420px,calc(100vw - 36px));max-width:none;grid-template-columns:repeat(3,minmax(0,1fr));box-sizing:border-box}
+#menu > #bubbles button{min-width:0;overflow-wrap:anywhere}
+#menu > #bubbles i{margin-inline:auto}
+/* v327: the close button shared the flex line with the sheet, so a full-width sheet and a 44px button
+   in a 324px content box overflowed and the pair was pushed 22px off the left edge. It is pinned to
+   the corner it was drawn in, out of the flow, and the sheet is centred on its own. */
+#menu > #mc{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:14px;margin:0}
+#menu > #bubbles{margin-inline:auto}
+/* v327: the sheet is a one-column grid, centred by the container rather than by auto margins inside a
+   flex line, so its width is the width it declares and nothing else on the line can shift it. */
+#menu{display:grid!important;grid-template-columns:1fr;justify-items:center;align-content:center}
+#menu > #bubbles{justify-self:center}
