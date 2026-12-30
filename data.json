@@ -38,7 +38,6 @@
    },
    "difficulty": "intermediate",
    "short_summary": "Primary central control organ (~1.3 kg), protected by the calvarium and CSF.",
-   "reviewed_on": null,
    "review_status": "draft",
    "examples": [
     {
@@ -50,7 +49,19 @@
      "licence": "CC BY-SA 3.0",
      "credit": "Aaron G. Filler, MD, PhD · Wikimedia Commons"
     }
-   ]
+   ],
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "id": "thyroid",
@@ -90,8 +101,19 @@
    },
    "difficulty": "advanced",
    "short_summary": "Butterfly-shaped endocrine gland in anterior neck, spanning C5–T1.",
-   "reviewed_on": null,
-   "review_status": "draft"
+   "review_status": "draft",
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "id": "lungs",
@@ -137,7 +159,6 @@
    },
    "difficulty": "intermediate",
    "short_summary": "Paired respiratory organs for gas exchange; right has 3 lobes, left has 2.",
-   "reviewed_on": null,
    "review_status": "draft",
    "examples": [
     {
@@ -149,7 +170,19 @@
      "licence": "CC0",
      "credit": "Mikael Häggström · Wikimedia Commons"
     }
-   ]
+   ],
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "id": "heart",
@@ -189,7 +222,6 @@
    },
    "difficulty": "intermediate",
    "short_summary": "Four-chambered pump, angled toward the left anterior thorax.",
-   "reviewed_on": null,
    "review_status": "draft",
    "examples": [
     {
@@ -201,7 +233,19 @@
      "licence": "CC0",
      "credit": "Mikael Häggström · Wikimedia Commons"
     }
-   ]
+   ],
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "id": "liver",
@@ -241,7 +285,6 @@
    },
    "difficulty": "intermediate",
    "short_summary": "Largest visceral gland in right upper quadrant beneath diaphragm.",
-   "reviewed_on": null,
    "review_status": "draft",
    "examples": [
     {
@@ -253,7 +296,19 @@
      "licence": "CC BY 4.0",
      "credit": "Goleisureintl · Wikimedia Commons"
     }
-   ]
+   ],
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "id": "gallbladder",
@@ -294,8 +349,19 @@
    },
    "difficulty": "intermediate",
    "short_summary": "Pear-shaped sac beneath the right liver lobe, stores bile.",
-   "reviewed_on": null,
-   "review_status": "draft"
+   "review_status": "draft",
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "id": "pancreas",
@@ -335,8 +401,19 @@
    },
    "difficulty": "advanced",
    "short_summary": "Retroperitoneal exocrine/endocrine gland across the posterior abdomen.",
-   "reviewed_on": null,
-   "review_status": "draft"
+   "review_status": "draft",
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "id": "stomach",
@@ -376,8 +453,19 @@
    },
    "difficulty": "intermediate",
    "short_summary": "Muscular organ in left upper quadrant mixing food with HCl.",
-   "reviewed_on": null,
-   "review_status": "draft"
+   "review_status": "draft",
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "id": "spleen",
@@ -417,8 +505,19 @@
    },
    "difficulty": "advanced",
    "short_summary": "Lymphoid organ in LUQ beneath ribs 9–11, filters blood.",
-   "reviewed_on": null,
-   "review_status": "draft"
+   "review_status": "draft",
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "id": "kidneys",
@@ -465,8 +564,19 @@
    },
    "difficulty": "intermediate",
    "short_summary": "Paired retroperitoneal organs flanking T12–L3, filter plasma.",
-   "reviewed_on": null,
-   "review_status": "draft"
+   "review_status": "draft",
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "id": "bowel",
@@ -506,7 +616,6 @@
    },
    "difficulty": "beginner",
    "short_summary": "Small intestine (central, valvulae) absorbs nutrients; large intestine absorbs water.",
-   "reviewed_on": null,
    "review_status": "draft",
    "examples": [
     {
@@ -518,7 +627,19 @@
      "licence": "CC BY-SA 3.0",
      "credit": "Doc James · Wikimedia Commons"
     }
-   ]
+   ],
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "id": "bladder",
@@ -558,8 +679,19 @@
    },
    "difficulty": "intermediate",
    "short_summary": "Muscular pelvic reservoir storing urine (~400–600 mL).",
-   "reviewed_on": null,
-   "review_status": "draft"
+   "review_status": "draft",
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "id": "trachea",
@@ -599,8 +731,19 @@
    },
    "difficulty": "beginner",
    "short_summary": "Air conduit from the larynx to the carina (about T4–T5), 10–12 cm long.",
-   "reviewed_on": null,
-   "review_status": "draft"
+   "review_status": "draft",
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "id": "aorta",
@@ -640,8 +783,19 @@
    },
    "difficulty": "advanced",
    "short_summary": "Largest artery; the abdominal part runs left of midline and bifurcates near L4.",
-   "reviewed_on": null,
-   "review_status": "draft"
+   "review_status": "draft",
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "id": "adrenal",
@@ -687,8 +841,19 @@
    },
    "difficulty": "beginner",
    "short_summary": "Paired endocrine glands on the upper poles of the kidneys (cortex and medulla).",
-   "reviewed_on": null,
-   "review_status": "draft"
+   "review_status": "draft",
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "id": "appendix",
@@ -728,8 +893,19 @@
    },
    "difficulty": "beginner",
    "short_summary": "Blind-ended tube arising from the caecum in the right iliac fossa.",
-   "reviewed_on": null,
-   "review_status": "draft"
+   "review_status": "draft",
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "id": "skull",
@@ -770,7 +946,6 @@
    },
    "difficulty": "beginner",
    "short_summary": "Bony vault protecting the brain, orbits, and inner ear.",
-   "reviewed_on": null,
    "review_status": "draft",
    "examples": [
     {
@@ -782,7 +957,19 @@
      "licence": "CC0",
      "credit": "Mikael Häggström, M.D. · Wikimedia Commons"
     }
-   ]
+   ],
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "id": "mandible",
@@ -823,8 +1010,19 @@
    },
    "difficulty": "beginner",
    "short_summary": "Only movable skull bone, articulating at the temporomandibular joints (TMJs).",
-   "reviewed_on": null,
-   "review_status": "draft"
+   "review_status": "draft",
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "id": "cerebellum",
@@ -865,8 +1063,19 @@
    },
    "difficulty": "beginner",
    "short_summary": "Posterior fossa structure coordinating balance, posture, and fine motor control.",
-   "reviewed_on": null,
-   "review_status": "draft"
+   "review_status": "draft",
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "id": "spinal_cord",
@@ -907,8 +1116,19 @@
    },
    "difficulty": "advanced",
    "short_summary": "Central neural pathway inside the vertebral canal terminating around L1–L2 (conus medullaris).",
-   "reviewed_on": null,
-   "review_status": "draft"
+   "review_status": "draft",
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "id": "cervical_spine",
@@ -949,7 +1169,6 @@
    },
    "difficulty": "intermediate",
    "short_summary": "Seven cervical vertebrae supporting the head; C1 (atlas) and C2 (axis) enable head rotation.",
-   "reviewed_on": null,
    "review_status": "draft",
    "examples": [
     {
@@ -961,7 +1180,19 @@
      "licence": "Public domain",
      "credit": "UC San Diego Health · Wikimedia Commons"
     }
-   ]
+   ],
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "id": "thoracic_spine",
@@ -1002,8 +1233,19 @@
    },
    "difficulty": "intermediate",
    "short_summary": "Twelve rib-bearing vertebrae forming the rigid posterior wall of the thoracic cage.",
-   "reviewed_on": null,
-   "review_status": "draft"
+   "review_status": "draft",
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "id": "lumbar_spine",
@@ -1044,7 +1286,6 @@
    },
    "difficulty": "intermediate",
    "short_summary": "Five large load-bearing vertebrae; L4–L5 and L5–S1 are the most common sites of disc herniation.",
-   "reviewed_on": null,
    "review_status": "draft",
    "examples": [
     {
@@ -1056,7 +1297,19 @@
      "licence": "CC BY-SA 4.0",
      "credit": "FitBro · Wikimedia Commons"
     }
-   ]
+   ],
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "id": "clavicle",
@@ -1097,8 +1350,19 @@
    },
    "difficulty": "beginner",
    "short_summary": "S-shaped strut connecting the sternum to the acromion; middle third is the most common fracture site.",
-   "reviewed_on": null,
-   "review_status": "draft"
+   "review_status": "draft",
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "id": "scapula",
@@ -1139,8 +1403,19 @@
    },
    "difficulty": "beginner",
    "short_summary": "Flat triangular bone providing the glenoid fossa for the glenohumeral joint and rotator cuff attachment.",
-   "reviewed_on": null,
-   "review_status": "draft"
+   "review_status": "draft",
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "id": "ribs_sternum",
@@ -1181,8 +1456,19 @@
    },
    "difficulty": "beginner",
    "short_summary": "Protective bony cage around the heart, lungs, and upper abdominal organs.",
-   "reviewed_on": null,
-   "review_status": "draft"
+   "review_status": "draft",
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "id": "humerus",
@@ -1223,7 +1509,6 @@
    },
    "difficulty": "beginner",
    "short_summary": "Long bone of the upper arm; radial nerve runs in the spiral groove along the midshaft.",
-   "reviewed_on": null,
    "review_status": "draft",
    "examples": [
     {
@@ -1235,7 +1520,19 @@
      "licence": "CC BY-SA 4.0",
      "credit": "Kilborn et al., 2015 · Wikimedia Commons"
     }
-   ]
+   ],
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "id": "forearm",
@@ -1276,8 +1573,19 @@
    },
    "difficulty": "beginner",
    "short_summary": "Paired forearm bones enabling pronation and supination; distal radius (Colles') is a classic FOOSH fracture.",
-   "reviewed_on": null,
-   "review_status": "draft"
+   "review_status": "draft",
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "id": "hand_bones",
@@ -1318,7 +1626,6 @@
    },
    "difficulty": "beginner",
    "short_summary": "Carpals (8), metacarpals (5), and phalanges (14) per hand.",
-   "reviewed_on": null,
    "review_status": "draft",
    "examples": [
     {
@@ -1330,7 +1637,19 @@
      "licence": "CC0 1.0",
      "credit": "Mikael Häggström, M.D. · Wikimedia Commons"
     }
-   ]
+   ],
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "id": "pelvis",
@@ -1371,7 +1690,6 @@
    },
    "difficulty": "intermediate",
    "short_summary": "Closed bony ring formed by innominate bones and sacrum protecting bladder, bowel, and iliac vessels.",
-   "reviewed_on": null,
    "review_status": "draft",
    "examples": [
     {
@@ -1383,7 +1701,19 @@
      "licence": "Public domain",
      "credit": "UC San Diego Health · Wikimedia Commons"
     }
-   ]
+   ],
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "id": "femur",
@@ -1424,8 +1754,19 @@
    },
    "difficulty": "beginner",
    "short_summary": "Longest and strongest bone in the body; femoral head blood supply depends on medial circumflex artery.",
-   "reviewed_on": null,
-   "review_status": "draft"
+   "review_status": "draft",
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "id": "knee_leg",
@@ -1466,7 +1807,6 @@
    },
    "difficulty": "intermediate",
    "short_summary": "Weight-bearing tibia, lateral fibula, and sesamoid patella forming the knee and ankle joints.",
-   "reviewed_on": null,
    "review_status": "draft",
    "examples": [
     {
@@ -1478,7 +1818,19 @@
      "licence": "CC0 1.0",
      "credit": "Mikael Häggström, M.D. · Wikimedia Commons"
     }
-   ]
+   ],
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "id": "deltoid",
@@ -1524,8 +1876,19 @@
    },
    "difficulty": "beginner",
    "short_summary": "Primary shoulder abductor (15°–90°), innervated by the axillary nerve (C5–C6).",
-   "reviewed_on": null,
-   "review_status": "draft"
+   "review_status": "draft",
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "id": "rotator_cuff",
@@ -1571,8 +1934,19 @@
    },
    "difficulty": "advanced",
    "short_summary": "Four stabilizing muscles (SITS: supraspinatus, infraspinatus, teres minor, subscapularis).",
-   "reviewed_on": null,
-   "review_status": "draft"
+   "review_status": "draft",
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "id": "pectorals",
@@ -1618,8 +1992,19 @@
    },
    "difficulty": "beginner",
    "short_summary": "Anterior chest wall muscles powering humeral adduction and internal rotation.",
-   "reviewed_on": null,
-   "review_status": "draft"
+   "review_status": "draft",
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "id": "trapezius",
@@ -1665,8 +2050,19 @@
    },
    "difficulty": "intermediate",
    "short_summary": "Superficial upper-back muscle elevating and rotating the scapula; innervated by CN XI.",
-   "reviewed_on": null,
-   "review_status": "draft"
+   "review_status": "draft",
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "id": "upper_arm_muscles",
@@ -1712,8 +2108,19 @@
    },
    "difficulty": "beginner",
    "short_summary": "Anterior flexors (biceps/brachialis) and posterior extensor (triceps).",
-   "reviewed_on": null,
-   "review_status": "draft"
+   "review_status": "draft",
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "id": "forearm_muscles",
@@ -1759,8 +2166,19 @@
    },
    "difficulty": "beginner",
    "short_summary": "Anterior flexor-pronator and posterior extensor-supinator compartments.",
-   "reviewed_on": null,
-   "review_status": "draft"
+   "review_status": "draft",
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "id": "abdominal_muscles",
@@ -1806,8 +2224,19 @@
    },
    "difficulty": "beginner",
    "short_summary": "Rectus abdominis, external/internal obliques, and transversus abdominis.",
-   "reviewed_on": null,
-   "review_status": "draft"
+   "review_status": "draft",
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "id": "diaphragm",
@@ -1853,8 +2282,19 @@
    },
    "difficulty": "advanced",
    "short_summary": "Primary muscle of respiration separating thorax and abdomen; innervated by C3–C5 (phrenic).",
-   "reviewed_on": null,
-   "review_status": "draft"
+   "review_status": "draft",
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "id": "gluteal",
@@ -1900,8 +2340,19 @@
    },
    "difficulty": "beginner",
    "short_summary": "Gluteus maximus (hip extensor), medius and minimus (hip abductors).",
-   "reviewed_on": null,
-   "review_status": "draft"
+   "review_status": "draft",
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "id": "quadriceps",
@@ -1947,8 +2398,19 @@
    },
    "difficulty": "beginner",
    "short_summary": "Anterior thigh knee extensor group (rectus femoris and three vasti).",
-   "reviewed_on": null,
-   "review_status": "draft"
+   "review_status": "draft",
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "id": "hamstrings",
@@ -1994,8 +2456,19 @@
    },
    "difficulty": "beginner",
    "short_summary": "Posterior thigh hip extensors and knee flexors attaching to the ischial tuberosity.",
-   "reviewed_on": null,
-   "review_status": "draft"
+   "review_status": "draft",
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "id": "calf",
@@ -2041,8 +2514,19 @@
    },
    "difficulty": "beginner",
    "short_summary": "Gastrocnemius and soleus converging into the Achilles tendon for ankle plantarflexion.",
-   "reviewed_on": null,
-   "review_status": "draft"
+   "review_status": "draft",
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "id": "back_muscles",
@@ -2088,8 +2572,19 @@
    },
    "difficulty": "intermediate",
    "short_summary": "Paraspinal extensor group maintaining upright posture and stabilizing the spine.",
-   "reviewed_on": null,
-   "review_status": "draft"
+   "review_status": "draft",
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "id": "carotid",
@@ -2130,8 +2625,19 @@
    },
    "difficulty": "beginner",
    "short_summary": "Major anterior neck arteries supplying blood to the brain; bifurcate around C3–C4.",
-   "reviewed_on": null,
-   "review_status": "draft"
+   "review_status": "draft",
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "id": "vena_cava",
@@ -2172,8 +2678,19 @@
    },
    "difficulty": "advanced",
    "short_summary": "Great veins returning deoxygenated blood from the upper and lower body to the right atrium.",
-   "reviewed_on": null,
-   "review_status": "draft"
+   "review_status": "draft",
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "id": "coronary_arteries",
@@ -2214,8 +2731,19 @@
    },
    "difficulty": "beginner",
    "short_summary": "Supply the myocardium directly from the aortic root (LCA: LAD/LCx, and RCA).",
-   "reviewed_on": null,
-   "review_status": "draft"
+   "review_status": "draft",
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "id": "pulmonary_vessels",
@@ -2256,8 +2784,19 @@
    },
    "difficulty": "beginner",
    "short_summary": "Carry deoxygenated blood from right ventricle to lungs and return oxygenated blood to left atrium.",
-   "reviewed_on": null,
-   "review_status": "draft"
+   "review_status": "draft",
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "id": "esophagus",
@@ -2298,8 +2837,19 @@
    },
    "difficulty": "intermediate",
    "short_summary": "Muscular tube conveying food from pharynx to stomach posterior to the trachea.",
-   "reviewed_on": null,
-   "review_status": "draft"
+   "review_status": "draft",
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   }
  ],
  "SYS": {
@@ -3482,7 +4032,6 @@
    "caption": "Sagittal T2 lumbar MRI with two red circles over the two lowest disc spaces",
    "organ": "lumbar_spine",
    "difficulty": "intermediate",
-   "reviewed_on": null,
    "level": "L4-L5",
    "region": "lumbar",
    "type": "paramedian focal protrusion (herniation) on a global disc bulge; not an extrusion or sequestration",
@@ -3512,6 +4061,18 @@
     ],
     "ans": 0,
     "exp": "A paramedian disc at L4-L5 compresses the traversing L5 root in the lateral recess. The L4 root has already left the canal above the disc, at the L4-L5 foramen."
+   },
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
    }
   },
   {
@@ -3526,7 +4087,6 @@
    "caption": "Two sagittal T2 panels, A at presentation with an arrow on the L3-L4 extrusion and B at nine months",
    "organ": "lumbar_spine",
    "difficulty": "advanced",
-   "reviewed_on": null,
    "level": "L3-L4",
    "region": "lumbar",
    "type": "central disc extrusion, 12 x 8 x 6 mm, severe central canal stenosis",
@@ -3556,6 +4116,18 @@
     ],
     "ans": 0,
     "exp": "A central extrusion at L3-L4 presses on the roots already descending in the central canal, the L4 roots. The L3 roots exit above the disc."
+   },
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
    }
   },
   {
@@ -3570,7 +4142,6 @@
    "caption": "Four MRI panels: sagittal and axial T2 before treatment (A, B) and after (C, D), with measurements",
    "organ": "lumbar_spine",
    "difficulty": "advanced",
-   "reviewed_on": null,
    "level": "L5-S1",
    "region": "lumbar",
    "type": "right-sided extrusion (fragment cranio-caudal length exceeds its base), sagittal protrusion 16.10 mm, canal diameter 12.16 mm",
@@ -3600,6 +4171,18 @@
     ],
     "ans": 0,
     "exp": "The fragment measured 16.10 mm in a 12.16 mm canal, yet power, tone, the Achilles reflex and sensation were normal, and the fragment shrank on follow-up. Size alone does not predict the deficit."
+   },
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
    }
   },
   {
@@ -3614,7 +4197,6 @@
    "caption": "Three MRI panels: sagittal T2 (A), sagittal T1 (B) and axial T2 (C) with arrows on the intradural fragment",
    "organ": "lumbar_spine",
    "difficulty": "advanced",
-   "reviewed_on": null,
    "level": "L4-L5",
    "region": "lumbar",
    "type": "paracentral disc herniation with intradural (transdural) extension; a rare variant",
@@ -3644,6 +4226,18 @@
     ],
     "ans": 0,
     "exp": "The fragment passed through the posterior longitudinal ligament and dura and hangs behind the vertebral body with a beak shape, which is the sign this case is kept for. The diagnosis was confirmed at surgery."
+   },
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
    }
   },
   {
@@ -3658,7 +4252,6 @@
    "caption": "Four MRI panels of the cervical spine, sagittal and axial T2 at C5-C6 with the fragment and cord compression marked",
    "organ": "cervical_spine",
    "difficulty": "advanced",
-   "reviewed_on": null,
    "level": "C5-C6",
    "region": "cervical",
    "type": "right paracentral extrusion breaching the posterior longitudinal ligament, intradural extension, severe cord compression without myelomalacia",
@@ -3688,6 +4281,18 @@
     ],
     "ans": 0,
     "exp": "The fragment breached the dura and pressed on the cord, giving right-sided weakness with left pain and temperature loss below the level: a hemisection pattern, not a single-root distribution."
+   },
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
    }
   },
   {
@@ -3712,7 +4317,18 @@
    "caption": "Left tension pneumothorax with absent lung markings and mediastinal shift",
    "organ": "lungs",
    "difficulty": "advanced",
-   "reviewed_on": null
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "title": "Acute Epidural Hematoma",
@@ -3736,7 +4352,18 @@
    "caption": "Non-contrast head CT showing acute epidural hematoma with skull fracture",
    "organ": "brain",
    "difficulty": "intermediate",
-   "reviewed_on": null
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "title": "Small Bowel Obstruction",
@@ -3760,7 +4387,18 @@
    "caption": "Abdominal radiograph showing dilated bowel loops with air-fluid levels",
    "organ": "bowel",
    "difficulty": "intermediate",
-   "reviewed_on": null
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "title": "Acute Subdural Hematoma",
@@ -3784,7 +4422,18 @@
    "caption": "Head CT showing acute crescent-shaped subdural hematoma",
    "organ": "brain",
    "difficulty": "intermediate",
-   "reviewed_on": null
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "title": "Acute Pulmonary Embolism (PE)",
@@ -3808,7 +4457,18 @@
    "caption": "CT pulmonary angiography (CTPA) confirming saddle pulmonary embolism",
    "organ": "pulmonary_vessels",
    "difficulty": "advanced",
-   "reviewed_on": null
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "title": "Pneumoperitoneum (Perforated Viscus)",
@@ -3832,7 +4492,18 @@
    "caption": "Erect chest radiograph showing free air beneath the diaphragm (pneumoperitoneum)",
    "organ": "stomach",
    "difficulty": "advanced",
-   "reviewed_on": null
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "title": "Acute Appendicitis",
@@ -3856,7 +4527,18 @@
    "caption": "Abdominal CT demonstrating enlarged appendix suggestive of acute appendicitis",
    "organ": "appendix",
    "difficulty": "intermediate",
-   "reviewed_on": null
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "title": "Acute Cholecystitis",
@@ -3880,7 +4562,18 @@
    "caption": "Ultrasound axial view showing gallbladder wall thickening and gallstones",
    "organ": "gallbladder",
    "difficulty": "intermediate",
-   "reviewed_on": null
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "title": "Scaphoid Waist Fracture",
@@ -3904,7 +4597,18 @@
    "caption": "Wrist radiograph demonstrating a fracture across the scaphoid waist",
    "organ": "hand_bones",
    "difficulty": "intermediate",
-   "reviewed_on": null
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "title": "Tibial Plateau Fracture (Lipohemarthrosis)",
@@ -3928,7 +4632,18 @@
    "caption": "Horizontal-beam lateral knee radiograph showing fat-fluid level (lipohemarthrosis)",
    "organ": "knee_leg",
    "difficulty": "intermediate",
-   "reviewed_on": null
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "title": "Lobar Pneumonia",
@@ -3952,7 +4667,18 @@
    "source": "Hellerhoff · Wikimedia Commons (CC BY-SA 4.0)",
    "caption": "PA chest radiograph: homogeneous consolidation of the right upper lobe with air bronchograms, the lobar pneumonia pattern.",
    "difficulty": "intermediate",
-   "reviewed_on": "2026-12-28"
+   "editorial_check": {
+    "date": "2026-12-28",
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "title": "Acute Ischemic Stroke",
@@ -3976,7 +4702,18 @@
    "source": "Lucien Monfils · Wikimedia Commons (CC BY-SA 4.0)",
    "caption": "Axial non-contrast head CT: hypodensity in the left middle cerebral artery territory with loss of the grey-white boundary, an established MCA infarct.",
    "difficulty": "intermediate",
-   "reviewed_on": "2026-12-28"
+   "editorial_check": {
+    "date": "2026-12-28",
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "title": "Acute Pancreatitis",
@@ -4000,7 +4737,18 @@
    "source": "",
    "caption": "Enlarged pancreas with peripancreatic fat stranding",
    "difficulty": "intermediate",
-   "reviewed_on": null
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "title": "Urolithiasis (Renal Calculi)",
@@ -4024,7 +4772,18 @@
    "source": "James Heilman, MD · Wikimedia Commons (CC BY-SA 3.0)",
    "caption": "Axial non-contrast CT at the level of the kidneys: a 3 mm high-attenuation calculus in the left kidney, marked with an arrow.",
    "difficulty": "intermediate",
-   "reviewed_on": "2026-12-28"
+   "editorial_check": {
+    "date": "2026-12-28",
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "title": "Anterior Shoulder Dislocation",
@@ -4048,7 +4807,18 @@
    "source": "James Heilman, MD · Wikimedia Commons (CC BY-SA 4.0)",
    "caption": "AP shoulder radiograph: the humeral head lies anteriorly and inferiorly, subcoracoid, and the glenoid is empty.",
    "difficulty": "intermediate",
-   "reviewed_on": "2026-12-28"
+   "editorial_check": {
+    "date": "2026-12-28",
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "title": "Distal Radius (Colles) Fracture",
@@ -4072,7 +4842,18 @@
    "source": "Lucien Monfils · Wikimedia Commons (CC BY-SA 4.0)",
    "caption": "PA and lateral wrist radiographs: distal radius fracture with dorsal angulation and displacement, the Colles pattern.",
    "difficulty": "intermediate",
-   "reviewed_on": "2026-12-28"
+   "editorial_check": {
+    "date": "2026-12-28",
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   }
  ],
  "IMAGES": [
@@ -4086,9 +4867,20 @@
    "source": "Aaron G. Filler, MD, PhD · Wikimedia Commons (CC BY-SA 3.0)",
    "page": "https://commons.wikimedia.org/wiki/File:MRI_T2_Brain_axial_image.jpg",
    "license_status": "verified_in_source_text",
-   "reviewed_on": null,
    "licence": "CC BY-SA 3.0",
-   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "organ": "lungs",
@@ -4100,9 +4892,20 @@
    "source": "Mikael Häggström · Wikimedia Commons (CC0)",
    "page": "https://commons.wikimedia.org/wiki/File:Normal_posteroanterior_(PA)_chest_radiograph_(X-ray).jpg",
    "license_status": "verified_in_source_text",
-   "reviewed_on": null,
    "licence": "CC0",
-   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "organ": "heart",
@@ -4114,9 +4917,20 @@
    "source": "Mikael Häggström · Wikimedia Commons (CC0)",
    "page": "https://commons.wikimedia.org/wiki/File:Normal_posteroanterior_(PA)_chest_radiograph_(X-ray).jpg",
    "license_status": "verified_in_source_text",
-   "reviewed_on": null,
    "licence": "CC0",
-   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "organ": "ribs_sternum",
@@ -4128,9 +4942,20 @@
    "source": "Mikael Häggström · Wikimedia Commons (CC0)",
    "page": "https://commons.wikimedia.org/wiki/File:Normal_posteroanterior_(PA)_chest_radiograph_(X-ray).jpg",
    "license_status": "verified_in_source_text",
-   "reviewed_on": null,
    "licence": "CC0",
-   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "organ": "thoracic_spine",
@@ -4142,9 +4967,20 @@
    "source": "Mikael Häggström · Wikimedia Commons (CC0)",
    "page": "https://commons.wikimedia.org/wiki/File:Normal_lateral_chest_radiograph_(X-ray).jpg",
    "license_status": "verified_in_source_text",
-   "reviewed_on": null,
    "licence": "CC0",
-   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "organ": "diaphragm",
@@ -4156,9 +4992,20 @@
    "source": "Mikael Häggström · Wikimedia Commons (CC0)",
    "page": "https://commons.wikimedia.org/wiki/File:Normal_lateral_chest_radiograph_(X-ray).jpg",
    "license_status": "verified_in_source_text",
-   "reviewed_on": null,
    "licence": "CC0",
-   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "organ": "liver",
@@ -4170,9 +5017,20 @@
    "source": "Goleisureintl · Wikimedia Commons (CC BY 4.0)",
    "page": "https://commons.wikimedia.org/wiki/File:CT_Scan_of_Liver_and_Kidneys_(CECT_Abdomen_and_Pelvis).jpg",
    "license_status": "verified_in_source_text",
-   "reviewed_on": null,
    "licence": "CC BY 4.0",
-   "licence_url": "https://creativecommons.org/licenses/by/4.0/"
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "organ": "kidneys",
@@ -4184,9 +5042,20 @@
    "source": "Goleisureintl · Wikimedia Commons (CC BY 4.0)",
    "page": "https://commons.wikimedia.org/wiki/File:CT_Scan_of_Liver_and_Kidneys_(CECT_Abdomen_and_Pelvis).jpg",
    "license_status": "verified_in_source_text",
-   "reviewed_on": null,
    "licence": "CC BY 4.0",
-   "licence_url": "https://creativecommons.org/licenses/by/4.0/"
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "organ": "cervical_spine",
@@ -4198,9 +5067,20 @@
    "source": "UC San Diego Health · Wikimedia Commons (Public Domain)",
    "page": "https://commons.wikimedia.org/wiki/File:X-ray_of_the_cervical_spine_of_a_20_year_old_male_-_lateral.jpg",
    "license_status": "verified_in_source_text",
-   "reviewed_on": null,
    "licence": "Public domain",
-   "licence_url": ""
+   "licence_url": "",
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "organ": "pelvis",
@@ -4212,9 +5092,20 @@
    "source": "UC San Diego Health · Wikimedia Commons (Public Domain)",
    "page": "https://commons.wikimedia.org/wiki/File:X-ray_of_the_pelvis_of_a_3_year_old_male_-_case_2_-_anteroposterior.jpg",
    "license_status": "verified_in_source_text",
-   "reviewed_on": null,
    "licence": "Public domain",
-   "licence_url": ""
+   "licence_url": "",
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "organ": "knee_leg",
@@ -4226,9 +5117,20 @@
    "source": "Mikael Häggström, M.D. · Wikimedia Commons (CC0 1.0)",
    "page": "https://commons.wikimedia.org/wiki/File:X-ray_of_a_normal_knee_by_anteroposterior_projection.jpg",
    "license_status": "verified_in_source_text",
-   "reviewed_on": null,
    "licence": "CC0 1.0",
-   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "organ": "femur",
@@ -4240,9 +5142,20 @@
    "source": "Mikael Häggström, M.D. · Wikimedia Commons (CC0 1.0)",
    "page": "https://commons.wikimedia.org/wiki/File:X-ray_of_a_normal_knee_by_lateral_projection.jpg",
    "license_status": "verified_in_source_text",
-   "reviewed_on": null,
    "licence": "CC0 1.0",
-   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "organ": "lumbar_spine",
@@ -4254,9 +5167,20 @@
    "source": "FitBro · Wikimedia Commons (CC BY-SA 4.0)",
    "page": "https://commons.wikimedia.org/wiki/File:AP_lumbar_xray.jpg",
    "license_status": "verified_in_source_text",
-   "reviewed_on": null,
    "licence": "CC BY-SA 4.0",
-   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "organ": "hand_bones",
@@ -4268,9 +5192,20 @@
    "yMin": 260,
    "yMax": 298,
    "license_status": "verified_in_source_text",
-   "reviewed_on": null,
    "licence": "CC0",
-   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "organ": "skull",
@@ -4282,9 +5217,20 @@
    "yMin": 12,
    "yMax": 68,
    "license_status": "verified_in_source_text",
-   "reviewed_on": null,
    "licence": "CC0",
-   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "organ": "gallbladder",
@@ -4296,9 +5242,20 @@
    "yMin": 188,
    "yMax": 206,
    "license_status": "verified_in_source_text",
-   "reviewed_on": null,
    "licence": "CC BY-SA 4.0",
-   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "organ": "scapula",
@@ -4310,9 +5267,20 @@
    "yMin": 102,
    "yMax": 152,
    "license_status": "verified_in_source_text",
-   "reviewed_on": "2026-12-28",
    "licence": "CC0",
-   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "editorial_check": {
+    "date": "2026-12-28",
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "organ": "forearm",
@@ -4324,9 +5292,20 @@
    "yMin": 192,
    "yMax": 265,
    "license_status": "verified_in_source_text",
-   "reviewed_on": null,
    "licence": "CC BY-SA 3.0",
-   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "organ": "spleen",
@@ -4338,9 +5317,20 @@
    "yMin": 178,
    "yMax": 199,
    "license_status": "verified_in_source_text",
-   "reviewed_on": null,
    "licence": "CC BY-SA 4.0",
-   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "organ": "aorta",
@@ -4352,9 +5342,20 @@
    "yMin": 176,
    "yMax": 250,
    "license_status": "verified_in_source_text",
-   "reviewed_on": null,
    "licence": "CC BY-SA 3.0",
-   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "organ": "trachea",
@@ -4366,9 +5367,20 @@
    "yMin": 72,
    "yMax": 120,
    "license_status": "verified_in_source_text",
-   "reviewed_on": null,
    "licence": "Public domain",
-   "licence_url": ""
+   "licence_url": "",
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "organ": "carotid",
@@ -4380,9 +5392,20 @@
    "source": "Cerevisae · Wikimedia Commons (CC BY-SA 4.0)",
    "page": "https://commons.wikimedia.org/wiki/File:Left_proximal_internal_carotid_artery_normal_spectral_doppler.jpg",
    "license_status": "verified_in_source_text",
-   "reviewed_on": null,
    "licence": "CC BY-SA 4.0",
-   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "organ": "esophagus",
@@ -4394,9 +5417,20 @@
    "source": "Hellerhoff / Anka Friedrich · Wikimedia Commons (CC BY 4.0)",
    "page": "https://commons.wikimedia.org/wiki/File:Normal_barium_swallow_animation.gif",
    "license_status": "verified_in_source_text",
-   "reviewed_on": null,
    "licence": "CC BY 4.0",
-   "licence_url": "https://creativecommons.org/licenses/by/4.0"
+   "licence_url": "https://creativecommons.org/licenses/by/4.0",
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "organ": "coronary_arteries",
@@ -4408,9 +5442,20 @@
    "source": "Scheffel H et al. · Wikimedia Commons (CC BY 2.5)",
    "page": "https://commons.wikimedia.org/wiki/File:Ct-angiography.png",
    "license_status": "verified_in_source_text",
-   "reviewed_on": null,
    "licence": "CC BY 2.5",
-   "licence_url": "https://creativecommons.org/licenses/by/2.5"
+   "licence_url": "https://creativecommons.org/licenses/by/2.5",
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "organ": "spinal_cord",
@@ -4422,9 +5467,20 @@
    "source": "Anthonp · Wikimedia Commons (CC BY-SA 3.0)",
    "page": "https://commons.wikimedia.org/wiki/File:C6-C7-disc-herniation-cevical-mri-scan.jpg",
    "license_status": "verified_in_source_text",
-   "reviewed_on": null,
    "licence": "CC BY-SA 3.0",
-   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "organ": "appendix",
@@ -4436,9 +5492,20 @@
    "source": "Mikael Häggström · Wikimedia Commons (CC0)",
    "page": "https://commons.wikimedia.org/wiki/File:Ultrasonography_of_a_normal_appendix_without_and_with_compression.jpg",
    "license_status": "verified_in_source_text",
-   "reviewed_on": null,
    "licence": "CC0",
-   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "organ": "bladder",
@@ -4450,9 +5517,20 @@
    "source": "Nevit Dilmen · Wikimedia Commons (CC BY-SA 3.0)",
    "page": "https://commons.wikimedia.org/wiki/File:Ultrasound_Scan_ND_0106092423_0935180.png",
    "license_status": "verified_in_source_text",
-   "reviewed_on": "2026-12-28",
    "licence": "CC BY-SA 3.0",
-   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "editorial_check": {
+    "date": "2026-12-28",
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "organ": "pancreas",
@@ -4464,9 +5542,20 @@
    "source": "ChocChocsugarsugar · Wikimedia Commons (CC BY-SA 4.0)",
    "page": "https://commons.wikimedia.org/wiki/File:Normal_Pancreas_VS_Pancreatic_Agenesis.png",
    "license_status": "verified_in_source_text",
-   "reviewed_on": null,
    "licence": "CC BY-SA 4.0",
-   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "organ": "mandible",
@@ -4478,9 +5567,20 @@
    "source": "Farhang Amini · Wikimedia Commons (CC BY 4.0)",
    "page": "https://commons.wikimedia.org/wiki/File:Dental_Panorama_X-ray.jpg",
    "license_status": "verified_in_source_text",
-   "reviewed_on": null,
    "licence": "CC BY 4.0",
-   "licence_url": "https://creativecommons.org/licenses/by/4.0"
+   "licence_url": "https://creativecommons.org/licenses/by/4.0",
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "organ": "vena_cava",
@@ -4492,9 +5592,20 @@
    "source": "Tinss · Wikimedia Commons (CC BY-SA 4.0)",
    "page": "https://commons.wikimedia.org/wiki/File:Inferior_vena_cava_ultrasound.gif",
    "license_status": "verified_in_source_text",
-   "reviewed_on": null,
    "licence": "CC BY-SA 4.0",
-   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "organ": "pancreas",
@@ -4506,9 +5617,20 @@
    "source": "Ptrump16 · Wikimedia Commons (CC BY-SA 4.0)",
    "page": "https://commons.wikimedia.org/wiki/File:Pancreas_ultrasound_normal.jpg",
    "license_status": "verified_in_source_text",
-   "reviewed_on": null,
    "licence": "CC BY-SA 4.0",
-   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "organ": "clavicle",
@@ -4520,9 +5642,20 @@
    "source": "Jto410 · Wikimedia Commons (CC BY-SA 3.0)",
    "page": "https://commons.wikimedia.org/wiki/File:AP_radiograph_demonstrating_companion_shadow_of_the_clavicle.jpg",
    "license_status": "verified_in_source_text",
-   "reviewed_on": null,
    "licence": "CC BY-SA 3.0",
-   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "organ": "pulmonary_vessels",
@@ -4534,9 +5667,20 @@
    "source": "Aung Myat & Arif Ahsan · Wikimedia Commons (CC BY 2.0)",
    "page": "https://commons.wikimedia.org/wiki/File:Pulmonary_embolism_CTPA.JPEG",
    "license_status": "verified_in_source_text",
-   "reviewed_on": null,
    "licence": "CC BY 2.0",
-   "licence_url": "https://creativecommons.org/licenses/by/2.0"
+   "licence_url": "https://creativecommons.org/licenses/by/2.0",
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "organ": "thyroid",
@@ -4548,9 +5692,20 @@
    "source": "Nevit Dilmen · Wikimedia Commons (CC BY-SA 3.0)",
    "page": "https://commons.wikimedia.org/wiki/File:Thyroid_ultrasound_110316083054_0832120.jpg",
    "license_status": "verified_in_source_text",
-   "reviewed_on": null,
    "licence": "CC BY-SA 3.0",
-   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "organ": "adrenal",
@@ -4562,9 +5717,20 @@
    "source": "Guerrisi et al., 2013 · Wikimedia Commons (CC BY 4.0)",
    "page": "https://commons.wikimedia.org/wiki/File:CT_of_adrenal_adenoma.jpg",
    "license_status": "verified_in_source_text",
-   "reviewed_on": null,
    "licence": "CC BY 4.0",
-   "licence_url": "https://creativecommons.org/licenses/by/4.0"
+   "licence_url": "https://creativecommons.org/licenses/by/4.0",
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "organ": "bowel",
@@ -4576,9 +5742,20 @@
    "source": "Doc James · Wikimedia Commons (CC BY-SA 3.0)",
    "page": "https://commons.wikimedia.org/wiki/File:Upright_abdominal_X-ray_demonstrating_a_bowel_obstruction.jpg",
    "license_status": "verified_in_source_text",
-   "reviewed_on": null,
    "licence": "CC BY-SA 3.0",
-   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "organ": "cerebellum",
@@ -4590,9 +5767,20 @@
    "source": "everyone's idle · Wikimedia Commons (CC BY-SA 2.0)",
    "page": "https://commons.wikimedia.org/wiki/File:MRI_brain_sagittal_section.jpg",
    "license_status": "verified_in_source_text",
-   "reviewed_on": null,
    "licence": "CC BY-SA 2.0",
-   "licence_url": "https://creativecommons.org/licenses/by-sa/2.0"
+   "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "organ": "humerus",
@@ -4604,9 +5792,20 @@
    "source": "Kilborn et al., 2015 · Wikimedia Commons (CC BY-SA 4.0)",
    "page": "https://commons.wikimedia.org/wiki/File:Radiocapitellar_line_-_normal.jpg",
    "license_status": "verified_in_source_text",
-   "reviewed_on": null,
    "licence": "CC BY-SA 4.0",
-   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "organ": "stomach",
@@ -4618,9 +5817,20 @@
    "source": "Lucien Monfils · Wikimedia Commons (CC BY-SA 3.0)",
    "page": "https://commons.wikimedia.org/wiki/File:Maag.jpg",
    "license_status": "verified_in_source_text",
-   "reviewed_on": null,
    "licence": "CC BY-SA 3.0",
-   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "organ": "rotator_cuff",
@@ -4632,9 +5842,20 @@
    "source": "RSatUSZ · Wikimedia Commons (CC BY-SA 4.0)",
    "page": "https://commons.wikimedia.org/wiki/File:Subacromial_Impingement_with_Supraspinatus_Rupture.jpg",
    "license_status": "verified_in_source_text",
-   "reviewed_on": null,
    "licence": "CC BY-SA 4.0",
-   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "organ": "calf",
@@ -4646,9 +5867,20 @@
    "source": "Hellerhoff · Wikimedia Commons (CC BY-SA 3.0)",
    "page": "https://commons.wikimedia.org/wiki/File:Achillessehnenruptur_Sono.jpg",
    "license_status": "verified_in_source_text",
-   "reviewed_on": null,
    "licence": "CC BY-SA 3.0",
-   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "organ": "pectorals",
@@ -4660,9 +5892,20 @@
    "source": "Jto410 · Wikimedia Commons (CC BY-SA 3.0)",
    "page": "https://commons.wikimedia.org/wiki/File:CT_pyomyositis.jpg",
    "license_status": "verified_in_source_text",
-   "reviewed_on": null,
    "licence": "CC BY-SA 3.0",
-   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "organ": "upper_arm_muscles",
@@ -4674,9 +5917,20 @@
    "source": "RSatUSZ · Wikimedia Commons (CC BY-SA 3.0)",
    "page": "https://commons.wikimedia.org/wiki/File:MRI._rupture_of_the_distal_biceps_tendon..jpg",
    "license_status": "verified_in_source_text",
-   "reviewed_on": null,
    "licence": "CC BY-SA 3.0",
-   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "organ": "abdominal_muscles",
@@ -4688,9 +5942,20 @@
    "source": "Mikael Häggström · Wikimedia Commons (CC0)",
    "page": "https://commons.wikimedia.org/wiki/File:CT_of_rectus_sheath_hematomas.png",
    "license_status": "verified_in_source_text",
-   "reviewed_on": null,
    "licence": "CC0",
-   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "organ": "abdominal_muscles",
@@ -4702,9 +5967,20 @@
    "source": "MBq · Wikimedia Commons (CC BY-SA 4.0)",
    "page": "https://commons.wikimedia.org/wiki/File:Spieghel-hernia_MRI.png",
    "license_status": "verified_in_source_text",
-   "reviewed_on": null,
    "licence": "CC BY-SA 4.0",
-   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "organ": "gluteal",
@@ -4716,9 +5992,20 @@
    "source": "Kamal et al., 2008 · Wikimedia Commons (CC BY 2.0)",
    "page": "https://commons.wikimedia.org/wiki/File:Pyomyositis_MRI.jpg",
    "license_status": "verified_in_source_text",
-   "reviewed_on": null,
    "licence": "CC BY 2.0",
-   "licence_url": "https://creativecommons.org/licenses/by/2.0"
+   "licence_url": "https://creativecommons.org/licenses/by/2.0",
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "organ": "trapezius",
@@ -4730,9 +6017,20 @@
    "source": "Lukelahood · Wikimedia Commons (CC BY-SA 4.0)",
    "page": "https://commons.wikimedia.org/wiki/File:T1-Weighted_MRI_FSHD_left_lower_trapezius.jpg",
    "license_status": "verified_in_source_text",
-   "reviewed_on": null,
    "licence": "CC BY-SA 4.0",
-   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "organ": "forearm_muscles",
@@ -4744,9 +6042,20 @@
    "source": "Dr. Harry Gouvas · Wikimedia Commons (CC BY-SA 3.0)",
    "page": "https://commons.wikimedia.org/wiki/File:Epicondylitis_in_MRI.JPG",
    "license_status": "verified_in_source_text",
-   "reviewed_on": null,
    "licence": "CC BY-SA 3.0",
-   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "organ": "quadriceps",
@@ -4758,9 +6067,20 @@
    "source": "Jto410 · Wikimedia Commons (CC BY-SA 3.0)",
    "page": "https://commons.wikimedia.org/wiki/File:Diabetic_Myonecrosis_Ax_T2_MRI.JPG",
    "license_status": "verified_in_source_text",
-   "reviewed_on": null,
    "licence": "CC BY-SA 3.0",
-   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "organ": "hamstrings",
@@ -4772,9 +6092,20 @@
    "source": "Hellerhoff · Wikimedia Commons (CC BY-SA 3.0)",
    "page": "https://commons.wikimedia.org/wiki/File:Hamstring_tear_STIR_cor_annotatios.jpg",
    "license_status": "verified_in_source_text",
-   "reviewed_on": null,
    "licence": "CC BY-SA 3.0",
-   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "organ": "heart",
@@ -4788,7 +6119,18 @@
    "yMin": 124,
    "yMax": 176,
    "license_status": "verified_in_source_text",
-   "reviewed_on": null
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "organ": "stomach",
@@ -4802,7 +6144,18 @@
    "yMin": 176,
    "yMax": 205,
    "license_status": "verified_in_source_text",
-   "reviewed_on": null
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "organ": "spleen",
@@ -4816,7 +6169,18 @@
    "yMin": 178,
    "yMax": 199,
    "license_status": "verified_in_source_text",
-   "reviewed_on": null
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "organ": "aorta",
@@ -4830,7 +6194,18 @@
    "yMin": 176,
    "yMax": 250,
    "license_status": "verified_in_source_text",
-   "reviewed_on": null
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "organ": "vena_cava",
@@ -4844,7 +6219,18 @@
    "yMin": 124,
    "yMax": 240,
    "license_status": "verified_in_source_text",
-   "reviewed_on": null
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "organ": "bowel",
@@ -4858,7 +6244,18 @@
    "yMin": 210,
    "yMax": 250,
    "license_status": "verified_in_source_text",
-   "reviewed_on": null
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "organ": "brain",
@@ -4872,7 +6269,18 @@
    "yMin": 16,
    "yMax": 65,
    "license_status": "verified_in_source_text",
-   "reviewed_on": null
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "organ": "cerebellum",
@@ -4886,7 +6294,18 @@
    "yMin": 42,
    "yMax": 66,
    "license_status": "verified_in_source_text",
-   "reviewed_on": null
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "organ": "coronary_arteries",
@@ -4900,7 +6319,18 @@
    "yMin": 134,
    "yMax": 160,
    "license_status": "verified_in_source_text",
-   "reviewed_on": null
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "organ": "thyroid",
@@ -4914,7 +6344,18 @@
    "yMin": 72,
    "yMax": 95,
    "license_status": "verified_in_source_text",
-   "reviewed_on": null
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "organ": "rotator_cuff",
@@ -4928,7 +6369,18 @@
    "yMin": 104,
    "yMax": 144,
    "license_status": "verified_in_source_text",
-   "reviewed_on": null
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "organ": "aorta",
@@ -4942,7 +6394,18 @@
    "yMin": 176,
    "yMax": 250,
    "license_status": "verified_in_source_text",
-   "reviewed_on": null
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "organ": "kidneys",
@@ -4956,7 +6419,18 @@
    "yMin": 190,
    "yMax": 238,
    "license_status": "verified_in_source_text",
-   "reviewed_on": null
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "organ": "lungs",
@@ -4968,9 +6442,20 @@
    "source": "Ptrump16 · Wikimedia Commons (CC BY-SA 4.0)",
    "page": "https://commons.wikimedia.org/wiki/File:COR-2-STND-CHEST-LUNGS.jpg",
    "license_status": "verified_in_source_text",
-   "reviewed_on": null,
    "licence": "CC BY-SA 4.0",
-   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "organ": "lumbar_spine",
@@ -4982,9 +6467,20 @@
    "source": "Mikael Häggström, M.D. · Wikimedia Commons (CC0 1.0)",
    "page": "https://commons.wikimedia.org/wiki/File:CT_of_a_normal_abdomen_and_pelvis,_axial_plane_180.png",
    "license_status": "verified_in_source_text",
-   "reviewed_on": null,
    "licence": "CC0 1.0",
-   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "organ": "pelvis",
@@ -4996,9 +6492,20 @@
    "source": "Mikael Häggström, M.D. · Wikimedia Commons (CC0 1.0)",
    "page": "https://commons.wikimedia.org/wiki/File:CT_of_a_normal_abdomen_and_pelvis,_axial_plane_210.png",
    "license_status": "verified_in_source_text",
-   "reviewed_on": null,
    "licence": "CC0 1.0",
-   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "organ": "diaphragm",
@@ -5010,9 +6517,20 @@
    "source": "Ptrump16 · Wikimedia Commons (CC BY-SA 4.0)",
    "page": "https://commons.wikimedia.org/wiki/File:COR-2-STND-CHEST-LUNGS.jpg",
    "license_status": "verified_in_source_text",
-   "reviewed_on": null,
    "licence": "CC BY-SA 4.0",
-   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "organ": "gluteal",
@@ -5024,9 +6542,20 @@
    "source": "Mikael Häggström, M.D. · Wikimedia Commons (CC0 1.0)",
    "page": "https://commons.wikimedia.org/wiki/File:CT_of_a_normal_abdomen_and_pelvis,_axial_plane_240.png",
    "license_status": "verified_in_source_text",
-   "reviewed_on": null,
    "licence": "CC0 1.0",
-   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "organ": "back_muscles",
@@ -5038,9 +6567,20 @@
    "source": "Mikael Häggström, M.D. · Wikimedia Commons (CC0 1.0)",
    "page": "https://commons.wikimedia.org/wiki/File:CT_of_a_normal_abdomen_and_pelvis,_axial_plane_120.png",
    "license_status": "verified_in_source_text",
-   "reviewed_on": null,
    "licence": "CC0 1.0",
-   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "organ": "lumbar_spine",
@@ -5052,9 +6592,20 @@
    "source": "Stillwaterising · Wikimedia Commons (CC0)",
    "page": "https://commons.wikimedia.org/wiki/File:Lumbar_MRI_t2-tse-rst-sagittal_10.jpg",
    "license_status": "verified_in_source_text",
-   "reviewed_on": "2026-12-28",
    "licence": "CC0",
-   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "editorial_check": {
+    "date": "2026-12-28",
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "organ": "pelvis",
@@ -5066,9 +6617,20 @@
    "source": "Kamal et al., 2008 · Wikimedia Commons (CC BY 2.0)",
    "page": "https://commons.wikimedia.org/wiki/File:Pyomyositis_MRI.jpg",
    "license_status": "verified_in_source_text",
-   "reviewed_on": null,
    "licence": "CC BY 2.0",
-   "licence_url": "https://creativecommons.org/licenses/by/2.0"
+   "licence_url": "https://creativecommons.org/licenses/by/2.0",
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "organ": "knee_leg",
@@ -5080,9 +6642,20 @@
    "source": "Ptrump16 · Wikimedia Commons (CC BY-SA 4.0)",
    "page": "https://commons.wikimedia.org/wiki/File:Knee_MRI_PD_TSE_FS_Sagittal.jpg",
    "license_status": "verified_in_source_text",
-   "reviewed_on": null,
    "licence": "CC BY-SA 4.0",
-   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "organ": "heart",
@@ -5094,9 +6667,20 @@
    "source": "MBq · Wikimedia Commons (CC0)",
    "page": "https://commons.wikimedia.org/wiki/File:Cardiomr_dcm.jpg",
    "license_status": "verified_in_source_text",
-   "reviewed_on": null,
    "licence": "CC0",
-   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "organ": "cervical_spine",
@@ -5108,9 +6692,20 @@
    "source": "Stillwaterising · Wikimedia Commons (CC BY-SA 3.0)",
    "page": "https://commons.wikimedia.org/wiki/File:Cervical_Spine_MRI_showing_degenerative_changes.jpg",
    "license_status": "verified_in_source_text",
-   "reviewed_on": null,
    "licence": "CC BY-SA 3.0",
-   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "organ": "thoracic_spine",
@@ -5122,9 +6717,20 @@
    "source": "Hellerhoff · Wikimedia Commons (CC BY-SA 3.0)",
    "page": "https://commons.wikimedia.org/wiki/File:Meningeom_im_Spinalkanal_MRT.jpg",
    "license_status": "verified_in_source_text",
-   "reviewed_on": null,
    "licence": "CC BY-SA 3.0",
-   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "organ": "liver",
@@ -5136,9 +6742,20 @@
    "source": "SpinDfazor · Wikimedia Commons (CC BY-SA 3.0)",
    "page": "https://commons.wikimedia.org/wiki/File:MRI_Liversteatosis.jpg",
    "license_status": "verified_in_source_text",
-   "reviewed_on": null,
    "licence": "CC BY-SA 3.0",
-   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "organ": "kidneys",
@@ -5150,9 +6767,20 @@
    "source": "Ptrump16 · Wikimedia Commons (CC BY-SA 4.0)",
    "page": "https://commons.wikimedia.org/wiki/File:Renal_cyst_MRI.jpg",
    "license_status": "verified_in_source_text",
-   "reviewed_on": null,
    "licence": "CC BY-SA 4.0",
-   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "organ": "adrenal",
@@ -5164,9 +6792,20 @@
    "source": "Hellerhoff · Wikimedia Commons (CC BY-SA 4.0)",
    "page": "https://commons.wikimedia.org/wiki/File:Adenom_der_rechten_Nebenniere_-_in_phase_out_of_phase_55W_-_MR_T1_ip_op_axial_-_001.jpg",
    "license_status": "verified_in_source_text",
-   "reviewed_on": null,
    "licence": "CC BY-SA 4.0",
-   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "organ": "gallbladder",
@@ -5178,9 +6817,20 @@
    "source": "Hellerhoff · Wikimedia Commons (CC BY-SA 3.0)",
    "page": "https://commons.wikimedia.org/wiki/File:MRCP_Choledocholithiasis.jpg",
    "license_status": "verified_in_source_text",
-   "reviewed_on": null,
    "licence": "CC BY-SA 3.0",
-   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "organ": "gallbladder",
@@ -5192,9 +6842,20 @@
    "source": "Mikael Häggström, M.D. · Wikimedia Commons (CC0)",
    "page": "https://commons.wikimedia.org/wiki/File:CT_of_cholecystitis.jpg",
    "license_status": "verified_in_source_text",
-   "reviewed_on": null,
    "licence": "CC0",
-   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "organ": "appendix",
@@ -5206,9 +6867,20 @@
    "source": "James Heilman, MD · Wikimedia Commons (CC BY-SA 3.0)",
    "page": "https://commons.wikimedia.org/wiki/File:CAT_scan_demonstrating_acute_appendicitis.jpg",
    "license_status": "verified_in_source_text",
-   "reviewed_on": null,
    "licence": "CC BY-SA 3.0",
-   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "organ": "cervical_spine",
@@ -5220,9 +6892,20 @@
    "source": "Goleisureintl · Wikimedia Commons (CC BY 4.0)",
    "page": "https://commons.wikimedia.org/wiki/File:Cervical_Spine_CT_Scan_Imaging.jpg",
    "license_status": "verified_in_source_text",
-   "reviewed_on": null,
    "licence": "CC BY 4.0",
-   "licence_url": "https://creativecommons.org/licenses/by/4.0"
+   "licence_url": "https://creativecommons.org/licenses/by/4.0",
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "organ": "pancreas",
@@ -5234,9 +6917,20 @@
    "source": "Hellerhoff · Wikimedia Commons (CC BY-SA 3.0)",
    "page": "https://commons.wikimedia.org/wiki/File:Akute_exsudative_Pankreatitis_-_CT_axial.jpg",
    "license_status": "verified_in_source_text",
-   "reviewed_on": null,
    "licence": "CC BY-SA 3.0",
-   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "organ": "liver",
@@ -5248,9 +6942,20 @@
    "source": "Ptrump16 · Wikimedia Commons (CC BY-SA 4.0)",
    "page": "https://commons.wikimedia.org/wiki/File:Ultrasound_liver_right_lobe_and_right_kidney.jpg",
    "license_status": "verified_in_source_text",
-   "reviewed_on": null,
    "licence": "CC BY-SA 4.0",
-   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "organ": "rotator_cuff",
@@ -5262,9 +6967,20 @@
    "source": "RSatUSZ · Wikimedia Commons (CC BY-SA 4.0)",
    "page": "https://commons.wikimedia.org/wiki/File:Longitudinal_US_supraspinatus.jpg",
    "license_status": "verified_in_source_text",
-   "reviewed_on": null,
    "licence": "CC BY-SA 4.0",
-   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "organ": "lungs",
@@ -5276,9 +6992,20 @@
    "source": "Tinss · Wikimedia Commons (CC BY-SA 4.0)",
    "page": "https://commons.wikimedia.org/wiki/File:B_lines_on_a_lung_ultrasound_of_a_patient_with_fibrosis.jpg",
    "license_status": "verified_in_source_text",
-   "reviewed_on": null,
    "licence": "CC BY-SA 4.0",
-   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "organ": "skull",
@@ -5290,9 +7017,20 @@
    "source": "ANUG · Wikimedia Commons (CC BY-SA 4.0)",
    "page": "https://commons.wikimedia.org/wiki/File:Cephalometric_radiograph.JPG",
    "license_status": "verified_in_source_text",
-   "reviewed_on": null,
    "licence": "CC BY-SA 4.0",
-   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "organ": "mandible",
@@ -5304,9 +7042,20 @@
    "source": "Coronation Dental Specialty Group · Wikimedia Commons (CC BY 3.0)",
    "page": "https://commons.wikimedia.org/wiki/File:Stafne_defect_CT_axial.jpg",
    "license_status": "verified_in_source_text",
-   "reviewed_on": null,
    "licence": "CC BY 3.0",
-   "licence_url": "https://creativecommons.org/licenses/by/3.0"
+   "licence_url": "https://creativecommons.org/licenses/by/3.0",
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "organ": "hand_bones",
@@ -5318,9 +7067,20 @@
    "source": "Hellerhoff · Wikimedia Commons (CC BY-SA 3.0)",
    "page": "https://commons.wikimedia.org/wiki/File:Carpal-boss-ct-sag.jpg",
    "license_status": "verified_in_source_text",
-   "reviewed_on": null,
    "licence": "CC BY-SA 3.0",
-   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "organ": "scapula",
@@ -5332,9 +7092,20 @@
    "source": "Nevit Dilmen · Wikimedia Commons (CC BY-SA 3.0)",
    "page": "https://commons.wikimedia.org/wiki/File:Shoulder_MRI_141806.png",
    "license_status": "verified_in_source_text",
-   "reviewed_on": null,
    "licence": "CC BY-SA 3.0",
-   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "organ": "humerus",
@@ -5346,9 +7117,20 @@
    "source": "Hellerhoff · Wikimedia Commons (CC BY-SA 3.0)",
    "page": "https://commons.wikimedia.org/wiki/File:Okkulte_Fraktur_Humerus_Roentgen_MRT.jpg",
    "license_status": "verified_in_source_text",
-   "reviewed_on": null,
    "licence": "CC BY-SA 3.0",
-   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "organ": "ribs_sternum",
@@ -5360,9 +7142,20 @@
    "source": "James Heilman, MD · Wikimedia Commons (CC BY-SA 3.0)",
    "page": "https://commons.wikimedia.org/wiki/File:PfracturedribCT.png",
    "license_status": "verified_in_source_text",
-   "reviewed_on": null,
    "licence": "CC BY-SA 3.0",
-   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "organ": "quadriceps",
@@ -5374,9 +7167,20 @@
    "source": "GA Naqvi, SA Malik and W Jan · Wikimedia Commons (CC BY 4.0)",
    "page": "https://commons.wikimedia.org/wiki/File:CT_scan_of_right_thigh,_showing_inflammatory_stranding_and_low_attenuation_in_vastus_latralis_(arrow).webp",
    "license_status": "verified_in_source_text",
-   "reviewed_on": null,
    "licence": "CC BY 4.0",
-   "licence_url": "https://creativecommons.org/licenses/by/4.0"
+   "licence_url": "https://creativecommons.org/licenses/by/4.0",
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "organ": "quadriceps",
@@ -5388,9 +7192,20 @@
    "source": "Jmarchn · Wikimedia Commons (CC BY-SA 3.0)",
    "page": "https://commons.wikimedia.org/wiki/File:Ultrasound_img_of_vastus_lateralis_strain_1.png",
    "license_status": "verified_in_source_text",
-   "reviewed_on": null,
    "licence": "CC BY-SA 3.0",
-   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "organ": "esophagus",
@@ -5402,9 +7217,20 @@
    "source": "Jmarchn · Wikimedia Commons (CC BY-SA 3.0)",
    "page": "https://commons.wikimedia.org/wiki/File:Nut_in_the_esophagus_CT_57.png",
    "license_status": "verified_in_source_text",
-   "reviewed_on": null,
    "licence": "CC BY-SA 3.0",
-   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "editorial_check": {
+    "date": null,
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "organ": "deltoid",
@@ -5416,9 +7242,20 @@
    "source": "RSatUSZ · Wikimedia Commons (CC BY-SA 3.0)",
    "page": "https://commons.wikimedia.org/wiki/File:1_MRI._Missing_cartilage_at_the_ventral_inferior_glenoid_(0.8_x_0.8_cm)..jpg",
    "license_status": "verified_in_source_text",
-   "reviewed_on": "2026-12-28",
    "licence": "CC BY-SA 3.0",
-   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "editorial_check": {
+    "date": "2026-12-28",
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "organ": "trapezius",
@@ -5430,9 +7267,20 @@
    "source": "Nevit Dilmen · Wikimedia Commons (CC BY-SA 3.0)",
    "page": "https://commons.wikimedia.org/wiki/File:Neck_MRI_131113.png",
    "license_status": "verified_in_source_text",
-   "reviewed_on": "2026-12-28",
    "licence": "CC BY-SA 3.0",
-   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "editorial_check": {
+    "date": "2026-12-28",
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   },
   {
    "organ": "forearm_muscles",
@@ -5444,15 +7292,24 @@
    "source": "RSatUSZ · Wikimedia Commons (CC BY-SA 3.0)",
    "page": "https://commons.wikimedia.org/wiki/File:MRI._Unimpaired_radial_collateral_ligament_and_extensor_tendon..jpg",
    "license_status": "verified_in_source_text",
-   "reviewed_on": "2026-12-28",
    "licence": "CC BY-SA 3.0",
-   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "editorial_check": {
+    "date": "2026-12-28",
+    "scope": [
+     "links",
+     "licences",
+     "images"
+    ]
+   },
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   }
   }
  ],
  "REVIEW": {
   "status": "educational draft, not yet reviewed by a clinical expert",
-  "reviewers": [],
-  "reviewed_on": null,
   "scope": [
    "anatomy and organ descriptions",
    "imaging positions and criteria",
@@ -5465,7 +7322,19 @@
    "beginner",
    "intermediate",
    "advanced"
-  ]
+  ],
+  "editorial_check": {
+   "date": null,
+   "scope": [
+    "links",
+    "licences",
+    "images"
+   ]
+  },
+  "clinical_review": {
+   "date": null,
+   "reviewers": []
+  }
  },
  "SCHEMA_VERSION": 2
 }

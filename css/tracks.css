@@ -15,3 +15,11 @@
 /* Header track button */
 .tp-chip{font:inherit;font-size:12px;letter-spacing:.04em;color:var(--mut,#8fa3b1);background:transparent;border:1px solid var(--line,rgba(127,201,220,.2));border-radius:999px;padding:6px 12px;cursor:pointer;white-space:nowrap}
 .tp-chip:hover,.tp-chip:focus-visible{color:var(--acc,#7fc9dc);border-color:var(--acc,#7fc9dc);outline:none}
+
+/* v340: the clinical-review badge. Content that no clinician has signed off carries it on every
+   surface that lists it, so an unreviewed case can never read as a checked one. */
+.rvbadge{display:inline-block;margin-inline-start:8px;padding:1px 7px;border-radius:999px;
+  border:1px solid rgba(255,179,122,.55);background:rgba(255,179,122,.12);color:#ffb37a;
+  font-size:10.5px;line-height:1.5;white-space:nowrap;vertical-align:middle}
+.rvbadge.editorial{border-color:rgba(159,182,194,.55);background:rgba(159,182,194,.10);color:#9fb6c2}
+.rvbadge.clinical{border-color:rgba(127,201,220,.55);background:rgba(127,201,220,.12);color:#7fc9dc}

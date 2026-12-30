@@ -585,7 +585,7 @@
       var c = list.filter(function (x) { return x.title === caseId; })[0];
       if (c) {
         var meshes = (ORGAN_MESH[c.organ] || []);
-        var html = '<div class="drow"><b>' + esc(c.title) + "</b>" +
+        var html = '<div class="drow"><b>' + esc(c.title) + "</b>" + reviewBadge(c) +
           '<span class="sub">' + esc(c.modality || "") + (c.difficulty ? " · " + esc(c.difficulty) : "") + "</span>" +
           (c.src ? '<div class="labstage"><img alt="' + esc(c.title) + '" src="' + esc(c.src) + '"></div>' : "") +
           '<span class="sub"><b>Finding:</b> ' + esc(c.finding || "") + "</span>" +
@@ -606,7 +606,7 @@
     }
     body.innerHTML = '<p class="dsel">' + list.length + " cases. Tap one for the image, the finding and the normal to compare with.</p>" +
       '<div class="dlist">' + list.map(function (c) {
-        return '<div class="drow"><b>' + esc(c.title) + "</b>" +
+        return '<div class="drow"><b>' + esc(c.title) + "</b>" + reviewBadge(c) +
           '<span class="sub">' + esc(c.modality || "") + (c.organ ? " · " + esc(organName(c.organ)) : "") + "</span>" +
           '<button type="button" data-case="' + esc(c.title) + '">Open the case</button></div>';
       }).join("") + "</div>";
@@ -1125,6 +1125,25 @@
     return (feedCache.articles || []).filter(function (x) { return x && x.status === "approved"; });
   }
 
+  /* One function decides the review state for every surface, so the landing page and the app cannot
+     say two different things about the same item. Three states, because two would lie:
+       clinical  - a named clinician signed it: clinical_review.date AND clinical_review.reviewers
+       editorial - an editorial pass only (links, licences, images): says what was done and what was not
+       none      - nothing recorded: pending clinical review
+     The old single reviewed_on date recorded an editorial pass with reviewers: null, and reading that
+     date as a sign-off is exactly how a site ends up claiming a review it never had. */
+  function reviewState(x) {
+    var cr = x && x.clinical_review, ec = x && x.editorial_check;
+    var names = cr && Array.isArray(cr.reviewers) ? cr.reviewers.filter(Boolean) : [];
+    if (cr && cr.date && names.length) return { state: "clinical", label: "Reviewed by " + names.join(", ") + " · " + cr.date };
+    if (ec && ec.date) return { state: "editorial", label: "Editorially checked " + ec.date + " · not yet reviewed by a clinician" };
+    return { state: "none", label: "Pending clinical review" };
+  }
+  function reviewBadge(x) {
+    var s = reviewState(x);
+    return '<span class="rvbadge ' + s.state + '">' + esc(s.label) + "</span>";
+  }
+
   function renderArticles() {
     var body = $("dbody");
     if (!body) return;
@@ -1141,7 +1160,7 @@
       if (one) {
         var ext = EXTERNAL_LIC.test(one.licence || "");
         var extHttps = ext && /^https:\/\//i.test(one.url || "");
-        var html = '<div class="drow"><b>' + esc(one.title) + "</b>" +
+        var html = '<div class="drow"><b>' + esc(one.title) + "</b>" + reviewBadge(one) +
           '<span class="sub">' + esc([one.topic, one.date, one.reading_minutes ? one.reading_minutes + " min" : ""].filter(Boolean).join(" · ")) + "</span>" +
           (one.summary_en ? '<span class="sub">' + esc(one.summary_en) + "</span>" : "") +
           (ext
@@ -1160,7 +1179,7 @@
     }
     body.innerHTML = '<p class="dsel">' + list.length + " approved articles, each with its own source and licence.</p>" +
       '<div class="dlist">' + list.map(function (x) {
-        return '<div class="drow"><b>' + esc(x.title) + "</b>" +
+        return '<div class="drow"><b>' + esc(x.title) + "</b>" + reviewBadge(x) +
           '<span class="sub">' + esc([x.topic, x.reading_minutes ? x.reading_minutes + " min" : ""].filter(Boolean).join(" · ")) + "</span>" +
           '<button type="button" data-art="' + esc(x.id) + '">Read</button></div>';
       }).join("") + "</div>";
