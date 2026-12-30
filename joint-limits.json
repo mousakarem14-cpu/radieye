@@ -12,7 +12,10 @@
    "licence": "CC BY 4.0",
    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
    "attribution": "Shoulder range of movement in the general population: age and gender stratified normative data using a community-based cohort, BMC Musculoskeletal Disorders, 2020, licensed CC BY 4.0",
-   "licence_note": "Licence read from the article page."
+   "licence_note": "Licence read from the article page.",
+   "commercial_use": "allowed",
+   "commercial_note": "Attribution licence: commercial use allowed with credit.",
+   "licence_family": "CC BY 4.0"
   },
   "cdc": {
    "title": "Joint Range of Motion Study - Reference Values for Normal Joint Range of Motion",
@@ -23,7 +26,10 @@
    "licence": "Public domain (US Government work)",
    "licence_url": null,
    "attribution": "Source: Centers for Disease Control and Prevention, National Center on Birth Defects and Developmental Disabilities, Joint Range of Motion Study",
-   "licence_note": "No licence needed. Cite the CDC page, not the paywalled Haemophilia 2011 article whose tables carry the same numbers."
+   "licence_note": "No licence needed. Cite the CDC page, not the paywalled Haemophilia 2011 article whose tables carry the same numbers.",
+   "commercial_use": "allowed",
+   "commercial_note": "Public domain or CC0: no restriction, commercial use allowed.",
+   "licence_family": "Public domain (US Government work)"
   },
   "peerj2020": {
    "title": "Validity and reliability of inertial sensors for elbow and wrist range of motion assessment",
@@ -34,7 +40,10 @@
    "licence": "CC BY 4.0",
    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
    "attribution": "Costa V, Ramirez O, Otero A, Munoz-Garcia D, Uribarri S, Raya R. Validity and reliability of inertial sensors for elbow and wrist range of motion assessment. PeerJ 8:e9687 (2020). Licensed CC BY 4.0",
-   "licence_note": "Page states 'Creative Commons Attribution License' without printing the version; PeerJ applies CC BY 4.0. Confirm version on the licence link before print use."
+   "licence_note": "Page states 'Creative Commons Attribution License' without printing the version; PeerJ applies CC BY 4.0. Confirm version on the licence link before print use.",
+   "commercial_use": "allowed",
+   "commercial_note": "Attribution licence: commercial use allowed with credit.",
+   "licence_family": "CC BY 4.0"
   },
   "josr2019": {
    "title": "Minimal detectable difference of the finger and wrist range of motion: comparison of goniometry and 3D motion analysis",
@@ -45,7 +54,10 @@
    "licence": "CC BY 4.0",
    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
    "attribution": "Reissner L, Fischer G, List R, Taylor WR, Giovanoli P, Calcagni M. Minimal detectable difference of the finger and wrist range of motion. J Orthop Surg Res 14:173 (2019). Licensed CC BY 4.0",
-   "licence_note": "Licence read from the article page."
+   "licence_note": "Licence read from the article page.",
+   "commercial_use": "allowed",
+   "commercial_note": "Attribution licence: commercial use allowed with credit.",
+   "licence_family": "CC BY 4.0"
   },
   "cureus2022": {
    "title": "Assessment of the Effect of Smartphone Usage on the Range of Motion and Fatigability of the Joints and Muscles of the Thumb Among Users: A Cross-Sectional Study in Central India",
@@ -56,7 +68,10 @@
    "licence": "CC BY 3.0",
    "licence_url": "https://creativecommons.org/licenses/by/3.0/",
    "attribution": "Assessment of the Effect of Smartphone Usage on the Range of Motion and Fatigability of the Joints and Muscles of the Thumb Among Users, Cureus, 2022, licensed CC BY 3.0",
-   "licence_note": "Licence read from the article page."
+   "licence_note": "Licence read from the article page.",
+   "commercial_use": "allowed",
+   "commercial_note": "Attribution licence: commercial use allowed with credit.",
+   "licence_family": "CC BY 3.0"
   },
   "woelfel2014": {
    "title": "Faculty-supervised measurements of the face and of mandibular movements on young adults",
@@ -70,7 +85,25 @@
    "attribution": "Woelfel et al. 2014, J Adv Prosthodont 6(6):483-490 (CC BY-NC 3.0)",
    "licence_note": "Non-commercial licence: the numbers may be quoted with attribution on a free educational page. Any commercial reuse needs the publisher's permission.",
    "covers": "Maximum active mouth opening, hinge opening, right and left lateral excursion and protrusion, all in millimetres, in 316 young adults.",
-   "does_not_cover": "No degrees, no passive opening, no age bands, no separate sexes; measured with a millimetre ruler between the incisal edges, not with a motion-capture device."
+   "does_not_cover": "No degrees, no passive opening, no age bands, no separate sexes; measured with a millimetre ruler between the incisal edges, not with a motion-capture device.",
+   "commercial_use": "restricted",
+   "commercial_note": "Non-commercial. Quotable with attribution on a free educational page; a commercial build must exclude this value.",
+   "licence_family": "CC BY-NC 3.0"
+  },
+  "almohaimeed2026": {
+   "title": "The association between maximum mouth opening and sociodemographic factors among Saudi adults: a cross-sectional study",
+   "authors": "Almohaimeed B, Ikram R",
+   "year": 2026,
+   "journal": "Frontiers in Oral Health 6:1724913",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12833337/",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "licence_family": "CC BY 4.0",
+   "commercial_use": "allowed",
+   "commercial_note": "Attribution licence: commercial use allowed with credit.",
+   "attribution": "Almohaimeed & Ikram 2026, Front Oral Health 6:1724913 (CC BY 4.0)",
+   "covers": "Maximum active mouth opening in millimetres in 400 Saudi adults, measured with a digital caliper, three readings averaged.",
+   "does_not_cover": "No lateral excursion, no passive opening, no per-side values."
   }
  },
  "joints": [
@@ -147,7 +180,8 @@
        "ci_high": null,
        "motion_type": "active",
        "weakest_in_set": false,
-       "source": "shoulder2020"
+       "source": "shoulder2020",
+       "commercial_use": "allowed"
       },
       {
        "value": 161.5,
@@ -162,7 +196,8 @@
        "ci_high": null,
        "motion_type": "active",
        "weakest_in_set": false,
-       "source": "shoulder2020"
+       "source": "shoulder2020",
+       "commercial_use": "allowed"
       },
       {
        "value": 157.1,
@@ -177,7 +212,8 @@
        "ci_high": null,
        "motion_type": "active",
        "weakest_in_set": false,
-       "source": "shoulder2020"
+       "source": "shoulder2020",
+       "commercial_use": "allowed"
       },
       {
        "value": 158.5,
@@ -192,7 +228,8 @@
        "ci_high": null,
        "motion_type": "active",
        "weakest_in_set": false,
-       "source": "shoulder2020"
+       "source": "shoulder2020",
+       "commercial_use": "allowed"
       },
       {
        "value": 168.6,
@@ -207,7 +244,8 @@
        "ci_high": null,
        "motion_type": "active",
        "weakest_in_set": false,
-       "source": "shoulder2020"
+       "source": "shoulder2020",
+       "commercial_use": "allowed"
       },
       {
        "value": 170.8,
@@ -222,7 +260,8 @@
        "ci_high": null,
        "motion_type": "active",
        "weakest_in_set": false,
-       "source": "shoulder2020"
+       "source": "shoulder2020",
+       "commercial_use": "allowed"
       },
       {
        "value": 166.4,
@@ -237,7 +276,8 @@
        "ci_high": null,
        "motion_type": "active",
        "weakest_in_set": false,
-       "source": "shoulder2020"
+       "source": "shoulder2020",
+       "commercial_use": "allowed"
       },
       {
        "value": 164.7,
@@ -252,7 +292,8 @@
        "ci_high": null,
        "motion_type": "active",
        "weakest_in_set": false,
-       "source": "shoulder2020"
+       "source": "shoulder2020",
+       "commercial_use": "allowed"
       }
      ]
     },
@@ -277,7 +318,8 @@
        "ci_high": null,
        "motion_type": "active",
        "weakest_in_set": false,
-       "source": "shoulder2020"
+       "source": "shoulder2020",
+       "commercial_use": "allowed"
       },
       {
        "value": 151.5,
@@ -292,7 +334,8 @@
        "ci_high": null,
        "motion_type": "active",
        "weakest_in_set": false,
-       "source": "shoulder2020"
+       "source": "shoulder2020",
+       "commercial_use": "allowed"
       },
       {
        "value": 147.7,
@@ -307,7 +350,8 @@
        "ci_high": null,
        "motion_type": "active",
        "weakest_in_set": false,
-       "source": "shoulder2020"
+       "source": "shoulder2020",
+       "commercial_use": "allowed"
       },
       {
        "value": 149.7,
@@ -322,7 +366,8 @@
        "ci_high": null,
        "motion_type": "active",
        "weakest_in_set": false,
-       "source": "shoulder2020"
+       "source": "shoulder2020",
+       "commercial_use": "allowed"
       },
       {
        "value": 158.8,
@@ -337,7 +382,8 @@
        "ci_high": null,
        "motion_type": "active",
        "weakest_in_set": false,
-       "source": "shoulder2020"
+       "source": "shoulder2020",
+       "commercial_use": "allowed"
       },
       {
        "value": 158.4,
@@ -352,7 +398,8 @@
        "ci_high": null,
        "motion_type": "active",
        "weakest_in_set": false,
-       "source": "shoulder2020"
+       "source": "shoulder2020",
+       "commercial_use": "allowed"
       },
       {
        "value": 156.0,
@@ -367,7 +414,8 @@
        "ci_high": null,
        "motion_type": "active",
        "weakest_in_set": false,
-       "source": "shoulder2020"
+       "source": "shoulder2020",
+       "commercial_use": "allowed"
       },
       {
        "value": 156.4,
@@ -382,7 +430,8 @@
        "ci_high": null,
        "motion_type": "active",
        "weakest_in_set": false,
-       "source": "shoulder2020"
+       "source": "shoulder2020",
+       "commercial_use": "allowed"
       }
      ]
     },
@@ -407,7 +456,8 @@
        "ci_high": null,
        "motion_type": "active",
        "weakest_in_set": false,
-       "source": "shoulder2020"
+       "source": "shoulder2020",
+       "commercial_use": "allowed"
       },
       {
        "value": 56.8,
@@ -422,7 +472,8 @@
        "ci_high": null,
        "motion_type": "active",
        "weakest_in_set": false,
-       "source": "shoulder2020"
+       "source": "shoulder2020",
+       "commercial_use": "allowed"
       },
       {
        "value": 58.5,
@@ -437,7 +488,8 @@
        "ci_high": null,
        "motion_type": "active",
        "weakest_in_set": false,
-       "source": "shoulder2020"
+       "source": "shoulder2020",
+       "commercial_use": "allowed"
       },
       {
        "value": 60.9,
@@ -452,7 +504,8 @@
        "ci_high": null,
        "motion_type": "active",
        "weakest_in_set": false,
-       "source": "shoulder2020"
+       "source": "shoulder2020",
+       "commercial_use": "allowed"
       },
       {
        "value": 58.9,
@@ -467,7 +520,8 @@
        "ci_high": null,
        "motion_type": "active",
        "weakest_in_set": false,
-       "source": "shoulder2020"
+       "source": "shoulder2020",
+       "commercial_use": "allowed"
       },
       {
        "value": 62.3,
@@ -482,7 +536,8 @@
        "ci_high": null,
        "motion_type": "active",
        "weakest_in_set": false,
-       "source": "shoulder2020"
+       "source": "shoulder2020",
+       "commercial_use": "allowed"
       },
       {
        "value": 72.9,
@@ -497,7 +552,8 @@
        "ci_high": null,
        "motion_type": "active",
        "weakest_in_set": false,
-       "source": "shoulder2020"
+       "source": "shoulder2020",
+       "commercial_use": "allowed"
       },
       {
        "value": 73.8,
@@ -512,7 +568,8 @@
        "ci_high": null,
        "motion_type": "active",
        "weakest_in_set": false,
-       "source": "shoulder2020"
+       "source": "shoulder2020",
+       "commercial_use": "allowed"
       }
      ]
     }
@@ -580,7 +637,8 @@
        "ci_high": 154.3,
        "motion_type": "active",
        "weakest_in_set": false,
-       "source": "cdc"
+       "source": "cdc",
+       "commercial_use": "allowed"
       },
       {
        "value": 151.4,
@@ -595,7 +653,8 @@
        "ci_high": 152.0,
        "motion_type": "active",
        "weakest_in_set": false,
-       "source": "cdc"
+       "source": "cdc",
+       "commercial_use": "allowed"
       },
       {
        "value": 149.7,
@@ -610,7 +669,8 @@
        "ci_high": 150.9,
        "motion_type": "active",
        "weakest_in_set": false,
-       "source": "cdc"
+       "source": "cdc",
+       "commercial_use": "allowed"
       },
       {
        "value": 148.3,
@@ -625,7 +685,8 @@
        "ci_high": 149.8,
        "motion_type": "active",
        "weakest_in_set": false,
-       "source": "cdc"
+       "source": "cdc",
+       "commercial_use": "allowed"
       },
       {
        "value": 150.0,
@@ -640,7 +701,8 @@
        "ci_high": 150.9,
        "motion_type": "active",
        "weakest_in_set": false,
-       "source": "cdc"
+       "source": "cdc",
+       "commercial_use": "allowed"
       },
       {
        "value": 144.6,
@@ -655,7 +717,8 @@
        "ci_high": 145.6,
        "motion_type": "active",
        "weakest_in_set": false,
-       "source": "cdc"
+       "source": "cdc",
+       "commercial_use": "allowed"
       },
       {
        "value": 148.3,
@@ -670,7 +733,8 @@
        "ci_high": 149.3,
        "motion_type": "active",
        "weakest_in_set": false,
-       "source": "cdc"
+       "source": "cdc",
+       "commercial_use": "allowed"
       },
       {
        "value": 143.5,
@@ -685,7 +749,8 @@
        "ci_high": 144.7,
        "motion_type": "active",
        "weakest_in_set": false,
-       "source": "cdc"
+       "source": "cdc",
+       "commercial_use": "allowed"
       },
       {
        "value": 150,
@@ -700,7 +765,8 @@
        "ci_high": null,
        "motion_type": "active",
        "weakest_in_set": false,
-       "source": "peerj2020"
+       "source": "peerj2020",
+       "commercial_use": "allowed"
       }
      ]
     },
@@ -725,7 +791,8 @@
        "ci_high": 8.4,
        "motion_type": "active",
        "weakest_in_set": false,
-       "source": "cdc"
+       "source": "cdc",
+       "commercial_use": "allowed"
       },
       {
        "value": 2.2,
@@ -740,7 +807,8 @@
        "ci_high": 3.5,
        "motion_type": "active",
        "weakest_in_set": false,
-       "source": "cdc"
+       "source": "cdc",
+       "commercial_use": "allowed"
       },
       {
        "value": 6.4,
@@ -755,7 +823,8 @@
        "ci_high": 8.1,
        "motion_type": "active",
        "weakest_in_set": false,
-       "source": "cdc"
+       "source": "cdc",
+       "commercial_use": "allowed"
       },
       {
        "value": 5.3,
@@ -770,7 +839,8 @@
        "ci_high": 7.0,
        "motion_type": "active",
        "weakest_in_set": false,
-       "source": "cdc"
+       "source": "cdc",
+       "commercial_use": "allowed"
       },
       {
        "value": 4.7,
@@ -785,7 +855,8 @@
        "ci_high": 5.5,
        "motion_type": "active",
        "weakest_in_set": false,
-       "source": "cdc"
+       "source": "cdc",
+       "commercial_use": "allowed"
       },
       {
        "value": 0.8,
@@ -800,7 +871,8 @@
        "ci_high": 1.5,
        "motion_type": "active",
        "weakest_in_set": false,
-       "source": "cdc"
+       "source": "cdc",
+       "commercial_use": "allowed"
       },
       {
        "value": 3.6,
@@ -815,7 +887,8 @@
        "ci_high": 4.6,
        "motion_type": "active",
        "weakest_in_set": false,
-       "source": "cdc"
+       "source": "cdc",
+       "commercial_use": "allowed"
       },
       {
        "value": -0.7,
@@ -830,7 +903,8 @@
        "ci_high": 0.1,
        "motion_type": "active",
        "weakest_in_set": false,
-       "source": "cdc"
+       "source": "cdc",
+       "commercial_use": "allowed"
       }
      ]
     }
@@ -887,7 +961,8 @@
        "ci_high": 86.4,
        "motion_type": "active",
        "weakest_in_set": false,
-       "source": "cdc"
+       "source": "cdc",
+       "commercial_use": "allowed"
       },
       {
        "value": 79.6,
@@ -902,7 +977,8 @@
        "ci_high": 80.4,
        "motion_type": "active",
        "weakest_in_set": false,
-       "source": "cdc"
+       "source": "cdc",
+       "commercial_use": "allowed"
       },
       {
        "value": 81.2,
@@ -917,7 +993,8 @@
        "ci_high": 82.8,
        "motion_type": "active",
        "weakest_in_set": false,
-       "source": "cdc"
+       "source": "cdc",
+       "commercial_use": "allowed"
       },
       {
        "value": 79.8,
@@ -932,7 +1009,8 @@
        "ci_high": 81.8,
        "motion_type": "active",
        "weakest_in_set": false,
-       "source": "cdc"
+       "source": "cdc",
+       "commercial_use": "allowed"
       },
       {
        "value": 82.0,
@@ -947,7 +1025,8 @@
        "ci_high": 83.0,
        "motion_type": "active",
        "weakest_in_set": false,
-       "source": "cdc"
+       "source": "cdc",
+       "commercial_use": "allowed"
       },
       {
        "value": 76.9,
@@ -962,7 +1041,8 @@
        "ci_high": 78.2,
        "motion_type": "active",
        "weakest_in_set": false,
-       "source": "cdc"
+       "source": "cdc",
+       "commercial_use": "allowed"
       },
       {
        "value": 80.8,
@@ -977,7 +1057,8 @@
        "ci_high": 81.9,
        "motion_type": "active",
        "weakest_in_set": false,
-       "source": "cdc"
+       "source": "cdc",
+       "commercial_use": "allowed"
       },
       {
        "value": 77.7,
@@ -992,7 +1073,8 @@
        "ci_high": 78.9,
        "motion_type": "active",
        "weakest_in_set": false,
-       "source": "cdc"
+       "source": "cdc",
+       "commercial_use": "allowed"
       },
       {
        "value": 64,
@@ -1007,7 +1089,8 @@
        "ci_high": null,
        "motion_type": "active",
        "weakest_in_set": false,
-       "source": "peerj2020"
+       "source": "peerj2020",
+       "commercial_use": "allowed"
       }
      ]
     },
@@ -1032,7 +1115,8 @@
        "ci_high": 96.0,
        "motion_type": "active",
        "weakest_in_set": false,
-       "source": "cdc"
+       "source": "cdc",
+       "commercial_use": "allowed"
       },
       {
        "value": 86.4,
@@ -1047,7 +1131,8 @@
        "ci_high": 87.5,
        "motion_type": "active",
        "weakest_in_set": false,
-       "source": "cdc"
+       "source": "cdc",
+       "commercial_use": "allowed"
       },
       {
        "value": 90.0,
@@ -1062,7 +1147,8 @@
        "ci_high": 92.0,
        "motion_type": "active",
        "weakest_in_set": false,
-       "source": "cdc"
+       "source": "cdc",
+       "commercial_use": "allowed"
       },
       {
        "value": 87.8,
@@ -1077,7 +1163,8 @@
        "ci_high": 89.9,
        "motion_type": "active",
        "weakest_in_set": false,
-       "source": "cdc"
+       "source": "cdc",
+       "commercial_use": "allowed"
       },
       {
        "value": 90.6,
@@ -1092,7 +1179,8 @@
        "ci_high": 92.0,
        "motion_type": "active",
        "weakest_in_set": false,
-       "source": "cdc"
+       "source": "cdc",
+       "commercial_use": "allowed"
       },
       {
        "value": 85.0,
@@ -1107,7 +1195,8 @@
        "ci_high": 86.2,
        "motion_type": "active",
        "weakest_in_set": false,
-       "source": "cdc"
+       "source": "cdc",
+       "commercial_use": "allowed"
       },
       {
        "value": 87.2,
@@ -1122,7 +1211,8 @@
        "ci_high": 88.4,
        "motion_type": "active",
        "weakest_in_set": false,
-       "source": "cdc"
+       "source": "cdc",
+       "commercial_use": "allowed"
       },
       {
        "value": 82.4,
@@ -1137,7 +1227,8 @@
        "ci_high": 83.9,
        "motion_type": "active",
        "weakest_in_set": false,
-       "source": "cdc"
+       "source": "cdc",
+       "commercial_use": "allowed"
       },
       {
        "value": 67,
@@ -1152,7 +1243,8 @@
        "ci_high": null,
        "motion_type": "active",
        "weakest_in_set": false,
-       "source": "peerj2020"
+       "source": "peerj2020",
+       "commercial_use": "allowed"
       }
      ]
     },
@@ -1177,7 +1269,8 @@
        "ci_high": null,
        "motion_type": "active",
        "weakest_in_set": false,
-       "source": "josr2019"
+       "source": "josr2019",
+       "commercial_use": "allowed"
       }
      ]
     }
@@ -1252,7 +1345,8 @@
        "ci_high": null,
        "motion_type": "active",
        "weakest_in_set": false,
-       "source": "peerj2020"
+       "source": "peerj2020",
+       "commercial_use": "allowed"
       }
      ]
     },
@@ -1277,7 +1371,8 @@
        "ci_high": null,
        "motion_type": "active",
        "weakest_in_set": false,
-       "source": "peerj2020"
+       "source": "peerj2020",
+       "commercial_use": "allowed"
       }
      ]
     },
@@ -1302,7 +1397,8 @@
        "ci_high": null,
        "motion_type": "active",
        "weakest_in_set": false,
-       "source": "peerj2020"
+       "source": "peerj2020",
+       "commercial_use": "allowed"
       }
      ]
     },
@@ -1327,7 +1423,8 @@
        "ci_high": null,
        "motion_type": "active",
        "weakest_in_set": false,
-       "source": "peerj2020"
+       "source": "peerj2020",
+       "commercial_use": "allowed"
       }
      ]
     },
@@ -1352,7 +1449,8 @@
        "ci_high": null,
        "motion_type": "active",
        "weakest_in_set": false,
-       "source": "josr2019"
+       "source": "josr2019",
+       "commercial_use": "allowed"
       }
      ]
     }
@@ -1408,7 +1506,8 @@
        "ci_high": null,
        "motion_type": "active",
        "weakest_in_set": false,
-       "source": "josr2019"
+       "source": "josr2019",
+       "commercial_use": "allowed"
       }
      ]
     }
@@ -1464,7 +1563,8 @@
        "ci_high": null,
        "motion_type": "active",
        "weakest_in_set": false,
-       "source": "josr2019"
+       "source": "josr2019",
+       "commercial_use": "allowed"
       }
      ]
     }
@@ -1520,7 +1620,8 @@
        "ci_high": null,
        "motion_type": "active",
        "weakest_in_set": false,
-       "source": "josr2019"
+       "source": "josr2019",
+       "commercial_use": "allowed"
       }
      ]
     }
@@ -1576,7 +1677,8 @@
        "ci_high": null,
        "motion_type": "active",
        "weakest_in_set": false,
-       "source": "josr2019"
+       "source": "josr2019",
+       "commercial_use": "allowed"
       }
      ]
     }
@@ -1632,7 +1734,8 @@
        "ci_high": null,
        "motion_type": "active",
        "weakest_in_set": false,
-       "source": "josr2019"
+       "source": "josr2019",
+       "commercial_use": "allowed"
       }
      ]
     }
@@ -1688,7 +1791,8 @@
        "ci_high": null,
        "motion_type": "active",
        "weakest_in_set": false,
-       "source": "josr2019"
+       "source": "josr2019",
+       "commercial_use": "allowed"
       }
      ]
     }
@@ -1744,7 +1848,8 @@
        "ci_high": null,
        "motion_type": "active",
        "weakest_in_set": false,
-       "source": "josr2019"
+       "source": "josr2019",
+       "commercial_use": "allowed"
       }
      ]
     }
@@ -1800,7 +1905,8 @@
        "ci_high": null,
        "motion_type": "active",
        "weakest_in_set": false,
-       "source": "josr2019"
+       "source": "josr2019",
+       "commercial_use": "allowed"
       }
      ]
     }
@@ -1856,7 +1962,8 @@
        "ci_high": null,
        "motion_type": "active",
        "weakest_in_set": false,
-       "source": "josr2019"
+       "source": "josr2019",
+       "commercial_use": "allowed"
       }
      ]
     }
@@ -1912,7 +2019,8 @@
        "ci_high": null,
        "motion_type": "active",
        "weakest_in_set": false,
-       "source": "josr2019"
+       "source": "josr2019",
+       "commercial_use": "allowed"
       }
      ]
     }
@@ -1968,7 +2076,8 @@
        "ci_high": null,
        "motion_type": "active",
        "weakest_in_set": false,
-       "source": "josr2019"
+       "source": "josr2019",
+       "commercial_use": "allowed"
       }
      ]
     }
@@ -2024,7 +2133,8 @@
        "ci_high": null,
        "motion_type": "active",
        "weakest_in_set": false,
-       "source": "josr2019"
+       "source": "josr2019",
+       "commercial_use": "allowed"
       }
      ]
     }
@@ -2098,7 +2208,8 @@
        "ci_high": null,
        "motion_type": "active",
        "weakest_in_set": true,
-       "source": "cureus2022"
+       "source": "cureus2022",
+       "commercial_use": "allowed"
       }
      ]
     },
@@ -2123,7 +2234,8 @@
        "ci_high": null,
        "motion_type": "active",
        "weakest_in_set": true,
-       "source": "cureus2022"
+       "source": "cureus2022",
+       "commercial_use": "allowed"
       }
      ]
     },
@@ -2148,7 +2260,8 @@
        "ci_high": null,
        "motion_type": "active",
        "weakest_in_set": true,
-       "source": "cureus2022"
+       "source": "cureus2022",
+       "commercial_use": "allowed"
       }
      ]
     }
@@ -2208,7 +2321,8 @@
        "ci_high": null,
        "motion_type": "active",
        "weakest_in_set": true,
-       "source": "cureus2022"
+       "source": "cureus2022",
+       "commercial_use": "allowed"
       }
      ]
     }
@@ -2264,7 +2378,8 @@
        "ci_high": null,
        "motion_type": "active",
        "weakest_in_set": true,
-       "source": "cureus2022"
+       "source": "cureus2022",
+       "commercial_use": "allowed"
       }
      ]
     },
@@ -2289,7 +2404,8 @@
        "ci_high": null,
        "motion_type": "active",
        "weakest_in_set": true,
-       "source": "cureus2022"
+       "source": "cureus2022",
+       "commercial_use": "allowed"
       }
      ]
     }
@@ -2341,7 +2457,8 @@
        "ci_high": 142.4,
        "motion_type": "active",
        "weakest_in_set": false,
-       "source": "cdc"
+       "source": "cdc",
+       "commercial_use": "allowed"
       },
       {
        "value": 133.8,
@@ -2356,7 +2473,8 @@
        "ci_high": 135.1,
        "motion_type": "active",
        "weakest_in_set": false,
-       "source": "cdc"
+       "source": "cdc",
+       "commercial_use": "allowed"
       },
       {
        "value": 130.8,
@@ -2371,7 +2489,8 @@
        "ci_high": 132.4,
        "motion_type": "active",
        "weakest_in_set": false,
-       "source": "cdc"
+       "source": "cdc",
+       "commercial_use": "allowed"
       },
       {
        "value": 134.9,
@@ -2386,7 +2505,8 @@
        "ci_high": 136.8,
        "motion_type": "active",
        "weakest_in_set": false,
-       "source": "cdc"
+       "source": "cdc",
+       "commercial_use": "allowed"
       },
       {
        "value": 131.1,
@@ -2401,7 +2521,8 @@
        "ci_high": 132.8,
        "motion_type": "active",
        "weakest_in_set": false,
-       "source": "cdc"
+       "source": "cdc",
+       "commercial_use": "allowed"
       },
       {
        "value": 130.4,
@@ -2416,7 +2537,8 @@
        "ci_high": 131.8,
        "motion_type": "active",
        "weakest_in_set": false,
-       "source": "cdc"
+       "source": "cdc",
+       "commercial_use": "allowed"
       },
       {
        "value": 127.2,
@@ -2431,7 +2553,8 @@
        "ci_high": 128.7,
        "motion_type": "active",
        "weakest_in_set": false,
-       "source": "cdc"
+       "source": "cdc",
+       "commercial_use": "allowed"
       },
       {
        "value": 135.2,
@@ -2446,7 +2569,8 @@
        "ci_high": 137.4,
        "motion_type": "active",
        "weakest_in_set": false,
-       "source": "cdc"
+       "source": "cdc",
+       "commercial_use": "allowed"
       }
      ]
     },
@@ -2471,7 +2595,8 @@
        "ci_high": 28.5,
        "motion_type": "active",
        "weakest_in_set": false,
-       "source": "cdc"
+       "source": "cdc",
+       "commercial_use": "allowed"
       },
       {
        "value": 18.1,
@@ -2486,7 +2611,8 @@
        "ci_high": 19.2,
        "motion_type": "active",
        "weakest_in_set": false,
-       "source": "cdc"
+       "source": "cdc",
+       "commercial_use": "allowed"
       },
       {
        "value": 16.7,
@@ -2501,7 +2627,8 @@
        "ci_high": 17.9,
        "motion_type": "active",
        "weakest_in_set": false,
-       "source": "cdc"
+       "source": "cdc",
+       "commercial_use": "allowed"
       },
       {
        "value": 20.5,
@@ -2516,7 +2643,8 @@
        "ci_high": 22.4,
        "motion_type": "active",
        "weakest_in_set": false,
-       "source": "cdc"
+       "source": "cdc",
+       "commercial_use": "allowed"
       },
       {
        "value": 28.3,
@@ -2531,7 +2659,8 @@
        "ci_high": 29.4,
        "motion_type": "active",
        "weakest_in_set": false,
-       "source": "cdc"
+       "source": "cdc",
+       "commercial_use": "allowed"
       },
       {
        "value": 17.4,
@@ -2546,7 +2675,8 @@
        "ci_high": 18.5,
        "motion_type": "active",
        "weakest_in_set": false,
-       "source": "cdc"
+       "source": "cdc",
+       "commercial_use": "allowed"
       },
       {
        "value": 13.5,
@@ -2561,7 +2691,8 @@
        "ci_high": 14.5,
        "motion_type": "active",
        "weakest_in_set": false,
-       "source": "cdc"
+       "source": "cdc",
+       "commercial_use": "allowed"
       },
       {
        "value": 18.2,
@@ -2576,7 +2707,8 @@
        "ci_high": 19.8,
        "motion_type": "active",
        "weakest_in_set": false,
-       "source": "cdc"
+       "source": "cdc",
+       "commercial_use": "allowed"
       }
      ]
     }
@@ -2627,7 +2759,8 @@
        "ci_high": 154.0,
        "motion_type": "active",
        "weakest_in_set": false,
-       "source": "cdc"
+       "source": "cdc",
+       "commercial_use": "allowed"
       },
       {
        "value": 141.9,
@@ -2642,7 +2775,8 @@
        "ci_high": 142.9,
        "motion_type": "active",
        "weakest_in_set": false,
-       "source": "cdc"
+       "source": "cdc",
+       "commercial_use": "allowed"
       },
       {
        "value": 137.8,
@@ -2657,7 +2791,8 @@
        "ci_high": 139.1,
        "motion_type": "active",
        "weakest_in_set": false,
-       "source": "cdc"
+       "source": "cdc",
+       "commercial_use": "allowed"
       },
       {
        "value": 142.3,
@@ -2672,7 +2807,8 @@
        "ci_high": 143.8,
        "motion_type": "active",
        "weakest_in_set": false,
-       "source": "cdc"
+       "source": "cdc",
+       "commercial_use": "allowed"
       },
       {
        "value": 147.8,
@@ -2687,7 +2823,8 @@
        "ci_high": 149.0,
        "motion_type": "active",
        "weakest_in_set": false,
-       "source": "cdc"
+       "source": "cdc",
+       "commercial_use": "allowed"
       },
       {
        "value": 137.7,
@@ -2702,7 +2839,8 @@
        "ci_high": 138.9,
        "motion_type": "active",
        "weakest_in_set": false,
-       "source": "cdc"
+       "source": "cdc",
+       "commercial_use": "allowed"
       },
       {
        "value": 132.9,
@@ -2717,7 +2855,8 @@
        "ci_high": 134.2,
        "motion_type": "active",
        "weakest_in_set": false,
-       "source": "cdc"
+       "source": "cdc",
+       "commercial_use": "allowed"
       },
       {
        "value": 142.2,
@@ -2732,7 +2871,8 @@
        "ci_high": 144.0,
        "motion_type": "active",
        "weakest_in_set": false,
-       "source": "cdc"
+       "source": "cdc",
+       "commercial_use": "allowed"
       }
      ]
     },
@@ -2757,7 +2897,8 @@
        "ci_high": 6.9,
        "motion_type": "active",
        "weakest_in_set": false,
-       "source": "cdc"
+       "source": "cdc",
+       "commercial_use": "allowed"
       },
       {
        "value": 1.6,
@@ -2772,7 +2913,8 @@
        "ci_high": 2.1,
        "motion_type": "active",
        "weakest_in_set": false,
-       "source": "cdc"
+       "source": "cdc",
+       "commercial_use": "allowed"
       },
       {
        "value": 1.2,
@@ -2787,7 +2929,8 @@
        "ci_high": 1.7,
        "motion_type": "active",
        "weakest_in_set": false,
-       "source": "cdc"
+       "source": "cdc",
+       "commercial_use": "allowed"
       },
       {
        "value": 2.4,
@@ -2802,7 +2945,8 @@
        "ci_high": 3.3,
        "motion_type": "active",
        "weakest_in_set": false,
-       "source": "cdc"
+       "source": "cdc",
+       "commercial_use": "allowed"
       },
       {
        "value": 1.6,
@@ -2817,7 +2961,8 @@
        "ci_high": 2.3,
        "motion_type": "active",
        "weakest_in_set": false,
-       "source": "cdc"
+       "source": "cdc",
+       "commercial_use": "allowed"
       },
       {
        "value": 1.0,
@@ -2832,7 +2977,8 @@
        "ci_high": 1.4,
        "motion_type": "active",
        "weakest_in_set": false,
-       "source": "cdc"
+       "source": "cdc",
+       "commercial_use": "allowed"
       },
       {
        "value": 0.5,
@@ -2847,7 +2993,8 @@
        "ci_high": 0.9,
        "motion_type": "active",
        "weakest_in_set": false,
-       "source": "cdc"
+       "source": "cdc",
+       "commercial_use": "allowed"
       },
       {
        "value": 1.8,
@@ -2862,7 +3009,8 @@
        "ci_high": 2.7,
        "motion_type": "active",
        "weakest_in_set": false,
-       "source": "cdc"
+       "source": "cdc",
+       "commercial_use": "allowed"
       }
      ]
     }
@@ -2918,7 +3066,8 @@
        "ci_high": 27.1,
        "motion_type": "active",
        "weakest_in_set": false,
-       "source": "cdc"
+       "source": "cdc",
+       "commercial_use": "allowed"
       },
       {
        "value": 13.8,
@@ -2933,7 +3082,8 @@
        "ci_high": 14.7,
        "motion_type": "active",
        "weakest_in_set": false,
-       "source": "cdc"
+       "source": "cdc",
+       "commercial_use": "allowed"
       },
       {
        "value": 11.6,
@@ -2948,7 +3098,8 @@
        "ci_high": 12.6,
        "motion_type": "active",
        "weakest_in_set": false,
-       "source": "cdc"
+       "source": "cdc",
+       "commercial_use": "allowed"
       },
       {
        "value": 17.3,
@@ -2963,7 +3114,8 @@
        "ci_high": 19.0,
        "motion_type": "active",
        "weakest_in_set": false,
-       "source": "cdc"
+       "source": "cdc",
+       "commercial_use": "allowed"
       },
       {
        "value": 22.8,
@@ -2978,7 +3130,8 @@
        "ci_high": 24.3,
        "motion_type": "active",
        "weakest_in_set": false,
-       "source": "cdc"
+       "source": "cdc",
+       "commercial_use": "allowed"
       },
       {
        "value": 12.7,
@@ -2993,7 +3146,8 @@
        "ci_high": 13.8,
        "motion_type": "active",
        "weakest_in_set": false,
-       "source": "cdc"
+       "source": "cdc",
+       "commercial_use": "allowed"
       },
       {
        "value": 11.9,
@@ -3008,7 +3162,8 @@
        "ci_high": 12.9,
        "motion_type": "active",
        "weakest_in_set": false,
-       "source": "cdc"
+       "source": "cdc",
+       "commercial_use": "allowed"
       },
       {
        "value": 16.3,
@@ -3023,7 +3178,8 @@
        "ci_high": 17.7,
        "motion_type": "active",
        "weakest_in_set": false,
-       "source": "cdc"
+       "source": "cdc",
+       "commercial_use": "allowed"
       }
      ]
     },
@@ -3048,7 +3204,8 @@
        "ci_high": 69.4,
        "motion_type": "active",
        "weakest_in_set": false,
-       "source": "cdc"
+       "source": "cdc",
+       "commercial_use": "allowed"
       },
       {
        "value": 62.1,
@@ -3063,7 +3220,8 @@
        "ci_high": 63.6,
        "motion_type": "active",
        "weakest_in_set": false,
-       "source": "cdc"
+       "source": "cdc",
+       "commercial_use": "allowed"
       },
       {
        "value": 56.5,
@@ -3078,7 +3236,8 @@
        "ci_high": 58.0,
        "motion_type": "active",
        "weakest_in_set": false,
-       "source": "cdc"
+       "source": "cdc",
+       "commercial_use": "allowed"
       },
       {
        "value": 57.3,
@@ -3093,7 +3252,8 @@
        "ci_high": 59.8,
        "motion_type": "active",
        "weakest_in_set": false,
-       "source": "cdc"
+       "source": "cdc",
+       "commercial_use": "allowed"
       },
       {
        "value": 55.8,
@@ -3108,7 +3268,8 @@
        "ci_high": 57.2,
        "motion_type": "active",
        "weakest_in_set": false,
-       "source": "cdc"
+       "source": "cdc",
+       "commercial_use": "allowed"
       },
       {
        "value": 54.6,
@@ -3123,7 +3284,8 @@
        "ci_high": 56.0,
        "motion_type": "active",
        "weakest_in_set": false,
-       "source": "cdc"
+       "source": "cdc",
+       "commercial_use": "allowed"
       },
       {
        "value": 49.4,
@@ -3138,7 +3300,8 @@
        "ci_high": 51.1,
        "motion_type": "active",
        "weakest_in_set": false,
-       "source": "cdc"
+       "source": "cdc",
+       "commercial_use": "allowed"
       },
       {
        "value": 52.8,
@@ -3153,7 +3316,8 @@
        "ci_high": 54.8,
        "motion_type": "active",
        "weakest_in_set": false,
-       "source": "cdc"
+       "source": "cdc",
+       "commercial_use": "allowed"
       }
      ]
     }
@@ -3379,23 +3543,23 @@
      "statistic": "mean",
      "motion_type": "active",
      "arc": false,
-     "caveat": "Maximum active opening between the incisal edges, measured with a millimetre ruler. The same study measured hinge opening at 17.2 mm, so this is active maximum opening, not passive.",
+     "caveat": "Maximum active opening between the incisal edges, digital caliper, three readings averaged. A 1969-70 study of 316 dental students measured 51.2 mm with a millimetre ruler (Woelfel et al. 2014, CC BY-NC 3.0); that value is kept only as a cross-reference because its licence would block a commercial build, and the CC BY 4.0 study is the record used here.",
      "records": [
       {
-       "value": 51.2,
+       "value": 45.7,
        "unit": "mm",
        "statistic": "mean",
        "sex": "all",
        "side": null,
        "age_band": null,
-       "n": 316,
-       "sd": null,
+       "n": 400,
+       "sd": 6.9,
        "ci_low": null,
        "ci_high": null,
        "motion_type": "active",
        "weakest_in_set": false,
-       "source": "woelfel2014",
-       "age_note": "first-year dental students measured in 1969-70 (young adults)"
+       "source": "almohaimeed2026",
+       "commercial_use": "allowed"
       }
      ]
     },
@@ -3421,7 +3585,8 @@
        "motion_type": "active",
        "weakest_in_set": false,
        "source": "woelfel2014",
-       "age_note": "first-year dental students measured in 1969-70 (young adults)"
+       "age_note": "first-year dental students measured in 1969-70 (young adults)",
+       "commercial_use": "restricted"
       },
       {
        "value": 9.2,
@@ -3437,7 +3602,8 @@
        "motion_type": "active",
        "weakest_in_set": false,
        "source": "woelfel2014",
-       "age_note": "first-year dental students measured in 1969-70 (young adults)"
+       "age_note": "first-year dental students measured in 1969-70 (young adults)",
+       "commercial_use": "restricted"
       }
      ]
     }
@@ -3492,5 +3658,6 @@
    "reason": "No movement. Bone failure load and bone mineral density are a separate biomechanics search; nothing read today covers them."
   }
  ],
- "rig_joints_without_source": []
+ "rig_joints_without_source": [],
+ "commercial_rule": "Prefer CC BY, CC BY-SA, CC0 or public domain. CC BY-NC and CC BY-ND are marked commercial_use=restricted and used only when nothing freer exists; a commercial build filters on commercial_use to drop them without a hunt through the file."
 }
