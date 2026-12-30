@@ -22,8 +22,8 @@
   document.documentElement.setAttribute("data-theme-choice", stored);
 })();
 </script>
-<meta name="radieye-build" content="v316 · 2026-12-30 16:14 UTC · 310d157">
-<script>window.RADIEYE_BUILD="v316 · 2026-12-30 16:14 UTC · 310d157";</script>
+<meta name="radieye-build" content="v317 · 2026-12-30 16:15 UTC · 7e9486a">
+<script>window.RADIEYE_BUILD="v317 · 2026-12-30 16:15 UTC · 7e9486a";</script>
 <title>RadiEye v230 — Anatomy &amp; Medical Imaging</title>
 <meta name="description" content="Interactive anatomy and medical imaging reference: a 3D body, X-ray, CT, MRI and ultrasound views, and patient positioning. For teaching, not for diagnosis.">
 <link rel="manifest" href="./manifest.webmanifest">
@@ -6968,13 +6968,17 @@ document.addEventListener("DOMContentLoaded", function () {
      content. The cue is computed from that list's own numbers, sits under it, and goes away once
      the reader reaches the end. */
   (function jointListCue() {
+    /* the joint dock is built after this file parses, so the list is waited for rather than read once */
+    let tries = 0;
+    (function attach() {
     const list = document.getElementById("jlist");
-    if (!list) return;
+    if (!list) { if (++tries < 60) setTimeout(attach, 500); return; }
+    if (document.getElementById("jlistcue")) return;
     const cue = document.createElement("p");
     cue.id = "jlistcue";
     cue.className = "small";
     cue.hidden = true;
-    cue.style.cssText = "margin:6px 0 0;text-align:center;cursor:pointer;opacity:.85";
+    cue.style.cssText = "grid-column:1/-1;margin:6px 0 0;text-align:center;cursor:pointer;opacity:.85";
     cue.textContent = "Scroll for more ↓";
     cue.addEventListener("click", () => list.scrollBy({ top: list.clientHeight * 0.85, behavior: "smooth" }));
     list.insertAdjacentElement("afterend", cue);
@@ -6987,6 +6991,7 @@ document.addEventListener("DOMContentLoaded", function () {
     addEventListener("resize", upd);
     new MutationObserver(upd).observe(document.documentElement, { attributes: true, attributeFilter: ["data-poses"] });
     setInterval(upd, 800);
+    })();
   })();
 
   function initPoseEditor() {
