@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="radieye-build" content="v308 · 2026-12-30 08:50 UTC · 919c953">
-<script>window.RADIEYE_BUILD="v308 · 2026-12-30 08:50 UTC · 919c953";</script>
+<meta name="radieye-build" content="v309 · 2026-12-30 09:00 UTC · 3e586cd">
+<script>window.RADIEYE_BUILD="v309 · 2026-12-30 09:00 UTC · 3e586cd";</script>
 <title>RadiEye Anatomy</title>
 <script>window.RADIEYE_BUILD="radieye-home-v43";
 /* one mark, one still, both chosen from the theme already on <html> before anything is fetched */
@@ -89,6 +89,26 @@ small{position:fixed;left:12px;bottom:calc(80px + env(safe-area-inset-bottom,0px
 #qclose{padding:12px 14px;min-height:46px;font-size:13px}body.find #shell i{display:none}
 #q{font:inherit;padding:13px;border-radius:14px;border:1px solid var(--a);background:#0e1c26;color:#fff}
 #hits{display:grid;gap:6px;max-height:50vh;overflow:auto}#hits button{text-align:start;text-transform:capitalize}
+/* v306: the cited answer. Same panel, same type as the hits under it; the box scrolls on its own so the results are still on screen at 360. */
+#ans{grid-column:1/-1;max-height:40vh;overflow:auto}
+#ans[hidden]{display:none}
+.ansbox{display:grid;gap:7px;padding:10px 12px;border:1px solid var(--line,#24404d);border-radius:14px;background:color-mix(in srgb,var(--bg2,#0e1c26) 92%,transparent);color:var(--txt,#eef3f5);font-size:13px;line-height:1.5}
+.ansbox .anshead{display:flex;align-items:baseline;gap:8px;margin:0}
+.ansbox .anstag{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--a,#7fc9dc);font-weight:700}
+.ansbox .ansfrom{font-size:11px;color:var(--mut,#8fa3b1)}
+.ansbox .anssent,.ansbox .anssrc ol{margin:0;padding-inline-start:18px;display:grid;gap:5px}
+.ansbox .anssent li{font-size:13px}
+.ansbox .ansref{display:inline-block;min-width:18px;padding:0 4px;margin-inline-start:4px;border-radius:6px;border:1px solid var(--a,#7fc9dc);color:var(--a,#7fc9dc);font-size:10.5px;line-height:15px;text-align:center;text-decoration:none;vertical-align:super}
+.ansbox .anslbl{margin:2px 0 0;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut,#8fa3b1);font-weight:700}
+.ansbox .anssrc li{font-size:12.5px;display:flex;flex-wrap:wrap;gap:6px;align-items:baseline}
+.ansbox .anssrclink{color:var(--txt,#eef3f5);text-decoration:underline;text-underline-offset:2px}
+.ansbox .ansmeta{font-size:10.5px;color:var(--mut,#8fa3b1)}
+.ansbox .ansdecl{margin:0;font-size:12.5px;color:var(--txt,#eef3f5)}
+.ansbox .ansmore{margin:0;font-size:11.5px;color:var(--mut,#8fa3b1);line-height:1.6}
+.ansbox .ansmore a{color:var(--a,#7fc9dc)}
+.ansbox .ansnote{margin:0;font-size:10.5px;color:var(--mut,#8fa3b1);line-height:1.45;border-top:1px solid var(--line,#24404d);padding-top:6px}
+html.day .ansbox{background:#ffffffd9;color:#0f2d42}html.day .ansbox .ansnote,html.day .ansbox .ansmeta{color:#4a6a7d}
+
 html.day body{color:#0f2d42;background:radial-gradient(120% 80% at 50% 35%,#fff,#cfdfe3 75%) #cfdfe3}
 html.day :is(button,.panel,#q,#shell i){background-color:#ffffffc7;color:#0f2d42}html.day :is(button[aria-pressed=true],#grid #core){background:#2e7f98;color:#fff}
 html.day{--a:#2e7f98;color-scheme:light}html.day #welcome{text-shadow:0 1px 8px #fff}
@@ -219,7 +239,7 @@ setStill();</script>
 </div><script>(function(){setLogo()})();</script>
 <div id="menu" role="dialog" aria-modal="true" aria-label="All tools" hidden><button id="mc" aria-label="Close menu">✕</button><div id="bubbles"></div>
 <div id="grid" hidden></div></div>
-<div id="shell"><h2 id="st" dir="auto"></h2><div id="find"><input id="q" type="search" aria-label="Search" placeholder="Search a part…"><button id="qclose" type="button" data-t="close">Close</button><div id="hits"></div></div><div id="list"></div><div id="listcue" aria-hidden="true"></div></div></div>
+<div id="shell"><h2 id="st" dir="auto"></h2><div id="find"><input id="q" type="search" aria-label="Search" placeholder="Search a part…"><button id="qclose" type="button" data-t="close">Close</button><div id="ans" hidden></div><div id="hits"></div></div><div id="list"></div><div id="listcue" aria-hidden="true"></div></div></div>
 <div id="tools"><button data-v="0" data-t="front">Front</button><button data-v="1" data-t="side">Side</button><button data-v="2" data-t="back_v">Back</button><button id="sweep" aria-pressed="false" data-t="xray">X-ray</button><button id="angle" aria-pressed="false" data-t="angle">Angle</button><button id="perf" aria-pressed="false" data-t="lite">Lite</button><button id="reset" data-t="reset" type="button">Reset view</button></div><div id="read" role="status"></div>
 <header id="hd"><i id="sexbadge" hidden></i><a id="brand" href="#" aria-label="RadiEye Anatomy"><img id="lgmark" src="./icons/radieye-logo.jpg" alt="RadiEye Anatomy" decoding="async"></a><nav id="nav" aria-label="Main"><button type="button" data-grp="lab3d">Anatomy</button><button type="button" data-grp="imaging">Imaging</button><button type="button" data-grp="radiation">Radiation</button><button type="button" data-grp="cases">Cases</button><button type="button" data-grp="learning">Learning</button><button type="button" data-grp="progress">Progress</button></nav><div id="hright"><button id="sbtn" type="button" aria-label="Search a part"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="./icons/ic-search.svg#ic-search"></use></svg><span data-en="Search">Search</span></button><button id="day" type="button" aria-label="Day or night"><span id="daylbl">Night</span></button><button id="lang" type="button" aria-label="Language" style="padding:9px 4px">EN</button><button id="back" data-t="home" type="button">Home</button><button id="mb" aria-haspopup="dialog" aria-expanded="false" type="button"><span data-en="Menu">Menu</span></button></div></header>
 <div id="msg" role="status" style="z-index:4;pointer-events:none">Loading the body…</div>
@@ -233,6 +253,7 @@ setStill();</script>
 <script src="./js/dicom.js" defer></script>
 <script src="./js/misses.js"></script>
 <script src="./js/tools.js" defer></script>
+<script src="./js/search-answer.js" defer></script>
 <script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/"}}</script>
 <script type="module">
 import { AR_UI } from "./js/ar-dicts.js";
@@ -430,10 +451,13 @@ let list=()=>{};$("q").oninput=()=>{list();askSearch()};
 let sHits=[],sWorker=null;
 try{sWorker=new Worker("./js/search-worker.js");
  sWorker.onmessage=function(e){var d=e.data||{};if(d.type!=="hits")return;
-  if(d.q!==$("q").value.trim())return; sHits=d.hits||[]; paintHits()};
+  if(d.q!==$("q").value.trim())return; sHits=d.hits||[];
+  /* v306: the answer and its sources sit above the hits, from the same query */
+  if(window.RadiEyeAnswer){if(d.ans)window.RadiEyeAnswer.paint(d.ans);else window.RadiEyeAnswer.clear()}
+  paintHits()};
 }catch(e){sWorker=null}
 function askSearch(){var q=$("q").value.trim();
- if(!sWorker||q.length<2){if(sHits.length){sHits=[];paintHits()}return}
+ if(!sWorker||q.length<2){if(sHits.length){sHits=[];paintHits()}if(window.RadiEyeAnswer)window.RadiEyeAnswer.clear();return}
  sWorker.postMessage({type:"query",q:q})}
 function paintHits(){var h=$("hits");if(!h)return;
  h.querySelectorAll(".hitsec").forEach(function(b){b.remove()});
@@ -462,6 +486,36 @@ function paintHits(){var h=$("hits");if(!h)return;
    else if(k.indexOf("ladder:")===0)open_("ladders");
    else if(k==="tool:positioning")open_("positioning")};
   h.appendChild(b)})}
+/* v306: every source in an answer names the page its sentence is printed on, and the same page
+   opens from the address bar, so a link in an answer can be copied, shared and reopened cold:
+   #/organ/<id>, #/read/<article id>, #/case/<case title>, #/topic/<topic key>. A tap opens the
+   page here instead of reloading the site; the href is still a real link if the panel cannot open. */
+function openPage(kind,id){
+ if(!id&&kind!=="positions")return false;
+ if(kind==="organ"){
+  try{window.RadiEyeShared&&window.RadiEyeShared.set({organ:id})}catch(e){}
+  try{window.RadiEyeSelectOrgan&&window.RadiEyeSelectOrgan(id)}catch(e){}
+  open_("sheet");return true}
+ if(kind==="read"||kind==="case"||kind==="topic"){
+  open_(kind==="read"?"articles":(kind==="case"?"cases":"topics"));
+  var tool=kind==="read"?"article":kind,tries=0;
+  (function apply(){
+   tries++;
+   var T=window.RadiEyeTools;
+   if(T&&T.openAt&&document.body.classList.contains("tool")){try{T.openAt(tool,id)}catch(e){}return}
+   if(tries<120)setTimeout(apply,500)})();
+  return true}
+ return false}
+window.RadiEyeOpenPage=openPage;
+(function(){
+ function route(){
+  var m=/^#\/(organ|read|case|topic)\/(.+)$/.exec(location.hash||"");if(!m)return;
+  var id;try{id=decodeURIComponent(m[2])}catch(e){id=m[2]}
+  if(screen==="welcome"){try{go("home")}catch(e){}}
+  openPage(m[1],id)}
+ addEventListener("hashchange",route);
+ if(location.hash)route();
+})();
 words();go("welcome");$("msg").dataset.t="loading";$("msg").textContent=t("loading");
 /* nothing is loading until the student asks for the model: the start screen is a still */
 $("msg").style.display="none";

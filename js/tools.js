@@ -2273,6 +2273,14 @@
     /* v243: the one place a mesh name and the organ it belongs to are joined, read by the
        scene state so the model, the sheet and imaging name the same organ */
     organOf: organOf,
+    /* v306: a cited answer names one article, one case or one topic, not the top of a list.
+       Each panel already keeps the id it is showing, so this sets it and redraws. */
+    openAt: function (kind, id) {
+      if (kind === "article") { openArticles(); artId = id || ""; renderArticles(); return true; }
+      if (kind === "case") { openCases(); caseId = id || ""; renderCases(); return true; }
+      if (kind === "topic") { openTopics(); topicId = id || ""; renderTopics(); return true; }
+      return false;
+    },
     /* v249: the region the model's own data gives the organ this part belongs to */
     regionOf: function (n) { var o = organOf(n); return (o && REG[o]) || ""; },
     meshesOfOrgan: function (o) { return (ORGAN_MESH[o] || []).slice(); },
