@@ -59,5 +59,34 @@ if "--check" in sys.argv:
     sys.exit(0)
 
 page.write_text(new, encoding="utf-8")
+
+# assert what landed: the two surfaces must carry the same cases and the same images
+back = page.read_text(encoding="utf-8")
+i = back.index("{", back.index("const DATA = "))
+depth, in_str, esc, j = 0, False, False, i
+while j < len(back):
+    ch = back[j]
+    if in_str:
+        if esc:
+            esc = False
+        elif ch == "\\":
+            esc = True
+        elif ch == '"':
+            in_str = False
+    else:
+        if ch == '"':
+            in_str = True
+        elif ch == "{":
+            depth += 1
+        elif ch == "}":
+            depth -= 1
+            if depth == 0:
+                break
+    j += 1
+inline = json.loads(back[i:j + 1])
+for key in ("CASES", "IMAGES"):
+    a, b = len(inline.get(key) or []), len(data.get(key) or [])
+    if a != b:
+        sys.exit(f"app.html DATA has {a} {key} but data.json has {b}")
 cases = len(data.get("CASES") or [])
 print(f"app.html DATA written from data.json: {cases} cases, {len(data.get('ORGANS') or [])} organs")
