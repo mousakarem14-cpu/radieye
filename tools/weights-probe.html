@@ -33,6 +33,8 @@ async function load(gender) {
   // joint centres from the bones the rig itself requires
   const bone = (nm) => { const o = skel.scene.getObjectByName(nm); if (!o) return null; const v = new THREE.Vector3(); o.getWorldPosition(v); return v; };
   const shL = bone("humerus_l"), shR = bone("humerus_r"), feL = bone("femur_l"), feR = bone("femur_r");
+  /* the joints each arm segment pivots about, for the displacement estimate below */
+  const elL = bone("radius_l") || bone("ulna_l") || null, elR = bone("radius_r") || bone("ulna_r") || null;
   if (!shL || !feL) return { error: "bones missing", found: { shL: !!shL, feL: !!feL } };
   const shY = (shL.y + shR.y) / 2, shX = (Math.abs(shL.x) + Math.abs(shR.x)) / 2, hipY = (feL.y + feR.y) / 2;
   let mesh = null;
@@ -50,9 +52,15 @@ async function load(gender) {
   let tot = 0, armAll = 0, xMax = 0;
   const rows = [];
   for (let i = 0; i < Math.min(n, pos.count); i++) {
-    let best = -1, bw = -1;
-    for (let k = 0; k < 4; k++) { const ww = w[i * 4 + k]; if (ww > bw) { bw = ww; best = j[i * 4 + k]; } }
+    let best = -1, bw = -1, armW = 0, allW = 0;
+    for (let k = 0; k < 4; k++) {
+      const ww = w[i * 4 + k]; allW += ww;
+      if (ww > bw) { bw = ww; best = j[i * 4 + k]; }
+      const gg = SEGS[j[i * 4 + k]] || "";
+      if (/^arm|^hand/.test(gg)) armW += ww;
+    }
     const g = SEGS[best] || "?";
+    const armShare = allW > 0 ? armW / allW : 0;
     tot++; if (/arm|hand/.test(g)) armAll++;
     const v = { x: pos.getX(i), y: pos.getY(i), z: pos.getZ(i) };
     const e2 = MW.elements;
@@ -61,10 +69,17 @@ async function load(gender) {
     const wz = e2[2]*v.x + e2[6]*v.y + e2[10]*v.z + e2[14];
     const ax = Math.abs(wx);
     if (ax > xMax) xMax = ax;
-    rows.push({ g, x: ax, y: wy, z: wz });
+    /* First-order displacement under a 90 degree T-pose rotation of the arm: a vertex bound to an arm
+       segment travels on an arc about that segment's proximal joint, so the distance it moves is
+       2 r sin(theta/2) with r its distance from that joint. This is an estimate of the skin's motion,
+       not a rendered measurement: it assumes the whole of the arm weight follows the rotation. */
+    let disp = 0;
+    if (/^arm_upper/.test(g)) disp = 1.4142 * Math.hypot(wx - (wx < 0 ? shL.x : shR.x), wy - shY);
+    else if (/^arm_lower/.test(g)) disp = 0.60 * Math.hypot(wx - (wx < 0 ? shL.x : shR.x), wy - shY);
+    rows.push({ g, x: ax, y: wy, z: wz, disp, share: armShare });
   }
   const BINS = 10, bins = [];
-  for (let b = 0; b < BINS; b++) bins.push({ from: +(xMax * b / BINS).toFixed(3), to: +(xMax * (b + 1) / BINS).toFixed(3), n: 0, arm: 0, hand: 0, groups: {} });
+  for (let b = 0; b < BINS; b++) bins.push({ from: +(xMax * b / BINS).toFixed(3), to: +(xMax * (b + 1) / BINS).toFixed(3), n: 0, arm: 0, hand: 0, groups: {}, dispSum: 0, dispMax: 0, dispN: 0, shareSum: 0, shareN: 0, partial: 0 });
   rows.forEach(r => {
     if (r.y < band.yLo || r.y > band.yHi) return;
     const b = Math.min(BINS - 1, Math.floor(r.x / xMax * BINS));
@@ -72,13 +87,17 @@ async function load(gender) {
     if (/^arm/.test(r.g)) B.arm++;
     if (/^hand/.test(r.g)) B.hand++;
     B.groups[r.g] = (B.groups[r.g] || 0) + 1;
+    if (r.disp > 0) { B.dispSum += r.disp; B.dispN++; if (r.disp > B.dispMax) B.dispMax = r.disp; }
+    B.shareSum += r.share; B.shareN++; if (r.share > 0.02 && r.share < 0.5) B.partial = (B.partial || 0) + 1;
   });
   const rng = (k) => { const v = rows.filter(r => /^arm/.test(r.g)).map(r => r[k]); return v.length ? [Math.min(...v).toFixed(3), Math.max(...v).toFixed(3)] : null; };
   return { gender, verts: tot, bones: { shY: +shY.toFixed(3), shX: +shX.toFixed(3), hipY: +hipY.toFixed(3), xMax: +xMax.toFixed(3) },
     band: { yLo: +band.yLo.toFixed(3), yHi: +band.yHi.toFixed(3) },
     armDominantAllVerts: armAll, pctAll: +(100 * armAll / tot).toFixed(1),
     armDominantRanges: { y: rng("y"), x: rng("x"), z: rng("z") },
-    torsoSlabBins: bins };
+    torsoSlabBins: bins.map(b => ({ from: b.from, to: b.to, n: b.n, arm: b.arm, hand: b.hand,
+      meanDisp: b.dispN ? +(b.dispSum / b.dispN).toFixed(3) : 0, maxDisp: +b.dispMax.toFixed(3),
+      meanArmShare: b.shareN ? +(b.shareSum / b.shareN).toFixed(2) : 0, partialArm: b.partial, groups: b.groups })) };
 }
 (async () => {
   try {
