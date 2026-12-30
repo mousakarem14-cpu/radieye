@@ -22,8 +22,8 @@
   document.documentElement.setAttribute("data-theme-choice", stored);
 })();
 </script>
-<meta name="radieye-build" content="v345 · 2026-12-30 20:11 UTC · 4be4027">
-<script>window.RADIEYE_BUILD="v345 · 2026-12-30 20:11 UTC · 4be4027";</script>
+<meta name="radieye-build" content="v346 · 2026-12-30 20:17 UTC · e63c9b0">
+<script>window.RADIEYE_BUILD="v346 · 2026-12-30 20:17 UTC · e63c9b0";</script>
 <title>RadiEye — Anatomy &amp; Medical Imaging</title>
 <meta name="description" content="Interactive anatomy and medical imaging reference: a 3D body, X-ray, CT, MRI and ultrasound views, and patient positioning. For teaching, not for diagnosis.">
 <link rel="manifest" href="./manifest.webmanifest">
@@ -11582,7 +11582,9 @@ window.showRadiEyeToast = function(msg) {
   }
   function quizStats() { return readJSON("radieye_quiz_stats", {}); }
   function organs() { return window.RADIEYE_ORGANS || []; }
-  function cases() { return window.RADIEYE_CASES || []; }
+  /* v346: read the cases from DATA at call time. The window snapshot was taken once, early, and a
+     page that showed "Cases reviewed 0 / 0" proved it could be empty while DATA.CASES held 21. */
+  function cases() { try { return DATA.CASES || []; } catch (e) { return window.RADIEYE_CASES || []; } }
   function organById(id) {
     var list = organs();
     for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
