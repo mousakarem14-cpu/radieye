@@ -4073,7 +4073,9 @@
    "clinical_review": {
     "date": null,
     "reviewers": []
-   }
+   },
+   "license_status": "verified_in_source_text",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
   },
   {
    "title": "Central L3-L4 disc extrusion with severe canal stenosis",
@@ -4128,7 +4130,9 @@
    "clinical_review": {
     "date": null,
     "reviewers": []
-   }
+   },
+   "license_status": "verified_in_source_text",
+   "licence_url": "https://creativecommons.org/licenses/by/3.0/"
   },
   {
    "title": "Right L5-S1 extruded disc herniation that resorbed",
@@ -4183,7 +4187,9 @@
    "clinical_review": {
     "date": null,
     "reviewers": []
-   }
+   },
+   "license_status": "verified_in_source_text",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/"
   },
   {
    "title": "Intradural L4-L5 disc herniation (hawk beak sign)",
@@ -4238,7 +4244,9 @@
    "clinical_review": {
     "date": null,
     "reviewers": []
-   }
+   },
+   "license_status": "verified_in_source_text",
+   "licence_url": "https://creativecommons.org/licenses/by/3.0/"
   },
   {
    "title": "Right C5-C6 intradural disc extrusion causing Brown-Sequard syndrome",
@@ -4293,7 +4301,9 @@
    "clinical_review": {
     "date": null,
     "reviewers": []
-   }
+   },
+   "license_status": "verified_in_source_text",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/"
   },
   {
    "title": "Tension Pneumothorax",
@@ -4328,7 +4338,12 @@
    "clinical_review": {
     "date": null,
     "reviewers": []
-   }
+   },
+   "licence": "CC BY-SA 2.5",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/2.5/",
+   "attribution": "User Clinical Cases · Wikimedia Commons",
+   "license_status": "verified_on_file_page",
+   "verified_on": "2026-12-30"
   },
   {
    "title": "Acute Epidural Hematoma",
@@ -4363,7 +4378,11 @@
    "clinical_review": {
     "date": null,
     "reviewers": []
-   }
+   },
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "attribution": "James Heilman, MD · Wikimedia Commons",
+   "license_status": "verified_in_source_text"
   },
   {
    "title": "Small Bowel Obstruction",
@@ -4398,7 +4417,11 @@
    "clinical_review": {
     "date": null,
     "reviewers": []
-   }
+   },
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "attribution": "Igboeze · Wikimedia Commons",
+   "license_status": "verified_in_source_text"
   },
   {
    "title": "Acute Subdural Hematoma",
@@ -4433,7 +4456,11 @@
    "clinical_review": {
     "date": null,
     "reviewers": []
-   }
+   },
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "attribution": "Lucien Monfils · Wikimedia Commons",
+   "license_status": "verified_in_source_text"
   },
   {
    "title": "Acute Pulmonary Embolism (PE)",
@@ -4468,7 +4495,11 @@
    "clinical_review": {
     "date": null,
     "reviewers": []
-   }
+   },
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+   "attribution": "Myat & Ahsan · Wikimedia Commons",
+   "license_status": "verified_in_source_text"
   },
   {
    "title": "Pneumoperitoneum (Perforated Viscus)",
@@ -4503,7 +4534,11 @@
    "clinical_review": {
     "date": null,
     "reviewers": []
-   }
+   },
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+   "attribution": "Bill Rhodes · Wikimedia Commons",
+   "license_status": "verified_in_source_text"
   },
   {
    "title": "Acute Appendicitis",
@@ -4538,7 +4573,11 @@
    "clinical_review": {
     "date": null,
     "reviewers": []
-   }
+   },
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "attribution": "Cerevisae · Wikimedia Commons",
+   "license_status": "verified_in_source_text"
   },
   {
    "title": "Acute Cholecystitis",
@@ -4573,7 +4612,11 @@
    "clinical_review": {
     "date": null,
     "reviewers": []
-   }
+   },
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "attribution": "Cerevisae · Wikimedia Commons",
+   "license_status": "verified_in_source_text"
   },
   {
    "title": "Scaphoid Waist Fracture",
@@ -4608,7 +4651,11 @@
    "clinical_review": {
     "date": null,
     "reviewers": []
-   }
+   },
+   "licence": "CC BY 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+   "attribution": "Gilo1969 · Wikimedia Commons",
+   "license_status": "verified_in_source_text"
   },
   {
    "title": "Tibial Plateau Fracture (Lipohemarthrosis)",
@@ -4643,7 +4690,11 @@
    "clinical_review": {
     "date": null,
     "reviewers": []
-   }
+   },
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "attribution": "Doc James · Wikimedia Commons",
+   "license_status": "verified_in_source_text"
   },
   {
    "title": "Lobar Pneumonia",
@@ -4678,7 +4729,11 @@
    "clinical_review": {
     "date": null,
     "reviewers": []
-   }
+   },
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "attribution": "Hellerhoff · Wikimedia Commons",
+   "license_status": "verified_in_source_text"
   },
   {
    "title": "Acute Ischemic Stroke",
@@ -4713,7 +4768,11 @@
    "clinical_review": {
     "date": null,
     "reviewers": []
-   }
+   },
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "attribution": "Lucien Monfils · Wikimedia Commons",
+   "license_status": "verified_in_source_text"
   },
   {
    "title": "Acute Pancreatitis",
@@ -4783,7 +4842,11 @@
    "clinical_review": {
     "date": null,
     "reviewers": []
-   }
+   },
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "attribution": "James Heilman, MD · Wikimedia Commons",
+   "license_status": "verified_in_source_text"
   },
   {
    "title": "Anterior Shoulder Dislocation",
@@ -4818,7 +4881,11 @@
    "clinical_review": {
     "date": null,
     "reviewers": []
-   }
+   },
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "attribution": "James Heilman, MD · Wikimedia Commons",
+   "license_status": "verified_in_source_text"
   },
   {
    "title": "Distal Radius (Colles) Fracture",
@@ -4853,7 +4920,11 @@
    "clinical_review": {
     "date": null,
     "reviewers": []
-   }
+   },
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "attribution": "Lucien Monfils · Wikimedia Commons",
+   "license_status": "verified_in_source_text"
   }
  ],
  "IMAGES": [
@@ -5068,7 +5139,7 @@
    "page": "https://commons.wikimedia.org/wiki/File:X-ray_of_the_cervical_spine_of_a_20_year_old_male_-_lateral.jpg",
    "license_status": "verified_in_source_text",
    "licence": "Public domain",
-   "licence_url": "",
+   "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
    "editorial_check": {
     "date": null,
     "scope": [
@@ -5093,7 +5164,7 @@
    "page": "https://commons.wikimedia.org/wiki/File:X-ray_of_the_pelvis_of_a_3_year_old_male_-_case_2_-_anteroposterior.jpg",
    "license_status": "verified_in_source_text",
    "licence": "Public domain",
-   "licence_url": "",
+   "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
    "editorial_check": {
     "date": null,
     "scope": [
@@ -5368,7 +5439,7 @@
    "yMax": 120,
    "license_status": "verified_in_source_text",
    "licence": "Public domain",
-   "licence_url": "",
+   "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
    "editorial_check": {
     "date": null,
     "scope": [

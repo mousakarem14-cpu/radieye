@@ -37,6 +37,24 @@ for organ in data.get("ORGANS", []):
         if "radiopaedia" in json.dumps(ex).lower():
             fails.append(f"example from a non-commercial source: {organ.get('id')}: {ex.get('title')}")
 
+
+# Every item that shows a picture must be traceable: a licence, a licence URL, the page the file came
+# from, and a credit (or an explicit "no credit required"). A case with no image yet is reported but
+# does not fail the build: it shows no picture, so it claims nothing it cannot back.
+def _complete(x):
+    credit = x.get("attribution") or x.get("source") or x.get("no_credit_required")
+    return all([x.get("licence"), x.get("licence_url"), x.get("page"), credit])
+
+imageless = []
+for case in data.get("CASES") or []:
+    if not (case.get("src") or "").strip():
+        imageless.append(case.get("title"))
+    elif not _complete(case):
+        fails.append(f"case without a complete licence record: {case.get('title')}")
+for img in data.get("IMAGES") or []:
+    if not _complete(img):
+        fails.append(f"image without a complete licence record: {img.get('src')}")
+
 walk(data, "data.json")
 walk(feed, "feed.json")
 
@@ -50,4 +68,5 @@ if fails:
     for m in fails:
         print("  " + m, file=sys.stderr)
     sys.exit(1)
-print("content gate: examples licensed, no non-commercial sources, review state honest")
+print("content gate: examples licensed, no non-commercial sources, review state honest, every picture traceable"
+      + (f"; cases with no image yet: {len(imageless)}" if imageless else ""))
