@@ -22,8 +22,8 @@
   document.documentElement.setAttribute("data-theme-choice", stored);
 })();
 </script>
-<meta name="radieye-build" content="v315 · 2026-12-30 16:10 UTC · a82fff9">
-<script>window.RADIEYE_BUILD="v315 · 2026-12-30 16:10 UTC · a82fff9";</script>
+<meta name="radieye-build" content="v316 · 2026-12-30 16:14 UTC · 310d157">
+<script>window.RADIEYE_BUILD="v316 · 2026-12-30 16:14 UTC · 310d157";</script>
 <title>RadiEye v230 — Anatomy &amp; Medical Imaging</title>
 <meta name="description" content="Interactive anatomy and medical imaging reference: a 3D body, X-ray, CT, MRI and ultrasound views, and patient positioning. For teaching, not for diagnosis.">
 <link rel="manifest" href="./manifest.webmanifest">
@@ -6963,6 +6963,32 @@ document.addEventListener("DOMContentLoaded", function () {
      editor is one level in, where a joint gets one large slider with its name in English and Arabic, and
      the joints you have adjusted collect as chips above that slider. The 104 sliders still exist and still
      drive the pose; they are hidden, and this editor writes through them so there is one code path. */
+  /* v316: at 360 the joint list shows about half of itself and gave no sign the rest was there.
+     Measured in a real browser at 360x780: #jlist is the scroller, 236 px tall holding 462 px of
+     content. The cue is computed from that list's own numbers, sits under it, and goes away once
+     the reader reaches the end. */
+  (function jointListCue() {
+    const list = document.getElementById("jlist");
+    if (!list) return;
+    const cue = document.createElement("p");
+    cue.id = "jlistcue";
+    cue.className = "small";
+    cue.hidden = true;
+    cue.style.cssText = "margin:6px 0 0;text-align:center;cursor:pointer;opacity:.85";
+    cue.textContent = "Scroll for more ↓";
+    cue.addEventListener("click", () => list.scrollBy({ top: list.clientHeight * 0.85, behavior: "smooth" }));
+    list.insertAdjacentElement("afterend", cue);
+    const upd = () => {
+      const left = list.scrollHeight - list.clientHeight - list.scrollTop;
+      const show = list.clientHeight > 40 && left > 12;
+      cue.hidden = !show;
+    };
+    list.addEventListener("scroll", upd, { passive: true });
+    addEventListener("resize", upd);
+    new MutationObserver(upd).observe(document.documentElement, { attributes: true, attributeFilter: ["data-poses"] });
+    setInterval(upd, 800);
+  })();
+
   function initPoseEditor() {
     const grid = $("ped-grid"), regionsEl = $("ped-regions"), jointsEl = $("ped-joints"), chipsEl = $("ped-chips");
     const rng = $("ped-range"), enEl = $("ped-en"), arEl = $("ped-ar"), valEl = $("ped-val"), normEl = $("ped-norm");
