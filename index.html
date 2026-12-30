@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="radieye-build" content="v321 · 2026-12-30 16:56 UTC · eeadaee">
-<script>window.RADIEYE_BUILD="v321 · 2026-12-30 16:56 UTC · eeadaee";</script>
+<meta name="radieye-build" content="v322 · 2026-12-30 16:58 UTC · b26d327">
+<script>window.RADIEYE_BUILD="v322 · 2026-12-30 16:58 UTC · b26d327";</script>
 <title>RadiEye Anatomy</title>
 <script>
 /* one mark, one still, both chosen from the theme already on <html> before anything is fetched */
@@ -11,7 +11,9 @@ function setHomeStill(){var el=document.getElementById("homestill");if(!el)retur
  /* v240: his photo is the default still; ?still=render shows the three-quarter render */
  var q=location.search.indexOf("still=render")>=0,d=document.documentElement.classList.contains("day");
  document.documentElement.dataset.still=q?"render":"photo";
- el.src=q?"./assets/home-body-3q.webp":(d?"./assets/home-body-keyed.webp":"./assets/home-body.jpg")}
+ /* v322: the still is keyed in both themes. The night file used to be the opaque jpg, whose own
+    background showed as a dark rectangle around the figure with a hard edge against the page. */
+ el.src=q?"./assets/home-body-3q.webp":"./assets/home-body-keyed.webp"}
 function setStill(){var d=document.documentElement.classList.contains("day"),w=document.getElementById("wstillweb"),i=document.getElementById("wstillimg");
  if(!w||!i)return;var t=d?"-light":"";
  w.srcset="./welcome-390"+t+".webp 780w,./welcome-1280"+t+".webp 2560w";

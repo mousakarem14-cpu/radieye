@@ -140,7 +140,11 @@ body.h .credits{display:none}
   #hero .sub{font-size:14px;margin-bottom:18px}
   #hero .tools4{position:fixed;left:20px;right:20px;top:auto;bottom:200px;justify-content:space-between;gap:0}
   #cards{left:0;right:0;top:auto;bottom:78px;width:auto;display:flex;gap:10px;overflow-x:auto;
-   padding:0 20px 6px;scroll-snap-type:x mandatory}
+   padding:0 20px 6px;scroll-snap-type:x mandatory;
+   /* v322: the row scrolls, but a scrollbar under a touch row reads as broken, so the bar is hidden
+      and the scroll is kept */
+   scrollbar-width:none;-ms-overflow-style:none}
+  #cards::-webkit-scrollbar{display:none;width:0;height:0}
   #cards .card{flex:0 0 132px;grid-template-columns:1fr;justify-items:center;text-align:center;
    gap:8px;padding:14px 10px;border-radius:18px}
   #cards .card .ic{width:34px;height:34px}
