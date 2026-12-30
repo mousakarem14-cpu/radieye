@@ -22,8 +22,8 @@
   document.documentElement.setAttribute("data-theme-choice", stored);
 })();
 </script>
-<meta name="radieye-build" content="v354 · 2026-12-30 20:59 UTC · 49929d7">
-<script>window.RADIEYE_BUILD="v354 · 2026-12-30 20:59 UTC · 49929d7";</script>
+<meta name="radieye-build" content="v355 · 2026-12-30 21:06 UTC · fe3bac7">
+<script>window.RADIEYE_BUILD="v355 · 2026-12-30 21:06 UTC · fe3bac7";</script>
 <title>RadiEye — Anatomy &amp; Medical Imaging</title>
 <meta name="description" content="Interactive anatomy and medical imaging reference: a 3D body, X-ray, CT, MRI and ultrasound views, and patient positioning. For teaching, not for diagnosis.">
 <link rel="manifest" href="./manifest.webmanifest">
@@ -9278,6 +9278,18 @@ document.addEventListener("DOMContentLoaded", function () {
     if (!viewer) return;
     if (document.hidden) { if (viewer.pauseForHidden) viewer.pauseForHidden(); }
     else if (viewer.resumeFromHidden) viewer.resumeFromHidden();
+  });
+
+  /* v355: when this page is held alive inside the landing page's tool frame, hiding the frame is not
+     the same as the tab being hidden: visibilitychange never fires, so the parent says so directly.
+     The loop is released the same way the hidden-tab rule releases it. */
+  addEventListener("message", function (e) {
+    var d = e.data || {};
+    if (d.type !== "radieye-frame" || !viewer) return;
+    try {
+      if (d.hidden) { if (viewer.pauseForHidden) viewer.pauseForHidden(); }
+      else if (viewer.resumeFromHidden) viewer.resumeFromHidden();
+    } catch (_) {}
   });
 
 

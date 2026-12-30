@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="radieye-build" content="v354 · 2026-12-30 20:59 UTC · 49929d7">
-<script>window.RADIEYE_BUILD="v354 · 2026-12-30 20:59 UTC · 49929d7";</script>
+<meta name="radieye-build" content="v355 · 2026-12-30 21:06 UTC · fe3bac7">
+<script>window.RADIEYE_BUILD="v355 · 2026-12-30 21:06 UTC · fe3bac7";</script>
 <title>RadiEye Anatomy</title>
 <script>
 /* one mark, one still, both chosen from the theme already on <html> before anything is fetched */
@@ -381,6 +381,9 @@ function frNote(text){
  }catch(e){}
 }
 /* the tool's own page, used when the one model is not up: same route as before v240 */
+/* v355 (flag): ?keepframe=1 holds the tool frame alive instead of blanking it, and tells it to pause
+   while it is hidden. Off by default until the five-cycle table says it earns its place. */
+const KEEPFRAME=/[?&]keepframe=1\b/.test(location.search);
 function legacyOpen(k){
  stopSweep(true);paused=true;closeTools();document.body.classList.add("frtool");
  $("ft").textContent=t(k);$("ft").dataset.t=k;
@@ -390,7 +393,17 @@ function legacyOpen(k){
   d.documentElement.classList.toggle("day",day);d.documentElement.dataset.theme=day?"day":"night";
   /* the full app reads its own palette from data-theme, so both are set */
   d.documentElement.setAttribute("data-theme",day?"light":"dark");d.documentElement.setAttribute("data-theme-choice",day?"light":"dark")}catch(e){}};
- frame.src="./app.html?t="+Date.now()+"#tool="+k;$("fr").hidden=false}
+ if(KEEPFRAME&&frame.dataset.tool===k&&frame.dataset.ready==="1"){
+  /* already loaded with this tool: show it and let it run again */
+  $("fr").hidden=false;
+  try{frame.contentWindow.postMessage({type:"radieye-frame",hidden:false},"*")}catch(e){}
+  return;
+ }
+ if(KEEPFRAME){frame.dataset.tool=k;frame.dataset.ready="0";
+  frame.addEventListener("load",function(){frame.dataset.ready="1"},{once:true});
+  frame.src="./app.html#tool="+k;}
+ else{frame.src="./app.html?t="+Date.now()+"#tool="+k}
+ $("fr").hidden=false}
 /* v276: a tool tapped before the body is up used to do nothing at all if the body failed, and
    nothing visible for as long as it took. It opens in its own page after four seconds or on a
    failed load, and the sheet says which of the two happened. */
@@ -466,7 +479,15 @@ function open_(k){
  if(window.RadiEyeTools&&window.RadiEyeTools[k]&&window.RadiEye3D){frNote("");go("anat");window.RadiEyeTools[k].open();return}
  legacyOpen(k);
 }
-$("fx").onclick=()=>{$("fr").hidden=true;frNote("");frame.src="about:blank";paused=false;document.body.classList.remove("frtool");try{clearPageHash()}catch(e){}};
+$("fx").onclick=()=>{
+ if(KEEPFRAME){
+  /* hide, do not blank: the frame keeps its loaded app, and it is told to release the render loop */
+  $("fr").hidden=true;frNote("");paused=false;document.body.classList.remove("frtool");
+  try{frame.contentWindow.postMessage({type:"radieye-frame",hidden:true},"*")}catch(e){}
+  try{clearPageHash()}catch(e){}
+  return;
+ }
+ $("fr").hidden=true;frNote("");frame.src="about:blank";paused=false;document.body.classList.remove("frtool");try{clearPageHash()}catch(e){}};
 addEventListener("keydown",e=>{if(e.key!="Escape")return;if(!$("fr").hidden)$("fx").click();else if(document.body.classList.contains("tool")&&window.RadiEyeTools){const T=window.RadiEyeTools;Object.keys(T).forEach(k=>{try{T[k].close&&T[k].close()}catch(e){}})}});
 let resetView=()=>{},stopSweep=()=>{};
 addEventListener("pointerdown",e=>{const b=e.target.closest&&e.target.closest("button");if(!b||b.disabled)return;const r=b.getBoundingClientRect(),d=document.createElement("span");d.className="rip";d.style.left=(e.clientX-r.left)+"px";d.style.top=(e.clientY-r.top)+"px";b.appendChild(d);setTimeout(()=>d.remove(),650)});
