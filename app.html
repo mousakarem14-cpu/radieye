@@ -22,8 +22,8 @@
   document.documentElement.setAttribute("data-theme-choice", stored);
 })();
 </script>
-<meta name="radieye-build" content="v333 · 2026-12-30 19:20 UTC · 9a6e032">
-<script>window.RADIEYE_BUILD="v333 · 2026-12-30 19:20 UTC · 9a6e032";</script>
+<meta name="radieye-build" content="v334 · 2026-12-30 19:23 UTC · a3efe3b">
+<script>window.RADIEYE_BUILD="v334 · 2026-12-30 19:23 UTC · a3efe3b";</script>
 <title>RadiEye — Anatomy &amp; Medical Imaging</title>
 <meta name="description" content="Interactive anatomy and medical imaging reference: a 3D body, X-ray, CT, MRI and ultrasound views, and patient positioning. For teaching, not for diagnosis.">
 <link rel="manifest" href="./manifest.webmanifest">
@@ -335,7 +335,9 @@ document.addEventListener("DOMContentLoaded", function () {
       <button class="chip" id="sr-review" type="button">Review due</button>
       <button class="chip" id="q-search-btn" type="button">Search</button>
       <button class="chip" id="q-prog-btn" type="button">Progress</button>
-      <button class="chip" id="v-learning-lab" type="button" title="Progressive quizzes, weak points &amp; functional anatomy">Learning Lab</button>
+      <!-- v334: the Learning Lab mode has no container to render into, so its row and its chip were dead
+           controls. The renderer and every line of the mode stay in js/tools.js; only the two entry points
+           are gone, and they come back the moment the mode has a surface. -->
       <button class="chip" id="v-spotter-btn" type="button" title="Interactive imaging spotter exam">Spotter</button>
 </div>
       <button class="chip" id="v-labels" type="button" aria-pressed="false" title="Name the organs on the body">Body labels</button>
@@ -1114,7 +1116,7 @@ document.addEventListener("DOMContentLoaded", function () {
       panel.appendChild(b);
     });
     /* v146: every tool in one place. Each entry presses the tool's own button. */
-    const TOOLS = [["Learning Lab", "#v-learning-lab"], ["Spotter", "#v-spotter-btn"], ["Review due", "#sr-review"], ["Quick search", "#q-search-btn"], ["Heartbeat", "#re-heart-btn", "layers"], ["X-ray beam effect", "#re-beam-btn", "xray"], ["Probe a point", "#probe-btn", "xray"], ["Auto-scan slices", "#cut-autoscan", "views"], ["Auto-rotate", "#v-rot", "views"], ["Graphics quality", "#v-quality", "views"], ["English + Arabic", "#v-bilingual-btn"]];
+    const TOOLS = [["Spotter", "#v-spotter-btn"], ["Review due", "#sr-review"], ["Quick search", "#q-search-btn"], ["Heartbeat", "#re-heart-btn", "layers"], ["X-ray beam effect", "#re-beam-btn", "xray"], ["Probe a point", "#probe-btn", "xray"], ["Auto-scan slices", "#cut-autoscan", "views"], ["Auto-rotate", "#v-rot", "views"], ["Graphics quality", "#v-quality", "views"], ["English + Arabic", "#v-bilingual-btn"]];
     const th = document.createElement("h3"); th.className = "mgroup"; th.textContent = "All tools"; panel.appendChild(th);
     const grid = document.createElement("div"); grid.id = "tool-grid"; panel.appendChild(grid);
     x.after(th, grid);
