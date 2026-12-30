@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="radieye-build" content="v338 · 2026-12-30 19:49 UTC · 46aff88">
-<script>window.RADIEYE_BUILD="v338 · 2026-12-30 19:49 UTC · 46aff88";</script>
+<meta name="radieye-build" content="v339 · 2026-12-30 19:56 UTC · a4b5409">
+<script>window.RADIEYE_BUILD="v339 · 2026-12-30 19:56 UTC · a4b5409";</script>
 <title>RadiEye Anatomy</title>
 <script>
 /* one mark, one still, both chosen from the theme already on <html> before anything is fetched */
@@ -222,6 +222,10 @@ body.w #mb{display:none}
 #bubbles svg{width:30px;height:30px;fill:none;stroke:var(--a);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 html.day #menu{background:rgba(233,242,244,.93)}html.day #bubbles i{background:#fff;border-color:#2e7f9866}html.day #bubbles button{background:none}
 @media(prefers-reduced-motion:reduce){#bubbles button{animation:none}}
+#fr .frload{position:absolute;inset:44px 0 0;display:flex;align-items:center;justify-content:center;gap:10px;font-size:13px;color:#9fb6c2;background:var(--panel,#0b1016)}
+#fr .frload .sp{width:16px;height:16px;border:2px solid rgba(127,201,220,.25);border-top-color:#7fc9dc;border-radius:50%;animation:frspin .8s linear infinite}
+@keyframes frspin{to{transform:rotate(360deg)}}
+#fr .frout{position:absolute;inset-inline-end:14px;inset-block-end:14px;z-index:3;padding:8px 12px;border-radius:10px;border:1px solid rgba(127,201,220,.35);background:#0e1620;color:#cfe3ea;font:inherit;font-size:12px;cursor:pointer}
 #fr .frnote{font-size:11.5px;color:#ffb37a;margin-inline-start:10px;line-height:1.3;max-width:56%;text-align:end}
 </style><link rel="stylesheet" href="./css/identity.css"><link rel="stylesheet" href="./css/d3.css">
 <link rel="stylesheet" href="./css/tracks.css">
@@ -265,6 +269,9 @@ import { shared as SCENE } from "./js/shared-state.js";
    The start screen is a still of this same model, so first paint carries no engine, no
    loader, no decoder and no model. */
 let THREE=null,GLTFLoader=null,OrbitControls=null,MeshoptDecoder=null;
+/* v339: one place that says what the body load is doing. A tool tapped before the model is up
+   reads it to show real bytes, and the sheet uses it to tell a slow download from a stalled one. */
+const LOADP={state:"idle",loaded:0,total:0,files:{},abort:null};
 async function loadEngine(){
  if(THREE)return;
  THREE=await import("three");
@@ -384,13 +391,72 @@ function legacyOpen(k){
 /* v276: a tool tapped before the body is up used to do nothing at all if the body failed, and
    nothing visible for as long as it took. It opens in its own page after four seconds or on a
    failed load, and the sheet says which of the two happened. */
+/* v339: the sheet opens at once with the real byte count, and the clock no longer decides anything.
+   A download that keeps moving is waited for however long it takes; a download whose bytes stop
+   changing for eight seconds is a failure and goes to the tool's own page with the reason. The parse
+   stage after the download is never counted as a stall: meshopt decompression is silent on a weak
+   phone and can take seconds. The way out is on screen the whole time, and the fetch is aborted at
+   the moment of the switch so the bytes are not paid for twice. */
+function frLoading(show,text){
+ try{
+  var fr=$("fr");if(!fr)return;
+  var ld=document.getElementById("frload");
+  if(!ld){ld=document.createElement("div");ld.id="frload";ld.className="frload";
+   ld.innerHTML='<span class="sp"></span><b></b>';fr.appendChild(ld)}
+  ld.querySelector("b").textContent=text||"";
+  ld.hidden=!show;
+  var f=fr.querySelector("iframe");if(f)f.hidden=!!show;
+ }catch(e){}
+}
+function frOffer(label,fn){
+ try{
+  var fr=$("fr");if(!fr)return null;
+  var b=document.getElementById("frout");
+  if(!b){b=document.createElement("button");b.id="frout";b.className="frout";b.type="button";fr.appendChild(b)}
+  b.textContent=label;b.hidden=false;b.onclick=fn;return b;
+ }catch(e){return null}
+}
+function frOfferOff(){var b=document.getElementById("frout");if(b){b.hidden=true;b.onclick=null}}
+function loadText(){
+ var p=LOADP;
+ if(p.state=="parse")return t("Preparing the model…");
+ if(p.state=="download"&&p.total>0){
+  var pct=Math.min(100,Math.round(p.loaded/p.total*100));
+  return t("Loading 3D body…")+" "+pct+"%";
+ }
+ if(p.state=="download"&&p.loaded>0)return t("Loading 3D body…")+" "+(p.loaded/1048576).toFixed(1)+" MB";
+ return t("Loading 3D body…");
+}
 function open_(k){
  if(!started){
-  var settled=false;
-  var fallback=function(why){if(settled)return;settled=true;legacyOpen(k);frNote(why)};
-  need3D().then(function(){if(settled)return;settled=true;frNote("");open_(k)})
-    .catch(function(){fallback("The 3D body did not load on this device, so this tool opens in its own page.")});
-  setTimeout(function(){fallback("The 3D body is still loading, so this tool opens in its own page for now.")},4000);
+  var settled=false,ui=0,lastBytes=-1,lastChange=Date.now();
+  var stop=function(){if(ui){clearInterval(ui);ui=0}frOfferOff()};
+  var toOwnPage=function(why){
+   if(settled)return;settled=true;stop();
+   /* stop paying for bytes we are not going to use */
+   try{if(LOADP.abort&&!LOADP.abort.signal.aborted)LOADP.abort.abort()}catch(e){}
+   frLoading(false);legacyOpen(k);frNote(why);
+  };
+  stopSweep(true);paused=true;closeTools();document.body.classList.add("frtool");
+  $("ft").textContent=t(k);$("ft").dataset.t=k;$("fr").hidden=false;
+  frLoading(true,loadText());frNote("");
+  frOffer(t("Open it in its own page"),function(){toOwnPage("")});
+  ui=setInterval(function(){
+   if(settled)return;
+   frLoading(true,loadText());
+   if(LOADP.state=="download"){
+    if(LOADP.loaded!==lastBytes){lastBytes=LOADP.loaded;lastChange=Date.now()}
+    else if(Date.now()-lastChange>8000){
+     toOwnPage(t("The 3D body stopped loading, so this tool opens in its own page."));
+    }
+   }else{lastChange=Date.now()}   /* parse: silence is not failure */
+  },250);
+  need3D().then(function(){
+   if(settled)return;settled=true;stop();frLoading(false);
+   $("fx").click();frNote("");open_(k);
+  }).catch(function(){
+   toOwnPage(t("The 3D body did not load on this device, so this tool opens in its own page."));
+  });
   return;
  }
  /* v232: a ported tool opens as a panel over the one model, never as a second model */
@@ -561,7 +627,50 @@ async function start(){
  const rim=new THREE.DirectionalLight(0xffe4cc,.5*PI);rim.position.set(2.6,1.1,-2.4);S.add(rim);
  const body=new THREE.Group();S.add(body);
  const L=new GLTFLoader();await MeshoptDecoder.ready;L.setMeshoptDecoder(MeshoptDecoder);
- const loaded=await Promise.all(Object.keys(C).map(k=>L.loadAsync("./models/v86/"+SEX+"-"+k+".glb")));
+ /* v339: the six layer files are fetched here rather than by loadAsync, for two reasons the fallback
+    sheet needs: real byte counts while the download runs, and a handle that can stop it the moment a
+    student is moved to the tool's own page, so the same bytes are not paid for twice on a slow link.
+    The sizes below are the shipped files, used only when a response arrives without a length. */
+ const SIZES={male:{skin:94336,muscles:2978960,skeleton:732088,organs:1086388,vessels:636556},
+              female:{skin:136020,muscles:2890048,skeleton:719848,organs:1327192,vessels:650256}};
+ const KEYS=Object.keys(C);
+ const recount=()=>{let l=0,t=0;for(const f of Object.values(LOADP.files)){l+=f.l||0;t+=f.t||0}LOADP.loaded=l;LOADP.total=t};
+ async function fetchLayer(k){
+  const url="./models/v86/"+SEX+"-"+k+".glb";
+  const res=await fetch(url,{signal:LOADP.abort.signal});
+  if(!res.ok)throw new Error("HTTP "+res.status+" for "+url);
+  const total=Number(res.headers.get("content-length"))||(SIZES[SEX]&&SIZES[SEX][k])||0;
+  const reader=res.body.getReader();const chunks=[];let got=0;
+  for(;;){const{done,value}=await reader.read();if(done)break;chunks.push(value);got+=value.length;
+   LOADP.files[k]={l:got,t:total};recount();
+   /* test-only: a deterministic silence where a slow network would be */
+   const flag=(/[?&]teststall=([a-z0-9]+)/.exec(location.search)||[])[1]||"";
+   if(flag&&got>1048576&&!LOADP._held){
+    LOADP._held=true;
+    if(flag==="fail")await new Promise(()=>{});
+    else await new Promise(r=>setTimeout(r,10000));
+   }}
+  const buf=new Uint8Array(got);let o=0;for(const c of chunks){buf.set(c,o);o+=c.length}
+  return buf.buffer;
+ }
+ LOADP.state="download";LOADP.files={};LOADP.loaded=0;LOADP.total=0;LOADP.abort=new AbortController();
+ /* test-only hooks: a deterministic silence, so the stall and parse states can be proven on demand
+    instead of waiting for a slow network. They do nothing unless the flag is in the URL and no
+    control in the app can reach them. ?teststall=1 stops reading for 10 s after the first MB,
+    ?teststall=fail stops for good, ?testparse=1 holds the parse state for 4 s. */
+ const TESTSTALL=(/[?&]teststall=([a-z0-9]+)/.exec(location.search)||[])[1]||"";
+ const TESTPARSE=/[?&]testparse=1/.test(location.search);
+ if(TESTSTALL||TESTPARSE)window.__LOADP=LOADP;
+ LOADP.test=TESTSTALL||(TESTPARSE?"parse":"");
+ let loaded;
+ try{
+  loaded=await Promise.all(KEYS.map(async k=>{
+   const buf=await fetchLayer(k);
+   if(TESTPARSE){LOADP.state="parse";await new Promise(r=>setTimeout(r,4000))}
+   return await new Promise((res,rej)=>L.parse(buf,"",res,rej));
+  }));
+  LOADP.state="done";
+ }catch(e){LOADP.state=(LOADP.abort&&LOADP.abort.signal.aborted)?"cancelled":"failed";throw e}
  Object.keys(C).forEach((k,i)=>{const g=loaded[i].scene;G[k]=g;body.add(g);
   g.traverse(o=>{if(o.isMesh){if(!o.geometry.attributes.normal)o.geometry.computeVertexNormals();
    /* a touch of tonal variation per part, so the body is not one flat colour; colour only, no cost */
