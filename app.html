@@ -22,8 +22,8 @@
   document.documentElement.setAttribute("data-theme-choice", stored);
 })();
 </script>
-<meta name="radieye-build" content="v310 · 2026-12-30 09:03 UTC · 7fd61f7">
-<script>window.RADIEYE_BUILD="v310 · 2026-12-30 09:03 UTC · 7fd61f7";</script>
+<meta name="radieye-build" content="v311 · 2026-12-30 09:11 UTC · 97186b3">
+<script>window.RADIEYE_BUILD="v311 · 2026-12-30 09:11 UTC · 97186b3";</script>
 <title>RadiEye v230 — Anatomy &amp; Medical Imaging</title>
 <meta name="description" content="Interactive anatomy and medical imaging reference: a 3D body, X-ray, CT, MRI and ultrasound views, and patient positioning. For teaching, not for diagnosis.">
 <link rel="manifest" href="./manifest.webmanifest">
@@ -5272,7 +5272,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
   /* 3D viewer layer */
-  let viewer = null, viewerGender = "male";
+  /* v311: ?sex=female was never read, so a link that asked for her body loaded his and the chip still
+     said male. The query wins at boot; the chip then reports what is actually loaded. */
+  const SEX_PARAM = (/[?&]sex=(male|female)\b/.exec(location.search) || [])[1] || null;
+  let viewer = null, viewerGender = SEX_PARAM || "male";
   window.__radieyeInvalidate = () => { try { if (viewer) viewer.invalidate(); } catch (e) {} };
 
   /* v128: the four-destination navigation and the 3D dock, built here rather than in the markup so
@@ -11623,7 +11626,11 @@ window.showRadiEyeToast = function(msg) {
     { icon: "dicom", key: "dicom", run: function () { openDicomDock(); } },
     { icon: "scan", key: "ladders", run: function () { openImagingTab(); } },
     { icon: "ladder", key: "positioning", run: function () { openSection("positioning"); } },
-    { icon: "ruler", key: "progress", run: function () { window.location.href = "./dicom-viewer.html"; } }
+    /* v311: progress is the Progress panel, which lives on the page that owns the tools; the ruler row
+       used to send people to the DICOM viewer instead. Teeth is its own tool and had no row at all, so
+       #tool=teeth fell through to the body map. */
+    { icon: "ruler", key: "progress", run: function () { window.location.href = "./index.html#tool=progress"; } },
+    { icon: "cube", key: "teeth", run: function () { window.location.href = "./index.html#tool=teeth"; } }
   ];
   /* The tool rows name a screen; the last one is the DICOM page's own measurement tool. */
   var TOOL_LABEL = {
@@ -11632,7 +11639,8 @@ window.showRadiEyeToast = function(msg) {
     dicom: { en: "DICOM",  },
     ladders: { en: "Cross-sections",  },
     positioning: { en: "Positions",  },
-    progress: { en: "Measurements",  }
+    progress: { en: "Progress",  },
+    teeth: { en: "Teeth",  }
   };
   function toolLabel(k) {
     var o = TOOL_LABEL[k];
