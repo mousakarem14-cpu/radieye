@@ -22,8 +22,8 @@
   document.documentElement.setAttribute("data-theme-choice", stored);
 })();
 </script>
-<meta name="radieye-build" content="v325 · 2026-12-30 17:45 UTC · 637b76c">
-<script>window.RADIEYE_BUILD="v325 · 2026-12-30 17:45 UTC · 637b76c";</script>
+<meta name="radieye-build" content="v326 · 2026-12-30 17:52 UTC · 274143f">
+<script>window.RADIEYE_BUILD="v326 · 2026-12-30 17:52 UTC · 274143f";</script>
 <title>RadiEye v230 — Anatomy &amp; Medical Imaging</title>
 <meta name="description" content="Interactive anatomy and medical imaging reference: a 3D body, X-ray, CT, MRI and ultrasound views, and patient positioning. For teaching, not for diagnosis.">
 <link rel="manifest" href="./manifest.webmanifest">
@@ -2591,6 +2591,9 @@ document.addEventListener("DOMContentLoaded", function () {
       await yieldUI();
     }
     rec.done = true;
+    /* v326: a rig built before the last layer landed only knows the meshes that existed then, and the
+       meshes that arrive afterwards are never posed. The rig waits on this now. */
+    if (rec.doneResolve) { var _dr = rec.doneResolve; rec.doneResolve = null; _dr(true); }
     if (rec.onDone) rec.onDone();
   }
 
@@ -2999,6 +3002,13 @@ document.addEventListener("DOMContentLoaded", function () {
        synchronously and is cheap; the vertex weighting runs afterwards, in chunks, reporting
        progress, so the panel can paint while it works. The finished rig is cached on the record,
        so it is paid once per model. */
+    /* v326: resolves when every layer of this model has landed. A model that is already complete
+       resolves at once. */
+    function whenModelDone(rec) {
+      if (!rec || rec.done) return Promise.resolve(true);
+      if (!rec.donePromise) rec.donePromise = new Promise(function (res) { rec.doneResolve = res; });
+      return rec.donePromise;
+    }
     async function ensureRig(onProgress) {
       const __t0 = (window.performance || Date).now();
       __L("ensureRig:entry rig=" + (cur && cur.rig ? 1 : 0) + " prereq=" + (rigPrereqs ? rigPrereqs() : "?"));
@@ -3007,6 +3017,20 @@ document.addEventListener("DOMContentLoaded", function () {
       rigBusy = true;
       const rec = cur;
       try {
+        /* v326: the rig walks the scene once and keeps the meshes it finds. Built while the muscles
+           were still streaming, it held the bones and the skin and nothing else: those meshes posed
+           and the muscles that arrived a moment later never did, which reads as a body that moves
+           its skin and not its muscle. Measured on the served build with the muscle file delayed by
+           twelve seconds: the rig was built from 1 skinned mesh of 42. It waits for the last layer
+           now, and the progress line says what it is waiting for. */
+        if (!rec.done) {
+          try { window.__rigState = "waiting-model"; } catch (e) {}
+          __L("rig:wait-for-model");
+          await whenModelDone(rec);
+          try { window.__rigState = "building"; } catch (e) {}
+          if (cur !== rec) return false;
+          if (!rigPrereqs()) return false;
+        }
         const parts = inRestSpace(rec, () => buildRig(rec.scene));
         if (!parts || !parts.rig) return false;
         const jobs = parts.jobs || [];
@@ -4254,7 +4278,12 @@ document.addEventListener("DOMContentLoaded", function () {
         const elapsedWord = () => { const s = Math.round((Date.now() - startedAt) / 1000); return s >= 2 ? " · " + s + "s" : ""; };
         let tick = null;
         paint(0);
-        tick = setInterval(() => { if (bar && !bar.hidden && !bar.querySelector("button")) bar.textContent = "Building the pose rig… " + lastPc + "%" + elapsedWord(); }, 1000);
+        tick = setInterval(() => {
+          if (!bar || bar.hidden || bar.querySelector("button")) return;
+          /* v326: while the rig is waiting for the last layer the line says so, instead of sitting at 0% */
+          if (window.__rigState === "waiting-model") bar.textContent = "Waiting for the model to finish loading…" + elapsedWord();
+          else bar.textContent = "Building the pose rig… " + lastPc + "%" + elapsedWord();
+        }, 1000);
         return new Promise((res) => requestAnimationFrame(() => setTimeout(async () => {
           /* v257: a body whose rig never finished used to sit there with a progress line and nothing
              else said. The limit is measured rather than guessed: at 390 with the CPU throttled to a
