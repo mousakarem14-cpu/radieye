@@ -104,6 +104,20 @@
    "attribution": "Almohaimeed & Ikram 2026, Front Oral Health 6:1724913 (CC BY 4.0)",
    "covers": "Maximum active mouth opening in millimetres in 400 Saudi adults, measured with a digital caliper, three readings averaged.",
    "does_not_cover": "No lateral excursion, no passive opening, no per-side values."
+  },
+  "plos2014": {
+   "title": "Age-Related Loss of Lumbar Spinal Lordosis and Mobility - A Study of 323 Asymptomatic Volunteers",
+   "authors": "Dreischarf M, Albiol L, Rohlmann A, Pries E, Bashkuev M, et al.",
+   "year": 2014,
+   "journal": "PLoS ONE 9(12): e116186",
+   "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0116186",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "attribution": "Dreischarf M, Albiol L, Rohlmann A, Pries E, Bashkuev M, et al. (2014) Age-Related Loss of Lumbar Spinal Lordosis and Mobility. PLoS ONE 9(12): e116186 (CC BY 4.0)",
+   "licence_note": "Open access, CC BY 4.0; the total range of flexion and extension by age band is Table 4.",
+   "commercial_use": "allowed",
+   "commercial_note": "Attribution licence: commercial use allowed with credit.",
+   "licence_family": "CC BY 4.0"
   }
  },
  "joints": [
@@ -3500,25 +3514,167 @@
      ]
     }
    },
-   "movements": [],
-   "unsourced": [
+   "movements": [
     {
      "movement": "flexion",
-     "reason": "Not in the CDC study. No open normative set read yet."
+     "unit": "degrees",
+     "statistic": "mean",
+     "motion_type": "active",
+     "arc": false,
+     "caveat": "Total lumbar range during maximal upper-body flexion, measured on the back with the Epionics SPINE system, not on the spine itself.",
+     "records": [
+      {
+       "value": 53.7,
+       "unit": "degrees",
+       "statistic": "mean",
+       "sex": "all",
+       "side": null,
+       "age_band": "20-29",
+       "n": 323,
+       "sd": 9.0,
+       "ci_low": null,
+       "ci_high": null,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "plos2014",
+       "commercial_use": "allowed"
+      },
+      {
+       "value": 55.5,
+       "unit": "degrees",
+       "statistic": "mean",
+       "sex": "all",
+       "side": null,
+       "age_band": "30-39",
+       "n": 323,
+       "sd": 8.8,
+       "ci_low": null,
+       "ci_high": null,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "plos2014",
+       "commercial_use": "allowed"
+      },
+      {
+       "value": 51.7,
+       "unit": "degrees",
+       "statistic": "mean",
+       "sex": "all",
+       "side": null,
+       "age_band": "40-49",
+       "n": 323,
+       "sd": 10.2,
+       "ci_low": null,
+       "ci_high": null,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "plos2014",
+       "commercial_use": "allowed"
+      },
+      {
+       "value": 47.5,
+       "unit": "degrees",
+       "statistic": "mean",
+       "sex": "all",
+       "side": null,
+       "age_band": "50-75",
+       "n": 323,
+       "sd": 11.8,
+       "ci_low": null,
+       "ci_high": null,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "plos2014",
+       "commercial_use": "allowed"
+      }
+     ]
     },
     {
      "movement": "extension",
-     "reason": "Same: not in the CDC study."
-    },
+     "unit": "degrees",
+     "statistic": "mean",
+     "motion_type": "active",
+     "arc": false,
+     "caveat": "Total lumbar range during maximal upper-body extension, same method and cohort.",
+     "records": [
+      {
+       "value": 31.1,
+       "unit": "degrees",
+       "statistic": "mean",
+       "sex": "all",
+       "side": null,
+       "age_band": "20-29",
+       "n": 323,
+       "sd": 11.3,
+       "ci_low": null,
+       "ci_high": null,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "plos2014",
+       "commercial_use": "allowed"
+      },
+      {
+       "value": 26.7,
+       "unit": "degrees",
+       "statistic": "mean",
+       "sex": "all",
+       "side": null,
+       "age_band": "30-39",
+       "n": 323,
+       "sd": 10.6,
+       "ci_low": null,
+       "ci_high": null,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "plos2014",
+       "commercial_use": "allowed"
+      },
+      {
+       "value": 22.2,
+       "unit": "degrees",
+       "statistic": "mean",
+       "sex": "all",
+       "side": null,
+       "age_band": "40-49",
+       "n": 323,
+       "sd": 11.5,
+       "ci_low": null,
+       "ci_high": null,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "plos2014",
+       "commercial_use": "allowed"
+      },
+      {
+       "value": 21.4,
+       "unit": "degrees",
+       "statistic": "mean",
+       "sex": "all",
+       "side": null,
+       "age_band": "50-75",
+       "n": 323,
+       "sd": 8.8,
+       "ci_low": null,
+       "ci_high": null,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "plos2014",
+       "commercial_use": "allowed"
+      }
+     ]
+    }
+   ],
+   "unsourced": [
     {
      "movement": "lateral_tilt",
-     "reason": "Same: not in the CDC study."
+     "reason": "The only open normative set read so far (PLOS ONE, Dreischarf et al. 2014, CC BY) measured the sagittal plane only. No open lateral-flexion value for the lumbar region has been read yet."
     },
     {
      "movement": "rotation",
-     "reason": "Same: not in the CDC study."
+     "reason": "Same source and the same limit: axial rotation was not measured. No open lumbar rotation value has been read yet."
     }
-   ]
+   ],
+   "note": "Flexion and extension are the total lumbar range in the sagittal plane, by age band, from one open CC BY cohort of 323 asymptomatic adults."
   },
   {
    "id": "jaw",
