@@ -22,8 +22,8 @@
   document.documentElement.setAttribute("data-theme-choice", stored);
 })();
 </script>
-<meta name="radieye-build" content="v322 · 2026-12-30 16:58 UTC · b26d327">
-<script>window.RADIEYE_BUILD="v322 · 2026-12-30 16:58 UTC · b26d327";</script>
+<meta name="radieye-build" content="v323 · 2026-12-30 17:01 UTC · 1797444">
+<script>window.RADIEYE_BUILD="v323 · 2026-12-30 17:01 UTC · 1797444";</script>
 <title>RadiEye v230 — Anatomy &amp; Medical Imaging</title>
 <meta name="description" content="Interactive anatomy and medical imaging reference: a 3D body, X-ray, CT, MRI and ultrasound views, and patient positioning. For teaching, not for diagnosis.">
 <link rel="manifest" href="./manifest.webmanifest">
@@ -4257,8 +4257,8 @@ document.addEventListener("DOMContentLoaded", function () {
           if (!timedOut) { try { window.__rigState = ok ? "ok" : "failed"; } catch (e) {} }
           if (timedOut) {
             try { window.__rigState = "timeout"; } catch (e) {}
-            const line = "The pose tools are taking longer than usual on this device: the rig did not finish in " +
-              Math.round(RIG_LIMIT_MS / 1000) + " seconds.";
+            const line = "The body has not moved yet: the pose rig is still building on this device (" +
+              Math.round(RIG_LIMIT_MS / 1000) + " s so far). The joint controls record the angle, but the model only follows once the rig is ready.";
             if (window.RadiEyeJoint && window.RadiEyeJoint.note) window.RadiEyeJoint.note(line);
             document.querySelectorAll("#pose-sliders input[type=range]").forEach((r) => { r.disabled = true; });
             /* v311: recoverable. The tools can be asked for again without reloading the page. */
@@ -4283,7 +4283,7 @@ document.addEventListener("DOMContentLoaded", function () {
             msg.classList.remove("loading"); msg.style.removeProperty("--p");
             /* v136: only the model can say whether the pose tools work, so nothing is claimed before it is up */
             msg.textContent = ok ? "Drag to rotate · pinch or scroll to zoom"
-              : (timedOut ? "The pose tools are taking longer than usual on this device: the rig did not finish in " + Math.round(RIG_LIMIT_MS / 1000) + " seconds. Try again below."
+              : (timedOut ? "The body has not moved yet: the pose rig is still building (" + Math.round(RIG_LIMIT_MS / 1000) + " s). Try again below."
                 : (window.__modelReady ? "Pose tools are not available for this model." : "Preparing the model…"));
           }
           if (bar && !timedOut) { bar.hidden = true; bar.textContent = ""; }
@@ -5799,7 +5799,7 @@ document.addEventListener("DOMContentLoaded", function () {
     if (rigOk === false) {
       var rs = window.__rigState || "untried";
       if (rs === "timeout") {
-        vStatus.textContent = "The pose tools are taking longer than usual on this device: the rig did not finish in 45 seconds.";
+        vStatus.textContent = "The body has not moved yet: the pose rig is still building on this device (45 s so far).";
         vStatus.classList.add("err");
       } else if (rs === "failed") {
         vStatus.textContent = "Pose tools are not available for this model.";
@@ -6655,6 +6655,12 @@ document.addEventListener("DOMContentLoaded", function () {
     else host.appendChild(wrap);
     jEls = { wrap: wrap, name: wrap.querySelector("#jname"), pad: wrap.querySelector("#jpad"),
              knob: wrap.querySelector("#jknob"), read: wrap.querySelector("#jread"), list: wrap.querySelector("#jlist") };
+    /* v323: the rig's progress line used to sit inside the sheet over the model, so a slow bake looked
+       like the tool hanging. It lives in the bar's own space now, under the joint readout. */
+    try {
+      var pp = document.getElementById("pose-progress");
+      if (pp) { pp.style.margin = "0"; pp.style.flex = "1 1 100%"; pp.style.fontSize = "11px"; pp.style.textAlign = "center"; wrap.appendChild(pp); }
+    } catch (e) {}
     /* v274: the bar is the handle. One tap anywhere on it opens the strip of choices, another tap
        closes it, and choosing a joint does not close it. The shared component owns that behaviour
        so every strip and menu in the app behaves the same way. */
