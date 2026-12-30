@@ -35,6 +35,13 @@ def commit_ordinal():
 # rollback. The offset is a constant, not a version: the number itself is still derived every run.
 LABEL_OFFSET = 119   # next commit: 171 commits + 119 = v290
 
+# The example gate runs before anything is stamped: a build that cannot state the licence of every
+# teaching example must not get a version number, because that number is what makes it shippable.
+_gate = subprocess.run([sys.executable, str(ROOT / "tools" / "check_examples.py")], capture_output=True, text=True)
+if _gate.returncode != 0:
+    sys.stderr.write(_gate.stderr)
+    sys.exit("refusing to stamp: the example licence gate failed")
+
 VERSION = "v%d" % (commit_ordinal() + LABEL_OFFSET)
 
 META = re.compile(r'<meta name="radieye-build" content="[^"]*">\n?')

@@ -46,7 +46,9 @@
      "modality": "MRI (T2, axial)",
      "text": "Begin at the midline: the falx should be straight and the lateral ventricles symmetric. On T2 the CSF is bright, so ventricles and sulci stand out, grey matter is lighter than white matter, and the thalami sit either side of the third ventricle. Here the ventricles are normal in size, the sulci are symmetric and there is no shift. Asymmetry of a ventricle, or an effaced sulcus, is what to look for before any lesion is visible.",
      "url": "https://commons.wikimedia.org/wiki/File:MRI_T2_Brain_axial_image.jpg",
-     "source": "Wikimedia Commons"
+     "source": "Wikimedia Commons",
+     "licence": "CC BY-SA 3.0",
+     "credit": "Aaron G. Filler, MD, PhD · Wikimedia Commons"
     }
    ]
   },
@@ -143,7 +145,9 @@
      "modality": "X-ray (PA chest)",
      "text": "Start at the apices and work down both lung fields, then the costophrenic angles, then the mediastinal edges. Here the lungs are evenly lucent with vessels traceable to the periphery, both angles are sharp, and the hemidiaphragms are domed with the gastric bubble under the left. That is the normal baseline. A white area that does not follow a vessel, or a blunted angle, is the thing to explain next.",
      "url": "https://commons.wikimedia.org/wiki/File:Normal_posteroanterior_(PA)_chest_radiograph_(X-ray).jpg",
-     "source": "Wikimedia Commons"
+     "source": "Wikimedia Commons",
+     "licence": "CC0",
+     "credit": "Mikael Häggström · Wikimedia Commons"
     }
    ]
   },
@@ -193,7 +197,9 @@
      "modality": "X-ray (PA chest)",
      "text": "Measure the widest transverse cardiac diameter against the widest internal thoracic diameter: that is the cardiothoracic ratio. Here the heart is under half the thorax. The right border is the right atrium, the left border the left ventricle, with the aortic knuckle above it. Above 0.50 on a PA film is enlargement until proven otherwise; the same heart looks bigger on an AP film, so know the projection before trusting the number.",
      "url": "https://commons.wikimedia.org/wiki/File:Normal_posteroanterior_(PA)_chest_radiograph_(X-ray).jpg",
-     "source": "Wikimedia Commons"
+     "source": "Wikimedia Commons",
+     "licence": "CC0",
+     "credit": "Mikael Häggström · Wikimedia Commons"
     }
    ]
   },
@@ -243,7 +249,9 @@
      "modality": "CT (contrast, axial)",
      "text": "Find the liver on the patient's right, which is the left of the image, and compare it with the spleen on the other side. Here the liver is homogeneous, its edge is smooth, and the portal and hepatic veins branch through it as darker structures. Both kidneys enhance behind it and the aorta is bright, so this is a contrast phase. A liver darker than the spleen, or a rounded edge, is fatty. This copy is shown in a colour map, so read shapes, not shade.",
      "url": "https://commons.wikimedia.org/wiki/File:CT_Scan_of_Liver_and_Kidneys_(CECT_Abdomen_and_Pelvis).jpg",
-     "source": "Wikimedia Commons"
+     "source": "Wikimedia Commons",
+     "licence": "CC BY 4.0",
+     "credit": "Goleisureintl · Wikimedia Commons"
     }
    ]
   },
@@ -272,29 +280,7 @@
     "ans": 0,
     "exp": "Gallstones reflect sound strongly and block the beam behind them, creating a dark shadow. This shadowing helps tell stones apart from polyps."
    },
-   "examples": [
-    {
-     "title": "Cholelithiasis (case 166243)",
-     "modality": "Ultrasound",
-     "text": "40-year-old woman with right upper quadrant pain. Ultrasound shows a hyperechoic gallstone with posterior acoustic shadowing.",
-     "url": "https://radiopaedia.org/cases/166243",
-     "source": "Radiopaedia"
-    },
-    {
-     "title": "Obstructing stones in the common bile duct (case 50717)",
-     "modality": "Ultrasound",
-     "text": "60-year-old woman with right upper quadrant pain and jaundice. Multiple gallbladder stones, and a stone impacted at the distal common bile duct with dilated ducts.",
-     "url": "https://radiopaedia.org/cases/50717",
-     "source": "Radiopaedia"
-    },
-    {
-     "title": "Two gallstones with posterior shadowing (case 9558)",
-     "modality": "Ultrasound",
-     "text": "Two dependent stones in the gallbladder with posterior acoustic shadowing, which helps tell them apart from gallbladder polyps.",
-     "url": "https://radiopaedia.org/cases/9558",
-     "source": "Radiopaedia"
-    }
-   ],
+   "examples": [],
    "ar": "المرارة",
    "q2": {
     "text": "What classic ultrasound finding defines acute calculous cholecystitis?",
@@ -465,22 +451,7 @@
     "ans": 0,
     "exp": "Non-contrast CT detects almost all stones, including radiolucent ones, and needs no contrast, so it is the gold standard for suspected ureteric stones."
    },
-   "examples": [
-    {
-     "title": "Ureteric calculus, 4 mm (case 16698)",
-     "modality": "CT (non-contrast)",
-     "text": "Non-contrast CT: 4 mm stone in the right ureter at L3/4 with mild hydronephrosis and peri-ureteric stranding. Small calculi in the left kidney.",
-     "url": "https://radiopaedia.org/cases/16698",
-     "source": "Radiopaedia"
-    },
-    {
-     "title": "Radiopaque calculus, lower pole calyx (case 166853)",
-     "modality": "CT",
-     "text": "6 x 10 mm radiopaque calculus (about 950 HU) in the lower pole calyx of the left kidney, with mild hydronephrosis.",
-     "url": "https://radiopaedia.org/cases/166853",
-     "source": "Radiopaedia"
-    }
-   ],
+   "examples": [],
    "ar": "الكليتان",
    "q2": {
     "text": "Which imaging study is preferred first-line for suspected nephrolithiasis in pregnancy?",
@@ -543,7 +514,9 @@
      "modality": "X-ray (erect abdomen)",
      "text": "Look at the middle of the film for dilated loops, then at the levels inside them. Here several small-bowel loops are dilated centrally, each with a straight horizontal air-fluid level, and the levels sit at different heights in the same loop. That is obstruction rather than ileus: the levels are in the small bowel, they are multiple, and the colon is not distended. Free air under a hemidiaphragm would change the urgency, which is why the erect film includes both diaphragms.",
      "url": "https://commons.wikimedia.org/wiki/File:Upright_abdominal_X-ray_demonstrating_a_bowel_obstruction.jpg",
-     "source": "Wikimedia Commons"
+     "source": "Wikimedia Commons",
+     "licence": "CC BY-SA 3.0",
+     "credit": "Doc James · Wikimedia Commons"
     }
    ]
   },
@@ -805,7 +778,9 @@
      "modality": "CT (coronal, non-contrast)",
      "text": "This slice is coronal through the orbits: the two globes, the ethmoid air cells between them, the nasal septum below, the frontal bone above. Bone is white, air is black, soft tissue grey. The second panel is the scout showing where the slice was taken. Here the two sides match, the septum is midline and the bone is continuous. On a skull study the question is a fracture line, a fluid level in a sinus, or asymmetry.",
      "url": "https://commons.wikimedia.org/wiki/File:CT_of_a_normal_brain,_coronal_12.png",
-     "source": "Wikimedia Commons"
+     "source": "Wikimedia Commons",
+     "licence": "CC0",
+     "credit": "Mikael Häggström, M.D. · Wikimedia Commons"
     }
    ]
   },
@@ -982,7 +957,9 @@
      "modality": "X-ray (lateral cervical spine)",
      "text": "Follow four lines down the neck: the anterior vertebral line, the posterior vertebral line, the spinolaminar line and the posterior spinous line. Each should be a smooth curve with no step. Here all four run cleanly through the vertebrae shown, the disc spaces are even, and the prevertebral soft tissue stays thin in front of the upper vertebrae. A step in any line, or a widened prevertebral space, is a fracture or a haematoma until proven otherwise.",
      "url": "https://commons.wikimedia.org/wiki/File:X-ray_of_the_cervical_spine_of_a_20_year_old_male_-_lateral.jpg",
-     "source": "Wikimedia Commons"
+     "source": "Wikimedia Commons",
+     "licence": "Public domain",
+     "credit": "UC San Diego Health · Wikimedia Commons"
     }
    ]
   },
@@ -1075,7 +1052,9 @@
      "modality": "X-ray (AP lumbar spine)",
      "text": "Count up from the sacrum and check that the pedicles sit the same distance apart at every level, because rotation destroys that. Here the five lumbar bodies are square, the pedicles are symmetric, the transverse processes are intact and the disc spaces are even from L1 to L5. The film includes the pelvis, so the sacroiliac joints and both hips are read in the same look. A missing pedicle or a widened disc space needs a second view.",
      "url": "https://commons.wikimedia.org/wiki/File:AP_lumbar_xray.jpg",
-     "source": "Wikimedia Commons"
+     "source": "Wikimedia Commons",
+     "licence": "CC BY-SA 4.0",
+     "credit": "FitBro · Wikimedia Commons"
     }
    ]
   },
@@ -1252,7 +1231,9 @@
      "modality": "X-ray (lateral elbow)",
      "text": "Draw a line down the centre of the radial neck and see where it lands. Here it passes through the middle of the capitellum, which is normal alignment, and that holds in every projection of a normal elbow. If the line misses the capitellum the radial head is dislocated, and that is reported even when no fracture is visible. The same film gives the anterior humeral line: down the front of the humerus, it should cross the middle third of the capitellum.",
      "url": "https://commons.wikimedia.org/wiki/File:Radiocapitellar_line_-_normal.jpg",
-     "source": "Wikimedia Commons"
+     "source": "Wikimedia Commons",
+     "licence": "CC BY-SA 4.0",
+     "credit": "Kilborn et al., 2015 · Wikimedia Commons"
     }
    ]
   },
@@ -1345,7 +1326,9 @@
      "modality": "X-ray (DP hand)",
      "text": "Go round the soft-tissue outline first, then the joints, then the bones. Here every phalanx, metacarpal and carpal bone is intact, the joint spaces are even and the soft tissue is unbroken. Notice the thumb is not in the same projection as the fingers: it lies obliquely, so its joints look slightly rotated. That is normal on a DP hand, and it is why a dedicated thumb view is asked for when the thumb is the question.",
      "url": "https://commons.wikimedia.org/wiki/File:X-ray_of_normal_hand_by_dorsoplantar_projection.jpg",
-     "source": "Wikimedia Commons"
+     "source": "Wikimedia Commons",
+     "licence": "CC0 1.0",
+     "credit": "Mikael Häggström, M.D. · Wikimedia Commons"
     }
    ]
   },
@@ -1396,7 +1379,9 @@
      "modality": "X-ray (AP pelvis, pediatric)",
      "text": "This is a three-year-old pelvis, so open growth plates are the normal picture: the triradiate cartilage is still open where ilium, ischium and pubis meet, and the symphysis and sacroiliac joints look wide next to an adult. The femoral heads are ossified and sit symmetrically in the acetabula. Draw Shenton's line along the medial femoral neck to the inferior pubic ramus; a broken line or a high hip is the finding to chase.",
      "url": "https://commons.wikimedia.org/wiki/File:X-ray_of_the_pelvis_of_a_3_year_old_male_-_case_2_-_anteroposterior.jpg",
-     "source": "Wikimedia Commons"
+     "source": "Wikimedia Commons",
+     "licence": "Public domain",
+     "credit": "UC San Diego Health · Wikimedia Commons"
     }
    ]
   },
@@ -1489,7 +1474,9 @@
      "modality": "X-ray (AP knee)",
      "text": "Read the joint space first, medial and lateral, then the femoral condyles and tibial plateau, then the patella superimposed over the femur. Here the two compartments are equal, the condyles are symmetric and the articular surfaces are smooth. Equal compartments mean the film is not rotated. One narrow compartment is cartilage loss; a vertical lucent line reaching the cortex is a fracture.",
      "url": "https://commons.wikimedia.org/wiki/File:X-ray_of_a_normal_knee_by_anteroposterior_projection.jpg",
-     "source": "Wikimedia Commons"
+     "source": "Wikimedia Commons",
+     "licence": "CC0 1.0",
+     "credit": "Mikael Häggström, M.D. · Wikimedia Commons"
     }
    ]
   },

@@ -12,6 +12,17 @@ import sys
 
 root = pathlib.Path(__file__).resolve().parent.parent
 data = json.loads((root / "data.json").read_text(encoding="utf-8"))
+
+# Every example must carry the licence of the image it teaches from. An example without one is
+# a defect, not a warning: we cannot show an image whose terms we have not recorded.
+missing = []
+for organ in data.get("ORGANS", []):
+    for ex in organ.get("examples") or []:
+        if not str(ex.get("licence") or "").strip():
+            missing.append(f"{organ.get('id')}: {ex.get('title')}")
+if missing:
+    sys.exit("examples without a recorded licence (add \"licence\" to each):\n  " + "\n  ".join(missing))
+
 payload = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
 if "</script" in payload.lower():
     sys.exit("data.json contains '</script'; refusing to build")
