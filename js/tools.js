@@ -1722,7 +1722,10 @@
     var b = e.target && e.target.closest ? e.target.closest("[data-pose-door]") : null;
     if (!b) return;
     e.preventDefault();
-    try { if (typeof window.open_ === "function") window.open_("poses"); } catch (err) {}
+    /* the tool route in the page scope is not a global, so the door has a fallback that cannot fail
+       silently: the app reads #tool=poses from its own hash and opens the pose tool. */
+    try { if (typeof window.open_ === "function") { window.open_("poses"); return; } } catch (err) {}
+    location.href = "./app.html#tool=poses";
   });
   function renderLab() {
     var nav = $("labnav"), main = $("labmain"), aside = $("labaside"), a = api();
