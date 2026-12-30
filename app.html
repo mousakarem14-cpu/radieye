@@ -22,8 +22,8 @@
   document.documentElement.setAttribute("data-theme-choice", stored);
 })();
 </script>
-<meta name="radieye-build" content="v318 · 2026-12-30 16:42 UTC · 7b5f754">
-<script>window.RADIEYE_BUILD="v318 · 2026-12-30 16:42 UTC · 7b5f754";</script>
+<meta name="radieye-build" content="v319 · 2026-12-30 16:44 UTC · 2685aa7">
+<script>window.RADIEYE_BUILD="v319 · 2026-12-30 16:44 UTC · 2685aa7";</script>
 <title>RadiEye v230 — Anatomy &amp; Medical Imaging</title>
 <meta name="description" content="Interactive anatomy and medical imaging reference: a 3D body, X-ray, CT, MRI and ultrasound views, and patient positioning. For teaching, not for diagnosis.">
 <link rel="manifest" href="./manifest.webmanifest">
@@ -6555,6 +6555,13 @@ document.addEventListener("DOMContentLoaded", function () {
       } catch (e) {}
     } catch (e) {}
   }
+  /* v318: the plate's block is measured from the bar, so it is re-measured when the pose screen opens
+     and when the viewport changes, not only once when the bar is built. */
+  try {
+    new MutationObserver(function () { setTimeout(jSyncSpace, 60); })
+      .observe(document.documentElement, { attributes: true, attributeFilter: ["data-poses"] });
+    window.addEventListener("resize", function () { setTimeout(jSyncSpace, 80); });
+  } catch (e) {}
   function jKey(axis) {
     if (!axis) return null;
     /* a joint the body has one of carries its own key, with no side prefix */
