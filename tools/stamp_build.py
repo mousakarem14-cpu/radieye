@@ -35,6 +35,13 @@ def commit_ordinal():
 # rollback. The offset is a constant, not a version: the number itself is still derived every run.
 LABEL_OFFSET = 119   # next commit: 171 commits + 119 = v290
 
+# The inline DATA in app.html is generated from data.json before anything is stamped, so the two
+# surfaces can never drift apart again: data.json is the only place the data lives.
+_sync = subprocess.run([sys.executable, str(ROOT / "tools" / "sync_data.py")], capture_output=True, text=True)
+if _sync.returncode != 0:
+    sys.stderr.write(_sync.stderr)
+    sys.exit("refusing to stamp: app.html DATA could not be generated from data.json")
+
 # The content gate runs before anything is stamped: a build that cannot state the licence of every
 # teaching example must not get a version number, because that number is what makes it shippable.
 _gate = subprocess.run([sys.executable, str(ROOT / "tools" / "check_content.py")], capture_output=True, text=True)
