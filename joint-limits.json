@@ -57,6 +57,20 @@
    "licence_url": "https://creativecommons.org/licenses/by/3.0/",
    "attribution": "Assessment of the Effect of Smartphone Usage on the Range of Motion and Fatigability of the Joints and Muscles of the Thumb Among Users, Cureus, 2022, licensed CC BY 3.0",
    "licence_note": "Licence read from the article page."
+  },
+  "woelfel2014": {
+   "title": "Faculty-supervised measurements of the face and of mandibular movements on young adults",
+   "authors": "Woelfel JB, Igarashi T, Dong J-K",
+   "year": 2014,
+   "journal": "The Journal of Advanced Prosthodontics 6(6):483-490",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4279047/",
+   "doi": "10.4047/jap.2014.6.6.483",
+   "licence": "CC BY-NC 3.0",
+   "licence_url": "http://creativecommons.org/licenses/by-nc/3.0/",
+   "attribution": "Woelfel et al. 2014, J Adv Prosthodont 6(6):483-490 (CC BY-NC 3.0)",
+   "licence_note": "Non-commercial licence: the numbers may be quoted with attribution on a free educational page. Any commercial reuse needs the publisher's permission.",
+   "covers": "Maximum active mouth opening, hinge opening, right and left lateral excursion and protrusion, all in millimetres, in 316 young adults.",
+   "does_not_cover": "No degrees, no passive opening, no age bands, no separate sexes; measured with a millimetre ruler between the incisal edges, not with a motion-capture device."
   }
  },
  "joints": [
@@ -3358,17 +3372,77 @@
      ]
     }
    },
-   "movements": [],
-   "unsourced": [
+   "movements": [
     {
      "movement": "opening",
-     "reason": "Not in the CDC study. Mouth opening is usually reported in millimetres rather than degrees, so it needs its own source and its own unit."
+     "unit": "mm",
+     "statistic": "mean",
+     "motion_type": "active",
+     "arc": false,
+     "caveat": "Maximum active opening between the incisal edges, measured with a millimetre ruler. The same study measured hinge opening at 17.2 mm, so this is active maximum opening, not passive.",
+     "records": [
+      {
+       "value": 51.2,
+       "unit": "mm",
+       "statistic": "mean",
+       "sex": "all",
+       "side": null,
+       "age_band": null,
+       "n": 316,
+       "sd": null,
+       "ci_low": null,
+       "ci_high": null,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "woelfel2014",
+       "age_note": "first-year dental students measured in 1969-70 (young adults)"
+      }
+     ]
     },
     {
      "movement": "lateral_excursion",
-     "reason": "No rig axis for it yet, and no open normative set read."
+     "unit": "mm",
+     "statistic": "mean",
+     "motion_type": "active",
+     "arc": false,
+     "caveat": "Left side 9.4 mm, right side 9.2 mm, measured between the facial surfaces of the upper and lower canines. There is no rig axis for lateral excursion yet, so this number is reported and not animated.",
+     "records": [
+      {
+       "value": 9.4,
+       "unit": "mm",
+       "statistic": "mean",
+       "sex": "all",
+       "side": "left",
+       "age_band": null,
+       "n": 316,
+       "sd": null,
+       "ci_low": null,
+       "ci_high": null,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "woelfel2014",
+       "age_note": "first-year dental students measured in 1969-70 (young adults)"
+      },
+      {
+       "value": 9.2,
+       "unit": "mm",
+       "statistic": "mean",
+       "sex": "all",
+       "side": "right",
+       "age_band": null,
+       "n": 316,
+       "sd": null,
+       "ci_low": null,
+       "ci_high": null,
+       "motion_type": "active",
+       "weakest_in_set": false,
+       "source": "woelfel2014",
+       "age_note": "first-year dental students measured in 1969-70 (young adults)"
+      }
+     ]
     }
-   ]
+   ],
+   "unsourced": []
   },
   {
    "id": "toes",

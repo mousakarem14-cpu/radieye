@@ -22,8 +22,8 @@
   document.documentElement.setAttribute("data-theme-choice", stored);
 })();
 </script>
-<meta name="radieye-build" content="v302 · 2026-12-30 04:35 UTC · f38bf84">
-<script>window.RADIEYE_BUILD="v302 · 2026-12-30 04:35 UTC · f38bf84";</script>
+<meta name="radieye-build" content="v303 · 2026-12-30 04:39 UTC · 03de7c5">
+<script>window.RADIEYE_BUILD="v303 · 2026-12-30 04:39 UTC · 03de7c5";</script>
 <title>RadiEye v230 — Anatomy &amp; Medical Imaging</title>
 <meta name="description" content="Interactive anatomy and medical imaging reference: a 3D body, X-ray, CT, MRI and ultrasound views, and patient positioning. For teaching, not for diagnosis.">
 <link rel="manifest" href="./manifest.webmanifest">
@@ -6436,6 +6436,10 @@ document.addEventListener("DOMContentLoaded", function () {
     if (!mv) return { state: "none", why: "no record for this movement" };
     var r = jPick(mv, viewerGender);
     if (!r) return { state: "none", why: "no record" };
+    /* v303: a movement measured in millimetres is a sourced value, but it is not a degree limit the rig
+       or the joystick can use. It is reported as its own state so the number is shown with its source
+       and nothing feeds millimetres into a rotation. */
+    if (mv.unit === "mm") return { state: "info", value: r.value, record: r, mv: mv, unit: "mm" };
     if (mv.arc) return { state: "arc", value: r.value, record: r, mv: mv };
     return { state: "ok", value: r.value, record: r, mv: mv };
   }
@@ -6458,6 +6462,7 @@ document.addEventListener("DOMContentLoaded", function () {
     if (!mv) return { state: "none", why: "no record for this movement" };
     var r = jPick(mv, viewerGender);
     if (!r) return { state: "none", why: "no record" };
+    if (mv.unit === "mm") return { state: "info", value: r.value, record: r, mv: mv, unit: "mm", why: "measured in millimetres" };
     if (mv.arc) return { state: "arc", value: r.value, record: r, mv: mv, why: "total arc, both directions" };
     return { state: "ok", value: r.value, record: r, mv: mv };
   }
@@ -6469,7 +6474,7 @@ document.addEventListener("DOMContentLoaded", function () {
   function jDescribe(lim) {
     if (!lim || lim.state === "none") return jt("no sourced limit");
     var r = lim.record;
-    var bits = [Math.round(lim.value) + "°"];
+    var bits = [lim.unit === "mm" ? (Math.round(lim.value * 10) / 10) + " mm" : Math.round(lim.value) + "°"];
     if (lim.state === "arc") bits.push(jt("total arc, not a one-way limit"));
     bits.push((r.sex === "all" ? jt("all adults") : r.sex === "female" ? jt("female") : jt("male")) +
               (r.age_band ? ", " + r.age_band : "") + (r.n ? ", n=" + r.n : ""));
@@ -6540,7 +6545,7 @@ document.addEventListener("DOMContentLoaded", function () {
       var k = jKey(a);
       out.angles[k] = POSE[k] || 0;
       var lim = jLimit(a.pos);
-      out.limits[k] = lim.state === "none" ? null : { value: lim.value, unit: "degrees", statistic: lim.state === "arc" ? "total_arc" : lim.record.statistic, source: lim.record.source, attribution: jSourceLine(lim) };
+      out.limits[k] = lim.state === "none" ? null : { value: lim.value, unit: lim.unit === "mm" ? "millimetres" : "degrees", statistic: lim.state === "arc" ? "total_arc" : lim.record.statistic, source: lim.record.source, attribution: jSourceLine(lim) };
     });
     return out;
   }
@@ -6728,13 +6733,13 @@ document.addEventListener("DOMContentLoaded", function () {
       var ax = axes();
       if (ax[0]) {
         var limP = jLimit(ax[0].pos), limN = jLimit(ax[0].neg);
-        var span = function (l) { return l && l.state !== "none" ? Math.max(5, l.value) * 1.35 : 90; };
+        var span = function (l) { return l && (l.state === "ok" || l.state === "arc") ? Math.max(5, l.value) * 1.35 : 90; };
         var deg = nx >= 0 ? nx * span(limP) : nx * span(limN);
         jSetAxis(ax[0], deg);
       }
       if (ax[1]) {
         var l2p = jLimit(ax[1].pos), l2n = jLimit(ax[1].neg);
-        var sp2 = function (l) { return l && l.state !== "none" ? Math.max(5, l.value) * 1.35 : 45; };
+        var sp2 = function (l) { return l && (l.state === "ok" || l.state === "arc") ? Math.max(5, l.value) * 1.35 : 45; };
         jSetAxis(ax[1], ny >= 0 ? ny * sp2(l2p) : ny * sp2(l2n));
       }
       jDraw();
