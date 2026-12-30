@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="radieye-build" content="v312 · 2026-12-30 09:15 UTC · 7f92d64">
-<script>window.RADIEYE_BUILD="v312 · 2026-12-30 09:15 UTC · 7f92d64";</script>
+<meta name="radieye-build" content="v313 · 2026-12-30 16:02 UTC · a82fff9">
+<script>window.RADIEYE_BUILD="v313 · 2026-12-30 16:02 UTC · a82fff9";</script>
 <title>RadiEye Anatomy</title>
 <script>
 /* one mark, one still, both chosen from the theme already on <html> before anything is fetched */
@@ -513,11 +513,15 @@ window.RadiEyeOpenPage=openPage;
      the other page and then ignored, so they landed wherever the reader happened to be. */
   var tk=/^#tool=([a-z0-9]+)$/i.exec(location.hash||"");
   if(tk){(function open(n){n=n||0;
-    var T=window.RadiEyeTools,k=tk[1];
-    if(T&&T[k]&&T[k].open&&window.RadiEye3D){try{T[k].open()}catch(e){}return}
-    if(n===6){try{var e=document.getElementById("enter");if(e&&e.offsetParent!==null)e.click()}catch(e){}}
-    if(n===14){try{var bb=document.querySelector('[data-go="body"]');if(bb)bb.click()}catch(e){}}
-    if(n<70)setTimeout(function(){open(n+1)},500)})(0);
+    var k=tk[1],T=window.RadiEyeTools;
+    /* v313: the tool that has a card on the home screen is opened by its own card, which is the exact
+       path a reader takes; the registry call only works once the tool screen is up, which is why
+       #tool=progress used to land on the start screen and #tool=teeth nowhere at all. */
+    var card=document.querySelector('[data-tool="'+k+'"]');
+    if(card){try{card.click()}catch(e){}return}
+    if(T&&T[k]&&T[k].open&&document.body.classList.contains("tool")){try{T[k].open()}catch(e){}return}
+    if(!document.body.classList.contains("tool")){var any=document.querySelector('[data-tool]');if(any){try{any.click()}catch(e){}}}
+    if(n<40)setTimeout(function(){open(n+1)},400)})(0);
    return}
   var m=/^#\/(organ|read|case|topic)\/(.+)$/.exec(location.hash||"");if(!m)return;
   var id;try{id=decodeURIComponent(m[2])}catch(e){id=m[2]}
@@ -945,11 +949,17 @@ const marks=new THREE.Group();S.add(marks);let P=[];
    /* the chosen part stays solid and everything else fades, so it cannot hide behind another layer */
    const near=Math.max(0,Math.min(1,(cam.position.distanceTo(ctl.target)-1.15)/2.2)); /* 1 far, 0 close */
    const to=iso?(o===iso?1:0):!focus?want[l]:focusOn(o)?1:Math.min(want[l],(l=="skin"?.05:.13)*(focus?(0.4+0.6*near):1));
+   /* v313: the muscle set carries no muscles of the head, face or neck, so the muscle view left the
+      head empty. The skull and the mandible stay solid whenever the skin is off and the muscles are on,
+      so the figure still reads as a person. Nothing else changes. */
+   const headBone=(l==="skeleton")&&/^(skull|mandible)$/.test(o.name||"");
+   const muscleView=!focus&&!iso&&want.muscles>0&&!(want.skin>0);
+   const t2=headBone&&muscleView?1:to;
    /* v232: the fade is timed in seconds too, so isolation completes on a slow device */
-   if(Math.abs(to-m.opacity)>0.003)work=true;
-   m.opacity+=(to-m.opacity)*Math.min(1,(raw||0)*7.2);o.visible=m.opacity>.02;m.depthWrite=m.opacity>.9;o.renderOrder=focusOn(o)?0:1;
+   if(Math.abs(t2-m.opacity)>0.003)work=true;
+   m.opacity+=(t2-m.opacity)*Math.min(1,(raw||0)*7.2);o.visible=m.opacity>.02;m.depthWrite=m.opacity>.9;o.renderOrder=focusOn(o)?0:1;
    /* v240: solid layers leave the transparent pass, which is most of the fill cost on a phone */
-   if(to>=0.999&&m.opacity>0.995){if(m.transparent){m.transparent=false;m.needsUpdate=true}}
+   if(t2>=0.999&&m.opacity>0.995){if(m.transparent){m.transparent=false;m.needsUpdate=true}}
    else if(!m.transparent){m.transparent=true;m.needsUpdate=true}
    m.emissive.setHex(focusOn(o)?(document.documentElement.classList.contains("day")?0x2e7f98:0x1f5f74):0)});
   if(k<1){k=Math.min(1,k+dt/1.6);const e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;sv=k>=1?st:from+(st-from)*e}

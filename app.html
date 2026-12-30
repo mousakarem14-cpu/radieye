@@ -22,8 +22,8 @@
   document.documentElement.setAttribute("data-theme-choice", stored);
 })();
 </script>
-<meta name="radieye-build" content="v312 · 2026-12-30 09:15 UTC · 7f92d64">
-<script>window.RADIEYE_BUILD="v312 · 2026-12-30 09:15 UTC · 7f92d64";</script>
+<meta name="radieye-build" content="v313 · 2026-12-30 16:02 UTC · a82fff9">
+<script>window.RADIEYE_BUILD="v313 · 2026-12-30 16:02 UTC · a82fff9";</script>
 <title>RadiEye v230 — Anatomy &amp; Medical Imaging</title>
 <meta name="description" content="Interactive anatomy and medical imaging reference: a 3D body, X-ray, CT, MRI and ultrasound views, and patient positioning. For teaching, not for diagnosis.">
 <link rel="manifest" href="./manifest.webmanifest">
@@ -2943,6 +2943,9 @@ document.addEventListener("DOMContentLoaded", function () {
         }
         let vis = !hidden.has(cat) && !faded;
         if (mode !== "normal" && cat === "Skin" && IMAGING[mode].Skin[1] === 0) vis = false;
+        /* v313: the muscle set has no head, face or neck muscles, so a muscle view left the head empty.
+           The skull and the mandible stay on whenever the skin is off and the muscles are on. */
+        if (!vis && cat === "Skeleton" && (o.name === "skull" || o.name === "mandible") && hidden.has("Skin") && !hidden.has("Muscles")) vis = true;
         o.visible = vis;
       });
     }
