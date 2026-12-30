@@ -22,8 +22,8 @@
   document.documentElement.setAttribute("data-theme-choice", stored);
 })();
 </script>
-<meta name="radieye-build" content="v346 · 2026-12-30 20:17 UTC · e63c9b0">
-<script>window.RADIEYE_BUILD="v346 · 2026-12-30 20:17 UTC · e63c9b0";</script>
+<meta name="radieye-build" content="v347 · 2026-12-30 20:20 UTC · 4701511">
+<script>window.RADIEYE_BUILD="v347 · 2026-12-30 20:20 UTC · 4701511";</script>
 <title>RadiEye — Anatomy &amp; Medical Imaging</title>
 <meta name="description" content="Interactive anatomy and medical imaging reference: a 3D body, X-ray, CT, MRI and ultrasound views, and patient positioning. For teaching, not for diagnosis.">
 <link rel="manifest" href="./manifest.webmanifest">
@@ -551,8 +551,82 @@ document.addEventListener("DOMContentLoaded", function () {
      case-1 carries no report text, case-3 has no named root, case-5's root is labelled as
      assigned from exit anatomy, and case-2 keeps its clinico-radiological mismatch. */
   /* v342: the five disc cases used to live here as their own array, concatenated onto DATA.CASES at
-     init, because the hand-kept DATA block never had them. DATA is now generated from data.json, which
-     carries all of them, so keeping both would have counted the five twice. */
+   init, because the hand-kept DATA block never had them. DATA is now generated from data.json,
+   which carries all of them, so keeping both would have counted the five twice. */
+  /* v125: the five image-backed disc cases go first. They were appended below the sixteen text-only
+     cases, so the cases the reader came for were five screens down. */
+  const SVG_NS = "http://www.w3.org/2000/svg";
+  const storeGet = (k, d) => { try { return localStorage.getItem(k) ?? d; } catch (e) { return d; } };
+  const storeSet = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+  /* v42: storage that cannot crash startup */
+  const readJSON = (k, d) => { try { const v = JSON.parse(storeGet(k, "null")); return v === null || v === undefined ? d : v; } catch (e) { return d; } };
+  const isObj = (v) => !!v && typeof v === "object" && !Array.isArray(v);
+  const readArray = (k) => { const v = readJSON(k, []); return Array.isArray(v) ? v.filter((x) => typeof x === "string") : []; };
+  const POSE_ORIENTS = ["stand", "supine", "prone", "rlat", "llat", "lateral", "fowler", "trend"];
+  const ARABIC_ON = !!(window.RADIEYE_CONFIG && window.RADIEYE_CONFIG.arabicUI);
+
+  const setText = (id, text) => { const el = document.getElementById(id); if (el) el.textContent = text == null ? "" : String(text); };
+
+  const META_KEY = "radieye_meta";
+  function readMeta() {
+    const m = readJSON(META_KEY, {});
+    const clean = (o) => { const out = {}; if (isObj(o)) Object.keys(o).forEach((k) => { if (Number.isFinite(o[k])) out[k] = o[k]; }); return out; };
+    return { resetAt: isObj(m) && Number.isFinite(m.resetAt) ? m.resetAt : 0, seenAt: isObj(m) ? clean(m.seenAt) : {}, poseTomb: isObj(m) ? clean(m.poseTomb) : {} };
+  }
+  function seenFromMeta(m) { return new Set(Object.keys(m.seenAt).filter((id) => m.seenAt[id] > m.resetAt)); }
+  function sanitizePose(p) {
+    const out = {};
+    if (!isObj(p)) return out;
+    Object.keys(POSE).forEach((k) => { const v = Number(p[k]); if (Number.isFinite(v)) out[k] = Math.max(-180, Math.min(180, v)); });
+    return out;
+  }
+  const chev = '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>';
+  const COPYRIGHT = '\u00a9 Dr. Zahraa Jamal \u2014 all rights reserved';
+
+  /* ---------- layer engine ---------- */
+  const stack = ["intro"];
+  function render() {
+    const top = stack[stack.length - 1];
+    document.querySelectorAll(".layer").forEach((el) => {
+      const id = el.dataset.layer;
+      el.classList.remove("active", "under", "deep"); // a layer that was pushed back must come forward fully
+      if (id === top) el.classList.add("active");
+      else if (stack.includes(id)) el.classList.add(top === "organ" && stack.indexOf(id) === stack.length - 2 ? "under" : "deep");
+    });
+    if (top !== "viewer") viewerStop();
+    if (top === "viewer") viewerStart();
+    // v80: the page title and the address bar follow what is on screen.
+    if (top === "organ" && currentOrgan) { document.title = currentOrgan.en + " — RadiEye"; setOrganHash(currentOrgan.id); }
+    else { document.title = BASE_TITLE; clearOrganHash(); }
+  }
+  function go(id) {
+    /* v90: a link to a section that is not in this build leaves the current view alone instead of
+       blanking the page. The console says which id was asked for. */
+    if (!document.querySelector('[data-layer="' + id + '"]')) {
+      console.warn("RadiEye: no section called " + id + " in this build, so the view was left as it was.");
+      return;
+    }
+    if (stack[stack.length - 1] === id) return;
+    if (stack.includes(id)) stack.splice(stack.indexOf(id) + 1);
+    else stack.push(id);
+    render();
+  }
+  function back() { if (stack.length > 1) { stack.pop(); render(); } }
+  document.querySelectorAll("[data-back]").forEach((b) => b.addEventListener("click", back));
+  const MENU_ITEMS = [
+    ["ladders", "Modality ladders", "One case seen through X-ray, CT and MRI, in order"],
+    ["positioning", "Imaging positions", "How to position the patient for common projections"],
+    ["physio", "Physiology", "Joint movement and normal ranges"],
+    ["topics", "Topics", "Short explainers on imaging and safety"],
+    ["articles", "Articles", "Teaching articles, pending clinical review"],
+    ["dicom", "DICOM Viewer (local)", "Open local .dcm files with WW/WL, HU & measure"],
+    ["quickquiz", "10-question quiz", "Random 10-question quiz from all 100 organ questions"],
+    ["sources", "Sources & review", "Where content and images come from, and who has reviewed it"],
+    ["effects", "Effects & motion", "Tap ring, vibration, press effects and the slow turntable: switch on or off"],
+    ["appearance", "Appearance", "Light, dark, night, or follow the device"],
+    ["credits", "Credits & licences", "Every source, its licence and how the site uses it"],
+    ["privacy", "Privacy & data", "Local storage, safety, and deleting your data"]
+  ];
   const AR_MENU = {
     
     
