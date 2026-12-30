@@ -149,7 +149,7 @@
     if (!bound) { bound = true; a.onSelect(function () { render(); }); }
     render();
     loadEx().then(render);
-    requestAnimationFrame(function () { if (a.reframe) a.reframe(); });
+    requestAnimationFrame(function () { if (a && a.reframe) a.reframe(); });
   }
   function close() {
     document.body.classList.remove("tool");
@@ -237,7 +237,7 @@
       if (a.onLayers) a.onLayers(function () { if (document.body.classList.contains("tool") && $("dtitle") && $("dtitle").textContent === "3D layers") renderLayers(); });
     }
     renderLayers();
-    requestAnimationFrame(function () { if (a.reframe) a.reframe(); });
+    requestAnimationFrame(function () { if (a && a.reframe) a.reframe(); });
   }
 
   /* ---------- 3D imaging ---------------------------------------------------
@@ -319,7 +319,7 @@
       a.onSelect(function () { if (document.body.classList.contains("tool") && $("dtitle") && $("dtitle").textContent === "3D imaging") renderImaging(); });
     }
     renderImaging();
-    requestAnimationFrame(function () { if (a.reframe) a.reframe(); });
+    requestAnimationFrame(function () { if (a && a.reframe) a.reframe(); });
   }
 
 
@@ -481,7 +481,7 @@
     renderImagingLab();
     if (innerWidth <= 820) { var rb0 = $("reset"); if (rb0) rb0.click(); }
     loadEx().then(renderImagingLab);
-    requestAnimationFrame(function () { if (a.reframe) a.reframe(); });
+    requestAnimationFrame(function () { if (a && a.reframe) a.reframe(); });
   }
 
 
@@ -566,7 +566,7 @@
     if (c) c.onclick = close;
     renderLadders();
     loadLadders().then(renderLadders);
-    requestAnimationFrame(function () { if (a.reframe) a.reframe(); });
+    requestAnimationFrame(function () { if (a && a.reframe) a.reframe(); });
   }
 
   /* ---------- Cases ---------------------------------------------------------
@@ -628,7 +628,7 @@
     if (c) c.onclick = close;
     renderCases();
     loadEx().then(renderCases);
-    requestAnimationFrame(function () { if (a.reframe) a.reframe(); });
+    requestAnimationFrame(function () { if (a && a.reframe) a.reframe(); });
   }
 
   /* ---------- Quiz ----------------------------------------------------------
@@ -749,7 +749,7 @@
     if (c) c.onclick = close;
     renderQuiz();
     loadEx().then(renderQuiz);
-    requestAnimationFrame(function () { if (a.reframe) a.reframe(); });
+    requestAnimationFrame(function () { if (a && a.reframe) a.reframe(); });
   }
 
 
@@ -848,7 +848,7 @@
     var c = $("dclose");
     if (c) c.onclick = close;
     renderDicom();
-    requestAnimationFrame(function () { if (a.reframe) a.reframe(); });
+    requestAnimationFrame(function () { if (a && a.reframe) a.reframe(); });
   }
 
 
@@ -929,7 +929,7 @@
       a.onSelect(function () { if (document.body.classList.contains("tool") && $("dtitle") && $("dtitle").textContent === "Dissection") renderDissect(); });
     }
     renderDissect();
-    requestAnimationFrame(function () { if (a.reframe) a.reframe(); });
+    requestAnimationFrame(function () { if (a && a.reframe) a.reframe(); });
   }
 
   /* ---------- Spotter -------------------------------------------------------
@@ -1019,7 +1019,7 @@
     var c = $("dclose");
     if (c) c.onclick = close;
     renderSpotter();
-    requestAnimationFrame(function () { if (a.reframe) a.reframe(); });
+    requestAnimationFrame(function () { if (a && a.reframe) a.reframe(); });
   }
 
   /* ---------- Topics and Articles -------------------------------------------
@@ -1089,7 +1089,7 @@
     if (c) c.onclick = close;
     renderTopics();
     loadEx().then(renderTopics);
-    requestAnimationFrame(function () { if (a.reframe) a.reframe(); });
+    requestAnimationFrame(function () { if (a && a.reframe) a.reframe(); });
   }
 
 
@@ -1200,7 +1200,7 @@
     var c = $("dclose");
     if (c) c.onclick = close;
     renderArticles();
-    requestAnimationFrame(function () { if (a.reframe) a.reframe(); });
+    requestAnimationFrame(function () { if (a && a.reframe) a.reframe(); });
   }
 
   /* ---------- Movement and Progress -----------------------------------------
@@ -1238,7 +1238,9 @@
               (r[2] ? ' · <span class="jsrc">' + esc(r[2]) + "</span>" : "") + "</span>";
           }).join("") + "</div>" +
           (j.d.info ? '<span class="sub">' + esc(j.d.info) + "</span>" : "") +
-          '<button type="button" data-joint="1">Put this joint on the model</button>' +
+          (a ? '<button type="button" data-joint="1">Put this joint on the model</button>'
+             : '<button type="button" data-joint="1" disabled aria-disabled="true">Put this joint on the model</button>' +
+               '<span class="sub">The 3D body is not loaded yet, so this joint cannot be shown on it. The ranges above are the sourced ones and do not depend on the model.</span>') +
           '<button type="button" data-jointback="1">All joints</button></div>' +
           '<p class="dnote">Reference ranges, shown against the joint itself. To move the joint on the body, open the pose tool in the 3D workspace: it turns the joint with a joystick and shows the sourced limit for that movement.</p>' +
           '<button type="button" data-pose-door="1">Open the pose tool</button>';
@@ -1263,8 +1265,10 @@
   }
 
   function openMovement() {
+    /* v351: a reference list of joints and sourced ranges needs no 3D. Refusing to open it until a
+       million-triangle model has arrived is the wrong trade for a reader on a weak connection, so the
+       list draws from the data alone and only the "show this joint on the model" control waits. */
     var a = api();
-    if (!a) return;
     jointId = "";
     document.body.classList.add("tool");
     measureBar();
@@ -1275,7 +1279,7 @@
     if (c) c.onclick = close;
     renderMovement();
     loadEx().then(renderMovement);
-    requestAnimationFrame(function () { if (a.reframe) a.reframe(); });
+    requestAnimationFrame(function () { if (a && a.reframe) a.reframe(); });
   }
 
   /* v297: progress export and import. Everything this app keeps on the device is a radieye* key, so the
@@ -1381,7 +1385,7 @@
     if (c) c.onclick = close;
     renderProgress();
     loadEx().then(renderProgress);
-    requestAnimationFrame(function () { if (a.reframe) a.reframe(); });
+    requestAnimationFrame(function () { if (a && a.reframe) a.reframe(); });
   }
   /* ---------- Organ sheet ---------------------------------------------------
      The comp's working screen: one organ, three columns. Left: the organ, its
@@ -1657,7 +1661,7 @@
     }
     renderSheet();
     loadEx().then(function () { renderSheet(); });
-    requestAnimationFrame(function () { if (a.reframe) a.reframe(); });
+    requestAnimationFrame(function () { if (a && a.reframe) a.reframe(); });
   }
 
   /* ---------- Body Lab ------------------------------------------------------
@@ -1972,7 +1976,7 @@
     var t = $("dtitle"); if (t) t.textContent = "Muscle atlas";
     var c = $("dclose"); if (c) c.onclick = close;
     renderAtlas();
-    requestAnimationFrame(function () { if (a.reframe) a.reframe(); });
+    requestAnimationFrame(function () { if (a && a.reframe) a.reframe(); });
   }
 
   var FDI_UP = [18, 17, 16, 15, 14, 13, 12, 11, 21, 22, 23, 24, 25, 26, 27, 28];
@@ -2039,7 +2043,7 @@
     renderTeeth();
     /* the dental layer is 1.08 MB: it is fetched when this tool opens, not at load */
     if (a.dental && !toothParts().length) a.dental().then(function () { renderTeeth(); });
-    requestAnimationFrame(function () { if (a.reframe) a.reframe(); });
+    requestAnimationFrame(function () { if (a && a.reframe) a.reframe(); });
   }
 
   function renderMeasure() {
@@ -2070,7 +2074,7 @@
     var t = $("dtitle"); if (t) t.textContent = "Measurements";
     var c = $("dclose"); if (c) c.onclick = close;
     renderMeasure();
-    requestAnimationFrame(function () { if (a.reframe) a.reframe(); });
+    requestAnimationFrame(function () { if (a && a.reframe) a.reframe(); });
   }
 
   /* ---------- Review due: a real scheduler -----------------------------------
@@ -2216,7 +2220,7 @@
     var c = $("dclose"); if (c) c.onclick = close;
     renderReview();
     loadEx().then(renderReview);
-    requestAnimationFrame(function () { if (a.reframe) a.reframe(); });
+    requestAnimationFrame(function () { if (a && a.reframe) a.reframe(); });
   }
 
   /* ---------- Radiation: dose per study, and kVp / mAs ----------------------
@@ -2301,7 +2305,7 @@
     var t = $("dtitle"); if (t) t.textContent = "Radiation";
     var c = $("dclose"); if (c) c.onclick = close;
     renderRadiation();
-    requestAnimationFrame(function () { if (a.reframe) a.reframe(); });
+    requestAnimationFrame(function () { if (a && a.reframe) a.reframe(); });
   }
 
   window.RadiEyeTools = {
