@@ -3355,7 +3355,11 @@ html[data-poses="1"] #sheet-toggle{display:none!important}
    by the strip's height whenever the strip opened, so the body shrank every time the joint list
    was opened. The strip is a sheet over the plate now, so the plate's height is the same open or
    shut and the body never moves. */
-html[data-poses="1"] .pose-plate-wrap{height:calc(100dvh - 102px - var(--jbarh,193px))!important}
+/* v325: the 102px was the height of everything above the plate on the standalone page. The pose screen
+   also opens inside the tool frame on the home page, where the sheet above the plate is 46px, and the
+   fixed constant left a 56px band of background between the plate and the bar. --ptop is measured by
+   jSyncSpace and kept current; 102 stays as the value before the first measurement. */
+html[data-poses="1"] .pose-plate-wrap{height:calc(100dvh - var(--ptop,102px) - var(--jbarh,193px))!important}
 /* the X-ray sweep is an imaging control, not a pose control: on the poses screen the plate fills
    the viewport, so a chip inside it would sit on the body */
 html[data-poses="1"] #sweep-btn{display:none!important}

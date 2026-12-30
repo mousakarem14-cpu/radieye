@@ -22,8 +22,8 @@
   document.documentElement.setAttribute("data-theme-choice", stored);
 })();
 </script>
-<meta name="radieye-build" content="v324 · 2026-12-30 17:31 UTC · 72ecf2c">
-<script>window.RADIEYE_BUILD="v324 · 2026-12-30 17:31 UTC · 72ecf2c";</script>
+<meta name="radieye-build" content="v325 · 2026-12-30 17:45 UTC · 637b76c">
+<script>window.RADIEYE_BUILD="v325 · 2026-12-30 17:45 UTC · 637b76c";</script>
 <title>RadiEye v230 — Anatomy &amp; Medical Imaging</title>
 <meta name="description" content="Interactive anatomy and medical imaging reference: a 3D body, X-ray, CT, MRI and ultrasound views, and patient positioning. For teaching, not for diagnosis.">
 <link rel="manifest" href="./manifest.webmanifest">
@@ -6569,6 +6569,10 @@ document.addEventListener("DOMContentLoaded", function () {
         var pwrap = document.querySelector(".pose-plate-wrap");
         if (pwrap) {
           var wr = pwrap.getBoundingClientRect();
+          /* v325: the plate's height is set by a stylesheet rule on the poses screen, and that rule used a
+             fixed 102px for everything above the plate. In the tool frame the sheet above it is 46px, so
+             the rule left a 56px band of background. The offset is published here and the rule reads it. */
+          document.documentElement.style.setProperty("--ptop", Math.round(wr.top) + "px");
           var hp = Math.max(180, Math.round(barTop - wr.top));
           if (Math.abs(pwrap.offsetHeight - hp) > 1) pwrap.style.height = hp + "px";
         }
@@ -6642,7 +6646,11 @@ document.addEventListener("DOMContentLoaded", function () {
     if (!document.getElementById("jstick-css")) {
       var st = document.createElement("style");
       st.id = "jstick-css";
-      st.textContent = ["/* v255: the joint joystick, docked under the canvas so it never covers the body. */", "#jstick{position:fixed;left:0;right:0;bottom:0;z-index:62;display:flex;align-items:center;gap:10px;flex-wrap:wrap;", "  margin:0;padding:14px 12px calc(12px + env(safe-area-inset-bottom,0px));border-radius:16px 16px 0 0;background:#0b1016;", "  box-shadow:0 -10px 30px rgba(0,0,0,.45);cursor:pointer}", "#jstick::before{content:\"\";position:absolute;top:6px;left:50%;transform:translateX(-50%);width:44px;height:4px;", "  border-radius:99px;background:rgba(127,201,220,.5)}", "#jstick #jname{display:block;flex:1 1 130px;min-width:120px;text-align:start;background:none;border:0;", "  color:#eaf3f6;font:inherit;font-weight:650;font-size:12.5px;padding:2px 0;cursor:pointer}", "#jstick #jname b{display:block;font-size:12.5px}", "#jstick #jname span{display:block;font-size:11px;color:#9fb6c2;margin-top:2px}", "#jstick #jpad{position:relative;width:104px;height:104px;flex:0 0 104px;border-radius:12px;", "  border:1px solid rgba(127,201,220,.25);", "  background:radial-gradient(circle at 50% 50%,rgba(127,201,220,.10),rgba(127,201,220,.02));touch-action:none;cursor:grab}", "#jstick #jpad i{position:absolute;background:rgba(127,201,220,.28)}", "#jstick #jkx{left:8px;right:8px;top:50%;height:1px}", "#jstick #jky{top:8px;bottom:8px;left:50%;width:1px}", "#jstick #jknob{position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;", "  background:#7fc9dc;box-shadow:0 0 0 4px rgba(127,201,220,.18)}", "#jstick #jread{flex:1 1 120px;min-width:110px;line-height:1.35}", "#jstick #jread .jsrc{display:block;margin-top:4px;color:#9fb6c2;font-size:10.5px}", "#jstick .jbrk{display:block;margin-top:3px;color:#ffb37a;font-style:normal;font-size:11px}", "#jstick .jwarn{display:block;margin-top:3px;color:#9fb6c2;font-style:normal;font-size:11px}", "#jstick #jlist{position:fixed;left:0;right:0;bottom:var(--jbar,120px);z-index:61;max-height:56vh;overflow:auto;display:grid;", "  grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:2px;padding:12px 12px 16px;", "  background:rgba(9,16,22,.985);border-top:1px solid rgba(127,201,220,.28);box-shadow:0 -14px 34px rgba(0,0,0,.5);", "  transform:translateY(140%);opacity:0;visibility:hidden;pointer-events:none;transition:transform .26s ease,opacity .18s ease}", "#jstick #jlist[data-open=\"1\"]{transform:translateY(0);opacity:1;visibility:visible;pointer-events:auto}", "#jstick #jlist button{text-align:start;background:none;border:0;color:#cfe3ea;font:inherit;font-size:11.5px;", "  padding:5px 6px;border-radius:8px;cursor:pointer}", "#jstick #jlist button[aria-selected=\"true\"]{background:rgba(127,201,220,.16);color:#fff}","#jstick .jbadge{font-style:normal;font-size:10px;color:#8fb0bd;margin-inline-start:6px}","#jstick .jbadge.can{color:#ffb37a}","#jstick #jnote{flex:1 1 100%;margin:6px 0 0;color:#ffb37a;font-size:11px;line-height:1.35}","#jstick #jnote[hidden]{display:none}"].join("\n");
+      st.textContent = ["/* v255: the joint joystick, docked under the canvas so it never covers the body. */", "#jstick{position:fixed;left:0;right:0;bottom:0;z-index:62;display:grid;grid-template-columns:minmax(0,1fr) 88px;grid-template-areas:\"name pad\" \"read pad\" \"note note\";align-items:center;column-gap:10px;row-gap:2px;", "  margin:0;padding:12px 12px calc(10px + env(safe-area-inset-bottom,0px));border-radius:16px 16px 0 0;background:#0b1016;", "  box-shadow:0 -10px 30px rgba(0,0,0,.45);cursor:pointer}", "#jstick::before{content:\"\";position:absolute;top:6px;left:50%;transform:translateX(-50%);width:44px;height:4px;", "  border-radius:99px;background:rgba(127,201,220,.5)}", "#jstick #jname{grid-area:name;display:block;min-width:0;text-align:start;background:none;border:0;", "  color:#eaf3f6;font:inherit;font-weight:650;font-size:12.5px;padding:2px 0;cursor:pointer}", "#jstick #jname b{display:block;font-size:12.5px}", "#jstick #jname span{display:block;font-size:11px;color:#9fb6c2;margin-top:2px}", "#jstick #jpad{grid-area:pad;position:relative;width:88px;height:88px;justify-self:end;border-radius:12px;", "  border:1px solid rgba(127,201,220,.25);", "  background:radial-gradient(circle at 50% 50%,rgba(127,201,220,.10),rgba(127,201,220,.02));touch-action:none;cursor:grab}", "#jstick #jpad i{position:absolute;background:rgba(127,201,220,.28)}", "#jstick #jkx{left:8px;right:8px;top:50%;height:1px}", "#jstick #jky{top:8px;bottom:8px;left:50%;width:1px}", "#jstick #jknob{position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;", "  background:#7fc9dc;box-shadow:0 0 0 4px rgba(127,201,220,.18)}", "#jstick #jread{grid-area:read;display:block;min-width:0;line-height:1.3;font-size:11.5px}", "#jstick #jread .jsrc{display:block;width:100%;margin-top:6px;padding:2px 8px;border:1px solid rgba(127,201,220,.25);border-radius:999px;background:none;color:#9fb6c2;font:inherit;font-size:10.5px;text-align:start;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}#jstick #jread .jsrc.open{white-space:normal;text-overflow:clip}", "#jstick .jbrk{display:block;margin-top:3px;color:#ffb37a;font-style:normal;font-size:11px}", "#jstick .jwarn{display:block;margin-top:3px;color:#9fb6c2;font-style:normal;font-size:11px}", "#jstick #jlist{position:fixed;left:0;right:0;bottom:var(--jbar,120px);z-index:61;max-height:56vh;overflow:auto;display:grid;", "  grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:2px;padding:12px 12px 16px;", "  background:rgba(9,16,22,.985);border-top:1px solid rgba(127,201,220,.28);box-shadow:0 -14px 34px rgba(0,0,0,.5);", "  transform:translateY(140%);opacity:0;visibility:hidden;pointer-events:none;transition:transform .26s ease,opacity .18s ease}", "#jstick #jlist[data-open=\"1\"]{transform:translateY(0);opacity:1;visibility:visible;pointer-events:auto}", "#jstick #jlist button{text-align:start;background:none;border:0;color:#cfe3ea;font:inherit;font-size:11.5px;", "  padding:5px 6px;border-radius:8px;cursor:pointer}", "#jstick #jlist button[aria-selected=\"true\"]{background:rgba(127,201,220,.16);color:#fff}","#jstick .jbadge{font-style:normal;font-size:10px;color:#8fb0bd;margin-inline-start:6px}","#jstick .jbadge.can{color:#ffb37a}","#jstick #jnote{grid-area:note;margin:6px 0 0;color:#ffb37a;font-size:11px;line-height:1.35}","#jstick #jnote[hidden]{display:none}",
+        /* v325: the read line is clamped to two lines on the poses screen, which is what keeps the bar one row.
+           The citation chip needs its own room when it is opened, so the clamp lifts for that one state and the
+           bar grows upward; the plate is re-measured from the bar, so the body gives back exactly that height. */
+        "html[data-poses=\"1\"] #jstick #jread.expanded{max-height:none;overflow:visible;display:flex;flex-direction:column;gap:3px}"].join("\n");
       document.head.appendChild(st);
     }
     /* v265: the plate gets a block of its own so the card and joystick can sit under it */
@@ -6678,7 +6686,7 @@ document.addEventListener("DOMContentLoaded", function () {
        like the tool hanging. It lives in the bar's own space now, under the joint readout. */
     try {
       var pp = document.getElementById("pose-progress");
-      if (pp) { pp.style.margin = "0"; pp.style.flex = "1 1 100%"; pp.style.fontSize = "11px"; pp.style.textAlign = "center"; wrap.appendChild(pp); }
+      if (pp) { pp.style.margin = "0"; pp.style.gridColumn = "1 / -1"; pp.style.fontSize = "11px"; pp.style.textAlign = "center"; wrap.appendChild(pp); }
     } catch (e) {}
     /* v274: the bar is the handle. One tap anywhere on it opens the strip of choices, another tap
        closes it, and choosing a joint does not close it. The shared component owns that behaviour
@@ -6692,12 +6700,15 @@ document.addEventListener("DOMContentLoaded", function () {
       document.documentElement.style.setProperty("--jbar", h + "px");
     } catch (e) {}
     /* v277: the bar's height changes when the readout wraps, and the plate is sized from it, so it
-       is kept in step rather than measured once */
+       is kept in step rather than measured once. v325: the plate is re-sized from the same pass, not
+       only the variable. With the bar folded to one row it shrank 34 px after the first measurement
+       and left a 56 px band of background between the plate and the bar. */
     try {
       if (window.ResizeObserver) {
         new ResizeObserver(function () {
           var hh = Math.round(window.innerHeight - wrap.getBoundingClientRect().top);
           document.documentElement.style.setProperty("--jbar", hh + "px");
+          if (typeof jSyncSpace === "function") jSyncSpace();
         }).observe(wrap);
       }
     } catch (e) {}
@@ -6865,7 +6876,18 @@ document.addEventListener("DOMContentLoaded", function () {
         ? "<em class=\"jbrk\">" + esc(jt("past the sourced limit: the bone separates at the joint")) + "</em>"
         : "<em class=\"jwarn\">" + esc(jt("past the sourced limit: this joint warns only, it does not split")) + "</em>";
     }
-    jEls.read.innerHTML = "<b>" + esc(line) + "</b>" + state + (src ? '<span class="jsrc">' + esc(src) + "</span>" : "");
+    jEls.read.innerHTML = "<b>" + esc(line) + "</b>" + state + (src ? '<button type="button" class="jsrc" aria-expanded="false" title="' + esc(src) + '">' + esc(src) + "</button>" : "");
+    /* v325: the attribution is a chip one line tall instead of a wrapped paragraph. The text is the same
+       sentence, unchanged and never truncated in the DOM; it opens in place when it is tapped, and the tap
+       does not reach the bar, which would otherwise treat it as the handle that opens the joint list. */
+    var srcBtn = jEls.read.querySelector(".jsrc");
+    if (srcBtn) srcBtn.addEventListener("click", function (ev) {
+      ev.stopPropagation();
+      var on = srcBtn.classList.toggle("open");
+      srcBtn.setAttribute("aria-expanded", on ? "true" : "false");
+      if (jEls && jEls.read) jEls.read.classList.toggle("expanded", on);
+      setTimeout(jSyncSpace, 0);
+    });
   }
   /* A joint only breaks where the file gives a one-way limit and the angle goes past it. An arc
      record, a joint with no record, and a joint whose distal part is the same mesh as its proximal

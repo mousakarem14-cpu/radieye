@@ -10,6 +10,11 @@
   /* Phone: the pop-up is a sheet that leaves the top of the model in view */
   #drawer{max-height:52vh;max-height:52dvh;overflow:auto}
   #fr{inset:auto 0 0 0;height:62vh;height:62dvh;border-radius:22px 22px 0 0}
+  /* v325: with a tool open the stage above it is a strip, not 38 percent of the phone. At 62dvh the
+     tool's own page got 441 px of a 800 px screen, and inside that page the pose plate had to share
+     what was left with a 161 px bar, so the body was a sliver above the bar. The header stays, the
+     strip of stage stays as the way back to the body, and the tool takes everything else. */
+  body.frtool #fr{height:calc(100dvh - 96px)}
 }
 @media (prefers-reduced-motion: reduce){ .back-model{transition:none} }
 
