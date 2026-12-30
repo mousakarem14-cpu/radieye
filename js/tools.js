@@ -1234,7 +1234,8 @@
       if (j) {
         var html = '<div class="drow"><b>' + esc(j.d.name) + "</b>" +
           '<div class="kv">' + (j.d.ranges || []).map(function (r) {
-            return "<i>" + esc(r[0]) + "</i><span>" + r[1][0] + " to " + r[1][1] + " degrees</span>";
+            return "<i>" + esc(r[0]) + "</i><span>" + r[1][0] + " to " + r[1][1] + " degrees" +
+              (r[2] ? ' · <span class="jsrc">' + esc(r[2]) + "</span>" : "") + "</span>";
           }).join("") + "</div>" +
           (j.d.info ? '<span class="sub">' + esc(j.d.info) + "</span>" : "") +
           '<button type="button" data-joint="1">Put this joint on the model</button>' +
@@ -1253,7 +1254,7 @@
     body.innerHTML = '<p class="dsel">' + list.length + " joints, each with its reference range and its place on the body.</p>" +
       '<div class="dlist">' + list.map(function (j) {
         return '<div class="drow"><b>' + esc(j.d.name) + "</b>" +
-          '<span class="sub">' + (j.d.ranges || []).map(function (r) { return esc(r[0]) + " " + r[1][0] + "-" + r[1][1] + "°"; }).join(" · ") + "</span>" +
+          '<span class="sub">' + ((j.d.ranges || []).map(function (r) { return esc(r[0]) + " " + r[1][0] + "-" + r[1][1] + "°"; }).join(" · ") || "no sourced range yet") + "</span>" +
           '<button type="button" data-jointrow="' + esc(j.id) + '">Open</button></div>';
       }).join("") + "</div>";
     body.querySelectorAll("[data-jointrow]").forEach(function (b) {

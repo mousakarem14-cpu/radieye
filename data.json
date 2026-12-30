@@ -3574,46 +3574,6 @@
   }
  ],
  "PHYS_JOINTS": {
-  "neck": {
-   "name": "Cervical Spine",
-   "ranges": [
-    [
-     "Flexion",
-     [
-      0,
-      50
-     ]
-    ],
-    [
-     "Extension",
-     [
-      0,
-      60
-     ]
-    ]
-   ],
-   "info": "Cervical flexion ~50°, extension ~60°."
-  },
-  "back": {
-   "name": "Lumbar Spine",
-   "ranges": [
-    [
-     "Flexion",
-     [
-      0,
-      60
-     ]
-    ],
-    [
-     "Extension",
-     [
-      0,
-      25
-     ]
-    ]
-   ],
-   "info": "Lumbar flexion ~60°, extension ~25°."
-  },
   "shoulder": {
    "name": "Shoulder",
    "ranges": [
@@ -3621,25 +3581,28 @@
      "Flexion",
      [
       0,
-      180
-     ]
-    ],
-    [
-     "Extension",
-     [
-      0,
-      50
-     ]
+      160
+     ],
+     "BMC Musculoskeletal Disorders 2020 (CC BY 4.0)"
     ],
     [
      "Abduction",
      [
       0,
-      180
-     ]
+      150
+     ],
+     "BMC Musculoskeletal Disorders 2020 (CC BY 4.0)"
+    ],
+    [
+     "External rotation",
+     [
+      0,
+      55
+     ],
+     "BMC Musculoskeletal Disorders 2020 (CC BY 4.0)"
     ]
    ],
-   "info": "Shoulder flexion/abduction 0–180°, extension 0–50°."
+   "info": "Sources: BMC Musculoskeletal Disorders 2020 (CC BY 4.0) No sourced value for: Internal rotation, Extension, Horizontal abduction, Horizontal adduction."
   },
   "elbow": {
    "name": "Elbow",
@@ -3649,17 +3612,49 @@
      [
       0,
       150
-     ]
+     ],
+     "PeerJ 8:e9687 2020 (CC BY 4.0)"
     ],
     [
-     "Extension",
+     "Extension deficit",
      [
       0,
-      0
-     ]
+      7
+     ],
+     "Joint Range of Motion Study - Reference Values for Normal Joint Range of Motion 2023 (Public domain (US Government work))"
     ]
    ],
-   "info": "Elbow flexion 0–150°."
+   "info": "Sources: Joint Range of Motion Study - Reference Values for Normal Joint Range of Motion 2023 (Public domain (US Government work)); PeerJ 8:e9687 2020 (CC BY 4.0)"
+  },
+  "forearm": {
+   "name": "Forearm",
+   "ranges": [
+    [
+     "Pronation",
+     [
+      0,
+      64
+     ],
+     "PeerJ 8:e9687 2020 (CC BY 4.0)"
+    ],
+    [
+     "Supination",
+     [
+      0,
+      67
+     ],
+     "PeerJ 8:e9687 2020 (CC BY 4.0)"
+    ],
+    [
+     "Pronation supination arc",
+     [
+      0,
+      116
+     ],
+     "Journal of Orthopaedic Surgery and Research 14:173 2019 (CC BY 4.0)"
+    ]
+   ],
+   "info": "Sources: Journal of Orthopaedic Surgery and Research 14:173 2019 (CC BY 4.0); PeerJ 8:e9687 2020 (CC BY 4.0)"
   },
   "wrist": {
    "name": "Wrist",
@@ -3668,18 +3663,278 @@
      "Flexion",
      [
       0,
-      80
-     ]
+      82
+     ],
+     "PeerJ 8:e9687 2020 (CC BY 4.0)"
     ],
     [
      "Extension",
      [
       0,
-      70
-     ]
+      68
+     ],
+     "PeerJ 8:e9687 2020 (CC BY 4.0)"
+    ],
+    [
+     "Radial deviation",
+     [
+      0,
+      27
+     ],
+     "PeerJ 8:e9687 2020 (CC BY 4.0)"
+    ],
+    [
+     "Ulnar deviation",
+     [
+      0,
+      43
+     ],
+     "PeerJ 8:e9687 2020 (CC BY 4.0)"
+    ],
+    [
+     "Flexion extension arc",
+     [
+      0,
+      150
+     ],
+     "Journal of Orthopaedic Surgery and Research 14:173 2019 (CC BY 4.0)"
     ]
    ],
-   "info": "Wrist flexion ~80°, extension ~70°."
+   "info": "Sources: Journal of Orthopaedic Surgery and Research 14:173 2019 (CC BY 4.0); PeerJ 8:e9687 2020 (CC BY 4.0) No sourced value for: Dart throwers motion."
+  },
+  "mcp2": {
+   "name": "MCP2",
+   "ranges": [
+    [
+     "Flexion extension arc",
+     [
+      0,
+      109
+     ],
+     "Journal of Orthopaedic Surgery and Research 14:173 2019 (CC BY 4.0)"
+    ]
+   ],
+   "info": "Sources: Journal of Orthopaedic Surgery and Research 14:173 2019 (CC BY 4.0) No sourced value for: Flexion."
+  },
+  "mcp3": {
+   "name": "MCP3",
+   "ranges": [
+    [
+     "Flexion extension arc",
+     [
+      0,
+      114
+     ],
+     "Journal of Orthopaedic Surgery and Research 14:173 2019 (CC BY 4.0)"
+    ]
+   ],
+   "info": "Sources: Journal of Orthopaedic Surgery and Research 14:173 2019 (CC BY 4.0) No sourced value for: Flexion."
+  },
+  "mcp4": {
+   "name": "MCP4",
+   "ranges": [
+    [
+     "Flexion extension arc",
+     [
+      0,
+      113
+     ],
+     "Journal of Orthopaedic Surgery and Research 14:173 2019 (CC BY 4.0)"
+    ]
+   ],
+   "info": "Sources: Journal of Orthopaedic Surgery and Research 14:173 2019 (CC BY 4.0) No sourced value for: Flexion."
+  },
+  "mcp5": {
+   "name": "MCP5",
+   "ranges": [
+    [
+     "Flexion extension arc",
+     [
+      0,
+      115
+     ],
+     "Journal of Orthopaedic Surgery and Research 14:173 2019 (CC BY 4.0)"
+    ]
+   ],
+   "info": "Sources: Journal of Orthopaedic Surgery and Research 14:173 2019 (CC BY 4.0) No sourced value for: Flexion."
+  },
+  "pip2": {
+   "name": "PIP2",
+   "ranges": [
+    [
+     "Flexion extension arc",
+     [
+      0,
+      118
+     ],
+     "Journal of Orthopaedic Surgery and Research 14:173 2019 (CC BY 4.0)"
+    ]
+   ],
+   "info": "Sources: Journal of Orthopaedic Surgery and Research 14:173 2019 (CC BY 4.0) No sourced value for: Flexion."
+  },
+  "pip3": {
+   "name": "PIP3",
+   "ranges": [
+    [
+     "Flexion extension arc",
+     [
+      0,
+      119
+     ],
+     "Journal of Orthopaedic Surgery and Research 14:173 2019 (CC BY 4.0)"
+    ]
+   ],
+   "info": "Sources: Journal of Orthopaedic Surgery and Research 14:173 2019 (CC BY 4.0) No sourced value for: Flexion."
+  },
+  "pip4": {
+   "name": "PIP4",
+   "ranges": [
+    [
+     "Flexion extension arc",
+     [
+      0,
+      122
+     ],
+     "Journal of Orthopaedic Surgery and Research 14:173 2019 (CC BY 4.0)"
+    ]
+   ],
+   "info": "Sources: Journal of Orthopaedic Surgery and Research 14:173 2019 (CC BY 4.0) No sourced value for: Flexion."
+  },
+  "pip5": {
+   "name": "PIP5",
+   "ranges": [
+    [
+     "Flexion extension arc",
+     [
+      0,
+      105
+     ],
+     "Journal of Orthopaedic Surgery and Research 14:173 2019 (CC BY 4.0)"
+    ]
+   ],
+   "info": "Sources: Journal of Orthopaedic Surgery and Research 14:173 2019 (CC BY 4.0) No sourced value for: Flexion."
+  },
+  "dip2": {
+   "name": "DIP2",
+   "ranges": [
+    [
+     "Flexion extension arc",
+     [
+      0,
+      80
+     ],
+     "Journal of Orthopaedic Surgery and Research 14:173 2019 (CC BY 4.0)"
+    ]
+   ],
+   "info": "Sources: Journal of Orthopaedic Surgery and Research 14:173 2019 (CC BY 4.0) No sourced value for: Flexion."
+  },
+  "dip3": {
+   "name": "DIP3",
+   "ranges": [
+    [
+     "Flexion extension arc",
+     [
+      0,
+      93
+     ],
+     "Journal of Orthopaedic Surgery and Research 14:173 2019 (CC BY 4.0)"
+    ]
+   ],
+   "info": "Sources: Journal of Orthopaedic Surgery and Research 14:173 2019 (CC BY 4.0) No sourced value for: Flexion."
+  },
+  "dip4": {
+   "name": "DIP4",
+   "ranges": [
+    [
+     "Flexion extension arc",
+     [
+      0,
+      84
+     ],
+     "Journal of Orthopaedic Surgery and Research 14:173 2019 (CC BY 4.0)"
+    ]
+   ],
+   "info": "Sources: Journal of Orthopaedic Surgery and Research 14:173 2019 (CC BY 4.0) No sourced value for: Flexion."
+  },
+  "dip5": {
+   "name": "DIP5",
+   "ranges": [
+    [
+     "Flexion extension arc",
+     [
+      0,
+      89
+     ],
+     "Journal of Orthopaedic Surgery and Research 14:173 2019 (CC BY 4.0)"
+    ]
+   ],
+   "info": "Sources: Journal of Orthopaedic Surgery and Research 14:173 2019 (CC BY 4.0) No sourced value for: Flexion."
+  },
+  "thumb_cmc": {
+   "name": "Thumb · CMC",
+   "ranges": [
+    [
+     "Flexion",
+     [
+      0,
+      17
+     ],
+     "Cureus 2022 (CC BY 3.0)"
+    ],
+    [
+     "Extension",
+     [
+      0,
+      45
+     ],
+     "Cureus 2022 (CC BY 3.0)"
+    ],
+    [
+     "Abduction",
+     [
+      0,
+      70
+     ],
+     "Cureus 2022 (CC BY 3.0)"
+    ]
+   ],
+   "info": "Sources: Cureus 2022 (CC BY 3.0) No sourced value for: Opposition, Adduction."
+  },
+  "thumb_mcp": {
+   "name": "Thumb · MCP",
+   "ranges": [
+    [
+     "Flexion",
+     [
+      0,
+      55
+     ],
+     "Cureus 2022 (CC BY 3.0)"
+    ]
+   ],
+   "info": "Sources: Cureus 2022 (CC BY 3.0) No sourced value for: Extension."
+  },
+  "thumb_ip": {
+   "name": "Thumb · IP",
+   "ranges": [
+    [
+     "Flexion",
+     [
+      0,
+      85
+     ],
+     "Cureus 2022 (CC BY 3.0)"
+    ],
+    [
+     "Extension",
+     [
+      0,
+      16
+     ],
+     "Cureus 2022 (CC BY 3.0)"
+    ]
+   ],
+   "info": "Sources: Cureus 2022 (CC BY 3.0)"
   },
   "hip": {
    "name": "Hip",
@@ -3688,25 +3943,20 @@
      "Flexion",
      [
       0,
-      120
-     ]
+      141
+     ],
+     "Joint Range of Motion Study - Reference Values for Normal Joint Range of Motion 2023 (Public domain (US Government work))"
     ],
     [
      "Extension",
      [
       0,
-      30
-     ]
-    ],
-    [
-     "Abduction",
-     [
-      0,
-      45
-     ]
+      26
+     ],
+     "Joint Range of Motion Study - Reference Values for Normal Joint Range of Motion 2023 (Public domain (US Government work))"
     ]
    ],
-   "info": "Hip flexion 0–120°, extension ~30°."
+   "info": "Sources: Joint Range of Motion Study - Reference Values for Normal Joint Range of Motion 2023 (Public domain (US Government work))"
   },
   "knee": {
    "name": "Knee",
@@ -3715,18 +3965,20 @@
      "Flexion",
      [
       0,
-      135
-     ]
+      153
+     ],
+     "Joint Range of Motion Study - Reference Values for Normal Joint Range of Motion 2023 (Public domain (US Government work))"
     ],
     [
-     "Extension",
+     "Extension deficit",
      [
       0,
-      0
-     ]
+      5
+     ],
+     "Joint Range of Motion Study - Reference Values for Normal Joint Range of Motion 2023 (Public domain (US Government work))"
     ]
    ],
-   "info": "Knee flexion 0–135°."
+   "info": "Sources: Joint Range of Motion Study - Reference Values for Normal Joint Range of Motion 2023 (Public domain (US Government work)) No sourced value for: Rotation."
   },
   "ankle": {
    "name": "Ankle",
@@ -3735,18 +3987,67 @@
      "Dorsiflexion",
      [
       0,
-      20
-     ]
+      25
+     ],
+     "Joint Range of Motion Study - Reference Values for Normal Joint Range of Motion 2023 (Public domain (US Government work))"
     ],
     [
      "Plantarflexion",
      [
       0,
-      50
-     ]
+      67
+     ],
+     "Joint Range of Motion Study - Reference Values for Normal Joint Range of Motion 2023 (Public domain (US Government work))"
     ]
    ],
-   "info": "Ankle dorsiflexion ~20°, plantarflexion ~50°."
+   "info": "Sources: Joint Range of Motion Study - Reference Values for Normal Joint Range of Motion 2023 (Public domain (US Government work))"
+  },
+  "ankle_inversion": {
+   "name": "Ankle inversion",
+   "ranges": [],
+   "info": "No sourced range for this joint yet."
+  },
+  "cervical": {
+   "name": "Cervical spine",
+   "ranges": [],
+   "info": "No sourced range for this joint yet."
+  },
+  "thoracic": {
+   "name": "Thoracic spine",
+   "ranges": [],
+   "info": "No sourced range for this joint yet."
+  },
+  "lumbar": {
+   "name": "Lumbar spine",
+   "ranges": [
+    [
+     "Flexion",
+     [
+      0,
+      54
+     ],
+     "PLoS ONE 9(12): e116186 2014 (CC BY 4.0)"
+    ],
+    [
+     "Extension",
+     [
+      0,
+      31
+     ],
+     "PLoS ONE 9(12): e116186 2014 (CC BY 4.0)"
+    ]
+   ],
+   "info": "Sources: PLoS ONE 9(12): e116186 2014 (CC BY 4.0) No sourced value for: Lateral tilt, Rotation."
+  },
+  "jaw": {
+   "name": "Jaw (TMJ)",
+   "ranges": [],
+   "info": "No sourced range for this joint yet."
+  },
+  "toes": {
+   "name": "Toes (MTP)",
+   "ranges": [],
+   "info": "No sourced range for this joint yet."
   }
  },
  "REGIONS": {

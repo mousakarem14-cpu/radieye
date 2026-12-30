@@ -35,6 +35,13 @@ def commit_ordinal():
 # rollback. The offset is a constant, not a version: the number itself is still derived every run.
 LABEL_OFFSET = 119   # next commit: 171 commits + 119 = v290
 
+# The Movement panel is generated from joint-limits.json, so a joint cannot be shown with a range
+# that no source supports and a sourced range cannot drift from its source.
+_phys = subprocess.run([sys.executable, str(ROOT / "tools" / "sync_phys.py")], capture_output=True, text=True)
+if _phys.returncode != 0:
+    sys.stderr.write(_phys.stderr)
+    sys.exit("refusing to stamp: PHYS_JOINTS could not be generated from joint-limits.json")
+
 # The inline DATA in app.html is generated from data.json before anything is stamped, so the two
 # surfaces can never drift apart again: data.json is the only place the data lives.
 _sync = subprocess.run([sys.executable, str(ROOT / "tools" / "sync_data.py")], capture_output=True, text=True)
