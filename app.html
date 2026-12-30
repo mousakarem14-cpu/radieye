@@ -22,8 +22,8 @@
   document.documentElement.setAttribute("data-theme-choice", stored);
 })();
 </script>
-<meta name="radieye-build" content="v330 · 2026-12-30 19:06 UTC · d1a219d">
-<script>window.RADIEYE_BUILD="v330 · 2026-12-30 19:06 UTC · d1a219d";</script>
+<meta name="radieye-build" content="v331 · 2026-12-30 19:13 UTC · 2696774">
+<script>window.RADIEYE_BUILD="v331 · 2026-12-30 19:13 UTC · 2696774";</script>
 <title>RadiEye v230 — Anatomy &amp; Medical Imaging</title>
 <meta name="description" content="Interactive anatomy and medical imaging reference: a 3D body, X-ray, CT, MRI and ultrasound views, and patient positioning. For teaching, not for diagnosis.">
 <link rel="manifest" href="./manifest.webmanifest">
@@ -11787,8 +11787,12 @@ window.showRadiEyeToast = function(msg) {
     /* v311: progress is the Progress panel, which lives on the page that owns the tools; the ruler row
        used to send people to the DICOM viewer instead. Teeth is its own tool and had no row at all, so
        #tool=teeth fell through to the body map. */
-    { icon: "ruler", key: "progress", run: function () { window.location.href = "./index.html#tool=progress"; } },
-    { icon: "cube", key: "teeth", run: function () { window.location.href = "./index.html#tool=teeth"; } }
+    /* v331: the progress row sent the reader out of the app to the landing page for a screen this page
+       renders itself (renderSection "progress"). It opens here now, the way the sections menu already
+       did. Teeth is the one tool with no screen in this app: its row keeps the trip to the full site and
+       says so, so nobody clicks it expecting to stay. */
+    { icon: "ruler", key: "progress", run: function () { openSection("progress"); } },
+    { icon: "cube", key: "teeth", hint: "opens the full site", run: function () { window.location.href = "./index.html#tool=teeth"; } }
   ];
   /* The tool rows name a screen; the last one is the DICOM page's own measurement tool. */
   var TOOL_LABEL = {
@@ -12023,7 +12027,8 @@ window.showRadiEyeToast = function(msg) {
       row.className = "sh-row";
       row.innerHTML =
         '<span class="sh-row-ico">' + ico(tl.icon, 14) + "</span>" +
-        '<span class="sh-row-main"><b>' + esc(toolLabel(tl.key)) + "</b></span>" +
+        '<span class="sh-row-main"><b>' + esc(toolLabel(tl.key)) + "</b>" +
+          (tl.hint ? '<span style="display:block;font-size:11px;opacity:.72;margin-top:2px">' + esc(tl.hint) + "</span>" : "") + "</span>" +
         '<span class="sh-chev">' + ico("chev", 13) + "</span>";
       row.addEventListener("click", function () { tl.run(); closeDrawers(); });
       body2.appendChild(row);
