@@ -22,8 +22,8 @@
   document.documentElement.setAttribute("data-theme-choice", stored);
 })();
 </script>
-<meta name="radieye-build" content="v323 · 2026-12-30 17:01 UTC · 1797444">
-<script>window.RADIEYE_BUILD="v323 · 2026-12-30 17:01 UTC · 1797444";</script>
+<meta name="radieye-build" content="v324 · 2026-12-30 17:31 UTC · 72ecf2c">
+<script>window.RADIEYE_BUILD="v324 · 2026-12-30 17:31 UTC · 72ecf2c";</script>
 <title>RadiEye v230 — Anatomy &amp; Medical Imaging</title>
 <meta name="description" content="Interactive anatomy and medical imaging reference: a 3D body, X-ray, CT, MRI and ultrasound views, and patient positioning. For teaching, not for diagnosis.">
 <link rel="manifest" href="./manifest.webmanifest">
@@ -1307,6 +1307,13 @@ document.addEventListener("DOMContentLoaded", function () {
     LOAD.onPaint(pct, LOAD);
   }
   const yieldUI = () => new Promise((r) => setTimeout(r, 0));
+  /* v324: how many vertices the rig walks before it hands the thread back. It was 3,072, which
+     made the bake 223 separate timer round trips on the male body (measured), and each round trip
+     waits behind whatever else the page is doing. A timer round trip is clamped to about 4 ms even
+     when nothing else is running, so the small stride cost about a second of pure scheduling on a
+     fast machine and far more on a phone that is still streaming the model. 32,768 cuts the count
+     to about 21. Each chunk is still short enough to keep the page drawing. */
+  const RIG_CHUNK = 32768;
   /* v109: the heavy passes that follow a layer landing (materials, the thyroid measurement, the
      spine fit) each yield a frame first, so a phone gets to draw between them instead of holding
      one long task. */
@@ -1756,7 +1763,7 @@ document.addEventListener("DOMContentLoaded", function () {
         const e = 0.01, da = dist[a] + e, db = (b < 0 ? dist[a] : dist[b]) + e;
         const wA = 1 / (da * da * da * da), wB = 1 / (db * db * db * db);
         ia[i] = a; ib[i] = b < 0 ? a : b; wa[i] = wA / (wA + wB);
-        if ((i & 3071) === 3071) { if (onProgress) onProgress((li + i / n) / list.length); await yieldUI(); }
+        if ((i & (RIG_CHUNK - 1)) === (RIG_CHUNK - 1)) { if (onProgress) onProgress((li + i / n) / list.length); await yieldUI(); }
       }
       geo.setAttribute("position", new THREE.BufferAttribute(pl, 3).setUsage(THREE.DynamicDrawUsage));
       if (nor) geo.setAttribute("normal", new THREE.BufferAttribute(nl, 3).setUsage(THREE.DynamicDrawUsage));
@@ -1974,13 +1981,13 @@ document.addEventListener("DOMContentLoaded", function () {
       const v = new THREE.Vector3(), nm = new THREE.Vector3();
       const BAKED = bakedEntry(mn.obj.name || "", pos.count) || (bakedMiss(mn.obj.name || "", pos.count), null);
       __L("body-mesh " + (mn.obj.name || "?") + " baked=" + !!BAKED);
-      const D = new Float32Array(n * ns);
+      const D = BAKED ? null : new Float32Array(n * ns);
       for (let i = 0; i < n; i++) {
         v.fromBufferAttribute(pos, i); pl[3 * i] = v.x; pl[3 * i + 1] = v.y; pl[3 * i + 2] = v.z;
         v.applyMatrix4(rest); pw[3 * i] = v.x; pw[3 * i + 1] = v.y; pw[3 * i + 2] = v.z;
         if (nor) { nm.fromBufferAttribute(nor, i); nl[3 * i] = nm.x; nl[3 * i + 1] = nm.y; nl[3 * i + 2] = nm.z; nm.applyMatrix3(r3).normalize(); nw[3 * i] = nm.x; nw[3 * i + 1] = nm.y; nw[3 * i + 2] = nm.z; }
         if (!BAKED) for (let k = 0; k < ns; k++) D[i * ns + k] = segD(v, segs[k]);
-        if ((i & 3071) === 3071) { if (onProgress) onProgress(((mi + i / n) / meshes.length)); await yieldUI(); }
+        if ((i & (RIG_CHUNK - 1)) === (RIG_CHUNK - 1)) { if (onProgress) onProgress(((mi + i / n) / meshes.length)); await yieldUI(); }
       }
       if (/^gluteal_[lr]$/.test(mn.obj.name || "")) {
         const cc = (window.__cent || (window.__cent = {}));
@@ -1988,10 +1995,17 @@ document.addEventListener("DOMContentLoaded", function () {
         for (let i = 0; i < n; i++) { sx += pw[3 * i]; sy += pw[3 * i + 1]; sz += pw[3 * i + 2]; }
         cc[mn.obj.name] = { n, centroid: [ +(sx / n).toFixed(3), +(sy / n).toFixed(3), +(sz / n).toFixed(3) ], restT: mn.obj.matrixWorld.elements.slice(12, 15).map((v) => +v.toFixed(3)) };
       }
+      /* v324: the segment radii are the fallback path's, and only the fallback path reads them. With a
+         baked entry the distance table above is never filled, so this pass used to scan n*ns zeros for
+         a minimum that was always zero, push one value per vertex into a bucket and sort each bucket:
+         35 MB of allocation across the male body, a 5.3 MB table for one intercostal mesh alone, and a
+         full sort per mesh, all of it thrown away. It now runs only where its result is used. */
+      if (!BAKED) {
       // Segment radius = median distance of the vertices that are nearest to it.
       const buckets = segs.map(() => []);
       for (let i = 0; i < n; i++) { let b = 0; for (let k = 1; k < ns; k++) if (D[i * ns + k] < D[i * ns + b]) b = k; buckets[b].push(D[i * ns + b]); }
       segs.forEach((s2, k) => { const a = buckets[k].sort((x, y) => x - y); s2.r = a.length ? a[a.length >> 1] : 0; s2.n = buckets[k].length; });
+      }
       /* v160: the shoulder band. A vertex's weight for a segment is 1/(max(0, D - seg.r) + 0.006)^6, so the
          arm_upper segment's radius decides how much skin the arm carries. Left as the median distance, the
          deltoid stayed torso-dominant and the shoulder tore open when the arm rose. 0.11 units is the tube
@@ -2020,6 +2034,12 @@ document.addEventListener("DOMContentLoaded", function () {
       for (let i = 0; i < n; i += 4) { const r = REGION_AT(pw[3 * i], pw[3 * i + 1], pw[3 * i + 2]); if (r === "arm") _ra++; else if (r === "leg") _rl++; else _rt++; }
       const meshRegion = (_ra > _rl && _ra > _rt) ? "arm" : (_rl >= _rt ? "leg" : "torso");
       const noArm = (mn.obj.userData.cat !== "Skin") && meshRegion !== "arm";
+      /* v324: the trapezius rule is per mesh, not per vertex, and the transfer pass below reads it. It used
+         to be declared inside the per-vertex loop, so the transfer pass hit a ReferenceError and the whole
+         rig build threw away with "the pose rig could not be built" on any mesh without a baked entry.
+         Measured on the male with the baked file bypassed: the build died on the second mesh at skin_1 and
+         chest_muscles_l, so the fallback path has been dead code that never once produced a rig. */
+      const nameNoArm = /^trapezius/i.test(mn.obj.name || "");
       /* v172: the same rule for the skin, but only where the vertex is unambiguously chest. Measured before
          this: of 772 skin vertices over the anterior chest (y 0.90-1.30, z > 0.05), 462 carried arm influence
          and 248 were arm-dominant, with samples like x -0.11, y 1.27, z 0.05 sitting 72 percent on arm_upper.
@@ -2053,7 +2073,6 @@ document.addEventListener("DOMContentLoaded", function () {
         /* v181: the trapezius is a shoulder-girdle muscle, not an arm muscle, and it must take no arm weight on
            either body. On the male it never crosses the arm band, so this is a no-op there; on the female its
            lateral third does cross it and would otherwise follow the arm and tear at the shoulder. */
-        const nameNoArm = /^trapezius/i.test(mn.obj.name || "");
         const noArmV = (mn.obj.userData.cat !== "Skin") && (!armBoundV || meshRegion === "leg" || nameNoArm);
         for (let k = 0; k < ns; k++) {
           if ((noArmV || vreg === "leg" || (vreg === "torso" && pw[3 * i + 2] > 0.03 && pw[3 * i + 1] < shY - 0.04)) && REGION_OF(segs[k].grp) === "arm") { w[k] = 0; ord[k] = k; continue; }
@@ -2064,7 +2083,7 @@ document.addEventListener("DOMContentLoaded", function () {
         let sum = 0; for (let j = 0; j < SKIN_K; j++) sum += w[ord[j]];
         for (let j = 0; j < SKIN_K; j++) { idx[i * SKIN_K + j] = ord[j]; wt[i * SKIN_K + j] = w[ord[j]] / sum; }
         dom[i] = ord[0];
-        if ((i & 3071) === 3071) { if (onProgress) onProgress(((mi + 0.5 + 0.4 * i / n) / meshes.length)); await yieldUI(); }
+        if ((i & (RIG_CHUNK - 1)) === (RIG_CHUNK - 1)) { if (onProgress) onProgress(((mi + 0.5 + 0.4 * i / n) / meshes.length)); await yieldUI(); }
       }
       geo.setAttribute("position", new THREE.BufferAttribute(pl, 3).setUsage(THREE.DynamicDrawUsage));
       if (nor) geo.setAttribute("normal", new THREE.BufferAttribute(nl, 3).setUsage(THREE.DynamicDrawUsage));
@@ -2099,7 +2118,7 @@ document.addEventListener("DOMContentLoaded", function () {
               if (r0 !== rMine || !side0) { st.crossRegion++; stats.crossRegion = (stats.crossRegion || 0) + 1;
                 if (rMine === "arm" && r0 === "torso") { st.armToTorso++; stats.armToTorso = (stats.armToTorso || 0) + 1; } } } }
           for (let j = 0; j < SKIN_K; j++) { idx[i * SKIN_K + j] = skinRef.idx[q * SKIN_K + j]; wt[i * SKIN_K + j] = skinRef.wt[q * SKIN_K + j]; }
-          if ((i & 3071) === 3071) { if (onProgress) onProgress(((mi + 0.9 + 0.1 * i / n) / meshes.length)); await yieldUI(); }
+          if ((i & (RIG_CHUNK - 1)) === (RIG_CHUNK - 1)) { if (onProgress) onProgress(((mi + 0.9 + 0.1 * i / n) / meshes.length)); await yieldUI(); }
         }
       }
       mn.bskin = { segs: segs.map((s2) => ({ side: s2.side, grp: s2.grp })), idx, wt, pw, nw, Q, count: n };
