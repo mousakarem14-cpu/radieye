@@ -1220,7 +1220,8 @@
           (j.d.info ? '<span class="sub">' + esc(j.d.info) + "</span>" : "") +
           '<button type="button" data-joint="1">Put this joint on the model</button>' +
           '<button type="button" data-jointback="1">All joints</button></div>' +
-          '<p class="dnote">Reference ranges, shown against the joint itself. This panel does not animate the body: the model in this build has no pose rig, so it shows where the joint is and what it should do, not a moving limb.</p>';
+          '<p class="dnote">Reference ranges, shown against the joint itself. To move the joint on the body, open the pose tool in the 3D workspace: it turns the joint with a joystick and shows the sourced limit for that movement.</p>' +
+          '<button type="button" data-pose-door="1">Open the pose tool</button>';
         body.innerHTML = html;
         var jb = body.querySelector("[data-joint]");
         if (jb) jb.onclick = function () { var m = JOINT_MESH[j.id] || []; if (m.length && a && a.selectMany) a.selectMany(m); };
@@ -1715,6 +1716,14 @@
     return true;
   }
 
+  /* v329: every "open the pose tool" button goes through the same route the menu uses, so the landing page
+     never tells a reader that the body cannot be posed while the app beside it poses it. */
+  document.addEventListener("click", function (e) {
+    var b = e.target && e.target.closest ? e.target.closest("[data-pose-door]") : null;
+    if (!b) return;
+    e.preventDefault();
+    try { if (typeof window.open_ === "function") window.open_("poses"); } catch (err) {}
+  });
   function renderLab() {
     var nav = $("labnav"), main = $("labmain"), aside = $("labaside"), a = api();
     if (!nav || !main || !aside) return;
@@ -1735,8 +1744,11 @@
         '<button type="button" data-lab-btn="perf">Lite</button>' +
         '<button type="button" data-lab-btn="reset">Reset view</button></div>';
     } else if (labMode === "pose") {
-      h = '<p class="eyebrow">Pose</p><p class="muted">This model has no pose rig: it is one surface, not a skeleton with joints to turn. ' +
-        'So this mode says that plainly rather than moving a limb that cannot move. Movement, next door, shows where each joint is and what it does.</p>';
+      /* v329: this panel used to say the body could not be posed at all. The app poses it, so the panel is a door
+         to it now. The reference ranges stay where they are, next door. */
+      h = '<p class="eyebrow">Pose</p><p class="muted">The body in the 3D workspace can be posed: open the pose tool, turn a joint with the joystick, ' +
+        'and read the sourced limit for the movement you are making. The reference ranges on this page are the same numbers, without the movement.</p>' +
+        '<button type="button" data-pose-door="1">Open the pose tool</button>';
     } else if (labMode === "condition") {
       var cs = cases();
       h = '<p class="eyebrow">Condition</p><p class="muted">' + cs.length + " worked cases. Open one to put its organ on the body.</p>" +
@@ -1746,7 +1758,8 @@
         }).join("") + "</div>";
     } else if (labMode === "movement") {
       var js = joints();
-      h = '<p class="eyebrow">Movement</p><p class="muted">Reference ranges, with the joint put on the model. No animation: no rig.</p>' +
+      h = '<p class="eyebrow">Movement</p><p class="muted">Reference ranges, with the joint put on the model. To move the joint itself, open the pose tool.</p>' +
+        '<button type="button" data-pose-door="1">Open the pose tool</button>' +
         '<div class="lablist">' + js.map(function (j) {
           return '<div class="labitem"><b>' + esc(j.d.name) + '</b><span class="muted">' +
             (j.d.ranges || []).map(function (r) { return esc(r[0]) + " " + r[1][0] + "-" + r[1][1] + "°"; }).join(" · ") +
