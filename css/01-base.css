@@ -532,7 +532,7 @@
      (#viewer, #tabbar, the organ sheet), not on <html>, because the screens that stay English in
      this slice - cases, ladders, articles - must keep their own reading direction. ---- */
   #viewer[dir="rtl"], #tabbar[dir="rtl"], .msheet[dir="rtl"] {
-    font-family: "Noto Naskh Arabic", "Noto Sans Arabic", "Segoe UI", Tahoma, system-ui, sans-serif;
+    font-family: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, system-ui, sans-serif;
   }
   #viewer[dir="rtl"] *, #tabbar[dir="rtl"] *, .msheet[dir="rtl"] * {
     letter-spacing: 0 !important;
@@ -542,9 +542,9 @@
   .msheet[dir="rtl"] p, .msheet[dir="rtl"] .small, .msheet[dir="rtl"] li { line-height: 1.8; }
   #viewer[dir="rtl"] .chip, #viewer[dir="rtl"] button, #tabbar[dir="rtl"] button,
   .msheet[dir="rtl"] .chip, .msheet[dir="rtl"] button { white-space: nowrap; }
-  #viewer.active[dir="rtl"] #sheet-head::before { content: "أدوات التحكم"; letter-spacing: 0; text-transform: none; font-family: "Noto Naskh Arabic", "Noto Sans Arabic", "Segoe UI", Tahoma, system-ui, sans-serif; }
+  #viewer.active[dir="rtl"] #sheet-head::before { content: "أدوات التحكم"; letter-spacing: 0; text-transform: none; font-family: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, system-ui, sans-serif; }
   /* v181: the same treatment for the rest of the interface, now that every screen is Arabic */
-  #stage[dir="rtl"] { font-family: "Noto Naskh Arabic", "Noto Sans Arabic", "Segoe UI", Tahoma, system-ui, sans-serif; }
+  #stage[dir="rtl"] { font-family: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, system-ui, sans-serif; }
   #stage[dir="rtl"] * { letter-spacing: 0 !important; text-transform: none !important; }
   #stage[dir="rtl"] p, #stage[dir="rtl"] .small, #stage[dir="rtl"] li { line-height: 1.8; }
   #stage[dir="rtl"] .chip, #stage[dir="rtl"] button, #stage[dir="rtl"] .dock-btn { white-space: nowrap; }
