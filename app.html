@@ -22,8 +22,8 @@
   document.documentElement.setAttribute("data-theme-choice", stored);
 })();
 </script>
-<meta name="radieye-build" content="v331 · 2026-12-30 19:13 UTC · 2696774">
-<script>window.RADIEYE_BUILD="v331 · 2026-12-30 19:13 UTC · 2696774";</script>
+<meta name="radieye-build" content="v332 · 2026-12-30 19:18 UTC · db0e964">
+<script>window.RADIEYE_BUILD="v332 · 2026-12-30 19:18 UTC · db0e964";</script>
 <title>RadiEye v230 — Anatomy &amp; Medical Imaging</title>
 <meta name="description" content="Interactive anatomy and medical imaging reference: a 3D body, X-ray, CT, MRI and ultrasound views, and patient positioning. For teaching, not for diagnosis.">
 <link rel="manifest" href="./manifest.webmanifest">
@@ -109,7 +109,7 @@
 window.RADIEYE_A11Y = {
   en: {
     skip: "Skip to main content",
-    map_group: "Body map organs",
+    map_group: "Organ map organs",
     scene_label: "3D anatomy model",
     scene_whole: "whole body",
     scene_isolated: "{name} isolated",
@@ -161,7 +161,7 @@ document.addEventListener("DOMContentLoaded", function () {
   <!-- 1: map -->
   <section class="layer" id="map" data-layer="map">
     <div class="topbar">
-      <div class="title"><span class="eyebrow">Anatomy space</span><b id="map-title">Body map</b></div>
+      <div class="title"><span class="eyebrow">Anatomy space</span><b id="map-title">Organ map</b></div>
       <button class="icon" id="open-menu" type="button" aria-label="Sections">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
       </button>
@@ -170,11 +170,11 @@ document.addEventListener("DOMContentLoaded", function () {
       <span class="scan-tag" id="scan-tag">Colour by system</span>
       <div id="sys-legend" aria-hidden="true" tabindex="-1"></div>
       <span class="hint-pill">Each point opens one organ</span>
-      <svg id="body" viewBox="0 0 200 480" role="group" aria-label="Body map">
+      <svg id="body" viewBox="0 0 200 480" role="group" aria-label="Organ map">
         <ellipse class="sil" cx="100" cy="42" rx="26" ry="31"></ellipse>
         <path class="sil" d="M84 70H116V94C134 98 146 102 150 110C150 130 138 168 136 200C134 226 140 246 144 262L104 276H96L56 262C60 246 66 226 64 200C62 168 50 130 50 110C54 102 66 98 84 94Z"></path>
         <path class="limb" d="M62 112L46 200M46 200L36 290M36 290L32 332M138 112L154 200M154 200L164 290M164 290L168 332M80 262L78 348M78 348L80 440M120 262L122 348M122 348L120 440"></path>
-        <g id="organs" role="group" aria-label="Body map organs"></g>
+        <g id="organs" role="group" aria-label="Organ map organs"></g>
         <line class="scan-line" id="scan-line" x1="30" y1="20" x2="170" y2="20"></line>
       </svg>
     </div>
@@ -267,7 +267,7 @@ document.addEventListener("DOMContentLoaded", function () {
     <p id="scene-live" class="sr-only" aria-live="polite" aria-atomic="true"></p>
     <div class="topbar">
       <button class="icon" data-back type="button" aria-label="Back">←</button>
-      <div class="title"><span class="eyebrow">3D anatomy</span><b id="v-title">Explore the model</b></div>
+      <div class="title"><span class="eyebrow">Movement & positions</span><b id="v-title">Explore the model</b></div>
       <div class="chips" style="margin:0">
         <button class="chip" data-gender="male" aria-pressed="true" type="button">Male</button>
         <!-- v242: the Female body is hidden for now, not removed. Her weights file is not baked, so her rig
@@ -338,6 +338,7 @@ document.addEventListener("DOMContentLoaded", function () {
       <button class="chip" id="v-learning-lab" type="button" title="Progressive quizzes, weak points &amp; functional anatomy">Learning Lab</button>
       <button class="chip" id="v-spotter-btn" type="button" title="Interactive imaging spotter exam">Spotter</button>
 </div>
+      <button class="chip" id="v-labels" type="button" aria-pressed="false" title="Name the organs on the body">Body labels</button>
       <button class="chip" id="v-panel" type="button" title="Shortcut: H">Hide tools</button>
     </div>
     <div class="vpanel">
@@ -1190,7 +1191,7 @@ document.addEventListener("DOMContentLoaded", function () {
   const BASE_TITLE = document.title;
   const ORGAN_HASH = /^#\/organ\/([A-Za-z0-9_-]+)$/;
   const DEEP_ORGAN_ID = (ORGAN_HASH.exec(location.hash || "") || [])[1] || null;
-  const SECTION_LABELS = { ladders: "Modality ladders", positioning: "Imaging positions", physio: "Physiology", topics: "Topics", cases: "Cases", articles: "Articles", progress: "My progress", viewer: "3D anatomy" };
+  const SECTION_LABELS = { ladders: "Modality ladders", positioning: "Imaging positions", physio: "Physiology", topics: "Topics", cases: "Cases", articles: "Articles", progress: "My progress", viewer: "Movement & positions" };
   let lastSection = "the app";
   let errPanel = null;
 
@@ -8115,7 +8116,7 @@ document.addEventListener("DOMContentLoaded", function () {
     $("progress-bar").style.width = pct + "%";
     $("path-bar").style.width = pct + "%";
     $("path-txt").textContent = `${seen.size} of ${ORGANS.length} explored. The path follows the organ list order.`;
-    $("map-title").textContent = seen.size ? "Keep exploring" : "Body map";
+    $("map-title").textContent = seen.size ? "Keep exploring" : "Organ map";
   }
   function layoutMapLabels() {
     const active = !!query || activeSys !== "all" || activeReg !== "all";
@@ -11634,8 +11635,8 @@ window.showRadiEyeToast = function(msg) {
     atlas: { en: "Anatomy atlas",  },
     settings: { en: "Settings",  },
     search: { en: "Search organs",  },
-    map: { en: "Body map",  },
-    viewer: { en: "3D anatomy",  },
+    map: { en: "Organ map",  },
+    viewer: { en: "Movement & positions",  },
     ladders: { en: "Modality ladders",  },
     positioning: { en: "Imaging positions",  },
     physio: { en: "Physiology",  },
@@ -11796,8 +11797,8 @@ window.showRadiEyeToast = function(msg) {
   ];
   /* The tool rows name a screen; the last one is the DICOM page's own measurement tool. */
   var TOOL_LABEL = {
-    viewer: { en: "3D viewer",  },
-    map: { en: "Body map",  },
+    viewer: { en: "Movement & positions",  },
+    map: { en: "Organ map",  },
     dicom: { en: "DICOM",  },
     ladders: { en: "Cross-sections",  },
     positioning: { en: "Positions",  },
@@ -12088,7 +12089,7 @@ window.showRadiEyeToast = function(msg) {
       var openMap = doc.createElement("button");
       openMap.type = "button";
       openMap.className = "sh-btn ghost";
-      openMap.textContent = "Body map";
+      openMap.textContent = "Organ map";
       openMap.addEventListener("click", function () { go("map"); closeDrawers(); });
       b1.appendChild(openMap);
     } else {
@@ -12296,7 +12297,7 @@ window.showRadiEyeToast = function(msg) {
       head = "Interactive 3D";
       tail = cur ? (cur.en) : ("Whole body");
     } else if (screen.key === "map") {
-      head = "Body map";
+      head = "Organ map";
       tail = organs().length + " " + ("organs");
     } else if (screen.key === "organ") {
       if (window.__shPearlFor !== window.RADIEYE_CUR_ORGAN) {
@@ -12527,9 +12528,32 @@ window.showRadiEyeToast = function(msg) {
     }
   }
 
+  /* v332: the named callouts (Heart, Liver, Thorax) belong to anatomy, not to movement. They are off by
+     default on the movement surface and turned on from the More row when a reader wants the body named.
+     The feature is unchanged: while they are up, the skin and muscles are lifted so the organ shows. */
+  function bodyLabelsOn() {
+    try { return localStorage.getItem("radieye_body_labels") === "1"; } catch (e) { return false; }
+  }
+  function setBodyLabels(on) {
+    try { localStorage.setItem("radieye_body_labels", on ? "1" : "0"); } catch (e) {}
+    var b = doc.getElementById("v-labels");
+    if (b) b.setAttribute("aria-pressed", on ? "true" : "false");
+    if (!on) { clearCallouts(); liftOrgans(false); }
+    calloutTick();
+  }
+  function wireBodyLabels() {
+    var b = doc.getElementById("v-labels");
+    if (!b) return;
+    b.setAttribute("aria-pressed", bodyLabelsOn() ? "true" : "false");
+    /* the screen renders more than once, and a listener added each time toggled twice per tap */
+    if (b.dataset.wired === "1") return;
+    b.dataset.wired = "1";
+    b.addEventListener("click", function () { setBodyLabels(!bodyLabelsOn()); });
+  }
   function calloutTick() {
     if (doc.body.classList.contains("dx")) { clearCallouts(); liftOrgans(false); return; }
     if (currentScreen().key !== "viewer") { clearCallouts(); return; }
+    if (!bodyLabelsOn()) { clearCallouts(); liftOrgans(false); return; }
     /* v227: body labels do not line up with the X-ray estimate, so they step aside */
     var br = doc.getElementById("blend-r");
     var onFilm = !!(br && !br.disabled && Number(br.value) > 50);
@@ -12616,7 +12640,8 @@ window.showRadiEyeToast = function(msg) {
   }
   function startCallouts() {
     if (CO.timer) return;
-    liftOrgans(true);
+    /* v332: the lift that makes the organs visible belongs with the labels, so it follows the switch */
+    if (bodyLabelsOn()) liftOrgans(true);
     CO.timer = setInterval(function () {
       if (doc.hidden) return;
       calloutTick();
@@ -12672,7 +12697,7 @@ window.showRadiEyeToast = function(msg) {
     var map = {
       "Modality ladders": T.ladders.ar, "Imaging positions": T.positioning.ar, "Physiology": T.physio.ar,
       "Topics": T.topics.ar, "Cases": T.cases.ar, "Articles": T.articles.ar, "My progress": T.progress.ar,
-      "3D anatomy": T.viewer.ar
+      "Movement & positions": T.viewer.ar
     };
     for (var k in map) if (en.indexOf(k) === 0) return map[k];
     return "";
@@ -12691,7 +12716,7 @@ window.showRadiEyeToast = function(msg) {
     }
     syncPill();
     syncDock();
-    if (s.key === "viewer") { startCallouts(); canvasActions(); } else { stopCallouts(); }
+    if (s.key === "viewer") { wireBodyLabels(); startCallouts(); canvasActions(); } else { stopCallouts(); }
     if (s.key === "map") tidyMapHint();
     if (s.key === "viewer") watchLayers();
     if (s.key === "section") setTimeout(progressRing, 120);
