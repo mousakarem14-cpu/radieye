@@ -22,8 +22,8 @@
   document.documentElement.setAttribute("data-theme-choice", stored);
 })();
 </script>
-<meta name="radieye-build" content="v343 · 2026-12-30 20:08 UTC · 97b17a4">
-<script>window.RADIEYE_BUILD="v343 · 2026-12-30 20:08 UTC · 97b17a4";</script>
+<meta name="radieye-build" content="v344 · 2026-12-30 20:09 UTC · 4be4027">
+<script>window.RADIEYE_BUILD="v344 · 2026-12-30 20:09 UTC · 4be4027";</script>
 <title>RadiEye — Anatomy &amp; Medical Imaging</title>
 <meta name="description" content="Interactive anatomy and medical imaging reference: a 3D body, X-ray, CT, MRI and ultrasound views, and patient positioning. For teaching, not for diagnosis.">
 <link rel="manifest" href="./manifest.webmanifest">
@@ -10394,26 +10394,11 @@ window.showRadiEyeToast = function(msg) {
       if (!feed || typeof feed !== "object") return;
       const seenTitles = new Set((DATA.CASES || []).map((c) => c.title));
       let addedCases = 0;
-      if (Array.isArray(feed.cases)) {
-        feed.cases.forEach((c) => {
-          if (!c || c.status !== "approved" || !c.title || !c.finding || seenTitles.has(c.title)) return;
-          if (c.src && !safeHttps(c.src)) return;
-          if (c.page && !safeHttps(c.page)) return;
-          DATA.CASES.push({
-            title: String(c.title),
-            modality: String(c.modality || "Case"),
-            finding: String(c.finding),
-            normalCompare: String(c.normalCompare || ""),
-            pearl: String(c.pearl || ""),
-            src: c.src ? String(c.src) : "",
-            page: c.page ? String(c.page) : "",
-            source: String(c.source || ""),
-            caption: String(c.caption || c.title)
-          });
-          seenTitles.add(c.title);
-          addedCases++;
-        });
-      }
+      /* v344: the live feed no longer adds clinical cases. It used to push anything in feed.json with
+         status "approved" into DATA.CASES carrying no licence, no licence URL, no attribution and no
+         review state, so one entry added to that file would have put an unreviewed, unlicensed case in
+         front of a student past every gate. Curated cases live in data.json, where the gate sees them;
+         "approved" in the feed means published, not reviewed. */
       /* v181: this loop used to call ORGANS, which is not in scope in this script: it threw a
          ReferenceError on every cold load, the catch below swallowed it, and the articles were
          never set because they come after it. The organ list is exported on window; the block also

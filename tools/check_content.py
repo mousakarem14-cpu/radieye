@@ -63,6 +63,20 @@ for f in ("data.json", "content/feed.json"):
     if re.search(r'"reviewed_on"', text):
         fails.append(f"{f}: the retired field name reviewed_on is still in the file")
 
+
+# Nothing may add curated content at runtime. If a fetch can push a case, an article or a reference
+# into DATA, the gate never sees it and every rule above is bypassed by a network response.
+runtime = []
+for f in ("app.html", "index.html", "js/tools.js"):
+    text = (ROOT / f).read_text(encoding="utf-8")
+    for pat, why in ((r"DATA\.CASES\.push", "pushes a case into DATA at runtime"),
+                     (r"DATA\.CASES\s*=\s*\w+\.concat", "concatenates a second case list onto DATA.CASES"),
+                     (r"feed\.cases", "reads cases from the live feed")):
+        if re.search(pat, text):
+            runtime.append(f"{f}: {why}")
+if runtime:
+    fails.extend(runtime)
+
 if fails:
     print("content gate failed:", file=sys.stderr)
     for m in fails:
