@@ -22,8 +22,8 @@
   document.documentElement.setAttribute("data-theme-choice", stored);
 })();
 </script>
-<meta name="radieye-build" content="v348 · 2026-12-30 20:22 UTC · 4701511">
-<script>window.RADIEYE_BUILD="v348 · 2026-12-30 20:22 UTC · 4701511";</script>
+<meta name="radieye-build" content="v349 · 2026-12-30 20:35 UTC · 8f12a83">
+<script>window.RADIEYE_BUILD="v349 · 2026-12-30 20:35 UTC · 8f12a83";</script>
 <title>RadiEye — Anatomy &amp; Medical Imaging</title>
 <meta name="description" content="Interactive anatomy and medical imaging reference: a 3D body, X-ray, CT, MRI and ultrasound views, and patient positioning. For teaching, not for diagnosis.">
 <link rel="manifest" href="./manifest.webmanifest">
@@ -653,6 +653,14 @@ document.addEventListener("DOMContentLoaded", function () {
     const stated = (e) => LIC.test(Object.values(e).filter((v) => typeof v === "string").join(" "));
     const imgs = DATA.IMAGES || [], cases = DATA.CASES || [];
     const imgOk = imgs.filter(stated).length, caseOk = cases.filter(stated).length;
+    /* v349: say what was actually done, and count cases the same way as images. A word in the prose
+       proves a word is present, not that anyone checked, so "recorded" means a complete record and
+       "checked on the file page" is reserved for the items someone opened and read. */
+    const complete = (e) => !!(e && e.licence && e.licence_url && e.page && (e.attribution || e.source || e.no_credit_required));
+    const onPage = (e) => e && e.license_status === "verified_on_file_page";
+    const stat = (list) => ({ n: list.length, rec: list.filter(complete).length, page: list.filter(onPage).length });
+    const si = stat(imgs), sc = stat(cases);
+    const stillToCheck = (si.n - si.rec) + (sc.n - sc.rec);
     const d = document.createElement("div");
     d.id = "sources-modal";
     d.className = "msheet";
@@ -664,7 +672,7 @@ document.addEventListener("DOMContentLoaded", function () {
         <button type="button" class="chip" id="src-close" style="padding:4px 10px">Close</button>
       </div>
       <p class="small" style="line-height:1.5;margin:0 0 8px"><b>Educational use only.</b> RadiEye is not for clinical diagnosis.</p>
-      <p class="small" style="line-height:1.5;margin:0 0 8px"><b>Clinical review:</b> ${esc2(rev.status || "educational draft")}. ${reviewers.length ? "Reviewed by " + esc2(reviewers.join(", ")) + (rev.reviewed_on ? " on " + esc2(rev.reviewed_on) : "") + "." : "No clinical reviewer has signed off this content yet."}${imgs.length} entries, ${imgOk} with a licence stated in the source, ${imgs.length - imgOk} still need a check. <b>Cases:</b> ${cases.length}, ${caseOk} with a stated licence.</p>
+      <p class="small" style="line-height:1.5;margin:0 0 8px"><b>Clinical review:</b> ${esc2(rev.status || "educational draft")}. ${reviewers.length ? "Reviewed by " + esc2(reviewers.join(", ")) + (rev.reviewed_on ? " on " + esc2(rev.reviewed_on) : "") + "." : "No clinical reviewer has signed off this content yet."}<b>Licences:</b> images ${si.n}, of which ${si.rec} have a licence recorded and the source named (${si.page} checked on the file page). <b>Cases:</b> ${sc.n}, of which ${sc.rec} have a licence recorded and the source named (${sc.page} checked on the file page). ${stillToCheck} still need a check.</p>
       <p class="small" style="line-height:1.5;margin:0 0 8px"><a href="./ATTRIBUTION.md" target="_blank" rel="noopener">Full attribution list (ATTRIBUTION.md)</a></p>
       <p class="small" style="line-height:1.5;margin:0 0 10px"><b>Questions and problems:</b> open the Help chat, bottom right · <a href="#" id="src-report">Report a problem</a></p>
     </div>`;
@@ -675,6 +683,10 @@ document.addEventListener("DOMContentLoaded", function () {
     if (srcRep) srcRep.addEventListener("click", (e) => { e.preventDefault(); openReportProblem("Sources & review"); });
     $("src-close").focus();
   }
+  /* v349: the left rail has its own "Sources & review" control in a different closure, so the
+     panel is published once here rather than being reached for by name from somewhere it is
+     not in scope. */
+  try { window.openRadiEyeSources = openSources; } catch (e) {}
   /* v107: one control, four choices. Dark is the default; "System" follows the device and keeps
      following it while the page is open. */
   const THEMES = [
@@ -12105,7 +12117,9 @@ window.showRadiEyeToast = function(msg) {
     foot.innerHTML = '<p class="sh-note" style="margin:0 0 6px">' + esc(t("disclaimer")) + "</p>";
     var srcBtn = doc.createElement("button");
     srcBtn.type = "button"; srcBtn.className = "sh-btn ghost small"; srcBtn.textContent = t("sources");
-    srcBtn.addEventListener("click", openMenu);
+    /* v349: this control said "Sources & review" and opened the menu, so the panel it promised was
+       unreachable from the rail. It opens the sources panel itself now. */
+     srcBtn.addEventListener("click", function () { if (window.openRadiEyeSources) window.openRadiEyeSources(); else openMenu(); });
     foot.appendChild(srcBtn);
 
     el.right.appendChild(c0);

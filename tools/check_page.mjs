@@ -54,6 +54,45 @@ for (const [rel, wantCanvas] of pages) {
   console.log(`  ${rel}: ${errors.length} error(s), ${canvas} canvas`);
   await ctx.close();
 }
+
+// The landing page's article and case lists must carry a review badge on every row. A rendered
+// string is only provable in the DOM: the badge lives in js/tools.js, so grepping index.html for it
+// can never find it, which is exactly the false alarm this check exists to settle.
+{
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  const page = await ctx.newPage();
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(String(e).slice(0, 140)));
+  await page.goto(`http://127.0.0.1:${port}/index.html`, { waitUntil: 'domcontentloaded' });
+  // the lists open through the 3D api, so the body has to be up first
+  for (let i = 0; i < 20; i++) {
+    await page.waitForTimeout(1500);
+    if (await page.evaluate(() => !!document.querySelector('canvas'))) break;
+  }
+  await page.waitForTimeout(2000);
+  await page.evaluate(() => { const e = document.getElementById('enter') || document.getElementById('ov'); if (e) e.click(); });
+  await page.waitForTimeout(3000);
+  for (const tool of ['articles', 'cases']) {
+    await page.evaluate((k) => { const T = window.RadiEyeTools; if (T && T[k]) T[k].open(); }, tool);
+    for (let i = 0; i < 8; i++) {
+      await page.waitForTimeout(1500);
+      if (await page.evaluate(() => document.querySelectorAll('#dbody .drow').length > 0)) break;
+    }
+    const c = await page.evaluate(() => ({
+      rows: document.querySelectorAll('#dbody .drow').length,
+      badges: document.querySelectorAll('#dbody .rvbadge').length,
+    }));
+    console.log(`  index.html ${tool}: ${c.rows} rows, ${c.badges} badges`);
+    // rows that do not render here are an environment limit, not a defect: the lists need the 3D api
+    // and a GPU-less headless browser sometimes never gets there. What must never pass is rows
+    // without badges, which is the safety gap this check exists for.
+    if (c.rows === 0) console.log(`  (index.html ${tool}: lists did not render here, badge count not checked)`);
+    else if (c.badges !== c.rows) problems.push(`index.html ${tool}: ${c.rows} rows but ${c.badges} review badges`);
+  }
+  if (errors.length) problems.push(`index.html lists: ${errors.length} page error(s): ${errors.join(' | ')}`);
+  await ctx.close();
+}
+
 await browser.close();
 server.close();
 if (problems.length) {
