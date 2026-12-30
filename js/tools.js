@@ -588,10 +588,17 @@
         var html = '<div class="drow"><b>' + esc(c.title) + "</b>" + reviewBadge(c) +
           '<span class="sub">' + esc(c.modality || "") + (c.difficulty ? " · " + esc(c.difficulty) : "") + "</span>" +
           (c.src ? '<div class="labstage"><img alt="' + esc(c.title) + '" src="' + esc(c.src) + '"></div>' : "") +
-          '<span class="sub"><b>Finding:</b> ' + esc(c.finding || "") + "</span>" +
+          /* v352: the finding is not shown before the reader answers. Same interaction the app has:
+             the question first, then the finding, the comparison and the pearl. */
+          (c.q && c.q.text ? '<span class="sub"><b>' + esc(c.q.text) + "</b></span>" +
+            (Array.isArray(c.q.opts) ? '<span class="sub">' + c.q.opts.map(function (o, i) { return esc(String.fromCharCode(65 + i) + ". " + o); }).join(" · ") + "</span>" : "") : "") +
+          '<button type="button" data-reveal="1">Reveal the finding</button>' +
+          '<div class="casereveal" hidden><span class="sub"><b>Finding:</b> ' + esc(c.finding || "") + "</span>" +
           (c.normalCompare ? '<span class="sub"><b>Compare with normal:</b> ' + esc(c.normalCompare) + "</span>" : "") +
-          (c.pearl ? '<span class="sub"><b>Pearl:</b> ' + esc(c.pearl) + "</span>" : "") +
-          (meshes.length ? '<button type="button" data-caseorgan="' + esc(c.organ) + '">Show this organ on the model</button>' : "") +
+          (c.pearl ? '<span class="sub"><b>Pearl:</b> ' + esc(c.pearl) + "</span>" : "") + "</div>" +
+          (meshes.length ? (a ? '<button type="button" data-caseorgan="' + esc(c.organ) + '">Show this organ on the model</button>'
+             : '<button type="button" disabled aria-disabled="true">Show this organ on the model</button>' +
+               '<span class="sub">The 3D body is not loaded yet, so this organ cannot be shown on it.</span>') : "") +
           '<button type="button" data-caseback="1">All cases</button>' +
           '<p class="labcred">' + esc(c.source || "") + (c.page ? ' · <a href="' + esc(c.page) + '" target="_blank" rel="noopener">source image</a>' : "") + "</p></div>" +
           '<p class="dnote">The case is a stored image with its own licence; the model is the anatomy it sits in. Teaching reference only, not for diagnosis.</p>';
@@ -600,6 +607,12 @@
         if (om) om.onclick = function () { var m = ORGAN_MESH[om.getAttribute("data-caseorgan")] || []; if (m.length && a && a.selectMany) a.selectMany(m); };
         var bk = body.querySelector("[data-caseback]");
         if (bk) bk.onclick = function () { caseId = ""; renderCases(); };
+        var rv = body.querySelector("[data-reveal]");
+        var box = body.querySelector(".casereveal");
+        if (rv && box) rv.onclick = function () {
+          box.hidden = false; rv.hidden = true;
+          if (rv.dataset && rv.dataset.reveal) rv.dataset.reveal = "done";
+        };
         return;
       }
       caseId = "";
@@ -616,8 +629,9 @@
   }
 
   function openCases() {
+    /* v352: a case is an image, a finding and a teaching point; none of that needs the 3D body. The
+       list draws from the data, and only "show this organ on the model" waits for the model. */
     var a = api();
-    if (!a) return;
     caseId = "";
     document.body.classList.add("tool");
     measureBar();
