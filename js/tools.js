@@ -1444,6 +1444,10 @@
       /* v247: the picture comes first, under the organ's name, so it is on screen without a
          scroll; the reading text follows it. */
       html += '<div class="shread"><b>' + esc(o.en) + "</b>";
+      /* v299: copy the term, or hear it. Both act on the organ the sheet is showing, and both use the
+         pill row the sheet already styles, so nothing new is loaded to draw them. */
+      html += '<div class="shpills"><button type="button" class="pill" id="sh-copy-term">Copy term</button>' +
+        (("speechSynthesis" in window) ? '<button type="button" class="pill" id="sh-speak">Speak</button>' : "") + "</div>";
       /* the summary line comes before the picture, so the name, what the organ is, and the top of
          its picture are all on screen together on a phone */
       html += '<p class="muted">' + esc(o.sum_en || "") + "</p>";
@@ -1517,6 +1521,43 @@
         renderSheet();
       };
     });
+    /* v299: the two term pills. Copy writes the organ's name to the clipboard with a plain-textarea
+       fallback for browsers that refuse the async API; Speak reads it in the page's language and says
+       so on the pill while it talks. Neither sends anything anywhere. */
+    try {
+    var ct = $("sh-copy-term");
+    if (ct) ct.onclick = function () {
+      var txt = (o && o.en) || "";
+      var done = function (ok) {
+        ct.textContent = ok ? "Copied" : "Copy failed";
+        setTimeout(function () { ct.textContent = "Copy term"; }, 1600);
+      };
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(function () { done(true); }, function () { done(false); });
+        } else {
+          var ta = document.createElement("textarea");
+          ta.value = txt; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+          document.body.appendChild(ta); ta.select();
+          var ok = false;
+          try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+          document.body.removeChild(ta);
+          done(ok);
+        }
+      } catch (e) { done(false); }
+    };
+    var spk = $("sh-speak");
+    if (spk) spk.onclick = function () {
+      try {
+        var u = new SpeechSynthesisUtterance((o && o.en) || "");
+        u.lang = (document.documentElement.getAttribute("lang") === "ar") ? "ar-EG" : "en-US";
+        speechSynthesis.cancel();
+        speechSynthesis.speak(u);
+        spk.textContent = "Speaking";
+        setTimeout(function () { spk.textContent = "Speak"; }, 1400);
+      } catch (e) { spk.textContent = "No voice"; }
+    };
+    } catch (e) {}
     left.querySelectorAll("[data-sh-mode]").forEach(function (b) {
       b.onclick = function () {
         shMode = b.getAttribute("data-sh-mode");
