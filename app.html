@@ -22,8 +22,8 @@
   document.documentElement.setAttribute("data-theme-choice", stored);
 })();
 </script>
-<meta name="radieye-build" content="v335 · 2026-12-30 19:26 UTC · 72a2680">
-<script>window.RADIEYE_BUILD="v335 · 2026-12-30 19:26 UTC · 72a2680";</script>
+<meta name="radieye-build" content="v336 · 2026-12-30 19:30 UTC · b1d4a30">
+<script>window.RADIEYE_BUILD="v336 · 2026-12-30 19:30 UTC · b1d4a30";</script>
 <title>RadiEye — Anatomy &amp; Medical Imaging</title>
 <meta name="description" content="Interactive anatomy and medical imaging reference: a 3D body, X-ray, CT, MRI and ultrasound views, and patient positioning. For teaching, not for diagnosis.">
 <link rel="manifest" href="./manifest.webmanifest">
@@ -377,6 +377,13 @@ document.addEventListener("DOMContentLoaded", function () {
         <div id="ped-home">
           <div class="ped-top"><b>Poses</b><button class="chip" id="ped-open" type="button">Adjust a joint</button></div>
           <div id="ped-grid"></div>
+          <div class="ped-chips" style="margin-top:10px">
+            <button class="chip" type="button" data-anim="shoulder">Raise the arm</button>
+            <button class="chip" type="button" data-anim="elbow">Bend the elbow</button>
+            <button class="chip" type="button" data-anim="neckturn">Turn the neck</button>
+            <button class="chip" type="button" data-anim="lumbar">Bend the lower back</button>
+            <button class="chip" type="button" data-anim="stop">Stop</button>
+          </div>
           <div class="ped-chips" style="margin-top:10px">
             <button class="chip" id="ped-reset0" type="button">Anatomical position</button>
           </div>
@@ -5974,6 +5981,26 @@ document.addEventListener("DOMContentLoaded", function () {
       const a = 0.5 - 0.5 * Math.cos(2 * Math.PI * s / 4);
       return { lsFlex: 170 * a, rsFlex: 170 * a, lElbow: 0, rElbow: 0 };
     },
+    /* v336: commanded movement. One named movement, played once from rest and back, so a reader can
+       watch a joint do what the sourced limit describes instead of dragging to it. The angles are
+       demonstrations inside the sourced range, not limits: the limit line in the joint bar is the
+       sourced number and this never changes it. */
+    shoulder: (s) => {
+      const a = s < 2 ? 0.5 - 0.5 * Math.cos(Math.PI * Math.min(1, s / 2)) : 0.5 + 0.5 * Math.cos(Math.PI * Math.min(1, (s - 2) / 2));
+      return { lsFlex: 90 * a, rsFlex: 0, lElbow: 0, rElbow: 0 };
+    },
+    elbow: (s) => {
+      const a = s < 1.5 ? 0.5 - 0.5 * Math.cos(Math.PI * Math.min(1, s / 1.5)) : 0.5 + 0.5 * Math.cos(Math.PI * Math.min(1, (s - 1.5) / 1.5));
+      return { lElbow: 120 * a, lsFlex: 0, rsFlex: 0, rElbow: 0 };
+    },
+    neckturn: (s) => {
+      const a = s < 1.5 ? 0.5 - 0.5 * Math.cos(Math.PI * Math.min(1, s / 1.5)) : 0.5 + 0.5 * Math.cos(Math.PI * Math.min(1, (s - 1.5) / 1.5));
+      return { nRot: 45 * a, nFlex: 0, nLat: 0 };
+    },
+    lumbar: (s) => {
+      const a = s < 2 ? 0.5 - 0.5 * Math.cos(Math.PI * Math.min(1, s / 2)) : 0.5 + 0.5 * Math.cos(Math.PI * Math.min(1, (s - 2) / 2));
+      return { lFlex: 40 * a, tFlex: 0, nFlex: 0 };
+    },
     breathe: (s) => {
       const a = 0.5 - 0.5 * Math.cos(2 * Math.PI * s / 4); // about 15 breaths a minute
       return { tFlex: -2 * a, tLat: 0 };
@@ -6506,12 +6533,24 @@ document.addEventListener("DOMContentLoaded", function () {
   function jPick(mv, sex) {
     if (!mv || !mv.records || !mv.records.length) return null;
     var adult = /adult|20-44|20-40|18|45-69|9-19|all/i;
+    /* v337: the body is a young adult model and the app collects no age from the reader, so the band is
+       matched against that stated age instead of falling through to whichever record came first. A record
+       whose band contains the age wins; the bar prints the band it is showing either way, so a reader of a
+       different age is never handed a number without being told which band it came from. */
+    var MODEL_AGE = 25;
+    var covers = function (band) {
+      var m = /^(\d+)\s*-\s*(\d+)$/.exec(String(band || "").trim());
+      if (m) return MODEL_AGE >= +m[1] && MODEL_AGE <= +m[2];
+      var o = /^(\d+)\+$/.exec(String(band || "").trim());
+      return !!(o && MODEL_AGE >= +o[1]);
+    };
     var rank = function (r) {
       var s = 0;
       if (r.sex === sex) s += 40; else if (r.sex === "all") s += 20;
       if (/adult/i.test(r.age_band || "")) s += 12;
       if (/^(20-44|20-40)$/.test(r.age_band || "")) s += 8;
       if (adult.test(r.age_band || "")) s += 2;
+      if (covers(r.age_band)) s += 30;
       if (r.side === "left") s += 1;
       return s;
     };
@@ -6575,7 +6614,7 @@ document.addEventListener("DOMContentLoaded", function () {
     var bits = [lim.unit === "mm" ? (Math.round(lim.value * 10) / 10) + " mm" : Math.round(lim.value) + "°"];
     if (lim.state === "arc") bits.push(jt("total arc, not a one-way limit"));
     bits.push((r.sex === "all" ? jt("all adults") : r.sex === "female" ? jt("female") : jt("male")) +
-              (r.age_band ? ", " + r.age_band : "") + (r.n ? ", n=" + r.n : ""));
+              (r.age_band ? ", " + jt("age band") + " " + r.age_band : "") + (r.n ? ", n=" + r.n : ""));
     return bits.join(" · ");
   }
 
@@ -6836,7 +6875,20 @@ document.addEventListener("DOMContentLoaded", function () {
       }).join("");
       return head + body;
     }).join("");
-    jEls.list.innerHTML = html;
+    /* v337: commanded movement, on the surface a phone actually shows. The joint list is the dock's
+       visible panel, so the four movements sit at its top and play themselves once, from rest and back. */
+    var MV = [["shoulder", "Raise the arm"], ["elbow", "Bend the elbow"], ["neckturn", "Turn the neck"], ["lumbar", "Bend the lower back"]];
+    var mv = '<button type="button" class="jgrp" data-mv="1">' + esc(jt("Movements")) + '<i>' + esc(jt("plays itself")) + "</i><em>" + MV.length + "</em></button>" +
+      MV.map(function (m) { return '<button type="button" class="jrow" data-play="' + m[0] + '">' + esc(m[1]) + "</button>"; }).join("");
+    jEls.list.innerHTML = mv + html;
+    jEls.list.querySelectorAll("[data-play]").forEach(function (b) {
+      b.addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        var k = b.getAttribute("data-play");
+        try { if (typeof startAnim === "function") startAnim(k); } catch (e) {}
+        if (jEls.toggle && jEls.toggle.close) { try { jEls.toggle.close(); } catch (e) {} }
+      });
+    });
     jEls.list.querySelectorAll("[data-g]").forEach(function (b) {
       b.addEventListener("click", function () {
         var g = b.getAttribute("data-g");
