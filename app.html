@@ -22,8 +22,8 @@
   document.documentElement.setAttribute("data-theme-choice", stored);
 })();
 </script>
-<meta name="radieye-build" content="v319 · 2026-12-30 16:44 UTC · 2685aa7">
-<script>window.RADIEYE_BUILD="v319 · 2026-12-30 16:44 UTC · 2685aa7";</script>
+<meta name="radieye-build" content="v320 · 2026-12-30 16:45 UTC · 77015a1">
+<script>window.RADIEYE_BUILD="v320 · 2026-12-30 16:45 UTC · 77015a1";</script>
 <title>RadiEye v230 — Anatomy &amp; Medical Imaging</title>
 <meta name="description" content="Interactive anatomy and medical imaging reference: a 3D body, X-ray, CT, MRI and ultrasound views, and patient positioning. For teaching, not for diagnosis.">
 <link rel="manifest" href="./manifest.webmanifest">
@@ -3173,8 +3173,9 @@ document.addEventListener("DOMContentLoaded", function () {
          background above the bar. The reservation is taken once per pose screen, so the plate's
          height no longer depends on what the status line is saying. */
       if (document.documentElement.getAttribute("data-poses") === "1") {
-        if (!window.__poseStripReserve) window.__poseStripReserve = strip;
-        strip = window.__poseStripReserve;
+        /* on this screen the status line is drawn at the top of the plate, so reserving room for it at
+           the foot only left a band of background above the bar: the plate fills its block instead */
+        strip = 0;
       }
       const full = host.clientHeight;
       const h = Math.max(80, full - strip);
