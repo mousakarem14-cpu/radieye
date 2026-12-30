@@ -22,8 +22,8 @@
   document.documentElement.setAttribute("data-theme-choice", stored);
 })();
 </script>
-<meta name="radieye-build" content="v311 · 2026-12-30 09:11 UTC · 97186b3">
-<script>window.RADIEYE_BUILD="v311 · 2026-12-30 09:11 UTC · 97186b3";</script>
+<meta name="radieye-build" content="v312 · 2026-12-30 09:15 UTC · 7f92d64">
+<script>window.RADIEYE_BUILD="v312 · 2026-12-30 09:15 UTC · 7f92d64";</script>
 <title>RadiEye v230 — Anatomy &amp; Medical Imaging</title>
 <meta name="description" content="Interactive anatomy and medical imaging reference: a 3D body, X-ray, CT, MRI and ultrasound views, and patient positioning. For teaching, not for diagnosis.">
 <link rel="manifest" href="./manifest.webmanifest">
@@ -4214,16 +4214,26 @@ document.addEventListener("DOMContentLoaded", function () {
         const bar = document.getElementById("pose-progress");
         const paint = (p2) => {
           const pc = Math.round(Math.max(0, Math.min(1, p2)) * 100);
+          lastPc = pc;
           if (msg) { msg.classList.add("loading"); msg.style.setProperty("--p", pc + "%"); msg.textContent = "Preparing the pose tools… " + pc + "%"; }
-          if (bar) { bar.hidden = false; bar.textContent = "Building the pose rig… " + pc + "%"; }
+          if (bar) { bar.hidden = false; bar.textContent = "Building the pose rig… " + pc + "%" + elapsedWord(); }
         };
+        let lastPc = 0;
+        const startedAt = Date.now();
+        const elapsedWord = () => { const s = Math.round((Date.now() - startedAt) / 1000); return s >= 2 ? " · " + s + "s" : ""; };
+        let tick = null;
         paint(0);
+        tick = setInterval(() => { if (bar && !bar.hidden && !bar.querySelector("button")) bar.textContent = "Building the pose rig… " + lastPc + "%" + elapsedWord(); }, 1000);
         return new Promise((res) => requestAnimationFrame(() => setTimeout(async () => {
           /* v257: a body whose rig never finished used to sit there with a progress line and nothing
              else said. The limit is measured rather than guessed: at 390 with the CPU throttled to a
              quarter speed the female rig took 5.6 s, so 12 s sits above twice the slow case and only
              fires where the build really has not finished. */
-          const RIG_LIMIT_MS = 12000;
+          /* v311: the 12 s limit turned a slow phone into a dead tool. It is now 45 s, it shows
+             seconds elapsed as well as a percentage so a slow build looks alive, and when it does
+             run out the line carries a Try again button instead of leaving the sliders off for the
+             session. The late-finish restore below is unchanged. */
+          const RIG_LIMIT_MS = 45000;
           /* v268: the rig is either building, finished, timed out on this device, or failed on this
              model. The status line used to collapse the first three into the last one, so a slow
              device was reported as a model that cannot be posed. */
@@ -4235,10 +4245,21 @@ document.addEventListener("DOMContentLoaded", function () {
           if (!timedOut) { try { window.__rigState = ok ? "ok" : "failed"; } catch (e) {} }
           if (timedOut) {
             try { window.__rigState = "timeout"; } catch (e) {}
-            const line = "Pose tools are not available on this device: the rig did not finish in " +
+            const line = "The pose tools are taking longer than usual on this device: the rig did not finish in " +
               Math.round(RIG_LIMIT_MS / 1000) + " seconds.";
             if (window.RadiEyeJoint && window.RadiEyeJoint.note) window.RadiEyeJoint.note(line);
             document.querySelectorAll("#pose-sliders input[type=range]").forEach((r) => { r.disabled = true; });
+            /* v311: recoverable. The tools can be asked for again without reloading the page. */
+            if (bar) {
+              bar.hidden = false;
+              bar.textContent = line + " ";
+              const again = document.createElement("button");
+              again.type = "button";
+              again.textContent = "Try again";
+              again.style.cssText = "margin-left:8px;padding:4px 10px;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;font:inherit;cursor:pointer";
+              again.addEventListener("click", () => { bar.hidden = true; bar.textContent = ""; preparePose(); });
+              bar.appendChild(again);
+            }
             /* if it does finish late, the tools come back rather than staying off for the session */
             build.then((done) => {
               if (!done) return;
@@ -4250,10 +4271,11 @@ document.addEventListener("DOMContentLoaded", function () {
             msg.classList.remove("loading"); msg.style.removeProperty("--p");
             /* v136: only the model can say whether the pose tools work, so nothing is claimed before it is up */
             msg.textContent = ok ? "Drag to rotate · pinch or scroll to zoom"
-              : (timedOut ? "Pose tools are not available on this device: the rig did not finish in " + Math.round(RIG_LIMIT_MS / 1000) + " seconds."
+              : (timedOut ? "The pose tools are taking longer than usual on this device: the rig did not finish in " + Math.round(RIG_LIMIT_MS / 1000) + " seconds. Try again below."
                 : (window.__modelReady ? "Pose tools are not available for this model." : "Preparing the model…"));
           }
-          if (bar) { bar.hidden = true; bar.textContent = ""; }
+          if (bar && !timedOut) { bar.hidden = true; bar.textContent = ""; }
+          if (tick) { clearInterval(tick); tick = null; }
           res(ok);
         }, 0)));
       },
@@ -5765,7 +5787,7 @@ document.addEventListener("DOMContentLoaded", function () {
     if (rigOk === false) {
       var rs = window.__rigState || "untried";
       if (rs === "timeout") {
-        vStatus.textContent = "Pose tools are not available on this device: the rig did not finish in 12 seconds.";
+        vStatus.textContent = "The pose tools are taking longer than usual on this device: the rig did not finish in 45 seconds.";
         vStatus.classList.add("err");
       } else if (rs === "failed") {
         vStatus.textContent = "Pose tools are not available for this model.";
