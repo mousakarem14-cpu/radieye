@@ -22,8 +22,8 @@
   document.documentElement.setAttribute("data-theme-choice", stored);
 })();
 </script>
-<meta name="radieye-build" content="v317 · 2026-12-30 16:15 UTC · 7e9486a">
-<script>window.RADIEYE_BUILD="v317 · 2026-12-30 16:15 UTC · 7e9486a";</script>
+<meta name="radieye-build" content="v318 · 2026-12-30 16:42 UTC · 7b5f754">
+<script>window.RADIEYE_BUILD="v318 · 2026-12-30 16:42 UTC · 7b5f754";</script>
 <title>RadiEye v230 — Anatomy &amp; Medical Imaging</title>
 <meta name="description" content="Interactive anatomy and medical imaging reference: a 3D body, X-ray, CT, MRI and ultrasound views, and patient positioning. For teaching, not for diagnosis.">
 <link rel="manifest" href="./manifest.webmanifest">
@@ -3167,7 +3167,15 @@ document.addEventListener("DOMContentLoaded", function () {
       const vs = document.getElementById("viewer-status");
       /* v136: the status line has its own strip at the foot of the plate, so the model is sized to
          end above it instead of being drawn behind it. */
-      const strip = vs && vs.offsetHeight ? vs.offsetHeight : 0;
+      let strip = vs && vs.offsetHeight ? vs.offsetHeight : 0;
+      /* v318: on the poses screen the strip's height changes when the joint strip opens (a longer
+         line wraps), and subtracting the live height shrank the plate by 34 px and left a band of
+         background above the bar. The reservation is taken once per pose screen, so the plate's
+         height no longer depends on what the status line is saying. */
+      if (document.documentElement.getAttribute("data-poses") === "1") {
+        if (!window.__poseStripReserve) window.__poseStripReserve = strip;
+        strip = window.__poseStripReserve;
+      }
       const full = host.clientHeight;
       const h = Math.max(80, full - strip);
       if (!w || !h) return;
@@ -6535,6 +6543,16 @@ document.addEventListener("DOMContentLoaded", function () {
          the lower part of the plate, so --jbar is the bar's own space in both states and the plate's
          height never changes when the strip opens or closes. */
       document.documentElement.style.setProperty("--jbar", barH + "px");
+      /* v318: the plate's own block ends at the bar's top edge, so there is never a band of background
+         between the plate and the bar, open or closed. */
+      try {
+        var pwrap = document.querySelector(".pose-plate-wrap");
+        if (pwrap) {
+          var wr = pwrap.getBoundingClientRect();
+          var hp = Math.max(180, Math.round(barTop - wr.top));
+          if (Math.abs(pwrap.offsetHeight - hp) > 1) pwrap.style.height = hp + "px";
+        }
+      } catch (e) {}
     } catch (e) {}
   }
   function jKey(axis) {
