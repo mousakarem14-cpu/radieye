@@ -51,6 +51,10 @@ html body #wstill #wstillimg{object-position:50% 0%}
 #menu > #mc{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:14px;margin:0}
 #menu > #bubbles{margin-inline:auto}
 /* v327: the sheet is a one-column grid, centred by the container rather than by auto margins inside a
-   flex line, so its width is the width it declares and nothing else on the line can shift it. */
-#menu{display:grid!important;grid-template-columns:1fr;justify-items:center;align-content:center}
+   flex line, so its width is the width it declares and nothing else on the line can shift it.
+   v327a: no !important here. display:grid!important outranked #menu[hidden]{display:none} in d3.css, so
+   the close button set hidden and the menu stayed on screen: on v327 the tile sheet could not be closed
+   at all and covered every section. The selector excludes the hidden state instead, which is a stronger
+   match than d3.css's #menu{display:flex} without touching the rule that hides it. */
+#menu:not([hidden]){display:grid;grid-template-columns:1fr;justify-items:center;align-content:center}
 #menu > #bubbles{justify-self:center}
