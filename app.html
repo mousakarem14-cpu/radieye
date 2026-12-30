@@ -22,9 +22,9 @@
   document.documentElement.setAttribute("data-theme-choice", stored);
 })();
 </script>
-<meta name="radieye-build" content="v332 · 2026-12-30 19:18 UTC · db0e964">
-<script>window.RADIEYE_BUILD="v332 · 2026-12-30 19:18 UTC · db0e964";</script>
-<title>RadiEye v230 — Anatomy &amp; Medical Imaging</title>
+<meta name="radieye-build" content="v333 · 2026-12-30 19:20 UTC · 9a6e032">
+<script>window.RADIEYE_BUILD="v333 · 2026-12-30 19:20 UTC · 9a6e032";</script>
+<title>RadiEye — Anatomy &amp; Medical Imaging</title>
 <meta name="description" content="Interactive anatomy and medical imaging reference: a 3D body, X-ray, CT, MRI and ultrasound views, and patient positioning. For teaching, not for diagnosis.">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
@@ -1177,7 +1177,9 @@ document.addEventListener("DOMContentLoaded", function () {
   document.querySelectorAll("[data-open]").forEach((b) => b.addEventListener("click", () => go(b.dataset.open)));
 
   /* ---------- v80: sharing, contact, and the visible error state ---------- */
-  const APP_VERSION = "v230";
+  /* v333: this was a hand-typed version that had not moved since the spring, while the build line showed
+     the current one. It reads the build line the page already carries instead of keeping a second copy. */
+  const APP_VERSION = ((window.RADIEYE_BUILD || (document.querySelector('meta[name="radieye-build"]') || {}).content || "").split(" \u00b7 ")[0]) || "RadiEye";
   /* v107: share links follow the page they are made on, so a preview build shares preview links
      and the live site shares live links. Falls back to the published URL if the origin is odd. */
   const SITE_URL = (function () {
