@@ -154,8 +154,10 @@ function pageUrl(hash) {
   catch (e) { return "../index.html" + hash; }
 }
 
-function addSrc(id, title, url, lic, kind, sec) {
-  if (!SRC[id]) SRC[id] = { t: title, url: url, lic: lic, kind: kind || "site", sec: sec || "" };
+function addSrc(id, title, url, lic, kind, sec, tAr) {
+  /* t_ar is the title the site itself carries in Arabic, empty when it has none: the panel shows
+     it in Arabic and falls back to the title the data does have, never to a name made up here */
+  if (!SRC[id]) SRC[id] = { t: title, t_ar: tAr || "", url: url, lic: lic, kind: kind || "organ", sec: sec || "" };
   return id;
 }
 
@@ -193,7 +195,8 @@ function buildPassages(data, feed) {
   var OWN = "RadiEye's own text";
   ARNAME = {};
   (data.ORGANS || []).forEach(function (o) {
-    var id = addSrc("organ:" + o.id, o.en || o.id, pageUrl("#/organ/" + encodeURIComponent(o.id)), OWN, "site", "Organ sheet");
+    var arName = typeof o.ar === "string" ? o.ar : ((o.ar && o.ar.en) || "");
+    var id = addSrc("organ:" + o.id, o.en || o.id, pageUrl("#/organ/" + encodeURIComponent(o.id)), OWN, "organ", "Organ sheet", arName);
     /* the Arabic the student types: the organ's own name, the dictionary's synonyms and wording */
     var aliases = ((self.AR_ALIAS && self.AR_ALIAS[o.id]) || []).slice();
     var term = self.AR_TERMS && self.AR_TERMS[o.id];
@@ -209,14 +212,14 @@ function buildPassages(data, feed) {
   });
   (data.CASES || []).forEach(function (c, i) {
     var id = addSrc("case:" + i, c.title || ("Case " + (i + 1)),
-      pageUrl("#/case/" + encodeURIComponent(c.title || "")), OWN, "site", "Clinical case");
+      pageUrl("#/case/" + encodeURIComponent(c.title || "")), OWN, "case", "Clinical case", c.title_ar || "");
     addSent(c.finding, id, "Clinical case \u00b7 finding");
     addSent(c.normalCompare, id, "Clinical case \u00b7 normal for comparison");
     addSent(c.pearl, id, "Clinical case \u00b7 teaching point");
   });
   Object.keys(data.TOPICS || {}).forEach(function (k) {
     var v = data.TOPICS[k] || {};
-    var id = addSrc("topic:" + k, v.name || k, pageUrl("#/topic/" + encodeURIComponent(k)), OWN, "site", "Topic");
+    var id = addSrc("topic:" + k, v.name || k, pageUrl("#/topic/" + encodeURIComponent(k)), OWN, "topic", "Topic", v.ar || "");
     addSent(v.summary, id, "Topic");
     addSent(v.notes, id, "Topic \u00b7 notes");
   });
@@ -226,7 +229,7 @@ function buildPassages(data, feed) {
     /* an item that points at someone else's work where no licence was established is a link, not text */
     if (/^external source/i.test(a.licence || "")) return;
     var id = addSrc("article:" + a.id, a.title || a.id, pageUrl("#/read/" + encodeURIComponent(a.id)),
-      a.licence ? ("Licence: " + a.licence) : OWN, "site", "Article");
+      a.licence ? ("Licence: " + a.licence) : OWN, "article", "Article", a.title_ar || "");
     addSent(a.summary_en, id, "Article \u00b7 summary");
     addSent(a.summary_ar, id, "Article \u00b7 Arabic summary", "ar");
     (a.body || []).forEach(function (b) {
@@ -367,7 +370,7 @@ function answer(q) {
   }
   var sources = srcOrder.map(function (id) {
     var s = SRC[id] || {};
-    return { id: id, t: s.t || "", url: s.url || "", lic: s.lic || "", sec: s.sec || "" };
+    return { id: id, t: s.t || "", t_ar: s.t_ar || "", kind: s.kind || "", url: s.url || "", lic: s.lic || "", sec: s.sec || "" };
   });
   return {
     ok: picked.length > 0,

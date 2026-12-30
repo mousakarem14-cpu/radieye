@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="radieye-build" content="v320 · 2026-12-30 16:45 UTC · 77015a1">
-<script>window.RADIEYE_BUILD="v320 · 2026-12-30 16:45 UTC · 77015a1";</script>
+<meta name="radieye-build" content="v321 · 2026-12-30 16:56 UTC · eeadaee">
+<script>window.RADIEYE_BUILD="v321 · 2026-12-30 16:56 UTC · eeadaee";</script>
 <title>RadiEye Anatomy</title>
 <script>
 /* one mark, one still, both chosen from the theme already on <html> before anything is fetched */
@@ -338,7 +338,7 @@ function screenIn(s){
  const el=document.querySelector(SCREEN_SEL[s]||"#home");if(!el)return;
  el.classList.remove("scr-in");void el.offsetWidth;el.classList.add("scr-in");
  el.addEventListener("animationend",function(){el.classList.remove("scr-in")},{once:true})}
-function go(s){screen=s;if(s=="anat"){need3D();resetLayers()}const v={welcome:"w",home:"h",anat:""}[s];document.body.className=v===undefined?"x"+(s=="search"?" find":" list"):v;
+function go(s){screen=s;if(s=="home"||s=="welcome"){try{clearPageHash()}catch(e){}}if(s=="anat"){need3D();resetLayers()}const v={welcome:"w",home:"h",anat:""}[s];document.body.className=v===undefined?"x"+(s=="search"?" find":" list"):v;
  if(ctlRef){ctlRef.autoRotate=s=="welcome"&&!matchMedia("(prefers-reduced-motion: reduce)").matches;ctlRef.autoRotateSpeed=1.2}
  if(s!="anat"){measuring=false;$("angle").setAttribute("aria-pressed",false);stopSweep(true)}
  if(v===undefined){title();if(GROUPS[s]){$("list").replaceChildren(...GROUPS[s].map(k=>btn(k,()=>open_(k))),...(s=="tools"?[btn(SEX=="male"?"female":"male",()=>location.search="?sex="+(SEX=="male"?"female":"male"))]:[]));$("list").scrollTop=0;requestAnimationFrame(listCue)}}
@@ -395,7 +395,7 @@ function open_(k){
  if(window.RadiEyeTools&&window.RadiEyeTools[k]&&window.RadiEye3D){frNote("");go("anat");window.RadiEyeTools[k].open();return}
  legacyOpen(k);
 }
-$("fx").onclick=()=>{$("fr").hidden=true;frNote("");frame.src="about:blank";paused=false;document.body.classList.remove("frtool")};
+$("fx").onclick=()=>{$("fr").hidden=true;frNote("");frame.src="about:blank";paused=false;document.body.classList.remove("frtool");try{clearPageHash()}catch(e){}};
 addEventListener("keydown",e=>{if(e.key!="Escape")return;if(!$("fr").hidden)$("fx").click();else if(document.body.classList.contains("tool")&&window.RadiEyeTools){const T=window.RadiEyeTools;Object.keys(T).forEach(k=>{try{T[k].close&&T[k].close()}catch(e){}})}});
 let resetView=()=>{},stopSweep=()=>{};
 addEventListener("pointerdown",e=>{const b=e.target.closest&&e.target.closest("button");if(!b||b.disabled)return;const r=b.getBoundingClientRect(),d=document.createElement("span");d.className="rip";d.style.left=(e.clientX-r.left)+"px";d.style.top=(e.clientY-r.top)+"px";b.appendChild(d);setTimeout(()=>d.remove(),650)});
@@ -442,6 +442,8 @@ const coreBtn=$("core");if(coreBtn)coreBtn.onclick=()=>{go("search");$("q").valu
 $("sbtn").onclick=()=>{go("search");$("q").value="";list()};
 /* v253: the search overlay closes the way a panel should: a button, and Escape */
 function closeSearch(){if(screen!=="search")return false;$("q").value="";sHits=[];paintHits();go(pick?"anat":"home");return true}
+/* v306b: the route is the open page, so it goes when the page goes */
+$("qclose")&&$("qclose").addEventListener("click",function(){try{clearPageHash()}catch(e){}});
 $("qclose")&&($("qclose").onclick=closeSearch);
 let list=()=>{};$("q").oninput=()=>{list();askSearch()};
 /* v239: the same box also searches the content, off the main thread. The worker indexes
@@ -490,8 +492,18 @@ function paintHits(){var h=$("hits");if(!h)return;
    opens from the address bar, so a link in an answer can be copied, shared and reopened cold:
    #/organ/<id>, #/read/<article id>, #/case/<case title>, #/topic/<topic key>. A tap opens the
    page here instead of reloading the site; the href is still a real link if the panel cannot open. */
+/* v306b: the address follows the page a source opened, so the reader can share or reload the page
+   they are on; closing the page takes the route back out, so a reload lands where the reader is. */
+function pageHash(kind,id){return "#/"+kind+"/"+encodeURIComponent(id)}
+function setPageHash(kind,id){
+ var h=pageHash(kind,id);
+ try{if(location.hash!==h)history.replaceState(null,"",location.pathname+location.search+h)}catch(e){}}
+function clearPageHash(){
+ if(!/^#\/(organ|read|case|topic)\//.test(location.hash||""))return;
+ try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}}
 function openPage(kind,id){
  if(!id&&kind!=="positions")return false;
+ setPageHash(kind,id);
  if(kind==="organ"){
   try{window.RadiEyeShared&&window.RadiEyeShared.set({organ:id})}catch(e){}
   try{window.RadiEyeSelectOrgan&&window.RadiEyeSelectOrgan(id)}catch(e){}
