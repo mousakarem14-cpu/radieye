@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="radieye-build" content="v355 · 2026-12-30 21:06 UTC · fe3bac7">
-<script>window.RADIEYE_BUILD="v355 · 2026-12-30 21:06 UTC · fe3bac7";</script>
+<meta name="radieye-build" content="v356 · 2026-12-30 21:11 UTC · 4ccb18f">
+<script>window.RADIEYE_BUILD="v356 · 2026-12-30 21:11 UTC · 4ccb18f";</script>
 <title>RadiEye Anatomy</title>
 <script>
 /* one mark, one still, both chosen from the theme already on <html> before anything is fetched */
@@ -381,9 +381,11 @@ function frNote(text){
  }catch(e){}
 }
 /* the tool's own page, used when the one model is not up: same route as before v240 */
-/* v355 (flag): ?keepframe=1 holds the tool frame alive instead of blanking it, and tells it to pause
-   while it is hidden. Off by default until the five-cycle table says it earns its place. */
-const KEEPFRAME=/[?&]keepframe=1\b/.test(location.search);
+/* v356: the tool frame is kept alive and paused instead of being blanked. It earned the default on the
+   served site: documents, DOM nodes and listeners flat over five open/close cycles, heap 8.6 to 8.9 MB
+   against 8.5 to 10.4 with about:blank, and model requests per open down from 6-7 to zero after the
+   first. ?keepframe=0 restores the old behaviour for comparison. */
+const KEEPFRAME=!/[?&]keepframe=0\b/.test(location.search);
 function legacyOpen(k){
  stopSweep(true);paused=true;closeTools();document.body.classList.add("frtool");
  $("ft").textContent=t(k);$("ft").dataset.t=k;
