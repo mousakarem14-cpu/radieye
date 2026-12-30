@@ -56,6 +56,16 @@ if _gate.returncode != 0:
     sys.stderr.write(_gate.stderr)
     sys.exit("refusing to stamp: the example licence gate failed")
 
+# The page check: the built pages must load and run. v347 shipped for fifteen minutes throwing
+# ReferenceError while every byte-level check passed, so "verified" now means the page ran.
+try:
+    _page = subprocess.run(["node", str(ROOT / "tools" / "check_page.mjs")], capture_output=True, text=True, timeout=240)
+    if _page.returncode != 0:
+        sys.stderr.write(_page.stdout + _page.stderr)
+        sys.exit("refusing to stamp: the built pages do not load cleanly")
+except FileNotFoundError:
+    sys.stderr.write("check_page: node is not available here, the page check is a required manual step\n")
+
 VERSION = "v%d" % (commit_ordinal() + LABEL_OFFSET)
 
 META = re.compile(r'<meta name="radieye-build" content="[^"]*">\n?')
