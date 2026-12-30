@@ -44,6 +44,13 @@ if _sync.returncode != 0:
 
 # The content gate runs before anything is stamped: a build that cannot state the licence of every
 # teaching example must not get a version number, because that number is what makes it shippable.
+# The gate proves itself before it is trusted: every rule is injected into a scratch copy and must
+# fire, so a rule that quietly stops matching is caught the same day rather than the day it lets
+# something through.
+_selftest = subprocess.run([sys.executable, str(ROOT / "tools" / "check_content.py"), "--selftest"], capture_output=True, text=True)
+if _selftest.returncode != 0:
+    sys.stderr.write(_selftest.stdout + _selftest.stderr)
+    sys.exit("refusing to stamp: the content gate self-test failed")
 _gate = subprocess.run([sys.executable, str(ROOT / "tools" / "check_content.py")], capture_output=True, text=True)
 if _gate.returncode != 0:
     sys.stderr.write(_gate.stderr)
