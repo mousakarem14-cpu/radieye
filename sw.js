@@ -72,7 +72,7 @@ const CORE = [
   "./fonts/ibm-plex-sans-arabic-600-latin.woff2",
   "./fonts/ibm-plex-sans-arabic-700-arabic.woff2",
   "./fonts/ibm-plex-sans-arabic-700-latin.woff2",
-  "./fonts/inter-400-latin.woff2",
+  "./fonts/inter-var-latin.woff2",
   "./fonts/jetbrains-mono-latin.woff2",
   "./vendor/three/three.module.js",
   "./vendor/three/addons/controls/OrbitControls.js",

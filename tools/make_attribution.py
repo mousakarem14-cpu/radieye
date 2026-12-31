@@ -53,5 +53,11 @@ for c in data.get("CASES", []):
 lines += [""]
 if unverified:
     lines += ["## Needs a licence check before publishing", "", ", ".join(sorted(set(unverified))), ""]
+lines += ["", "## Fonts", "",
+          "- **Inter**, The Inter Project Authors (https://github.com/rsms/inter), SIL Open Font License 1.1.",
+          "  One variable file, `fonts/inter-var-latin.woff2`, subset to the latin ranges the site uses and carrying",
+          "  the weight axis 100-900. The full licence text is `fonts/Inter-OFL-1.1.txt`. Source of the file:",
+          "  https://rsms.me/inter/font-files/InterVariable.woff2, subset with fontTools.",
+          "- **IBM Plex Sans Arabic**, IBM, SIL Open Font License 1.1, in `fonts/`.", ""]
 (ROOT / "ATTRIBUTION.md").write_text("\n".join(lines), encoding="utf-8")
 print("ATTRIBUTION.md written;", len(data.get("IMAGES", [])), "images,", len(data.get("CASES", [])), "cases;", len(set(unverified)), "organs need a licence check")

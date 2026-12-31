@@ -2317,11 +2317,9 @@ html[data-theme="light"] body.sh{
   --sh-shadow-soft: rgba(14, 26, 38, .05);
   --sh-card-shadow: 0 1px 2px rgba(14, 26, 38, .05), 0 10px 26px rgba(14, 26, 38, .06);
 }
-/* v358: the four Inter files were byte-identical (sha256 b7d69bafd070, 48,260 bytes each), so the
-   page downloaded the same bytes up to four times and every weight rendered at 400 with the browser
-   faking bold. One declaration covers every weight until the variable font lands: same rendering as
-   before, one download instead of four. */
-@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url("../fonts/inter-400-latin.woff2") format("woff2");unicode-range:U+0000-00FF, U+2000-206F, U+2190-21BB;}
+/* v365: one Inter variable font, weights 100-900, latin range. The four static files were
+   byte-identical, so every weight rendered at 400 with the browser faking bold. */
+@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url("../fonts/inter-var-latin.woff2") format("woff2");unicode-range:U+0000-00FF, U+2000-206F, U+2190-21FF, U+2212;}
 
 /* v337: the Arabic subset. Without this block the family named for Arabic covered Latin only
    (U+0000-00FF), so every Arabic character fell through to the device font. */
