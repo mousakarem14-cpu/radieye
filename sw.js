@@ -75,9 +75,6 @@ const CORE = [
   "./fonts/ibm-plex-sans-arabic-700-arabic.woff2",
   "./fonts/ibm-plex-sans-arabic-700-latin.woff2",
   "./fonts/inter-400-latin.woff2",
-  "./fonts/inter-500-latin.woff2",
-  "./fonts/inter-600-latin.woff2",
-  "./fonts/inter-700-latin.woff2",
   "./fonts/jetbrains-mono-latin.woff2",
   "./vendor/three/three.module.js",
   "./vendor/three/addons/controls/OrbitControls.js",
@@ -94,8 +91,6 @@ const CORE = [
   "./models/v86/male-skin-plain.glb",
   "./models/v86/female-skin-plain.glb",
   // v296: the rig's weights, gzipped. 544 KB in the model cache instead of 10.5 MB of JSON at rig time.
-  "./models/v86/weights-v172-male.json.gz",
-  "./models/v86/weights-v172-female.json.gz",
 ];
 
 const MODELS = CORE.filter((u) => u.indexOf("./models/") === 0);

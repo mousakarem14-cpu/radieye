@@ -3896,7 +3896,7 @@
       "type": "image",
       "title": "Left paramedian L4-L5 disc herniation",
       "owner": "None required. Optional courtesy credit: \"MRI of a left paramedian L4-L5 disc herniation, ",
-      "url": "assets/cases/case-1.png",
+      "url": "assets/cases/case-1.webp",
       "licence": "CC0 1.0",
       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
       "licence_verified": "Crossref and publisher page, 2026-12-22",
@@ -3905,7 +3905,7 @@
       "attribution_shown": "licence and attribution shown in the case panel",
       "status": "clean",
       "action": "",
-      "note": "re-hosted in the repo at assets/cases/case-1.png"
+      "note": "re-hosted in the repo at assets/cases/case-1.webp"
     },
     {
       "id": "disc-case-2",

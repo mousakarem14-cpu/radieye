@@ -2,8 +2,8 @@
 /* v231: one self-hosted mono, latin only, OFL (JetBrains Mono, variable 400-700 in one file).
    It carries the eyebrow, counter and code labels; a system mono stays behind it. */
 @font-face{font-family:"RadiEye Mono";font-style:normal;font-weight:400 700;font-display:swap;src:url("../fonts/jetbrains-mono-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+2190-21FF,U+2212}
-@font-face{font-family:"RadiEye Sans";font-weight:400;font-display:swap;src:url("../fonts/inter-400-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+2190-21FF,U+2212}
-@font-face{font-family:"RadiEye Sans";font-weight:600;font-display:swap;src:url("../fonts/inter-600-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+2190-21FF,U+2212}
+/* v358: one file, every weight - the 400 and 600 files were the same bytes. */
+@font-face{font-family:"RadiEye Sans";font-weight:100 900;font-display:swap;src:url("../fonts/inter-400-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+2190-21FF,U+2212}
 :root{--ui:"RadiEye Sans",Inter,system-ui,sans-serif;--mono:"RadiEye Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
  --bg:#0b1016;--bg2:#121a22;--glass:rgba(16,24,32,.78);--line:rgba(127,201,220,.16);--acc:#7fc9dc;--acc2:#b5483e;--txt:#eef3f5;--mut:#8fa3b1;--warn:#fbbf24;--ok:#34d399;--bad:#f87171;
  --obs-bg:var(--bg);--obs-bg2:var(--bg2);--obs-surface:#161f29;--obs-glass:var(--glass);--obs-line:rgba(148,163,184,.16);--obs-line-strong:rgba(127,201,220,.36);

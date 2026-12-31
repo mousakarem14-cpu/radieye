@@ -14,7 +14,7 @@ root = pathlib.Path(__file__).resolve().parent.parent
 html_path = root / "index.html"
 html = html_path.read_text(encoding="utf-8")
 
-og_img = f'{base}icons/og-image.png'
+og_img = f'{base}og-image.png'
 html, n = re.subn(
     r'<meta property="og:image" content="[^"]*">',
     f'<meta property="og:image" content="{og_img}">',
