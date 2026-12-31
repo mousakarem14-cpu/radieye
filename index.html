@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="radieye-build" content="v367 · 2026-12-31 10:34 UTC · 3af1f1e">
-<script>window.RADIEYE_BUILD="v367 · 2026-12-31 10:34 UTC · 3af1f1e";</script>
+<meta name="radieye-build" content="v368 · 2026-12-31 11:20 UTC · 613dd43">
+<script>window.RADIEYE_BUILD="v368 · 2026-12-31 11:20 UTC · 613dd43";</script>
 <title>RadiEye Anatomy</title>
 <script>
 /* one mark, one still, both chosen from the theme already on <html> before anything is fetched */
@@ -906,14 +906,17 @@ const marks=new THREE.Group();S.add(marks);let P=[];
  /* the selected part's own rectangle on screen: its projected vertices, trimmed of stray
     outliers, so the field encloses the part itself and not the empty corners of its box */
  const _bp=new THREE.Vector3(),_bv=new THREE.Vector3();
- const bandOf=o=>{const xs=[],ys=[];
+ /* v368: a frame can be one part or several (a chest is both rib cages, an elbow is two bones),
+   so the band takes a list and pools their vertices */
+const bandOf=o=>{const xs=[],ys=[];const objs=(Array.isArray(o)?o:[o]).filter(Boolean);
+  if(!objs.length)return null;
   const put=()=>{_bv.copy(_bp).project(cam);const px=(_bv.x+1)/2*innerWidth,py=(1-_bv.y)/2*innerHeight;
    if(isFinite(px)&&isFinite(py)){xs.push(px);ys.push(py)}};
-  o.updateWorldMatrix(true,true);
-  o.traverse(m=>{const g=m.isMesh&&m.geometry&&m.geometry.attributes&&m.geometry.attributes.position;if(!g)return;
-   const pos=g,step=Math.max(1,Math.floor(pos.count/600));
-   for(let i=0;i<pos.count;i+=step){_bp.set(pos.getX(i),pos.getY(i),pos.getZ(i)).applyMatrix4(m.matrixWorld);put()}});
-  if(!xs.length){const bb=new THREE.Box3().setFromObject(o);
+  objs.forEach(ob=>{ob.updateWorldMatrix(true,true);
+   ob.traverse(m=>{const g=m.isMesh&&m.geometry&&m.geometry.attributes&&m.geometry.attributes.position;if(!g)return;
+    const pos=g,step=Math.max(1,Math.floor(pos.count/600));
+    for(let i=0;i<pos.count;i+=step){_bp.set(pos.getX(i),pos.getY(i),pos.getZ(i)).applyMatrix4(m.matrixWorld);put()}})});
+  if(!xs.length){const bb=new THREE.Box3();objs.forEach(ob=>bb.expandByObject(ob));
    for(const x of[bb.min.x,bb.max.x])for(const y of[bb.min.y,bb.max.y])for(const z of[bb.min.z,bb.max.z]){_bp.set(x,y,z);put()}}
   if(!xs.length)return null;
   /* 2nd and 98th percentile: a handful of stray vertices cannot stretch the field */
@@ -1036,16 +1039,23 @@ const marks=new THREE.Group();S.add(marks);let P=[];
   setLayer:(k,v)=>{const b=document.querySelector('#sheet [data-t="'+k+'"]');if(b&&(b.getAttribute("aria-pressed")=="true")!=!!v)b.click()},
   camera:()=>({pos:cam.position.toArray(),target:ctl.target.toArray()}),
   /* the projection's own view, framed on the part in hand; layers are left exactly as they are */
-  project:(az,el,name,key)=>{
-   const focus=name?(typeof name=="string"?parts.get(name):name):(iso||pick);
-   const box=focus?new THREE.Box3().setFromObject(focus):null;
+  /* v368: name is the projection's own frame - a part name or a list of them. It is framed close,
+     because a wrist is a wrist whatever else is on screen; with no name the old loose framing stays,
+     so tapping a part on the model still behaves as it did. */
+project:(az,el,name,key,pad)=>{
+   let focus=null,box=null;
+   if(Array.isArray(name)){const list=name.map(n=>typeof n=="string"?parts.get(n):n).filter(Boolean);focus=list.length?list:null}
+   else focus=name?(typeof name=="string"?parts.get(name):name):(iso||pick);
+   if(focus){box=new THREE.Box3();
+    if(Array.isArray(focus)){focus.forEach(o=>box.expandByObject(o));if(box.isEmpty())box=null}
+    else box.setFromObject(focus)}
    const target=box?box.getCenter(new THREE.Vector3()):ctl.target.clone();
    const r=box?Math.max(.1,box.getSize(new THREE.Vector3()).length()):1;
    /* framed so the part reads with its surroundings, and on a phone it sits above the drawer */
-   const d=Math.max(2.6,Math.min(9,Math.max(r*4.2,fitDistance(r)))),A=az*PI/180,E=(el||0)*PI/180;
+   const d=(name?Math.max(.5,Math.min(6,fitDistance(r)*1.15)):Math.max(2.6,Math.min(9,Math.max(r*4.2,fitDistance(r)))))*(pad>0?pad:1),A=az*PI/180,E=(el||0)*PI/180;
    const aim=target.clone();const fo=frameOffset(d);aim.x-=fo.x;aim.y-=fo.y;frameD=d;
    goal={t:aim,p:aim.clone().add(new THREE.Vector3(Math.sin(A)*Math.cos(E),Math.sin(E),Math.cos(A)*Math.cos(E)).multiplyScalar(d))};
-   bandFocus=focus||null;if(!(sv>0))setSweep(1,true);if(key)SCENE.set({projection:key},"model");return true},
+   bandFocus=(Array.isArray(focus)?focus[0]:focus)||null;if(!(sv>0))setSweep(1,true);if(key)SCENE.set({projection:key},"model");return true},
   collimate:()=>bandFocus?bandOf(bandFocus):null,
   /* v232: 3D imaging. The modality changes the weighting of the one accumulation pass;
      with nothing selected the field covers the whole body instead of a part. */

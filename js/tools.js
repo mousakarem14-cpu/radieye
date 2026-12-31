@@ -21,6 +21,28 @@
     elbow: ["elbowap"], wrist: ["wristpa"], hand: ["obl"], lumbar: ["lumbarap", "latlumbar"],
     abdomen: ["abdoerect"], pelvis: ["ap"], knee: ["kneeap", "kneelat"], ankle: ["apankle"]
   };
+  /* What each projection frames. These are the model's own mesh names (checked against
+     RadiEye3D.parts()), a list where a region is more than one mesh: a chest is both rib cages,
+     an elbow is the humerus and the forearm, an ankle is the foot and the lower leg.
+     The first name also leads the collimation band (the film follows one mesh), so each list
+     starts with the mesh that represents the region itself. pad widens the frame slightly. */
+  var FRAME = {
+    pa: { names: ["spine_thoracic", "ribs_l", "ribs_r"], pad: 0.9 },
+    lat: { names: ["spine_thoracic", "ribs_l", "ribs_r"], pad: 0.9 },
+    obl: { names: ["spine_thoracic", "ribs_l", "ribs_r"], pad: 0.9 },
+    axial: { names: ["spine_cervical"], pad: 1.0 },
+    shoulderap: { names: ["scapula_l", "humerus_l"], pad: 0.95 },
+    clavap: { names: ["clavicle_l", "scapula_l"], pad: 0.95 },
+    elbowap: { names: ["forearm_l", "humerus_l"], pad: 0.95 },
+    wristpa: { names: ["hand_l", "forearm_l"], pad: 0.95 },
+    lumbarap: { names: ["spine_lumbar"], pad: 0.95 },
+    latlumbar: { names: ["spine_lumbar"], pad: 0.95 },
+    abdoerect: { names: ["abdominal_muscles", "liver"], pad: 0.9 },
+    ap: { names: ["pelvis"], pad: 0.95 },
+    kneeap: { names: ["patella_l"], pad: 1.0 },
+    kneelat: { names: ["patella_l"], pad: 1.0 },
+    apankle: { names: ["foot_l", "lower_leg_l"], pad: 0.9 }
+  };
   /* Part name (the model's own mesh name) to the regions it can be imaged in. */
   var PARTS = [
     [/^(ribs|lung|chest_muscles|intercostals|breast)_/, ["chest"]],
@@ -122,7 +144,14 @@
   function apply(k) {
     var a = api(), v = VIEW[k] || [0, 0], p = EX && EX[k];
     if (!a) return;
-    a.project(v[0], v[1], null, k);
+    /* v368: a projection frames its own region. This passed null, so project() fell back to whatever
+       was selected - and with nothing selected it framed the default camera, which put "PA WRIST" over
+       a picture of the pelvis and left five others on an empty frame. A projection means a projection,
+       so the region is passed every time, whatever the reader has selected. */
+    var f = FRAME[k] || {}, have = [];
+    try { have = (a.parts() || []).map(function (x) { return x.name; }); } catch (e) { have = []; }
+    var names = (f.names || []).filter(function (n) { return have.indexOf(n) >= 0; });
+    a.project(v[0], v[1], names.length ? names : null, k, f.pad || 0);
     var r = $("read");
     if (r && p) r.textContent = p.title + " · collimated";
     render();
