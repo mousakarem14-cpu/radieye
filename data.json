@@ -4622,7 +4622,7 @@
     "ans": 0,
     "exp": "The pleural line and absent markings only say there is air in the pleural space. Tension is the pressure: the mediastinum is pushed to the other side. Without shift it is a simple pneumothorax, however large."
    },
-   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Pneumothorax_CXR.jpg?width=960",
+   "src": "assets/cases/case-6.webp",
    "page": "https://commons.wikimedia.org/wiki/File:Pneumothorax_CXR.jpg",
    "source": "Wikimedia Commons (CC BY-SA 2.5)",
    "caption": "Left tension pneumothorax with absent lung markings and mediastinal shift",
@@ -4662,7 +4662,7 @@
     "ans": 0,
     "exp": "An epidural haematoma is arterial and strips the dura from bone, so it is lens-shaped and cannot cross a suture where the dura is tethered. A subdural is venous, spreads along the surface and crosses sutures but stops at the falx."
    },
-   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/EpiduralHematoma.jpg?width=960",
+   "src": "assets/cases/case-7.webp",
    "page": "https://commons.wikimedia.org/wiki/File:EpiduralHematoma.jpg",
    "source": "James Heilman, MD · Wikimedia Commons (CC BY-SA 4.0)",
    "caption": "Non-contrast head CT showing acute epidural hematoma with skull fracture",
@@ -4701,7 +4701,7 @@
     "ans": 0,
     "exp": "Obstruction distends the bowel upstream of the block, so the loops are central and the levels sit at different heights, while the colon beyond is empty. Ileus distends everything, colon included, without a transition."
    },
-   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/1._Bowel-obstruction-x-ray.jpg?width=960",
+   "src": "assets/cases/case-8.webp",
    "page": "https://commons.wikimedia.org/wiki/File:1._Bowel-obstruction-x-ray.jpg",
    "source": "Igboeze · Wikimedia Commons (CC BY-SA 4.0)",
    "caption": "Abdominal radiograph showing dilated bowel loops with air-fluid levels",
@@ -4740,7 +4740,7 @@
     "ans": 0,
     "exp": "Blood in the subdural space spreads freely over the hemisphere, so it crosses sutures and is stopped only by the dural reflections, the falx and the tentorium. The lens shape that respects sutures belongs to the epidural."
    },
-   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Ct-scan_of_the_brain_with_an_subdural_hematoma.jpg?width=960",
+   "src": "assets/cases/case-9.webp",
    "page": "https://commons.wikimedia.org/wiki/File:Ct-scan_of_the_brain_with_an_subdural_hematoma.jpg",
    "source": "Lucien Monfils · Wikimedia Commons (CC BY-SA 3.0)",
    "caption": "Head CT showing acute crescent-shaped subdural hematoma",
@@ -4779,7 +4779,7 @@
     "ans": 0,
     "exp": "The clot itself is the filling defect. A wedge-shaped peripheral opacity is Hampton's hump, an indirect sign of infarction, and a raised right-to-left ventricular ratio reports strain rather than the clot."
    },
-   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Pulmonary_embolism_CTPA.JPEG?width=960",
+   "src": "assets/cases/case-10.webp",
    "page": "https://commons.wikimedia.org/wiki/File:Pulmonary_embolism_CTPA.JPEG",
    "source": "Myat & Ahsan · Wikimedia Commons (CC BY 2.0)",
    "caption": "CT pulmonary angiography (CTPA) confirming saddle pulmonary embolism",
@@ -4818,7 +4818,7 @@
     "ans": 0,
     "exp": "Free air rises to the highest point, which is under the diaphragm, and it outlines the outside of the bowel rather than sitting inside it. The gastric bubble is inside the stomach, and a horizontal line in the liver is not air."
    },
-   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Pneumoperitoneum_chest_X-ray.jpg?width=960",
+   "src": "assets/cases/case-11.webp",
    "page": "https://commons.wikimedia.org/wiki/File:Pneumoperitoneum_chest_X-ray.jpg",
    "source": "Bill Rhodes · Wikimedia Commons (CC BY 2.0)",
    "caption": "Erect chest radiograph showing free air beneath the diaphragm (pneumoperitoneum)",
@@ -4857,7 +4857,7 @@
     "ans": 0,
     "exp": "A normal appendix is under 6 mm and compressible. Wall thickening over 2 mm, fat stranding and an appendicolith support the diagnosis, but the diameter is the number to quote."
    },
-   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/CT_scan_of_the_abdomen_showing_acute_appendicitis.jpg?width=960",
+   "src": "assets/cases/case-12.webp",
    "page": "https://commons.wikimedia.org/wiki/File:CT_scan_of_the_abdomen_showing_acute_appendicitis.jpg",
    "source": "Cerevisae · Wikimedia Commons (CC BY-SA 4.0)",
    "caption": "Abdominal CT demonstrating enlarged appendix suggestive of acute appendicitis",
@@ -4896,7 +4896,7 @@
     "ans": 0,
     "exp": "Stones alone are common and prove nothing. The diagnosis needs inflammation: a wall over 3 mm, fluid around the gallbladder, and focal tenderness over it during the scan."
    },
-   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Acute_cholecystitis_as_seen_on_ultrasound_axial_view.jpg?width=960",
+   "src": "assets/cases/case-13.webp",
    "page": "https://commons.wikimedia.org/wiki/File:Acute_cholecystitis_as_seen_on_ultrasound_axial_view.jpg",
    "source": "Cerevisae · Wikimedia Commons (CC BY-SA 4.0)",
    "caption": "Ultrasound axial view showing gallbladder wall thickening and gallstones",
@@ -4935,7 +4935,7 @@
     "ans": 0,
     "exp": "The scaphoid is fed from its distal end, so a break at the waist cuts off the proximal pole. That is why a tender scaphoid with a normal film is immobilised and re-imaged rather than discharged."
    },
-   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/X-ray_of_scaphoid_fracture.png?width=960",
+   "src": "assets/cases/case-14.webp",
    "page": "https://commons.wikimedia.org/wiki/File:X-ray_of_scaphoid_fracture.png",
    "source": "Gilo1969 · Wikimedia Commons (CC BY 3.0)",
    "caption": "Wrist radiograph demonstrating a fracture across the scaphoid waist",
@@ -4974,7 +4974,7 @@
     "ans": 0,
     "exp": "Fat floats on blood. Marrow fat only reaches the joint through broken bone, so a lipohaemarthrosis on a horizontal-beam lateral is a fracture sign even when the fracture line is not visible."
    },
-   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Lipohemarthrosis.png?width=960",
+   "src": "assets/cases/case-15.webp",
    "page": "https://commons.wikimedia.org/wiki/File:Lipohemarthrosis.png",
    "source": "Doc James · Wikimedia Commons (CC BY-SA 3.0)",
    "caption": "Horizontal-beam lateral knee radiograph showing fat-fluid level (lipohemarthrosis)",
@@ -5014,7 +5014,7 @@
     "ans": 0,
     "exp": "The silhouette sign localises by what disappears. The right middle lobe touches the right heart border, so the border goes. A lower-lobe process erases the hemidiaphragm instead."
    },
-   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Lobaerpneumonie_rechter_Oberlappen_89W_-_CR_pa_-_001.jpg?width=960",
+   "src": "assets/cases/case-16.webp",
    "page": "https://commons.wikimedia.org/wiki/File:Lobaerpneumonie_rechter_Oberlappen_89W_-_CR_pa_-_001.jpg",
    "source": "Hellerhoff · Wikimedia Commons (CC BY-SA 4.0)",
    "caption": "PA chest radiograph: homogeneous consolidation of the right upper lobe with air bronchograms, the lobar pneumonia pattern.",
@@ -5053,7 +5053,7 @@
     "ans": 0,
     "exp": "Treatment thins the blood, so bleeding must be excluded first, and CT does that within minutes. Early ischaemia may show only loss of grey-white differentiation; the infarct itself is seen on diffusion MRI."
    },
-   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/CT_Brain_MCA_Infarct.jpg?width=960",
+   "src": "assets/cases/case-17.webp",
    "page": "https://commons.wikimedia.org/wiki/File:CT_Brain_MCA_Infarct.jpg",
    "source": "Lucien Monfils · Wikimedia Commons (CC BY-SA 4.0)",
    "caption": "Axial non-contrast head CT: hypodensity in the left middle cerebral artery territory with loss of the grey-white boundary, an established MCA infarct.",
@@ -5127,7 +5127,7 @@
     "ans": 0,
     "exp": "Non-contrast CT finds almost every stone whatever its composition, shows obstruction and gives the alternative diagnosis. Plain film misses radiolucent stones; ultrasound is the first choice in pregnancy and in children."
    },
-   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/3mmstone.png?width=960",
+   "src": "assets/cases/case-18.webp",
    "page": "https://commons.wikimedia.org/wiki/File:3mmstone.png",
    "source": "James Heilman, MD · Wikimedia Commons (CC BY-SA 3.0)",
    "caption": "Axial non-contrast CT at the level of the kidneys: a 3 mm high-attenuation calculus in the left kidney, marked with an arrow.",
@@ -5166,7 +5166,7 @@
     "ans": 0,
     "exp": "The Y shows the glenoid as the centre of the Y. In an anterior dislocation the head moves forward and down, usually under the coracoid. Centred on the glenoid is the normal shoulder."
    },
-   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/AnterDisAP.png?width=960",
+   "src": "assets/cases/case-19.webp",
    "page": "https://commons.wikimedia.org/wiki/File:AnterDisAP.png",
    "source": "James Heilman, MD · Wikimedia Commons (CC BY-SA 4.0)",
    "caption": "AP shoulder radiograph: the humeral head lies anteriorly and inferiorly, subcoracoid, and the glenoid is empty.",
@@ -5205,7 +5205,7 @@
     "ans": 0,
     "exp": "Colles is dorsal: the distal fragment tilts and shifts backwards, giving the dinner-fork shape. Volar angulation is a Smith fracture, the reverse injury."
    },
-   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Colles%27_Fracture_of_Radius.jpg?width=960",
+   "src": "assets/cases/case-20.webp",
    "page": "https://commons.wikimedia.org/wiki/File:Colles%27_Fracture_of_Radius.jpg",
    "source": "Lucien Monfils · Wikimedia Commons (CC BY-SA 4.0)",
    "caption": "PA and lateral wrist radiographs: distal radius fracture with dorsal angulation and displacement, the Colles pattern.",
