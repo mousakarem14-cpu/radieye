@@ -14,16 +14,16 @@ const CORE = [
   "./js/tools.js", "./js/misses.js", "./js/sheet-toggle.js", "./js/dicom.js", "./js/shared-state.js",
   "./data.json",
   "./joint-limits.json",
-  "./js/v217-dissect.js",
+  "./js/dissect.js",
   "./css/app.css", "./perf.js",
-  "./js/v192-bar.js",
-  "./js/v194-card.js",
-  "./js/v195-card.js",
-  "./js/v202-find.js",
+  "./js/bar.js",
+  "./js/card-steps.js",
+  "./js/card-order.js",
+  "./js/find.js",
   "./js/store.js",
-  "./v107-modes.js",
-  "./v108-joints.js",
-  "./v169-panel.js",
+  "./js/modes.js",
+  "./js/joints.js",
+  "./js/panel.js",
   "./dicom-viewer.html",
   "./articles.js",
   "./content/feed.json",
@@ -39,7 +39,7 @@ const CORE = [
   "./icons/logo-mark-light.png",
   "./icons/logo-full-dark.png", "./icons/logo-full-light.png", "./css/identity.css", "./css/identity-screens.css", "./css/tracks.css", "./css/model-first.css", "./js/tracks.js", "./screenshots/body-still.png",
   "./css/d3.css",
-  "./css/23-v253.css",
+  "./css/frame.css",
   "./js/ar-dicts.js",
   "./js/feedback.js",
   "./css/feedback.css",
@@ -84,12 +84,14 @@ const CORE = [
   "./vendor/dicom/codec-loader.js",
   "./css/studio-theme.css",
   "./js/home-link.js",
-  "./v175-ladders.js",
+  "./js/ladders.js",
   // v87: a profile that has only ever opened the male body still gets the female skin offline,
   // and either plain skin (no decoder needed) if the compressed layers cannot be read.
   "./models/v86/female-skin.glb",
   "./models/v86/male-skin-plain.glb",
   "./models/v86/female-skin-plain.glb",
+  "./models/v86/weights-v172-male.json.gz",
+  "./models/v86/weights-v172-female.json.gz",
   // v296: the rig's weights, gzipped. 544 KB in the model cache instead of 10.5 MB of JSON at rig time.
 ];
 
@@ -120,11 +122,11 @@ self.addEventListener("activate", (e) => {
 
 // Files that change with every release. Everything else this app ships (models, vendor
 // libraries, icons) is versionless, so it stays cache first.
-const APP_FILES = ["", "index.html", "app.html", "dicom-viewer.html", "articles.js", "perf.js", "v107-modes.js", "v108-joints.js", "v169-panel.js", "content/feed.json", "data.json", "joint-limits.json", "manifest.webmanifest", "sw.js",
+const APP_FILES = ["", "index.html", "app.html", "dicom-viewer.html", "articles.js", "perf.js", "js/modes.js", "js/joints.js", "js/panel.js", "content/feed.json", "data.json", "joint-limits.json", "manifest.webmanifest", "sw.js",
   /* these change with every release too: serving them cache-first against a fresh shell is
      exactly how a page ends up half old and half new, which reads to a visitor as broken */
   "js/tools.js", "js/misses.js", "js/sheet-toggle.js", "js/shared-state.js", "js/tables.js", "js/tracks.js", "js/dicom.js", "js/ar-dicts.js", "css/identity.css", "css/app.css", "css/d3.css", "css/model-first.css", "css/tracks.css",
-  "css/23-v253.css", "css/feedback.css", "js/feedback.js",
+  "css/frame.css", "css/feedback.css", "js/feedback.js",
   "welcome-390.webp", "welcome-1280.webp", "welcome-390-light.webp", "welcome-1280-light.webp",
   "welcome-390.jpg", "welcome-1280.jpg", "welcome-390-light.jpg", "welcome-1280-light.jpg",
   "icons/logo-dark.webp", "icons/logo-light.webp"];

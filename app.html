@@ -22,8 +22,8 @@
   document.documentElement.setAttribute("data-theme-choice", stored);
 })();
 </script>
-<meta name="radieye-build" content="v362 · 2026-12-31 02:26 UTC · 95de2b7">
-<script>window.RADIEYE_BUILD="v362 · 2026-12-31 02:26 UTC · 95de2b7";</script>
+<meta name="radieye-build" content="v363 · 2026-12-31 05:55 UTC · ac07b53">
+<script>window.RADIEYE_BUILD="v363 · 2026-12-31 05:55 UTC · ac07b53";</script>
 <title>RadiEye — Anatomy &amp; Medical Imaging</title>
 <meta name="description" content="Interactive anatomy and medical imaging reference: a 3D body, X-ray, CT, MRI and ultrasound views, and patient positioning. For teaching, not for diagnosis.">
 <link rel="manifest" href="./manifest.webmanifest">
@@ -75,10 +75,10 @@
 <link rel="stylesheet" href="./css/tracks.css">
 <!-- v107: opt-in performance overlay, only when the page is opened with ?perf=1 -->
 <script>if(/[?&]perf=1\b/.test(location.search)){var _ps=document.createElement("script");_ps.src="./perf.js";_ps.defer=true;document.head.appendChild(_ps);}</script>
-<script src="./v107-modes.js" defer></script>
-<script src="./v108-joints.js" defer></script>
-<script src="./v169-panel.js" defer></script>
-<script src="./v175-ladders.js" defer></script>
+<script src="./js/modes.js" defer></script>
+<script src="./js/joints.js" defer></script>
+<script src="./js/panel.js" defer></script>
+<script src="./js/ladders.js" defer></script>
 
 
 <script id="sh-theme-boot">try{var t=localStorage.getItem("radieye_theme");document.documentElement.setAttribute("data-theme",(!t||t==="system"||t==="night")?"dark":t);}catch(e){document.documentElement.setAttribute("data-theme","dark");}</script>
@@ -11507,10 +11507,10 @@ window.showRadiEyeToast = function(msg) {
   });
 })();
 </script>
-<script src="./js/v192-bar.js"></script>
-<script src="./js/v194-card.js"></script>
-<script src="./js/v195-card.js"></script>
-<script src="./js/v202-find.js" defer></script>
+<script src="./js/bar.js"></script>
+<script src="./js/card-steps.js"></script>
+<script src="./js/card-order.js"></script>
+<script src="./js/find.js" defer></script>
 <script id="sh-js">
 /* ============================================================================
    RadiEye v217 — application shell behaviour
@@ -14048,8 +14048,8 @@ window.showRadiEyeToast = function(msg) {
 
 </script>
 <script src="./js/sheet-toggle.js"></script>
-<script src="js/v209-mobile-tools.js"></script>
-<script src="js/v217-dissect.js"></script>
+<script src="js/mobile-tools.js"></script>
+<script src="js/dissect.js"></script>
 <script>
 /* v224: fetch the 3D library (not the models) once the page is idle, unless data saver or a slow link is on. */
 addEventListener("load", function () {

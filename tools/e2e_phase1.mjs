@@ -6,7 +6,7 @@ let failed = 0;
 const check = (n, ok, d = "") => { if (!ok) failed++; console.log(`${ok ? "PASS" : "FAIL"}  ${n} ${d}`); };
 const sw = readFileSync(new URL("../sw.js", import.meta.url), "utf8");
 const list = sw.match(/const APP_FILES = \[(.*?)\]/s)[1];
-for (const f of ["perf.js", "v107-modes.js", "v108-joints.js"]) check("network first: " + f, list.includes(`"${f}"`));
+for (const f of ["perf.js", "js/modes.js", "js/joints.js"]) check("network first: " + f, list.includes(`"${f}"`));
 const browser = await chromium.launch({ args: ["--use-gl=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] });
 async function open(width, height) {
   const page = await browser.newPage({ viewport: { width, height }, serviceWorkers: "block" });
