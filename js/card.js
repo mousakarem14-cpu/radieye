@@ -1,4 +1,19 @@
-/* v195: card order (content first, neighbours last) and one "More" for the side actions. Buttons are moved, not copied. */
+/* v363: the organ card, one file. The first half is v194's three steps (read, compare, answer)
+   and it must run first: it binds the click listeners on #o-tabs and #o-opts, and the second half
+   moves those elements into the card's order without replacing them, so the listeners survive the
+   move. Splitting them again would put the tab-order rule back in the hands of load order. */
+(function () {
+  var steps = document.querySelectorAll("#o-steps li"), name = document.getElementById("o-name");
+  if (steps.length !== 3 || !name) return;
+  ;
+  function mark(i, on) { steps[i].classList.toggle("done", on); }
+  function reset() { mark(0, true); mark(1, false); mark(2, false); }
+  new MutationObserver(reset).observe(name, { childList: true, characterData: true, subtree: true });
+  document.getElementById("o-tabs").addEventListener("click", function (e) { if (e.target.closest("button")) mark(1, true); });
+  document.getElementById("o-opts").addEventListener("click", function (e) { if (e.target.closest("button")) mark(2, true); });
+  reset();
+})();
+
 (function () {
   var sc = document.querySelector("#organ .scroll"), nav = document.getElementById("o-nav"),
       media = document.getElementById("o-media"), tabs = document.getElementById("o-tabs");

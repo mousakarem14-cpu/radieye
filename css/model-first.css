@@ -42,3 +42,66 @@
 
 /* night: the header labels sat at about 4.6:1, which is thin for 11px text on a phone */
 html:not(.day) #hright, html:not(.day) #hright button{color:#a9bccc}
+
+/* ---- folded in from css/23-v253.css (v363): same rules, same order, at the end of the sheet
+   they override, so the cascade is what it was when it was a separate late file ---- */
+/* v253: the Help chip, the layer rail and the Body Lab nav all claim the same column.
+
+   In Arabic the inline-start column is the right-hand one, so the Help chip, the layer rail and
+   the lab's mode strip stacked on top of each other. The rail was also centred vertically, which
+   carried its top edge under the chip on any window shorter than about 735px, in both languages.
+   Now the rail starts below the chip at a fixed offset and the lab reserves the rail's column. */
+
+@media (min-width:900px){
+  /* the rail: below the Help chip (100 + 44) and never taller than the space left under it */
+  #sheet{top:190px;bottom:auto;transform:none;max-height:calc(100vh - 220px);overflow:auto;overscroll-behavior:contain}
+  /* the Body Lab: its first column starts past the rail, its top below the chip */
+  #lab3:not([hidden]){padding-inline-start:172px;padding-block-start:180px}
+  #labnav{max-height:calc(100vh - 230px);overflow:auto}
+}
+
+/* v256: on a phone the Help pill sat straight on top of the Tools button: 62x44 of its 62x62 was
+   covered, leaving an 8px sliver to tap, and elementFromPoint at the button's centre returned the
+   pill. It moves down the inline-start edge, below the button, where nothing interactive sits. */
+@media (max-width:820px){
+  html body #fblaunch{top:calc(166px + env(safe-area-inset-top, 0px))}
+}
+
+/* v257: the Poses sheet embedded app.html in a 480x467 frame with overflow hidden, so everything
+   below the first screenful (the Imaging section and the tool rows under it) could not be reached
+   at all. The frame now gets the height the app needs and the sheet scrolls, with its own header
+   kept in place so "Back to model" never scrolls away. */
+@media (min-width:821px){
+  html body #fr{overflow:auto !important}
+  html body #fr > div:first-child{position:sticky;top:0;z-index:3;background:var(--bg,#0d151c)}
+  html body #fr iframe{min-height:920px}
+}
+
+/* v258: the welcome still is drawn with object-fit: cover at object-position 50% 40%, so any box
+   whose shape differs from the picture's crops 60% of the overflow from the top. At 768x1024 that
+   was 383px and the figure had no head. The crop now comes from the bottom, so the head is always
+   in the frame, and the srcset above hands a wide box the landscape picture that fits it. */
+html body #wstill #wstillimg{object-position:50% 0%}
+
+/* v327: the menu sheet on a phone. #menu is display:flex with justify-content:center, and #bubbles
+   is a flex item with flex-basis:auto, so its width:100% fell back to shrink-to-fit: three columns
+   of 46px inside a 360px screen, the 68px circles spilling out of their cells and the labels wrapping
+   and cutting mid-word ("3D anal lab", "Ima", "Rad"). Measured at 360 wide on the served build: the
+   grid 177px wide, columns 46.3px each. It is a full-width block now, with the columns explicitly
+   allowed to shrink so a long label wraps instead of pushing the sheet wider than the screen. */
+#menu > #bubbles{flex:0 0 auto;width:min(420px,calc(100vw - 36px));max-width:none;grid-template-columns:repeat(3,minmax(0,1fr));box-sizing:border-box}
+#menu > #bubbles button{min-width:0;overflow-wrap:anywhere}
+#menu > #bubbles i{margin-inline:auto}
+/* v327: the close button shared the flex line with the sheet, so a full-width sheet and a 44px button
+   in a 324px content box overflowed and the pair was pushed 22px off the left edge. It is pinned to
+   the corner it was drawn in, out of the flow, and the sheet is centred on its own. */
+#menu > #mc{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:14px;margin:0}
+#menu > #bubbles{margin-inline:auto}
+/* v327: the sheet is a one-column grid, centred by the container rather than by auto margins inside a
+   flex line, so its width is the width it declares and nothing else on the line can shift it.
+   v327a: no !important here. display:grid!important outranked #menu[hidden]{display:none} in d3.css, so
+   the close button set hidden and the menu stayed on screen: on v327 the tile sheet could not be closed
+   at all and covered every section. The selector excludes the hidden state instead, which is a stronger
+   match than d3.css's #menu{display:flex} without touching the rule that hides it. */
+#menu:not([hidden]){display:grid;grid-template-columns:1fr;justify-items:center;align-content:center}
+#menu > #bubbles{justify-self:center}

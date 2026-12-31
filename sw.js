@@ -17,8 +17,7 @@ const CORE = [
   "./js/dissect.js",
   "./css/app.css", "./perf.js",
   "./js/bar.js",
-  "./js/card-steps.js",
-  "./js/card-order.js",
+  "./js/card.js",
   "./js/find.js",
   "./js/store.js",
   "./js/modes.js",
@@ -39,7 +38,6 @@ const CORE = [
   "./icons/logo-mark-light.png",
   "./icons/logo-full-dark.png", "./icons/logo-full-light.png", "./css/identity.css", "./css/identity-screens.css", "./css/tracks.css", "./css/model-first.css", "./js/tracks.js", "./screenshots/body-still.png",
   "./css/d3.css",
-  "./css/frame.css",
   "./js/ar-dicts.js",
   "./js/feedback.js",
   "./css/feedback.css",
@@ -126,7 +124,6 @@ const APP_FILES = ["", "index.html", "app.html", "dicom-viewer.html", "articles.
   /* these change with every release too: serving them cache-first against a fresh shell is
      exactly how a page ends up half old and half new, which reads to a visitor as broken */
   "js/tools.js", "js/misses.js", "js/sheet-toggle.js", "js/shared-state.js", "js/tables.js", "js/tracks.js", "js/dicom.js", "js/ar-dicts.js", "css/identity.css", "css/app.css", "css/d3.css", "css/model-first.css", "css/tracks.css",
-  "css/frame.css", "css/feedback.css", "js/feedback.js",
   "welcome-390.webp", "welcome-1280.webp", "welcome-390-light.webp", "welcome-1280-light.webp",
   "welcome-390.jpg", "welcome-1280.jpg", "welcome-390-light.jpg", "welcome-1280-light.jpg",
   "icons/logo-dark.webp", "icons/logo-light.webp"];
