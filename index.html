@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="radieye-build" content="v368 · 2026-12-31 11:20 UTC · 613dd43">
-<script>window.RADIEYE_BUILD="v368 · 2026-12-31 11:20 UTC · 613dd43";</script>
+<meta name="radieye-build" content="v369 · 2026-12-31 11:28 UTC · 489fe8c">
+<script>window.RADIEYE_BUILD="v369 · 2026-12-31 11:28 UTC · 489fe8c";</script>
 <title>RadiEye Anatomy</title>
 <script>
 /* one mark, one still, both chosen from the theme already on <html> before anything is fetched */
@@ -906,7 +906,13 @@ const marks=new THREE.Group();S.add(marks);let P=[];
  /* the selected part's own rectangle on screen: its projected vertices, trimmed of stray
     outliers, so the field encloses the part itself and not the empty corners of its box */
  const _bp=new THREE.Vector3(),_bv=new THREE.Vector3();
- /* v368: a frame can be one part or several (a chest is both rib cages, an elbow is two bones),
+ /* v369: a collimated field can now be several meshes (a chest is two rib cages), so the few places
+   that read the field as one mesh go through these */
+const bfList=o=>(Array.isArray(o)?o:[o]).filter(Boolean);
+const bfBox=o=>{const b=new THREE.Box3();bfList(o).forEach(x=>b.expandByObject(x));return b};
+const bfName=o=>Array.isArray(o)?bfList(o).map(x=>x.userData.name).join("+"):((o&&o.userData.name)||"");
+const bfVerts=o=>bfList(o).reduce((n,x)=>n+((x&&x.geometry&&x.geometry.attributes&&x.geometry.attributes.position)?x.geometry.attributes.position.count:0),0);
+/* v368: a frame can be one part or several (a chest is both rib cages, an elbow is two bones),
    so the band takes a list and pools their vertices */
 const bandOf=o=>{const xs=[],ys=[];const objs=(Array.isArray(o)?o:[o]).filter(Boolean);
   if(!objs.length)return null;
@@ -1052,10 +1058,14 @@ project:(az,el,name,key,pad)=>{
    const target=box?box.getCenter(new THREE.Vector3()):ctl.target.clone();
    const r=box?Math.max(.1,box.getSize(new THREE.Vector3()).length()):1;
    /* framed so the part reads with its surroundings, and on a phone it sits above the drawer */
-   const d=(name?Math.max(.5,Math.min(6,fitDistance(r)*1.15)):Math.max(2.6,Math.min(9,Math.max(r*4.2,fitDistance(r)))))*(pad>0?pad:1),A=az*PI/180,E=(el||0)*PI/180;
+   /* a named region is fitted on its longest side, not on the box diagonal: the diagonal is about
+     1.7x the longest side, which framed a wrist from far enough to keep the whole body in shot */
+   const sz=box?box.getSize(new THREE.Vector3()):null;
+   const rn=sz?Math.max(sz.x,sz.y,sz.z):r;
+   const d=(name?Math.max(.5,Math.min(6,fitDistance(rn)*1.15)):Math.max(2.6,Math.min(9,Math.max(r*4.2,fitDistance(r)))))*(pad>0?pad:1),A=az*PI/180,E=(el||0)*PI/180;
    const aim=target.clone();const fo=frameOffset(d);aim.x-=fo.x;aim.y-=fo.y;frameD=d;
    goal={t:aim,p:aim.clone().add(new THREE.Vector3(Math.sin(A)*Math.cos(E),Math.sin(E),Math.cos(A)*Math.cos(E)).multiplyScalar(d))};
-   bandFocus=(Array.isArray(focus)?focus[0]:focus)||null;if(!(sv>0))setSweep(1,true);if(key)SCENE.set({projection:key},"model");return true},
+   bandFocus=focus||null;if(!(sv>0))setSweep(1,true);if(key)SCENE.set({projection:key},"model");return true},
   collimate:()=>bandFocus?bandOf(bandFocus):null,
   /* v232: 3D imaging. The modality changes the weighting of the one accumulation pass;
      with nothing selected the field covers the whole body instead of a part. */
@@ -1066,7 +1076,7 @@ project:(az,el,name,key,pad)=>{
   sliceOn:v=>{slicing=!!v;if(slicing){sliceSetup();slicePlane();bandFocus=iso||pick||null;setSweep(1,true)}else{bandFocus=null}pubScene();return slicing},
   sliceDepth:t=>{sliceT=Math.max(0,Math.min(1,+t||0));slicePlane();pubScene();return sliceT},
   slice:()=>({on:slicing,depth:sliceT}),
-  bounds:()=>{if(!bandFocus)return null;const b=new THREE.Box3().setFromObject(bandFocus),c=b.getCenter(new THREE.Vector3()),z=b.getSize(new THREE.Vector3());return{name:bandFocus.userData.name,min:b.min.toArray().map(v=>+v.toFixed(3)),max:b.max.toArray().map(v=>+v.toFixed(3)),size:z.toArray().map(v=>+v.toFixed(3)),verts:(bandFocus.geometry&&bandFocus.geometry.attributes.position)?bandFocus.geometry.attributes.position.count:0}},
+  bounds:()=>{if(!bandFocus)return null;const b=bfBox(bandFocus),c=b.getCenter(new THREE.Vector3()),z=b.getSize(new THREE.Vector3());return{name:bfName(bandFocus),min:b.min.toArray().map(v=>+v.toFixed(3)),max:b.max.toArray().map(v=>+v.toFixed(3)),size:z.toArray().map(v=>+v.toFixed(3)),verts:bfVerts(bandFocus)}},
   reset:()=>{bandFocus=null;resetView()},
   /* v232: opening or closing a panel changes the free strip, so the part is re-framed in place */
   reframe:()=>{const focus=iso||pick;if(!focus)return false;

@@ -34,14 +34,14 @@
     shoulderap: { names: ["scapula_l", "humerus_l"], pad: 0.95 },
     clavap: { names: ["clavicle_l", "scapula_l"], pad: 0.95 },
     elbowap: { names: ["forearm_l", "humerus_l"], pad: 0.95 },
-    wristpa: { names: ["hand_l", "forearm_l"], pad: 0.95 },
+    wristpa: { names: ["hand_l", "forearm_l"], pad: 0.8 },
     lumbarap: { names: ["spine_lumbar"], pad: 0.95 },
     latlumbar: { names: ["spine_lumbar"], pad: 0.95 },
     abdoerect: { names: ["abdominal_muscles", "liver"], pad: 0.9 },
     ap: { names: ["pelvis"], pad: 0.95 },
     kneeap: { names: ["patella_l"], pad: 1.0 },
     kneelat: { names: ["patella_l"], pad: 1.0 },
-    apankle: { names: ["foot_l", "lower_leg_l"], pad: 0.9 }
+    apankle: { names: ["foot_l", "lower_leg_l"], pad: 0.85 }
   };
   /* Part name (the model's own mesh name) to the regions it can be imaged in. */
   var PARTS = [
