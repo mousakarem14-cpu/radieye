@@ -1854,19 +1854,21 @@
         if (!c) return;
         var ok = labSelect((String(c.organ || "") + "").split(/[,;]/).map(function (x) { return x.trim().toLowerCase().replace(/\s+/g, "_"); }).filter(Boolean), c.title);
         /* v269: "On the model" has to put the model in front of the student; when the selection
-           fails the lab stays and says why, so the row is never a dead button */
-        if (ok) close();
+           fails the lab stays and says why, so the row is never a dead button.
+           v358: a row that puts something on the model ends the lab first (closeLab, not close):
+           close() only shuts the tool panel, so the lab's own Move/Pose bar stayed over the organ. */
+        if (ok) closeLab();
       };
     });
     main.querySelectorAll("[data-lab-joint]").forEach(function (b) {
       b.onclick = function () { var jid = b.getAttribute("data-lab-joint");
         var ok = labSelect(JOINT_MESH[jid] || [], jid);
-        if (ok) close(); };
+        if (ok) closeLab(); };
     });
     main.querySelectorAll("[data-lab-topic]").forEach(function (b) {
       b.onclick = function () { var tid = b.getAttribute("data-lab-topic");
         var ok = labSelect(TOPIC_REGION[tid] || [], tid);
-        if (ok) close(); };
+        if (ok) closeLab(); };
     });
     main.querySelectorAll("[data-lab-open]").forEach(function (b) {
       b.onclick = function () {
@@ -1880,7 +1882,7 @@
         var name = b.getAttribute("data-lab-bone");
         var pair = LAB_BONES.filter(function (x) { return x[0] === name; })[0];
         var ok = labSelect(pair ? pair[1] : [], name);
-        if (ok) close();
+        if (ok) closeLab();
       };
     });
   }
