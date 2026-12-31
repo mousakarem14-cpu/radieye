@@ -22,8 +22,8 @@
   document.documentElement.setAttribute("data-theme-choice", stored);
 })();
 </script>
-<meta name="radieye-build" content="v359 · 2026-12-31 02:18 UTC · a4dfccd">
-<script>window.RADIEYE_BUILD="v359 · 2026-12-31 02:18 UTC · a4dfccd";</script>
+<meta name="radieye-build" content="v360 · 2026-12-31 02:21 UTC · 95de2b7">
+<script>window.RADIEYE_BUILD="v360 · 2026-12-31 02:21 UTC · 95de2b7";</script>
 <title>RadiEye — Anatomy &amp; Medical Imaging</title>
 <meta name="description" content="Interactive anatomy and medical imaging reference: a 3D body, X-ray, CT, MRI and ultrasound views, and patient positioning. For teaching, not for diagnosis.">
 <link rel="manifest" href="./manifest.webmanifest">
@@ -14168,17 +14168,12 @@ html[data-poses="1"] h3.sh-sec-h{position:relative;z-index:6;margin:0 10px -14px
 </style>
 <script>if(window.self!==window.top)document.documentElement.classList.add("embed");</script>
 <script>
-/* v358: the edge swipe inside the tool frame. The frame covers the whole phone, so a swipe on the
-   tool lands in this document and never reaches the landing's handler: this one closes what this
-   screen opened (a drawer, the nav sheet) and otherwise asks the landing to take the step back,
-   because the landing owns the frame, the drawer and the lab. Same rule as the landing's: a 22px
-   strip, the start edge for the document's direction, horizontal movement only, and nothing is
-   swallowed unless there is something to go back to. */
+/* v360: the same fast-flick back as the landing's, inside the tool frame, which covers the phone
+   and so never sees the landing's handler. A flick closes what this screen opened (a drawer, the
+   nav sheet) and otherwise asks the landing to take the step back. The edge follows the landing's
+   language, not this document's, so one session never arms opposite directions. */
 (function () {
-  var ZONE = 22, MIN = 64;
-  /* the edge follows the language the reader chose, which is the landing's, not this document's:
-     the frame is English while the landing can be Arabic, and one session must not arm opposite
-     edges on the two surfaces. */
+  var MIN_DIST = 24, MIN_SPEED = 0.5, RATIO = 1.6;
   function rtl() {
     var d = "";
     try { if (window.parent !== window) d = window.parent.document.documentElement.getAttribute("dir") || ""; } catch (e) { d = ""; }
@@ -14194,30 +14189,32 @@ html[data-poses="1"] h3.sh-sec-h{position:relative;z-index:6;margin:0 10px -14px
     if (b.classList.contains("sh-nav-open")) return function () { b.classList.remove("sh-nav-open"); };
     return function () { try { if (window.parent !== window) window.parent.postMessage({ type: "radieye-back" }, location.origin); } catch (e) {} };
   }
-  var sx = 0, sy = 0, armed = false, moved = false, f = null;
+  var id = null, sx = 0, sy = 0, lx = 0, lt = 0, t0 = 0, fired = false, f = null;
   addEventListener("pointerdown", function (e) {
     if (e.pointerType === "mouse" && e.button !== 0) return;
-    var w = innerWidth, s = side();
-    if (s === "left" ? e.clientX > ZONE : e.clientX < w - ZONE) return;
-    f = act(); armed = true; moved = false; sx = e.clientX; sy = e.clientY;
-    e.stopPropagation();
+    if (id !== null) { fired = false; f = null; id = null; return; }
+    id = e.pointerId; f = act(); fired = false;
+    sx = lx = e.clientX; sy = e.clientY; lt = t0 = e.timeStamp;
   }, true);
   addEventListener("pointermove", function (e) {
-    if (!armed) return;
+    if (e.pointerId !== id || !f) return;
     var dx = e.clientX - sx, dy = e.clientY - sy;
-    if (Math.abs(dy) > Math.abs(dx)) { if (Math.abs(dy) > 24) { armed = false; f = null; } return; }
     var inward = side() === "left" ? dx : -dx;
-    if (inward > 12) { moved = true; e.stopPropagation(); }
+    var dt = e.timeStamp - lt, span = e.timeStamp - t0;
+    var speed = dt > 0 ? Math.abs(e.clientX - lx) / dt : 0;
+    lx = e.clientX; lt = e.timeStamp;
+    if (fired) { e.stopPropagation(); return; }
+    if (inward >= MIN_DIST && Math.abs(dx) > Math.abs(dy) * RATIO && speed >= MIN_SPEED && span <= 400) {
+      fired = true; e.stopPropagation();
+    }
   }, true);
   addEventListener("pointerup", function (e) {
-    if (!armed) return;
-    var dx = e.clientX - sx, dy = e.clientY - sy;
-    var inward = side() === "left" ? dx : -dx;
-    var fire = moved && inward >= MIN && Math.abs(dy) <= MIN, g = f;
-    armed = false; moved = false; f = null;
-    if (fire) { e.stopPropagation(); if (g) g(); }
+    if (e.pointerId !== id) return;
+    var g = fired ? f : null;
+    id = null; fired = false; f = null;
+    if (g) { e.stopPropagation(); g(); }
   }, true);
-  addEventListener("pointercancel", function () { armed = false; moved = false; f = null; }, true);
+  addEventListener("pointercancel", function () { id = null; fired = false; f = null; }, true);
 })();
 </script>
 </body>
