@@ -3,7 +3,7 @@
 
 Usage:
   python3 tools/extract_strings.py
-  python3 tools/extract_strings.py --out review_strings.csv
+  python3 tools/extract_strings.py --out docs/archive/review_strings.csv
 """
 import argparse
 import csv
@@ -21,7 +21,7 @@ def wc(text):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--data", default="data.json", help="Path to data.json")
-    ap.add_argument("--out", default="review_strings.csv", help="Output CSV path")
+    ap.add_argument("--out", default="docs/archive/review_strings.csv", help="Output CSV path")
     args = ap.parse_args()
 
     with open(args.data, "r", encoding="utf-8") as f:
