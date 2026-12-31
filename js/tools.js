@@ -1851,9 +1851,21 @@
     /* v273: the record has a door of its own, with the count on it, so it is never invisible */
     var missN = 0;
     try { missN = (window.RadiEyeMiss && window.RadiEyeMiss.count) ? window.RadiEyeMiss.count() : 0; } catch (e) {}
+    /* v371: the body switch belongs here, beside the model it changes. It was a menu item that
+       reloaded the page and dropped the reader on the landing; now it reloads and comes back here. */
+    var here = (window.RADIEYE_SEX === "female") ? "female" : "male";
+    h += '<p class="labsex"><button type="button" data-lab-sex="1" data-en="' +
+      (here === "female" ? "Male body" : "Female body") + '">' +
+      (here === "female" ? "Male body" : "Female body") + '</button>' +
+      '<span class="muted">Switches the model and keeps you in the lab.</span></p>';
     h += '<p class="labmiss"><button type="button" id="lab-miss-open">Missing from the model' +
       (missN ? " (" + missN + ")" : "") + "</button></p>";
     main.innerHTML = h;
+    var lsw = main.querySelector("[data-lab-sex]");
+    if (lsw) lsw.onclick = function () {
+      var to = here === "female" ? "male" : "female";
+      location.search = "?sex=" + to + "&lab=1";
+    };
     var lmo = $("lab-miss-open");
     if (lmo) lmo.onclick = function () { try { window.RadiEyeMiss.open(); } catch (e) {} };
 

@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="radieye-build" content="v370 · 2026-12-31 15:56 UTC · 807522c">
-<script>window.RADIEYE_BUILD="v370 · 2026-12-31 15:56 UTC · 807522c";</script>
+<meta name="radieye-build" content="v371 · 2026-12-31 16:04 UTC · 3ceb755">
+<script>window.RADIEYE_BUILD="v371 · 2026-12-31 16:04 UTC · 3ceb755";</script>
 <title>RadiEye Anatomy</title>
 <script>
 /* one mark, one still, both chosen from the theme already on <html> before anything is fetched */
@@ -292,6 +292,8 @@ const SEX_WANT=new URLSearchParams(location.search).get("sex")==="female"?"femal
 const SEX_RIG_OK=/[?&]rig=1\b/.test(location.search);
 const SEX_FALLBACK=SEX_WANT==="female"&&!SEX_RIG_OK;
 const SEX=SEX_FALLBACK?"male":SEX_WANT;
+/* v371: the body actually on screen, for the tools that offer the switch */
+try{window.RADIEYE_SEX=SEX}catch(e){}
 const T={en:{skin:"Skin",muscles:"Muscles",skeleton:"Bones",organs:"Organs",vessels:"Vessels",more:"Tools",cases:"Cases",learn:"Learning",img:"Imaging",anat:"Anatomy",home:"Home",day:"Day",night:"Night",reset:"Reset view",front:"Front",side:"Side",back_v:"Back",angle:"Angle",lite:"Lite",xray:"X-ray",iso:"Isolate",search:"Search",ph:"Search a part…",close:"Close",backmodel:"← Back to model",loading:"Loading the body…",fail:"The 3D body could not load on this device.",tap:"Tap 3 points: end, corner, end",approx:"° (approximate, on the model)",nox:"X-ray view needs a newer graphics chip.",
  layers:"3D layers",poses:"Poses and movement",imaging:"3D imaging",dicom:"DICOM viewer",ladders:"Modality ladders",positioning:"Imaging positions",lab:"Imaging lab",teeth:"Teeth",quiz:"Quiz",spotter:"Spotter",topics:"Topics",articles:"Articles",physio:"Movement",progress:"Progress",female:"Female model",male:"Male model",cta:"Tap the figure to enter",cr_t:"Credits and licences",cr_b:"3D model: BodyParts3D (DBCLS), CC BY 4.0, adapted with MakeHuman (CC0) and Open Anatomy 3D. Images and cases keep their own licences.",cr_l:"Full attribution list",positions:"Imaging positions",scrollmore:"Scroll for more",enter:"Enter the body",wline:"A 3D body and its imaging, for students of anatomy and radiology.",fmodel:"Female model",mmodel:"Male model",underfinger:"Under your finger",nearest:"nearest"}};
 let cine=false,setSplit=()=>{},lang=(store.get("radieye_lang")==="ar"?"ar":"en"),pick=null,pickSet=new Set(),goal=null,iso=null,measuring=false,screen="welcome",G={},bandFocus=null,frameD=0;const selSubs=[],laySubs=[];
@@ -648,6 +650,15 @@ window.RadiEyeOpenPage=openPage;
     declaration and threw "Cannot access 'started' before initialization", which left a cold link on
     the start screen */
  setTimeout(function(){ if(location.hash) route(); }, 800);
+ /* v371: the body switch lives in the Body Lab, and a reader who uses it comes back to the lab:
+    the switch reloads the page to load the other body, so the lab is reopened once the model is up.
+    This sits outside route(), which only runs when the address carries a hash. */
+ if(/[?&]lab=1\b/.test(location.search)){(function open(n){n=n||0;
+   var T=window.RadiEyeTools,E=document.getElementById("enter")||document.querySelector("#wenter");
+   if(window.RadiEye3D&&T&&T.lab3){try{T.lab3.open();return}catch(e){}}
+   if(!window.RadiEye3D&&E&&E.offsetParent!==null){try{E.click()}catch(e){}}
+   if(n<60)setTimeout(function(){open(n+1)},400)})(0);}
+
 })();
 words();go("welcome");$("msg").dataset.t="loading";$("msg").textContent=t("loading");
 /* nothing is loading until the student asks for the model: the start screen is a still */
@@ -1171,11 +1182,11 @@ const CIRCLES=[
  {k:"progress",ic:"M4 20V9M10 20V4M16 20v-7M22 20H2",t:"Progress"}
 ];
 const GROUP_MENU={
- lab3d:{t:"3D anatomy lab",items:[["lab3","Body Lab","Layers, poses and dissection"],["layers","3D layers","Turn skin, muscle, bone and organs on or off"],["positioning","Imaging positions","Projections and what each one shows"],["lab","Imaging lab","Practise positioning on the body"],["poses","Positions and poses","Move the body through its normal ranges"],["sheet","Organ sheet","One organ at a time, on the model"],["dissect","Dissection","Peel from skin to the deep structures"],["muscle","Muscle atlas","Muscles by region and action"],["teeth","Teeth","Dental anatomy and numbering"],["sex","Switch male and female","Reload the body as the other sex"]]},
+ lab3d:{t:"3D anatomy lab",items:[["lab3","Body Lab","Layers, poses and dissection"],["positioning","Imaging positions","Projections and what each one shows"],["lab","Imaging lab","Practise positioning on the body"],["poses","Positions and poses","Move the body through its normal ranges"],["sheet","Organ sheet","One organ at a time, on the model"],["dissect","Dissection","Peel from skin to the deep structures"],["muscle","Muscle atlas","Muscles by region and action"],["teeth","Teeth","Dental anatomy and numbering"]]},
  radiation:{t:"Radiation",items:[["radiation","Dose per study","Dose for each study, with a kVp and mAs simulator"]]},
- imaging:{t:"Imaging",items:[["imaging","X-ray, CT and MRI","See the selection in the modality you pick"],["ladders","Modality ladders","Step through the sequence for a finding"],["lab","Imaging lab","Practise positioning on the body"],["dicom","DICOM viewer","Open a scan from this device"],["measure","Measurements","Measure on the model"]]},
+ imaging:{t:"Imaging",items:[["imaging","X-ray, CT and MRI","See the selection in the modality you pick"],["ladders","Modality ladders","Step through the sequence for a finding"],["dicom","DICOM viewer","Open a scan from this device"],["measure","Measurements","Measure on the model"]]},
  cases:{t:"Cases",items:[["cases","Cases","Worked cases and their findings"],["spotter","Spotter","Find the abnormality on the model"]]},
- learning:{t:"Learning",items:[["sheet","Organ sheet","One organ at a time, on the model"],["quiz","Quiz","Questions with the answer explained"],["topics","Topics","Browse by subject"],["articles","Articles","Read and filter by topic"],["physio","Movement","Joints and normal ranges"]]},
+ learning:{t:"Learning",items:[["quiz","Quiz","Questions with the answer explained"],["topics","Topics","Browse by subject"],["articles","Articles","Read and filter by topic"],["physio","Movement","Joints and normal ranges"]]},
  progress:{t:"Progress",items:[["progress","Progress","What you have worked through"],["review","Review due","Questions to go back over"]]}
 };
 [...CIRCLES].forEach((c,n)=>{const b=document.createElement("button");b.style.setProperty("--n",n);
