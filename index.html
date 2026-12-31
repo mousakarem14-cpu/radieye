@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="radieye-build" content="v365 · 2026-12-31 06:04 UTC · b6fdd4c">
-<script>window.RADIEYE_BUILD="v365 · 2026-12-31 06:04 UTC · b6fdd4c";</script>
+<meta name="radieye-build" content="v366 · 2026-12-31 09:35 UTC · 6926858">
+<script>window.RADIEYE_BUILD="v366 · 2026-12-31 09:35 UTC · 6926858";</script>
 <title>RadiEye Anatomy</title>
 <script>
 /* one mark, one still, both chosen from the theme already on <html> before anything is fetched */
@@ -285,11 +285,21 @@ async function loadEngine(){
 }
 const $=i=>document.getElementById(i),Q=s=>document.querySelectorAll(s);
 const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
-const SEX=new URLSearchParams(location.search).get("sex")==="female"?"female":"male";
+/* v366: a shared ?sex=female link used to hand a stranger her body, whose rig does not finish on a
+   phone - a frozen screen from a link anyone can send. Her body now loads only with the flag the rig
+   work uses (?rig=1); a plain link gets his body, and says so once with a way to dismiss it. */
+const SEX_WANT=new URLSearchParams(location.search).get("sex")==="female"?"female":"male";
+const SEX_RIG_OK=/[?&]rig=1\b/.test(location.search);
+const SEX_FALLBACK=SEX_WANT==="female"&&!SEX_RIG_OK;
+const SEX=SEX_FALLBACK?"male":SEX_WANT;
 const T={en:{skin:"Skin",muscles:"Muscles",skeleton:"Bones",organs:"Organs",vessels:"Vessels",more:"Tools",cases:"Cases",learn:"Learning",img:"Imaging",anat:"Anatomy",home:"Home",day:"Day",night:"Night",reset:"Reset view",front:"Front",side:"Side",back_v:"Back",angle:"Angle",lite:"Lite",xray:"X-ray",iso:"Isolate",search:"Search",ph:"Search a part…",close:"Close",backmodel:"← Back to model",loading:"Loading the body…",fail:"The 3D body could not load on this device.",tap:"Tap 3 points: end, corner, end",approx:"° (approximate, on the model)",nox:"X-ray view needs a newer graphics chip.",
  layers:"3D layers",poses:"Poses and movement",imaging:"3D imaging",dicom:"DICOM viewer",ladders:"Modality ladders",positioning:"Imaging positions",lab:"Imaging lab",teeth:"Teeth",quiz:"Quiz",spotter:"Spotter",topics:"Topics",articles:"Articles",physio:"Movement",progress:"Progress",female:"Female model",male:"Male model",cta:"Tap the figure to enter",cr_t:"Credits and licences",cr_b:"3D model: BodyParts3D (DBCLS), CC BY 4.0, adapted with MakeHuman (CC0) and Open Anatomy 3D. Images and cases keep their own licences.",cr_l:"Full attribution list",positions:"Imaging positions",scrollmore:"Scroll for more",enter:"Enter the body",wline:"A 3D body and its imaging, for students of anatomy and radiology.",fmodel:"Female model",mmodel:"Male model",underfinger:"Under your finger",nearest:"nearest"}};
 let cine=false,setSplit=()=>{},lang=(store.get("radieye_lang")==="ar"?"ar":"en"),pick=null,pickSet=new Set(),goal=null,iso=null,measuring=false,screen="welcome",G={},bandFocus=null,frameD=0;const selSubs=[],laySubs=[];
 T.ar=Object.assign(T.ar||{},AR_UI||{});T.ar.scrollmore=T.ar.scrollmore||"مرّر للمزيد";T.ar.underfinger=T.ar.underfinger||"تحت إصبعك";T.ar.nearest=T.ar.nearest||"الأقرب";T.ar.enter=T.ar.enter||"ادخل إلى الجسم";T.ar.wline=T.ar.wline||"جسم ثلاثي الأبعاد وتصويره الطبي لطلبة التشريح والأشعة.";T.ar.fmodel=T.ar.fmodel||"النموذج الأنثوي";T.ar.mmodel=T.ar.mmodel||"النموذج الذكوري";
+/* v366: the fallback note, in both languages. It is on screen for a stranger who followed a shared
+   link, so an English-only line on an Arabic screen would be the same half-done thing again. */
+T.en.sexnote=T.en.sexnote||"This link asks for the female body, which is not ready to view yet, so the male body is shown.";
+T.ar.sexnote=T.ar.sexnote||"هذا الرابط يطلب النموذج الأنثوي، وهو غير جاهز للعرض بعد، لذا يظهر النموذج الذكوري.";
 const t=k=>(T[lang]&&T[lang][k])||T.en[k]||k;
 /* v263: the skin layer is off the bar and off the body. One flag, one line to bring it back:
    set SKIN_LAYER to true and the Skin button returns to the layer bar and the skin pass draws again. */
@@ -1212,6 +1222,40 @@ if("serviceWorker" in navigator&&location.protocol!="file:"){
   <section id="fbpanel" role="dialog" aria-label="RadiEye help" hidden></section>
 </div>
 <script src="./js/feedback.js" defer></script>
+<script>
+/* v366: the note that goes with the fallback above. */
+(function () {
+  if (!(document.currentScript && true)) {}
+  var m = /[?&]sex=(male|female)\b/.exec(location.search) || [];
+  if (m[1] !== "female" || /[?&]rig=1\b/.test(location.search)) return;
+  function say(el) {
+    var ar = document.documentElement.lang === "ar" || document.documentElement.getAttribute("dir") === "rtl";
+    el.textContent = ar ? "هذا الرابط يطلب النموذج الأنثوي، وهو غير جاهز للعرض بعد، لذا يظهر النموذج الذكوري."
+      : "This link asks for the female body, which is not ready to view yet, so the male body is shown.";
+    var x = el.querySelector("button");
+    if (x) x.setAttribute("aria-label", ar ? "إغلاق" : "Dismiss");
+  }
+  function put() {
+    var have = document.getElementById("sex-note");
+    if (have) { say(have); return; }
+    var b = document.createElement("div");
+    b.id = "sex-note"; b.setAttribute("role", "status");
+    b.style.cssText = "position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:9999;" +
+      "padding:10px 42px 10px 12px;border-radius:12px;background:#10202f;color:#cfe3ea;border:1px solid rgba(127,201,220,.35);" +
+      "font:13px/1.4 system-ui,-apple-system,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.45)";
+    var x = document.createElement("button");
+    x.type = "button"; x.textContent = "\u2715"; 
+    x.style.cssText = "position:absolute;top:4px;right:6px;background:none;border:0;color:#9fb6c2;font-size:16px;line-height:1;padding:8px;cursor:pointer";
+    x.onclick = function () { b.remove(); };
+    b.appendChild(x);
+    document.documentElement.appendChild(b);
+    say(b);
+  }
+  put();
+  addEventListener("DOMContentLoaded", put);
+  setTimeout(put, 2000);
+})();
+</script>
 <style>
 /* v357: with a tool open, the tool owns the phone. The landing header was still drawn above the frame
    (96px of it) with a sliver of the landing's own panel showing under the logo, so the old screen
