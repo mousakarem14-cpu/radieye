@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="radieye-build" content="v356 · 2026-12-30 21:11 UTC · 4ccb18f">
-<script>window.RADIEYE_BUILD="v356 · 2026-12-30 21:11 UTC · 4ccb18f";</script>
+<meta name="radieye-build" content="v357 · 2026-12-31 01:59 UTC · b7539f6">
+<script>window.RADIEYE_BUILD="v357 · 2026-12-31 01:59 UTC · b7539f6";</script>
 <title>RadiEye Anatomy</title>
 <script>
 /* one mark, one still, both chosen from the theme already on <html> before anything is fetched */
@@ -1212,4 +1212,76 @@ if("serviceWorker" in navigator&&location.protocol!="file:"){
   <section id="fbpanel" role="dialog" aria-label="RadiEye help" hidden></section>
 </div>
 <script src="./js/feedback.js" defer></script>
+<style>
+/* v357: with a tool open, the tool owns the phone. The landing header was still drawn above the frame
+   (96px of it) with a sliver of the landing's own panel showing under the logo, so the old screen
+   looked like it was bleeding through the tool and the tool lost a fifth of the screen to it. The
+   frame's own header carries the way back ("Back to the model"), so the landing chrome goes while a
+   tool is open and comes back the moment the frame closes. */
+@media (max-width:820px){
+  body.frtool #hd{display:none}
+  body.frtool #fr{inset:0;height:100dvh;border-radius:0}
+}
+
+/* v357: the Body Lab stacked the way out, the mode strip and the sheet in one column pinned to the
+   bottom, so the column started at y=348 of an 844px phone and the body was a 266px band with its
+   legs behind the panel. The way out and the six modes are one bar at the bottom now, and the sheet
+   opens over the model only when a mode is tapped. Measured at 390x844: the model's band goes from
+   82-348 (266px) to 82-792 (710px). Nothing here touches the renderer: the canvas and the camera are
+   exactly as they were. */
+@media (max-width:820px){
+  #lab3:not([hidden]){display:block;padding:0}
+  /* the landing's layer rail sat behind the sheet; with the sheet shut it would float over the body */
+  html[data-lab="1"] #sheet{display:none}
+  /* the way out, at the start of the same bar the modes sit in */
+  #labback{position:absolute;top:auto;left:0;bottom:0;width:56px;
+    height:calc(56px + env(safe-area-inset-bottom,0px));padding:0 0 env(safe-area-inset-bottom,0px);
+    min-height:0;margin:0;justify-content:center;font-size:0;
+    border:0;border-top:1px solid var(--line);border-radius:22px 0 0 0;background:var(--bg);z-index:7}
+  #labback::before{content:"←";font-size:19px;line-height:1;color:var(--acc,#5cc4e0)}
+  #labnav{position:absolute;left:56px;right:0;bottom:0;height:calc(56px + env(safe-area-inset-bottom,0px));
+    margin:0;padding:0 6px env(safe-area-inset-bottom,0px);display:flex;align-items:stretch;gap:2px;
+    overflow-x:auto;border-top:1px solid var(--line);border-radius:0 22px 0 0;background:var(--bg);z-index:7}
+  #labnav .tool{flex:0 0 auto;height:100%;display:flex;flex-direction:column;align-items:center;
+    justify-content:center;gap:3px;font-size:9.5px}
+  #labnav .tool .ic{width:22px;height:22px}
+  /* the sheet: shut until a mode is tapped, then it comes up over the model with its own scroll */
+  #labmain{position:absolute;left:0;right:0;bottom:calc(56px + env(safe-area-inset-bottom,0px));
+    max-height:0;overflow:hidden;margin:0;padding:0;border:0;border-radius:0;background:var(--bg);
+    z-index:6;transition:max-height .24s ease}
+  body.labopen #labmain{max-height:52dvh;overflow:auto;padding:14px 16px;border-top:1px solid var(--line)}
+  #labnote{position:absolute;left:10px;right:10px;top:auto;
+    bottom:calc(62px + env(safe-area-inset-bottom,0px));z-index:8}
+}
+</style>
+<script>
+/* v357: the lab's sheet opens from its own mode strip, so the body is the screen until a mode is
+   asked for. The strip is rebuilt on every render, so the listener sits on the strip itself; the
+   same mode tapped again shuts the sheet, and leaving the lab clears the state. */
+(function () {
+  function wire() {
+    var nav = document.getElementById("labnav");
+    if (!nav || nav.__labwire) return !!nav;
+    nav.__labwire = true;
+    nav.addEventListener("click", function (e) {
+      var b = e.target && e.target.closest ? e.target.closest("[data-lab-mode]") : null;
+      if (!b) return;
+      var open = document.body.classList.contains("labopen");
+      var active = b.getAttribute("aria-pressed") === "true";
+      document.body.classList.toggle("labopen", active ? !open : true);
+    }, true);
+    return true;
+  }
+  if (!wire()) {
+    var t = setInterval(function () { if (wire()) clearInterval(t); }, 400);
+    setTimeout(function () { clearInterval(t); }, 60000);
+  }
+  document.addEventListener("click", function (e) {
+    if (e.target && e.target.closest && e.target.closest("#labback")) document.body.classList.remove("labopen");
+  }, true);
+  new MutationObserver(function () {
+    if (document.body.classList.contains("labopen") && !document.body.classList.contains("lab3")) document.body.classList.remove("labopen");
+  }).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+})();
+</script>
 </body></html>

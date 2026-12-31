@@ -22,8 +22,8 @@
   document.documentElement.setAttribute("data-theme-choice", stored);
 })();
 </script>
-<meta name="radieye-build" content="v356 · 2026-12-30 21:11 UTC · 4ccb18f">
-<script>window.RADIEYE_BUILD="v356 · 2026-12-30 21:11 UTC · 4ccb18f";</script>
+<meta name="radieye-build" content="v357 · 2026-12-31 01:59 UTC · b7539f6">
+<script>window.RADIEYE_BUILD="v357 · 2026-12-31 01:59 UTC · b7539f6";</script>
 <title>RadiEye — Anatomy &amp; Medical Imaging</title>
 <meta name="description" content="Interactive anatomy and medical imaging reference: a 3D body, X-ray, CT, MRI and ultrasound views, and patient positioning. For teaching, not for diagnosis.">
 <link rel="manifest" href="./manifest.webmanifest">
@@ -14155,6 +14155,17 @@ html[data-poses="1"] h3.sh-sec-h{position:relative;z-index:6;margin:0 10px -14px
 #jlist .jrow span{margin-inline-start:auto;font-size:11px;color:#9fb6c2;direction:rtl}
 #jlist .jrow .jbadge{margin-inline-start:0}
 #jlist .jrow[hidden]{display:none}
+/* v357: inside the tool frame on a phone, the app's own title bars cost the model 71px before it was
+   reached: a 38px bar carrying only "Interactive 3D - Whole body" (its buttons are hidden at this
+   width) and the "3D model" heading, which is a label and not a control. Both go when the page is
+   embedded and the screen is a phone; standalone and wider screens keep them, and the heading still
+   labels its section on every other screen that uses it. */
+@media (max-width:899px){
+  html.embed body.sh{--sh-sub:0px}
+  html.embed #sh-sub{display:none}
+  html.embed .sh-sec-model > .sh-sec-h{display:none}
+}
 </style>
+<script>if(window.self!==window.top)document.documentElement.classList.add("embed");</script>
 </body>
 </html>

@@ -1917,7 +1917,9 @@
       a.onSelect(function () { if (document.body.classList.contains("lab3")) renderLab(); });
     }
     var lb = $("labback");
-    if (lb && !lb.__wired) { lb.__wired = true; lb.onclick = function () { close(); }; }
+    /* v357: this called close(), which only shuts the tool panel and reframes the body - the lab
+       screen stayed open, so the one on-screen way out did nothing on a phone. It leaves the lab. */
+    if (lb && !lb.__wired) { lb.__wired = true; lb.onclick = function () { closeLab(); }; }
     renderLab();
     loadEx().then(renderLab);
     if (!a) {
