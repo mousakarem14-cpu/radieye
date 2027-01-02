@@ -41,7 +41,7 @@ Open Anatomy 3D, adapted from BodyParts3D (DBCLS), Human Reference Atlas (HuBMAP
 | trachea | CT | Carl Ernest Bock and Mikael Häggström · Wikimedia Commons (Public domain) | yes | ./img/organs/20_Drawing_and_CT_Scan_of_Normal_Epiglottis_and_Surrounding_Structures.webp |
 | carotid | US | Cerevisae · Wikimedia Commons (CC BY-SA 4.0) | yes | ./img/organs/21_Left_proximal_internal_carotid_artery_normal_spectral_doppler.webp |
 | esophagus | Contrast | Hellerhoff / Anka Friedrich · Wikimedia Commons (CC BY 4.0) | yes | ./img/organs/22_Normal_barium_swallow_animation.webp |
-| coronary_arteries | Contrast | Scheffel H et al. · Wikimedia Commons (CC BY 2.5) | yes | ./img/organs/23_Ct-angiography.webp |
+| coronary_arteries | Contrast | Scheffel H, Alkadhi H, Plass A, et al. · Wikimedia Commons (CC BY 2.5) | yes | ./img/organs/23_Ct-angiography.webp |
 | spinal_cord | MRI | Anthonp · Wikimedia Commons (CC BY-SA 3.0) | yes | ./img/organs/24_C6-C7-disc-herniation-cevical-mri-scan.webp |
 | appendix | US | Mikael Häggström · Wikimedia Commons (CC0) | yes | ./img/organs/25_Ultrasonography_of_a_normal_appendix_without_and_with_compression.webp |
 | bladder | US | Nevit Dilmen · Wikimedia Commons (CC BY-SA 3.0) | yes | ./img/organs/26_Ultrasound_Scan_ND_0106092423_0935180.webp |
@@ -116,6 +116,16 @@ Open Anatomy 3D, adapted from BodyParts3D (DBCLS), Human Reference Atlas (HuBMAP
 | deltoid | MRI | RSatUSZ · Wikimedia Commons (CC BY-SA 3.0) | yes | ./img/organs/95_1_MRI._Missing_cartilage_at_the_ventral_inferior_glenoid__0.8_x_0.8_cm_..webp |
 | trapezius | MRI | Nevit Dilmen · Wikimedia Commons (CC BY-SA 3.0) | yes | ./img/organs/96_Neck_MRI_131113.webp |
 | forearm_muscles | MRI | RSatUSZ · Wikimedia Commons (CC BY-SA 3.0) | yes | ./img/organs/97_MRI._Unimpaired_radial_collateral_ligament_and_extensor_tendon..webp |
+| upper_arm_muscles | US | Mikael Häggström · Wikimedia Commons (CC0) | yes | ./img/organs/100_Panoramic_ultrasonography_of_biceps_tendon_rupture.webp |
+| humerus | X-ray | Bill Rhodes · Wikimedia Commons (CC BY 2.0) | yes | ./img/organs/101_Communitive_midshaft_humeral_fracture_callus.webp |
+| forearm | X-ray | Hellerhoff · Wikimedia Commons (CC BY-SA 3.0) | yes | ./img/organs/102_Plasmozytom_multiple_Osteolysen_Unterarm.webp |
+| bladder | CT | Hellerhoff · Wikimedia Commons (CC BY-SA 4.0) | yes | ./img/organs/103_Anteile_der_Harnblase_in_Leistenhernie_rechts_CT.webp |
+| trachea | CT | Ptrump16 · Wikimedia Commons (CC BY-SA 4.0) | yes | ./img/organs/104_Tracheal_diverticulum.webp |
+| pulmonary_vessels | CT | Hellerhoff · Wikimedia Commons (CC BY-SA 3.0) | yes | ./img/organs/105_Lungenembolie_Computertomographie.webp |
+| clavicle | X-ray | Doc James · Wikimedia Commons (CC BY-SA 4.0) | yes | ./img/organs/106_ClaviclePlatePostFrac.webp |
+| deltoid | MRI | Hellerhoff · Wikimedia Commons (CC BY-SA 3.0) | yes | ./img/organs/107_Post_Dislocated_shoulder_MRI_01.webp |
+| calf | MRI | Hellerhoff · Wikimedia Commons (CC BY-SA 4.0) | yes | ./img/organs/98_Partialruptur_Caput_mediale_Musculus_gastrocnemius_MR_PDW_FS_axial.webp |
+| carotid | US | Cerevisae · Wikimedia Commons (CC BY-SA 4.0) | yes | ./img/organs/99_Left_common_carotid_artery_without_and_with_doppler_box.webp |
 
 ## Clinical cases
 
@@ -126,22 +136,35 @@ Open Anatomy 3D, adapted from BodyParts3D (DBCLS), Human Reference Atlas (HuBMAP
 | Right L5-S1 extruded disc herniation that resorbed | License: https://creativecommons.org/licenses/by/4.0/ . Liang H, Huang J. Case report: Spontaneous regression of extruded lumbar disc herniation with acupuncture therapy. Front Neurol. 2024;15:1381292. doi:10.3389/fneur.2024.1381292. Image reproduced unmodified. | yes | assets/cases/case-3.jpg |
 | Intradural L4-L5 disc herniation (hawk beak sign) | License: https://creativecommons.org/licenses/by/3.0/ . Javeed F, Khan J, Rehman L. Herniating Intradural Disc at Lumbar L4-L5 Level: A Case Report. Cureus. 2023;15(2):e35067. doi:10.7759/cureus.35067. Image reproduced unmodified. | yes | assets/cases/case-4.jpg |
 | Right C5-C6 intradural disc extrusion causing Brown-Sequard syndrome | License: https://creativecommons.org/licenses/by/4.0/ . Jamaleddine Y, Ali M, Dib E-Y, Assi C, Moucharafieh R, Badra M. Acute Brown-Sequard syndrome from an intradural C5-C6 disc herniation: Case report and literature review. Int J Surg Case Rep. 2025;135:111905. doi:10.1016/j.ijscr.2025.111905. Image reproduced unmodified. | yes | assets/cases/case-5.jpg |
-| Tension Pneumothorax | Wikimedia Commons (CC BY-SA 2.5) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/Pneumothorax_CXR.jpg?width=960 |
-| Acute Epidural Hematoma | James Heilman, MD · Wikimedia Commons (CC BY-SA 4.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/EpiduralHematoma.jpg?width=960 |
-| Small Bowel Obstruction | Igboeze · Wikimedia Commons (CC BY-SA 4.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/1._Bowel-obstruction-x-ray.jpg?width=960 |
-| Acute Subdural Hematoma | Lucien Monfils · Wikimedia Commons (CC BY-SA 3.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/Ct-scan_of_the_brain_with_an_subdural_hematoma.jpg?width=960 |
-| Acute Pulmonary Embolism (PE) | Myat & Ahsan · Wikimedia Commons (CC BY 2.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/Pulmonary_embolism_CTPA.JPEG?width=960 |
-| Pneumoperitoneum (Perforated Viscus) | Bill Rhodes · Wikimedia Commons (CC BY 2.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/Pneumoperitoneum_chest_X-ray.jpg?width=960 |
-| Acute Appendicitis | Cerevisae · Wikimedia Commons (CC BY-SA 4.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/CT_scan_of_the_abdomen_showing_acute_appendicitis.jpg?width=960 |
-| Acute Cholecystitis | Cerevisae · Wikimedia Commons (CC BY-SA 4.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/Acute_cholecystitis_as_seen_on_ultrasound_axial_view.jpg?width=960 |
-| Scaphoid Waist Fracture | Gilo1969 · Wikimedia Commons (CC BY 3.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/X-ray_of_scaphoid_fracture.png?width=960 |
-| Tibial Plateau Fracture (Lipohemarthrosis) | Doc James · Wikimedia Commons (CC BY-SA 3.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/Lipohemarthrosis.png?width=960 |
-| Lobar Pneumonia | Hellerhoff · Wikimedia Commons (CC BY-SA 4.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/Lobaerpneumonie_rechter_Oberlappen_89W_-_CR_pa_-_001.jpg?width=960 |
-| Acute Ischemic Stroke | Lucien Monfils · Wikimedia Commons (CC BY-SA 4.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/CT_Brain_MCA_Infarct.jpg?width=960 |
-| Acute Pancreatitis |  | **NO - check** |  |
-| Urolithiasis (Renal Calculi) | James Heilman, MD · Wikimedia Commons (CC BY-SA 3.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/3mmstone.png?width=960 |
-| Anterior Shoulder Dislocation | James Heilman, MD · Wikimedia Commons (CC BY-SA 4.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/AnterDisAP.png?width=960 |
-| Distal Radius (Colles) Fracture | Lucien Monfils · Wikimedia Commons (CC BY-SA 4.0) | yes | https://commons.wikimedia.org/wiki/Special:FilePath/Colles%27_Fracture_of_Radius.jpg?width=960 |
+| Tension Pneumothorax | Wikimedia Commons (CC BY-SA 2.5) | yes | assets/cases/case-6.webp |
+| Acute Epidural Hematoma | James Heilman, MD · Wikimedia Commons (CC BY-SA 4.0) | yes | assets/cases/case-7.webp |
+| Small Bowel Obstruction | Igboeze · Wikimedia Commons (CC BY-SA 4.0) | yes | assets/cases/case-8.webp |
+| Acute Subdural Hematoma | Lucien Monfils · Wikimedia Commons (CC BY-SA 3.0) | yes | assets/cases/case-9.webp |
+| Acute Pulmonary Embolism (PE) | Myat & Ahsan · Wikimedia Commons (CC BY 2.0) | yes | assets/cases/case-10.webp |
+| Pneumoperitoneum (Perforated Viscus) | Bill Rhodes · Wikimedia Commons (CC BY 2.0) | yes | assets/cases/case-11.webp |
+| Acute Appendicitis | Cerevisae · Wikimedia Commons (CC BY-SA 4.0) | yes | assets/cases/case-12.webp |
+| Acute Cholecystitis | Cerevisae · Wikimedia Commons (CC BY-SA 4.0) | yes | assets/cases/case-13.webp |
+| Scaphoid Waist Fracture | Gilo1969 · Wikimedia Commons (CC BY 3.0) | yes | assets/cases/case-14.webp |
+| Tibial Plateau Fracture (Lipohemarthrosis) | Doc James · Wikimedia Commons (CC BY-SA 3.0) | yes | assets/cases/case-15.webp |
+| Lobar Pneumonia | Hellerhoff · Wikimedia Commons (CC BY-SA 4.0) | yes | assets/cases/case-16.webp |
+| Acute Ischemic Stroke | Lucien Monfils · Wikimedia Commons (CC BY-SA 4.0) | yes | assets/cases/case-17.webp |
+| Acute Pancreatitis | Hellerhoff · Wikimedia Commons (CC BY-SA 3.0) | yes | img/organs/82_Akute_exsudative_Pankreatitis_-_CT_axial.webp |
+| Urolithiasis (Renal Calculi) | James Heilman, MD · Wikimedia Commons (CC BY-SA 3.0) | yes | assets/cases/case-18.webp |
+| Anterior Shoulder Dislocation | James Heilman, MD · Wikimedia Commons (CC BY-SA 4.0) | yes | assets/cases/case-19.webp |
+| Distal Radius (Colles) Fracture | Lucien Monfils · Wikimedia Commons (CC BY-SA 4.0) | yes | assets/cases/case-20.webp |
+| Displaced midshaft clavicle fracture | Ramessos · Wikimedia Commons (CC BY-SA 3.0) | yes | assets/cases/case-21.webp |
+| Fractured ribs on a chest radiograph | Doctoroftcm · Wikimedia Commons (CC0) | yes | assets/cases/case-22.webp |
+| T12 compression fracture on a lateral radiograph | James Heilman, MD · Wikimedia Commons (CC BY-SA 4.0) | yes | assets/cases/case-23.webp |
+| Superior and inferior pubic rami fractures | James Heilman, MD · Wikimedia Commons (CC BY-SA 4.0) | yes | assets/cases/case-24.webp |
+| Lesser trochanter avulsion fracture | Dr. Pier-Luc Clermont · Wikimedia Commons (CC BY 4.0) | yes | assets/cases/case-25.webp |
+| Supraspinatus tear with subacromial impingement | RSatUSZ · Wikimedia Commons (CC BY-SA 4.0) | yes | img/organs/39_Subacromial_Impingement_with_Supraspinatus_Rupture.webp |
+| Quadriceps tendon rupture with a low patella | Theophanous AG, Theophanous RG · Diagnostics 2026;16(17):2695 · CC BY 4.0 | yes | assets/cases/case-26.webp |
+| Chronic retracted proximal hamstring tear | Gattringer M, Schalamon G, Pichler H, et al. · Life 2023;13(8):1762 · CC BY 4.0 | yes | assets/cases/case-27.webp |
+| Spontaneous rectus sheath haematoma on anticoagulation | Mackiewicz-Milewska M, Kozlowska M, Baczynski L, et al. - Diagnostics 2026;16(23):4025 - CC BY 4.0 | yes | assets/cases/case-28.webp |
+| Distal biceps tendon rupture with proximal retraction | Hogea B, Patrascu JM, Abu-Awwad SA, et al. - J Clin Med 2023;12(19):6423 - CC BY 4.0 | yes | assets/cases/case-29.webp |
+| Partial tear of the medial gastrocnemius head | Berthold DP, Traub F, Gilbert F, et al. - Unfallchirurgie (Heidelb) 2025;128(4):319-323 - CC BY 4.0 | yes | assets/cases/case-30.webp |
+| Diaphragmatic eventration before and after plication | Ma J, Tang B, Wang X, et al. - Front Med 2025;12:1453967 - CC BY 4.0 | yes | assets/cases/case-31.webp |
+| Complete ACL Tear | Hellerhoff · Wikimedia Commons · CC BY-SA 3.0 | yes | assets/cases/case-32.webp |
 
 
 ## Fonts

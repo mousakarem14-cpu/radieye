@@ -7,7 +7,7 @@
   --fb-ink: var(--txt, #eef3f5);
   --fb-mut: var(--mut, #8fa3b1);
   --fb-line: var(--line, rgba(127, 201, 220, .16));
-  --fb-acc: var(--acc, #7fc9dc);
+  --fb-acc: var(--acc, var(--c-accent));
   --fb-bub: rgba(127, 201, 220, .08);
   --fb-shadow: 0 18px 50px rgba(0, 0, 0, .45);
   position: fixed;
@@ -26,15 +26,15 @@
   inset-inline-start: 10px;
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 8px;
   height: 44px;
-  padding: 0 13px 0 11px;
+  padding: 0 13px 0 12px;
   border-radius: 14px;
   border: 1px solid var(--fb-line);
   background: var(--fb-surface);
   color: var(--fb-ink);
   font: inherit;
-  font-size: 12.5px;
+  font-size: var(--fs-md);
   font-weight: 600;
   letter-spacing: .01em;
   cursor: pointer;
@@ -44,7 +44,7 @@
 #fblaunch:hover { border-color: var(--fb-acc); }
 #fblaunch:active { transform: scale(.96); }
 #fblaunch svg { width: 18px; height: 18px; flex: none; fill: none; stroke: var(--fb-acc); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
-#fblaunch[aria-expanded="true"] { background: var(--fb-acc); color: var(--bg, #0b1016); border-color: var(--fb-acc); }
+#fblaunch[aria-expanded="true"] { background: var(--fb-acc); color: var(--bg, var(--c-night-bg)); border-color: var(--fb-acc); }
 #fblaunch[aria-expanded="true"] svg { stroke: currentColor; }
 /* the tool drawer opens its own chip strip across the top on a phone, and the four home
    tools sit under the logo: the launcher steps out of the way rather than sit under them */
@@ -78,22 +78,22 @@ body.w #fblaunch { top: calc(96px + env(safe-area-inset-top, 0px)); }
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 10px 10px 9px 14px;
+  padding: 10px 10px 10px 14px;
   border-bottom: 1px solid var(--fb-line);
 }
-#fbhead b { font-size: 13.5px; font-weight: 700; letter-spacing: .01em; }
+#fbhead b { font-size: 14px; font-weight: 700; letter-spacing: .01em; }
 #fbhead .fbsub { font-size: 11px; color: var(--fb-mut); line-height: 1.3; margin-top: 1px; }
 #fbhead .fbt { flex: 1; min-width: 0; }
 #fbclose {
   flex: none;
   height: 34px;
-  padding: 0 11px;
+  padding: 0 12px;
   border-radius: 10px;
   border: 1px solid var(--fb-line);
   background: transparent;
   color: var(--fb-ink);
   font: inherit;
-  font-size: 11.5px;
+  font-size: var(--fs-sm);
   cursor: pointer;
   white-space: nowrap;
 }
@@ -115,7 +115,7 @@ body.w #fblaunch { top: calc(96px + env(safe-area-inset-top, 0px)); }
 .fbrow.me { justify-content: flex-end; }
 .fbb {
   max-width: 88%;
-  padding: 9px 12px;
+  padding: 10px 12px;
   border-radius: 14px;
   background: var(--fb-bub);
   font-size: 12.8px;
@@ -123,7 +123,7 @@ body.w #fblaunch { top: calc(96px + env(safe-area-inset-top, 0px)); }
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
-.fbrow.me .fbb { background: var(--fb-acc); color: var(--bg, #0b1016); border-end-end-radius: 5px; }
+.fbrow.me .fbb { background: var(--fb-acc); color: var(--bg, var(--c-night-bg)); border-end-end-radius: 5px; }
 .fbrow.bot .fbb { border-end-start-radius: 5px; }
 .fbb a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 
@@ -132,7 +132,7 @@ body.w #fblaunch { top: calc(96px + env(safe-area-inset-top, 0px)); }
   font: inherit;
   font-size: 11px;
   min-height: 30px;
-  padding: 0 9px;
+  padding: 0 8px;
   border-radius: 9px;
   border: 1px solid rgba(127, 201, 220, .34);
   background: rgba(127, 201, 220, .10);
@@ -142,10 +142,10 @@ body.w #fblaunch { top: calc(96px + env(safe-area-inset-top, 0px)); }
 }
 html.day .fbb button, html.day .fbrep button { border-color: rgba(46, 127, 152, .34); background: rgba(46, 127, 152, .08); }
 .fbb button:hover, .fbrep button:hover { border-color: var(--fb-acc); }
-.fbb button[data-primary], .fbrep button[data-primary] { background: var(--fb-acc); border-color: var(--fb-acc); color: var(--bg, #0b1016); font-weight: 600; }
+.fbb button[data-primary], .fbrep button[data-primary] { background: var(--fb-acc); border-color: var(--fb-acc); color: var(--bg, var(--c-night-bg)); font-weight: 600; }
 
 
-#fbf { display: flex; gap: 8px; padding: 9px 10px 10px; border-top: 1px solid var(--fb-line); }
+#fbf { display: flex; gap: 8px; padding: 10px 10px 10px; border-top: 1px solid var(--fb-line); }
 #fbq {
   flex: 1;
   min-width: 0;
@@ -165,23 +165,23 @@ html.day .fbb button, html.day .fbrep button { border-color: rgba(46, 127, 152, 
 #fbsend {
   flex: none;
   height: 40px;
-  padding: 0 15px;
+  padding: 0 16px;
   border-radius: 12px;
   border: 1px solid var(--fb-acc);
   background: var(--fb-acc);
-  color: var(--bg, #0b1016);
+  color: var(--bg, var(--c-night-bg));
   font: inherit;
-  font-size: 12.5px;
+  font-size: var(--fs-md);
   font-weight: 600;
   cursor: pointer;
 }
 #fbsend:disabled { opacity: .45; cursor: default; }
 
 /* the composed report, shown in the panel before anything leaves the page */
-.fbrep { margin: 2px 0 4px; display: grid; gap: 7px; }
+.fbrep { margin: 2px 0 4px; display: grid; gap: 8px; }
 .fbrep pre {
   margin: 0;
-  padding: 10px 11px;
+  padding: 10px 12px;
   max-height: 150px;
   overflow: auto;
   border: 1px dashed var(--fb-line);
@@ -196,7 +196,7 @@ html.day .fbb button, html.day .fbrep button { border-color: rgba(46, 127, 152, 
 }
 .fbrep .fbacts { margin: 0; }
 .fbnote { font-size: 11px; color: var(--fb-mut); line-height: 1.45; margin: 0; }
-#fbdirect { display: block; flex: none; width: 100%; padding: 7px 12px 0; }
+#fbdirect { display: block; flex: none; width: 100%; padding: 8px 12px 0; }
 
 /* a panel shortened by the view column drops what it can do without, so the conversation
    keeps its room */

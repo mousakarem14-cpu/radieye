@@ -1,0 +1,13 @@
+{
+  "reviewers": [
+    "Full name, credentials, and the specialty you reviewed for"
+  ],
+  "date": "YYYY-MM-DD",
+  "scope": "Describe what you reviewed, for example: cases 1-21 (finding, normal comparison, pearl, question); physiology ranges; ladders",
+  "items": {
+    "cases": "all",
+    "images": [],
+    "articles": []
+  },
+  "notes": ""
+}

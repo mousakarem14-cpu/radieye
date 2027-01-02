@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Per-frame visual diff for tools/visual-regression.mjs.
 
-Compares the frames a run just captured (tools/visual-baselines/current/) against the baselines stored in
-the repo (tools/visual-baselines/<viewport>/) and prints a number per frame: the share of pixels that
+Compares the frames a run just captured (tools/visual-baselines/current/) against the baselines kept on disk
+(tools/visual-baselines/<viewport>/, not committed) and prints a number per frame: the share of pixels that
 changed by more than the colour tolerance. Exit status 1 if any frame is over the threshold, so a build can
 fail on it.
 

@@ -1,0 +1,2 @@
+/* Canonical tokens now live in css/00-tokens.css (merged in v396 to eliminate duplicate systems). */
+@import url('./00-tokens.css');

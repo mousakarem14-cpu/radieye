@@ -1,4 +1,3 @@
-/* v169: control centre. It owns no features: every tile presses the app's own button. */
 (function () {
   const AR = !!(window.RADIEYE_CONFIG && window.RADIEYE_CONFIG.arabicUI);
   const T = (en, ar) => (en);

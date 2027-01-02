@@ -1,5 +1,5 @@
 {
- "_instructions": "Only items with status 'approved' are shown by the app. Cases and organ lesson links must use https:// URLs. Weekly articles also need a 2-3 sentence Arabic summary (summary_ar) and a free licence (CC BY, CC0 or Public domain); anything else is ignored by index.html even if it is marked approved. Pending and rejected items stay invisible. The weekly job writes candidates here with status 'pending' and opens a pull request; nothing goes live until the owner approves and merges.",
+ "_instructions": "Only items with status 'editorially_checked' are shown by the app. Cases and organ lesson links must use https:// URLs. Weekly articles also need a 2-3 sentence Arabic summary (summary_ar) and a free licence (CC BY, CC0 or Public domain); anything else is ignored by index.html even if it is marked approved. Pending and rejected items stay invisible. The weekly job writes candidates here with status 'pending' and opens a pull request; nothing goes live until the owner approves and merges.",
  "updatedAt": "2026-12-26",
  "cases": [],
  "organLessons": {
@@ -53,6 +53,64 @@
   "coronary_arteries": "https://teachmeanatomy.info/thorax/organs/heart/heart-vasculature/",
   "pulmonary_vessels": "https://teachmeanatomy.info/thorax/organs/heart/great-vessels-heart/",
   "esophagus": "https://teachmeanatomy.info/abdomen/gi-tract/oesophagus/"
+ },
+ "organLessonNotes": {
+  "brain": {
+   "en": "The lesson page covers the cerebrum. The brainstem and the cerebellum are on separate pages.",
+   "ar": "صفحة الدرس تشرح المخ (cerebrum). جذع الدماغ والمخيخ في صفحتين منفصلتين."
+  },
+  "bowel": {
+   "en": "The lesson page covers the small intestine. The large intestine is on its own page.",
+   "ar": "الصفحة تشرح الأمعاء الدقيقة. الأمعاء الغليظة في صفحة أخرى."
+  },
+  "trachea": {
+   "en": "The lesson page covers the trachea together with the bronchi.",
+   "ar": "الصفحة تشرح الرغامى مع القصبات."
+  },
+  "ribs_sternum": {
+   "en": "The lesson page covers the ribs. The sternum is on its own page.",
+   "ar": "الصفحة تشرح الضلوع. القص في صفحة أخرى."
+  },
+  "forearm": {
+   "en": "The lesson page covers the radius. The ulna is on its own page.",
+   "ar": "الصفحة تشرح الكعبرة. الزند في صفحة أخرى."
+  },
+  "knee_leg": {
+   "en": "The lesson page covers the tibia. The patella and the fibula are on separate pages.",
+   "ar": "الصفحة تشرح الظنبوب. الرضفة والشظية في صفحتين منفصلتين."
+  },
+  "rotator_cuff": {
+   "en": "The lesson page covers all the intrinsic muscles of the shoulder. The cuff is four of them.",
+   "ar": "الصفحة تشرح كل عضلات الكتف الداخلية، والكفة المدورة أربع منها."
+  },
+  "back_muscles": {
+   "en": "The lesson page covers the intrinsic back muscles, the erector spinae among them.",
+   "ar": "الصفحة تشرح عضلات الظهر الداخلية ومنها العضلة الناصبة الفقارية."
+  },
+  "carotid": {
+   "en": "The lesson page covers the common carotid artery. The internal and external branches are on separate pages.",
+   "ar": "الصفحة تشرح الشريان السباتي الأصلي. الفرعان الداخلي والخارجي في صفحتين."
+  },
+  "vena_cava": {
+   "en": "The lesson page covers the superior vena cava. The inferior vena cava is on its own page.",
+   "ar": "الصفحة تشرح الوريد الأجوف العلوي. الوريد الأجوف السفلي في صفحة أخرى."
+  },
+  "coronary_arteries": {
+   "en": "The lesson page covers the coronary arteries and veins together.",
+   "ar": "الصفحة تشرح الشرايين والأوردة التاجية معًا."
+  },
+  "pulmonary_vessels": {
+   "en": "The lesson page covers the great vessels of the heart, the aorta among them.",
+   "ar": "الصفحة تشرح الأوعية الكبرى للقلب ومنها الأبهر."
+  },
+  "forearm_muscles": {
+   "en": "The lesson page covers the anterior forearm muscles. The posterior group is on its own page.",
+   "ar": "الصفحة تشرح عضلات الساعد الأمامية. المجموعة الخلفية في صفحة أخرى."
+  },
+  "upper_arm_muscles": {
+   "en": "The lesson page covers the anterior upper arm muscles. The posterior group is on its own page.",
+   "ar": "الصفحة تشرح عضلات العضد الأمامية. المجموعة الخلفية في صفحة أخرى."
+  }
  },
  "references": [
   {
@@ -1065,7 +1123,7 @@
  "articles": [
   {
    "id": "dose-alara-radiation-protection",
-   "status": "approved",
+   "status": "editorially_checked",
    "title": "Dose, ALARA and the protection you actually control",
    "topic": "Physics",
    "topic_ar": "الفيزياء",
@@ -1181,7 +1239,7 @@
   },
   {
    "id": "ultrasound-physics-artefacts",
-   "status": "approved",
+   "status": "editorially_checked",
    "title": "Ultrasound physics at the bedside: frequency, depth and the artefacts that fool you",
    "topic": "Physics",
    "topic_ar": "الفيزياء",
@@ -1299,7 +1357,7 @@
   },
   {
    "id": "erect-chest-radiograph-order",
-   "status": "approved",
+   "status": "editorially_checked",
    "title": "Reading the erect chest radiograph in a fixed order",
    "topic": "Chest",
    "topic_ar": "الصدر",
@@ -1422,7 +1480,7 @@
   },
   {
    "id": "tension-pneumothorax",
-   "status": "approved",
+   "status": "editorially_checked",
    "title": "Tension pneumothorax: the film that changes the plan",
    "topic": "Chest",
    "topic_ar": "الصدر",
@@ -1545,7 +1603,7 @@
   },
   {
    "id": "pulmonary-embolism-ctpa",
-   "status": "approved",
+   "status": "editorially_checked",
    "title": "Pulmonary embolism on CTPA: filling defects and the things that imitate them",
    "topic": "Chest",
    "topic_ar": "الصدر والأوعية",
@@ -1658,7 +1716,7 @@
   },
   {
    "id": "epidural-versus-subdural",
-   "status": "approved",
+   "status": "editorially_checked",
    "title": "The lens and the crescent: epidural and subdural haematoma on non-contrast CT",
    "topic": "Neuro",
    "topic_ar": "الأعصاب",
@@ -1777,7 +1835,7 @@
   },
   {
    "id": "small-bowel-obstruction",
-   "status": "approved",
+   "status": "editorially_checked",
    "title": "Small bowel obstruction on the erect abdominal radiograph",
    "topic": "Abdomen",
    "topic_ar": "البطن",
@@ -1877,7 +1935,7 @@
   },
   {
    "id": "pneumoperitoneum",
-   "status": "approved",
+   "status": "editorially_checked",
    "title": "Pneumoperitoneum: free gas, the thin crescent and its mimics",
    "topic": "Abdomen",
    "topic_ar": "البطن",
@@ -1975,8 +2033,8 @@
      "url": "https://www.ncbi.nlm.nih.gov/books/NBK539847/"
     },
     {
-     "label": "Peptic Ulcer Perforated. StatPearls, NCBI Bookshelf NBK538326 (CC BY-NC-ND 4.0, cited for facts).",
-     "url": "https://www.ncbi.nlm.nih.gov/books/NBK538326/"
+     "label": "Duodenal Perforation. StatPearls, NCBI Bookshelf NBK553084 (CC BY-NC-ND 4.0, cited for facts).",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK553084/"
     },
     {
      "label": "Chilaiditi Syndrome. StatPearls, NCBI Bookshelf NBK554565 (CC BY-NC-ND 4.0, cited for facts).",
@@ -1998,7 +2056,7 @@
   },
   {
    "id": "acute-appendicitis",
-   "status": "approved",
+   "status": "editorially_checked",
    "title": "Acute appendicitis: CT first, ultrasound when it fits",
    "topic": "Abdomen",
    "topic_ar": "البطن",
@@ -2124,7 +2182,7 @@
   },
   {
    "id": "lobar-pneumonia",
-   "status": "approved",
+   "status": "editorially_checked",
    "title": "Lobar pneumonia: consolidation, air bronchograms and the silhouette sign",
    "topic": "Chest",
    "topic_ar": "الصدر",
@@ -2242,7 +2300,7 @@
   },
   {
    "id": "acute-cholecystitis-ultrasound",
-   "status": "approved",
+   "status": "editorially_checked",
    "title": "Acute cholecystitis: ultrasound first, and what the CT adds",
    "topic": "Abdomen",
    "topic_ar": "البطن",
@@ -2361,7 +2419,7 @@
   },
   {
    "id": "scaphoid-waist-fracture",
-   "status": "approved",
+   "status": "editorially_checked",
    "title": "The scaphoid waist fracture: the film that lies",
    "topic": "Musculoskeletal",
    "topic_ar": "العظام والمفاصل",
@@ -2468,7 +2526,7 @@
   },
   {
    "id": "tibial-plateau-lipohemarthrosis",
-   "status": "approved",
+   "status": "editorially_checked",
    "title": "The tibial plateau fracture and the lipohaemarthrosis",
    "topic": "Musculoskeletal",
    "topic_ar": "العظام والمفاصل",
@@ -2569,7 +2627,7 @@
   },
   {
    "id": "acute-ischaemic-stroke-ct",
-   "status": "approved",
+   "status": "editorially_checked",
    "title": "Acute ischaemic stroke on CT: the early signs and the ASPECTS score",
    "topic": "Neuro",
    "topic_ar": "الأعصاب",
@@ -2683,7 +2741,7 @@
   },
   {
    "id": "acute-pancreatitis-ct",
-   "status": "approved",
+   "status": "editorially_checked",
    "title": "Acute pancreatitis: what the CT is actually being asked",
    "topic": "Abdomen",
    "topic_ar": "البطن",
@@ -2782,7 +2840,7 @@
   },
   {
    "id": "urolithiasis-ct-kub",
-   "status": "approved",
+   "status": "editorially_checked",
    "title": "Urinary stones on CT: why the plain film is not enough",
    "topic": "Abdomen",
    "topic_ar": "البطن",
@@ -2882,7 +2940,7 @@
   },
   {
    "id": "anterior-shoulder-dislocation",
-   "status": "approved",
+   "status": "editorially_checked",
    "title": "Anterior shoulder dislocation: direction, defects and what else to check",
    "topic": "Musculoskeletal",
    "topic_ar": "العظام والمفاصل",
@@ -2994,7 +3052,7 @@
   },
   {
    "id": "colles-fracture",
-   "status": "approved",
+   "status": "editorially_checked",
    "title": "The Colles fracture: dorsal angulation and the second look",
    "topic": "Musculoskeletal",
    "topic_ar": "العظام والمفاصل",
@@ -3102,7 +3160,7 @@
   },
   {
    "id": "hounsfield-units-and-windowing",
-   "status": "approved",
+   "status": "editorially_checked",
    "title": "Hounsfield units and windowing: how the CT decides what you can see",
    "topic": "Physics",
    "topic_ar": "الفيزياء",
@@ -3213,7 +3271,7 @@
   },
   {
    "id": "lines-and-tubes-chest-radiograph",
-   "status": "approved",
+   "status": "editorially_checked",
    "title": "Lines and tubes on the chest radiograph: a checklist that finds the misplaced one",
    "topic": "Chest",
    "topic_ar": "الصدر",
@@ -3324,7 +3382,7 @@
   },
   {
    "id": "ct-contrast-phases",
-   "status": "approved",
+   "status": "editorially_checked",
    "title": "Contrast phases on CT: what each phase actually demonstrates",
    "topic": "Abdomen",
    "topic_ar": "البطن",
@@ -3421,7 +3479,7 @@
   },
   {
    "id": "yt-brain-imaging-1",
-   "status": "approved",
+   "status": "editorially_checked",
    "kind": "lecture",
    "title": "Brain imaging — lecture 1",
    "title_ar": "فحوصات محاضرة ٢ / تشريح الدماغ",
@@ -3437,7 +3495,7 @@
    "url": "https://www.youtube.com/watch?v=OxT-ZD0RhnI",
    "source_url": "https://www.youtube.com/watch?v=OxT-ZD0RhnI",
    "author": "Zahraa Jamal",
-   "author_ar": "التقني زهراء جمال",
+   "author_ar": "د. زهراء جمال",
    "author_url": "https://youtube.com/@zahraajamal9678",
    "series": "Brain imaging",
    "organs": [],
@@ -3463,7 +3521,7 @@
   },
   {
    "id": "yt-brain-imaging-2",
-   "status": "approved",
+   "status": "editorially_checked",
    "kind": "lecture",
    "title": "Brain imaging — lecture 2",
    "title_ar": "فحوصات محاضرة ٢ / رنين الدماغ",
@@ -3479,7 +3537,7 @@
    "url": "https://www.youtube.com/watch?v=Ql7p3SUmhHI",
    "source_url": "https://www.youtube.com/watch?v=Ql7p3SUmhHI",
    "author": "Zahraa Jamal",
-   "author_ar": "التقني زهراء جمال",
+   "author_ar": "د. زهراء جمال",
    "author_url": "https://youtube.com/@zahraajamal9678",
    "series": "Brain imaging",
    "organs": [],
@@ -3505,7 +3563,7 @@
   },
   {
    "id": "yt-radiation-safety-2",
-   "status": "approved",
+   "status": "editorially_checked",
    "kind": "lecture",
    "title": "Radiation risks — lecture 2",
    "title_ar": "مخاطر الإشعاع محاضرة 2+3",
@@ -3521,7 +3579,7 @@
    "url": "https://www.youtube.com/watch?v=3yqWs3s53Ag",
    "source_url": "https://www.youtube.com/watch?v=3yqWs3s53Ag",
    "author": "Zahraa Jamal",
-   "author_ar": "التقني زهراء جمال",
+   "author_ar": "د. زهراء جمال",
    "author_url": "https://youtube.com/@zahraajamal9678",
    "series": "Radiation risks",
    "organs": [],
@@ -3547,7 +3605,7 @@
   },
   {
    "id": "yt-radiation-safety-4",
-   "status": "approved",
+   "status": "editorially_checked",
    "kind": "lecture",
    "title": "Radiation risks — lecture 4",
    "title_ar": "مخاطر الإشعاع محاضرة 4",
@@ -3563,7 +3621,7 @@
    "url": "https://www.youtube.com/watch?v=-C_nwNkajo8",
    "source_url": "https://www.youtube.com/watch?v=-C_nwNkajo8",
    "author": "Zahraa Jamal",
-   "author_ar": "التقني زهراء جمال",
+   "author_ar": "د. زهراء جمال",
    "author_url": "https://youtube.com/@zahraajamal9678",
    "series": "Radiation risks",
    "organs": [],
@@ -3589,7 +3647,7 @@
   },
   {
    "id": "yt-salivary-glands-6",
-   "status": "approved",
+   "status": "editorially_checked",
    "kind": "lecture",
    "title": "Salivary glands — lecture 6",
    "title_ar": "Lec6 / Salivary Glands",
@@ -3605,7 +3663,7 @@
    "url": "https://www.youtube.com/watch?v=VNjtA8-X740",
    "source_url": "https://www.youtube.com/watch?v=VNjtA8-X740",
    "author": "Zahraa Jamal",
-   "author_ar": "التقني زهراء جمال",
+   "author_ar": "د. زهراء جمال",
    "author_url": "https://youtube.com/@zahraajamal9678",
    "series": "Salivary glands",
    "organs": [],
@@ -3631,7 +3689,7 @@
   },
   {
    "id": "yt-skull-radiography-1",
-   "status": "approved",
+   "status": "editorially_checked",
    "kind": "lecture",
    "title": "Radiography of the skull — lecture 1",
    "title_ar": "Radiography of Skull, Lec1",
@@ -3647,7 +3705,7 @@
    "url": "https://www.youtube.com/watch?v=nqgyp7umBuo",
    "source_url": "https://www.youtube.com/watch?v=nqgyp7umBuo",
    "author": "Zahraa Jamal",
-   "author_ar": "التقني زهراء جمال",
+   "author_ar": "د. زهراء جمال",
    "author_url": "https://youtube.com/@zahraajamal9678",
    "series": "Radiography of the skull",
    "organs": [],
@@ -3673,7 +3731,7 @@
   },
   {
    "id": "yt-skull-radiography-2",
-   "status": "approved",
+   "status": "editorially_checked",
    "kind": "lecture",
    "title": "Radiography of the skull — lecture 2",
    "title_ar": "Radiography of Skull, Lec2",
@@ -3689,7 +3747,7 @@
    "url": "https://www.youtube.com/watch?v=jnAECoZ9LwY",
    "source_url": "https://www.youtube.com/watch?v=jnAECoZ9LwY",
    "author": "Zahraa Jamal",
-   "author_ar": "التقني زهراء جمال",
+   "author_ar": "د. زهراء جمال",
    "author_url": "https://youtube.com/@zahraajamal9678",
    "series": "Radiography of the skull",
    "organs": [],
@@ -3715,7 +3773,7 @@
   },
   {
    "id": "yt-skull-radiography-3",
-   "status": "approved",
+   "status": "editorially_checked",
    "kind": "lecture",
    "title": "Radiography of the skull — lecture 3",
    "title_ar": "Radiography of Skull, Lec3",
@@ -3731,7 +3789,7 @@
    "url": "https://www.youtube.com/watch?v=SqsdUoKyGt8",
    "source_url": "https://www.youtube.com/watch?v=SqsdUoKyGt8",
    "author": "Zahraa Jamal",
-   "author_ar": "التقني زهراء جمال",
+   "author_ar": "د. زهراء جمال",
    "author_url": "https://youtube.com/@zahraajamal9678",
    "series": "Radiography of the skull",
    "organs": [],
@@ -3757,7 +3815,7 @@
   },
   {
    "id": "yt-skull-radiography-5",
-   "status": "approved",
+   "status": "editorially_checked",
    "kind": "lecture",
    "title": "Radiography of the skull — lecture 5",
    "title_ar": "Radiography of Skull, Lec5",
@@ -3773,7 +3831,7 @@
    "url": "https://www.youtube.com/watch?v=4KLGFuoTrKU",
    "source_url": "https://www.youtube.com/watch?v=4KLGFuoTrKU",
    "author": "Zahraa Jamal",
-   "author_ar": "التقني زهراء جمال",
+   "author_ar": "د. زهراء جمال",
    "author_url": "https://youtube.com/@zahraajamal9678",
    "series": "Radiography of the skull",
    "organs": [],
@@ -3799,7 +3857,7 @@
   },
   {
    "id": "yt-special-exams-1",
-   "status": "approved",
+   "status": "editorially_checked",
    "kind": "lecture",
    "title": "Special radiographic examinations — lecture 1",
    "title_ar": "فحوصات شعاعية خاصة / محاضرة 1",
@@ -3815,7 +3873,7 @@
    "url": "https://www.youtube.com/watch?v=i6Jz9qz9LsY",
    "source_url": "https://www.youtube.com/watch?v=i6Jz9qz9LsY",
    "author": "Zahraa Jamal",
-   "author_ar": "التقني زهراء جمال",
+   "author_ar": "د. زهراء جمال",
    "author_url": "https://youtube.com/@zahraajamal9678",
    "series": "Special radiographic examinations",
    "organs": [],
@@ -3841,7 +3899,7 @@
   },
   {
    "id": "yt-spine-3",
-   "status": "approved",
+   "status": "editorially_checked",
    "kind": "lecture",
    "title": "Spine imaging — lecture 3",
    "title_ar": "Myelography / Lec3",
@@ -3857,7 +3915,7 @@
    "url": "https://www.youtube.com/watch?v=vpokfjEhJw8",
    "source_url": "https://www.youtube.com/watch?v=vpokfjEhJw8",
    "author": "Zahraa Jamal",
-   "author_ar": "التقني زهراء جمال",
+   "author_ar": "د. زهراء جمال",
    "author_url": "https://youtube.com/@zahraajamal9678",
    "series": "Spine imaging",
    "organs": [],
@@ -3883,7 +3941,7 @@
   },
   {
    "id": "yt-spine-4",
-   "status": "approved",
+   "status": "editorially_checked",
    "kind": "lecture",
    "title": "Spine imaging — lecture 4",
    "title_ar": "X-ray and CT Spine / Lec4",
@@ -3899,7 +3957,7 @@
    "url": "https://www.youtube.com/watch?v=RYvOeRzEKLg",
    "source_url": "https://www.youtube.com/watch?v=RYvOeRzEKLg",
    "author": "Zahraa Jamal",
-   "author_ar": "التقني زهراء جمال",
+   "author_ar": "د. زهراء جمال",
    "author_url": "https://youtube.com/@zahraajamal9678",
    "series": "Spine imaging",
    "organs": [],
@@ -3925,7 +3983,7 @@
   },
   {
    "id": "yt-spine-5",
-   "status": "approved",
+   "status": "editorially_checked",
    "kind": "lecture",
    "title": "Spine imaging — lecture 5",
    "title_ar": "MRI of Cervical and Lumbar Spine / Lec5",
@@ -3941,7 +3999,7 @@
    "url": "https://www.youtube.com/watch?v=sK_nrNhauNw",
    "source_url": "https://www.youtube.com/watch?v=sK_nrNhauNw",
    "author": "Zahraa Jamal",
-   "author_ar": "التقني زهراء جمال",
+   "author_ar": "د. زهراء جمال",
    "author_url": "https://youtube.com/@zahraajamal9678",
    "series": "Spine imaging",
    "organs": [],
@@ -3967,7 +4025,7 @@
   },
   {
    "id": "yt-ultrasound-equipment-1",
-   "status": "approved",
+   "status": "editorially_checked",
    "kind": "lecture",
    "title": "Ultrasound equipment — lecture 1",
    "title_ar": "Ultrasound Equipment / Lec1",
@@ -3983,7 +4041,7 @@
    "url": "https://www.youtube.com/watch?v=tx07hA_qqWM",
    "source_url": "https://www.youtube.com/watch?v=tx07hA_qqWM",
    "author": "Zahraa Jamal",
-   "author_ar": "التقني زهراء جمال",
+   "author_ar": "د. زهراء جمال",
    "author_url": "https://youtube.com/@zahraajamal9678",
    "series": "Ultrasound equipment",
    "organs": [],
@@ -4009,7 +4067,7 @@
   },
   {
    "id": "yt-ultrasound-equipment-2",
-   "status": "approved",
+   "status": "editorially_checked",
    "kind": "lecture",
    "title": "Ultrasound equipment — lecture 2",
    "title_ar": "Ultrasound Equipment / Lec2",
@@ -4025,7 +4083,7 @@
    "url": "https://www.youtube.com/watch?v=V3O3ymCh9es",
    "source_url": "https://www.youtube.com/watch?v=V3O3ymCh9es",
    "author": "Zahraa Jamal",
-   "author_ar": "التقني زهراء جمال",
+   "author_ar": "د. زهراء جمال",
    "author_url": "https://youtube.com/@zahraajamal9678",
    "series": "Ultrasound equipment",
    "organs": [],
@@ -4051,7 +4109,7 @@
   },
   {
    "id": "yt-ultrasound-equipment-3",
-   "status": "approved",
+   "status": "editorially_checked",
    "kind": "lecture",
    "title": "Ultrasound equipment — lecture 3",
    "title_ar": "Ultrasound Equipment / Lec3",
@@ -4067,7 +4125,7 @@
    "url": "https://www.youtube.com/watch?v=PLqRB7OXzFw",
    "source_url": "https://www.youtube.com/watch?v=PLqRB7OXzFw",
    "author": "Zahraa Jamal",
-   "author_ar": "التقني زهراء جمال",
+   "author_ar": "د. زهراء جمال",
    "author_url": "https://youtube.com/@zahraajamal9678",
    "series": "Ultrasound equipment",
    "organs": [],
@@ -4093,7 +4151,7 @@
   },
   {
    "id": "yt-ultrasound-equipment-4",
-   "status": "approved",
+   "status": "editorially_checked",
    "kind": "lecture",
    "title": "Ultrasound equipment — lecture 4",
    "title_ar": "Ultrasound Equipment / Lec4",
@@ -4109,7 +4167,7 @@
    "url": "https://www.youtube.com/watch?v=Qh3v6tAEKAc",
    "source_url": "https://www.youtube.com/watch?v=Qh3v6tAEKAc",
    "author": "Zahraa Jamal",
-   "author_ar": "التقني زهراء جمال",
+   "author_ar": "د. زهراء جمال",
    "author_url": "https://youtube.com/@zahraajamal9678",
    "series": "Ultrasound equipment",
    "organs": [],
@@ -4135,7 +4193,7 @@
   },
   {
    "id": "yt-ultrasound-physics-1",
-   "status": "approved",
+   "status": "editorially_checked",
    "kind": "lecture",
    "title": "Ultrasound physics review — lecture 1",
    "title_ar": "مراجعة وأسئلة محاضرة 1 فيزياء السونار",
@@ -4151,7 +4209,7 @@
    "url": "https://www.youtube.com/watch?v=h4x24GPgQmI",
    "source_url": "https://www.youtube.com/watch?v=h4x24GPgQmI",
    "author": "Zahraa Jamal",
-   "author_ar": "التقني زهراء جمال",
+   "author_ar": "د. زهراء جمال",
    "author_url": "https://youtube.com/@zahraajamal9678",
    "series": "Ultrasound physics review",
    "organs": [],
@@ -4177,7 +4235,7 @@
   },
   {
    "id": "yt-ultrasound-physics-2",
-   "status": "approved",
+   "status": "editorially_checked",
    "kind": "lecture",
    "title": "Ultrasound physics review — lecture 2",
    "title_ar": "مراجعة وأسئلة محاضرة 2 فيزياء السونار",
@@ -4193,7 +4251,7 @@
    "url": "https://www.youtube.com/watch?v=pRscG6gjsQs",
    "source_url": "https://www.youtube.com/watch?v=pRscG6gjsQs",
    "author": "Zahraa Jamal",
-   "author_ar": "التقني زهراء جمال",
+   "author_ar": "د. زهراء جمال",
    "author_url": "https://youtube.com/@zahraajamal9678",
    "series": "Ultrasound physics review",
    "organs": [],
@@ -4218,8 +4276,44 @@
    }
   },
   {
-   "id": "tg-lower-limb-01",
+   "id": "tg-doc-1260",
+   "title": "Radiology 100% — an external PDF, 59.8 MB (shared on Telegram)",
+   "title_ar": "الأشعة 100% — ملف PDF خارجي، 59.8 ميجا (منشور على تيليجرام)",
+   "date": "2026-07-06",
+   "summary_ar": "كتاب أشعة خارجي بحجم 59.8 ميجا، منشور على قناة RadiEye Anatomy كمرجع عام لكل المستويات. الكتاب ليس من عملنا: لم نؤلفه ولا نستضيف الملف ولا نملك تصريحًا بنشره. الرابط يؤدي إلى البوست الذي نُشر فيه، ولا يذكر البوست ولا الكتاب اسم المؤلف أو الناشر، وهذا الإدخال لا ينسبه لأحد.",
+   "pid": 1260,
+   "summary_en": "An external radiology book, 59.8 MB, posted on the RadiEye Anatomy Telegram channel as a general reference for all levels. The book is not ours: we did not write it, we do not host the file, and we hold no permission for it. The link goes to the post where it was shared. Neither the post nor the book names its author or publisher, and this entry does not name one either.",
    "status": "approved",
+   "kind": "document",
+   "topic": "Documents",
+   "topic_ar": "ملفات",
+   "reading_minutes": 1,
+   "licence": "external source — no licence established",
+   "source": "Telegram post — RadiEye Anatomy (@anatomybyzhr), 6 Jul 2026",
+   "journal": "Telegram post — RadiEye Anatomy (@anatomybyzhr), 6 Jul 2026",
+   "url": "https://t.me/anatomybyzhr/1260",
+   "source_url": "https://t.me/anatomybyzhr/1260",
+   "series": "",
+   "organs": [],
+   "cases": [],
+   "body": [
+    {
+     "postlink": 1260
+    }
+   ],
+   "refs": [],
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   },
+   "editorial_check": {
+    "date": null,
+    "scope": []
+   }
+  },
+  {
+   "id": "tg-lower-limb-01",
+   "status": "editorially_checked",
    "kind": "lesson",
    "title": "Lower limb, lecture 1: Pelvis bone",
    "title_ar": "الأطراف السفلى، محاضرة 1: Pelvis bone",
@@ -4235,7 +4329,7 @@
    "url": "https://t.me/anatomybyzhr/12",
    "source_url": "https://t.me/anatomybyzhr/12",
    "author": "Zahraa Jamal",
-   "author_ar": "التقني زهراء جمال",
+   "author_ar": "د. زهراء جمال",
    "author_url": "https://t.me/anatomybyzhr",
    "series": "Lower limb — radiographic anatomy, course 1",
    "organs": [],
@@ -4384,7 +4478,7 @@
   },
   {
    "id": "tg-lower-limb-02",
-   "status": "approved",
+   "status": "editorially_checked",
    "kind": "lesson",
    "title": "Lower limb, lecture 2: Femur",
    "title_ar": "الأطراف السفلى، محاضرة 2: Femur",
@@ -4400,7 +4494,7 @@
    "url": "https://t.me/anatomybyzhr/83",
    "source_url": "https://t.me/anatomybyzhr/83",
    "author": "Zahraa Jamal",
-   "author_ar": "التقني زهراء جمال",
+   "author_ar": "د. زهراء جمال",
    "author_url": "https://t.me/anatomybyzhr",
    "series": "Lower limb — radiographic anatomy, course 1",
    "organs": [],
@@ -4505,7 +4599,7 @@
   },
   {
    "id": "tg-lower-limb-03",
-   "status": "approved",
+   "status": "editorially_checked",
    "kind": "lesson",
    "title": "Lower limb, lecture 3: Tibia, fibula and patella",
    "title_ar": "الأطراف السفلى، محاضرة 3: Tibia, fibula and patella",
@@ -4521,7 +4615,7 @@
    "url": "https://t.me/anatomybyzhr/109",
    "source_url": "https://t.me/anatomybyzhr/109",
    "author": "Zahraa Jamal",
-   "author_ar": "التقني زهراء جمال",
+   "author_ar": "د. زهراء جمال",
    "author_url": "https://t.me/anatomybyzhr",
    "series": "Lower limb — radiographic anatomy, course 1",
    "organs": [],
@@ -4670,7 +4764,7 @@
   },
   {
    "id": "tg-lower-limb-04",
-   "status": "approved",
+   "status": "editorially_checked",
    "kind": "lesson",
    "title": "Lower limb, lecture 4: Foot",
    "title_ar": "الأطراف السفلى، محاضرة 4: Foot",
@@ -4686,7 +4780,7 @@
    "url": "https://t.me/anatomybyzhr/182",
    "source_url": "https://t.me/anatomybyzhr/182",
    "author": "Zahraa Jamal",
-   "author_ar": "التقني زهراء جمال",
+   "author_ar": "د. زهراء جمال",
    "author_url": "https://t.me/anatomybyzhr",
    "series": "Lower limb — radiographic anatomy, course 1",
    "organs": [],
@@ -4835,7 +4929,7 @@
   },
   {
    "id": "tg-lower-limb-05",
-   "status": "approved",
+   "status": "editorially_checked",
    "kind": "lesson",
    "title": "Lower limb, lecture 5: Hip joint",
    "title_ar": "الأطراف السفلى، محاضرة 5: Hip joint",
@@ -4851,7 +4945,7 @@
    "url": "https://t.me/anatomybyzhr/364",
    "source_url": "https://t.me/anatomybyzhr/364",
    "author": "Zahraa Jamal",
-   "author_ar": "التقني زهراء جمال",
+   "author_ar": "د. زهراء جمال",
    "author_url": "https://t.me/anatomybyzhr",
    "series": "Lower limb — radiographic anatomy, course 1",
    "organs": [],
@@ -5000,7 +5094,7 @@
   },
   {
    "id": "tg-lower-limb-06",
-   "status": "approved",
+   "status": "editorially_checked",
    "kind": "lesson",
    "title": "Lower limb, lecture 6: Knee joint",
    "title_ar": "الأطراف السفلى، محاضرة 6: Knee joint",
@@ -5016,7 +5110,7 @@
    "url": "https://t.me/anatomybyzhr/490",
    "source_url": "https://t.me/anatomybyzhr/490",
    "author": "Zahraa Jamal",
-   "author_ar": "التقني زهراء جمال",
+   "author_ar": "د. زهراء جمال",
    "author_url": "https://t.me/anatomybyzhr",
    "series": "Lower limb — radiographic anatomy, course 1",
    "organs": [],
@@ -5125,7 +5219,7 @@
   },
   {
    "id": "tg-lower-limb-07",
-   "status": "approved",
+   "status": "editorially_checked",
    "kind": "lesson",
    "title": "Lower limb, lecture 7: Ankle joint",
    "title_ar": "الأطراف السفلى، محاضرة 7: Ankle joint",
@@ -5141,7 +5235,7 @@
    "url": "https://t.me/anatomybyzhr/525",
    "source_url": "https://t.me/anatomybyzhr/525",
    "author": "Zahraa Jamal",
-   "author_ar": "التقني زهراء جمال",
+   "author_ar": "د. زهراء جمال",
    "author_url": "https://t.me/anatomybyzhr",
    "series": "Lower limb — radiographic anatomy, course 1",
    "organs": [],
@@ -5194,7 +5288,7 @@
   },
   {
    "id": "tg-lower-limb-08",
-   "status": "approved",
+   "status": "editorially_checked",
    "kind": "lesson",
    "title": "Lower limb, lecture 8: Arteries and veins of the lower limb",
    "title_ar": "الأطراف السفلى، محاضرة 8: Arteries and veins of the lower limb",
@@ -5210,7 +5304,7 @@
    "url": "https://t.me/anatomybyzhr/542",
    "source_url": "https://t.me/anatomybyzhr/542",
    "author": "Zahraa Jamal",
-   "author_ar": "التقني زهراء جمال",
+   "author_ar": "د. زهراء جمال",
    "author_url": "https://t.me/anatomybyzhr",
    "series": "Lower limb — radiographic anatomy, course 1",
    "organs": [],
@@ -5291,7 +5385,7 @@
   },
   {
    "id": "tg-topic-01",
-   "status": "approved",
+   "status": "editorially_checked",
    "kind": "lesson",
    "title": "Knee ligaments on MRI: the ligament of Humphrey",
    "title_ar": "",
@@ -5307,7 +5401,7 @@
    "url": "https://t.me/anatomybyzhr/609",
    "source_url": "https://t.me/anatomybyzhr/609",
    "author": "Zahraa Jamal",
-   "author_ar": "التقني زهراء جمال",
+   "author_ar": "د. زهراء جمال",
    "author_url": "https://t.me/anatomybyzhr",
    "series": "",
    "organs": [],
@@ -5412,7 +5506,7 @@
   },
   {
    "id": "tg-topic-02",
-   "status": "approved",
+   "status": "editorially_checked",
    "kind": "lesson",
    "title": "Bipartite patella, and how it differs from a fracture",
    "title_ar": "",
@@ -5428,7 +5522,7 @@
    "url": "https://t.me/anatomybyzhr/817",
    "source_url": "https://t.me/anatomybyzhr/817",
    "author": "Zahraa Jamal",
-   "author_ar": "التقني زهراء جمال",
+   "author_ar": "د. زهراء جمال",
    "author_url": "https://t.me/anatomybyzhr",
    "series": "",
    "organs": [],
@@ -5497,7 +5591,7 @@
   },
   {
    "id": "tg-topic-03",
-   "status": "approved",
+   "status": "editorially_checked",
    "kind": "lesson",
    "title": "Spondylolysis, spondylolisthesis and the slipped disc",
    "title_ar": "",
@@ -5513,7 +5607,7 @@
    "url": "https://t.me/anatomybyzhr/877",
    "source_url": "https://t.me/anatomybyzhr/877",
    "author": "Zahraa Jamal",
-   "author_ar": "التقني زهراء جمال",
+   "author_ar": "د. زهراء جمال",
    "author_url": "https://t.me/anatomybyzhr",
    "series": "",
    "organs": [],
@@ -5598,7 +5692,7 @@
   },
   {
    "id": "tg-topic-04",
-   "status": "approved",
+   "status": "editorially_checked",
    "kind": "lesson",
    "title": "Talocalcaneal coalition",
    "title_ar": "",
@@ -5614,7 +5708,7 @@
    "url": "https://t.me/anatomybyzhr/900",
    "source_url": "https://t.me/anatomybyzhr/900",
    "author": "Zahraa Jamal",
-   "author_ar": "التقني زهراء جمال",
+   "author_ar": "د. زهراء جمال",
    "author_url": "https://t.me/anatomybyzhr",
    "series": "",
    "organs": [],
@@ -5675,7 +5769,7 @@
   },
   {
    "id": "tg-topic-05",
-   "status": "approved",
+   "status": "editorially_checked",
    "kind": "lesson",
    "title": "Gorham-Stout disease (vanishing bone disease)",
    "title_ar": "",
@@ -5691,7 +5785,7 @@
    "url": "https://t.me/anatomybyzhr/911",
    "source_url": "https://t.me/anatomybyzhr/911",
    "author": "Zahraa Jamal",
-   "author_ar": "التقني زهراء جمال",
+   "author_ar": "د. زهراء جمال",
    "author_url": "https://t.me/anatomybyzhr",
    "series": "",
    "organs": [],
@@ -5740,7 +5834,7 @@
   },
   {
    "id": "tg-post-959",
-   "status": "approved",
+   "status": "editorially_checked",
    "kind": "post",
    "title": "Apophysis of the proximal 5th metatarsal — from the channel, 2026-02-10",
    "title_ar": "",
@@ -5756,7 +5850,7 @@
    "url": "https://t.me/anatomybyzhr/959",
    "source_url": "https://t.me/anatomybyzhr/959",
    "author": "Zahraa Jamal",
-   "author_ar": "التقني زهراء جمال",
+   "author_ar": "د. زهراء جمال",
    "author_url": "https://t.me/anatomybyzhr",
    "series": "",
    "organs": [],
@@ -5778,7 +5872,7 @@
   },
   {
    "id": "tg-post-991",
-   "status": "approved",
+   "status": "editorially_checked",
    "kind": "post",
    "title": "Hepatic Artery — from the channel, 2026-03-22",
    "title_ar": "",
@@ -5794,7 +5888,7 @@
    "url": "https://t.me/anatomybyzhr/991",
    "source_url": "https://t.me/anatomybyzhr/991",
    "author": "Zahraa Jamal",
-   "author_ar": "التقني زهراء جمال",
+   "author_ar": "د. زهراء جمال",
    "author_url": "https://t.me/anatomybyzhr",
    "series": "",
    "organs": [],
@@ -5816,7 +5910,7 @@
   },
   {
    "id": "tg-post-998",
-   "status": "approved",
+   "status": "editorially_checked",
    "kind": "post",
    "title": "Post Operative pseudomeningocele — from the channel, 2026-04-02",
    "title_ar": "",
@@ -5832,7 +5926,7 @@
    "url": "https://t.me/anatomybyzhr/998",
    "source_url": "https://t.me/anatomybyzhr/998",
    "author": "Zahraa Jamal",
-   "author_ar": "التقني زهراء جمال",
+   "author_ar": "د. زهراء جمال",
    "author_url": "https://t.me/anatomybyzhr",
    "series": "",
    "organs": [],
@@ -5854,7 +5948,7 @@
   },
   {
    "id": "tg-post-1000",
-   "status": "approved",
+   "status": "editorially_checked",
    "kind": "post",
    "title": "CT myelogram — from the channel, 2026-04-02",
    "title_ar": "",
@@ -5870,7 +5964,7 @@
    "url": "https://t.me/anatomybyzhr/1000",
    "source_url": "https://t.me/anatomybyzhr/1000",
    "author": "Zahraa Jamal",
-   "author_ar": "التقني زهراء جمال",
+   "author_ar": "د. زهراء جمال",
    "author_url": "https://t.me/anatomybyzhr",
    "series": "",
    "organs": [],
@@ -5892,7 +5986,7 @@
   },
   {
    "id": "tg-post-1155",
-   "status": "approved",
+   "status": "editorially_checked",
    "kind": "post",
    "title": "bone — from the channel, 2026-06-07",
    "title_ar": "",
@@ -5908,7 +6002,7 @@
    "url": "https://t.me/anatomybyzhr/1155",
    "source_url": "https://t.me/anatomybyzhr/1155",
    "author": "Zahraa Jamal",
-   "author_ar": "التقني زهراء جمال",
+   "author_ar": "د. زهراء جمال",
    "author_url": "https://t.me/anatomybyzhr",
    "series": "",
    "organs": [],
@@ -5930,7 +6024,7 @@
   },
   {
    "id": "tg-post-1168",
-   "status": "approved",
+   "status": "editorially_checked",
    "kind": "post",
    "title": "Slice Thickness — from the channel, 2026-06-10",
    "title_ar": "",
@@ -5946,7 +6040,7 @@
    "url": "https://t.me/anatomybyzhr/1168",
    "source_url": "https://t.me/anatomybyzhr/1168",
    "author": "Zahraa Jamal",
-   "author_ar": "التقني زهراء جمال",
+   "author_ar": "د. زهراء جمال",
    "author_url": "https://t.me/anatomybyzhr",
    "series": "",
    "organs": [],
@@ -5968,7 +6062,7 @@
   },
   {
    "id": "tg-post-1174",
-   "status": "approved",
+   "status": "editorially_checked",
    "kind": "post",
    "title": "Field of view — from the channel, 2026-06-12",
    "title_ar": "",
@@ -5984,7 +6078,7 @@
    "url": "https://t.me/anatomybyzhr/1174",
    "source_url": "https://t.me/anatomybyzhr/1174",
    "author": "Zahraa Jamal",
-   "author_ar": "التقني زهراء جمال",
+   "author_ar": "د. زهراء جمال",
    "author_url": "https://t.me/anatomybyzhr",
    "series": "",
    "organs": [],
@@ -6006,7 +6100,7 @@
   },
   {
    "id": "tg-post-1242",
-   "status": "approved",
+   "status": "editorially_checked",
    "kind": "post",
    "title": "peristalsis — from the channel, 2026-07-03",
    "title_ar": "",
@@ -6022,7 +6116,7 @@
    "url": "https://t.me/anatomybyzhr/1242",
    "source_url": "https://t.me/anatomybyzhr/1242",
    "author": "Zahraa Jamal",
-   "author_ar": "التقني زهراء جمال",
+   "author_ar": "د. زهراء جمال",
    "author_url": "https://t.me/anatomybyzhr",
    "series": "",
    "organs": [],
@@ -6044,7 +6138,7 @@
   },
   {
    "id": "tg-post-1244",
-   "status": "approved",
+   "status": "editorially_checked",
    "kind": "post",
    "title": "Both hands — from the channel, 2026-07-03",
    "title_ar": "",
@@ -6060,7 +6154,7 @@
    "url": "https://t.me/anatomybyzhr/1244",
    "source_url": "https://t.me/anatomybyzhr/1244",
    "author": "Zahraa Jamal",
-   "author_ar": "التقني زهراء جمال",
+   "author_ar": "د. زهراء جمال",
    "author_url": "https://t.me/anatomybyzhr",
    "series": "",
    "organs": [],
@@ -6082,7 +6176,7 @@
   },
   {
    "id": "tg-post-1258",
-   "status": "approved",
+   "status": "editorially_checked",
    "kind": "post",
    "title": "United imaging — from the channel, 2026-07-06",
    "title_ar": "",
@@ -6098,7 +6192,7 @@
    "url": "https://t.me/anatomybyzhr/1258",
    "source_url": "https://t.me/anatomybyzhr/1258",
    "author": "Zahraa Jamal",
-   "author_ar": "التقني زهراء جمال",
+   "author_ar": "د. زهراء جمال",
    "author_url": "https://t.me/anatomybyzhr",
    "series": "",
    "organs": [],
@@ -6120,7 +6214,7 @@
   },
   {
    "id": "tg-post-1271",
-   "status": "approved",
+   "status": "editorially_checked",
    "kind": "post",
    "title": "Extravasation — from the channel, 2026-07-09",
    "title_ar": "",
@@ -6136,7 +6230,7 @@
    "url": "https://t.me/anatomybyzhr/1271",
    "source_url": "https://t.me/anatomybyzhr/1271",
    "author": "Zahraa Jamal",
-   "author_ar": "التقني زهراء جمال",
+   "author_ar": "د. زهراء جمال",
    "author_url": "https://t.me/anatomybyzhr",
    "series": "",
    "organs": [],
@@ -6158,7 +6252,7 @@
   },
   {
    "id": "tg-post-1312",
-   "status": "approved",
+   "status": "editorially_checked",
    "kind": "post",
    "title": "CT scan/ elbow joint — from the channel, 2026-08-07",
    "title_ar": "",
@@ -6174,7 +6268,7 @@
    "url": "https://t.me/anatomybyzhr/1312",
    "source_url": "https://t.me/anatomybyzhr/1312",
    "author": "Zahraa Jamal",
-   "author_ar": "التقني زهراء جمال",
+   "author_ar": "د. زهراء جمال",
    "author_url": "https://t.me/anatomybyzhr",
    "series": "",
    "organs": [],
@@ -6196,7 +6290,7 @@
   },
   {
    "id": "tg-post-1318",
-   "status": "approved",
+   "status": "editorially_checked",
    "kind": "post",
    "title": "Digital Fibrosis — from the channel, 2026-08-15",
    "title_ar": "",
@@ -6212,7 +6306,7 @@
    "url": "https://t.me/anatomybyzhr/1318",
    "source_url": "https://t.me/anatomybyzhr/1318",
    "author": "Zahraa Jamal",
-   "author_ar": "التقني زهراء جمال",
+   "author_ar": "د. زهراء جمال",
    "author_url": "https://t.me/anatomybyzhr",
    "series": "",
    "organs": [],
@@ -6234,7 +6328,7 @@
   },
   {
    "id": "tg-post-1321",
-   "status": "approved",
+   "status": "editorially_checked",
    "kind": "post",
    "title": "CT-guided Lung Biopsy — from the channel, 2026-08-22",
    "title_ar": "",
@@ -6250,7 +6344,7 @@
    "url": "https://t.me/anatomybyzhr/1321",
    "source_url": "https://t.me/anatomybyzhr/1321",
    "author": "Zahraa Jamal",
-   "author_ar": "التقني زهراء جمال",
+   "author_ar": "د. زهراء جمال",
    "author_url": "https://t.me/anatomybyzhr",
    "series": "",
    "organs": [],
@@ -6272,7 +6366,7 @@
   },
   {
    "id": "tg-post-1330",
-   "status": "approved",
+   "status": "editorially_checked",
    "kind": "post",
    "title": "Tube — from the channel, 2026-08-29",
    "title_ar": "",
@@ -6288,7 +6382,7 @@
    "url": "https://t.me/anatomybyzhr/1330",
    "source_url": "https://t.me/anatomybyzhr/1330",
    "author": "Zahraa Jamal",
-   "author_ar": "التقني زهراء جمال",
+   "author_ar": "د. زهراء جمال",
    "author_url": "https://t.me/anatomybyzhr",
    "series": "",
    "organs": [],
@@ -6310,7 +6404,7 @@
   },
   {
    "id": "tg-post-1339",
-   "status": "approved",
+   "status": "editorially_checked",
    "kind": "post",
    "title": "Dual Injector — from the channel, 2026-09-14",
    "title_ar": "",
@@ -6326,7 +6420,7 @@
    "url": "https://t.me/anatomybyzhr/1339",
    "source_url": "https://t.me/anatomybyzhr/1339",
    "author": "Zahraa Jamal",
-   "author_ar": "التقني زهراء جمال",
+   "author_ar": "د. زهراء جمال",
    "author_url": "https://t.me/anatomybyzhr",
    "series": "",
    "organs": [],
@@ -6348,7 +6442,7 @@
   },
   {
    "id": "tg-post-1347",
-   "status": "approved",
+   "status": "editorially_checked",
    "kind": "post",
    "title": "MRI of pelvis — from the channel, 2026-09-18",
    "title_ar": "",
@@ -6364,7 +6458,7 @@
    "url": "https://t.me/anatomybyzhr/1347",
    "source_url": "https://t.me/anatomybyzhr/1347",
    "author": "Zahraa Jamal",
-   "author_ar": "التقني زهراء جمال",
+   "author_ar": "د. زهراء جمال",
    "author_url": "https://t.me/anatomybyzhr",
    "series": "",
    "organs": [],
@@ -6386,7 +6480,7 @@
   },
   {
    "id": "tg-post-1363",
-   "status": "approved",
+   "status": "editorially_checked",
    "kind": "post",
    "title": "Brain MRI — from the channel, 2026-10-05",
    "title_ar": "",
@@ -6402,7 +6496,7 @@
    "url": "https://t.me/anatomybyzhr/1363",
    "source_url": "https://t.me/anatomybyzhr/1363",
    "author": "Zahraa Jamal",
-   "author_ar": "التقني زهراء جمال",
+   "author_ar": "د. زهراء جمال",
    "author_url": "https://t.me/anatomybyzhr",
    "series": "",
    "organs": [],
@@ -6424,7 +6518,7 @@
   },
   {
    "id": "tg-post-1392",
-   "status": "approved",
+   "status": "editorially_checked",
    "kind": "post",
    "title": "Blood- Brain-Barrier — from the channel, 2026-10-21",
    "title_ar": "",
@@ -6440,7 +6534,7 @@
    "url": "https://t.me/anatomybyzhr/1392",
    "source_url": "https://t.me/anatomybyzhr/1392",
    "author": "Zahraa Jamal",
-   "author_ar": "التقني زهراء جمال",
+   "author_ar": "د. زهراء جمال",
    "author_url": "https://t.me/anatomybyzhr",
    "series": "",
    "organs": [],
@@ -6462,7 +6556,7 @@
   },
   {
    "id": "eq-xray-tube",
-   "status": "approved",
+   "status": "editorially_checked",
    "kind": "equipment",
    "title": "The X-ray tube: what is inside it, and where the energy goes",
    "title_ar": "أنبوب الأشعة السينية: مكوناته وأين تذهب الطاقة",
@@ -6577,7 +6671,7 @@
   },
   {
    "id": "eq-generators",
-   "status": "approved",
+   "status": "editorially_checked",
    "kind": "equipment",
    "title": "Generators and rectification: from mains supply to a kilovoltage",
    "title_ar": "المولدات والتقويم: من التيار الكهربائي إلى الكيلوفولت",
@@ -6687,7 +6781,7 @@
   },
   {
    "id": "eq-ct-gantry",
-   "status": "approved",
+   "status": "editorially_checked",
    "kind": "equipment",
    "title": "The CT scanner: gantry, tube, detectors and the slip ring",
    "title_ar": "جهاز المفراس: الحلقة والدوران والكاشفات والحلقة المنزلقة",
@@ -6781,7 +6875,7 @@
   },
   {
    "id": "eq-mammography",
-   "status": "approved",
+   "status": "editorially_checked",
    "kind": "equipment",
    "title": "Mammography units: a dedicated machine, not a small X-ray room",
    "title_ar": "",
@@ -6878,7 +6972,7 @@
   },
   {
    "id": "eq-fluoroscopy",
-   "status": "approved",
+   "status": "editorially_checked",
    "kind": "equipment",
    "title": "Fluoroscopy units: an X-ray system built to be watched",
    "title_ar": "",
@@ -6978,7 +7072,7 @@
   },
   {
    "id": "eq-qa",
-   "status": "approved",
+   "status": "editorially_checked",
    "kind": "equipment",
    "title": "Quality assurance and testing: what gets checked, and what happens when it fails",
    "title_ar": "",
@@ -7069,7 +7163,7 @@
   },
   {
    "id": "yt-IN2GAuI9egQ",
-   "status": "approved",
+   "status": "editorially_checked",
    "kind": "lecture",
    "title": "Ultrasound Equipment Techniques/ Lec5",
    "title_ar": "Ultrasound Equipment Techniques/ Lec5",
@@ -7080,12 +7174,12 @@
    "summary_en": "A lecture from the author's YouTube channel, added automatically when it was published. Watch it here; the video stays on YouTube. This is an external lecture on YouTube. The line above describes the item, not what the lecture teaches.",
    "summary_ar": "Ultrasound Equipment Techniques/ Lec5 هذه محاضرة خارجية على يوتيوب. السطر أعلاه يصف العنصر وليس ما تشرحه المحاضرة.",
    "licence": "owner's own work",
-   "source": "YouTube — التقني زهراء جمال",
+   "source": "YouTube",
    "journal": "YouTube — التقني زهراء جمال",
    "url": "https://www.youtube.com/watch?v=IN2GAuI9egQ",
    "source_url": "https://www.youtube.com/watch?v=IN2GAuI9egQ",
    "author": "Zahraa Jamal",
-   "author_ar": "التقني زهراء جمال",
+   "author_ar": "د. زهراء جمال",
    "author_url": "https://youtube.com/@zahraajamal9678",
    "series": "",
    "organs": [],
@@ -7109,44 +7203,8 @@
    }
   },
   {
-   "id": "tg-doc-1260",
-   "title": "Radiology 100% — an external PDF, 59.8 MB (shared on Telegram)",
-   "title_ar": "الأشعة 100% — ملف PDF خارجي، 59.8 ميجا (منشور على تيليجرام)",
-   "date": "2026-07-06",
-   "summary_ar": "كتاب أشعة خارجي بحجم 59.8 ميجا، منشور على قناة RadiEye Anatomy كمرجع عام لكل المستويات. الكتاب ليس من عملنا: لم نؤلفه ولا نستضيف الملف ولا نملك تصريحًا بنشره. الرابط يؤدي إلى البوست الذي نُشر فيه، ولا يذكر البوست ولا الكتاب اسم المؤلف أو الناشر، وهذا الإدخال لا ينسبه لأحد.",
-   "pid": 1260,
-   "summary_en": "An external radiology book, 59.8 MB, posted on the RadiEye Anatomy Telegram channel as a general reference for all levels. The book is not ours: we did not write it, we do not host the file, and we hold no permission for it. The link goes to the post where it was shared. Neither the post nor the book names its author or publisher, and this entry does not name one either.",
-   "status": "approved",
-   "kind": "document",
-   "topic": "Documents",
-   "topic_ar": "ملفات",
-   "reading_minutes": 1,
-   "licence": "external source — no licence established",
-   "source": "Telegram post — RadiEye Anatomy (@anatomybyzhr), 6 Jul 2026",
-   "journal": "Telegram post — RadiEye Anatomy (@anatomybyzhr), 6 Jul 2026",
-   "url": "https://t.me/anatomybyzhr/1260",
-   "source_url": "https://t.me/anatomybyzhr/1260",
-   "series": "",
-   "organs": [],
-   "cases": [],
-   "body": [
-    {
-     "postlink": 1260
-    }
-   ],
-   "refs": [],
-   "clinical_review": {
-    "date": null,
-    "reviewers": []
-   },
-   "editorial_check": {
-    "date": null,
-    "scope": []
-   }
-  },
-  {
    "id": "yt-nyz6lTfy1o8",
-   "status": "approved",
+   "status": "editorially_checked",
    "kind": "lecture",
    "title": "Ultrasound Equipment techniques/ Lec6",
    "title_ar": "Ultrasound Equipment techniques/ Lec6",
@@ -7157,12 +7215,12 @@
    "summary_en": "A lecture from the author's YouTube channel, added automatically when it was published. Watch it here; the video stays on YouTube. This is an external lecture on YouTube. The line above describes the item, not what the lecture teaches.",
    "summary_ar": "Ultrasound Equipment techniques/ Lec6 هذه محاضرة خارجية على يوتيوب. السطر أعلاه يصف العنصر وليس ما تشرحه المحاضرة.",
    "licence": "owner's own work",
-   "source": "YouTube — التقني زهراء جمال",
+   "source": "YouTube",
    "journal": "YouTube — التقني زهراء جمال",
    "url": "https://www.youtube.com/watch?v=nyz6lTfy1o8",
    "source_url": "https://www.youtube.com/watch?v=nyz6lTfy1o8",
    "author": "Zahraa Jamal",
-   "author_ar": "التقني زهراء جمال",
+   "author_ar": "د. زهراء جمال",
    "author_url": "https://youtube.com/@zahraajamal9678",
    "series": "",
    "organs": [],
@@ -7187,7 +7245,7 @@
   },
   {
    "id": "yt-HcyBNdApgRc",
-   "status": "approved",
+   "status": "editorially_checked",
    "kind": "lecture",
    "title": "Ultrasound Equipment techniques / Lec7",
    "title_ar": "Ultrasound Equipment techniques / Lec7",
@@ -7198,12 +7256,12 @@
    "summary_en": "A lecture from the author's YouTube channel, added automatically when it was published. Watch it here; the video stays on YouTube. This is an external lecture on YouTube. The line above describes the item, not what the lecture teaches.",
    "summary_ar": "Ultrasound Equipment techniques / Lec7 هذه محاضرة خارجية على يوتيوب. السطر أعلاه يصف العنصر وليس ما تشرحه المحاضرة.",
    "licence": "owner's own work",
-   "source": "YouTube — التقني زهراء جمال",
+   "source": "YouTube",
    "journal": "YouTube — التقني زهراء جمال",
    "url": "https://www.youtube.com/watch?v=HcyBNdApgRc",
    "source_url": "https://www.youtube.com/watch?v=HcyBNdApgRc",
    "author": "Zahraa Jamal",
-   "author_ar": "التقني زهراء جمال",
+   "author_ar": "د. زهراء جمال",
    "author_url": "https://youtube.com/@zahraajamal9678",
    "series": "",
    "organs": [],
@@ -7228,7 +7286,7 @@
   },
   {
    "id": "yt-gpYc12NEmik",
-   "status": "approved",
+   "status": "editorially_checked",
    "kind": "lecture",
    "title": "Ultrasound Equipment techniques/Lec 8",
    "title_ar": "Ultrasound Equipment techniques/Lec 8",
@@ -7239,12 +7297,12 @@
    "summary_en": "A lecture from the author's YouTube channel, added automatically when it was published. Watch it here; the video stays on YouTube. This is an external lecture on YouTube. The line above describes the item, not what the lecture teaches.",
    "summary_ar": "Ultrasound Equipment techniques/Lec 8 هذه محاضرة خارجية على يوتيوب. السطر أعلاه يصف العنصر وليس ما تشرحه المحاضرة.",
    "licence": "owner's own work",
-   "source": "YouTube — التقني زهراء جمال",
+   "source": "YouTube",
    "journal": "YouTube — التقني زهراء جمال",
    "url": "https://www.youtube.com/watch?v=gpYc12NEmik",
    "source_url": "https://www.youtube.com/watch?v=gpYc12NEmik",
    "author": "Zahraa Jamal",
-   "author_ar": "التقني زهراء جمال",
+   "author_ar": "د. زهراء جمال",
    "author_url": "https://youtube.com/@zahraajamal9678",
    "series": "",
    "organs": [],
@@ -7269,7 +7327,7 @@
   },
   {
    "id": "yt-ekyI1V2z0Ns",
-   "status": "approved",
+   "status": "editorially_checked",
    "kind": "lecture",
    "title": "Ultrasound Equipment techniques/Lec 9",
    "title_ar": "Ultrasound Equipment techniques/Lec 9",
@@ -7280,12 +7338,12 @@
    "summary_en": "A lecture from the author's YouTube channel, added automatically when it was published. Watch it here; the video stays on YouTube. This is an external lecture on YouTube. The line above describes the item, not what the lecture teaches.",
    "summary_ar": "Ultrasound Equipment techniques/Lec 9 هذه محاضرة خارجية على يوتيوب. السطر أعلاه يصف العنصر وليس ما تشرحه المحاضرة.",
    "licence": "owner's own work",
-   "source": "YouTube — التقني زهراء جمال",
+   "source": "YouTube",
    "journal": "YouTube — التقني زهراء جمال",
    "url": "https://www.youtube.com/watch?v=ekyI1V2z0Ns",
    "source_url": "https://www.youtube.com/watch?v=ekyI1V2z0Ns",
    "author": "Zahraa Jamal",
-   "author_ar": "التقني زهراء جمال",
+   "author_ar": "د. زهراء جمال",
    "author_url": "https://youtube.com/@zahraajamal9678",
    "series": "",
    "organs": [],
@@ -7310,7 +7368,7 @@
   },
   {
    "id": "yt-QdvI4eaRxuQ",
-   "status": "approved",
+   "status": "editorially_checked",
    "kind": "lecture",
    "title": "Ultrasound Equipment techniques/ Lec 10… The end",
    "title_ar": "Ultrasound Equipment techniques/ Lec 10… The end",
@@ -7321,12 +7379,12 @@
    "summary_en": "A lecture from the author's YouTube channel, added automatically when it was published. Watch it here; the video stays on YouTube. This is an external lecture on YouTube. The line above describes the item, not what the lecture teaches.",
    "summary_ar": "Ultrasound Equipment techniques/ Lec 10… The end هذه محاضرة خارجية على يوتيوب. السطر أعلاه يصف العنصر وليس ما تشرحه المحاضرة.",
    "licence": "owner's own work",
-   "source": "YouTube — التقني زهراء جمال",
+   "source": "YouTube",
    "journal": "YouTube — التقني زهراء جمال",
    "url": "https://www.youtube.com/watch?v=QdvI4eaRxuQ",
    "source_url": "https://www.youtube.com/watch?v=QdvI4eaRxuQ",
    "author": "Zahraa Jamal",
-   "author_ar": "التقني زهراء جمال",
+   "author_ar": "د. زهراء جمال",
    "author_url": "https://youtube.com/@zahraajamal9678",
    "series": "",
    "organs": [],
@@ -7348,7 +7406,1292 @@
     "date": null,
     "scope": []
    }
+  },
+  {
+   "id": "x-ray-production-and-spectrum",
+   "status": "editorially_checked",
+   "title": "Where the x-ray comes from: production, spectrum, and what kV really changes",
+   "topic": "Physics",
+   "topic_ar": "الفيزياء",
+   "date": "2027-01-01",
+   "reading_minutes": 5,
+   "summary_en": "An x-ray is made by stopping electrons, and the beam that comes out is a spectrum, not a single energy. This article follows the electron from the filament to the target, shows why two different processes put two different shapes into that spectrum, and separates what kV changes from what mAs changes.",
+   "summary_ar": "تُصنع الأشعة السينية بإيقاف الإلكترونات، والشعاع الخارج ليس طاقة واحدة بل طيفًا. يتابع المقال الإلكترون من الفتيل إلى الهدف، ويوضح كيف تضيف عمليتان مختلفتان شكلين مختلفين إلى الطيف، ويفصل ما يغيّره الكيلوفولت عمّا يغيّره التيار الزمني.",
+   "licence": "original",
+   "source": "RadiEye",
+   "organs": [],
+   "cases": [],
+   "body": [
+    {
+     "p": "A radiograph begins with electrons, not with light. A filament is heated until it throws electrons off its surface, a high voltage pulls them across a vacuum, and a metal target stops them. The stopping is what produces the x-rays, and almost everything else about the tube exists to survive the heat that comes with it."
+    },
+    {
+     "h": "Three parts, one photon"
+    },
+    {
+     "p": "The cathode holds a tungsten filament. Current through it heats the filament, and above a certain temperature electrons leave the metal by thermionic emission. They do not move until the voltage is applied."
+    },
+    {
+     "p": "The tube voltage, in the range of 30 to 150 kV for diagnostic work, is the potential difference between cathode and anode. It accelerates the electrons across the gap, and they arrive at the target travelling at about half the speed of light."
+    },
+    {
+     "p": "The anode carries the target. In a general-purpose tube the target is tungsten; in mammography it is molybdenum. What happens in the last fraction of a millimetre before the electrons stop is the whole of x-ray production."
+    },
+    {
+     "h": "Two processes, two shapes"
+    },
+    {
+     "p": "An electron that passes close to a target nucleus is deflected and slowed by the nuclear field, and the energy it loses leaves as a photon. This is bremsstrahlung, braking radiation. It happens at every energy up to the maximum set by the tube voltage, so it produces a continuous spectrum: a broad hump that falls away towards the top energy and never quite reaches it."
+    },
+    {
+     "p": "An electron that instead knocks out an inner-shell electron of a target atom leaves a vacancy, and when an outer electron drops into that vacancy a photon of one fixed energy leaves the atom. Those are the characteristic peaks, and their energies belong to the target element rather than to the tube voltage. In a tungsten tube at diagnostic energies the peaks are a small part of the output; they matter most at the low kilovoltages used in mammography, where the target is chosen so that they fall in a useful place."
+    },
+    {
+     "p": "The beam leaving the tube is the sum of the two: a continuous spectrum with a few spikes on it, shaped further by the filtration in the housing before it reaches the patient."
+    },
+    {
+     "h": "What kV changes"
+    },
+    {
+     "p": "The tube voltage sets the energy the electrons arrive with, so it sets the top of the spectrum. Raise the kV and the whole spectrum shifts up: the peak moves to a higher energy, the high-energy tail extends, and the beam penetrates more. The number of photons also rises, because a faster electron is more likely to radiate before it stops."
+    },
+    {
+     "p": "That combination is why kV is described as the control of beam quality and why a change of a few kilovolts is not a small change. It is also why the older term kilovoltage peak, kVp, exists: on a generator whose voltage pulses, the peak is the number that sets the top of the spectrum."
+    },
+    {
+     "h": "What mAs changes"
+    },
+    {
+     "p": "The tube current is the number of electrons crossing the gap each second, and the exposure time is how long they are allowed to cross. Together they set how many electrons hit the target, and so how many photons leave the tube. They do not change the shape of the spectrum. Doubling mAs doubles the number of photons at every energy; it does not make the beam more penetrating."
+    },
+    {
+     "p": "That is the distinction worth holding on to: kV changes what the photons can do, mAs changes how many of them there are. The two are quoted together because both affect how dark the image comes out, which is why a technique chart pairs them rather than treating either alone."
+    },
+    {
+     "h": "The ninety-nine per cent"
+    },
+    {
+     "p": "Less than one per cent of the energy in the electron beam becomes x-rays. The rest becomes heat in the target, which is why the anode rotates, why the focal spot is a compromise between sharpness and heat capacity, and why a tube has a rating curve rather than a single maximum."
+    },
+    {
+     "h": "What this does not cover"
+    },
+    {
+     "p": "Filtration and half-value layer, generator waveforms and ripple, tube rating charts and the measurement of focal spot size are not covered here; the generator and the tube have their own articles in this section. No number here is specific to one manufacturer."
+    },
+    {
+     "h": "Practise it in RadiEye"
+    },
+    {
+     "p": "The imaging positions section shows where the beam is aimed for each projection, and the organ pages show the same organ on X-ray, CT, MRI and ultrasound, which is where the difference between a penetrating beam and a soft one becomes visible."
+    }
+   ],
+   "refs": [
+    {
+     "label": "Mudgal P. X-ray production. Radiopaedia.org (rID-25428). Cited for facts.",
+     "url": "https://radiopaedia.org/articles/x-ray-production-2"
+    },
+    {
+     "label": "Nadrljanski M, Mudgal P. X-ray tube. Radiopaedia.org (rID-8177). Cited for facts.",
+     "url": "https://radiopaedia.org/articles/x-ray-tube-1"
+    },
+    {
+     "label": "Shetty A. Focal spot. Radiopaedia.org (rID-29771). Cited for facts.",
+     "url": "https://radiopaedia.org/articles/focal-spot"
+    }
+   ],
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   },
+   "editorial_check": {
+    "date": null,
+    "scope": []
+   },
+   "author": "RadiEye"
+  },
+  {
+   "id": "beam-tissue-interaction",
+   "status": "editorially_checked",
+   "title": "What happens when the beam meets tissue: photoelectric, Compton, and why contrast exists",
+   "topic": "Physics",
+   "topic_ar": "الفيزياء",
+   "date": "2027-01-01",
+   "reading_minutes": 5,
+   "summary_en": "Two interactions do almost all the work in a radiograph. One absorbs the photon whole and depends steeply on atomic number, which is where bone and contrast come from; the other scatters it and depends on density, which is where the grey fog comes from. This article separates them and shows where one gives way to the other.",
+   "summary_ar": "تفاعلان يقومان بمعظم العمل في الصورة الشعاعية. أحدهما يمتص الفوتون كاملًا ويعتمد بشدة على العدد الذري، ومنه يأتي وضوح العظم ومواد التباين؛ والآخر يبعثر الفوتون ويعتمد على الكثافة، ومنه يأتي الضباب الرمادي. يفصل المقال بينهما ويبيّن أين يتغلب أحدهما على الآخر.",
+   "licence": "original",
+   "source": "RadiEye",
+   "organs": [],
+   "cases": [],
+   "body": [
+    {
+     "p": "A photon entering the body meets a great many atoms and passes most of them. What matters is the small number of events that remove it from the beam or change its direction, because those events are the image."
+    },
+    {
+     "h": "The two that decide a radiograph"
+    },
+    {
+     "p": "At diagnostic energies two interactions account for almost everything: photoelectric absorption, which takes the photon out of the beam entirely, and Compton scatter, which sends it off in a new direction with less energy. Every rule of thumb about kilovoltage, contrast and grids follows from how those two depend on the tissue and on the beam."
+    },
+    {
+     "h": "Photoelectric absorption"
+    },
+    {
+     "p": "The photon interacts with an inner-shell electron and is absorbed completely. The electron is ejected as a photoelectron, and the atom settles by filling the vacancy, either by emitting a characteristic photon or by ejecting another electron."
+    },
+    {
+     "p": "The probability of this happening is highest when the photon energy is equal to or just above the binding energy of the shell it is trying to empty. That step is the absorption edge, and it is why a material can be nearly transparent to a beam just below the edge and strongly absorbing just above it."
+    },
+    {
+     "p": "The dependence is steep in both directions. Absorption rises with the cube of the atomic number and falls with the cube of the photon energy, and it also rises with physical density. Double the atomic number and absorption goes up about eight times; double the energy and it falls about eight times."
+    },
+    {
+     "p": "That steep dependence on atomic number is the whole reason a radiograph has contrast at all. Bone and iodine sit well above soft tissue in atomic number, so at the right energy they absorb far more than the tissue around them. It is also why lead, at atomic number 82, is a useful shield, and why mammography and contrast studies are run at low energies: in soft tissue the photoelectric effect is the dominant interaction up to about 30 keV, and above that Compton takes over."
+    },
+    {
+     "h": "Compton scatter"
+    },
+    {
+     "p": "The photon interacts with a loosely bound outer electron, or a free one, and is deflected. It keeps going in a new direction with a longer wavelength and less energy, and the electron recoils with the difference. Energy and momentum are conserved, so the energy lost depends on the angle: the further the photon is deflected, the more energy it gives up."
+    },
+    {
+     "p": "The probability depends on electron density, which for most tissues tracks physical density, and it barely depends on photon energy across the diagnostic range. It does not depend on atomic number the way the photoelectric effect does. This is the interaction that dominates from about 26 keV up to the mega-electron-volt range, which covers most of what a diagnostic department does."
+    },
+    {
+     "p": "Compton scatter is the main source of scattered radiation in a patient. A scattered photon that reaches the detector carries no information about where it came from, so it adds a grey haze over the image rather than detail. That is what a grid, tight collimation and a sensible field size are fighting."
+    },
+    {
+     "h": "Where one gives way to the other"
+    },
+    {
+     "p": "In soft tissue the crossover sits at roughly 30 keV. Below it the photoelectric effect dominates and the image has good contrast; above it Compton dominates and contrast falls while penetration improves. A PA erect chest radiograph is taken with a high-kV technique, typically around 120 kV, and that is a deliberate trade in that direction; mammography at 26 to 30 kV is a deliberate trade the other way."
+    },
+    {
+     "p": "The two also explain why the same tissue looks different on two examinations. A photon that is absorbed tells you what it hit; a photon that is scattered tells you only that something was in the way."
+    },
+    {
+     "h": "What it means at the console"
+    },
+    {
+     "list": [
+      "Raising kV pushes the beam into the Compton range, which penetrates better and lowers contrast. That is a choice, not a fault.",
+      "Lowering kV brings the beam closer to the absorption edges of bone and iodine, which raises contrast and raises dose for the same signal.",
+      "Scatter rises with the volume irradiated, so a smaller field and better collimation improve the image as well as the dose.",
+      "A grid removes scattered photons before they reach the detector, at the cost of some primary photons as well."
+     ]
+    },
+    {
+     "h": "What this does not cover"
+    },
+    {
+     "p": "Pair production, coherent scatter, the mathematics of attenuation coefficients and the design of anti-scatter grids are not covered here. The numbers in this article are the ones the cited sources state; the exact crossover energy for a given spectrum depends on the spectrum itself."
+    },
+    {
+     "h": "Practise it in RadiEye"
+    },
+    {
+     "p": "The X-ray beam effect tool shows what the beam crosses along a line through the body. The imaging positions section shows the field each projection uses, which is the practical form of the same argument about scatter."
+    }
+   ],
+   "refs": [
+    {
+     "label": "Goel A, Porter A, Sciacca F, et al. Photoelectric effect. Radiopaedia.org (rID-29684). Cited for facts.",
+     "url": "https://radiopaedia.org/articles/photoelectric-effect"
+    },
+    {
+     "label": "Compton effect. Radiopaedia.org (rID-29686). Cited for facts.",
+     "url": "https://radiopaedia.org/articles/compton-effect"
+    },
+    {
+     "label": "Mudgal P. X-ray production. Radiopaedia.org (rID-25428). Cited for facts.",
+     "url": "https://radiopaedia.org/articles/x-ray-production-2"
+    },
+    {
+     "label": "Jones J, Bell D, Silverstone L, et al. Chest radiograph. Radiopaedia.org (rID-14511). Cited for the high-kV technique (120-140 kV) and what it buys.",
+     "url": "https://radiopaedia.org/articles/chest-radiograph"
+    }
+   ],
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   },
+   "editorial_check": {
+    "date": null,
+    "scope": []
+   },
+   "author": "RadiEye"
+  },
+  {
+   "id": "dose-quantities-on-the-console",
+   "status": "editorially_checked",
+   "title": "Dose on the console: gray, sievert, CTDIvol and DLP",
+   "topic": "Physics",
+   "topic_ar": "الفيزياء",
+   "date": "2027-01-01",
+   "reading_minutes": 4,
+   "summary_en": "The number a scanner shows is not the dose the patient received. This article separates absorbed dose, effective dose, CTDIvol and DLP, says which of them is measured and which is calculated, and explains why the two numbers on a CT console are indices for comparison rather than a dose to a person.",
+   "summary_ar": "الرقم الذي يعرضه الجهاز ليس الجرعة التي تلقاها المريض. يفصل المقال بين الجرعة الممتصة والجرعة الفعالة وCTDIvol وDLP، ويبيّن أيّها مقيس وأيّها محسوب، ولماذا الرقمان على وحدة تحكم المفراس مؤشران للمقارنة لا جرعة لشخص.",
+   "licence": "original",
+   "source": "RadiEye",
+   "organs": [],
+   "cases": [],
+   "body": [
+    {
+     "p": "A CT console offers two numbers after every scan, and a radiographer is expected to understand them. Neither of them is the dose the patient received. Getting that straight is most of what dose literacy is."
+    },
+    {
+     "h": "Absorbed dose: energy per mass"
+    },
+    {
+     "p": "Absorbed dose is the amount of radiation energy deposited in a unit mass of tissue. Its unit is the gray, and one gray is one joule per kilogram. The older unit, the rad, is one hundredth of a gray."
+    },
+    {
+     "p": "This is a physical quantity, and it can be measured, but it is local: the dose to the lens of the eye is not the dose to the thyroid, and in a CT of the head they differ by a large factor for the same scan. Published figures show the scale: the lens receives something like 60 mGy from a brain CT, the thyroid something like 10 mGy from a chest CT."
+    },
+    {
+     "h": "Effective dose: a calculated comparison"
+    },
+    {
+     "p": "Effective dose takes absorbed doses across the body and weights them by the sensitivity of each organ and by the type of radiation. Its unit is the sievert, and one sievert is one hundred rem."
+    },
+    {
+     "p": "It is worth being precise about what it is not. Effective dose is a calculated approximation, not a physical quantity that can be measured on a person, and it is designed for comparing exposures and setting limits across a population. It cannot predict an individual’s risk. A worker dose limit of 0.05 Sv a year, for example, is a regulatory number built on that population logic."
+    },
+    {
+     "h": "What the CT console actually shows"
+    },
+    {
+     "p": "The two numbers on the console are CTDIvol and DLP. Neither is absorbed dose and neither is effective dose."
+    },
+    {
+     "list": [
+      "CTDIvol, in milligray, is a standardised index of how much radiation the scanner outputs through a slice. It is a calculated value, not a directly measurable one, obtained from measurements in a standard phantom and divided by the pitch.",
+      "DLP, in milligray-centimetre, is CTDIvol multiplied by the length of the scan. It accounts for how much of the patient was scanned, which CTDIvol on its own does not."
+     ]
+    },
+    {
+     "p": "Both exist so that scanners and protocols can be compared, and both are used to set diagnostic reference levels. The reference level is a benchmark for a body region and an examination, and a protocol that sits well above it is a question, not a verdict."
+    },
+    {
+     "h": "From an index to a dose"
+    },
+    {
+     "p": "Turning DLP into an effective dose needs a conversion factor for the body region, and the factor is an estimate. Turning it into an absorbed dose for a particular patient needs the patient’s size: when the front-to-back and side-to-side dimensions are known, a size-specific dose estimate can be calculated. Without those steps the console numbers are comparable output, which is what they were designed to be."
+    },
+    {
+     "h": "Why this matters in practice"
+    },
+    {
+     "p": "A protocol review that only reads the console can lower the numbers without lowering the risk, for example by scanning less of the patient, which reduces DLP and leaves the dose to the organs in the beam unchanged. A review that only reads effective dose can miss the same thing, because effective dose spreads a local high dose across the whole body."
+    },
+    {
+     "h": "What this does not cover"
+    },
+    {
+     "p": "Diagnostic reference levels for specific examinations, national dose surveys, paediatric conversion factors and the physics of the phantoms used for CTDI are not covered here. Dose limits differ by country and by regulator; the numbers quoted above are the ones the cited sources state."
+    },
+    {
+     "h": "Practise it in RadiEye"
+    },
+    {
+     "p": "The dose and ALARA article in this section covers the decision of whether an examination should happen at all. This one covers what the numbers afterwards mean."
+    }
+   ],
+   "refs": [
+    {
+     "label": "US Environmental Protection Agency. Radiation Terms and Units (US government work, public domain).",
+     "url": "https://www.epa.gov/radiation/radiation-terms-and-units"
+    },
+    {
+     "label": "Bashir U, Gaillard F. CT dose index. Radiopaedia.org (rID-18981). Cited for facts.",
+     "url": "https://radiopaedia.org/articles/ct-dose-index"
+    },
+    {
+     "label": "Dose length product. Radiopaedia.org. Cited for facts.",
+     "url": "https://radiopaedia.org/articles/dose-length-product"
+    }
+   ],
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   },
+   "editorial_check": {
+    "date": null,
+    "scope": []
+   },
+   "author": "RadiEye"
+  },
+  {
+   "id": "image-quality-tradeoffs",
+   "status": "editorially_checked",
+   "title": "Image quality: contrast, resolution and noise, and the trade between them",
+   "topic": "Physics",
+   "topic_ar": "الفيزياء",
+   "date": "2027-01-01",
+   "reading_minutes": 4,
+   "summary_en": "Three properties decide whether a radiograph is readable: how much contrast the subject has, how fine a detail the system can resolve, and how much noise sits on top of both. This article defines each with its unit, gives the limiting resolution of the main modalities, and shows why improving one usually costs one of the others.",
+   "summary_ar": "ثلاث خصائص تحدد صلاحية الصورة للقراءة: مقدار التباين الذي يقدمه الموضوع، ودقة التفصيل التي يستطيع النظام تمييزها، ومقدار الضجيج فوقهما. يعرّف المقال كل واحدة بوحدتها، ويعطي حد الدقة لكل وسيلة تصوير، ويوضح لماذا تحسين واحدة يكلّف غالبًا واحدة من الأخريين.",
+   "licence": "original",
+   "source": "RadiEye",
+   "organs": [],
+   "cases": [],
+   "body": [
+    {
+     "p": "An image is readable when a lesion differs from what surrounds it, is big enough to be seen, and is not buried in grain. Those are three separate properties, and every technique decision moves at least one of them."
+    },
+    {
+     "h": "Contrast"
+    },
+    {
+     "p": "Contrast is the difference in signal between the thing you are looking for and the thing next to it. In projection imaging it comes mostly from differential absorption, so it depends on what the tissue is made of and on the energy of the beam. Lower energy sits closer to the absorption edges of bone and iodine and raises contrast; higher energy lowers it while penetrating more."
+    },
+    {
+     "p": "Contrast is also the one property a viewer can change after the fact, and only apparently. Windowing a CT remaps the grey scale over a chosen range of Hounsfield units. It can make a difference easier to see on screen, but it cannot create a difference the acquisition did not record."
+    },
+    {
+     "h": "Spatial resolution"
+    },
+    {
+     "p": "Spatial resolution is the ability to show two adjacent structures as separate. It is expressed in line pairs per millimetre, and its absence is called blur."
+    },
+    {
+     "list": [
+      "Film-screen mammography: about 10 to 15 line pairs per millimetre.",
+      "Film-screen radiography: about 8 to 12.",
+      "Digital mammography: about 5 to 10.",
+      "Digital radiography: about 3.5 to 5.5, limited by pixel size.",
+      "CT: about 1.0 to 1.6.",
+      "Fluoroscopy: about 1.0 to 1.5.",
+      "MRI: about 1 to 2 mm, roughly 0.25 to 0.5 line pairs per millimetre."
+     ]
+    },
+    {
+     "p": "For scale, the human eye resolves about five line pairs per millimetre at a viewing distance of 25 cm, so a digital radiograph is already at the edge of what the eye can use on a monitor."
+    },
+    {
+     "p": "Two things reduce resolution whatever the detector can do: movement, and the size of the focal spot. A smaller focal spot gives a sharper image, which is why the choice of spot is a real decision on every exposure."
+    },
+    {
+     "h": "Noise"
+    },
+    {
+     "p": "Noise in plain radiography is mostly quantum noise, or mottle. Photons arrive at the detector at random, so the number reaching one pixel fluctuates about an average. If the average is N photons, the spread is about the square root of N, and the noise you perceive is that spread relative to the signal. More photons means less visible noise."
+    },
+    {
+     "p": "This is why noise is a dose problem and not only a technical one. A low-dose exposure, which is the normal condition in fluoroscopy, has few photons per pixel and shows grain; the standard remedy is more tube current, which raises the signal-to-noise ratio and the dose together."
+    },
+    {
+     "h": "The trade"
+    },
+    {
+     "p": "The three properties are linked, and a technique chart is a set of decisions about which one to spend."
+    },
+    {
+     "list": [
+      "More photons (higher mAs, or a wider detector aperture) means less noise and more dose.",
+      "Lower energy (lower kV) means more contrast and more dose for the same signal.",
+      "A smaller focal spot means better resolution and less heat capacity.",
+      "A smaller pixel means better resolution on paper and fewer photons per pixel, so more noise for the same dose."
+     ]
+    },
+    {
+     "p": "None of these is a fault. A chest radiograph at high kV accepts lower contrast in exchange for penetration and a short exposure; a mammogram accepts a higher dose in exchange for the contrast that finds a small lesion. The mistake is to believe an image can be improved on all three at once."
+    },
+    {
+     "h": "What this does not cover"
+    },
+    {
+     "p": "Modulation transfer function, detective quantum efficiency, contrast-to-noise ratio as a formal metric and the acceptance testing that measures them are not covered here. The resolution figures are the ones the cited source states, and they are typical limits rather than guarantees for a particular machine."
+    },
+    {
+     "h": "Practise it in RadiEye"
+    },
+    {
+     "p": "The Hounsfield units and windowing article shows what windowing can and cannot recover. The imaging positions section shows the exposures the projections are designed around, including where a grid is used and why."
+    }
+   ],
+   "refs": [
+    {
+     "label": "Jones J, Porter A, Niknejad M. Spatial resolution. Radiopaedia.org (rID-6318). Cited for facts and the resolution table.",
+     "url": "https://radiopaedia.org/articles/spatial-resolution"
+    },
+    {
+     "label": "Quantum mottle (quantum noise). Radiopaedia.org. Cited for facts.",
+     "url": "https://radiopaedia.org/articles/quantum-mottle"
+    }
+   ],
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   },
+   "editorial_check": {
+    "date": null,
+    "scope": []
+   },
+   "author": "RadiEye"
+  },
+  {
+   "id": "attenuation-and-half-value-layer",
+   "status": "editorially_checked",
+   "title": "Attenuation, the curve, and the half-value layer",
+   "topic": "Physics",
+   "topic_ar": "الفيزياء",
+   "date": "2027-01-01",
+   "reading_minutes": 5,
+   "summary_en": "An x-ray beam does not fade evenly as it crosses tissue: each centimetre removes a fixed fraction of what is left, which is why the curve is exponential. This article sets out the attenuation coefficient, the half-value layer it produces, and why that single number is used as the practical measure of how penetrating a beam is.",
+   "summary_ar": "لا يخبو شعاع الأشعة بالتساوي داخل الأنسجة: كل سنتيمتر يزيل نسبة ثابتة من المتبقي، ولهذا يكون المنحنى أسّيًا. يعرض المقال معامل التوهين، وطبقة نصف القيمة الناتجة عنه، ولماذا يُستخدم هذا الرقم وحده كمقياس عملي لقدرة الشعاع على النفاذ.",
+   "licence": "original",
+   "source": "RadiEye",
+   "organs": [],
+   "cases": [],
+   "body": [
+    {
+     "p": "Attenuation is everything that happens to the beam on the way to the detector: photons absorbed, photons scattered out of the path, and photons removed from the useful beam by the geometry of the examination. The image is made from what survives, so understanding attenuation is understanding how the picture is drawn."
+    },
+    {
+     "h": "Each layer removes a fraction, not an amount"
+    },
+    {
+     "p": "If a slab removes half the photons that enter it, a second identical slab removes half of what is left, not another half of the original. Each centimetre takes a constant fraction, which is the definition of exponential behaviour. Written as a formula, the intensity leaving a slab is the incident intensity multiplied by e raised to minus mu times x, where x is the thickness and mu is the linear attenuation coefficient."
+    },
+    {
+     "p": "Mu is measured per centimetre, and it depends on two things at once: the material and the photon energy. Bone has a higher mu than fat at any given energy. For a given material, mu falls as energy rises, steeply at low energies and more gently above them, because the photoelectric effect fades out and Compton scatter takes over."
+    },
+    {
+     "p": "Dividing mu by the density of the material gives the mass attenuation coefficient, which lets two materials be compared without the density difference confusing the comparison. Published tables of mass attenuation coefficients are what dose and shielding calculations are built on."
+    },
+    {
+     "h": "The half-value layer"
+    },
+    {
+     "p": "The half-value layer is the thickness of a stated material that reduces the beam intensity to half. It follows directly from the coefficient: it is the natural logarithm of two divided by mu, roughly 0.693 divided by mu. The tenth-value layer, the thickness that leaves a tenth, is the same idea with a different constant."
+    },
+    {
+     "p": "Half-value layer is quoted for a named material, almost always aluminium in diagnostic radiography, and it is the standard way to describe beam quality in a quality assurance programme. A beam with a larger half-value layer is more penetrating, harder, and carries a higher effective energy."
+    },
+    {
+     "p": "That single number is more informative than kVp alone. Two machines can both be set to 80 kVp and produce beams of different quality if their filtration differs or their generators behave differently, and the half-value layer is what exposes the difference. This is why acceptance testing measures it and why a falling half-value layer is one of the signs that a tube is ageing."
+    },
+    {
+     "p": "For orientation rather than for memorising: a general radiography tube running above 70 kVp must deliver a total filtration equivalent to at least 2.5 mm of aluminium, and the half-value layer it produces rises with added filtration and with kVp."
+    },
+    {
+     "h": "Why this matters at the console"
+    },
+    {
+     "p": "Attenuation explains the two levers a radiographer has. Raising kVp lowers mu across the whole field, so more photons reach the detector and the image brightens; the same change flattens the difference between bone and soft tissue, which is the loss of contrast that comes with a harder beam. Raising mAs does not change the fraction removed at all, it changes how many photons enter the patient in the first place."
+    },
+    {
+     "p": "It also explains the shape of a radiograph. The thick part of a patient attenuates more, so fewer photons arrive, and the detector records a lower signal there. Everything in the image is a map of the fraction removed along each ray, which is why a lesion hidden behind a dense structure is not merely faint but absent from the data."
+    }
+   ],
+   "refs": [
+    {
+     "label": "Attenuation coefficient. Radiopaedia.org (rID-9035). Cited for facts.",
+     "url": "https://radiopaedia.org/articles/attenuation-coefficient"
+    },
+    {
+     "label": "Half value layer. Radiopaedia.org. Cited for facts.",
+     "url": "https://radiopaedia.org/articles/half-value-layer"
+    },
+    {
+     "label": "OpenStax College Physics 2e (CC BY 4.0). Cited for the exponential attenuation law and the mass attenuation coefficient.",
+     "url": "https://openstax.org/books/college-physics-2e/pages/31-2-radiation-detection-and-detectors"
+    },
+    {
+     "label": "Filters. Radiopaedia.org (rID-29737). Cited for the 2.5 mm minimum total filtration above 70 kVp.",
+     "url": "https://radiopaedia.org/articles/filters"
+    }
+   ],
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   },
+   "editorial_check": {
+    "date": null,
+    "scope": []
+   },
+   "author": "RadiEye"
+  },
+  {
+   "id": "filtration-and-beam-quality",
+   "status": "editorially_checked",
+   "title": "Filtration: what it takes out, and what beam quality means",
+   "topic": "Physics",
+   "topic_ar": "الفيزياء",
+   "date": "2027-01-01",
+   "reading_minutes": 5,
+   "summary_en": "A bare x-ray tube emits photons that will never reach the detector and will only add dose. Filtration removes them. This article covers inherent and added filtration, the regulatory minimum, and the trade a filter makes between dose and contrast.",
+   "summary_ar": "يصدر الأنبوب العاري فوتونات لن تصل إلى الكاشف ولن تضيف إلا جرعة. الترشيح يزيلها. يغطي المقال الترشيح الذاتي والمضاف والحد الأدنى المطلوب نظاميًا، والمقايضة التي يصنعها المرشح بين الجرعة والتباين.",
+   "licence": "original",
+   "source": "RadiEye",
+   "organs": [],
+   "cases": [],
+   "body": [
+    {
+     "p": "The spectrum leaving a tube includes a long tail of low-energy photons. In a patient they are absorbed in the first centimetres and never contribute a photon to the image, so their only effect is dose. Filtration is the deliberate removal of that tail before it reaches the patient."
+    },
+    {
+     "h": "Inherent filtration"
+    },
+    {
+     "p": "Some filtration cannot be avoided. The glass envelope of the tube, the insulating oil around it and the window the beam leaves through all absorb low-energy photons. Together they are quoted as an aluminium equivalent, typically under 1 mm of aluminium for a modern tube, and the figure belongs in the machine specification."
+    },
+    {
+     "h": "Added filtration"
+    },
+    {
+     "p": "Beyond that, a metal sheet in the beam path, usually aluminium, hardens the beam on purpose. The requirement in force for general radiography is a total filtration equivalent to at least 2.5 mm of aluminium for tubes operating above 70 kVp, with lower minima below that. It is a requirement because the dose saved is real and the diagnostic cost is small."
+    },
+    {
+     "p": "Compound filters place two materials together, aluminium with copper for example, so the copper removes the middle of the low-energy range and the aluminium absorbs the characteristic photons the copper itself emits. K-edge filters use a material whose absorption edge sits just below the energies wanted, which shapes the spectrum for a specific examination; erbium and yttrium for some applications, molybdenum and rhodium in mammography."
+    },
+    {
+     "h": "What the filter costs"
+    },
+    {
+     "p": "Filtration is not free of consequence. Removing low-energy photons reduces the photoelectric effect, which is the interaction that produces most of the contrast between bone and soft tissue, so a harder beam gives a flatter image. It also reduces the number of photons reaching the detector, and the automatic exposure control answers that by increasing mAs."
+    },
+    {
+     "p": "The balance is why filtration is tuned rather than maximised. Enough to remove the photons that only dose the skin, not so much that contrast and tube loading suffer. In mammography, where the whole examination depends on low-energy contrast between fibroglandular and fatty tissue, the filter is chosen to shape the spectrum precisely, which is why that unit uses molybdenum, rhodium or tungsten with a matching filter rather than a plain aluminium sheet."
+    },
+    {
+     "h": "Beam quality, stated properly"
+    },
+    {
+     "p": "Beam quality describes how penetrating a beam is. kVp is the usual shorthand, but it is the peak voltage, not a description of the spectrum, and two beams with the same kVp can differ. The formal measure is the half-value layer in aluminium measured at that kVp, and quality assurance programmes record the pair."
+    },
+    {
+     "p": "This matters in practice for two reasons. It is how a machine is shown to be behaving as specified at acceptance and at each subsequent test. And it is how a change is caught: a tube whose filtration has been damaged, or a generator whose waveform has degraded, shows it as an abnormal half-value layer long before the images look obviously wrong."
+    }
+   ],
+   "refs": [
+    {
+     "label": "Filters. Radiopaedia.org (rID-29737). Cited for facts.",
+     "url": "https://radiopaedia.org/articles/filters"
+    },
+    {
+     "label": "Beam hardening. Radiopaedia.org. Cited for the removal of low-energy photons and its effect on the beam.",
+     "url": "https://radiopaedia.org/articles/beam-hardening"
+    },
+    {
+     "label": "Mammography. Radiopaedia.org (rID-1644). Cited for target and filter combinations.",
+     "url": "https://radiopaedia.org/articles/mammography"
+    }
+   ],
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   },
+   "editorial_check": {
+    "date": null,
+    "scope": []
+   },
+   "author": "RadiEye"
+  },
+  {
+   "id": "kvp-mas-and-exposure-index",
+   "status": "editorially_checked",
+   "title": "kVp, mAs, and the exposure index that replaced the film blackening",
+   "topic": "Physics",
+   "topic_ar": "الفيزياء",
+   "date": "2027-01-01",
+   "reading_minutes": 5,
+   "summary_en": "kVp chooses the energies in the beam and mAs chooses how many photons there are; on film those two settings were judged by how black the film came out. Digital detectors removed that feedback, so the exposure index exists to say whether the detector received the right amount. This article separates the two dials and explains what the index does and does not tell you.",
+   "summary_ar": "يختار الكيلوفولت طاقات الشعاع، ويختار التيار الزمني عدد الفوتونات؛ وعلى الفيلم كان الحكم على الرقمين بسواد الفيلم. أزالت الكواشف الرقمية هذه التغذية الراجعة، فجاء مؤشر التعرض ليقول هل وصل الكاشف القدر الصحيح. يفصل المقال بين المِقبضين ويوضح ما يقوله المؤشر وما لا يقوله.",
+   "licence": "original",
+   "source": "RadiEye",
+   "organs": [],
+   "cases": [],
+   "body": [
+    {
+     "p": "Two controls on the console do most of the work. kVp sets the peak energy of the electrons striking the target, and therefore the energies present in the beam. mAs is milliamperes multiplied by seconds, the total charge driven across the tube during the exposure, and it sets the number of photons produced."
+    },
+    {
+     "h": "What each one changes"
+    },
+    {
+     "p": "Changing kVp changes the spectrum. A higher kVp produces more photons and harder ones, because the conversion of electron energy into x-rays becomes more efficient as the electrons arrive faster. The practical rule taught on the bench is that a rise of about 15 percent in kVp doubles the exposure reaching the detector, which is why kVp is described as a coarse control and mAs as a fine one."
+    },
+    {
+     "p": "Changing mAs changes quantity only. Doubling mAs doubles the number of photons in the beam and leaves their energy distribution alone, so the exposure doubles and the contrast between tissues stays the same. That distinction is the reason a radiographer changes mAs to correct a density problem and changes kVp to solve a penetration problem."
+    },
+    {
+     "p": "The two are not interchangeable, even though both can make an image brighter. Raising kVp to fix an under-exposed image also flattens contrast, because the higher energies favour Compton scatter over the photoelectric effect. Raising mAs costs the patient more dose in proportion to the extra photons but keeps the contrast the examination depends on."
+    },
+    {
+     "h": "Why digital took the feedback away"
+    },
+    {
+     "p": "On film, an over-exposed radiograph came out too dark and an under-exposed one too light, so the radiographer could see the error on the image itself and learn from it. A digital detector has a wide dynamic range and rescales its output for display, so a badly over-exposed image can look entirely acceptable on the monitor while the patient received far more dose than needed, and an under-exposed one can look normal while it is noisy underneath."
+    },
+    {
+     "h": "The exposure index"
+    },
+    {
+     "p": "The exposure index is the detector manufacturer's number describing how much radiation arrived at the detector. It is measured at the plate or panel, not at the patient, and it is not a dose. Its purpose is to replace the feedback that film provided: a value inside the expected range for the examination says the detector was properly exposed, a value above it says too much radiation was used, below it says too little."
+    },
+    {
+     "p": "Values are not comparable between manufacturers, and this is where mistakes happen. The same examination can produce an S number, an LgM value or an IgM value depending on the system, with different scales and different directions. A deviation index is often provided alongside, expressing the difference from the target exposure as a logarithm, and it is easier to act on because zero always means on target and the sign says which way."
+    },
+    {
+     "p": "What the index does not do is measure the patient. It cannot tell whether the field was collimated properly, whether the patient was positioned well, or whether the right examination was chosen. A high index with a small field can mean less total dose than a normal index with a large one. The index is a quality control tool for the exposure, not an audit of the examination."
+    }
+   ],
+   "refs": [
+    {
+     "label": "Optimal exposure in digital radiography. Radiopaedia.org. Cited for the exposure index and target EI.",
+     "url": "https://radiopaedia.org/articles/optimal-exposure-in-digital-radiography"
+    },
+    {
+     "label": "Kilovoltage peak. Radiopaedia.org. Cited for the effect of kVp on the spectrum.",
+     "url": "https://radiopaedia.org/articles/kilovoltage-peak"
+    }
+   ],
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   },
+   "editorial_check": {
+    "date": null,
+    "scope": []
+   },
+   "author": "RadiEye"
+  },
+  {
+   "id": "scatter-and-antiscatter-grids",
+   "status": "editorially_checked",
+   "title": "Scatter, and what an anti-scatter grid actually buys",
+   "topic": "Physics",
+   "topic_ar": "الفيزياء",
+   "date": "2027-01-01",
+   "reading_minutes": 5,
+   "summary_en": "Compton scatter sends photons into the detector from the wrong direction, and every one of them adds signal that carries no information about where it came from. A grid removes most of them at the cost of dose. This article explains the grid ratio, the bucky factor, and the ways a grid fails.",
+   "summary_ar": "يرسل تشتت كومبتون فوتونات إلى الكاشف من اتجاه خاطئ، وكل فوتون منها يضيف إشارة لا تحمل معلومة عن مصدرها. الشبكة تزيل معظمها مقابل جرعة أعلى. يشرح المقال نسبة الشبكة ومعامل بوكي وطرق فشل الشبكة.",
+   "licence": "original",
+   "source": "RadiEye",
+   "organs": [],
+   "cases": [],
+   "body": [
+    {
+     "p": "A photon that enters the patient and interacts by Compton scatter changes direction and loses some energy. Some of those scattered photons still leave the patient in the direction of the detector, where they are recorded as if they had travelled straight from the tube. They carry no information about the structure they passed through, so they add a uniform haze over the image and reduce the contrast between everything in it."
+    },
+    {
+     "h": "How much scatter there is"
+    },
+    {
+     "p": "The scattered fraction rises with the volume of tissue in the beam, so a large field, a thick patient and a higher kVp all increase it. In a lateral lumbar spine or a thick abdomen, more than half of the photons reaching the detector can be scattered rather than primary, which is enough to make the image unreadable without something to remove them."
+    },
+    {
+     "h": "How a grid works"
+    },
+    {
+     "p": "A grid is a plate of thin lead strips separated by a material that lets x-rays through, placed between the patient and the detector. A photon travelling straight from the focal spot passes down the interspace; a photon arriving at an angle meets a lead strip and is absorbed. The geometry is chosen for the focal distance in use."
+    },
+    {
+     "p": "The grid ratio is the height of the strips divided by the width of the interspace. A higher ratio removes more scattered photons and also removes more of the primary beam, so it demands more dose. Ratios in diagnostic use run from about 5 to 1 for a low-ratio grid up to 16 to 1 for a high-ratio one, with 8 to 1 to 12 to 1 common in general radiography."
+    },
+    {
+     "p": "Grids are described by their pattern too. Linear grids remove scatter in one direction and allow the tube to be angled along the other, which matters for examinations that need an angled beam. Crossed grids remove scatter in both directions and cannot be used with tube angulation."
+    },
+    {
+     "h": "The dose cost, stated as a number"
+    },
+    {
+     "p": "The bucky factor is the ratio between the mAs needed with the grid and the mAs needed without it for the same detector exposure. For a typical grid it is somewhere between two and four, so using the grid doubles to quadruples the patient dose for the same image brightness. That is the trade: contrast bought with dose, and the reason grids are used when the anatomy is thick and omitted when it is not."
+    },
+    {
+     "h": "The ways a grid fails"
+    },
+    {
+     "p": "Grid cut-off is the loss of primary photons because the beam no longer lines up with the strips. It happens when the tube is angled across a linear grid, when the grid is off-centre relative to the beam, when the focus-to-grid distance is wrong for the grid's specification, or when the grid is tilted. The result is a radiograph that is uniformly under-exposed or has a dark band across it, and the natural response of increasing mAs makes the dose worse without fixing the image."
+    },
+    {
+     "p": "Moiré is the other failure. A grid with a strip frequency close to the sampling frequency of a digital detector produces a broad interference pattern across the image, which is why digital systems use higher-frequency grids than film did."
+    },
+    {
+     "p": "An air gap is the alternative. Increasing the distance between the patient and the detector lets scattered photons diverge and miss the detector, at the cost of magnification and geometric unsharpness. It is used where a grid is impractical, and in mammography the air gap and the compression together do the work a grid would do elsewhere."
+    }
+   ],
+   "refs": [
+    {
+     "label": "Grids. Radiopaedia.org. Cited for facts.",
+     "url": "https://radiopaedia.org/articles/grids"
+    },
+    {
+     "label": "Compton effect. Radiopaedia.org. Cited for the scattering interaction.",
+     "url": "https://radiopaedia.org/articles/compton-effect"
+    },
+    {
+     "label": "Grid cutoff. Radiopaedia.org. Cited for the failure modes.",
+     "url": "https://radiopaedia.org/articles/grid-cutoff"
+    }
+   ],
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   },
+   "editorial_check": {
+    "date": null,
+    "scope": []
+   },
+   "author": "RadiEye"
+  },
+  {
+   "id": "automatic-exposure-control",
+   "status": "editorially_checked",
+   "title": "Automatic exposure control: how the machine decides when to stop",
+   "topic": "Physics",
+   "topic_ar": "الفيزياء",
+   "date": "2027-01-01",
+   "reading_minutes": 5,
+   "summary_en": "AEC ends the exposure when enough radiation has reached a chamber in front of the detector. It is a control system with a fixed target, and it fails in predictable ways when the anatomy it is measuring is not the anatomy it was set for. This article covers the chambers, the backup timer and the common errors.",
+   "summary_ar": "ينهي التحكم التلقائي في التعرض التصوير عندما تصل كمية كافية من الإشعاع إلى حجرة أمام الكاشف. هو نظام تحكم له هدف ثابت، ويفشل بطرق متوقعة حين لا يكون التشريح المقيس هو التشريح المضبوط عليه. يغطي المقال الحجرات ومؤقت الأمان والأخطاء الشائعة.",
+   "licence": "original",
+   "source": "RadiEye",
+   "organs": [],
+   "cases": [],
+   "body": [
+    {
+     "p": "Automatic exposure control removes the guesswork from mAs. The radiographer sets kVp, chooses a detector and a chamber, and the generator stops the exposure itself when a preset amount of radiation has been measured. It is the reason two patients of very different size can be examined with the same technique selection and both come out properly exposed."
+    },
+    {
+     "h": "What the machine measures"
+    },
+    {
+     "p": "Ionisation chambers sit between the patient and the detector, usually three of them arranged across the field, and each measures the radiation passing through it. Solid-state detectors in the panel do the same job in many digital systems. The radiographer selects which chambers are active: the centre one for a spine, the outer ones for a chest where the centre chamber would sit over the mediastinum."
+    },
+    {
+     "p": "The target is a fixed charge. When the selected chambers have collected it, the exposure terminates. Because the chambers are in front of the detector, they measure the radiation reaching the detector rather than the radiation leaving the tube, which is why the system compensates automatically for patient thickness."
+    },
+    {
+     "h": "The parts that are not automatic"
+    },
+    {
+     "p": "kVp is still chosen by the radiographer, and AEC cannot correct for a wrong choice: it will deliver the exposure needed for the detector but the image will still have the wrong contrast. The chamber selection is also a human decision, and it is the one that most often goes wrong."
+    },
+    {
+     "p": "The backup timer is a safety limit. It switches off the exposure after a set time, so a failure of the chamber or a completely mispositioned patient cannot produce an unlimited exposure. When the backup timer fires, the image is usually underexposed, and the event should be treated as a fault to investigate rather than a reason to repeat with more mAs."
+    },
+    {
+     "h": "How it fails"
+    },
+    {
+     "p": "The classic failure is the chamber measuring the wrong thing. If a dense prosthesis, a barium-filled bowel loop or a very thick part of the patient lies over the active chamber, the chamber takes longer to reach its target, the exposure runs on, and the rest of the image is over-exposed. If the chamber sits over an air-filled lung or outside the patient entirely, the target is reached too quickly and the image is under-exposed and noisy."
+    },
+    {
+     "p": "Collimation matters for the same reason. If the light field is larger than the active chamber, the chamber still measures correctly, but if the field is collimated down so that the chamber is partly outside the beam, the system under-reads and over-exposes. The chambers need to be inside the exposed area and under the anatomy of interest."
+    },
+    {
+     "p": "Positioning matters too. A patient rotated so that a chamber sits over a thinner part of the body, or a detector chosen on the wrong side of the table, both produce an exposure that the system believes is correct."
+    },
+    {
+     "h": "In practice"
+    },
+    {
+     "p": "The habit worth building is to check three things before every exposure that uses AEC: the right chambers selected, the field covering them, and the anatomy of interest over them. When an image comes back over- or under-exposed, the question to ask is what the chamber saw, not how much mAs was delivered. The exposure was correct for the chamber, and the chamber was measuring the wrong thing."
+    }
+   ],
+   "refs": [
+    {
+     "label": "Automatic exposure control. Radiopaedia.org. Cited for facts.",
+     "url": "https://radiopaedia.org/articles/automatic-exposure-control"
+    },
+    {
+     "label": "Ionisation chamber. Radiopaedia.org. Cited for the chamber principle.",
+     "url": "https://radiopaedia.org/articles/ionisation-chamber"
+    }
+   ],
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   },
+   "editorial_check": {
+    "date": null,
+    "scope": []
+   },
+   "author": "RadiEye"
+  },
+  {
+   "id": "cr-and-dr-detectors",
+   "status": "editorially_checked",
+   "title": "CR and DR: two ways to turn x-rays into numbers",
+   "topic": "Physics",
+   "topic_ar": "الفيزياء",
+   "date": "2027-01-01",
+   "reading_minutes": 6,
+   "summary_en": "Computed radiography stores the image in a phosphor plate and reads it out with a laser; direct digital radiography converts the photons in the panel itself. The difference is not cosmetic: it changes how much dose is needed for the same image, how the plate is handled, and which artefacts appear.",
+   "summary_ar": "يخزّن التصوير المحسوب الصورة في صفيحة فوسفورية ويقرأها بالليزر، بينما يحوّل التصوير الرقمي المباشر الفوتونات داخل اللوحة نفسها. الفرق ليس شكليًا: يغيّر الجرعة اللازمة للصورة نفسها، وطريقة التعامل مع الصفيحة، ونوع العيوب التي تظهر.",
+   "licence": "original",
+   "source": "RadiEye",
+   "organs": [],
+   "cases": [],
+   "body": [
+    {
+     "p": "Both systems replace film, and both end with a matrix of numbers that a computer turns into an image. What separates them is where the conversion happens, and that decides most of their practical differences."
+    },
+    {
+     "h": "Computed radiography"
+    },
+    {
+     "p": "In CR the detector is a flexible plate coated with a photostimulable phosphor, usually barium fluorobromide doped with europium. X-rays arriving at the plate lift electrons into traps in the phosphor, and the pattern of trapped electrons is the latent image. The plate keeps that pattern until it is read."
+    },
+    {
+     "p": "Reading happens in a separate reader. A laser scans the plate and releases the trapped electrons as visible light, which a photomultiplier tube converts into a signal; the plate is then flooded with light to erase it and can be used again. Because the reader is a separate machine, plates travel: they are handled, stacked, carried between rooms, and inserted into the reader by hand."
+    },
+    {
+     "p": "That handling is where CR's weaknesses live. Plates crack, dust and scratches leave marks that repeat on every image made with that plate, and a plate erased incompletely leaves a ghost of the previous examination. Because the same plate is used in different rooms, a damaged plate shows up as an artefact on a patient who has nothing wrong with them."
+    },
+    {
+     "h": "Digital radiography"
+    },
+    {
+     "p": "In DR the detector is a flat panel built into the bucky, wired to the system, and read out in place. There are two designs. Indirect conversion uses a scintillator, caesium iodide or gadolinium oxysulfide, to turn x-rays into light, and a layer of amorphous silicon photodiodes with thin-film transistors to turn that light into charge at each pixel. Direct conversion uses a photoconductor, amorphous selenium, which turns x-rays directly into charge, avoiding the light-spreading step."
+    },
+    {
+     "p": "Because the conversion and the readout happen in the same structure, DR avoids the light spread that a scintillator introduces, and caesium iodide is grown in needle-like crystals that channel the light down to the pixel. The practical result is a higher detective quantum efficiency: a larger fraction of the photons that reach the detector actually contribute to the image, so less dose is needed for the same noise level."
+    },
+    {
+     "h": "What the difference means in a department"
+    },
+    {
+     "p": "CR is cheaper to install and lets one reader serve several rooms, which is why it is still found where volume is low or space is tight. DR is faster because there is no plate to collect and insert, it removes a whole class of handling artefacts, and it is more dose-efficient. It is also less flexible: the panel is fixed, so a portable examination means moving a heavier detector to the patient."
+    },
+    {
+     "p": "Both share a property that matters clinically. The detector response is linear over a wide range, and the display is adjusted afterwards, so an image can look correct on the monitor while being under-exposed. That is what the exposure index is for, and it has to be read rather than judged from the picture."
+    },
+    {
+     "h": "Artefacts worth knowing"
+    },
+    {
+     "p": "In CR: a cracked plate produces a sharp line that crosses the whole image; dust in the reader produces white specks; incomplete erasure produces a faint copy of a previous radiograph; and a plate exposed through the back rather than the front produces a blurred, low-contrast image. In DR: a dead pixel or a failed row of transistors produces a line or a dot, and calibration errors produce banding across the panel."
+    },
+    {
+     "p": "The point of learning the list is that these artefacts are not patient findings. A line that continues beyond the patient, or repeats exactly on a second view, is the detector talking, not the anatomy."
+    }
+   ],
+   "refs": [
+    {
+     "label": "Computed radiography. Radiopaedia.org. Cited for facts.",
+     "url": "https://radiopaedia.org/articles/computed-radiography"
+    },
+    {
+     "label": "Digital radiography. Radiopaedia.org. Cited for facts.",
+     "url": "https://radiopaedia.org/articles/digital-radiography"
+    },
+    {
+     "label": "Photostimulable phosphors. Radiopaedia.org. Cited for the plate mechanism.",
+     "url": "https://radiopaedia.org/articles/photostimulable-phosphors"
+    }
+   ],
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   },
+   "editorial_check": {
+    "date": null,
+    "scope": []
+   },
+   "author": "RadiEye"
+  },
+  {
+   "id": "ct-pitch-and-dose-indices",
+   "status": "editorially_checked",
+   "title": "CT on the console: pitch, rotation and the two dose numbers",
+   "topic": "Physics",
+   "topic_ar": "الفيزياء",
+   "date": "2027-01-01",
+   "reading_minutes": 6,
+   "summary_en": "A helical CT scan is described by pitch, rotation time and collimation, and the dose is described by CTDIvol and DLP. This article explains what each number means, how pitch changes both the scan and the dose, and why the DLP is the one that converts to an effective dose.",
+   "summary_ar": "يوصف المسح الحلزوني للمفراس بالـpitch وزمن الدوران والتجميع، وتوصف الجرعة بـCTDIvol وDLP. يشرح المقال معنى كل رقم، وكيف يغيّر الـpitch المسح والجرعة معًا، ولماذا الـDLP هو الذي يُحوَّل إلى جرعة فعالة.",
+   "licence": "original",
+   "source": "RadiEye",
+   "organs": [],
+   "cases": [],
+   "body": [
+    {
+     "p": "A CT acquisition is a set of choices that all interact. The tube rotates, the table moves, the detector rows define how wide a slab is covered per rotation, and the numbers on the console before the scan predict what the dose will be. Reading them properly is the difference between a protocol that answers the question and one that irradiates a patient twice."
+    },
+    {
+     "h": "Pitch"
+    },
+    {
+     "p": "Pitch is the distance the table travels in one rotation divided by the total width of the beam. At a pitch of 1 the table moves exactly one beam width per rotation, so consecutive rotations just touch. Above 1 the table moves further and the beam samples a thinner set of data per rotation; below 1 the rotations overlap and the same tissue is irradiated more than once."
+    },
+    {
+     "p": "Pitch is therefore the main speed and dose lever in a helical scan. Raising it shortens the scan, which matters for a patient who cannot hold their breath, and it lowers the dose for the same volume. It also increases image noise, because fewer photons are collected per unit of tissue, and it can introduce interpolation artefacts. Lowering it improves noise and multiplies dose."
+    },
+    {
+     "h": "Rotation time and mA"
+    },
+    {
+     "p": "Rotation time sets how long each rotation takes and therefore how quickly the volume is covered; shorter rotations are used for cardiac and paediatric work where motion matters. Tube current, in mA, sets the photons per rotation, and the product of current and rotation time is the mAs that appears in the dose indices."
+    },
+    {
+     "p": "Most modern scanners modulate the tube current along the scan, raising it where the patient is thick and lowering it where the patient is thin, so that noise stays constant instead of varying with the anatomy. Organ-based modulation goes further and reduces current when the tube passes an anterior position for a chest or a posterior one for a head, sparing the breast and the eye respectively."
+    },
+    {
+     "h": "CTDIvol"
+    },
+    {
+     "p": "The volume CT dose index is the average dose to a standard phantom from one rotation, divided by the pitch. It is expressed in milligray and it is a property of the protocol, not of the patient: the phantom is a fixed plastic cylinder, so the number lets two protocols be compared on the same basis. It is displayed before the scan, which is what makes protocol review possible."
+    },
+    {
+     "p": "It is not the dose to this patient. A small patient receives more than the phantom value, a large one less, and the distribution across the body is not uniform. The number is an index for comparison and a reference for optimisation, and it should be treated that way."
+    },
+    {
+     "h": "DLP, and the step to effective dose"
+    },
+    {
+     "p": "The dose length product is the volume CT dose index multiplied by the length of the scan, in milligray-centimetres. It captures the fact that a longer scan irradiates more of the patient even at the same dose per slice, and it is the number that a dose report records for the examination as a whole."
+    },
+    {
+     "p": "Multiplying the DLP by a region-specific conversion factor gives an approximate effective dose in millisieverts. The factors differ by body region because the organs in the beam differ: the head factor is around 0.002, the chest around 0.014 and the abdomen around 0.015 in the published sets, and they are approximations built on standard models. The result is useful for comparing examinations and for explaining risk, not for stating what happened to one person."
+    },
+    {
+     "h": "Overranging"
+    },
+    {
+     "p": "One more source of dose is easy to miss. A helical scan needs data from beyond the reconstructed volume at each end, so the tube irradiates a short length outside the planned range. On a short scan of a small region that overranging can be a substantial fraction of the total dose, which is why wide detector systems and adaptive collimation exist, and why a scan planned tightly is not always a scan that delivers less."
+    }
+   ],
+   "refs": [
+    {
+     "label": "Bashir U, Gaillard F. CT dose index. Radiopaedia.org (rID-18981). Cited for CTDIvol and its relation to pitch.",
+     "url": "https://radiopaedia.org/articles/ct-dose-index"
+    },
+    {
+     "label": "Dose length product. Radiopaedia.org. Cited for DLP and the conversion to effective dose.",
+     "url": "https://radiopaedia.org/articles/dose-length-product"
+    },
+    {
+     "label": "Pitch. Radiopaedia.org. Cited for the definition and its effect on dose and noise.",
+     "url": "https://radiopaedia.org/articles/pitch"
+    },
+    {
+     "label": "CT. Radiopaedia.org (rID-9027). Cited for acquisition and modulation facts.",
+     "url": "https://radiopaedia.org/articles/computed-tomography"
+    }
+   ],
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   },
+   "editorial_check": {
+    "date": null,
+    "scope": []
+   },
+   "author": "RadiEye"
+  },
+  {
+   "id": "mri-sequences-and-safety",
+   "status": "editorially_checked",
+   "title": "MRI physics for the rotation: the sequence, the voxel, and the safety screen",
+   "topic": "Physics",
+   "topic_ar": "الفيزياء",
+   "date": "2027-01-01",
+   "reading_minutes": 6,
+   "summary_en": "An MRI image is built from the way hydrogen nuclei relax after a radiofrequency pulse, and the sequence parameters decide which relaxation difference becomes visible. This article follows the signal from the magnetic field to the image, then sets out what the safety screen is protecting against.",
+   "summary_ar": "تُبنى صورة الرنين من طريقة استرخاء أنوية الهيدروجين بعد نبضة راديوية، ومعاملات التتابع تحدّد أي فرق في الاسترخاء سيظهر. يتابع المقال الإشارة من المجال المغناطيسي إلى الصورة، ثم يعرض ما تحمي منه أسئلة السلامة.",
+   "licence": "original",
+   "source": "RadiEye",
+   "organs": [],
+   "cases": [],
+   "body": [
+    {
+     "p": "An MRI scanner does not measure density. It measures how hydrogen nuclei behave in a strong magnetic field after being disturbed, and every sequence is a way of asking a different question about that behaviour."
+    },
+    {
+     "h": "From spins to signal"
+    },
+    {
+     "p": "Hydrogen nuclei have a magnetic moment, and in a strong static field they align with it and precess at a frequency proportional to the field strength: about 42.6 MHz per tesla. A radiofrequency pulse at that frequency tips the magnetisation away from the field direction, and as it returns it induces a signal in the receive coil."
+    },
+    {
+     "p": "Spatial information comes from gradients. Small coils add a controlled variation to the main field across the patient, so that position becomes a difference in precession frequency, and a Fourier transform turns the recorded frequencies into an image. That is why the field must be extremely homogeneous and why a metal implant that distorts it produces a dark band with a bright rim."
+    },
+    {
+     "h": "T1 and T2"
+    },
+    {
+     "p": "Two relaxation processes run at once. T1 is the recovery of magnetisation along the main field, and it differs between tissues because the molecules around the protons differ; fat recovers quickly, water slowly. T2 is the decay of magnetisation across the field, and it also differs between tissues, with fluid decaying slowly and solid tissue quickly."
+    },
+    {
+     "p": "The repetition time, TR, is the interval between pulses and it controls how much T1 recovery is allowed before the next pulse. A short TR makes tissues with different T1 look different, so the image is T1-weighted. The echo time, TE, is the interval before the signal is read and it controls how much T2 decay has happened. A long TE makes tissues with different T2 look different, so the image is T2-weighted."
+    },
+    {
+     "p": "That is the whole basis of the two sequences every rotation is taught first: short TR and short TE for T1, long TR and long TE for T2. Fluid is dark on T1 and bright on T2, fat is bright on T1 and intermediate on T2, and once those two anchors are in place most images can be read for their weighting."
+    },
+    {
+     "h": "The voxel, and what it does to the image"
+    },
+    {
+     "p": "Pixel size is the field of view divided by the matrix, and slice thickness is the third dimension, so the voxel volume is the product. Signal-to-noise ratio rises with voxel volume, which is why a thin-slice scan of a small field of view is noisier, and why the answer is usually more signal averaging or a longer scan rather than a smaller voxel."
+    },
+    {
+     "p": "Bandwidth is the other lever. A wider receive bandwidth admits more noise but shortens the minimum echo time and reduces chemical shift artefact. A narrower bandwidth improves the signal-to-noise ratio and worsens chemical shift. Every parameter in a sequence is a trade of that kind, which is why protocols are copied and adjusted rather than invented."
+    },
+    {
+     "h": "The safety screen"
+    },
+    {
+     "p": "The magnetic field is always on, and it is strong enough to pull a ferromagnetic object across a room. Projectile injury is the first hazard and the reason for the screening questionnaire, the metal detector at the door of some units and the rule that nothing enters the scan room without being checked. Implants are checked against published safety information, and some are conditional on the field strength and the coil used."
+    },
+    {
+     "p": "The gradients switch rapidly and can induce currents, which is the basis of nerve stimulation limits, and they produce the acoustic noise that needs ear protection. The radiofrequency pulses deposit energy as heat, measured as the specific absorption rate, which is why the scanner limits how much can be delivered in a given time and why a febrile or uncooperative patient can limit the sequence."
+    },
+    {
+     "p": "Gadolinium contrast adds a chemical question rather than a magnetic one. It shortens T1 and brightens the tissues that take it up, and its use in patients with impaired renal function, in pregnancy and in repeated examinations is governed by the current guidance on the specific agent rather than by a single rule."
+    }
+   ],
+   "refs": [
+    {
+     "label": "T1-weighted image. Radiopaedia.org. Cited for the sequence parameters and tissue appearance.",
+     "url": "https://radiopaedia.org/articles/t1-weighted-image-2"
+    },
+    {
+     "label": "T2-weighted image. Radiopaedia.org. Cited for the sequence parameters and tissue appearance.",
+     "url": "https://radiopaedia.org/articles/t2-weighted-image"
+    },
+    {
+     "label": "Ballinger J. MRI safety. Radiopaedia.org (rID-21842). Cited for the safety facts.",
+     "url": "https://radiopaedia.org/articles/mri-safety"
+    },
+    {
+     "label": "Spatial resolution. Radiopaedia.org (rID-6318). Cited for the relation between voxel size and resolution.",
+     "url": "https://radiopaedia.org/articles/spatial-resolution"
+    }
+   ],
+   "clinical_review": {
+    "date": null,
+    "reviewers": []
+   },
+   "editorial_check": {
+    "date": null,
+    "scope": []
+   },
+   "author": "RadiEye"
   }
  ],
- "_reference_shape": "Each entry: id, target (organ or case), organ, case (for case references), title, url, publisher, licence, use, match (exact, or nearest with the reason), match_type (exact or nearest, on its own so the interface can read it without parsing the sentence), checked (date), check (how the link was verified). Links only: Radiopaedia is CC BY-NC-SA, so no text or image from it is reproduced."
+ "_reference_shape": "Each entry: id, target (organ or case), organ, case (for case references), title, url, publisher, licence, use, match (exact, or nearest with the reason), match_type (exact or nearest, on its own so the interface can read it without parsing the sentence), checked (date), check (how the link was verified). Links only: Radiopaedia is CC BY-NC-SA, so no text or image from it is reproduced.",
+ "topicSections": {
+  "radiation": {
+   "sections": [
+    {
+     "p": "Every examination carries a dose, and the number a machine shows is not the dose a person received. The two quantities that matter are absorbed dose, in gray, which is energy deposited per kilogram of tissue, and effective dose, in sievert, which weights absorbed doses by the sensitivity of each organ and by the type of radiation. Effective dose is a calculated approximation, not something that can be measured on a patient, and it exists for comparing exposures across a population rather than for predicting one person’s risk."
+    },
+    {
+     "h": "The principles behind the word ALARA"
+    },
+    {
+     "p": "Justification asks whether the examination should happen at all, which means weighing its benefit against its risk after a clinical assessment. Optimisation accepts that it should happen and then asks how to keep the dose as low as reasonably achievable while the image stays diagnostic. Dose limits apply to workers and the public, not to a patient who needs a study."
+    },
+    {
+     "p": "ALARA came from the ICRP in 1977 and has been the central principle since. Two refinements are worth knowing: ALADA, from the NCRP in 2014, shifts the emphasis to a diagnostically acceptable image rather than the lowest possible dose, and ALADAIP, from the DIMITRA project in 2017, adds that the examination should be indication oriented and patient specific. All three rest on the linear no-threshold model, which is contested at the low doses used in diagnosis, and all three are about balancing a real benefit against a small and uncertain risk."
+    },
+    {
+     "h": "What you actually control"
+    },
+    {
+     "list": [
+      "Whether the examination is needed, and whether a different one answers the question with less dose.",
+      "The field: tight collimation to the area of interest, which lowers patient dose and scatter together.",
+      "Shielding where it helps, such as a thyroid collar in dental and neck work.",
+      "Exposure settings sized to the patient rather than to the room, which matters most in children.",
+      "The number of exposures: a repeat is a second dose, so technique and positioning are dose decisions."
+     ]
+    },
+    {
+     "p": "One caution belongs with the principles. Fear of low-dose radiation can stop a patient getting an examination they need, and the paper this section draws on says so directly: when the examination is justified, the benefit tends to outweigh the small risk."
+    }
+   ],
+   "refs": [
+    {
+     "label": "US EPA. Radiation Terms and Units (public domain).",
+     "url": "https://www.epa.gov/radiation/radiation-terms-and-units"
+    },
+    {
+     "label": "Mendonça RP et al. Principles of radiological protection and application of ALARA, ALADA and ALADAIP. Brazilian Oral Research 2025;39:e14 (CC BY 4.0).",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11808696/"
+    }
+   ]
+  },
+  "mri": {
+   "sections": [
+    {
+     "p": "An MRI image is built from two clocks running at once. After a radiofrequency pulse tips the protons out of alignment, their longitudinal magnetisation recovers along the main field, and that recovery time is T1. At the same moment the transverse signal decays, and that decay time is T2. A sequence chooses which clock to photograph by its timing."
+    },
+    {
+     "h": "T1 and T2 at a glance"
+    },
+    {
+     "list": [
+      "T1-weighted: short repetition and echo times. Fat recovers quickly and is bright; water and CSF are dark. Good for anatomy.",
+      "T2-weighted: long repetition and echo times. Fluid keeps its signal and is bright; fat is intermediate. Good for pathology, because oedema and most lesions hold water."
+     ]
+    },
+    {
+     "p": "The short repetition time is what makes a T1 image possible at all. Given long enough, every tissue would recover and the image would be uniformly bright; choosing a repetition time shorter than the tissues’ recovery is what separates them."
+    },
+    {
+     "h": "T2 star, and why the refocusing pulse matters"
+    },
+    {
+     "p": "Real magnets are not perfectly uniform, so spins dephase faster than T2 alone predicts. The observed decay is T2*, and it is what gradient echo sequences show. A spin-echo sequence adds a refocusing pulse that cancels much of that extra dephasing, which is how it stays T2-weighted rather than T2*-weighted."
+    },
+    {
+     "h": "Gadolinium"
+    },
+    {
+     "p": "Gadolinium shortens both T1 and T2. At the low concentrations used for imaging, the T1 effect dominates and enhancing tissue looks bright on a T1-weighted sequence. At high concentrations the T2 effect takes over and the same agent darkens the signal, which is why a bolus can look dark as it passes."
+    },
+    {
+     "h": "Safety is the real hazard"
+    },
+    {
+     "p": "There is no ionising radiation in an MRI room, and the safety problems are of a different kind. The main field of a 1.5 T scanner is about thirty thousand times the strength of the earth’s field: it will pull a floor buffer into the bore and turn an oxygen cylinder into a projectile, and deaths have resulted from exactly that. Pacemakers were once an absolute contraindication and are now a relative one for modern devices; older intracranial aneurysm clips are ferromagnetic and can twist; programmable shunts need their setting checked on a plain film after a scan; and cards and watches do not survive the room."
+    }
+   ],
+   "refs": [
+    {
+     "label": "T1-weighted image. Radiopaedia.org. Cited for facts.",
+     "url": "https://radiopaedia.org/articles/t1-weighted-image-2"
+    },
+    {
+     "label": "T2-weighted image. Radiopaedia.org. Cited for facts.",
+     "url": "https://radiopaedia.org/articles/t2-weighted-image"
+    },
+    {
+     "label": "Ballinger J. MRI safety. Radiopaedia.org (rID-21842). Cited for facts.",
+     "url": "https://radiopaedia.org/articles/mri-safety"
+    }
+   ]
+  },
+  "us": {
+   "sections": [
+    {
+     "p": "An ultrasound image is made of echoes. The probe sends a pulse into tissue and listens for what comes back, so what appears on screen is decided by how much sound is reflected at each interface. A large mismatch in acoustic impedance, as between soft tissue and air or bone, reflects almost everything and leaves little to travel deeper."
+    },
+    {
+     "h": "Two artefacts that are also signs"
+    },
+    {
+     "p": "Acoustic shadowing is the dark band deep to something that reflected or absorbed nearly all the sound, such as a calcified gallstone or bone. It is an artefact in the sense that the darkness is not tissue, and it is also the finding: a shadow behind a bright focus in the gallbladder is how a stone is diagnosed. The depth of focus changes how strong the shadow looks."
+    },
+    {
+     "p": "Acoustic enhancement is the opposite: sound passing through a fluid-filled structure is attenuated less than the tissue beside it, so the tissue deep to the fluid looks brighter than it should. Both artefacts tell you what the beam met on the way."
+    },
+    {
+     "h": "The artefacts worth recognising by name"
+    },
+    {
+     "list": [
+      "Acoustic enhancement and acoustic shadowing, the two above.",
+      "Aliasing, where a Doppler shift exceeds what the pulse repetition frequency can measure and the direction reverses.",
+      "Anisotropy, where a tendon or nerve changes brightness as the beam angle changes, which can imitate a tear.",
+      "Beam width artefact, where a strong reflector outside the imaging plane appears inside it."
+     ]
+    },
+    {
+     "p": "These are not equipment faults. A probe defect is a hardware failure and looks different; mistaking one for the other sends a machine for service that needed a different angle instead."
+    }
+   ],
+   "refs": [
+    {
+     "label": "Ultrasound artifacts. Radiopaedia.org (rID-31476). Cited for the artefact list.",
+     "url": "https://radiopaedia.org/articles/ultrasound-artefacts"
+    },
+    {
+     "label": "Acoustic shadowing. Radiopaedia.org. Cited for facts.",
+     "url": "https://radiopaedia.org/articles/acoustic-shadowing"
+    },
+    {
+     "label": "Acoustic enhancement. Radiopaedia.org. Cited for facts.",
+     "url": "https://radiopaedia.org/articles/acoustic-enhancement"
+    }
+   ]
+  },
+  "ct_window": {
+   "sections": [
+    {
+     "p": "A CT image is a map of attenuation turned into whole numbers. The scale is anchored at two points: distilled water is 0 Hounsfield units and air is -1000. Everything else falls where its attenuation puts it, and because the scale is defined rather than measured in absolute terms, a value means the same thing on any scanner."
+    },
+    {
+     "h": "Typical values on a non-contrast scan"
+    },
+    {
+     "list": [
+      "Air: -1000 HU. Lung: about -950 to -650.",
+      "Fat: about -100 to -115. Water: 0 by definition.",
+      "Brain white matter: about 30. Grey matter: about 40.",
+      "Liver, spleen and muscle: about 40 to 50. Renal cortex: about 25 to 30.",
+      "Trabecular bone: 300 to 800. Cortical bone: above 1000. Metal: above 3000."
+     ]
+    },
+    {
+     "p": "The values are predictable enough to be diagnostic. A liver that measures lower than the spleen suggests fat; the density of a kidney stone helps predict whether it will break with shockwave lithotripsy; bone density and even anaemia have been read off CT numbers. No other structural modality has an equivalent scale."
+    },
+    {
+     "h": "Window and level decide what you see"
+    },
+    {
+     "p": "A screen cannot show four thousand shades of grey, so the display maps a chosen range of Hounsfield units onto the greys available. The level is the centre of that range and the width is how much of the scale it covers. A narrow window separates tissues that are close in density and hides everything outside the range; a wide window shows the whole scale and separates little."
+    },
+    {
+     "p": "Windowing is a display decision, not an acquisition one. It can make a difference easier to see, and it cannot create a difference the scan did not record, which is why the window is the last thing to change when an image looks wrong."
+    },
+    {
+     "p": "Older CT images stored twelve bits, 4096 values, mapped to roughly -1024 to 3071 HU, which covers the body. Newer scanners store sixteen bits and a much wider range, which matters for metal implants and for very low values in low-dose lung scanning."
+    }
+   ],
+   "refs": [
+    {
+     "label": "Hounsfield unit. Radiopaedia.org. Cited for the scale, the typical values and the bit depth.",
+     "url": "https://radiopaedia.org/articles/hounsfield-unit"
+    }
+   ]
+  },
+  "contrast": {
+   "sections": [
+    {
+     "p": "Iodine earns its place in contrast media because of one number: its atomic number is 53, far above the elements of soft tissue, so it absorbs x-rays by the photoelectric effect far more than the tissue around it. Its K-shell binding energy is 33.2 keV, close to the average energy of a diagnostic beam, which is where the absorption is strongest."
+    },
+    {
+     "h": "Three classes by osmolality"
+    },
+    {
+     "list": [
+      "High osmolality: five to eight times the osmolality of serum. The first generation, ionic, and now used mainly for gastrointestinal and cystourethral studies.",
+      "Low osmolality: less than three times serum, generally non-ionic monomers, and the standard for intravenous and intrathecal use.",
+      "Iso-osmolality: the dimer iodixanol, at about the osmolality of serum, which carries more iodine per osmole."
+     ]
+    },
+    {
+     "p": "Concentrations run from about 240 to 400 mg of iodine per millilitre. A higher concentration gives a higher peak of enhancement and is more viscous, which is why warming the syringe is part of preparing it."
+    },
+    {
+     "h": "Giving it"
+    },
+    {
+     "p": "Intravenous contrast is usually injected by a pressure injector, and a cannula of 20 gauge or larger is recommended for flow rates above 3 mL per second. Prewarming concentrated agents lowers the chance of extravasation. When intravenous access is impossible in a critically ill patient, the intraosseous route is used, most often in the humerus."
+    },
+    {
+     "h": "Reactions, and what they do not mean"
+    },
+    {
+     "p": "Acute allergic-like reactions are rare: about 0.6% of administrations, of which about 0.04% are severe. Late reactions include contrast-induced acute kidney injury, neurotoxicity, thyrotoxicosis and, rarely, worsening of myasthenia gravis."
+    },
+    {
+     "p": "There are no absolute contraindications to iodinated contrast. Relative contraindications exist, and the guidance is explicit that a life-saving examination should not be delayed for one, which is the practical form of the justification principle."
+    }
+   ],
+   "refs": [
+    {
+     "label": "Iodinated contrast media. Radiopaedia.org. Cited for facts.",
+     "url": "https://radiopaedia.org/articles/iodinated-contrast-media-1"
+    }
+   ]
+  }
+ }
 }

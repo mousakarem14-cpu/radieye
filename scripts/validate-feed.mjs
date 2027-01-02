@@ -12,7 +12,7 @@
 import { readFileSync } from "node:fs";
 
 const FEED_PATH = process.env.FEED_PATH || "content/feed.json";
-const STATUSES = ["pending", "approved", "rejected"];
+const STATUSES = ["pending", "editorially_checked", "rejected"];
 /* v101: "author permission" is the author's own work used with her permission - the YouTube
    lectures and the Telegram lessons. It is not a Creative Commons licence and must not be
    labelled "original", which means text written for RadiEye itself. */
@@ -58,9 +58,9 @@ for (const [id, url] of Object.entries(feed.organLessons || {})) {
   const at = `cases[${i}]`;
   if (!c || typeof c !== "object") return bad(`${at}: must be an object`);
   if (c.status !== undefined && !STATUSES.includes(str(c.status))) bad(`${at}: status must be one of ${STATUSES.join(", ")}`);
-  if (str(c.status) === "approved") {
-    if (!str(c.title)) bad(`${at}: approved case needs a title`);
-    if (!str(c.finding)) bad(`${at}: approved case needs a finding`);
+  if (str(c.status) === "editorially_checked") {
+    if (!str(c.title)) bad(`${at}: editorially_checked case needs a title`);
+    if (!str(c.finding)) bad(`${at}: editorially_checked case needs a finding`);
     if (c.src !== undefined && c.src !== "" && !isHttps(c.src)) bad(`${at}: src must be https or empty`);
     if (c.page !== undefined && c.page !== "" && !isHttps(c.page)) bad(`${at}: page must be https or empty`);
   }
@@ -85,17 +85,62 @@ const seen = new Set();
     bad(`${at}: licence ${JSON.stringify(a.licence)} is not on the allow-list (CC BY, CC0, Public domain). Share-alike, non-commercial and no-derivatives licences are refused.`);
   }
   if (str(a.licence_url) && !isHttps(a.licence_url)) bad(`${at}: licence_url must be https`);
-  if (status === "approved") {
+  if (status === "editorially_checked") {
     /* v105: summary_ar is optional. An item without Arabic publishes with its English summary;
        Arabic written for the site is held back from rendering, not required. */
     if (str(a.summary_ar) && str(a.summary_ar).length < 20) bad(`${at}: summary_ar, when present, must be a whole sentence`);
-    if (!str(a.journal) && !isOriginal) bad(`${at}: an approved article needs a journal or publisher`);
+    if (!str(a.journal) && !isOriginal) bad(`${at}: an editorially_checked article needs a journal or publisher`);
     if (isOriginal && !(Array.isArray(a.body) && a.body.some((b) => b && (str(b.p) || str(b.h) || (Array.isArray(b.list) && b.list.length))))) {
       bad(`${at}: an original article needs a body of text blocks`);
     }
     if (a.is_translation !== undefined && typeof a.is_translation !== "boolean") bad(`${at}: is_translation must be true or false`);
   }
 });
+
+/* v399: topicSections carries the full page for a topic card. The renderer in app.html draws h, p
+   and list blocks and nothing else, so a missing key, an entry with no sections, or a block of a
+   type it does not draw would ship as a silent blank page under the title. Unknown top-level keys
+   are ignored by the rest of this validator, which is why this check has to name them itself. */
+if (feed.topicSections !== undefined) {
+  const RENDERED = ["h", "p", "list"];
+  if (!feed.topicSections || typeof feed.topicSections !== "object" || Array.isArray(feed.topicSections)) {
+    bad("topicSections must be an object keyed by topic id");
+  } else {
+    for (const [key, sec] of Object.entries(feed.topicSections)) {
+      const at = `topicSections.${key}`;
+      if (!sec || typeof sec !== "object" || Array.isArray(sec)) { bad(`${at}: must be an object`); continue; }
+      if (!Array.isArray(sec.sections)) {
+        bad(`${at}: sections is required and must be an array`);
+      } else if (!sec.sections.length) {
+        bad(`${at}: sections is empty, so the page would render as nothing`);
+      } else {
+        sec.sections.forEach((b, i) => {
+          const bat = `${at}.sections[${i}]`;
+          if (!b || typeof b !== "object" || Array.isArray(b)) { bad(`${bat}: must be an object`); return; }
+          const keys = Object.keys(b);
+          if (!keys.length) { bad(`${bat}: block is empty`); return; }
+          const unknown = keys.filter((k) => !RENDERED.includes(k));
+          if (unknown.length) bad(`${bat}: block type ${unknown.join(", ")} is not rendered (only h, p, list are)`);
+          if (!keys.some((k) => RENDERED.includes(k))) bad(`${bat}: block has no h, p or list`);
+          for (const k of keys.filter((k) => k === "h" || k === "p")) if (!str(b[k])) bad(`${bat}.${k}: must be a non-empty string`);
+          if (b.list !== undefined && (!Array.isArray(b.list) || !b.list.length || b.list.some((x) => !str(x)))) {
+            bad(`${bat}.list: must be a non-empty array of non-empty strings`);
+          }
+        });
+      }
+      if (!Array.isArray(sec.refs)) {
+        bad(`${at}: refs is required and must be an array`);
+      } else {
+        sec.refs.forEach((r, i) => {
+          const rat = `${at}.refs[${i}]`;
+          if (!r || typeof r !== "object") { bad(`${rat}: must be an object`); return; }
+          if (!str(r.label)) bad(`${rat}: label is required`);
+          if (!isHttps(r.url)) bad(`${rat}: url must be https`);
+        });
+      }
+    }
+  }
+}
 
 if (problems.length) {
   console.error(`FAILED: ${problems.length} problem(s) in ${FEED_PATH}:\n`);
@@ -107,5 +152,6 @@ const counts = { pending: 0, approved: 0, rejected: 0 };
 (feed.articles || []).forEach((a) => { counts[str(a.status)] = (counts[str(a.status)] || 0) + 1; });
 console.log(`OK: ${FEED_PATH} is valid.`);
 console.log(`  cases: ${(feed.cases || []).length} · organLessons: ${Object.keys(feed.organLessons || {}).length} · references: ${(feed.references || []).length}`);
-console.log(`  articles: ${(feed.articles || []).length} (pending ${counts.pending}, approved ${counts.approved}, rejected ${counts.rejected})`);
+console.log(`  topicSections: ${Object.keys(feed.topicSections || {}).length}`);
+console.log(`  articles: ${(feed.articles || []).length} (pending ${counts.pending}, editorially_checked ${counts.editorially_checked || 0}, rejected ${counts.rejected})`);
 console.log(`  updatedAt: ${feed.updatedAt || "(missing)"}`);

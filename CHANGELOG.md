@@ -1,3 +1,22 @@
+## v377 — Phase 9 legacy gender-state integration
+- The legacy `app.html` viewer now publishes its selected body to `window.RADIEYE_SEX` and `RadiEyeShared.gender` both at startup and after a male/female switch. This closes a state divergence between the older standalone viewer and the shared scene record used by the rest of the platform.
+- Added `tools/check_legacy_sex_integration.py` and wired it into `npm run check:static`; all 10 legacy integration checks pass. The main sex integration suite remains 24/24 and the switch suite 3/3.
+- Corrected the stale v242 comment: the female baked weights are present now. The original legacy topbar chip remains hidden pending runtime/performance validation; the generated Model card still exposes both male and female choices and triggers the same source control.
+- Full static suite passed with `npm run check:static`; the 17-part tools bundle is current; the service-worker cache stamp is content-fresh; all ten primary body GLBs passed `check_model.mjs`.
+- Browser runtime tests remain blocked by the execution environment: Chromium/Playwright are installed in the Python environment, but navigation to both local HTTP and `file://` URLs returns `ERR_BLOCKED_BY_ADMINISTRATOR`. This is not recorded as a product failure or a runtime pass. Real Android timing is still required before removing the female-rig safety gate.
+
+## v376 — Phase 9 integration validation
+- Corrected the service-worker cache stamp from the stale hand-written v375 label to the content-derived cache key.
+- Added an executable switch-helper regression test for female, male, and Body Lab transitions, including query-parameter preservation.
+- Kept the external female-link `rig=1` performance gate unchanged; real Android rig timing remains unverified.
+
+## v375 - 2026-12-31
+- **One body identity across the active viewer and tools.** The resolved male/female model is seeded into `RadiEyeShared.gender`; the 3D rig, pose panel and Body Lab read the same resolved identity.
+- **One internal switch path.** Main tools navigation, the sex tool and Body Lab now use `RADIEYE_SWITCH_SEX`. Switching to the female model explicitly carries `rig=1`, while plain external `?sex=female` links keep the conservative fallback for devices that may stall during rig construction. Returning from Body Lab keeps `lab=1`.
+- **Regression gate.** Added `tools/check_sex_integration.py` to verify the switch path, shared-state seed, rig-weight routing and the presence of both sets of five body layers and their baked weights. The generated `js/tools.js` was rebuilt from the 17 ordered source fragments.
+- **Scope note.** The older standalone `app.html` still keeps its Female chip hidden; it uses a separate legacy viewer path. It was not enabled without a browser runtime check. The primary `index.html` app is the path covered by this integration change.
+- **Validation.** Static syntax, app, content, source, module and sex-integration checks pass. The ten primary GLBs pass `check_model.mjs`. Browser runtime smoke testing remains unverified in this environment because Playwright is not installed and the local HTTP server cannot bind a port.
+
 ## v221 - 2026-12-26
 - **Merge with the v228 branch.** v220 is the base and four behaviours are ported from the branch that left the main line after v217; nothing else is taken from it, and the single `css/app.css` of that branch is not adopted. The twenty-one stylesheets stay, with one new `css/22-v221.css` for the two rules the merge needed.
 - **Idle prefetch (from v228).** The 3D library is fetched once the page is idle, unless the reader is on data saver or a slow connection. The models are not prefetched.
@@ -1524,3 +1543,16 @@ Base: the owner's v79. Everything v79 added is kept: `.github/workflows/ci.yml`,
 
 ## v67
 - Baseline archive received.
+
+## v373 — Modular configuration extraction
+- Extracted 17 static tool configuration declarations from `js/tools.js` into `js/tool-config.js`.
+- Loaded the configuration before the tools runtime and added it to the service-worker precache.
+- Bumped the application cache key and build stamp.
+- No feature code or model assets were deleted; browser validation remains pending because Playwright is unavailable in the build environment.
+
+## v373 maintenance continuation — tools source sections
+
+- Split the large `js/tools.js` source into 17 ordered, maintainable source sections under `js/tools-src/`.
+- Added `tools/build_tools.py` and `npm run build:tools` to generate the existing browser runtime.
+- Kept the browser entry point and its shared closure intact to avoid changing runtime behavior.
+- No feature implementation or legacy file was deleted in this pass.

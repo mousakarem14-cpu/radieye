@@ -115,7 +115,6 @@ async function run() {
       if (el) el.dispatchEvent(new MouseEvent("click", { bubbles: true }));
     });
     await page.waitForTimeout(700);
-    // v80: wait for the organ sheet to finish sliding up instead of assuming 700 ms is enough.
     // On a loaded machine the 550 ms sheet transition starts late and this click used to fail.
     await page.waitForFunction(() => {
       const sheet = document.querySelector("#organ .sheet");
@@ -228,7 +227,6 @@ await page.waitForTimeout(300);
     await page.waitForTimeout(150);
     check("pose animation starts, stops, and resets", animOn);
 
-    // v77 suite checks: Quality tier, EN+AR, Learning Lab, Spotter, DICOM Split View, Auto-Scan
     const qBtn = page.locator("#v-quality");
     const qBefore = (await qBtn.textContent()) || "";
     await qBtn.click({ force: true });

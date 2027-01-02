@@ -1,4 +1,3 @@
-/* v192: one bar on phones and tablets. View and More only show or hide the app's own rows. */
 (function () {
   function build() {
     var dock = document.getElementById("vdock"), v = document.getElementById("viewer");

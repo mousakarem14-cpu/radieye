@@ -39,8 +39,8 @@
       id: "mistake",
       q: { ar: "لقيت غلطة أو حاجة مش شغالة، أبلّغ إزاي؟", en: "I found a mistake or something is broken, how do I report it?" },
       a: {
-        ar: "اكتبها هنا في الشات بالتفصيل: الجزء اللي فيه المشكلة، والصفحة اللي إنت عليها، وإيه اللي حصل. هيتعمل تقرير فيه كلامك والصفحة والجهاز، وتقدر تبعته لـRadiEye من تطبيق الإيميل، أو تنسخه وتبعته من أي بريد.",
-        en: "Write it here with the detail: the part involved, the screen you were on, and what happened. A report is put together with your words, the page and the device, and you can open it as a GitHub issue or copy it."
+        ar: "اكتبها هنا في الشات بالتفصيل: الجزء اللي فيه المشكلة، والصفحة اللي إنت عليها، وإيه اللي حصل. هيتعمل تقرير فيه كلامك والصفحة والجهاز، ودوس «ابعتها لـRadiEye» وهي توصلنا على البريد. لو حابب رد، سيب بريدك في الخانة الاختيارية.",
+        en: "Write it here with the detail: the part involved, the screen you were on, and what happened. A report is put together with your words, the page and the device, and you can send it straight to RadiEye from here. If you want an answer, leave your email in the optional box."
       },
       k: ["غلط", "غلطه", "خطا", "مشكله", "مشكله في", "باج", "عيب", "مش شغال", "مش شغاله", "مش بيعمل", "تصحيح", "wrong", "mistake", "error", "bug", "problem", "not working", "doesn't work", "broken", "report"]
     },
@@ -313,7 +313,14 @@
       directReport: "Problem rather than a question? Send a report",
       greeting: "I answer from the site's own help: tools, layers, views, how it runs on a phone, the rights page. If I can't answer, your message goes to RadiEye.",
       close: "Close",
-      failed: "The report could not be built. Try again."
+      failed: "The report could not be built. Try again.",
+      sendNow: "Send it to RadiEye",
+      sending: "Sending\u2026",
+      sent: "Sent. Thank you \u2014 it reached RadiEye.",
+      sendFailed: "It did not send. Check the connection and try again, or copy it and send it from your own mail.",
+      contactLabel: "Your email, only if you want an answer (optional)",
+      privacy: "Your message, the page you were on and your device go to RadiEye, and nothing else is kept.",
+      writeFirst: "Type the problem in the box first, then send it."
     },
     ar: {
       launch: "مساعدة",
@@ -338,7 +345,14 @@
       directReport: "عندك مشكلة مش سؤال؟ ابعت تقرير",
       greeting: "بجاوب من مساعدة الموقع نفسها: الأدوات والطبقات والأوضاع، الأداء على الموبايل، وصفحة الحقوق. لو ملقيتش إجابة، رسالتك بتوصل لـRadiEye.",
       close: "إغلاق",
-      failed: "حصلت مشكلة في بناء التقرير. جرّب تاني."
+      failed: "حصلت مشكلة في بناء التقرير. جرّب تاني.",
+      sendNow: "ابعتها لـRadiEye",
+      sending: "بتبعت…",
+      sent: "وصلت. شكرًا، التقرير وصل لـRadiEye",
+      sendFailed: "مابعتتش. اتأكد من النت وجرّب تاني، أو انسخ التقرير وابعته من بريدك.",
+      contactLabel: "بريدك، بس لو عايز رد (اختياري)",
+      privacy: "كلامك والصفحة اللي كنت عليها وجهازك بيروحوا لـRadiEye ومفيش حاجة تانية بتتسجل.",
+      writeFirst: "اكتب المشكلة في الخانة الأول، وبعدين ابعتها."
     }
   };
 
@@ -485,7 +499,7 @@
     ].join("\n");
     var subject = "RadiEye feedback: " + (last || "a problem on the site").replace(/\s+/g, " ").slice(0, 70);
     var issue = ISSUE_URL + "?labels=feedback&title=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
-    return { body: body, subject: subject, issue: issue };
+    return { body: body, subject: subject, issue: issue, fields: s, words: last };
   }
 
   /* ------------------------------------------------------------------ */
@@ -559,12 +573,57 @@
       return;
     }
     var m = say("bot", function () { return t("reportIntro"); }, { kind: "report", report: r });
-    m.actions = [
-      { label: function () { return t("openIssue"); }, primary: true, href: r.issue },
-      { label: function () { return t("copy"); }, run: function () { copyReport(r.body); } }
-    ];
+    m.actions = api()
+      ? [
+          { label: function () { return t("sendNow"); }, primary: true, run: function () { sendReport(m, r); } },
+          { label: function () { return t("copy"); }, run: function () { copyReport(r.body); } }
+        ]
+      : [
+          { label: function () { return t("openIssue"); }, primary: true, href: r.issue },
+          { label: function () { return t("copy"); }, run: function () { copyReport(r.body); } }
+        ];
     render();
     reportShown = r;
+  }
+
+  /* The one place a report leaves the page. The address it goes to is held by the
+     server-side function, never here: this file only knows the endpoint and the
+     project's public key. */
+  function api() {
+    var b = window.RadiEyeBackend;
+    return b && b.ready && b.ready() ? b : null;
+  }
+
+  function sendReport(m, r) {
+    var B = api();
+    if (!B) return;
+    var s = r.fields || {};
+    m.actions = [];
+    m.pending = true;
+    var note = say("bot", function () { return t("sending"); }, { kind: "status" });
+    render();
+    B.submit({
+      body: r.body,
+      subject: r.subject,
+      screen: s.screen, tool: s.tool, part: s.part, layers: s.layers,
+      lang: s.lang, theme: s.theme, device: (s.w || "") + "x" + (s.h || "") + " " + (s.ua || ""),
+      build: s.build, page_url: s.url, contact: r.contact || ""
+    }).then(function (res) {
+      note.kind = "status";
+      if (res && res.ok) {
+        note.text = function () { return t("sent"); };
+        m.sent = true;
+        m.actions = [{ label: function () { return t("copy"); }, run: function () { copyReport(r.body); } }];
+      } else {
+        note.text = function () { return t("sendFailed"); };
+        m.actions = [
+          { label: function () { return t("sendNow"); }, primary: true, run: function () { sendReport(m, r); } },
+          { label: function () { return t("copy"); }, run: function () { copyReport(r.body); } }
+        ];
+      }
+      m.pending = false;
+      render();
+    });
   }
 
   function copyReport(text) {
@@ -632,7 +691,7 @@
         node = document.createElement("a");
         node.href = a.href;
         node.setAttribute("role", "button");
-        node.style.cssText = "display:inline-flex;align-items:center;text-decoration:none;border-radius:9px;min-height:32px;padding:0 11px;border:1px solid var(--fb-line);font-size:11.5px";
+        node.style.cssText = "display:inline-flex;align-items:center;text-decoration:none;border-radius:9px;min-height:32px;padding:0 12px;border:1px solid var(--fb-line);font-size:11.5px";
         if (a.primary) { node.setAttribute("data-primary", ""); node.style.background = "var(--fb-acc)"; node.style.borderColor = "var(--fb-acc)"; node.style.color = "var(--bg,#0b1016)"; node.style.fontWeight = "600"; }
       } else {
         node = el("button", "", a.label());
@@ -655,7 +714,21 @@
     var pre = el("pre", "", r.body);
     pre.setAttribute("dir", "ltr");
     wrap.appendChild(pre);
-    wrap.appendChild(el("p", "fbnote", t("reportNote")));
+    if (api()) {
+      /* optional, and only for a reply: the report itself carries no name */
+      var box = el("input", "fbcontact");
+      box.type = "email";
+      box.autocomplete = "email";
+      box.placeholder = t("contactLabel");
+      box.setAttribute("aria-label", t("contactLabel"));
+      box.style.cssText = "display:block;box-sizing:border-box;width:100%;max-width:100%;margin:6px 0 0;padding:7px 10px;border-radius:8px;border:1px solid var(--fb-line);background:transparent;color:inherit;font:inherit;font-size:11.5px";
+      box.value = r.contact || "";
+      box.oninput = function () { r.contact = box.value; };
+      wrap.appendChild(box);
+      wrap.appendChild(el("p", "fbnote", t("privacy")));
+    } else {
+      wrap.appendChild(el("p", "fbnote", t("reportNote")));
+    }
     return wrap;
   }
 
@@ -906,7 +979,13 @@
     direct.id = "fbdirect";
     direct.type = "button";
     direct.style.cssText = "background:none;border:0;padding:6px 12px 0;text-align:start;cursor:pointer;text-decoration:underline;text-underline-offset:2px;font:inherit;font-size:11px;color:var(--fb-mut)";
-    direct.onclick = function () { showReport(transcript(200) || t("directReport")); };
+    direct.onclick = function () {
+      /* With nothing typed a report would carry only the greeting, which helps nobody. */
+      var mine = "";
+      for (var i = log.length - 1; i >= 0; i--) if (log[i].who === "me") { mine = String(log[i].text()); break; }
+      if (!mine) { say("bot", function () { return t("writeFirst"); }); render(); if (input) input.focus(); return; }
+      showReport(mine);
+    };
     panel.insertBefore(direct, form);
     root.__direct = direct;
     var relabel2 = function () { if (direct) direct.textContent = t("directReport"); };

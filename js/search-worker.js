@@ -35,7 +35,7 @@ function build() {
   if (index) return Promise.resolve(index);
   if (loading) return loading;
   loading = Promise.all([
-    fetch("../data.json", { cache: "force-cache" }).then(function (r) { if(!r.ok)self.postMessage({type:"err",m:"data "+r.status}); return r.json(); }).catch(function (e) { self.postMessage({type:"err",m:"data "+e}); return null; }),
+    fetch("../data.public.json", { cache: "force-cache" }).then(function (r) { if(!r.ok)self.postMessage({type:"err",m:"data "+r.status}); return r.json(); }).catch(function (e) { self.postMessage({type:"err",m:"data "+e}); return null; }),
     fetch("../content/feed.json", { cache: "force-cache" }).then(function (r) { if(!r.ok)self.postMessage({type:"err",m:"feed "+r.status}); return r.json(); }).catch(function (e) { self.postMessage({type:"err",m:"feed "+e}); return null; })
   ]).then(function (res) {
     var data = res[0] || {}, feed = res[1] || {};
@@ -225,7 +225,7 @@ function buildPassages(data, feed) {
   });
   var arts = (feed && (feed.articles || feed.items)) || [];
   arts.forEach(function (a) {
-    if (!a || typeof a !== "object" || a.status !== "approved") return;
+    if (!a || typeof a !== "object" || a.status !== "editorially_checked") return;
     /* an item that points at someone else's work where no licence was established is a link, not text */
     if (/^external source/i.test(a.licence || "")) return;
     var id = addSrc("article:" + a.id, a.title || a.id, pageUrl("#/read/" + encodeURIComponent(a.id)),

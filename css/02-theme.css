@@ -9,16 +9,7 @@ html[data-theme="light"] {
   --acc: #0f7f74; --acc2: #0a5f58; --txt: #10222a; --mut: #4a636e; --warn: #8a4f06; --ok: #14663a; --bad: #a32118;
 }
 html[data-theme="light"] #stage { background: radial-gradient(circle at 50% 30%, #e3eef0 0%, var(--bg) 68%); }
-html[data-theme="light"] #stage::before { background-image: radial-gradient(rgba(13, 76, 88, .08) 1px, transparent 1px); }
-html[data-theme="light"] .mpanel,
-html[data-theme="light"] .sheet,
-html[data-theme="light"] .msheet .mpanel,
-html[data-theme="light"] .art-card,
-html[data-theme="light"] .art-postlink,
-html[data-theme="light"] #sel-card,
-html[data-theme="light"] .vpanel,
-html[data-theme="light"] .kv,
-html[data-theme="light"] .item { background: var(--bg2); color: var(--txt); }
+html[data-theme="light"] #stage::before { background-image: radial-gradient(rgba(13, 76, 88, .08) 1px, transparent 1px); }html[data-theme="light"] .mpanel, html[data-theme="light"] .sheet, html[data-theme="light"] .msheet .mpanel, html[data-theme="light"] .art-card, html[data-theme="light"] .art-postlink, html[data-theme="light"] .vpanel, html[data-theme="light"] .kv, html[data-theme="light"] .item { background: var(--bg2); color: var(--txt); }
 html[data-theme="light"] .btn { color: #ffffff; }
 html[data-theme="light"] .icon { background: #ffffff; color: var(--acc); }
 html[data-theme="light"] .icon.on { background: var(--acc); color: #ffffff; }

@@ -30,7 +30,7 @@
   /* the phone header: the track chip yields first, so Menu is never pushed off the edge */
   #hd{gap:6px}
   #hright{gap:4px}
-  #hright button{padding:0 7px}
+  #hright button{padding:0 8px}
   #trackbtn{max-width:104px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 }
 @media (max-width:380px){

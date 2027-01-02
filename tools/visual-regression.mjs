@@ -177,9 +177,11 @@ async function capture() {
         for (const p of POSES) {
           const file = path.join(OUT, vp.tag, 'pose-' + p.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '.png');
           const ok = await setPose(b, p.replace(/[-]/g, '[- ]?'));
+          // a frame without its pose is not a baseline: it would lock the wrong state in. Skip it and say so.
+          if (!ok) { console.log(`skipped ${vp.tag} pose ${p}: chip not found (selector #presets is in app.html, not index)`); continue; }
           await b.shot(file);
-          manifest.frames.push({ viewport: vp.tag, name: path.basename(file, '.png'), file: path.relative(ROOT, file).split(path.sep).join('/'), note: ok ? '' : 'pose chip not found' });
-          console.log(`shot ${vp.tag} pose ${p}${ok ? '' : '  (chip not found)'}`);
+          manifest.frames.push({ viewport: vp.tag, name: path.basename(file, '.png'), file: path.relative(ROOT, file).split(path.sep).join('/'), note: '' });
+          console.log(`shot ${vp.tag} pose ${p}`);
         }
       }
     } finally { await b.close(); }

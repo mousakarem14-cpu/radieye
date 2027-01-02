@@ -8,7 +8,6 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const files = process.argv.slice(2);
 if (!files.length) { console.error("usage: node tools/check_model.mjs <model.glb> [more.glb ...]"); process.exit(1); }
 
-// v86: the body is split into layer files, so this accepts several files and checks the names of all of them together.
 const names = new Set();
 for (const file of files) {
   const buf = fs.readFileSync(file);

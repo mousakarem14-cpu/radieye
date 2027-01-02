@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>RadiEye Content Hub — Physics Lab, Cases &amp; Artifacts</title>
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="./css/00-tokens.css">
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--c-night-bg,#0b1016);color:#e8f0f7;font:14px/1.55 system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;min-height:100vh}
+    body[dir="rtl"]{font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+    header{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;background:rgba(11,16,22,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--c-night-line,#1d2a36)}
+    .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#e8f0f7;font-weight:700}
+    .dot{width:10px;height:10px;border-radius:50%;background:var(--c-accent,#7fc9dc)}
+    .bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+    button,.pill{appearance:none;border:1px solid rgba(127,201,220,.32);background:var(--c-night-surface,#131c26);color:#e8f0f7;border-radius:999px;padding:7px 14px;font-size:12px;font-weight:600;cursor:pointer;text-decoration:none}
+    button.active{background:var(--c-accent,#7fc9dc);color:#0b1016;border-color:transparent}
+    main{max-width:1100px;margin:0 auto;padding:16px}
+    .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+    .note{font-size:12px;color:var(--c-muted-light,#8fa3b1);margin-bottom:14px;padding:10px 12px;border-radius:12px;border:1px solid rgba(251,191,36,.32);background:rgba(251,191,36,.06)}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+    .card{background:var(--c-night-surface,#131c26);border:1px solid var(--c-night-line,#1d2a36);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px}
+    .tag{display:inline-flex;align-self:flex-start;font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;background:rgba(127,201,220,.14);color:var(--c-accent,#7fc9dc)}
+    .formula{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12px;padding:8px 10px;border-radius:10px;background:#0b1016;border:1px solid var(--c-night-line,#1d2a36);color:#a5f3fc}
+    .presets{display:flex;gap:6px;flex-wrap:wrap}
+    .presets button{padding:4px 8px;font-size:11px}
+    h2{margin:20px 0 10px;font-size:18px}
+    h3{margin:0;font-size:var(--fs-reading)}
+    p{margin:0;color:#cbd5e1;font-size:13px}
+    .calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-bottom:20px}
+    label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--c-muted-light,#8fa3b1)}
+    input[type="number"],input[type="range"],select{width:100%;background:#0b1016;color:#e8f0f7;border:1px solid var(--c-night-line,#1d2a36);border-radius:8px;padding:6px 8px}
+    .out{font-size:14px;font-weight:700;color:var(--c-ok,#34d399)}
+    .opts{display:grid;gap:6px;margin-top:4px}
+    .opts button{text-align:start;border-radius:10px;padding:7px 10px;font-weight:500}
+    .opts button.ok{background:rgba(52,211,153,.2);border-color:#34d399;color:#d1fae5}
+    .opts button.bad{background:rgba(248,113,113,.2);border-color:#f87171;color:#fee2e2}
+    .hu-bar{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:6px;margin-bottom:16px}
+    .hu-item{padding:8px;border-radius:10px;border:1px solid var(--c-night-line,#1d2a36);background:#0b1016;text-align:center}
+    .hu-sw{height:10px;border-radius:999px;margin-bottom:6px;border:1px solid rgba(255,255,255,.15)}
+    .tbl-wrap{overflow-x:auto;border:1px solid var(--c-night-line,#1d2a36);border-radius:12px;background:var(--c-night-surface,#131c26);margin-bottom:16px}
+    table{width:100%;border-collapse:collapse;font-size:12.5px}
+    th,td{padding:8px 10px;border-bottom:1px solid var(--c-night-line,#1d2a36);text-align:start}
+    th{color:var(--c-accent,#7fc9dc);background:#0b1016}
+    .hidden{display:none!important}
+    @media print{header,.tabs,.presets,#q-reset,#print-btn{display:none!important}body{background:#fff;color:#000}.card,.hu-item,.tbl-wrap,.formula{background:#fff!important;color:#000!important;border-color:#999!important}p{color:#111!important}}
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="./index.html"><span class="dot"></span><span id="hdr-title">RadiEye Physics &amp; Content Hub</span></a>
+    <div class="bar">
+      <a class="pill" href="./pro-lab.html">Pro Lab</a>
+      <button type="button" id="print-btn">Print</button>
+      <button type="button" id="lang-btn">AR / EN</button>
+    </div>
+  </header>
+  <main>
+    <div class="note" id="disclaimer" data-ar="مسودة تعليمية للمراجعة الطبية، وليست للتشخيص السريري. القوانين مأخوذة من مراجع معتمدة في فيزياء الأشعة.">Educational draft for clinical review — not for patient diagnosis. Formulas follow standard radiology physics textbooks.</div>
+    <div class="tabs">
+      <button type="button" class="active" data-tab="physics">Physics Lab</button>
+      <button type="button" data-tab="quiz">Physics Quiz</button>
+      <button type="button" data-tab="cases">Expanded Cases</button>
+      <button type="button" data-tab="artifacts">Artifacts Bank</button>
+    </div>
+
+    <section id="pane-physics">
+      <div class="calc">
+        <div class="card">
+          <span class="tag">Inverse Square Law + mAs</span>
+          <label>d₁ (cm) <input id="isl-d1" type="number" value="100"></label>
+          <label>d₂ (cm) <input id="isl-d2" type="number" value="200"></label>
+          <label>mAs₁ <input id="isl-m1" type="number" value="10"></label>
+          <div class="out" id="isl-out">25.0% · New mAs₂ = 40.0</div>
+        </div>
+        <div class="card">
+          <span class="tag">CT Window (WW / WL)</span>
+          <div class="presets">
+            <button type="button" data-ct="40,80">Brain</button>
+            <button type="button" data-ct="35,35">Stroke</button>
+            <button type="button" data-ct="-600,1500">Lung</button>
+            <button type="button" data-ct="400,2000">Bone</button>
+            <button type="button" data-ct="50,350">Abd</button>
+          </div>
+          <label>WL (HU) <input id="ct-wl" type="number" value="40"></label>
+          <label>WW (HU) <input id="ct-ww" type="number" value="80"></label>
+          <div class="out" id="ct-out">[0, +80] HU</div>
+        </div>
+        <div class="card">
+          <span class="tag">MRI Larmor (¹H)</span>
+          <div class="presets">
+            <button type="button" data-b0="0.5">0.5T</button>
+            <button type="button" data-b0="1.5">1.5T</button>
+            <button type="button" data-b0="3.0">3.0T</button>
+            <button type="button" data-b0="7.0">7.0T</button>
+          </div>
+          <label>B₀ (Tesla) <input id="mr-b0" type="number" step="0.5" value="1.5"></label>
+          <div class="out" id="mr-out">63.87 MHz</div>
+        </div>
+        <div class="card">
+          <span class="tag">US Doppler Angle</span>
+          <label>Angle θ: <span id="us-ang-lbl">60</span>° <input id="us-ang" type="range" min="0" max="90" value="60"></label>
+          <div class="out" id="us-out">cos(60°) = 0.50 (optimal ≤ 60°)</div>
+        </div>
+        <div class="card">
+          <span class="tag">HVL Attenuation</span>
+          <label>Thickness (x) <input id="hvl-x" type="number" step="0.5" value="3"></label>
+          <label>HVL <input id="hvl-h" type="number" step="0.5" value="1"></label>
+          <div class="out" id="hvl-out">12.5% remaining (3.0 HVLs)</div>
+        </div>
+        <div class="card">
+          <span class="tag">CT Effective Dose</span>
+          <label>Region <select id="dose-k"><option value="0.0021">Head (0.0021)</option><option value="0.0059">Neck (0.0059)</option><option value="0.014" selected>Chest (0.014)</option><option value="0.015">Abd/Pelvis (0.015)</option></select></label>
+          <label>DLP (mGy·cm) <input id="dose-dlp" type="number" value="350"></label>
+          <div class="out" id="dose-out">4.90 mSv</div>
+        </div>
+      </div>
+
+      <h2 id="hu-heading">CT Hounsfield Units (HU) Scale</h2>
+      <div class="hu-bar" id="hu-bar"></div>
+
+      <h2 id="mri-heading">MRI Tissue Signal Cheat Sheet</h2>
+      <div class="tbl-wrap"><table id="mri-tbl"></table></div>
+
+      <div id="physics-list"></div>
+    </section>
+
+    <section id="pane-quiz" class="hidden">
+      <div class="bar" style="justify-content:space-between;margin-bottom:10px">
+        <div class="tabs" id="quiz-filters" style="margin:0"></div>
+        <div class="bar"><span class="out" id="q-timer" style="color:#fbbf24"></span><span class="out" id="q-score"></span><button type="button" id="q-exam">5-min Exam</button><button type="button" id="q-reset">Reset</button></div>
+      </div>
+      <div class="grid" id="quiz-list"></div>
+    </section>
+
+    <section id="pane-cases" class="hidden">
+      <div class="tabs" id="case-filters"></div>
+      <div class="grid" id="cases-list"></div>
+    </section>
+
+    <section id="pane-artifacts" class="hidden">
+      <div class="tabs" id="art-filters"></div>
+      <div class="grid" id="art-list"></div>
+    </section>
+  </main>
+
+  <script>
+  (function(){
+    let lang = "en", physicsData = null, casesData = null, artData = null;
+    let qAnswered = {}, qRight = 0, qFilter = "all", caseFilter = "all", artFilter = "all", caseAns = {};
+    const $ = id => document.getElementById(id);
+    function esc(s){ return String(s||"").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+
+    function updateCalcs(){
+      const d1 = Math.max(1, +$("isl-d1").value || 100), d2 = Math.max(1, +$("isl-d2").value || 100), m1 = Math.max(0, +$("isl-m1").value || 0);
+      const pct = Math.pow(d1 / d2, 2) * 100;
+      const m2 = m1 * Math.pow(d2 / d1, 2);
+      $("isl-out").textContent = pct.toFixed(1) + "% · mAs₂ = " + m2.toFixed(1);
+      const wl = +$("ct-wl").value || 0, ww = Math.max(1, +$("ct-ww").value || 1);
+      $("ct-out").textContent = `[${Math.round(wl - ww/2)}, ${Math.round(wl + ww/2)}] HU`;
+      const b0 = Math.max(0, +$("mr-b0").value || 0);
+      $("mr-out").textContent = (42.58 * b0).toFixed(2) + " MHz";
+      const ang = +$("us-ang").value || 0;
+      $("us-ang-lbl").textContent = ang;
+      const c = Math.cos(ang * Math.PI / 180);
+      $("us-out").textContent = `cos(${ang}°) = ${c.toFixed(2)}` + (ang > 60 ? (lang==="ar" ? " (خطأ مرتفع)" : " (high error)") : (lang==="ar" ? " (مناسب ≤ 60°)" : " (optimal ≤ 60°)"));
+      const hx = Math.max(0, +$("hvl-x").value || 0), hh = Math.max(0.01, +$("hvl-h").value || 1);
+      const nHvl = hx / hh, rem = Math.pow(0.5, nHvl) * 100;
+      $("hvl-out").textContent = `${rem.toFixed(1)}% (${nHvl.toFixed(1)} HVLs)`;
+      const k = +$("dose-k").value || 0.014, dlp = Math.max(0, +$("dose-dlp").value || 0);
+      $("dose-out").textContent = `${(dlp * k).toFixed(2)} mSv`;
+    }
+    ["isl-d1","isl-d2","isl-m1","ct-wl","ct-ww","mr-b0","us-ang","hvl-x","hvl-h","dose-k","dose-dlp"].forEach(id => $(id).addEventListener("input", updateCalcs));
+    document.querySelectorAll("[data-ct]").forEach(b => b.onclick = () => { const [l,w] = b.dataset.ct.split(","); $("ct-wl").value = l; $("ct-ww").value = w; updateCalcs(); });
+    document.querySelectorAll("[data-b0]").forEach(b => b.onclick = () => { $("mr-b0").value = b.dataset.b0; updateCalcs(); });
+
+    function renderRefTables(){
+      if (!physicsData) return;
+      $("hu-heading").textContent = lang==="ar" ? "مقياس وحدات هاونسفيلد (HU)" : "CT Hounsfield Units (HU) Scale";
+      $("hu-bar").innerHTML = (physicsData.hu_scale||[]).map(h =>
+        `<div class="hu-item"><div class="hu-sw" style="background:${h.color}"></div><div style="font-weight:700;font-size:12px">${esc(lang==="ar"?h.name_ar:h.name_en)}</div><div class="formula" style="padding:2px 4px;margin-top:4px;font-size:11px" dir="ltr">${esc(h.hu)}</div></div>`
+      ).join("");
+      $("mri-heading").textContent = lang==="ar" ? "جدول إشارات الرنين المغناطيسي" : "MRI Tissue Signal Cheat Sheet";
+      const rows = (physicsData.mri_signals||[]).map(r =>
+        `<tr><td><strong>${esc(lang==="ar"?r.tissue_ar:r.tissue_en)}</strong></td><td>${esc(r.t1)}</td><td>${esc(r.t2)}</td><td>${esc(r.flair)}</td><td>${esc(r.dwi)}</td></tr>`
+      ).join("");
+      $("mri-tbl").innerHTML = `<thead><tr><th>${lang==="ar"?"النسيج":"Tissue"}</th><th>T1</th><th>T2</th><th>FLAIR</th><th>DWI</th></tr></thead><tbody>${rows}</tbody>`;
+    }
+
+    function renderPhysics(){
+      if (!physicsData) return;
+      $("physics-list").innerHTML = physicsData.modalities.map(m => {
+        const title = lang==="ar" ? m.title_ar : m.title_en;
+        const cards = m.concepts.map(c =>
+          `<div class="card"><h3>${esc(lang==="ar"?c.name_ar:c.name_en)}</h3>` +
+          `<div class="formula" dir="ltr">${esc(c.formula)}</div>` +
+          `<p>${esc(lang==="ar"?c.summary_ar:c.summary_en)}</p></div>`
+        ).join("");
+        return `<h2>${esc(title)}</h2><div class="grid">${cards}</div>`;
+      }).join("");
+    }
+
+    /* one order per question, fixed for the session: the letter a visitor sees is not the stored
+       index, so the answer cannot be memorised by its position, and re-rendering does not reshuffle */
+    const _optOrder = {};
+    function getShuffledOrder(key, len) {
+      if (!_optOrder[key]) {
+        const idxs = Array.from({ length: len }, (_, i) => i);
+        for (let i = idxs.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [idxs[i], idxs[j]] = [idxs[j], idxs[i]]; }
+        _optOrder[key] = idxs;
+      }
+      return _optOrder[key];
+    }
+    function renderQuiz(){
+      if (!physicsData) return;
+      const mods = ["all","xray","ct","mri","us","rp","nm"];
+      $("quiz-filters").innerHTML = mods.map(m => `<button type="button" class="${qFilter===m?'active':''}" data-qf="${m}">${m.toUpperCase()}</button>`).join("");
+      $("quiz-filters").querySelectorAll("button").forEach(b => b.onclick = () => { qFilter = b.dataset.qf; renderQuiz(); });
+      const qs = qFilter==="all" ? physicsData.mcqs : physicsData.mcqs.filter(x => x.mod===qFilter);
+      $("q-score").textContent = (lang==="ar" ? "النتيجة: " : "Score: ") + qRight + " / " + Object.keys(qAnswered).length + " (" + physicsData.mcqs.length + ")";
+      $("quiz-list").innerHTML = qs.map(q => {
+        const opts = lang==="ar" ? q.opts_ar : q.opts_en;
+        const picked = qAnswered[q.id];
+        const order = getShuffledOrder(q.id, opts.length);
+        const btns = order.map((orig, pos) => {
+          let cls = "";
+          if (picked !== undefined) { if (orig === q.ans) cls = "ok"; else if (orig === picked) cls = "bad"; }
+          return `<button type="button" class="${cls}" data-qid="${q.id}" data-idx="${orig}">${String.fromCharCode(65+pos)}. ${esc(opts[orig])}</button>`;
+        }).join("");
+        const exp = picked !== undefined ? `<p style="color:#a7f3d0">${esc(lang==="ar"?q.exp_ar:q.exp_en)}</p>` : "";
+        return `<div class="card"><span class="tag">${esc(q.mod.toUpperCase())}</span><h3>${esc(lang==="ar"?q.q_ar:q.q_en)}</h3><div class="opts">${btns}</div>${exp}</div>`;
+      }).join("");
+      $("quiz-list").querySelectorAll("button[data-qid]").forEach(b => b.onclick = () => {
+        const id = b.dataset.qid, idx = +b.dataset.idx;
+        if (qAnswered[id] !== undefined) return;
+        const q = physicsData.mcqs.find(x => x.id === id);
+        qAnswered[id] = idx;
+        if (idx === q.ans) qRight++;
+        renderQuiz();
+      });
+    }
+    let examTimer = null, examLeft = 300;
+    function stopExam(){ if (examTimer) { clearInterval(examTimer); examTimer = null; } $("q-timer").textContent = ""; }
+    $("q-exam").onclick = () => {
+      stopExam(); qAnswered = {}; qRight = 0; qFilter = "all"; examLeft = 300;
+      const tick = () => {
+        const m = String(Math.floor(examLeft/60)).padStart(2,"0"), s = String(examLeft%60).padStart(2,"0");
+        $("q-timer").textContent = "⏱ " + m + ":" + s;
+        if (examLeft <= 0) { stopExam(); $("q-timer").textContent = lang==="ar" ? "انتهى الوقت" : "Time up"; }
+        examLeft--;
+      };
+      tick(); examTimer = setInterval(tick, 1000); renderQuiz();
+    };
+    $("q-reset").onclick = () => { stopExam(); qAnswered = {}; qRight = 0; renderQuiz(); };
+    $("print-btn").onclick = () => window.print();
+
+    /* the specialty values are the content's own English fields; the label shown is mapped here, and
+       anything without a mapping shows its English rather than a guess. Modality abbreviations
+       (XRAY, CT, MRI, US, RP, NM) stay English because they are the modality names. */
+    const SPEC_AR = {
+      "all": "الكل",
+      "Abdomen / GI": "البطن والجهاز الهضمي",
+      "Cardiovascular": "القلب والأوعية",
+      "Chest": "الصدر",
+      "Neuro": "الأعصاب",
+      "OB/GYN": "النساء والتوليد",
+      "Ortho / Trauma": "العظام والرضح",
+      "Pediatric / Chest": "الأطفال: الصدر",
+      "Pediatric / GI": "الأطفال: الجهاز الهضمي",
+      "Pediatric / Ortho": "الأطفال: العظام",
+      "Trauma / Pelvic": "الرضح: الحوض",
+      "Trauma / Spine": "الرضح: العمود الفقري",
+      "Urology": "المسالك البولية"
+    };
+    const specLabel = (v) => (lang === "ar" && SPEC_AR[v]) ? SPEC_AR[v] : v;
+    /* the same field is drawn in two places - the filter chips and the card's own tag - so both go
+       through one mapping. The modality values are the case's own English field; the abbreviations
+       (CTA, CT, US) stay, the words around them do not. */
+    const MOD_AR = {
+      "AP Pelvis & Hip X-ray": "أشعة الحوض والورك (AP)",
+      "AP Pelvis X-ray / CT": "أشعة الحوض (AP) / مقطعي",
+      "Abdominal Ultrasound": "موجات فوق صوتية للبطن",
+      "Abdominal/Pelvic CT": "مقطعي للبطن والحوض",
+      "CT Angiography (CTA)": "تصوير الأوعية المقطعي (CTA)",
+      "Cervical Spine CT": "مقطعي للفقرات العنقية",
+      "Chest X-ray / Echocardiography": "أشعة الصدر / تصوير القلب بالصدى",
+      "Contrast-Enhanced Abdominal CT": "مقطعي للبطن بالصبغة",
+      "Elbow X-ray (AP & Lateral)": "أشعة الكوع (AP وجانبي)",
+      "Erect PA Chest X-ray": "أشعة الصدر في وضع الوقوف (PA)",
+      "Forearm & Wrist X-ray": "أشعة الساعد والرسغ",
+      "Forearm X-ray (AP & Lateral)": "أشعة الساعد (AP وجانبي)",
+      "Lower-Extremity Venous Compression US": "ضغط أوردة الطرف السفلي بالموجات فوق الصوتية",
+      "Non-Contrast Head CT": "مقطعي للرأس بدون صبغة",
+      "Portable AP Chest X-ray": "أشعة صدر محمولة (AP)",
+      "Scrotal Color Doppler US": "دوبلر ملون للصفن",
+      "Supine Abdominal X-ray / CT": "أشعة بطن مستلقٍ / مقطعي",
+      "Transvaginal Ultrasound": "موجات فوق صوتية عبر المهبل"
+    };
+    const modLabel = (v) => (lang === "ar" && MOD_AR[v]) ? MOD_AR[v] : v;
+    function renderCases(){
+      if (!casesData) return;
+      const specs = ["all", ...new Set(casesData.cases.map(c => c.specialty))];
+      $("case-filters").innerHTML = specs.map(s => `<button type="button" class="${caseFilter===s?'active':''}" data-sf="${esc(s)}">${esc(specLabel(s))}</button>`).join("");
+      $("case-filters").querySelectorAll("button").forEach(b => b.onclick = () => { caseFilter = b.dataset.sf; renderCases(); });
+      const items = caseFilter==="all" ? casesData.cases : casesData.cases.filter(c => c.specialty===caseFilter);
+      $("cases-list").innerHTML = items.map(c => {
+        let mcqHtml = "";
+        if (c.mcq) {
+          const picked = caseAns[c.id];
+          const opts = lang==="ar" ? c.mcq.opts_ar : c.mcq.opts_en;
+          mcqHtml = `<div style="margin-top:6px;padding-top:8px;border-top:1px solid var(--c-night-line,#1d2a36)">` +
+            `<p style="color:#e8f0f7;font-weight:600;margin-bottom:4px">${esc(lang==="ar"?c.mcq.q_ar:c.mcq.q_en)}</p>` +
+            `<div class="opts">` + opts.map((o, i) => {
+              let cls = "";
+              if (picked !== undefined) { if (i === c.mcq.ans) cls = "ok"; else if (i === picked) cls = "bad"; }
+              return `<button type="button" class="${cls}" data-cid="${c.id}" data-cidx="${i}">${String.fromCharCode(65+i)}. ${esc(o)}</button>`;
+            }).join("") + `</div></div>`;
+        }
+        return `<div class="card"><span class="tag">${esc(specLabel(c.specialty))} · ${esc(modLabel(c.modality))}</span>` +
+          `<h3>${esc(lang==="ar"?c.title_ar:c.title_en)}</h3>` +
+          `<div class="formula">${esc(lang==="ar"?c.sign_ar:c.sign_en)}</div>` +
+          `<p>${esc(lang==="ar"?c.finding_ar:c.finding_en)}</p>` +
+          `<p style="color:#fbbf24"><strong>${lang==="ar"?"نقطة ذهبية: ":"Pearl: "}</strong>${esc(lang==="ar"?c.pearl_ar:c.pearl_en)}</p>${mcqHtml}</div>`;
+      }).join("");
+      $("cases-list").querySelectorAll("button[data-cid]").forEach(b => b.onclick = () => {
+        const cid = b.dataset.cid;
+        if (caseAns[cid] !== undefined) return;
+        caseAns[cid] = +b.dataset.cidx;
+        renderCases();
+      });
+    }
+
+    function renderArtifacts(){
+      if (!artData) return;
+      const mods = ["all", "xray", "ct", "mri", "us"];
+      $("art-filters").innerHTML = mods.map(m => `<button type="button" class="${artFilter===m?'active':''}" data-mf="${m}">${m.toUpperCase()}</button>`).join("");
+      $("art-filters").querySelectorAll("button").forEach(b => b.onclick = () => { artFilter = b.dataset.mf; renderArtifacts(); });
+      const items = artFilter==="all" ? artData.items : artData.items.filter(x => x.mod===artFilter);
+      $("art-list").innerHTML = items.map(x =>
+        `<div class="card"><span class="tag">${esc(x.mod.toUpperCase())}</span>` +
+        `<h3>${esc(lang==="ar"?x.name_ar:x.name_en)}</h3>` +
+        `<p><strong>${lang==="ar"?"السبب: ":"Cause: "}</strong>${esc(lang==="ar"?x.cause_ar:x.cause_en)}</p>` +
+        `<p style="color:#34d399"><strong>${lang==="ar"?"الحل: ":"Fix: "}</strong>${esc(lang==="ar"?x.fix_ar:x.fix_en)}</p></div>`
+      ).join("");
+    }
+
+    /* the four tab labels carry their count from the pane they open, so the number cannot go stale
+       when a content bank grows: it is read after every render, never written into the markup */
+    function updateTabCounts(){
+      const put = (tab, en, ar, n) => {
+        const b = document.querySelector('[data-tab="' + tab + '"]');
+        if (b) b.textContent = (lang === "ar" ? ar : en) + " (" + n + ")";
+      };
+      put("physics", "Physics Lab", "مختبر الفيزياء", document.querySelectorAll("#physics-list .card").length);
+      put("quiz", "Physics Quiz", "اختبار الفيزياء", (physicsData && physicsData.mcqs ? physicsData.mcqs.length : 0));
+      put("cases", "Expanded Cases", "حالات موسّعة", (casesData && casesData.cases ? casesData.cases.length : 0));
+      put("artifacts", "Artifacts Bank", "بنك الآثار التصويرية", (artData && artData.items ? artData.items.length : 0));
+    }
+    function renderAll(){
+      document.body.dir = lang === "ar" ? "rtl" : "ltr";
+      $("hdr-title").textContent = lang==="ar" ? "مختبر الفيزياء ومركز المحتوى" : "RadiEye Physics & Content Hub";
+      $("disclaimer").textContent = lang==="ar"
+        ? "مسودة تعليمية للمراجعة الطبية — ليست للتشخيص السريري. القوانين مأخوذة من مراجع فيزياء الأشعة القياسية."
+        : "Educational draft for clinical review — not for patient diagnosis. Formulas follow standard radiology physics textbooks.";
+      updateCalcs(); renderRefTables(); renderPhysics(); renderQuiz(); renderCases(); renderArtifacts();
+      updateTabCounts();
+    }
+
+    document.querySelectorAll("[data-tab]").forEach(btn => btn.onclick = () => {
+      document.querySelectorAll("[data-tab]").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      ["physics","quiz","cases","artifacts"].forEach(k => $("pane-" + k).classList.toggle("hidden", k !== btn.dataset.tab));
+    });
+
+    /* the chrome of this page in Arabic. Units and technical terms (kVp, mAs, HU, SID, T1/T2, DICOM,
+       WW/WL, HVL) stay as they are; the content itself already carries its own Arabic fields. */
+    const CHROME_AR = {
+      "RadiEye Physics & Content Hub": "RadiEye — مركز الفيزياء والمحتوى",
+      "Pro Lab": "المختبر الاحترافي",
+      "Print": "طباعة",
+      "Physics Lab": "مختبر الفيزياء",
+      "Physics Quiz": "اختبار الفيزياء",
+      "Expanded Cases": "حالات موسّعة",
+      "Artifacts Bank": "بنك الآثار التصويرية",
+      "Inverse Square Law + mAs": "قانون التربيع العكسي + mAs",
+      "d₁ (cm)": "d₁ (سم)",
+      "d₂ (cm)": "d₂ (سم)",
+      "CT Window (WW / WL)": "نافذة المقطعي (WW / WL)",
+      "Brain": "المخ",
+      "Stroke": "السكتة الدماغية",
+      "Lung": "الرئة",
+      "Bone": "العظم",
+      "Abd": "البطن",
+      "US Doppler Angle": "زاوية دوبلر في الموجات فوق الصوتية",
+      "Angle θ:": "الزاوية θ:",
+      "HVL Attenuation": "توهين نصف القيمة (HVL)",
+      "Thickness (x)": "السماكة (x)",
+      "CT Effective Dose": "الجرعة الفعّالة للمقطعي",
+      "Region": "المنطقة",
+      "Head (0.0021)": "الرأس (0.0021)",
+      "Neck (0.0059)": "الرقبة (0.0059)",
+      "Chest (0.014)": "الصدر (0.014)",
+      "Abd/Pelvis (0.015)": "البطن والحوض (0.015)",
+      "CT Hounsfield Units (HU) Scale": "مقياس وحدات هاونسفيلد (HU)",
+      "MRI Tissue Signal Cheat Sheet": "جدول إشارات الرنين المغناطيسي",
+      "5-min Exam": "اختبار 5 دقائق",
+      "Reset": "إعادة الضبط"
+    };
+    const chromeOrig = new Map();
+    function chromeCollect() {
+      const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      let n;
+      while ((n = w.nextNode())) {
+        const el = n.parentElement;
+        if (!el || el.closest("script,style,[dir=ltr]")) continue;
+        const t = n.nodeValue.trim();
+        if (t && CHROME_AR[t] && !chromeOrig.has(n)) chromeOrig.set(n, n.nodeValue);
+      }
+    }
+    function chromeApply() {
+      if (lang === "ar" && !chromeOrig.size) chromeCollect();
+      chromeOrig.forEach((orig, node) => {
+        const t = orig.trim();
+        node.nodeValue = lang === "ar" ? orig.replace(t, CHROME_AR[t]) : orig;
+      });
+      /* strings that live in the markup itself, where a text-node swap would be fragile */
+      document.querySelectorAll("[data-ar]").forEach((el) => {
+        if (!el.dataset.en) el.dataset.en = el.textContent;
+        el.textContent = lang === "ar" ? el.dataset.ar : el.dataset.en;
+      });
+      document.documentElement.setAttribute("dir", lang === "ar" ? "rtl" : "ltr");
+      document.documentElement.setAttribute("lang", lang);
+      updateTabCounts();
+    }
+
+    /* the choice is the site's own preference, not this page's: it is read at load and written on
+       every toggle, so switching here holds on the DICOM viewer and the landing too */
+    try { if (localStorage.getItem("radieye_lang") === "ar") lang = "ar"; } catch (e) {}
+    if (lang === "ar") { try { renderAll(); chromeApply(); } catch (e) {} }
+    $("lang-btn").onclick = () => {
+      lang = lang === "en" ? "ar" : "en";
+      try { localStorage.setItem("radieye_lang", lang); } catch (e) {}
+      renderAll(); chromeApply();
+    };
+
+    Promise.all([
+      fetch("./content/physics-bank.json").then(r => r.json()),
+      fetch("./content/cases-expansion.json").then(r => r.json()),
+      fetch("./content/artifacts-bank.json").then(r => r.json())
+    ]).then(([p, c, a]) => {
+      physicsData = p; casesData = c; artData = a;
+      renderAll();
+    }).catch(e => { $("physics-list").innerHTML = "<p>Could not load content banks: " + esc(e.message) + "</p>"; });
+  })();
+  </script>
+</body>
+</html>

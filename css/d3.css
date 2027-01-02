@@ -4,13 +4,13 @@
    Loaded after css/identity.css, so these values win at equal specificity. */
 
 html[data-theme=night]{
-  --bg:#0B1016;--bg2:#131C26;--surface:rgba(19,28,38,.72);--line:#1E2B38;
-  --txt:#EEF3F5;--text:#EEF3F5;--mut:#8FA3B1;--muted:#8FA3B1;--acc:#7FC9DC;--accent:#7FC9DC;
-  --red:#B5483E;--glow:rgba(127,201,220,.16);--glass:var(--surface);--on-acc:#0B1016;
+  --bg:var(--c-night-bg);--bg2:var(--c-night-surface);--surface:rgba(19,28,38,.72);--line:#1E2B38;
+  --txt:#EEF3F5;--text:#EEF3F5;--mut:#8FA3B1;--muted:#8FA3B1;--acc:var(--c-accent);--accent:var(--c-accent);
+  --red:#B5483E;--glow:rgba(127,201,220,.16);--glass:var(--surface);--on-acc:var(--c-night-bg);
   --acc2:#B5483E;color-scheme:dark}
 html[data-theme=day]{
   --bg:#F6F4EF;--bg2:#FFFFFF;--surface:rgba(255,255,255,.82);--line:#E3DFD6;
-  --txt:#0F2D42;--text:#0F2D42;--mut:#5B6B78;--muted:#5B6B78;--acc:#2E7F98;--accent:#2E7F98;
+  --txt:#0F2D42;--text:#0F2D42;--mut:#5B6B78;--muted:#5B6B78;--acc:var(--c-accent-deep);--accent:var(--c-accent-deep);
   --red:#B5483E;--glow:rgba(46,127,152,.12);--glass:var(--surface);--on-acc:#FFFFFF;
   --acc2:#B5483E;color-scheme:light}
 
@@ -28,7 +28,7 @@ body.h::after{display:none}         /* and no scan line */
 .ic.sm{width:22px;height:22px}
 
 /* ---------- header ---------- */
-#hd{position:fixed;left:56px;right:56px;top:32px;height:64px;display:flex;align-items:center;gap:28px;
+#hd{position:fixed;left:56px;right:56px;top:32px;height:64px;display:flex;align-items:center;gap:24px;
  z-index:5;pointer-events:none}
 #hd>*{pointer-events:auto}
 #brand{display:block;flex:none;line-height:0;border:0;background:none;padding:0}
@@ -50,13 +50,13 @@ body.h::after{display:none}         /* and no scan line */
 #mb,#back{display:none!important}
 /* v242: the phone menu. The dialog had no styling at all, so on a phone the only route to the
    six header groups opened an empty box. */
-#menu{position:fixed;inset:0;z-index:90;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:84px 18px 84px;overflow:auto}
+#menu{position:fixed;inset:0;z-index:90;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:84px 20px 84px;overflow:auto}
 html.day #menu{background:var(--bg)}
 body:has(#menu:not([hidden])) #brand img{filter:none}
 #menu[hidden]{display:none}
-#menu #mc{position:absolute;top:22px;inset-inline-end:22px;width:44px;height:44px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--txt);font-size:15px;line-height:1}
+#menu #mc{position:absolute;top:22px;inset-inline-end:22px;width:44px;height:44px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--txt);font-size:var(--fs-reading);line-height:1}
 #menu #bubbles{width:100%;max-width:420px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:10px;display:grid;gap:8px;box-shadow:0 18px 40px rgba(0,0,0,.45)}
-#menu #bubbles button{width:100%;padding:15px 16px;border-radius:12px;border:1px solid var(--line);background:none;color:var(--txt);font:inherit;font-size:15px;text-align:start}
+#menu #bubbles button{width:100%;padding:16px 16px;border-radius:12px;border:1px solid var(--line);background:none;color:var(--txt);font:inherit;font-size:var(--fs-reading);text-align:start}
 #menu #bubbles button:hover{border-color:var(--acc);color:var(--acc)}
 #reset{display:none}
 body.x #reset{display:inline-flex}
@@ -67,7 +67,7 @@ body.h #home{display:block}
 body.h #grid,body.h #welcome,body.h #ov{display:none}
 #hero{position:fixed;left:56px;top:226px;width:400px;z-index:2}
 #hero .eyebrow{margin:0 0 14px}
-#hero h1{margin:0 0 18px;font-size:58px;line-height:1.02;font-weight:800;letter-spacing:-1.6px;color:var(--txt)}
+#hero h1{margin:0 0 20px;font-size:58px;line-height:1.02;font-weight:800;letter-spacing:-1.6px;color:var(--txt)}
 #hero .sub{margin:0 0 40px;font-size:16px;line-height:1.6;color:var(--mut);max-width:360px}
 #hero .tools4{display:flex;gap:34px}
 #cards{position:fixed;right:56px;top:150px;width:510px;display:grid;grid-template-columns:1fr 1fr;
@@ -80,7 +80,7 @@ body.h #grid,body.h #welcome,body.h #ov{display:none}
 .tool:hover .ic{transform:scale(1.12)}
 
 .card{position:relative;display:grid;grid-template-columns:40px 1fr;gap:16px;align-items:start;
- padding:22px;border-radius:20px;background:var(--surface);border:1px solid var(--line);
+ padding:24px;border-radius:20px;background:var(--surface);border:1px solid var(--line);
  backdrop-filter:blur(14px);text-align:start;font:inherit;color:var(--txt);overflow:hidden;
  transition:transform .6s cubic-bezier(.2,.8,.2,1),box-shadow .6s,border-color .6s;
  animation:rise .9s cubic-bezier(.2,.8,.2,1) backwards}
@@ -94,18 +94,18 @@ body.h #grid,body.h #welcome,body.h #ov{display:none}
 
 /* the tool row sat under the old, shorter header; the comps' header is 64px tall */
 body.tool #tools{top:calc(104px + env(safe-area-inset-top,0px))}
-@media (max-width:820px){body.tool #tools{top:calc(92px + env(safe-area-inset-top,0px));flex-direction:column;flex-wrap:nowrap;width:auto;justify-content:flex-start;inset-inline-end:10px;gap:3px} body.tool #tools button{padding:5px 9px;font-size:10.5px;min-height:28px}}
+@media (max-width:820px){body.tool #tools{top:calc(92px + env(safe-area-inset-top,0px));flex-direction:column;flex-wrap:nowrap;width:auto;justify-content:flex-start;inset-inline-end:10px;gap:4px} body.tool #tools button{padding:6px 8px;font-size:var(--fs-xs);min-height:28px}}
 
 /* ---------- the card language the screens use ---------- */
 .eyebrow{margin:0 0 10px;font-size:11px;letter-spacing:2px;text-transform:uppercase;
  color:var(--acc);font-weight:600;font-family:inherit}
-.pill{display:inline-block;padding:9px 14px;border-radius:999px;border:1px solid var(--line);
+.pill{display:inline-block;padding:10px 14px;border-radius:999px;border:1px solid var(--line);
  font-size:13px;color:var(--mut);margin:0 6px 6px 0}
 .pill.on{color:var(--acc);border-color:var(--acc)}
-.ph{height:12px;border-radius:6px;background:var(--line);margin:9px 0}
+.ph{height:12px;border-radius:6px;background:var(--line);margin:10px 0}
 .opt{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:14px;
- border:1px solid var(--line);font-size:15px;margin-top:8px}
-.btn2{display:inline-block;padding:12px 18px;border-radius:12px;background:var(--acc);
+ border:1px solid var(--line);font-size:var(--fs-reading);margin-top:8px}
+.btn2{display:inline-block;padding:12px 20px;border-radius:12px;background:var(--acc);
  color:var(--bg);font-weight:700;font-size:14px;border:0}
 
 /* the panels the app already had, in the comps' surface and radius */
@@ -131,13 +131,13 @@ body.h .credits{display:none}
      hidden with !important higher up, so no route to the groups existed on mobile at all. */
   #mb{display:inline-flex!important;margin-inline-start:0}
   #hright{gap:8px}
-  #hright button{height:34px;padding:0 11px;font-size:11px}
+  #hright button{height:34px;padding:0 12px;font-size:11px}
   #sbtn{min-width:0;width:34px;padding:0;justify-content:center}
   #lang{display:none}
   #sbtn span{display:none}
   #hero{left:20px;right:20px;top:86px;width:auto}
   #hero h1{font-size:34px;line-height:1.05;letter-spacing:-1px}
-  #hero .sub{font-size:14px;margin-bottom:18px}
+  #hero .sub{font-size:14px;margin-bottom:20px}
   #hero .tools4{position:fixed;left:20px;right:20px;top:auto;bottom:200px;justify-content:space-between;gap:0}
   #cards{left:0;right:0;top:auto;bottom:78px;width:auto;display:flex;gap:10px;overflow-x:auto;
    padding:0 20px 6px;scroll-snap-type:x mandatory;
@@ -174,14 +174,13 @@ html[data-lab="1"] #sheet3,html[data-sheet="1"] #lab3{display:none!important}
 .shpills .pill{background:none;font:inherit;font-size:13px;cursor:pointer}
 .shorgs{margin-top:14px;flex:0 0 auto;min-height:0;max-height:84px;overflow-y:auto;overflow-x:hidden;display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start}
 .shread,.shcmp,.shpills,.shcol>h2,.shcol>p,.shtest{flex:none}
-.shorgs button{padding:7px 11px;border-radius:999px;border:1px solid var(--line);background:none;
+.shorgs button{padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:none;
  color:var(--mut);font:inherit;font-size:12px}
 .shorgs button[aria-pressed=true]{border-color:var(--acc);color:var(--acc)}
 .shread{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
-/* v247: the organ's stored picture, with its own credit and licence under it */
 .shpic{margin:14px 0 0}
-.shpic img{display:block;margin:0 auto;max-width:100%;max-height:min(26vh,240px);width:auto;height:auto;border-radius:12px;border:1px solid var(--line);background:#000}
-.shpic figcaption{display:grid;gap:3px;margin-top:8px;font-size:11.5px;line-height:1.45;opacity:.85}
+.shpic img{display:block;margin:0 auto;max-width:100%;max-height:min(26vh,240px);width:auto;height:auto;border-radius:12px;border:1px solid var(--line);background:#000000}
+.shpic figcaption{display:grid;gap:4px;margin-top:8px;font-size:var(--fs-sm);line-height:1.45;opacity:.85}
 .shcap{opacity:1}
 .shsrc{color:var(--acc);text-decoration:none}
 .shsrc:hover{text-decoration:underline}
@@ -195,12 +194,12 @@ html[data-lab="1"] #sheet3,html[data-sheet="1"] #lab3{display:none!important}
 .opt{background:none;font:inherit;text-align:start;cursor:pointer;color:var(--txt)}
 .opt.ok{border-color:var(--acc);color:var(--acc)}
 .opt.no{border-color:var(--red);color:var(--red)}
-.shfoot{margin-top:18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.shfoot{margin-top:20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .shfoot .muted{font-size:12px}
 @media (max-width:820px){
   #sheet3:not([hidden]){display:block;padding:0}
   #shleft{position:fixed;left:0;right:0;bottom:0;max-height:62vh;overflow-y:auto;border-radius:22px 22px 0 0;
-   border-left:0;border-right:0;border-bottom:0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px))}
+   border-left:0;border-right:0;border-bottom:0;padding:20px 16px calc(20px + env(safe-area-inset-bottom,0px))}
   #shleft h2{font-size:20px;margin:10px 0 4px}
   #shleft .shorgs{max-height:96px;flex:none;overflow-y:auto}
   /* v248: on a phone the reading block comes before the organ chips, so the sheet opens on the
@@ -208,10 +207,10 @@ html[data-lab="1"] #sheet3,html[data-sheet="1"] #lab3{display:none!important}
   #shleft{display:flex;flex-direction:column}
   #shleft .shread{order:1}
   #shleft .shtest{order:2}
-  #shleft .shorgs{order:3;margin-top:18px}
+  #shleft .shorgs{order:3;margin-top:20px}
   #shright{display:none}
   .shtest{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}
-  .shtest .opt{padding:11px 13px;font-size:14px}
+  .shtest .opt{padding:12px 13px;font-size:14px}
 }
 
 /* ---------- Body Lab: the comps' six modes, stage, lessons by bone ---------- */
@@ -229,9 +228,9 @@ html[data-lab="1"] #sheet3,html[data-sheet="1"] #lab3{display:none!important}
 .brows{list-style:none;margin:0;padding:0}
 .brows li{border-bottom:1px solid var(--line)}
 .brows button{width:100%;display:flex;justify-content:space-between;align-items:center;padding:14px 4px;
- background:none;border:0;color:var(--txt);font:inherit;font-size:15px}
+ background:none;border:0;color:var(--txt);font:inherit;font-size:var(--fs-reading)}
 .brows button:hover{color:var(--acc)}
-.labcard{margin-top:26px;padding:22px;border-radius:20px;background:var(--surface);border:1px solid var(--line)}
+.labcard{margin-top:24px;padding:24px;border-radius:20px;background:var(--surface);border:1px solid var(--line)}
 .labcard b{font-size:16px}
 .labcard .muted{margin:6px 0 0;font-size:13px}
 .labrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
@@ -245,9 +244,9 @@ html[data-lab="1"] #sheet3,html[data-sheet="1"] #lab3{display:none!important}
  border:1px solid var(--line);border-radius:14px;padding:12px 14px;min-width:0;box-sizing:border-box}
 .labitem b{font-size:14px;min-width:0;overflow-wrap:anywhere}
 .labitem .muted{font-size:12px;grid-column:1/2}
-.labitem button{grid-row:1/3;grid-column:2/3;border-radius:10px;padding:9px 12px;border:1px solid var(--line);
+.labitem button{grid-row:1/3;grid-column:2/3;border-radius:10px;padding:10px 12px;border:1px solid var(--line);
  background:none;color:var(--acc);font:inherit;font-size:12px}
-.lablessons{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
+.lablessons{margin-top:20px;border-top:1px solid var(--line);padding-top:14px}
 /* v269: the lab needs a way out on the screen itself, a status line for rows that cannot show
    anything, and the Help pill has to leave the sheet alone - the tools were already hidden here
    but the pill was not. */
@@ -259,7 +258,7 @@ html[data-lab="1"] #fblaunch{display:none!important}
 #labnote{position:fixed;left:50%;transform:translateX(-50%);top:calc(150px + env(safe-area-inset-top,0px));
  z-index:7;margin:0;max-width:min(560px,calc(100vw - 32px));padding:10px 14px;border-radius:12px;
  background:rgba(12,20,28,.95);border:1px solid rgba(255,183,122,.55);color:#ffd9b0;
- font-size:12.5px;line-height:1.45;text-align:center;pointer-events:none}
+ font-size:var(--fs-md);line-height:1.45;text-align:center;pointer-events:none}
 #labnote[hidden]{display:none}
 @media (max-width:820px){
   /* v269: the sheet is a flex column pinned to the bottom, and the mode strip sits in that column
@@ -291,41 +290,36 @@ html[data-lab="1"] #fblaunch{display:none!important}
 .fdi .arch{display:flex;gap:2px;margin:0;justify-content:center}
 .fdi .arch+.arch{margin-top:6px}
 .fdi .arch button{flex:1 1 0;min-width:0;height:30px;padding:0;border-radius:8px;
- border:1px solid var(--line);background:none;color:var(--mut);font:inherit;font-size:10.5px;
+ border:1px solid var(--line);background:none;color:var(--mut);font:inherit;font-size:var(--fs-xs);
  font-variant-numeric:tabular-nums}
 .fdi .arch button[aria-pressed=true]{border-color:var(--acc);color:var(--acc)}
 
-/* v239: content hits under the part hits, each with its section on the right */
 #hits button.hitsec{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
 #hits button.hitsec small{opacity:.62;font-size:11px;text-transform:none;white-space:nowrap}
 
-/* v239: the review question's answer buttons */
 .rvopts{display:grid;gap:6px;margin:8px 0}
 .rvopts button{text-align:start;padding:10px 12px;border-radius:12px;border:1px solid var(--line);
  background:none;color:var(--txt);font:inherit;font-size:13px}
 .rvopts button:hover{border-color:var(--acc);color:var(--acc)}
 
-/* v239: the radiation section - dose bars and the two sliders */
 .radlist{display:grid;gap:12px;margin:10px 0}
-.radrow{display:grid;gap:5px}
+.radrow{display:grid;gap:6px}
 .radhead{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
-.radhead b{font-size:13.5px;color:var(--txt)}
+.radhead b{font-size:14px;color:var(--txt)}
 .radval{font-size:12px;color:var(--acc);font-variant-numeric:tabular-nums;white-space:nowrap}
 .radbar{height:8px;border-radius:999px;background:color-mix(in srgb,var(--line) 70%,transparent);overflow:hidden}
 .radbar i{display:block;height:100%;border-radius:999px;background:var(--acc)}
-.radsub{font-size:11.5px;color:var(--mut);line-height:1.45}
+.radsub{font-size:var(--fs-sm);color:var(--mut);line-height:1.45}
 .radsim{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
 .radctl{display:grid;gap:4px;font-size:12px;color:var(--mut);margin:10px 0}
 .radctl output{color:var(--acc);font-variant-numeric:tabular-nums}
 .radctl input{width:100%}
 #radimg{width:100%;height:auto;border-radius:12px;margin-top:8px;border:1px solid var(--line)}
 
-/* v239: the screen change - a short cross-fade with a small rise, ease-out, no slide */
 @keyframes scrIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .scr-in{animation:scrIn .2s cubic-bezier(0,0,.2,1) both;will-change:opacity,transform}
 @media (prefers-reduced-motion: reduce){.scr-in{animation:none!important}}
 
-/* v239: the home shows the still, the live model is for the work inside */
 #homestill{position:fixed;inset:3% 0 7%;width:100%;height:90%;object-fit:contain;object-position:50% 50%;cursor:pointer;
  z-index:0;pointer-events:auto;display:none}
 body.h #homestill{display:block}
@@ -335,7 +329,6 @@ body.h>canvas{visibility:hidden}
 /* wide screens, no headline: the figure sits in the left column under the tools row,
    clear of the card grid, instead of floating in the middle with empty space around it */
 @media (min-width:821px){#homestill{inset:19% 0 1%;height:80%;object-position:40% 50%}}
-/* v240: his photo is the default still again; the render sits behind ?still=render */
 html[data-still="render"] #homestill{inset:19% 0 1%;height:80%;object-position:40% 50%}
 /* day mode: a soft cast shadow under the figure, light from the upper left, so it falls
    down and to the right. Night has no shadow. */
@@ -364,13 +357,13 @@ body.h #home{opacity:1;animation:none}
    flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:18px;
    border:1px solid var(--line);background:var(--card);color:var(--txt);padding:0;cursor:pointer}
   #toolbtn .ic{width:24px;height:24px}
-  #toolbtn .tbc{font-size:9px;letter-spacing:.02em;color:var(--mut);line-height:1}
+  #toolbtn .tbc{font-size:var(--fs-micro);letter-spacing:.02em;color:var(--mut);line-height:1}
   body.h #toolbtn[aria-expanded="true"]{border-color:var(--acc);color:var(--acc)}
   body.h #hero .tools4{display:none}
   body.h.toolopen #hero .tools4{display:grid;grid-template-columns:1fr 1fr;gap:8px;
    position:fixed;left:14px;top:164px;bottom:auto;right:auto;width:172px;padding:10px;border-radius:18px;
    border:1px solid var(--line);background:var(--card);z-index:4;box-shadow:0 12px 30px rgba(0,0,0,.10)}
-  body.h.toolopen #hero .tools4 .tool{min-height:58px;gap:6px;min-width:0;padding:8px 4px;font-size:10.5px}
+  body.h.toolopen #hero .tools4 .tool{min-height:58px;gap:6px;min-width:0;padding:8px 4px;font-size:var(--fs-xs)}
   body.h.toolopen #hero .tools4 .tool .ic{width:22px;height:22px}
   body.h.toolopen #hero .tools4 .tool span{white-space:nowrap}
   body.h.toolopen #homestill{object-position:62% 50%}
@@ -385,7 +378,7 @@ body.h #home{opacity:1;animation:none}
   #hd{top:8px;left:12px;right:12px;height:46px;gap:8px}
   #brand img{width:40px;height:40px;border-radius:12px}
   #hright{gap:6px}
-  #hright button{height:30px;padding:0 9px;font-size:11px}
+  #hright button{height:30px;padding:0 10px;font-size:11px}
   #sbtn{min-width:0;width:32px;padding:0;justify-content:center}
   #sbtn span{display:none}
   /* the headline goes, the tools stay: they live inside #hero, so hiding the container took
@@ -394,7 +387,7 @@ body.h #home{opacity:1;animation:none}
   #hero{position:fixed;left:12px;top:auto;bottom:10px;width:auto;z-index:3}
   #hero .tools4,#tools4{position:fixed;left:12px;bottom:10px;top:auto;right:auto;display:grid;
    grid-template-columns:1fr 1fr;gap:6px;width:104px;justify-content:initial}
-  #tools4 .tool{font-size:9px;gap:3px;padding:6px 2px}
+  #tools4 .tool{font-size:var(--fs-micro);gap:4px;padding:6px 2px}
   #tools4 .tool .ic{width:20px;height:20px}
 
   #cards{position:fixed;left:126px;right:12px;top:auto;bottom:10px;width:auto;display:flex;gap:8px;
@@ -419,13 +412,12 @@ body.h #home{opacity:1;animation:none}
 @media (min-width:1200px) and (max-width:1399px){#nav{gap:6px}}
 @media (min-width:821px) and (max-width:1199px){#nav{display:none}#mb{display:inline-flex!important}}
 
-/* v273: the missing-structure record. A machine record, kept on the device, listed plainly. */
 #ms-panel{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;
  background:rgba(4,10,14,.72);padding:16px}
-#ms-panel .ms-box{width:min(620px,100%);max-height:86vh;overflow:auto;background:var(--bg,#0b1016);
+#ms-panel .ms-box{width:min(620px,100%);max-height:86vh;overflow:auto;background:var(--bg,var(--c-night-bg));
  border:1px solid var(--line,#2a3b46);border-radius:18px;padding:16px;color:var(--txt,#e6f0f3)}
 #ms-panel .ms-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
-#ms-panel .ms-head b{font-size:15px}
+#ms-panel .ms-head b{font-size:var(--fs-reading)}
 #ms-panel .ms-x{background:none;border:1px solid var(--line,#2a3b46);color:inherit;border-radius:999px;
  padding:6px 12px;font:inherit;font-size:12px;cursor:pointer}
 #ms-panel .ms-note{margin:0 0 12px;font-size:12px;line-height:1.5;color:var(--mut,#9fb6c2)}
@@ -433,16 +425,16 @@ body.h #home{opacity:1;animation:none}
 #ms-panel .ms-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;
  border:1px solid var(--line,#2a3b46);border-radius:12px;min-width:0}
 #ms-panel .ms-t{flex:1 1 220px;min-width:0}
-#ms-panel .ms-t b{display:block;font-size:13.5px;overflow-wrap:anywhere}
+#ms-panel .ms-t b{display:block;font-size:14px;overflow-wrap:anywhere}
 #ms-panel .ms-meta{display:block;font-size:11px;color:var(--mut,#9fb6c2);margin-top:2px}
 #ms-panel .ms-state{display:block;font-size:11px;color:#ffb37a;margin-top:2px;overflow-wrap:anywhere}
 #ms-panel .ms-link{flex:0 0 auto;font-size:12px;color:var(--acc,#5cc4e0);text-decoration:none;
  border:1px solid rgba(92,196,224,.45);border-radius:999px;padding:6px 12px;white-space:nowrap}
-#ms-panel .ms-empty{font-size:12.5px;color:var(--mut,#9fb6c2);padding:10px 2px}
+#ms-panel .ms-empty{font-size:var(--fs-md);color:var(--mut,#9fb6c2);padding:10px 2px}
 #ms-panel .ms-acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
 #ms-panel .ms-acts button{background:none;border:1px solid var(--line,#2a3b46);color:inherit;
  border-radius:10px;padding:8px 12px;font:inherit;font-size:12px;cursor:pointer}
-#ms-panel #ms-said{font-size:11.5px;color:var(--mut,#9fb6c2)}
+#ms-panel #ms-said{font-size:var(--fs-sm);color:var(--mut,#9fb6c2)}
 .labmiss{margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line)}
 .labmiss button{background:none;border:1px solid var(--line);color:var(--acc);border-radius:10px;
  padding:8px 12px;font:inherit;font-size:12px;cursor:pointer}

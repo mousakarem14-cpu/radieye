@@ -1,5 +1,5 @@
 // RadiEye service worker. Bump CACHE whenever index.html, vendor files or models change.
-const CACHE = "radieye-home-1cd19abdbf";
+const CACHE = "radieye-home-0f21b46f3a";
 /* v172: the models get their own cache. A model file only changes when its name changes, so a version bump
    has no reason to throw 22 MB of GLBs away: CACHE is cleared on activate, MODEL_CACHE is not. The precache
    list below is unchanged - it is split at install time, not rewritten. */
@@ -11,21 +11,34 @@ const CORE = [
   "./index.html",
   "./app.html",
   "./js/tables.js",
-  "./js/tools.js", "./js/misses.js", "./js/sheet-toggle.js", "./js/dicom.js", "./js/shared-state.js",
-  "./data.json",
+  "./js/tool-config.js", "./js/modules/imaging-3d.js", "./js/modules/anatomy-layers-dissection.js", "./js/modules/learning-quiz.js", "./js/modules/spotter.js", "./js/modules/review-scheduler.js", "./js/modules/topics-articles.js", "./js/modules/modality-ladders.js", "./js/modules/imaging-lab.js", "./js/tools.js", "./js/misses.js", "./js/sheet-toggle.js", "./js/dicom.js", "./js/shared-state.js",
+  "./data.public.json",
   "./joint-limits.json",
   "./js/dissect.js",
   "./css/app.css", "./perf.js",
   "./js/bar.js",
   "./js/card.js",
+  "./js/backend-config.js",
+  "./js/backend.js",
   "./js/find.js",
   "./js/store.js",
   "./js/modes.js",
   "./js/joints.js",
   "./js/panel.js",
   "./dicom-viewer.html",
+  "./pro-lab.html",
+  "./content-hub.html",
+  "./content/physics-bank.json",
+  "./content/cases-expansion.json",
+  "./content/artifacts-bank.json",
+  "./js/share-state.js",
+  "./js/dicom-sync.js",
   "./articles.js",
   "./content/feed.json",
+  "./content/ladders.json",
+  "./content/radiation.json",
+  "./content/radiology-specialties.json",
+  "./content/glossary-ar.json",
   "./icons/logo-dark.webp","./icons/logo-light.webp",
   "./welcome-390.webp","./welcome-1280.webp","./welcome-390-light.webp","./welcome-1280-light.webp",
   "./welcome-390.jpg","./welcome-1280.jpg","./welcome-390-light.jpg","./welcome-1280-light.jpg",
@@ -83,18 +96,39 @@ const CORE = [
   "./css/studio-theme.css",
   "./js/home-link.js",
   "./js/ladders.js",
-  // v87: a profile that has only ever opened the male body still gets the female skin offline,
   // and either plain skin (no decoder needed) if the compressed layers cannot be read.
   "./models/v86/female-skin.glb",
   "./models/v86/male-skin-plain.glb",
   "./models/v86/female-skin-plain.glb",
   "./models/v86/weights-v172-male.json.gz",
   "./models/v86/weights-v172-female.json.gz",
-  // v296: the rig's weights, gzipped. 544 KB in the model cache instead of 10.5 MB of JSON at rig time.
+  "./content-hub.html",
+  "./pro-lab.html",
+  "./rights.html",
+  "./css/00-tokens.css",
+  "./js/find.js",
+  "./js/card.js",
+  "./js/bar.js",
+  "./js/dissect.js",
+  "./js/ladders.js",
+  "./js/pose-panel.js",
+  "./js/rig.js",
+  "./js/share-state.js",
+  "./js/mobile-tools.js",
+  "./js/modules/anatomy-layers-dissection.js",
+  "./js/modules/imaging-3d.js",
+  "./js/modules/imaging-lab.js",
+  "./js/modules/learning-quiz.js",
+  "./js/modules/modality-ladders.js",
+  "./js/modules/review-scheduler.js",
+  "./js/modules/spotter.js",
+  "./js/modules/topics-articles.js",
 ];
 
 const MODELS = CORE.filter((u) => u.indexOf("./models/") === 0);
 const SHELL = CORE.filter((u) => u.indexOf("./models/") !== 0);
+
+let _installOk = false;
 
 self.addEventListener("install", (e) => {
   e.waitUntil(
@@ -102,7 +136,7 @@ self.addEventListener("install", (e) => {
       .then((c) => Promise.allSettled(SHELL.map((u) => c.add(u))))
       .then(() => caches.open(MODEL_CACHE))
       .then((c) => Promise.allSettled(MODELS.map((u) => c.add(u))))
-      .then(() => self.skipWaiting())
+      .then(() => { if (_installOk) return self.skipWaiting(); })
   );
 });
 
@@ -112,9 +146,14 @@ self.addEventListener("message", (e) => {
 
 self.addEventListener("activate", (e) => {
   e.waitUntil(
-    caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE && k !== IMG_CACHE && k !== MODEL_CACHE).map((k) => caches.delete(k))))
-      .then(() => self.clients.claim())
+    caches.open(CACHE)
+      .then((c) => c.keys())
+      .then((entries) => {
+        if (entries.length < Math.max(1, SHELL.length - 5)) return; // keep the old cache if precaching did not finish
+        return caches.keys()
+          .then((keys) => Promise.all(keys.filter((k) => k !== CACHE && k !== IMG_CACHE && k !== MODEL_CACHE).map((k) => caches.delete(k))))
+          .then(() => self.clients.claim());
+      })
   );
 });
 
@@ -123,7 +162,7 @@ self.addEventListener("activate", (e) => {
 const APP_FILES = ["", "index.html", "app.html", "dicom-viewer.html", "articles.js", "perf.js", "js/modes.js", "js/joints.js", "js/panel.js", "content/feed.json", "data.json", "joint-limits.json", "manifest.webmanifest", "sw.js",
   /* these change with every release too: serving them cache-first against a fresh shell is
      exactly how a page ends up half old and half new, which reads to a visitor as broken */
-  "js/tools.js", "js/misses.js", "js/sheet-toggle.js", "js/shared-state.js", "js/tables.js", "js/tracks.js", "js/dicom.js", "js/ar-dicts.js", "css/identity.css", "css/app.css", "css/d3.css", "css/model-first.css", "css/tracks.css",
+  "js/tool-config.js", "js/tools.js", "js/misses.js", "js/sheet-toggle.js", "js/shared-state.js", "js/tables.js", "js/tracks.js", "js/dicom.js", "js/ar-dicts.js", "css/identity.css", "css/app.css", "css/d3.css", "css/model-first.css", "css/tracks.css",
   "welcome-390.webp", "welcome-1280.webp", "welcome-390-light.webp", "welcome-1280-light.webp",
   "welcome-390.jpg", "welcome-1280.jpg", "welcome-390-light.jpg", "welcome-1280-light.jpg",
   "icons/logo-dark.webp", "icons/logo-light.webp"];
@@ -197,7 +236,6 @@ self.addEventListener("fetch", (e) => {
     e.respondWith(networkFirst(req));
     return;
   }
-  // v172: a model file is keyed by its name, which changes when the file changes, so it lives in its own
   // cache and survives a version bump. Cache first, filled on first use and at install for the three the
   // first visit needs.
   const rel = appPath(url);
@@ -213,7 +251,6 @@ self.addEventListener("fetch", (e) => {
   e.respondWith(caches.match(req).then((hit) => hit || fetch(req).then((res) => remember(req, res))));
 });
 
-// v136: the in-app update bar asks the waiting worker to take over, then reloads.
 self.addEventListener("message", (e) => {
   if (e.data && e.data.type === "SKIP_WAITING") self.skipWaiting();
 });

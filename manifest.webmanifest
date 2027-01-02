@@ -26,5 +26,19 @@
       "purpose": "maskable"
     }
   ],
-  "version": "v217"
+  "version": "v400",
+  "shortcuts": [
+    {
+      "name": "Pro Lab (Positioning & Sim)",
+      "short_name": "Pro Lab",
+      "description": "Open Live Positioning Simulator, Appropriateness Sim, Report Trainer & Sync",
+      "url": "./pro-lab.html"
+    },
+    {
+      "name": "DICOM Viewer (Local)",
+      "short_name": "DICOM",
+      "description": "Open private client-side DICOM viewer with anonymized 3D sync",
+      "url": "./dicom-viewer.html"
+    }
+  ]
 }

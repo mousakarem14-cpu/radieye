@@ -81,7 +81,36 @@
       filterLabel: "Filter articles by topic",
       notFound: "That article is no longer in the approved list."
     },
-    
+    /* the article list is English content, but every label around it is the site's own chrome:
+       in the Arabic interface the chrome reads Arabic and the titles and bodies stay as written */
+    ar: {
+      eyebrow: "المقالات",
+      one: "مقالة واحدة",
+      many: "{n} مقالة",
+      updated: "آخر تحديث {date}",
+      intro: "مقالات تعليمية كُتبت لـ RadiEye من مصادر مفتوحة، ولكل مقال قائمة مراجعه وحقوق صوره. وكل مقال مُعلَّم بانتظار المراجعة السريرية حتى يعتمده طبيب.",
+      toggleLabel: "بدّل عناوين القسم إلى الإنجليزية",
+      read: "اقرأ المقال",
+      back: "كل المقالات",
+      source: "المصدر",
+      authors: "المؤلفون",
+      licence: "الترخيص",
+      retrieved: "تاريخ الاسترجاع",
+      translation: "الملخص العربي ترجمة لملخص الورقة.",
+      noDate: "التاريخ غير مسجّل",
+      pending: "بانتظار المراجعة السريرية",
+      pendingLong: "كُتب هذا المقال لـ RadiEye ولم يراجعه طبيب بعد. وهو مادة تعليمية لا بروتوكول، ولا يجوز استخدامه في رعاية المرضى.",
+      minutes: "دقائق قراءة",
+      related: "داخل RadiEye",
+      organs: "الأعضاء",
+      cases: "الحالات",
+      refs: "المراجع",
+      refsNote: "الحقائق موثّقة من المصادر أدناه، ولا يُعاد نشر أي نص أو شكل منها. والصور موثّقة تحت كل شكل مع ترخيصها.",
+      written: "كُتب لـ RadiEye",
+      all: "الكل",
+      filterLabel: "تصفية المقالات حسب الموضوع",
+      notFound: "هذا المقال لم يبقَ في القائمة المعتمدة."
+    }
   };
 
   var items = [];
@@ -172,7 +201,7 @@
 
   function clean(raw) {
     if (!raw || typeof raw !== "object") return null;
-    if (text(raw.status).toLowerCase() !== "approved") return null;
+    if (text(raw.status).toLowerCase() !== "editorially_checked") return null;
     var licence = text(raw.licence);
     if (!ALLOWED_LICENCE.test(licence)) return null;
     var original = ORIGINAL.test(licence);
@@ -191,6 +220,10 @@
     return {
       id: text(raw.id) || url || title,
       title: title,
+      /* the feed carries an Arabic title for some items and an Arabic topic for all of them; they
+         were being dropped here, so the Arabic page had an English title over an Arabic card */
+      title_ar: text(raw.title_ar),
+      topic_ar: text(raw.topic_ar),
       topic: text(raw.topic),
       
       journal: text(raw.journal),
@@ -204,6 +237,8 @@
       kind: text(raw.kind),
       
       author: EXTERNAL.test(licence) ? "" : (text(raw.author) || CREDIT.author),
+      /* the Arabic form of the author's name, when the feed carries one */
+      author_ar: text(raw.author_ar),
       /* an item that names its own author keeps that name alone; only an item with no author at
          all falls back to the channel credit, Arabic name included */
       
@@ -257,7 +292,7 @@
   }
   var EXTRA_LABELS = {
     en: { creditBy: "By", watch: "Watch the lecture", telegramPost: "The original post on Telegram", openOnTelegram: "Open on Telegram" },
-    
+    ar: { creditBy: "بقلم", watch: "شاهد المحاضرة", telegramPost: "المنشور الأصلي على تيليجرام", openOnTelegram: "افتح في تيليجرام" }
   };
   var LABELS_MERGED = false;
   function mergeLabels() {
@@ -267,7 +302,53 @@
       Object.keys(EXTRA_LABELS[k]).forEach(function (x) { if (!LABELS[k][x]) LABELS[k][x] = EXTRA_LABELS[k][x]; });
     });
   }
-  function labels(l) { mergeLabels(); return LABELS["en"]; }
+  function isArabic() { return !!(window.RADIEYE_CONFIG && window.RADIEYE_CONFIG.arabicUI); }
+  function labels(l) { mergeLabels(); return (isArabic() && LABELS.ar) ? LABELS.ar : LABELS["en"]; }
+  /* taxonomy in the article list: the topic names are the site's own labels, so they come from the
+     same map the rest of the app uses */
+  function tax(t) { return window.RADIEYE_TAX ? window.RADIEYE_TAX(t) : t; }
+  /* An Arabic sentence that quotes a Latin title, a name or a unit tears apart on screen: the Latin
+     run is reordered against the Arabic around it. Rendering wraps each Latin run in its own LTR
+     isolate (U+2066 ... U+2069). The wording stays the author's; only its layout is ours. */
+  var AR_CHARS = /[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]/;
+  var AR_RUN = /[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]+/g;
+  function wrapLatinChunk(chunk) {
+    if (!/[A-Za-z]/.test(chunk)) return chunk;
+    var lead = chunk.match(/^\s*/)[0], trail = chunk.match(/\s*$/)[0];
+    var core = chunk.slice(lead.length, chunk.length - trail.length);
+    return lead + "\u2066" + core + "\u2069" + trail;
+  }
+  /* A Latin run that is wider than the line cannot stay inside an Arabic sentence: the isolate
+     holds it together, but the line break lands inside it and the tail comes out after the Arabic.
+     When a summary opens with a long Latin run, that run gets its own LTR line above the Arabic. */
+  /* some summaries repeat the title they sit under. Comparing normalised forms catches the ones
+     whose punctuation differs ("…" against "..."), and the strip still happens on the original. */
+  function normLatin(x) {
+    return String(x || "").toLowerCase()
+      .replace(/[\u2018\u2019\u201c\u201d\u00ab\u00bb\u2013\u2014\u2026.,:;!?()\[\]"'\/\\|_-]+/g, " ")
+      .replace(/\s+/g, " ").trim();
+  }
+  function splitLeadLatin(str) {
+    var m = String(str || "").match(/^([A-Za-z][^\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]{19,}?)\s+([\u0600-\u06FF][\s\S]*)$/);
+    if (!m) return null;
+    return { latin: m[1].trim(), rest: m[2].trim() };
+  }
+  function isoLatin(str) {
+    if (!str || !AR_CHARS.test(str)) return str;
+    /* a Latin run is the whole span from its first Latin letter to its last, punctuation and
+       ellipses included: splitting at "..." left "The end" loose on the far side of the Arabic */
+    var out = "", i = 0, m;
+    AR_RUN.lastIndex = 0;
+    while ((m = AR_RUN.exec(str))) {
+      out += wrapLatinChunk(str.slice(i, m.index)) + m[0];
+      i = m.index + m[0].length;
+    }
+    return out + wrapLatinChunk(str.slice(i));
+  }
+  function readTime(n) {
+    if (!isArabic()) return n + " " + LABELS.en.minutes;
+    return n === 1 ? "قراءة دقيقة واحدة" : n === 2 ? "قراءة دقيقتين" : "قراءة " + n + " دقائق";
+  }
   function open(id) { view = { mode: "article", id: id }; }
   function close() { view = { mode: "list", id: "" }; }
   function currentView() { return view; }
@@ -353,13 +434,7 @@
     return topicFilter === "All" || it.topic === topicFilter;
   }
 
-  function topicLabel(t, l) {
-    return t;
-    for (var i = 0; i < items.length; i++) {
-      if (items[i].topic === t && items[i].topic_ar) return items[i].topic_ar;
-    }
-    return t;
-  }
+  function topicLabel(t, l) { return tax(t); }
 
   function filterHtml(L, l) {
     var ts = topicList();
@@ -377,32 +452,42 @@
   /* v101: one identity, one source. The author is named once in each script; the source is the
      platform, so nothing is said twice. */
   function creditHtml(it, L, extraClass) {
-    var name = esc(it.author) + (it.author_ar ? ' \u00b7 <bdi lang="ar">' + esc(it.author_ar) + "</bdi>" : "");
+    /* one name, in the language of the page. The Arabic name is the author's own; the Latin one is
+       kept only for items that have no Arabic name at all. */
+    var arUI = isArabic();
+    var name = (arUI && it.author_ar)
+      ? '<bdi lang="ar" dir="rtl">' + esc(isoLatin(it.author_ar)) + "</bdi>"
+      : esc(it.author);
+    /* some sources carry the author's name inside them ("YouTube — <name>"); the name is already in
+       the byline, so it is dropped from the source rather than said twice */
+    var srcText = String(it.source || "").split(/\s*[\u2013\u2014]\s*/).filter(function (part) {
+      var p = part.trim();
+      if (!p) return false;
+      if (it.author_ar && p === it.author_ar.trim()) return false;
+      if (it.author && p.toLowerCase() === String(it.author).toLowerCase()) return false;
+      return true;
+    }).join(" — ");
     var label = isHttps(it.url)
-      ? '<a href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer">' + esc(it.source) + "</a>"
-      : esc(it.source);
+      ? '<a href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer">' + esc(srcText) + "</a>"
+      : esc(srcText);
     /* the site's own articles name RadiEye as both author and source; say it once */
-    if (it.source === it.author) return '<p class="art-credit' + (extraClass || "") + '">' + esc(L.creditBy) + " " + name + "</p>";
+    if (it.source === it.author || !srcText) return '<p class="art-credit' + (extraClass || "") + '">' + esc(L.creditBy) + " " + name + "</p>";
     return '<p class="art-credit' + (extraClass || "") + '">' + esc(L.creditBy) + " " + name + " \u00b7 " + label + "</p>";
   }
 
   function listCard(it, idx, L) {
+    var arUI = isArabic();
     var meta = [];
-    if (it.topic) meta.push(esc(it.topic));
-    if (it.reading_minutes) meta.push(it.reading_minutes + " " + esc(L.minutes));
-    var sum = it.summary_en || it.summary_ar;
-    /* v105: the Arabic line is shown only when the Arabic is the author's own words - her
-       Telegram lessons and quoted posts, which carry licence "author permission". Arabic written
-       for the site is kept in the data but is not rendered until it has been reviewed. */
-    var hersAr = it.licence === "owner's own work" || ORIGINAL.test(it.licence) || EXTERNAL.test(it.licence);
-    var note = hersAr && it.summary_ar
-      ? '<p class="art-sum-ar" dir="rtl" lang="ar">' + esc(it.summary_ar) + "</p>"
-      : "";
+    if (it.topic) meta.push(esc(tax(it.topic)));
+    if (it.reading_minutes) meta.push(esc(readTime(it.reading_minutes)));
+    /* one language per card: the reader gets the summary in the language the page is in, never both
+       stacked. v105's separate Arabic line is gone with it. */
+    var sum = arUI ? (it.summary_ar || it.summary_en) : (it.summary_en || it.summary_ar);
+    var note = "";
     var openable = it.is_original || (it.body && it.body.length);
     var link = openable
       ? '<button class="art-open" type="button" data-art-open="' + esc(it.id) + '">' + esc(L.read) + " →</button>"
       : '<a class="art-link" href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer">' + esc(L.read) + " ↗</a>";
-    /* v101: every imported item says who wrote it and where it came from, on the card itself. */
     var credit = it.author ? creditHtml(it, L, "") : "";
     var external = EXTERNAL.test(it.licence)
       ? '<p class="art-ext">External source: this links to work published elsewhere, not written for RadiEye.</p>'
@@ -410,9 +495,21 @@
     return '<article class="art-card rise' + (matchesFilter(it) ? "" : " art-off") + '" data-art-topic="' + esc(it.topic) + '" style="--i:' + Math.min(idx + 1, 10) + '">' +
       '<div class="art-top"><span class="art-journal">' + (meta.length ? meta.join(" · ") : esc(it.source)) + "</span>" +
       '<time class="art-date" datetime="' + esc(it.date) + '">' + esc(it.date || L.noDate) + "</time></div>" +
-      '<h3 class="art-title">' + esc(it.title) + "</h3>" +
+      '<h3 class="art-title"' + (arUI && it.title_ar ? ' dir="rtl" lang="ar"' : "") + ">" + esc(arUI ? isoLatin(it.title_ar || it.title) : it.title) + "</h3>" +
       '<p class="art-pending-badge">' + esc(L.pending) + "</p>" +
-      '<p class="art-sum">' + esc(sum) + "</p>" + note + external + credit + link +
+      (function () {
+        var lead = arUI ? splitLeadLatin(sum) : null;
+        if (lead) {
+          /* a summary that opens by repeating its own title is not two blocks, it is one sentence */
+          var dup = normLatin(lead.latin), ttl = normLatin(it.title);
+          if (ttl && (dup === ttl || dup.indexOf(ttl) === 0)) {
+            return '<p class="art-sum" dir="rtl">' + esc(isoLatin(lead.rest)) + "</p>" + note;
+          }
+          return '<p class="art-sum art-sum-latin" dir="ltr" lang="en">' + esc(lead.latin) + "</p>" +
+            '<p class="art-sum" dir="rtl">' + esc(isoLatin(lead.rest)) + "</p>" + note;
+        }
+        return '<p class="art-sum"' + (arUI ? ' dir="rtl"' : '') + ">" + esc(arUI ? isoLatin(sum) : sum) + "</p>" + note;
+      })() + external + credit + link +
       "</article>";
   }
 
@@ -420,7 +517,7 @@
     /* v105: the Arabic label switch is removed. With the site's own Arabic no longer rendered, it
        would have led to a page of Arabic labels over English content, which is worse than not
        offering it. The Arabic layer is a separate open item. */
-    var out = ['<div class="art-head"><p class="art-intro">' + esc(L.intro) + "</p></div>"];
+    var out = ['<div class="art-head"><p class="art-intro"' + (isArabic() ? ' dir="rtl"' : "") + ">" + esc(L.intro) + "</p></div>"];
     out.push(filterHtml(L, l));
     list.forEach(function (it, idx) { out.push(listCard(it, idx, L)); });
     return out.join("");
@@ -429,8 +526,8 @@
   function renderArticle(it, L) {
     if (!it) return '<p class="art-p">' + esc(L.notFound) + "</p>";
     var meta = [];
-    if (it.topic) meta.push(esc(it.topic));
-    if (it.reading_minutes) meta.push(it.reading_minutes + " " + esc(L.minutes));
+    if (it.topic) meta.push(esc(tax(it.topic)));
+    if (it.reading_minutes) meta.push(esc(readTime(it.reading_minutes)));
     if (it.date) meta.push('<bdi dir="ltr">' + esc(it.date) + "</bdi>");
     var rel = "";
     if (it.organs.length || it.cases.length) {
@@ -455,7 +552,7 @@
     return '<button class="chip art-back" type="button" data-art-back>← ' + esc(L.back) + "</button>" +
       '<article class="art-article">' +
         '<p class="art-journal art-kicker">' + meta.join(" · ") + "</p>" +
-        '<h3 class="art-title art-title-lg">' + esc(it.title) + "</h3>" +
+        '<h3 class="art-title art-title-lg"' + (isArabic() && it.title_ar ? ' dir="rtl" lang="ar"' : "") + ">" + esc(isArabic() ? isoLatin(it.title_ar || it.title) : it.title) + "</h3>" +
         (it.author ? creditHtml(it, L, " art-credit-lg") : "") +
         '<p class="art-pending-box">' + esc(L.pendingLong) + "</p>" +
         '<div class="art-body">' + bodyHtml(it.body, L) + "</div>" +

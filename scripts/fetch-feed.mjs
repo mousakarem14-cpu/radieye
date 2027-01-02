@@ -10,10 +10,10 @@
  *      are refused: they would bind the site's own content.
  *   3. Adds up to MAX_ITEMS new items to feed.json with status "pending".
  *   4. Writes a pull-request body with the abstract of each candidate so the
- *      owner can write the Arabic summary and flip the status to "approved".
+ *      owner can write the Arabic summary and flip the status to "editorially_checked".
  *
  * What it never does
- *   - Never sets status "approved", never touches an existing item, never
+ *   - Never sets status "editorially_checked", never touches an existing item, never
  *     removes anything, never writes outside feed.json, never needs a secret.
  *   - Never writes an empty feed: a failed or empty fetch exits non-zero.
  *
@@ -217,7 +217,7 @@ function readFeed() {
 }
 
 function approvedSnapshot(feed) {
-  return JSON.stringify((feed.articles || []).filter((a) => a && a.status === "approved"));
+  return JSON.stringify((feed.articles || []).filter((a) => a && a.status === "editorially_checked"));
 }
 
 function readNews() {

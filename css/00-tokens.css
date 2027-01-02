@@ -1,9 +1,12 @@
-/* RadiEye Design Tokens & Layer Order — Clinical Obsidian + Editorial Study (v185).
-   Non-breaking: the older stylesheets stay unlayered, and everything new goes into the layers below. */
+/* RadiEye Design Tokens & Layer Order — Single Source of Truth (v396).
+   Merges legacy v185 --obs-* variables (kept for compatibility with rights.html)
+   and the approved v1 design system tokens (--c-*, --fs-*, --sp-*, --r-*, --w-panel-*).
+   Non-breaking: older stylesheets stay unlayered. */
 @layer tokens, base, theme, fx, modules, overrides;
 
 @layer tokens {
   :root {
+    /* Legacy v185 Obsidian palette (kept verbatim for existing consumers) */
     --obs-bg: #0B0F17;
     --obs-bg2: #101724;
     --obs-surface: #141D2E;
@@ -26,5 +29,65 @@
     --re-radius-pill: 999px;
     --re-transition-fast: 150ms cubic-bezier(.2, .8, .2, 1);
     --re-transition-med: 260ms cubic-bezier(.2, .8, .2, 1);
+
+    /* Approved v1 Design System Tokens — Colour: night (default) */
+    --c-night-bg: #0b1016;        /* 53 uses */
+    --c-night-surface: #131c26;   /* 19 uses */
+    --c-night-line: #1d2a36;      /* panel divider */
+    --c-accent: #7fc9dc;          /* 52 uses, RadiEye cyan */
+    --c-accent-deep: #2e7f98;     /* 31 uses */
+    --c-muted: #5b6b78;           /* 25 uses */
+    --c-muted-light: #8fa3b1;     /* 16 uses */
+    --c-white: #ffffff;           /* merges #fff (18) and #ffffff (52) */
+    --c-black: #000000;           /* merges #000 and #000000 (21) */
+    --c-warn: #fbbf24;            /* 8 uses */
+    --c-ok: #34d399;              /* 7 uses */
+
+    /* Day palette: the single source is css/02-theme.css (html[data-theme="light"]).
+       The --c-day-* set that lived here was never read by any rule (0 uses), and its
+       values disagreed with what visitors actually see: bg #f4f6f8 vs the live #f2f6f7,
+       ink #0b1016 vs #10222a, muted #5b6b78 vs #4a636e, and a solid --c-day-line where
+       the live line is rgba(13, 76, 88, .16). Removed rather than corrected in place,
+       because a second copy that no rule reads is how the two drifted apart. */
+
+    /* Micro type: a named exception below the reading scale, for badges, credit lines,
+       disclaimers and icon captions only. Not a general 9px step: a step in the scale
+       invites more of them, this does not. */
+    --fs-micro: 9px;
+    /* The app's base reading size. Deliberately outside the scale until he decides whether the
+       base moves: 15px is what every screen is drawn at, so it is a design decision, not drift. */
+    --fs-reading: 15px;
+    /* Display size for the logo mark and the intro headline. The scale has no step above 24;
+       this is the size the design was drawn at, pending a decision on a display step. */
+    --fs-display: 30px;
+    /* Not to be confused with --sh-fs-micro (11px), which the studio styles carry for their own
+       components; the two are unrelated. */
+
+    /* Type scale: approved whole-pixel steps (no half pixels) */
+    --fs-2xs: 10px;
+    --fs-xs: 11px;
+    --fs-sm: 12px;
+    --fs-md: 13px;
+    --fs-base: 14px;
+    --fs-lg: 16px;
+    --fs-xl: 20px;
+    --fs-2xl: 24px;
+
+    /* Spacing: approved 2px grid (2px–24px) */
+    --sp-1: 2px;  --sp-2: 4px;  --sp-3: 6px;  --sp-4: 8px;
+    --sp-5: 10px; --sp-6: 12px; --sp-7: 14px; --sp-8: 16px;
+    --sp-10: 20px; --sp-12: 24px;
+
+    /* Radius */
+    --r-sm: 8px;
+    --r-md: 12px;
+    --r-lg: 16px;
+    --r-pill: 999px;
+    --r-round: 50%;
+
+    /* Panel widths: approved s / m / l scale */
+    --w-panel-s: 360px;
+    --w-panel-m: 580px;
+    --w-panel-l: 760px;
   }
 }

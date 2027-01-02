@@ -150,7 +150,7 @@ function classifyPost(p) {
 function newVideoItem(v) {
   return {
     id: "yt-" + v.id,
-    status: "approved",
+    status: "editorially_checked",
     kind: "lecture",
     title: v.title,
     title_ar: v.title,
@@ -183,7 +183,7 @@ function newPostItem(p) {
   const label = (p.text.match(/[A-Za-z][A-Za-z0-9][A-Za-z0-9 /+\-]{2,40}/) || [""])[0].trim();
   return {
     id: "tg-post-" + p.id,
-    status: "approved",
+    status: "editorially_checked",
     kind: "post",
     title: (label && !/^https?$/i.test(label) ? label + " — " : "Post of ") + p.date,
     title_ar: "",
@@ -276,7 +276,6 @@ async function main() {
   });
   queue.updatedAt = new Date().toISOString().slice(0, 10);
   const queueChanged = queue.items.length !== before || !fs.existsSync(QUEUE);
-  /* v199: never write the queue back inside the site. */
   if (queueChanged && !DRY && path.resolve(QUEUE).startsWith(REPO_ROOT + path.sep)) {
     die("the review queue would be written inside the published tree (" + QUEUE + "); set QUEUE_PATH to a path outside " + REPO_ROOT);
   }

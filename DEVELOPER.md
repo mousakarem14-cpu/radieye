@@ -25,3 +25,17 @@
 - Escape everything written into HTML (`esc()`).
 - Keep the 3D rig and the pose keys (`POSE`, `SIDE_KEYS`) in sync with the sliders (`POSE_UI`).
 - Overlays inside the 3D host must stop pointer events, or taps on their buttons are lost (see the `Array.from($("viewer-host").children)` block).
+
+## Clinical tiers and the public copy (v378)
+- `data.json` is the source. Edit it by hand, then run `python3 tools/build.py`. The build writes `data.public.json` (what the site serves) and the inline DATA in `app.html`.
+- In the public copy, a text field tagged `clinical_action` and not yet reviewed is blank. `caution` and `ok` fields always show.
+- `python3 tools/tiering.py suggest` proposes tiers from keyword rules (tier `proposed`, shown, but blocks publishing).
+- `python3 tools/tiering.py pack --out sheet.csv` writes the reviewer sheet. Fill `expert_decision` (`ok`, `caution`, `clinical_action`, `reviewed`, `fix`, `remove`).
+- `python3 tools/tiering.py decide --csv sheet.csv` applies the decisions, then run `python3 tools/build.py`.
+- `npm run check:static` runs in CI. `npm run check:publish` also requires every proposed tier to be decided; run it before going live.
+- Bundled tool sources live in `js/tools-src/` and `js/modules/`. After editing them run `python3 tools/build_tools.py`, then `python3 tools/stamp_sw.py`.
+
+## Reviews (v378)
+- The expert signs `review/REVIEW-FORM.md` and fills `review/signoff.json` (from `review/signoff.template.json`).
+- `python3 tools/record_review.py review/signoff.json` is a dry run; add `--apply` to write `clinical_review` to the listed cases, images and articles. It refuses template text, a missing reviewer name, a missing scope, and unknown items.
+- Then run `python3 tools/build.py` and `npm run check:static`.

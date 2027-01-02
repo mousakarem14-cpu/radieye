@@ -1,6 +1,5 @@
 // Bake the body's weights into models/v86/weights-v172-<gender>.json from the rig itself.
 //
-// v172: one file per body. The male and the female meshes have different vertex counts, so a single file
 // keyed by mesh name cannot serve both; the loader picks the file for the body in the scene and rejects any
 // entry whose vertex count does not match. The default output is the file the app actually fetches.
 //

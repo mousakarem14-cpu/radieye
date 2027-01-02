@@ -30,6 +30,23 @@
       content: ["PHYS_JOINTS","ORGANS"]
     }
   };
+  /* The chooser in Arabic. The four track names are the four disciplines and stay parallel;
+     the review line names the person the review waits for, not the field. */
+  var AR = {
+    all: { name: "استكشف الكل", blurb: "كل الأدوات والأقسام. بداية مناسبة للنظرة الأولى.", review: null },
+    medical: { name: "طلاب الطب", blurb: "الأجهزة والأعضاء وعلم الأمراض والحالات السريرية.", review: "المراجعة العلمية: بانتظار مراجعة من مُعلِّم سريري" },
+    radiography: { name: "التصوير الإشعاعي", blurb: "التموضع والتقنية وجودة الصورة والحماية من الإشعاع.", review: "المراجعة العلمية: بانتظار مراجعة من فني أشعة" },
+    radiology: { name: "علم الأشعة", blurb: "قراءة الصور وفيزياء وسائل التصوير وتطبيق DICOM.", review: "المراجعة العلمية: بانتظار مراجعة من طبيب أشعة" },
+    physio: { name: "العلاج الطبيعي", blurb: "مدى المفاصل والحركة ومناطق الجسم والسلامة.", review: "المراجعة العلمية: بانتظار مراجعة من أخصائي علاج طبيعي" }
+  };
+  function isAr() { return document.documentElement.lang === "ar"; }
+  function tName(id) { return isAr() && AR[id] ? AR[id].name : TRACKS[id].name; }
+  function tBlurb(id) { return isAr() && AR[id] ? AR[id].blurb : TRACKS[id].blurb; }
+  function tReview(id) {
+    if (isAr() && AR[id]) return AR[id].review || "";
+    var t = TRACKS[id];
+    return t.review ? "Content review: " + t.review.split(":")[0] + " pending" : "";
+  }
   function saved() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
   function store(id) { try { localStorage.setItem(KEY, id); } catch (e) {} }
   function current() { var s = saved(); return TRACKS[s] ? s : "all"; }
@@ -38,7 +55,7 @@
     if (!b) return;
     var tr = window.__radieyeT || function (s) { return s; };
     var ar = document.documentElement.lang === "ar";
-    var name = ar ? tr(TRACKS[current()].name) : TRACKS[current()].name;
+    var name = tName(current());
     /* a phone has no room for the prefix: the chip shows the track name alone, and
        the full label comes back from 460 up */
     var narrow = window.matchMedia && matchMedia("(max-width:459px)").matches;
@@ -69,11 +86,17 @@
     wrap.setAttribute("role", "dialog"); wrap.setAttribute("aria-modal", "true"); wrap.setAttribute("aria-labelledby", "tp-title");
     var cards = Object.keys(TRACKS).map(function (id) {
       var t = TRACKS[id];
-      return '<button type="button" class="tp-card" data-track-id="' + id + '"><b>' + t.name + '</b><span>' + t.blurb + '</span>' +
-             (t.review ? '<em>Content review: ' + t.review.split(":")[0] + ' pending</em>' : '') + '</button>';
+      var rev = tReview(id);
+      return '<button type="button" class="tp-card" data-track-id="' + id + '"><b>' + tName(id) + '</b><span>' + tBlurb(id) + '</span>' +
+             (rev ? '<em>' + rev + '</em>' : '') + '</button>';
     }).join("");
-    wrap.innerHTML = '<div class="tp-panel"><p class="tp-eyebrow">Welcome</p><h2 id="tp-title" class="tp-title">Choose your track</h2>' +
-      '<p class="tp-sub">You can change this later from the Track button. Each track shows the tools and content for that field. Escape closes this without choosing.</p>' +
+    var eyebrow = isAr() ? "مرحبًا" : "Welcome";
+    var title = isAr() ? "اختر مسارك" : "Choose your track";
+    var sub = isAr()
+      ? "يمكنك تغيير هذا لاحقًا من زر المسار. كل مسار يعرض أدوات ذلك التخصص ومحتواه. ومفتاح Escape يغلق هذه النافذة دون اختيار."
+      : "You can change this later from the Track button. Each track shows the tools and content for that field. Escape closes this without choosing.";
+    wrap.innerHTML = '<div class="tp-panel"><p class="tp-eyebrow">' + eyebrow + '</p><h2 id="tp-title" class="tp-title">' + title + '</h2>' +
+      '<p class="tp-sub">' + sub + '</p>' +
       '<div class="tp-grid">' + cards + '</div></div>';
     wrap.addEventListener("click", function (e) {
       var b = e.target.closest && e.target.closest("[data-track-id]");

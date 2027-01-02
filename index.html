@@ -1,14 +1,15 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="radieye-build" content="v371 · 2026-12-31 16:04 UTC · 3ceb755">
-<script>window.RADIEYE_BUILD="v371 · 2026-12-31 16:04 UTC · 3ceb755";</script>
+<meta name="radieye-build" content="v400 · 2027-01-01 · fix TDZ sig, remove floating dock, close sheet on pose, route poses, quiz labels, favicon">
+<script>window.RADIEYE_BUILD="v400 · 2027-01-01 · fix TDZ sig, remove floating dock, close sheet on pose, route poses, quiz labels, favicon";</script>
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
 <title>RadiEye Anatomy</title>
 <script>
 /* one mark, one still, both chosen from the theme already on <html> before anything is fetched */
 function setHomeStill(){var el=document.getElementById("homestill");if(!el)return;
  /* v240: the home still is rendered from the same model at a three-quarter angle, so it has a
     skull and the same faceted look; ?still=photo puts his own image back, keyed for day */
- /* v240: his photo is the default still; ?still=render shows the three-quarter render */
  var q=location.search.indexOf("still=render")>=0,d=document.documentElement.classList.contains("day");
  document.documentElement.dataset.still=q?"render":"photo";
  /* v322: the still is keyed in both themes. The night file used to be the opaque jpg, whose own
@@ -34,7 +35,6 @@ canvas{position:fixed;inset:0;touch-action:none}
 html.day #wstill{background:radial-gradient(120% 80% at 50% 35%,#f4f8fa,#e6edf1 75%) #eef2f4}
 #wstill.failed .ws{display:none}
 body.w #wstill{display:block}
-/* v233: the start screen is the button. The overlay takes the tap; the still is decoration. */
 /* css/identity.css sets body.w #ov{pointer-events:none}, which is what made the start screen
    untappable. These rules outrank it, and the whole start screen is the button. */
 html body.w #ov{pointer-events:auto}
@@ -65,24 +65,23 @@ button{pointer-events:auto;font:inherit;color:inherit;background:rgba(20,38,50,.
 button[aria-pressed=true]{background:var(--a);color:#05201d;font-weight:700}
 .panel{position:fixed;left:10px;right:10px;margin:auto;max-width:460px;background:rgba(14,28,38,.72);border:1px solid rgba(130,220,215,.18);border-radius:24px;backdrop-filter:blur(18px);transition:transform .45s cubic-bezier(.2,1.3,.4,1),opacity .3s}
 #sheet{bottom:calc(10px + env(safe-area-inset-bottom,0px));padding:10px;display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
-#sheet button{padding:11px 0;font-size:12px}
+#sheet button{padding:12px 0;font-size:12px}
 #card{bottom:calc(88px + env(safe-area-inset-bottom,0px));padding:14px;transform:translateY(30px);opacity:0;visibility:hidden}
 #card.on{transform:none;opacity:1;visibility:visible}
 #card b{font-size:18px;text-transform:capitalize}
-/* v249: the larger region the model's own data puts this part in, then the part */
 #region{display:block;font-style:normal;font-size:11px;letter-spacing:1.6px;text-transform:uppercase;opacity:.62;margin-bottom:3px}
 #cands{bottom:calc(88px + env(safe-area-inset-bottom,0px));padding:12px 14px;display:none;z-index:5}
 #cands.on{display:block}
 #cands p{margin:0 0 8px;font-size:11px;letter-spacing:1.4px;text-transform:uppercase;opacity:.62}
 #candlist{display:grid;gap:6px}
-#candlist button{text-align:start;font-size:13px;padding:9px 11px}
+#candlist button{text-align:start;font-size:13px;padding:9px 12px}
 #candlist button b{font-weight:700}
 #candlist button span{opacity:.6;font-size:11px;margin-inline-start:6px}
 #candlist button[data-first="1"]{border-color:var(--a)}
 #card div{display:flex;gap:6px;margin-top:10px}#card div button{flex:1}
 #msg{position:fixed;top:45%;width:100%;text-align:center}
 small{position:fixed;left:12px;bottom:calc(80px + env(safe-area-inset-bottom,0px));opacity:.45;font-size:10px}
-#tools{position:fixed;right:10px;top:calc(70px + env(safe-area-inset-top,0px));display:flex;flex-direction:column;gap:6px}#tools button{font-size:12px;padding:9px 10px}
+#tools{position:fixed;right:10px;top:calc(70px + env(safe-area-inset-top,0px));display:flex;flex-direction:column;gap:6px}#tools button{font-size:12px;padding:8px 10px}
 #iso{width:100%;margin-top:6px}
 #filmframe{position:fixed;display:none;pointer-events:none;z-index:3;border:1px solid var(--acc);border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.35) inset}
 #read{position:fixed;left:12px;top:calc(70px + env(safe-area-inset-top,0px));max-width:60%;pointer-events:none;color:var(--a);font-weight:700}
@@ -91,7 +90,6 @@ small{position:fixed;left:12px;bottom:calc(80px + env(safe-area-inset-bottom,0px
 #qclose{padding:12px 14px;min-height:46px;font-size:13px}body.find #shell i{display:none}
 #q{font:inherit;padding:13px;border-radius:14px;border:1px solid var(--a);background:#0e1c26;color:#fff}
 #hits{display:grid;gap:6px;max-height:50vh;overflow:auto}#hits button{text-align:start;text-transform:capitalize}
-/* v306: the cited answer. Same panel, same type as the hits under it; the box scrolls on its own so the results are still on screen at 360. */
 #ans{grid-column:1/-1;max-height:40vh;overflow:auto}
 #ans[hidden]{display:none}
 .ansbox{display:grid;gap:7px;padding:10px 12px;border:1px solid var(--line,#24404d);border-radius:14px;background:color-mix(in srgb,var(--bg2,#0e1c26) 92%,transparent);color:var(--txt,#eef3f5);font-size:13px;line-height:1.5}
@@ -130,11 +128,11 @@ header button,#tools button,#card button{min-height:44px}
 #welcome{display:grid;justify-items:center;gap:10px;text-align:center;max-width:min(560px,92vw);margin:0 auto}
 #welcome h1{margin:0;font-size:clamp(24px,7vw,40px);font-weight:800;letter-spacing:-.6px;text-shadow:0 2px 18px rgba(0,0,0,.55)}
 #welcome p{margin:0;font-size:14px;line-height:1.5;max-width:36ch;opacity:.92;text-shadow:0 1px 12px rgba(0,0,0,.6)}
-#welcome #wenter{margin-top:6px;font-size:15px;padding:13px 22px;min-height:48px;font-weight:700}
+#welcome #wenter{margin-top:6px;font-size:var(--fs-reading);padding:13px 24px;min-height:48px;font-weight:700}
 html.day #welcome h1,html.day #welcome p{text-shadow:0 1px 10px rgba(255,255,255,.9)}
 html:not(.day) #wstill img{filter:brightness(1.35) contrast(1.04)}
 html:not(.day) #wstill::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,12,18,.15),rgba(4,12,18,.55));pointer-events:none}
-#sexbadge{position:fixed;inset-inline-start:12px;top:calc(152px + env(safe-area-inset-top,0px));font-style:normal;font-size:10.5px;letter-spacing:1.2px;text-transform:uppercase;opacity:.7;padding:4px 9px;border:1px solid var(--line);border-radius:999px;pointer-events:none;z-index:5}
+#sexbadge{position:fixed;inset-inline-start:12px;top:calc(152px + env(safe-area-inset-top,0px));font-style:normal;font-size:10.5px;letter-spacing:1.2px;text-transform:uppercase;opacity:.7;padding:4px 8px;border:1px solid var(--line);border-radius:999px;pointer-events:none;z-index:5}
 #sexbadge[hidden]{display:none}
 /* v250: the header is 82px tall at 390 and 96px at 1280, so a column starting at 62 or 70 ran
    under it: in Arabic the first view chip sat on the language button. Both start at 104 now. */
@@ -153,31 +151,29 @@ body.x #ov,body.list #ov{padding-top:calc(96px + env(safe-area-inset-top,0px));a
 #listcue{display:none;justify-self:center;font-size:11.5px;opacity:.7;padding:2px 0 0}
 body.list #listcue.on{display:block}
 body.frtool #ov{display:none}
-/* v246: the full-app panel follows the page's theme, its own header bar included */
 html.day #fr{background:#eef2f4}
 html.day #fr>div{background:#fff;border-bottom:1px solid #d7e3e8}
 html.day #fr b{color:#0f2d42}
-#sweepline{position:fixed;left:0;right:0;height:44px;margin-top:-22px;display:none;z-index:2;touch-action:none;cursor:ns-resize}
+#sweepline{position:fixed;left:0;right:0;height:44px;margin-top:-24px;display:none;z-index:2;touch-action:none;cursor:ns-resize}
 #sweepline::before{content:"";position:absolute;left:0;right:0;top:21px;height:2px;background:#8ff5e4;box-shadow:0 0 14px 3px #7fc9dcaa}
 #fr{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;background:#0b1016;padding-top:env(safe-area-inset-top,0px)}#fr[hidden]{display:none}
 #fr div{display:flex;justify-content:space-between;align-items:center;padding:8px 12px}#fr iframe{flex:1;border:0;width:100%}
 @media(min-width:900px){#card{left:auto;right:auto;inset-inline-end:90px;width:340px;margin:0;bottom:auto;top:80px}}
 @media(prefers-reduced-motion:reduce){canvas,.panel{transition:none!important}}
 
-/* v232: one model, tools as a panel over it. Nothing here loads a second body. */
 #drawer{color:var(--txt);background:var(--bg2);position:fixed;left:10px;right:10px;margin:auto;max-width:520px;bottom:calc(var(--sheet-h,96px) + 20px + env(safe-area-inset-bottom,0px));max-height:min(52vh,480px);display:none;flex-direction:column;z-index:6;padding:0;overflow:hidden;text-align:start}
 body.tool #drawer{display:flex}
 body.tool #card{display:none}
-#dhead{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 13px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg2);z-index:1}
+#dhead{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 13px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg2);z-index:1}
 #drawer b{color:var(--txt)}
 #dhead b{font-size:14.5px;color:var(--txt)}
 #dhead b{font-size:14.5px}
-#dbody{overflow:auto;padding:10px 12px 18px;display:grid;gap:8px;overscroll-behavior:contain}
+#dbody{overflow:auto;padding:10px 12px 20px;display:grid;gap:8px;overscroll-behavior:contain}
 #dbody .dsel{margin:0;font-size:12.5px;color:var(--txt);line-height:1.45}
 #dbody .dsel b{color:var(--acc)}
 .dlist{display:grid;gap:8px}
 .drow{border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:grid;gap:6px;background:rgba(255,255,255,.02)}
-.drow b{font-size:13.5px}
+.drow b{font-size:14px}
 .drow .sub{font-size:12px;color:var(--mut);line-height:1.45}
 .drow .kv{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:12px;color:var(--mut)}
 .drow .kv i{font-style:normal;color:var(--txt);opacity:.75;font-family:var(--mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.08em}
@@ -206,7 +202,7 @@ body.tool #card{display:none}
 /* v232: with a panel open the view rail moves into the strip the panel leaves free,
    so no button is half-covered and every one stays tappable */
 body.tool #tools{flex-direction:row;flex-wrap:wrap;justify-content:flex-end;width:calc(100% - 20px);top:calc(104px + env(safe-area-inset-top,0px));inset-inline-end:10px;gap:6px}
-body.tool #tools button{flex:0 0 auto;min-width:54px;min-height:38px;font-size:11.5px;padding:8px 9px}
+body.tool #tools button{flex:0 0 auto;min-width:54px;min-height:38px;font-size:11.5px;padding:8px 8px}
 @media(max-width:899px){body.tool #read{top:calc(116px + env(safe-area-inset-top,0px));max-width:calc(100% - 24px);font-size:12px;line-height:1.25}}
 @media(min-width:900px){body.tool #tools{flex-direction:column;flex-wrap:nowrap;width:auto;inset-inline-end:auto;right:calc(382px + 12px);top:74px}}
 @media(min-width:900px){#drawer{left:auto;right:12px;margin:0;width:370px;top:74px;bottom:auto;max-height:min(72vh,640px)}}
@@ -215,7 +211,7 @@ body.w #mb{display:none}
 #menu{position:fixed;inset:0;z-index:15;overflow:auto;padding:calc(12px + env(safe-area-inset-top,0px)) 12px calc(20px + env(safe-area-inset-bottom,0px));background:rgba(6,13,19,.86);backdrop-filter:blur(16px)}
 #menu[hidden]{display:none}
 #mc{display:block;margin-inline-start:auto;min-width:44px;min-height:44px;border-radius:50%}
-#bubbles{display:grid;grid-template-columns:repeat(3,1fr);gap:18px 8px;max-width:420px;margin:14px auto 0}
+#bubbles{display:grid;grid-template-columns:repeat(3,1fr);gap:20px 8px;max-width:420px;margin:14px auto 0}
 #bubbles button{background:none;border:0;padding:0;backdrop-filter:none;display:grid;justify-items:center;align-content:start;gap:7px;font-size:12px;line-height:1.25;animation:bub .42s cubic-bezier(.3,1.6,.5,1) backwards;animation-delay:calc(var(--n)*28ms)}
 #bubbles i{width:68px;height:68px;border-radius:50%;display:grid;place-items:center;border:1px solid #7fc9dc66;background:radial-gradient(circle at 35% 30%,#1f4a50,#0e1f29 70%);box-shadow:0 8px 22px #0007;transition:transform .15s}
 #bubbles button:active i{transform:scale(.9)}
@@ -227,11 +223,16 @@ html.day #menu{background:rgba(233,242,244,.93)}html.day #bubbles i{background:#
 @keyframes frspin{to{transform:rotate(360deg)}}
 #fr .frout{position:absolute;inset-inline-end:14px;inset-block-end:14px;z-index:3;padding:8px 12px;border-radius:10px;border:1px solid rgba(127,201,220,.35);background:#0e1620;color:#cfe3ea;font:inherit;font-size:12px;cursor:pointer}
 #fr .frnote{font-size:11.5px;color:#ffb37a;margin-inline-start:10px;line-height:1.3;max-width:56%;text-align:end}
+/* the home cards are a horizontal scroller; without snapping it comes to rest with a card cut in
+   half at the screen edge, which reads as a broken label rather than "there is more this way" */
+nav#cards{scroll-snap-type:x proximity;scroll-padding-inline:12px}
+nav#cards .card{scroll-snap-align:start}
 </style><link rel="stylesheet" href="./css/identity.css"><link rel="stylesheet" href="./css/d3.css">
 <link rel="stylesheet" href="./css/tracks.css">
 <link rel="stylesheet" href="./css/model-first.css">
 
-<link rel="stylesheet" href="./css/feedback.css"></head><!-- v353: the welcome state is in the markup, not only in go(). Between first paint and the first
+<link rel="stylesheet" href="./css/feedback.css"><link rel="stylesheet" href="./css/00-tokens.css">
+</head><!-- v353: the welcome state is in the markup, not only in go(). Between first paint and the first
      go() call the body had no class, so the inline rules that hide the viewer bar did not apply and the
      bar painted unstyled on a slow connection, which reads as the old site coming back. -->
 <body class="w">
@@ -247,20 +248,29 @@ setStill();</script>
 <button id="wenter" type="button" data-t="enter">Enter the body</button>
 </div><script>(function(){setLogo()})();</script>
 <div id="menu" role="dialog" aria-modal="true" aria-label="All tools" hidden><button id="mc" aria-label="Close menu">✕</button><div id="bubbles"></div>
-<div id="grid" hidden></div></div>
+<div id="grid" hidden></div><div style="display:flex;justify-content:center;padding:8px 0 4px"><a href="./pro-lab.html" id="re-menu-pro-lab" style="display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;border:1px solid rgba(34,211,238,0.42);background:rgba(15,23,36,0.82);color:#E8F0F7;font-size:12px;font-weight:600;text-decoration:none;">● Pro Lab</a><a href="./content-hub.html" id="re-menu-content-hub" style="display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;border:1px solid rgba(52,211,153,0.42);background:rgba(15,23,36,0.82);color:#E8F0F7;font-size:12px;font-weight:600;text-decoration:none;margin-inline-start:8px">● Physics &amp; Cases</a></div></div>
 <div id="shell"><h2 id="st" dir="auto"></h2><div id="find"><input id="q" type="search" aria-label="Search" placeholder="Search a part…"><button id="qclose" type="button" data-t="close">Close</button><div id="ans" hidden></div><div id="hits"></div></div><div id="list"></div><div id="listcue" aria-hidden="true"></div></div></div>
 <div id="tools"><button data-v="0" data-t="front">Front</button><button data-v="1" data-t="side">Side</button><button data-v="2" data-t="back_v">Back</button><button id="sweep" aria-pressed="false" data-t="xray">X-ray</button><button id="angle" aria-pressed="false" data-t="angle">Angle</button><button id="perf" aria-pressed="false" data-t="lite">Lite</button><button id="reset" data-t="reset" type="button">Reset view</button></div><div id="read" role="status"></div>
-<header id="hd"><i id="sexbadge" hidden></i><a id="brand" href="#" aria-label="RadiEye Anatomy"><img id="lgmark" src="./icons/radieye-logo.jpg" alt="RadiEye Anatomy" decoding="async"></a><nav id="nav" aria-label="Main"><button type="button" data-grp="lab3d">Anatomy</button><button type="button" data-grp="imaging">Imaging</button><button type="button" data-grp="radiation">Radiation</button><button type="button" data-grp="cases">Cases</button><button type="button" data-grp="learning">Learning</button><button type="button" data-grp="progress">Progress</button></nav><div id="hright"><button id="sbtn" type="button" aria-label="Search a part"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="./icons/ic-search.svg#ic-search"></use></svg><span data-en="Search">Search</span></button><button id="day" type="button" aria-label="Day or night"><span id="daylbl">Night</span></button><button id="lang" type="button" aria-label="Language" style="padding:9px 4px">EN</button><button id="back" data-t="home" type="button">Home</button><button id="mb" aria-haspopup="dialog" aria-expanded="false" type="button"><span data-en="Menu">Menu</span></button></div></header>
+<header id="hd"><i id="sexbadge" hidden></i><a id="brand" href="#" aria-label="RadiEye Anatomy"><img id="lgmark" src="./icons/radieye-logo.jpg" alt="RadiEye Anatomy" decoding="async"></a><nav id="nav" aria-label="Main"><button type="button" data-grp="lab3d" data-en="Anatomy">Anatomy</button><button type="button" data-grp="imaging" data-en="Imaging">Imaging</button><button type="button" data-grp="radiation" data-en="Radiation">Radiation</button><button type="button" data-grp="cases" data-en="Cases">Cases</button><button type="button" data-grp="learning" data-en="Learning">Learning</button><button type="button" data-grp="progress" data-en="Progress">Progress</button></nav><div id="hright"><button id="sbtn" type="button" aria-label="Search a part"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="./icons/ic-search.svg#ic-search"></use></svg><span data-en="Search">Search</span></button><button id="day" type="button" aria-label="Day or night"><span id="daylbl">Night</span></button><button id="lang" type="button" aria-label="Language" style="padding:10px 4px">EN</button><button id="back" data-t="home" type="button">Home</button><button id="mb" aria-haspopup="dialog" aria-expanded="false" type="button"><span data-en="Menu">Menu</span></button></div></header>
 <div id="msg" role="status" style="z-index:4;pointer-events:none">Loading the body…</div>
 
 <div id="filmframe" aria-hidden="true"></div>
-<div id="home"><img id="homestill" alt="Muscle layer of the body" decoding="async"><div id="hshadow" aria-hidden="true"></div><div id="hero"><button id="toolbtn" type="button" aria-expanded="false" aria-controls="tools4" aria-label="Tools"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="./icons/ic-layers.svg#ic-layers"></use></svg><span class="tbc" data-en="Tools">Tools</span></button><div class="tools4" id="tools4"><button class="tool" type="button" data-tool="layers"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="./icons/ic-layers.svg#ic-layers"></use></svg><span data-en="Layers">Layers</span></button><button class="tool" type="button" data-tool="poses"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="./icons/ic-poses.svg#ic-poses"></use></svg><span data-en="Poses">Poses</span></button><button class="tool" type="button" data-tool="imaging"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="./icons/ic-imaging.svg#ic-imaging"></use></svg><span data-en="Imaging">Imaging</span></button><button class="tool" type="button" data-tool="dicom"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="./icons/ic-dicom.svg#ic-dicom"></use></svg><span data-en="DICOM">DICOM</span></button></div></div><nav id="cards" aria-label="Sections"><button class="card" type="button" data-tool="articles" style="animation-delay:0.00s"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="./icons/ic-articles.svg#ic-articles"></use></svg><span><b data-en="Articles">Articles</b><span class="d">Read and filter by topic</span></span></button><button class="card" type="button" data-tool="cases" style="animation-delay:0.05s"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="./icons/ic-cases.svg#ic-cases"></use></svg><span><b data-en="Clinical cases">Clinical cases</b><span class="d">Worked cases and findings</span></span></button><button class="card" type="button" data-tool="ladders" style="animation-delay:0.10s"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="./icons/ic-ladders.svg#ic-ladders"></use></svg><span><b data-en="Imaging ladders">Imaging ladders</b><span class="d">Step through sequences</span></span></button><button class="card" type="button" data-tool="positioning" style="animation-delay:0.15s"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="./icons/ic-positioning.svg#ic-positioning"></use></svg><span><b data-en="Positioning">Positioning</b><span class="d">Projections and criteria</span></span></button><button class="card" type="button" data-tool="physio" style="animation-delay:0.20s"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="./icons/ic-physiology.svg#ic-physiology"></use></svg><span><b data-en="Physiology">Physiology</b><span class="d">Joints and normal ranges</span></span></button><button class="card" type="button" data-tool="topics" style="animation-delay:0.25s"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="./icons/ic-topics.svg#ic-topics"></use></svg><span><b data-en="Topics">Topics</b><span class="d">Browse by subject</span></span></button><button class="card" type="button" data-tool="quiz" style="animation-delay:0.30s"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="./icons/ic-lab.svg#ic-lab"></use></svg><span><b data-en="Learning Lab">Learning Lab</b><span class="d">Quizzes and weak points</span></span></button><button class="card" type="button" data-tool="progress" style="animation-delay:0.35s"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="./icons/ic-progress.svg#ic-progress"></use></svg><span><b data-en="Progress">Progress</b><span class="d">Your history and goals</span></span></button></nav></div><div class="panel" id="card"><i id="region" hidden></i><b id="name" dir="auto"></b><p id="fn" dir="auto"></p><div><button data-x data-t="xray">X-ray</button><button data-tool="cases" data-t="cases">Cases</button><button data-tool="topics" data-t="learn">Learning</button></div><div id="cardrow"><button id="cardpos" data-tool="positioning" data-t="positions">Imaging positions</button><button id="cardlab" data-tool="lab">Imaging lab</button></div><button id="iso">Isolate</button></div><div class="panel" id="cands" hidden><p id="candhead"></p><div id="candlist"></div></div>
+<div id="home"><img id="homestill" alt="Muscle layer of the body" decoding="async"><div id="hshadow" aria-hidden="true"></div><div id="hero"><button id="toolbtn" type="button" aria-expanded="false" aria-controls="tools4" aria-label="Tools"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="./icons/ic-layers.svg#ic-layers"></use></svg><span class="tbc" data-en="Tools">Tools</span></button><div class="tools4" id="tools4"><button class="tool" type="button" data-tool="layers"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="./icons/ic-layers.svg#ic-layers"></use></svg><span data-en="Layers">Layers</span></button><button class="tool" type="button" data-tool="poses"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="./icons/ic-poses.svg#ic-poses"></use></svg><span data-en="Poses">Poses</span></button><button class="tool" type="button" data-tool="imaging"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="./icons/ic-imaging.svg#ic-imaging"></use></svg><span data-en="Imaging">Imaging</span></button><button class="tool" type="button" data-tool="dicom"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="./icons/ic-dicom.svg#ic-dicom"></use></svg><span data-en="DICOM">DICOM</span></button></div></div><nav id="cards" aria-label="Sections"><button class="card" type="button" data-tool="articles" style="animation-delay:0.00s"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="./icons/ic-articles.svg#ic-articles"></use></svg><span><b data-en="Articles">Articles</b><span class="d" data-en="Read and filter by topic">Read and filter by topic</span></span></button><button class="card" type="button" data-tool="cases" style="animation-delay:0.05s"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="./icons/ic-cases.svg#ic-cases"></use></svg><span><b data-en="Clinical cases">Clinical cases</b><span class="d" data-en="Worked cases and findings">Worked cases and findings</span></span></button><button class="card" type="button" data-tool="ladders" style="animation-delay:0.10s"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="./icons/ic-ladders.svg#ic-ladders"></use></svg><span><b data-en="Imaging ladders">Imaging ladders</b><span class="d" data-en="Step through sequences">Step through sequences</span></span></button><button class="card" type="button" data-tool="positioning" style="animation-delay:0.15s"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="./icons/ic-positioning.svg#ic-positioning"></use></svg><span><b data-en="Positioning">Positioning</b><span class="d" data-en="Projections and criteria">Projections and criteria</span></span></button><button class="card" type="button" data-tool="physio" style="animation-delay:0.20s"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="./icons/ic-physiology.svg#ic-physiology"></use></svg><span><b data-en="Physiology">Physiology</b><span class="d" data-en="Joints and normal ranges">Joints and normal ranges</span></span></button><button class="card" type="button" data-tool="topics" style="animation-delay:0.25s"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="./icons/ic-topics.svg#ic-topics"></use></svg><span><b data-en="Topics">Topics</b><span class="d" data-en="Browse by subject">Browse by subject</span></span></button><button class="card" type="button" data-tool="quiz" style="animation-delay:0.30s"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="./icons/ic-lab.svg#ic-lab"></use></svg><span><b data-en="Learning Lab">Learning Lab</b><span class="d" data-en="Quizzes and weak points">Quizzes and weak points</span></span></button><button class="card" type="button" data-tool="progress" style="animation-delay:0.35s"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="./icons/ic-progress.svg#ic-progress"></use></svg><span><b data-en="Progress">Progress</b><span class="d" data-en="Your history and goals">Your history and goals</span></span></button></nav></div><div class="panel" id="card"><i id="region" hidden></i><b id="name" dir="auto"></b><p id="fn" dir="auto"></p><div><button data-x data-t="xray">X-ray</button><button data-tool="cases" data-t="cases">Cases</button><button data-tool="topics" data-t="learn">Learning</button></div><div id="cardrow"><button id="cardpos" data-tool="positioning" data-t="positions">Imaging positions</button><button id="cardlab" data-tool="lab">Imaging lab</button></div><button id="iso">Isolate</button></div><div class="panel" id="cands" hidden><p id="candhead"></p><div id="candlist"></div></div>
 <nav class="panel" id="sheet"></nav>
 <section class="panel" id="drawer" aria-label="Tool"><div id="dhead"><b id="dtitle"></b><button id="dclose" class="back-model" type="button" data-t="backmodel">← Back to model</button></div><div id="dbody"></div></section>
 <div id="sweepline"></div><div id="fr" hidden><div><b id="ft"></b><button id="fx" class="back-model" data-t="backmodel">← Back to model</button></div><iframe title="RadiEye tool"></iframe></div>
 <footer id="credits" class="credits" aria-label="Credits"><b data-t="cr_t">Credits and licences</b><br><span data-t="cr_b">3D model: BodyParts3D (DBCLS), CC BY 4.0, adapted with MakeHuman (CC0) and Open Anatomy 3D. Images and cases keep their own licences.</span> <a data-t="cr_l" href="./ATTRIBUTION.md" target="_blank" rel="noopener">Full attribution list</a> <a href="./rights.html">Permissions and sources</a></footer>
 <script src="./js/dicom.js" defer></script>
 <script src="./js/misses.js"></script>
+<script src="./js/tool-config.js" defer></script>
+<script src="./js/modules/imaging-3d.js" defer></script>
+<script src="./js/modules/anatomy-layers-dissection.js" defer></script>
+<script src="./js/modules/learning-quiz.js" defer></script>
+<script src="./js/modules/spotter.js" defer></script>
+<script src="./js/modules/review-scheduler.js" defer></script>
+<script src="./js/modules/topics-articles.js" defer></script>
+<script src="./js/modules/modality-ladders.js" defer></script>
+<script src="./js/modules/imaging-lab.js" defer></script>
 <script src="./js/tools.js" defer></script>
 <script src="./js/search-answer.js" defer></script>
 <script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/"}}</script>
@@ -292,11 +302,22 @@ const SEX_WANT=new URLSearchParams(location.search).get("sex")==="female"?"femal
 const SEX_RIG_OK=/[?&]rig=1\b/.test(location.search);
 const SEX_FALLBACK=SEX_WANT==="female"&&!SEX_RIG_OK;
 const SEX=SEX_FALLBACK?"male":SEX_WANT;
-/* v371: the body actually on screen, for the tools that offer the switch */
+/* v375: one authoritative body identity for the viewer and every tool. Internal switches opt in
+   to the female rig explicitly; plain shared URLs retain the conservative mobile fallback. */
 try{window.RADIEYE_SEX=SEX}catch(e){}
+try{SCENE.set({gender:SEX},"model-seed")}catch(e){}
+function switchBody(to, returnToLab){
+ const next=to==="female"?"female":"male";
+ const params=new URLSearchParams(location.search);
+ params.set("sex",next);
+ if(next==="female")params.set("rig","1");else params.delete("rig");
+ if(returnToLab)params.set("lab","1");else params.delete("lab");
+ location.search="?"+params.toString();
+}
+try{window.RADIEYE_SWITCH_SEX=switchBody}catch(e){}
 const T={en:{skin:"Skin",muscles:"Muscles",skeleton:"Bones",organs:"Organs",vessels:"Vessels",more:"Tools",cases:"Cases",learn:"Learning",img:"Imaging",anat:"Anatomy",home:"Home",day:"Day",night:"Night",reset:"Reset view",front:"Front",side:"Side",back_v:"Back",angle:"Angle",lite:"Lite",xray:"X-ray",iso:"Isolate",search:"Search",ph:"Search a part…",close:"Close",backmodel:"← Back to model",loading:"Loading the body…",fail:"The 3D body could not load on this device.",tap:"Tap 3 points: end, corner, end",approx:"° (approximate, on the model)",nox:"X-ray view needs a newer graphics chip.",
  layers:"3D layers",poses:"Poses and movement",imaging:"3D imaging",dicom:"DICOM viewer",ladders:"Modality ladders",positioning:"Imaging positions",lab:"Imaging lab",teeth:"Teeth",quiz:"Quiz",spotter:"Spotter",topics:"Topics",articles:"Articles",physio:"Movement",progress:"Progress",female:"Female model",male:"Male model",cta:"Tap the figure to enter",cr_t:"Credits and licences",cr_b:"3D model: BodyParts3D (DBCLS), CC BY 4.0, adapted with MakeHuman (CC0) and Open Anatomy 3D. Images and cases keep their own licences.",cr_l:"Full attribution list",positions:"Imaging positions",scrollmore:"Scroll for more",enter:"Enter the body",wline:"A 3D body and its imaging, for students of anatomy and radiology.",fmodel:"Female model",mmodel:"Male model",underfinger:"Under your finger",nearest:"nearest"}};
-let cine=false,setSplit=()=>{},lang=(store.get("radieye_lang")==="ar"?"ar":"en"),pick=null,pickSet=new Set(),goal=null,iso=null,measuring=false,screen="welcome",G={},bandFocus=null,frameD=0;const selSubs=[],laySubs=[];
+let cine=false,setSplit=()=>{},lang=(store.get("radieye_lang")==="ar"?"ar":"en"),pick=null,pickSet=new Set(),goal=null,iso=null,measuring=false,screen="welcome",G={},bandFocus=null,frameD=0,baseT=null;const selSubs=[],laySubs=[];
 T.ar=Object.assign(T.ar||{},AR_UI||{});T.ar.scrollmore=T.ar.scrollmore||"مرّر للمزيد";T.ar.underfinger=T.ar.underfinger||"تحت إصبعك";T.ar.nearest=T.ar.nearest||"الأقرب";T.ar.enter=T.ar.enter||"ادخل إلى الجسم";T.ar.wline=T.ar.wline||"جسم ثلاثي الأبعاد وتصويره الطبي لطلبة التشريح والأشعة.";T.ar.fmodel=T.ar.fmodel||"النموذج الأنثوي";T.ar.mmodel=T.ar.mmodel||"النموذج الذكوري";
 /* v366: the fallback note, in both languages. It is on screen for a stranger who followed a shared
    link, so an English-only line on an Arabic screen would be the same half-done thing again. */
@@ -333,13 +354,12 @@ function paintCard(){if(!pick)return;const n=pick.userData.name,s=STRUCTURES[n];
     is guessed from where the mesh happens to sit */
  const reg=window.RadiEyeTools&&window.RadiEyeTools.regionOf?window.RadiEyeTools.regionOf(n):"";
  const rEl=$("region");if(rEl){rEl.textContent=reg||"";rEl.hidden=!reg}$("fn").textContent=(lang=="en"&&s&&s.fn)||"";
- /* v232: the model routes the student into the tool that applies to the part in hand */
  const P=window.RadiEyeTools&&window.RadiEyeTools.positioning,row=$("cardrow");
  if(row)row.style.display=P&&P.forPart(n).length?"":"none";
  /* the lab chip only appears for a part that actually has a stored image, and says how many */
  const L=window.RadiEyeTools&&window.RadiEyeTools.lab,lb=$("cardlab");
  if(lb){const c=L?L.forPart(n).length:0;lb.style.display=c?"":"none";lb.textContent="Imaging lab"+(c?" · "+c:"")}}
-function words(){document.documentElement.lang=lang;{const sb=document.getElementById("sexbadge");if(sb&&!sb.hidden)sb.textContent=t("fmodel");}var _dl=document.getElementById("daylbl");if(_dl)_dl.textContent=document.documentElement.classList.contains("day")?t("day"):t("night");document.documentElement.dir=lang=="ar"?"rtl":"ltr";
+function words(){document.documentElement.lang=lang;{const sb=document.getElementById("sexbadge");if(sb&&!sb.hidden)sb.textContent=t("fmodel");}var _dl=document.getElementById("daylbl");/* the label names the mode you get when you press it, not the one you are in */if(_dl)_dl.textContent=document.documentElement.classList.contains("day")?t("night"):t("day");document.documentElement.dir=lang=="ar"?"rtl":"ltr";
  Q("#nav button").forEach(function(b){if(!b.dataset.en)b.dataset.en=b.textContent.trim();var k=b.dataset.en,tr=T[lang]&&(T[lang][k]||T[lang][b.dataset.grp||b.dataset.tool]);b.textContent=tr||k});Q("[data-t]").forEach(e=>e.textContent=t(e.dataset.t));$("q").placeholder=t("ph");paintCard();if(screen!="welcome"&&screen!="home"&&screen!="anat")title()};trAll()
 
 
@@ -362,10 +382,12 @@ function screenIn(s){
  const el=document.querySelector(SCREEN_SEL[s]||"#home");if(!el)return;
  el.classList.remove("scr-in");void el.offsetWidth;el.classList.add("scr-in");
  el.addEventListener("animationend",function(){el.classList.remove("scr-in")},{once:true})}
-function go(s){screen=s;if(s=="home"||s=="welcome"){try{clearPageHash()}catch(e){}}if(s=="anat"){need3D();resetLayers()}const v={welcome:"w",home:"h",anat:""}[s];document.body.className=v===undefined?"x"+(s=="search"?" find":" list"):v;
+function go(s){const prev=screen;screen=s;if(s=="home"||s=="welcome"){try{clearPageHash()}catch(e){}}/* the layer set belongs to the student, not to the tool: opening a tool on the body keeps whatever
+   layers are on, and only the step from another screen into the body resets them to the default. */
+ if(s=="anat"){need3D();if(prev!="anat")resetLayers()}const v={welcome:"w",home:"h",anat:""}[s];document.body.className=v===undefined?"x"+(s=="search"?" find":" list"):v;
  if(ctlRef){ctlRef.autoRotate=s=="welcome"&&!matchMedia("(prefers-reduced-motion: reduce)").matches;ctlRef.autoRotateSpeed=1.2}
  if(s!="anat"){measuring=false;$("angle").setAttribute("aria-pressed",false);stopSweep(true)}
- if(v===undefined){title();if(GROUPS[s]){$("list").replaceChildren(...GROUPS[s].map(k=>btn(k,()=>open_(k))),...(s=="tools"?[btn(SEX=="male"?"female":"male",()=>location.search="?sex="+(SEX=="male"?"female":"male"))]:[]));$("list").scrollTop=0;requestAnimationFrame(listCue)}}
+ if(v===undefined){title();if(GROUPS[s]){$("list").replaceChildren(...GROUPS[s].map(k=>btn(k,()=>open_(k))),...(s=="tools"?[btn(SEX=="male"?"female":"male",()=>switchBody(SEX=="male"?"female":"male",false))]:[]));$("list").scrollTop=0;requestAnimationFrame(listCue)}}
  /* v243: going back keeps the selection. Home hides the card and leaves the camera where it is,
     so stepping back to the body returns to the same part, framed the same way. Only the start
     screen drops it. */
@@ -373,7 +395,6 @@ function go(s){screen=s;if(s=="home"||s=="welcome"){try{clearPageHash()}catch(e)
  if(s=="home"){$("card").classList.remove("on");setHomeStill()}
  if(s=="anat"&&pick)$("card").classList.add("on");screenIn(s)}
 function btn(k,f){const b=document.createElement("button");b.dataset.t=k;b.textContent=t(k);b.onclick=f;return b}
-/* v246: the list says how much of itself is out of sight, and says it again as it scrolls */
 function listCue(){const l=$("list"),c=$("listcue");if(!l||!c)return;
  const over=Math.max(0,l.scrollHeight-l.clientHeight);if(over<=4){l.classList.remove("more");c.classList.remove("on");c.textContent="";return}
  const per=l.scrollHeight/Math.max(1,l.children.length),hidden=Math.max(1,l.children.length-Math.round(l.clientHeight/per));
@@ -458,6 +479,13 @@ function loadText(){
  return t("Loading 3D body…");
 }
 function open_(k){
+ /* A choice made in the menu closes the menu first, then opens what was chosen. The group panel
+    (#drawer, body.tool) sits over the stage as well, and only the 3D path goes through go("anat"),
+    which resets the body class - the long way round and the frame path do not, so the panel was
+    left standing over the tool and the choice looked like it had done nothing. Both closes go
+    through the same handlers the visible back controls use. */
+ if($("menu")&&!$("menu").hidden)showMenu(false);
+ if(document.body.classList.contains("tool")){var dcloseEl=$("dclose");if(dcloseEl&&dcloseEl.onclick)dcloseEl.onclick();else document.body.classList.remove("tool")}
  if(!started){
   var settled=false,ui=0,lastBytes=-1,lastChange=Date.now();
   var stop=function(){if(ui){clearInterval(ui);ui=0}frOfferOff()};
@@ -489,7 +517,7 @@ function open_(k){
   });
   return;
  }
- /* v232: a ported tool opens as a panel over the one model, never as a second model */
+ if(k==="poses"&&typeof window.RadiEyePoseOpen==="function"){frNote("");go("anat");if(window.RadiEyePoseOpen())return}
  if(window.RadiEyeTools&&window.RadiEyeTools[k]&&window.RadiEye3D){frNote("");go("anat");window.RadiEyeTools[k].open();return}
  legacyOpen(k);
 }
@@ -523,19 +551,16 @@ $("homestill").onclick=()=>{if(screen=="home")go("anat")};$("wstill").onclick=()
 /* v233: the whole start screen is the button, and a tap that lands on the page rather than on
    the overlay still enters. Controls keep their own taps. */
 addEventListener("pointerup",e=>{if(screen!="welcome"||cine)return;if(e.target&&e.target.closest&&e.target.closest("button,a"))return;enterApp()});$("back").onclick=()=>go("home");
-/* v240: the language control was a label, so Arabic could not be reached; it now switches */
 $("lang").onclick=()=>{lang=lang=="en"?"ar":"en";store.set("radieye_lang",lang);$("lang").textContent=lang=="en"?"EN":t("English");words();trAll();if(window.__radieyeRelabel)window.__radieyeRelabel()};
 /* v252: a language chosen once stays chosen. The chrome is put into it at start-up, and the
    language button says what it will switch to, not what is on now. */
 if(lang!=="en"){$("lang").textContent=t("English");words();trAll()}
 Q("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
 Q("[data-tool]").forEach(b=>b.onclick=()=>{if(document.body.classList.contains("toolopen"))closeTools();open_(b.dataset.tool)});
-/* v241: on a phone the four tools live behind one button under the logo */
 function closeTools(){document.body.classList.remove("toolopen");const t=$("toolbtn");if(t)t.setAttribute("aria-expanded","false")}
 $("toolbtn").onclick=e=>{e.stopPropagation();const open=!document.body.classList.contains("toolopen");
  document.body.classList.toggle("toolopen",open);$("toolbtn").setAttribute("aria-expanded",String(open))};
 addEventListener("keydown",e=>{if(e.key==="Escape"&&document.body.classList.contains("toolopen"))closeTools()});
-/* v253: Escape is the way out of every overlay, not only some of them */
 addEventListener("keydown",e=>{
  if(e.key!=="Escape")return;
  if(document.getElementById("cands")&&!document.getElementById("cands").hidden){hideCands();return}
@@ -546,7 +571,6 @@ addEventListener("keydown",e=>{
 addEventListener("pointerdown",e=>{if(!document.body.classList.contains("toolopen"))return;if(e.target.closest&&(e.target.closest("#tools4")||e.target.closest("#toolbtn")))return;closeTools()},true);
 const coreBtn=$("core");if(coreBtn)coreBtn.onclick=()=>{go("search");$("q").value="";list()};
 $("sbtn").onclick=()=>{go("search");$("q").value="";list()};
-/* v253: the search overlay closes the way a panel should: a button, and Escape */
 function closeSearch(){if(screen!=="search")return false;$("q").value="";sHits=[];paintHits();go(pick?"anat":"home");return true}
 /* v306b: the route is the open page, so it goes when the page goes */
 $("qclose")&&$("qclose").addEventListener("click",function(){try{clearPageHash()}catch(e){}});
@@ -560,7 +584,6 @@ let sHits=[],sWorker=null;
 try{sWorker=new Worker("./js/search-worker.js");
  sWorker.onmessage=function(e){var d=e.data||{};if(d.type!=="hits")return;
   if(d.q!==$("q").value.trim())return; sHits=d.hits||[];
-  /* v306: the answer and its sources sit above the hits, from the same query */
   if(window.RadiEyeAnswer){if(d.ans)window.RadiEyeAnswer.paint(d.ans);else window.RadiEyeAnswer.clear()}
   paintHits()};
 }catch(e){sWorker=null}
@@ -578,7 +601,6 @@ function paintHits(){var h=$("hits");if(!h)return;
   var t=document.createElement("span"),m=document.createElement("small");
   t.textContent=x.t||x.a||"";m.textContent=x.sec||"";b.appendChild(t);b.appendChild(m);
   b.onclick=function(){var k=x.key||"";
-   /* v243: a search hit names an organ; the same store the sheet and the model read carries it */
    if(k.indexOf("organ:")===0){var _o=k.slice(6);
     /* v259: the sheet reads its organ from the store, and the store only got one when the 3D
        model was already built and a part got picked. On the search route the model can still be
@@ -650,6 +672,35 @@ window.RadiEyeOpenPage=openPage;
     declaration and threw "Cannot access 'started' before initialization", which left a cold link on
     the start screen */
  setTimeout(function(){ if(location.hash) route(); }, 800);
+
+ /* v373 poses-port: a URL hook for the pose tools while the main model has no pose UI yet.
+    ?pose=lElbow:145 or ?pose=rKnee:135,lF3a:60 applies those rig keys through the same rig the tools
+    will use, with the repaint already wired. Nothing runs unless the parameter is there, and it drives
+    the page to the model itself so a pasted link shows a posed body with no taps. */
+ (function(){
+  var m=/(?:^|[?&])pose=([^&]*)/.exec(location.search);
+  if(!m)return;
+  var want=[];
+  decodeURIComponent(m[1]).split(",").forEach(function(part){
+    var kv=part.split(":"); if(!kv[0])return;
+    var deg=parseFloat(kv[1]); want.push([kv[0].trim(), isFinite(deg)?deg:0]);
+  });
+  if(!want.length)return;
+  var tries=0;
+  (function step(){
+    tries++;
+    var A=window.RadiEye3D, T=window.RadiEyeTools;
+    var E=document.getElementById("enter")||document.querySelector("#wenter");
+    if(!A&&E&&E.offsetParent!==null){ try{E.click()}catch(e){} }
+    if(!A&&T&&T.lab3&&T.lab3.open){ try{T.lab3.open()}catch(e){} }
+    if(A&&A.rig){
+      A.rig().then(function(r){ want.forEach(function(p){ try{ r.set(p[0], p[1]); }catch(e){} }); }).catch(function(){});
+      return;
+    }
+    if(tries<120)setTimeout(step,250);
+  })();
+ })();
+
  /* v371: the body switch lives in the Body Lab, and a reader who uses it comes back to the lab:
     the switch reloads the page to load the other body, so the lab is reopened once the model is up.
     This sits outside route(), which only runs when the address carries a hash. */
@@ -691,7 +742,7 @@ async function start(){
   for(;;){const{done,value}=await reader.read();if(done)break;chunks.push(value);got+=value.length;
    LOADP.files[k]={l:got,t:total};recount();
    /* test-only: a deterministic silence where a slow network would be */
-   const flag=(/[?&]teststall=([a-z0-9]+)/.exec(location.search)||[])[1]||"";
+   const flag="";
    if(flag&&got>1048576&&!LOADP._held){
     LOADP._held=true;
     if(flag==="fail")await new Promise(()=>{});
@@ -705,8 +756,8 @@ async function start(){
     instead of waiting for a slow network. They do nothing unless the flag is in the URL and no
     control in the app can reach them. ?teststall=1 stops reading for 10 s after the first MB,
     ?teststall=fail stops for good, ?testparse=1 holds the parse state for 4 s. */
- const TESTSTALL=(/[?&]teststall=([a-z0-9]+)/.exec(location.search)||[])[1]||"";
- const TESTPARSE=/[?&]testparse=1/.test(location.search);
+ const TESTSTALL=""; /* v389: test-only URL flag disabled in release build */
+ const TESTPARSE=false; /* v389: test-only URL flag disabled in release build */
  if(TESTSTALL||TESTPARSE)window.__LOADP=LOADP;
  LOADP.test=TESTSTALL||(TESTPARSE?"parse":"");
  let loaded;
@@ -756,10 +807,12 @@ const box=new THREE.Box3().setFromObject(body),size=box.getSize(new THREE.Vector
    trunk: every later tap then lands on whichever mesh fills the screen. A pick keeps enough
    distance to hold the part in its surroundings. */
  const dir=front?new THREE.Vector3(0,0,1):cam.position.clone().sub(ctl.target).normalize(),d=pickDist(r);
-  const aim=m.clone();const fo=frameOffset(d);aim.x-=fo.x;aim.y-=fo.y; /* keeps the part in the strip an open panel leaves free */
+  /* the un-offset centre is the state; the offset is applied on top of it, never to a target that
+     already carries one, or every later frame walks the body off the screen by one more offset */
+  baseT=m.clone();
+  const aim=baseT.clone();const fo=frameOffset(d);aim.x-=fo.x;aim.y-=fo.y; /* keeps the part in the strip an open panel leaves free */
   frameD=d;
   goal={t:aim,p:aim.clone().add(dir.multiplyScalar(d))};
-  /* v232: a new part means the collimated film and the open panel both follow it */
   bandFocus=null;selSubs.forEach(f=>{try{f(pick)}catch(e){}});pubScene()}
  const parts=new Map();meshes.forEach(o=>{if(o.userData.layer!="skin"&&!parts.has(o.userData.name))parts.set(o.userData.name,o)});
  list=()=>{const q=$("q").value.trim().toLowerCase();$("hits").replaceChildren(...[...parts].filter(([n])=>[label(n),STRUCTURES[n]?.en,STRUCTURES[n]?.ar,n].some(x=>x&&x.toLowerCase().includes(q))).slice(0,30).map(([n,o])=>{const b=document.createElement("button");b.textContent=label(n);b.onclick=()=>{go("anat");select(o,true)};return b}))};
@@ -786,7 +839,6 @@ const ray=new THREE.Raycaster();let down;
   for(const h of pool){const n=h.object.userData.name;if(seen.has(n))continue;seen.add(n);cands.push(h.object);if(cands.length>=3)break}
   if(cands.length>1){showCandidates(cands);return}
   hideCandidates();select(hit.object,false)});
- /* v249: what is under the finger, nearest first, with the one the tap would have taken marked */
 function hideCandidates(){const c=$("cands");if(c){c.classList.remove("on");c.hidden=true}}
 hideCands=hideCandidates;
 function showCandidates(list){
@@ -817,7 +869,31 @@ const marks=new THREE.Group();S.add(marks);let P=[];
   {const f=pick;if(f)goal=(()=>{const b=new THREE.Box3().setFromObject(f),c=b.getCenter(new THREE.Vector3()),r=b.getSize(new THREE.Vector3()).length(),d=iso?Math.max(.35,fitDistance(r)*1.15):Math.max(1.8,r*3.2,fitDistance(r)),dir=cam.position.clone().sub(ctl.target).normalize(),fo=frameOffset(d),aim=c.clone();aim.x-=fo.x;aim.y-=fo.y;frameD=d;return{t:aim,p:aim.clone().add(dir.multiplyScalar(d))}})()}
  };
  Q("[data-v]").forEach(b=>b.onclick=()=>{const m=ctl.target.clone(),d=cam.position.distanceTo(m),a=b.dataset.v*PI/2;goal={t:m,p:m.clone().add(new THREE.Vector3(Math.sin(a)*d,0,Math.cos(a)*d))}});
- $("perf").onclick=()=>{const v=$("perf").getAttribute("aria-pressed")!="true";$("perf").setAttribute("aria-pressed",v);R.setPixelRatio(v?1:Math.min(devicePixelRatio,DPRCAP));key.castShadow=!v;sig="";fit()};
+ let sv=0,st=0,from=0,k=1,sig="";
+ (()=>{
+  const Q_TIERS=["low","balanced","high"];
+  const Q_LABELS={low:"Quality: Low",balanced:"Quality: Mid",high:"Quality: High"};
+  const lowEnd=(navigator.deviceMemory&&navigator.deviceMemory<=4)||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=4);
+  let qTier=lowEnd?"low":"balanced";
+  try{const saved=localStorage.getItem("radieye_quality");if(Q_TIERS.includes(saved))qTier=saved;}catch(_e){}
+  function dprFor(t){return t==="low"?1:(t==="high"?Math.min(devicePixelRatio||1,2):Math.min(devicePixelRatio||1,1.5));}
+  function applyQ(t){
+   if(!Q_TIERS.includes(t))return;
+   qTier=t;
+   try{localStorage.setItem("radieye_quality",t);}catch(_e){}
+   R.setPixelRatio(dprFor(t));
+   key.castShadow=(t!=="low");
+   R.shadowMap.enabled=(t!=="low");
+   const b=$("perf");
+   if(b){b.textContent=Q_LABELS[t];b.setAttribute("aria-pressed",t==="low"?"true":"false");b.dataset.quality=t;}
+   sig="";try{fit();}catch(_e){}
+  }
+  window.RADIEYE_QUALITY={get:()=>qTier,effective:()=>qTier,tiers:Q_TIERS,set:applyQ};
+  const pb=$("perf");
+  if(pb){pb.onclick=()=>{const nxt=Q_TIERS[(Q_TIERS.indexOf(qTier)+1)%Q_TIERS.length];applyQ(nxt);};}
+  R.domElement.addEventListener("webglcontextlost",()=>{applyQ("low");});
+  applyQ(qTier);
+ })();
  /* ---- X-ray sweep: RadiEye's thickness estimate (Beer-Lambert), ported from the app viewer ---- */
  const gl=R.getContext(),xok=R.capabilities.isWebGL2&&!!(gl.getExtension("EXT_color_buffer_float")||gl.getExtension("EXT_color_buffer_half_float"));
  const VS="varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}",DVS="varying float d;void main(){vec4 m=modelViewMatrix*vec4(position,1.);d=-m.z;gl_Position=projectionMatrix*m;}",DFS="varying float d;void main(){gl_FragColor=vec4(d,0.,0.,1.);}";
@@ -881,7 +957,6 @@ const marks=new THREE.Group();S.add(marks);let P=[];
   if(ch.indexOf("projection")>=0&&st.projection&&window.RadiEyeTools&&window.RadiEyeTools.positioning&&window.RadiEyeTools.positioning.apply){
    try{window.RadiEyeTools.positioning.apply(st.projection)}catch(e){}}
  });
- let sv=0,st=0,from=0,k=1,sig="";
  const line=$("sweepline");
  function setSweep(to,now){if(to&&!xok){$("read").textContent=t("nox");return}from=sv;st=to;k=0;if(now||matchMedia("(prefers-reduced-motion: reduce)").matches){sv=to;k=1}$("sweep").setAttribute("aria-pressed",to>0);pubScene()}
  stopSweep=now=>{if(sv||st)setSweep(0,now)};
@@ -901,7 +976,6 @@ const marks=new THREE.Group();S.add(marks);let P=[];
     S.overrideMaterial=null;aM.uniforms.mu.value=mu;R.setRenderTarget(acc);R.autoClear=false;R.render(aS,qc);R.autoClear=true}
    [dB,dF].forEach(m=>{m.clippingPlanes=null});
    meshes.forEach((o,i)=>o.visible=vis[i][0]);marks.visible=floor.visible=ring.visible=true;R.shadowMap.autoUpdate=true;R.setRenderTarget(null)}
-  /* v232: a collimated film is drawn only over the part the student selected */
   let top=Math.round(innerHeight*sv),bot=0,left=0,right=innerWidth;
   /* a collimated field is a thin part seen through the whole body: it needs its own gain */
   const spec2=MOD[modality]||MOD.xray;
@@ -1012,7 +1086,22 @@ const bandOf=o=>{const xs=[],ys=[];const objs=(Array.isArray(o)?o:[o]).filter(Bo
   if(!hit.length)return false;
   return hit.length===1?window.RadiEye3D.select(hit[0]):window.RadiEye3D.selectMany(hit)};
  let dentalP=null;
- window.RadiEye3D={
+ /* v373 poses-port: the joint stick lives on the main model now. The Body Lab's pose door calls this
+   first; only if it cannot open does the old poses frame get used. */
+window.RadiEyePoseOpen=function(){ try{ if(document.body.classList.contains("tool")){ var dc=document.getElementById("dclose"); if(dc&&typeof dc.onclick==="function"){dc.onclick();}else{document.body.classList.remove("tool");} } var card=document.getElementById("card"); if(card)card.classList.remove("on"); }catch(_e){} import("./js/pose-panel.js").then(function(m){ return m.open(); }).catch(function(e){ console.warn("pose panel:",e); }); return true; };
+window.RadiEyePoseClose=function(){ import("./js/pose-panel.js").then(function(m){ m.close(); }).catch(function(){}); };
+window.RadiEye3D={
+  /* v372 poses-port: the pose rig on the main model. Lazy: nothing is fetched or built until a pose
+     tool asks for it, so the anatomy screen costs the same as before for a reader who never poses. */
+  rig:async(onProgress)=>{
+    if(window.__rig)return window.__rig;
+    const m=await import("./js/rig.js");
+    window.__rig=m.makeRig({THREE:THREE,scene:S,gender:(window.RADIEYE_SEX==="female"?"female":"male"),markDirty:markDirty,
+      yieldUI:()=>new Promise(r=>requestAnimationFrame(()=>r()))});
+    const ok=await window.__rig.build(onProgress);
+    if(!ok)throw new Error("the pose rig could not be built");
+    return window.__rig;
+  },
   selected:()=>pick?{name:pick.userData.name,label:label(pick.userData.name),sys:sysOf(pick.userData.name),layer:pick.userData.layer}:null,
   parts:()=>[...parts].map(([n,o])=>({name:n,label:label(n),sys:sysOf(n)||o.userData.layer})),
   /* v284: the dental layer. The body ships the teeth as one fused mesh, so a single tooth cannot be
@@ -1039,7 +1128,6 @@ const bandOf=o=>{const xs=[],ys=[];const objs=(Array.isArray(o)?o:[o]).filter(Bo
    return dentalP;
   },
   select:n=>{const o=parts.get(n);if(o){select(o,true);return true}return false},
-  /* v232: an organ is several meshes (both kidneys, both lungs); the lab selects the whole organ */
   selectMany:names=>{
    const list=(Array.isArray(names)?names:[names]).map(n=>parts.get(n)).filter(Boolean);
    if(!list.length)return false;
@@ -1047,7 +1135,7 @@ const bandOf=o=>{const xs=[],ys=[];const objs=(Array.isArray(o)?o:[o]).filter(Bo
    clear();pick=list[0];pickSet=new Set(list);paintCard();$("card").classList.add("on");
    const box=new THREE.Box3();list.forEach(o=>box.expandByObject(o));
    const c=box.getCenter(new THREE.Vector3()),r=box.getSize(new THREE.Vector3()).length();
-   const d=pickDist(r),fo=frameOffset(d),aim=c.clone();aim.x-=fo.x;aim.y-=fo.y;
+   const d=pickDist(r),fo=frameOffset(d);baseT=c.clone();const aim=baseT.clone();aim.x-=fo.x;aim.y-=fo.y;
    frameD=d;goal={t:aim,p:aim.clone().add(new THREE.Vector3(0,0,1).multiplyScalar(d))};
    bandFocus=null;selSubs.forEach(f=>{try{f(pick)}catch(e){}});pubScene();return true},
   selectedNames:()=>[...pickSet].map(o=>o.userData.name),
@@ -1066,7 +1154,10 @@ project:(az,el,name,key,pad)=>{
    if(focus){box=new THREE.Box3();
     if(Array.isArray(focus)){focus.forEach(o=>box.expandByObject(o));if(box.isEmpty())box=null}
     else box.setFromObject(focus)}
-   const target=box?box.getCenter(new THREE.Vector3()):ctl.target.clone();
+   /* no focus means nothing to frame: framing the current target would subtract the offset from a
+      target that already has it and walk the body up the screen a little on every call */
+   if(!box&&!(iso||pick)){return false}
+   const target=box?box.getCenter(new THREE.Vector3()):(baseT?baseT.clone():ctl.target.clone());
    const r=box?Math.max(.1,box.getSize(new THREE.Vector3()).length()):1;
    /* framed so the part reads with its surroundings, and on a phone it sits above the drawer */
    /* a named region is fitted on its longest side, not on the box diagonal: the diagonal is about
@@ -1074,7 +1165,7 @@ project:(az,el,name,key,pad)=>{
    const sz=box?box.getSize(new THREE.Vector3()):null;
    const rn=sz?Math.max(sz.x,sz.y,sz.z):r;
    const d=(name?Math.max(.5,Math.min(6,fitDistance(rn)*1.15)):Math.max(2.6,Math.min(9,Math.max(r*4.2,fitDistance(r)))))*(pad>0?pad:1),A=az*PI/180,E=(el||0)*PI/180;
-   const aim=target.clone();const fo=frameOffset(d);aim.x-=fo.x;aim.y-=fo.y;frameD=d;
+   baseT=target.clone();const aim=baseT.clone();const fo=frameOffset(d);aim.x-=fo.x;aim.y-=fo.y;frameD=d;
    goal={t:aim,p:aim.clone().add(new THREE.Vector3(Math.sin(A)*Math.cos(E),Math.sin(E),Math.cos(A)*Math.cos(E)).multiplyScalar(d))};
    bandFocus=focus||null;if(!(sv>0))setSweep(1,true);if(key)SCENE.set({projection:key},"model");return true},
   collimate:()=>bandFocus?bandOf(bandFocus):null,
@@ -1083,22 +1174,19 @@ project:(az,el,name,key,pad)=>{
   setModality:m=>{if(!MOD[m])return false;modality=m;bandFocus=iso||pick||null;if(!(sv>0))setSweep(1,true);pubScene();return true},
   repaint:()=>{paintCard()},
   modality:()=>modality,
-  /* v232: cut a plane through the model. Depth runs 0 to 1 across the selected part. */
   sliceOn:v=>{slicing=!!v;if(slicing){sliceSetup();slicePlane();bandFocus=iso||pick||null;setSweep(1,true)}else{bandFocus=null}pubScene();return slicing},
   sliceDepth:t=>{sliceT=Math.max(0,Math.min(1,+t||0));slicePlane();pubScene();return sliceT},
   slice:()=>({on:slicing,depth:sliceT}),
   bounds:()=>{if(!bandFocus)return null;const b=bfBox(bandFocus),c=b.getCenter(new THREE.Vector3()),z=b.getSize(new THREE.Vector3());return{name:bfName(bandFocus),min:b.min.toArray().map(v=>+v.toFixed(3)),max:b.max.toArray().map(v=>+v.toFixed(3)),size:z.toArray().map(v=>+v.toFixed(3)),verts:bfVerts(bandFocus)}},
   reset:()=>{bandFocus=null;resetView()},
-  /* v232: opening or closing a panel changes the free strip, so the part is re-framed in place */
   reframe:()=>{const focus=iso||pick;if(!focus)return false;
    const box=new THREE.Box3().setFromObject(focus),t=box.getCenter(new THREE.Vector3());
    const r=box.getSize(new THREE.Vector3()).length();
    const d=Math.max(frameD||cam.position.distanceTo(ctl.target),fitDistance(r)),dir=cam.position.clone().sub(ctl.target).normalize();
-   const fo=frameOffset(d),aim=t.clone();aim.x-=fo.x;aim.y-=fo.y;
+   baseT=t.clone();const fo=frameOffset(d),aim=baseT.clone();aim.x-=fo.x;aim.y-=fo.y;
    goal={t:aim,p:aim.clone().add(dir.multiplyScalar(d))};return true},
   onSelect:f=>{selSubs.push(f);return selSubs.length},
   onLayers:f=>{laySubs.push(f);return laySubs.length},
-  /* v232: the layers panel drives the same five layers the bottom bar drives */
   setOpacity:(k,v)=>{if(!(k in want))return false;const x=Math.max(0,Math.min(1,+v||0));want[k]=x;
    const b=document.querySelector('#sheet [data-t="'+k+'"]');if(b)b.setAttribute("aria-pressed",x>0?"true":"false");
    laySubs.forEach(f=>{try{f()}catch(e){}});pubScene();return true},
@@ -1106,7 +1194,6 @@ project:(az,el,name,key,pad)=>{
    const b=document.querySelector('#sheet [data-t="'+x+'"]');if(b)b.setAttribute("aria-pressed",x===k?"true":"false")});
    laySubs.forEach(f=>{try{f()}catch(e){}});pubScene();return true}
  };
- /* v243: seed the record with what the screen already shows, so a tool opened first is never blind */
  /* v259: the seed keeps an organ the record already holds. Opening the organ sheet from a search hit
     starts the 3D engine, and the seed used to write organ:null there, which left the sheet with no
     picture on that route while the tap route (engine already up) showed one. */
@@ -1124,7 +1211,6 @@ project:(az,el,name,key,pad)=>{
  ctl.addEventListener("change",markDirty);
  (function tick(now){requestAnimationFrame(tick);const raw=Math.min(.5,(now-last)/1000||0),dt=Math.min(raw,.05);last=now||last;if(paused)return;if(screen==="home"){last=now||last;return}
  let work=dirty||!!goal||ctl.autoRotate||sv>0||!!bandFocus||slicing||measuring;dirty=false;
-  /* v232: the move is timed in seconds, not in frames, so a slow device arrives just as fast */
   if(goal){/* v239: one duration-based ease instead of a per-frame lerp, so a move starts slow
    and settles in about 700 ms without overshoot. Reduced motion snaps in one frame. */
   const tnow=now||performance.now();
@@ -1145,10 +1231,8 @@ project:(az,el,name,key,pad)=>{
    const headBone=(l==="skeleton")&&/^(skull|mandible)$/.test(o.name||"");
    const muscleView=!focus&&!iso&&want.muscles>0&&!(want.skin>0);
    const t2=headBone&&muscleView?1:to;
-   /* v232: the fade is timed in seconds too, so isolation completes on a slow device */
    if(Math.abs(t2-m.opacity)>0.003)work=true;
    m.opacity+=(t2-m.opacity)*Math.min(1,(raw||0)*7.2);o.visible=m.opacity>.02;m.depthWrite=m.opacity>.9;o.renderOrder=focusOn(o)?0:1;
-   /* v240: solid layers leave the transparent pass, which is most of the fill cost on a phone */
    if(t2>=0.999&&m.opacity>0.995){if(m.transparent){m.transparent=false;m.needsUpdate=true}}
    else if(!m.transparent){m.transparent=true;m.needsUpdate=true}
    m.emissive.setHex(focusOn(o)?(document.documentElement.classList.contains("day")?0x2e7f98:0x1f5f74):0)});
@@ -1159,7 +1243,6 @@ project:(az,el,name,key,pad)=>{
   line.style.display=sv>0&&!bandFocus?"block":"none";line.style.top=Math.min(sv,.995)*innerHeight+"px"})()}
 let started=null;
 function begin(){if(!started)started=start().catch(e=>{console.error(e);const m=$("msg");if(m){m.style.display="";m.dataset.t="fail";m.textContent=t("fail")}throw e});return started}
-/* v240: one door to the 3D body, opened by whatever needs it first */
 function need3D(){if(!started){const m=$("msg");if(m){m.style.display="";m.dataset.t="loading";m.textContent=t("loading")}}
  return begin().then(()=>{started=started||Promise.resolve();return true})}
 /* the still steps aside the moment the real model has drawn its first frame */
@@ -1194,7 +1277,6 @@ const GROUP_MENU={
  b.lastChild.textContent=c.t;b.lastChild.dataset.en=c.t;b.dataset.group=c.k;
  b.onclick=()=>{showMenu(false);openGroup(c.k)};$("bubbles").append(b)});
 window.__radieyeT=t;
-/* v284: the build line, readable on a phone without dev tools */
 (function(){var m=document.getElementById("menu");if(!m)return;var p=document.createElement("p");p.id="buildstamp";p.textContent="Build "+(window.RADIEYE_BUILD||"unknown");p.style.cssText="margin:8px 14px 14px;font-size:10.5px;line-height:1.35;color:#7f96a3;letter-spacing:.02em";m.appendChild(p);})();
 function trAll(){Q("[data-en]").forEach(function(e){var en=e.dataset.en;e.textContent=(T[lang]&&T[lang][en])||en})}
 function openGroup(k){
@@ -1202,6 +1284,10 @@ function openGroup(k){
  const a=window.RadiEye3D;
  if(a&&a.parts&&a.parts().length){go("anat")}
  document.body.classList.add("tool");
+ /* The Body Lab sets an inline display:none on the drawer, so after one visit to the lab the group
+    panel opened invisible - the menu closed and nothing appeared, which read as the choice doing
+    nothing. The panel is shown again here, before anything is written into it. */
+ var drw=$("drawer");if(drw)drw.style.display="";
  const t=$("dtitle"),b=$("dbody"),c=$("dclose");
  if(t)t.textContent=(T[lang]&&T[lang][g.t])||g.t;
  if(c)c.onclick=()=>{document.body.classList.remove("tool");const r=$("read");if(r)r.textContent="";if(window.RadiEye3D&&window.RadiEye3D.reframe)window.RadiEye3D.reframe()};
@@ -1214,7 +1300,7 @@ function openGroup(k){
   trAll();
   b.querySelectorAll("[data-go-tool]").forEach(btn=>btn.onclick=()=>{
    const key=btn.getAttribute("data-go-tool");
-   if(key=="sex"){location.search="?sex="+(SEX=="male"?"female":"male");return}
+   if(key=="sex"){switchBody(SEX==="male"?"female":"male",false);return}
    if(window.RadiEyeTools&&window.RadiEyeTools[key]&&window.RadiEye3D){open_(key);return}
    document.body.classList.remove("tool");open_(key);
   });
@@ -1248,13 +1334,14 @@ if("serviceWorker" in navigator&&location.protocol!="file:"){
 <div id="fbroot">
   <button id="fblaunch" type="button" aria-expanded="false" aria-controls="fbpanel">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H8l-5 3 1.6-4.3A8 8 0 0 1 13 4a8 8 0 0 1 8 8Z"/><path d="M9 11h.01M13 11h.01M17 11h.01"/></svg>
-    <span>Help</span>
+    <span data-en="Help">Help</span>
   </button>
   <section id="fbpanel" role="dialog" aria-label="RadiEye help" hidden></section>
 </div>
+<script src="./js/backend-config.js"></script>
+<script src="./js/backend.js"></script>
 <script src="./js/feedback.js" defer></script>
 <script>
-/* v366: the note that goes with the fallback above. */
 (function () {
   if (!(document.currentScript && true)) {}
   var m = /[?&]sex=(male|female)\b/.exec(location.search) || [];
@@ -1318,7 +1405,7 @@ if("serviceWorker" in navigator&&location.protocol!="file:"){
     margin:0;padding:0 6px env(safe-area-inset-bottom,0px);display:flex;align-items:stretch;gap:2px;
     overflow-x:auto;border-top:1px solid var(--line);border-radius:0 22px 0 0;background:var(--bg);z-index:7}
   #labnav .tool{flex:0 0 auto;height:100%;display:flex;flex-direction:column;align-items:center;
-    justify-content:center;gap:3px;font-size:9.5px}
+    justify-content:center;gap:3px;font-size:10px}
   #labnav .tool .ic{width:22px;height:22px}
   /* the sheet: shut until a mode is tapped, then it comes up over the model with its own scroll */
   #labmain{position:absolute;left:0;right:0;bottom:calc(56px + env(safe-area-inset-bottom,0px));
@@ -1329,17 +1416,12 @@ if("serviceWorker" in navigator&&location.protocol!="file:"){
     bottom:calc(62px + env(safe-area-inset-bottom,0px));z-index:8}
 }
 
-/* v358: back is a gesture on a phone. The visible "Back to model" controls came out - the frame's
-   own header, the drawer's, and the lab's arrow - and the way back is a swipe in from the edge.
-   The strip is 22px and only arms when there is something to go back to; a pointer that starts
-   there is swallowed so the body does not start turning under the swipe, and a vertical drag in
-   the strip is released at once so the page still scrolls. The armed edge follows the document's
-   direction: the start edge, left in English, right in Arabic. */
+/* The way back is visible on a phone. The flick does not work on his device and it was the only way
+   out once these controls were hidden, so all three are back: the tool frame's header button, the
+   group panel's, and the lab's arrow. The mode strip sits to the right of the arrow, as on the
+   desktop. The flick gesture is untouched. */
 @media (max-width:820px){
-  body.frtool #fx{display:none}
-  #dclose{display:none}
-  #labback{display:none}
-  #labnav{left:0;border-radius:22px 22px 0 0}
+  #labnav{left:56px;border-radius:0 22px 0 0}
 }
 </style>
 <script>
@@ -1432,4 +1514,5 @@ addEventListener("message", function (e) {
   if (e.data && e.data.type === "radieye-back") { var x = document.getElementById("fx"); if (x) x.click(); }
 });
 </script>
+<script src="./js/share-state.js" defer></script>
 </body></html>

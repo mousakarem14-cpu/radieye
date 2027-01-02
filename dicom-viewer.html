@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="radieye-build" content="v371 · 2026-12-31 16:04 UTC · 3ceb755">
-<script>window.RADIEYE_BUILD="v371 · 2026-12-31 16:04 UTC · 3ceb755";</script>
+  <meta name="radieye-build" content="v400 · 2027-01-01 · unified Arabic dicts & regenerated glossary">
+<script>window.RADIEYE_BUILD="v400 · 2027-01-01 · unified Arabic dicts & regenerated glossary";</script>
 <title>RadiEye — Local DICOM Viewer</title>
   <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
   <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
@@ -57,95 +57,195 @@
     .badge { display:inline-block; padding:1px 8px; border-radius:999px; border:1px solid rgba(94,234,212,.35); color:var(--acc); font-size:10px;
              max-width:100%; white-space:normal; line-height:1.6; text-align:center; overflow-wrap:anywhere; }
       .drop:not(.hide) ~ .hud-b { display:none; }
-  </style>
+    /* Latin runs inside the Arabic layout: a DICOM tag, a transfer syntax, a file extension or a
+     measurement needs its own direction, or the full stop and the brackets move to the wrong end
+     of the line. Isolation, not alignment: the value keeps its own reading order. */
+  html[lang="ar"] #meta-kv span:nth-child(even),
+  html[lang="ar"] .badge,
+  html[lang="ar"] #codec-badge,
+  html[lang="ar"] #hud-l,
+  html[lang="ar"] #hud-r,
+  html[lang="ar"] #meas-out,
+  html[lang="ar"] .ltr { direction: ltr; unicode-bidi: isolate; }
+  /* a Latin run that wraps: an inline-block is its own formatting context, so it breaks inside itself
+     in LTR order and never carries the Arabic sentence's full stop to the front of the next line */
+  html[lang="ar"] .ltr-run { display: inline-block; direction: ltr; unicode-bidi: isolate; max-width: calc(100% - 1.2em); }
+</style>
   <script>try{var _t=localStorage.getItem("radieye_theme");if(_t==="light"||_t==="day"){document.documentElement.classList.add("day");document.documentElement.setAttribute("data-theme","light");}}catch(e){}</script>
+<link rel="stylesheet" href="./css/00-tokens.css">
 </head>
 <body>
   <header>
     <div class="brand">
-      <a href="./index.html">← RadiEye</a>
-      <strong style="font-size:14px">Local DICOM Viewer</strong>
+      <a href="./index.html" data-ar="RadiEye ←">← RadiEye</a>
+      <strong style="font-size:14px" data-ar="عارض DICOM المحلي">Local DICOM Viewer</strong>
       <span class="badge" id="codec-badge">Uncompressed + RLE</span>
     </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-      <label class="btn acc" for="dcm-file">Open .dcm files</label>
+      <button class="btn" id="lang-btn" type="button" aria-label="Language">AR / EN</button>
+      <label class="btn acc" for="dcm-file" data-ar="افتح ملفات .dcm">Open .dcm files</label>
       <input id="dcm-file" type="file" multiple accept=".dcm,application/dicom" class="hide">
-      <button class="btn" id="btn-anon" type="button" aria-pressed="true">Anonymized: ON</button>
-      <button class="btn" id="btn-measure" type="button" aria-pressed="false">Measure</button>
+      <button class="btn" id="btn-anon" type="button" aria-pressed="true" data-ar="إخفاء الهوية: مفعّل">Anonymized: ON</button>
+      <button class="btn" id="btn-measure" type="button" aria-pressed="false" data-ar="قياس">Measure</button>
       <button class="btn" id="btn-roi" type="button" aria-pressed="false">ROI</button>
       <button class="btn" id="btn-rl" type="button" aria-pressed="false">R/L</button>
-      <button class="btn" id="btn-note" type="button" aria-pressed="false">Note</button>
-      <button class="btn" id="btn-invert" type="button" aria-pressed="false">Invert</button>
-      <button class="btn" id="btn-reset" type="button">Reset</button>
+      <button class="btn" id="btn-note" type="button" aria-pressed="false" data-ar="ملاحظة">Note</button>
+      <button class="btn" id="btn-invert" type="button" aria-pressed="false" data-ar="عكس">Invert</button>
+      <button class="btn" id="btn-reset" type="button" data-ar="إعادة الضبط">Reset</button>
     </div>
   </header>
   <div class="warnbar">
-    <span>100% local in your browser — files are never uploaded or saved. Supports uncompressed DICOM Part 10, RLE Lossless, &amp; native 8-bit JPEG Baseline, with adapter hooks for JPEG Lossless / JPEG 2000.</span>
-    <span>Educational use only; not for clinical diagnosis.</span>
+    <span data-ar-html="<span dir=&quot;ltr&quot;>100%</span> محلي في متصفحك — لا تُرفع الملفات ولا تُحفظ. يدعم <span dir=&quot;ltr&quot;>DICOM Part 10</span> غير المضغوط، و<span dir=&quot;ltr&quot;>RLE Lossless</span>، و<span dir=&quot;ltr&quot;>JPEG Baseline</span> (8-bit)، مع وصلات لمحلّلات <span dir=&quot;ltr&quot;>JPEG Lossless / JPEG 2000</span>.">100% local in your browser — files are never uploaded or saved. Supports uncompressed DICOM Part 10, RLE Lossless, &amp; native 8-bit JPEG Baseline, with adapter hooks for JPEG Lossless / JPEG 2000.</span>
+    <span data-ar="للاستخدام التعليمي فقط؛ ليس للتشخيص السريري.">Educational use only; not for clinical diagnosis.</span>
   </div>
   <div id="err-bar" class="err" role="alert" style="padding:0 14px;background:rgba(248,113,113,.12);border-bottom:1px solid rgba(248,113,113,.3);display:none"><span id="err"></span></div>
   <main>
     <section class="stage" id="stage">
       <div class="drop" id="drop">
-        <strong style="color:var(--txt);font-size:15px">Drop one or more <code>.dcm</code> files here</strong>
-        <span style="font-size:12px">Multi-file series are sorted automatically by Image Position (Z) / Slice Location / Instance Number.</span>
+        <strong style="color:var(--txt);font-size:var(--fs-reading)" data-ar="أفلت ملفًا أو أكثر">Drop one or more <code>.dcm</code data-ar="هنا"> files here</strong>
+        <span style="font-size:12px" data-ar-html="تُرتَّب السلاسل متعددة الملفات تلقائيًا حسب موضع الصورة <bdi dir=&quot;ltr&quot;>(Z)</bdi> ثم موضع المقطع ثم رقم النسخة.">Multi-file series are sorted automatically by Image Position (Z) / Slice Location / Instance Number.</span>
         </div>
       <canvas id="cv" class="hide"></canvas>
       <div class="hud" id="hud-l"></div>
       <div class="hud-r" id="hud-r"></div>
-      <div class="hud-b" id="hud-b">Scroll: slices · Shift+Drag / Right-Drag: WW/WL · 1/2/3: Axial/Coronal/Sagittal · Space: Cine</div>
+      <div class="hud-b" id="hud-b" data-ar-html="التمرير: المقاطع · <span dir=&quot;ltr&quot;>Shift</span>+السحب أو السحب بالزر الأيمن: النافذة والمستوى · <span dir=&quot;ltr&quot;>1/2/3</span>: محوري/إكليلي/سهمي · <span dir=&quot;ltr&quot;>Space</span>: العرض المتتابع">Scroll: slices · Shift+Drag / Right-Drag: WW/WL · 1/2/3: Axial/Coronal/Sagittal · Space: Cine</div>
     </section>
     <aside>
       <div class="card">
-        <h3>Plane (MPR)</h3>
+        <h3 data-ar="المستوى (MPR)">Plane (MPR)</h3>
         <div class="presets" id="plane-btns">
-          <button class="btn" type="button" data-plane="axial" aria-pressed="true" disabled>Axial</button>
-          <button class="btn" type="button" data-plane="coronal" aria-pressed="false" disabled>Coronal</button>
-          <button class="btn" type="button" data-plane="sagittal" aria-pressed="false" disabled>Sagittal</button>
+          <button class="btn" type="button" data-plane="axial" aria-pressed="true" disabled data-ar="محوري">Axial</button>
+          <button class="btn" type="button" data-plane="coronal" aria-pressed="false" disabled data-ar="إكليلي">Coronal</button>
+          <button class="btn" type="button" data-plane="sagittal" aria-pressed="false" disabled data-ar="سهمي">Sagittal</button>
         </div>
-        <p class="hint" id="mpr-hint">Load 2+ aligned slices with matching dimensions to enable Coronal &amp; Sagittal MPR views.</p>
+        <p class="hint" id="mpr-hint" data-ar="حمّل مقطعين متوائمين أو أكثر بنفس الأبعاد لتفعيل المستويين الإكليلي والسهمي.">Load 2+ aligned slices with matching dimensions to enable Coronal &amp; Sagittal MPR views.</p>
       </div>
       <div class="card">
-        <h3>Slice &amp; Cine</h3>
-        <div class="row"><span>Slice</span><span id="sl-lbl">0 / 0</span></div>
+        <h3 data-ar="المقطع والعرض المتتابع">Slice &amp; Cine</h3>
+        <div class="row"><span data-ar="المقطع">Slice</span><span id="sl-lbl">0 / 0</span></div>
         <input id="sl-range" type="range" min="0" max="0" value="0" disabled>
         <div class="presets">
-          <button class="btn" id="btn-cine" type="button" aria-pressed="false" disabled>Play Cine</button>
+          <button class="btn" id="btn-cine" type="button" aria-pressed="false" disabled data-ar="تشغيل متتابع">Play Cine</button>
           <span class="row" style="margin:0;align-items:center;gap:6px"><small style="color:var(--mut)">FPS</small><input id="cine-fps" type="range" min="1" max="15" value="6" style="width:72px"></span>
         </div>
       </div>
       <div class="card">
-        <h3>Window / Level (WW / WL)</h3>
-        <div class="row"><span>Window Width (WW)</span><span id="ww-v">—</span></div>
+        <h3 data-ar="النافذة والمستوى (WW / WL)">Window / Level (WW / WL)</h3>
+        <div class="row"><span data-ar="عرض النافذة (WW)">Window Width (WW)</span><span id="ww-v">—</span></div>
         <input id="ww-r" type="range" min="1" max="4000" value="400" disabled>
-        <div class="row" style="margin-top:6px"><span>Window Level (WL)</span><span id="wl-v">—</span></div>
+        <div class="row" style="margin-top:6px"><span data-ar="مستوى النافذة (WL)">Window Level (WL)</span><span id="wl-v">—</span></div>
         <input id="wl-r" type="range" min="-1200" max="2000" value="40" disabled>
         <div class="presets">
-          <button class="btn" type="button" data-pww="400" data-pwl="40">Soft tissue</button>
-          <button class="btn" type="button" data-pww="1500" data-pwl="-600">Lung</button>
-          <button class="btn" type="button" data-pww="2000" data-pwl="400">Bone</button>
-          <button class="btn" type="button" data-pww="80" data-pwl="40">Brain</button>
+          <button class="btn" type="button" data-pww="400" data-pwl="40" data-ar="الأنسجة الرخوة">Soft tissue</button>
+          <button class="btn" type="button" data-pww="1500" data-pwl="-600" data-ar="الرئة">Lung</button>
+          <button class="btn" type="button" data-pww="2000" data-pwl="400" data-ar="العظم">Bone</button>
+          <button class="btn" type="button" data-pww="80" data-pwl="40" data-ar="المخ">Brain</button>
           <!-- v300: two presets for the two questions students actually ask of a scan. Liver is the
                narrow abdominal soft-tissue window that shows hepatic parenchyma against fat; Stroke is
                the narrow brain window used to look for early ischaemic change on a non-contrast head CT.
                Both are conventional starting points, not settings that make a diagnosis. -->
-          <button class="btn" type="button" data-pww="150" data-pwl="30">Liver</button>
-          <button class="btn" type="button" data-pww="40" data-pwl="40">Stroke</button>
+          <button class="btn" type="button" data-pww="150" data-pwl="30" data-ar="الكبد">Liver</button>
+          <button class="btn" type="button" data-pww="40" data-pwl="40" data-ar="السكتة الدماغية">Stroke</button>
         </div>
       </div>
       <div class="card">
-        <h3>Measurement</h3>
-        <p id="meas-out" style="margin:0;font-size:12px;color:var(--mut)">Toggle <b>Measure</b> (2 points) or <b>ROI</b> (2 corners for Mean/Min/Max/SD).</p>
+        <h3 data-ar="القياس">Measurement</h3>
+        <p id="meas-out" style="margin:0;font-size:12px;color:var(--mut)" data-ar="تبديل">Toggle <b data-ar="قياس">Measure</b> (2 points) or <b>ROI</b> (2 corners for Mean/Min/Max/SD).</p>
       </div>
       <div class="card">
-        <h3>Study metadata</h3>
-        <div class="kv" id="meta-kv"><span>Status</span><span>No file loaded</span></div>
+        <h3 data-ar="بيانات الدراسة">Study metadata</h3>
+        <div class="kv" id="meta-kv"><span data-ar="الحالة">Status</span><span data-ar="لا يوجد ملف محمّل">No file loaded</span></div>
       </div>
     </aside>
   </main>
 
   <script src="./vendor/dicom/codec-loader.js"></script>
   <script>
+
+  /* Arabic chrome for this page. Units, tag names and abbreviations stay English: kVp, mAs, HU, WW/WL,
+     DICOM, MPR, ROI, R/L, FPS. The language is the site's own preference, so this page reads and
+     writes the same radieye_lang key the landing uses and does not start a second one. */
+  const CHROME_AR = {
+      "Local DICOM Viewer": "عارض DICOM المحلي",
+      "Open .dcm files": "افتح ملفات .dcm",
+      "Anonymized: ON": "إخفاء الهوية: مفعّل",
+      "Anonymized: OFF": "إخفاء الهوية: متوقف",
+      "Measure": "قياس",
+      "Note": "ملاحظة",
+      "Invert": "عكس",
+      "Reset": "إعادة الضبط",
+      "Plane (MPR)": "المستوى (MPR)",
+      "Axial": "محوري",
+      "Coronal": "إكليلي",
+      "Sagittal": "سهمي",
+      "Slice & Cine": "المقطع والعرض المتتابع",
+      "Play Cine": "تشغيل متتابع",
+      "Pause Cine": "إيقاف مؤقت",
+      "Window / Level (WW / WL)": "النافذة والمستوى (WW / WL)",
+      "Window Width (WW)": "عرض النافذة (WW)",
+      "Window Level (WL)": "مستوى النافذة (WL)",
+      "Soft tissue": "الأنسجة الرخوة",
+      "Lung": "الرئة",
+      "Bone": "العظم",
+      "Brain": "المخ",
+      "Liver": "الكبد",
+      "Stroke": "السكتة الدماغية",
+      "Measurement": "القياس",
+      "Study metadata": "بيانات الدراسة",
+      "Status": "الحالة",
+      "No file loaded": "لا يوجد ملف محمّل",
+      "Drop one or more": "أفلت ملفًا أو أكثر",
+      "files here": "هنا",
+      "Slice": "المقطع",
+      "Toggle": "تبديل",
+      "3D Sync View ↗": "العرض المتزامن ثلاثي الأبعاد ↗",
+      "← RadiEye": "RadiEye ←"
+  };
+  const chromeOrig = new Map();
+  function chromeCollect() {
+    const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    let n;
+    while ((n = w.nextNode())) {
+      const el = n.parentElement;
+      if (!el || el.closest("script,style,[dir=ltr]")) continue;
+      const t = n.nodeValue.trim();
+      if (t && CHROME_AR[t] && !chromeOrig.has(n)) chromeOrig.set(n, n.nodeValue);
+    }
+  }
+  function chromeApply() {
+    const ar = document.documentElement.getAttribute("lang") === "ar";
+    document.querySelectorAll("[data-ar]").forEach((el) => {
+      if (!el.dataset.en) el.dataset.en = el.textContent;
+      el.textContent = ar ? el.dataset.ar : el.dataset.en;
+    });
+    /* a Latin run inside an Arabic line needs its own ltr island, or the full stop and the
+       brackets land on the wrong side of the sentence */
+    document.querySelectorAll("[data-ar-html]").forEach((el) => {
+      if (!el.dataset.enHtml) el.dataset.enHtml = el.innerHTML;
+      el.innerHTML = ar ? el.dataset.arHtml : el.dataset.enHtml;
+    });
+    if (ar && !chromeOrig.size) chromeCollect();
+    chromeOrig.forEach((orig, node) => {
+      const t = orig.trim();
+      node.nodeValue = ar ? orig.replace(t, CHROME_AR[t]) : orig;
+    });
+    document.documentElement.setAttribute("dir", ar ? "rtl" : "ltr");
+    const b = document.getElementById("lang-btn");
+    if (b) b.setAttribute("aria-pressed", String(ar));
+  }
+  (function () {
+    let want = "en";
+    try { want = localStorage.getItem("radieye_lang") === "ar" ? "ar" : "en"; } catch (e) {}
+    document.documentElement.setAttribute("lang", want);
+    const b = document.getElementById("lang-btn");
+    if (b) b.onclick = () => {
+      const next = document.documentElement.getAttribute("lang") === "ar" ? "en" : "ar";
+      document.documentElement.setAttribute("lang", next);
+      try { localStorage.setItem("radieye_lang", next); } catch (e) {}
+      chromeApply();
+    };
+    chromeApply();
+  })();
     (function () {
       const LONG_VRS = new Set(["OB", "OD", "OF", "OL", "OV", "OW", "SQ", "UC", "UN", "UR", "UT"]);
       const COMPRESSED_TS = {
@@ -436,6 +536,7 @@
       }
 
       function renderMeta(s) {
+        const HIDDEN = document.documentElement.lang === "ar" ? "مخفي" : "Hidden";
         const rows = [
           ["Modality", s.meta.modality],
           ["Transfer Syntax", s.meta.ts],
@@ -443,11 +544,11 @@
           ["Size", `${s.cols} × ${s.rows}`],
           ["Slice thickness", s.meta.thickness === "—" ? "—" : `${s.meta.thickness} mm`],
           ["Pixel spacing", s.spacingX ? `${s.spacingX.toFixed(2)} × ${(s.spacingY || s.spacingX).toFixed(2)} mm` : "—"],
-          ["Study", s.meta.study],
-          ["Series", s.meta.series],
-          ["Date", s.meta.date],
-          ["Patient", anon ? "Anonymized" : s.meta.patientName],
-          ["Patient ID", anon ? "Hidden" : s.meta.patientId]
+          ["Study", anon ? HIDDEN : (s.meta.study || "—")],
+          ["Series", anon ? HIDDEN : (s.meta.series || "—")],
+          ["Date", anon ? HIDDEN : (s.meta.date || "—")],
+          ["Patient", anon ? (document.documentElement.lang === "ar" ? "مجهول الهوية" : "Anonymized") : s.meta.patientName],
+          ["Patient ID", anon ? (document.documentElement.lang === "ar" ? "مخفي" : "Hidden") : s.meta.patientId]
         ];
         $("meta-kv").innerHTML = rows.map(([k, v]) => `<span>${escHtml(k)}</span><span>${escHtml(v)}</span>`).join("");
       }
@@ -624,7 +725,7 @@
           $("mpr-hint").textContent = `MPR ready: ${volCols}×${volRows}×${volDepth} volume.`;
         } else {
           volSpacingZ = null;
-          $("mpr-hint").textContent = "Load 2+ aligned slices with matching dimensions to enable Coronal & Sagittal MPR views.";
+          $("mpr-hint").textContent = document.documentElement.lang === "ar" ? "حمّل مقطعين متوائمين أو أكثر بنفس الأبعاد لتفعيل المستويين الإكليلي والسهمي." : "Load 2+ aligned slices with matching dimensions to enable Coronal & Sagittal MPR views.";
         }
         document.querySelectorAll("#plane-btns button").forEach((b) => {
           const p = b.dataset.plane;
@@ -772,5 +873,6 @@
     })();
   </script>
 
+<script src="./js/dicom-sync.js" defer></script>
 </body>
 </html>

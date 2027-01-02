@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="radieye-build" content="v371 · 2026-12-31 16:04 UTC · 3ceb755">
-<script>window.RADIEYE_BUILD="v371 · 2026-12-31 16:04 UTC · 3ceb755";</script>
+<meta name="radieye-build" content="v400 · 2027-01-01 · unified Arabic dicts & regenerated glossary">
+<script>window.RADIEYE_BUILD="v400 · 2027-01-01 · unified Arabic dicts & regenerated glossary";</script>
 <title>Rights, sources and review · RadiEye</title>
 <meta name="description" content="Every picture, model and written source on RadiEye: where each came from, its licence, and what is still not established.">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
@@ -52,7 +52,7 @@
 
 /* This page is a document, not the app shell, so it scrolls as one column. */
 html, body { height: auto; overflow: auto; }
-body { background: var(--bg); color: var(--txt); font: 15px/1.62 "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+body { background: var(--bg); color: var(--txt); font: var(--fs-reading)/1.62 "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
 [dir="rtl"], .r-ar { font-family: "IBM Plex Sans Arabic", "Inter", system-ui, sans-serif; }
 .r-wrap { max-width: 760px; margin: 0 auto; padding: 0 16px 72px; }
 a { color: var(--acc2); text-decoration: none; overflow-wrap: anywhere; }
@@ -60,21 +60,21 @@ a:hover { text-decoration: underline; }
 .r-top { position: sticky; top: 0; z-index: 9; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 0; background: var(--bg); border-bottom: 1px solid var(--line); }
 .r-back { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: 14px; color: var(--acc2); }
 .r-theme { display: flex; gap: 6px; }
-.r-tbtn { font: inherit; font-size: 12px; padding: 6px 11px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--mut); }
+.r-tbtn { font: inherit; font-size: 12px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--mut); }
 .r-tbtn[aria-pressed="true"] { background: var(--acc); border-color: var(--acc); color: #0b1016; font-weight: 700; }
-h1 { font-size: 25px; line-height: 1.25; margin: 22px 0 8px; letter-spacing: -0.01em; }
+h1 { font-size: 25px; line-height: 1.25; margin: 24px 0 8px; letter-spacing: -0.01em; }
 h2 { font-size: 19px; line-height: 1.3; margin: 0 0 10px; }
-h3 { font-size: 15px; margin: 0 0 6px; }
+h3 { font-size: var(--fs-reading); margin: 0 0 6px; }
 p { margin: 0 0 10px; }
-.r-lede { color: var(--mut); font-size: 15px; margin-bottom: 18px; }
+.r-lede { color: var(--mut); font-size: var(--fs-reading); margin-bottom: 20px; }
 .r-eyebrow { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--acc); margin: 0 0 6px; font-weight: 600; }
 section { margin: 30px 0 0; scroll-margin-top: 60px; }
-.r-card { background: var(--bg2); border: 1px solid var(--line); border-radius: 16px; padding: 14px 15px; }
+.r-card { background: var(--bg2); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; }
 .r-owner { border-color: var(--acc); }
 .r-ar { direction: rtl; text-align: right; font-size: 14px; color: var(--txt); }
 .r-small { font-size: 13px; color: var(--mut); }
 .r-stats { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 4px; }
-.r-stat { border: 1px solid var(--line); border-radius: 12px; padding: 7px 11px; font-size: 12px; color: var(--mut); }
+.r-stat { border: 1px solid var(--line); border-radius: 12px; padding: 7px 12px; font-size: 12px; color: var(--mut); }
 .r-stat b { display: block; color: var(--txt); font-size: 16px; line-height: 1.2; }
 .r-gap { border-left: 3px solid var(--warn); margin: 0 0 12px; }
 .r-gap h3 { color: var(--warn); }
@@ -83,21 +83,21 @@ section { margin: 30px 0 0; scroll-margin-top: 60px; }
 .r-chip.warn { border-color: var(--warn); color: var(--warn); }
 .r-chip.bad { border-color: var(--bad); color: var(--bad); }
 .r-chip.acc { border-color: var(--acc); color: var(--acc); }
-.r-row { padding: 11px 0; border-top: 1px solid var(--line); }
+.r-row { padding: 12px 0; border-top: 1px solid var(--line); }
 .r-row:first-child { border-top: 0; }
 .r-row-t { font-weight: 600; margin: 0 0 3px; font-size: 14px; }
-.r-row-c { margin: 0 0 4px; font-size: 13.5px; color: var(--txt); opacity: .92; }
+.r-row-c { margin: 0 0 4px; font-size: 14px; color: var(--txt); opacity: .92; }
 .r-row-m { margin: 0; font-size: 12.5px; color: var(--mut); }
 .r-row-m .sep { opacity: .55; padding: 0 4px; }
 .r-row-t a, .r-row-c a { text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 2px; }
 .r-jump { display: flex; flex-wrap: wrap; gap: 7px; margin: 14px 0 0; }
-.r-jump a { font-size: 12.5px; padding: 5px 11px; border: 1px solid var(--line); border-radius: 999px; color: var(--acc2); }
+.r-jump a { font-size: 12.5px; padding: 5px 12px; border: 1px solid var(--line); border-radius: 999px; color: var(--acc2); }
 .r-jump a:hover { text-decoration: none; border-color: var(--acc); }
 .r-org { margin: 0 0 6px; font-size: 12px; color: var(--acc); font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
-.r-group { margin: 0 0 18px; }
-.r-search { width: 100%; font: inherit; font-size: 14px; padding: 11px 13px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg2); color: var(--txt); margin: 0 0 6px; }
+.r-group { margin: 0 0 20px; }
+.r-search { width: 100%; font: inherit; font-size: 14px; padding: 12px 13px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg2); color: var(--txt); margin: 0 0 6px; }
 .r-count { font-size: 12.5px; color: var(--mut); margin: 0 0 12px; }
-details.r-det { border-top: 1px solid var(--line); padding: 9px 0; }
+details.r-det { border-top: 1px solid var(--line); padding: 10px 0; }
 details.r-det > summary { cursor: pointer; font-weight: 600; font-size: 14px; list-style: none; }
 details.r-det > summary::-webkit-details-marker { display: none; }
 details.r-det > summary::after { content: " +"; color: var(--mut); font-weight: 400; }

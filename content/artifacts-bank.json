@@ -1,0 +1,222 @@
+{
+  "schema": "radieye.artifacts-bank/v1",
+  "status": "educational-draft-for-review",
+  "items": [
+    {
+      "mod": "xray",
+      "name_en": "Quantum Mottle",
+      "name_ar": "التشويش الكمّي (Grainy noise)",
+      "cause_en": "Insufficient photon flux (low mAs).",
+      "fix_en": "Increase mAs appropriately (keep ALARA).",
+      "cause_ar": "قلة عدد الفوتونات (mAs منخفض).",
+      "fix_ar": "ارفع mAs بشكل مناسب ضمن حدود ALARA."
+    },
+    {
+      "mod": "xray",
+      "name_en": "Grid Cutoff",
+      "name_ar": "قصّ الشبكة (Grid cutoff)",
+      "cause_en": "Grid tilt, upside-down grid, or SID outside focal range.",
+      "fix_en": "Center tube precisely, align grid, match SID.",
+      "cause_ar": "ميل الشبكة أو وضعها مقلوبة أو مسافة SID خاطئة.",
+      "fix_ar": "وسّط الأنبوب وتأكد من اتجاه الشبكة ومسافة SID."
+    },
+    {
+      "mod": "xray",
+      "name_en": "Motion Blur",
+      "name_ar": "ضبابية الحركة",
+      "cause_en": "Patient breathing or voluntary movement during exposure.",
+      "fix_en": "Shorter exposure time (higher mA), clear breath-hold coaching.",
+      "cause_ar": "حركة المريض أو تنفسه أثناء التصوير.",
+      "fix_ar": "تقليل زمن التعرض وتدريب المريض على حبس النفس."
+    },
+    {
+      "mod": "xray",
+      "name_en": "Double Exposure",
+      "name_ar": "التعرض المزدوج",
+      "cause_en": "Exposing the same cassette/plate twice without readout.",
+      "fix_en": "Verify detector clearing / workflow lock.",
+      "cause_ar": "تصوير نفس اللوح مرتين قبل المسح.",
+      "fix_ar": "التأكد من تصفير الكاشف/قفل اللوح."
+    },
+    {
+      "mod": "ct",
+      "name_en": "Beam Hardening",
+      "name_ar": "تصلب الحزمة (Beam hardening)",
+      "cause_en": "Low-energy photons absorbed preferentially by dense bone/metal (dark streaks).",
+      "fix_en": "Dual-energy CT, higher kVp, MAR algorithms.",
+      "cause_ar": "امتصاص الفوتونات منخفضة الطاقة في العظم أو المعدن.",
+      "fix_ar": "رفع kVp أو استخدام CT مزدوج الطاقة وخوارزميات MAR."
+    },
+    {
+      "mod": "ct",
+      "name_en": "Ring Artifact",
+      "name_ar": "أثر الحلقة (Ring artifact)",
+      "cause_en": "Miscalibrated or faulty detector element in 3rd-gen CT.",
+      "fix_en": "Daily air calibration; service faulty detector.",
+      "cause_ar": "خلل أو سوء معايرة أحد عناصر الكاشف.",
+      "fix_ar": "معايرة الهواء اليومية وصيانة الكاشف."
+    },
+    {
+      "mod": "ct",
+      "name_en": "Partial Volume Effect",
+      "name_ar": "تأثير الحجم الجزئي",
+      "cause_en": "Two tissues of different density share one voxel.",
+      "fix_en": "Use thinner slices (0.6–1.25 mm).",
+      "cause_ar": "وجود نسيجين مختلفي الكثافة في نفس الفوكسل.",
+      "fix_ar": "استخدم شرائح أرق."
+    },
+    {
+      "mod": "ct",
+      "name_en": "Metal Streak Artifact",
+      "name_ar": "خطوط المعدن الشعاعية",
+      "cause_en": "Photon starvation around dental fillings or prostheses.",
+      "fix_en": "Metal artifact reduction (MAR), angle gantry, higher kVp.",
+      "cause_ar": "نقص الفوتونات حول المعادن والحشوات.",
+      "fix_ar": "تفعيل خوارزميات MAR وتعديل زاوية الجانتري."
+    },
+    {
+      "mod": "mri",
+      "name_en": "Aliasing (Wrap-Around)",
+      "name_ar": "الالتفاف (Wrap-around)",
+      "cause_en": "FOV smaller than body part along phase-encode direction.",
+      "fix_en": "Enlarge FOV, swap phase/frequency axis, add oversampling.",
+      "cause_ar": "مجال الرؤية أصغر من العضو في اتجاه ترميز الطور.",
+      "fix_ar": "وسّع FOV أو بدّل محوري الطور والتردد أو فعّل oversampling."
+    },
+    {
+      "mod": "mri",
+      "name_en": "Chemical Shift",
+      "name_ar": "الانزياح الكيميائي",
+      "cause_en": "Fat and water protons precess at slightly different frequencies (~3.5 ppm).",
+      "fix_en": "Increase receiver bandwidth or use fat suppression.",
+      "cause_ar": "اختلاف طفيف في تردد الدهون والماء.",
+      "fix_ar": "ارفع bandwidth أو فعّل كبت الدهون."
+    },
+    {
+      "mod": "mri",
+      "name_en": "Susceptibility Artifact",
+      "name_ar": "أثر القابلية المغناطيسية",
+      "cause_en": "Local B₀ distortion near air, metal, or hemorrhage.",
+      "fix_en": "Prefer spin-echo over gradient-echo, shorten TE, widen bandwidth.",
+      "cause_ar": "تشوّه محلي في المجال قرب المعادن أو الهواء أو النزف.",
+      "fix_ar": "استخدم spin-echo بدل gradient-echo وقلّل TE."
+    },
+    {
+      "mod": "mri",
+      "name_en": "Gibbs (Truncation) Ringing",
+      "name_ar": "حلقات غيبس (Truncation)",
+      "cause_en": "Abrupt signal boundaries undersampled in k-space.",
+      "fix_en": "Increase matrix size in phase-encoding direction.",
+      "cause_ar": "عدم كفاية العينات في k-space عند الحواف الحادة.",
+      "fix_ar": "ارفع دقة المصفوفة (matrix)."
+    },
+    {
+      "mod": "us",
+      "name_en": "Posterior Acoustic Shadowing",
+      "name_ar": "الظل الصوتي الخلفي",
+      "cause_en": "Strong attenuation/reflection from stones, bone, or air.",
+      "fix_en": "Diagnostic sign! Change window/angle to see deeper.",
+      "cause_ar": "انعكاس/امتصاص شديد خلف الحصوات أو العظم أو الهواء.",
+      "fix_ar": "علامة تشخيصية! غيّر الزاوية لفحص ما خلفها."
+    },
+    {
+      "mod": "us",
+      "name_en": "Posterior Acoustic Enhancement",
+      "name_ar": "التعزيز الصوتي الخلفي",
+      "cause_en": "Minimal attenuation through simple fluid (cyst, bladder).",
+      "fix_en": "Diagnostic sign confirming cystic/fluid nature; adjust TGC.",
+      "cause_ar": "مرور الموجات بأقل توهين عبر السوائل البسيطة.",
+      "fix_ar": "علامة تؤكد الطبيعة الكيسية/السائلة؛ اضبط TGC."
+    },
+    {
+      "mod": "us",
+      "name_en": "Reverberation Artifact",
+      "name_ar": "أثر التردد (Reverberation)",
+      "cause_en": "Multiple echoes bouncing between two strong reflectors (comet-tail / A-lines).",
+      "fix_en": "Reduce gain, change probe angle.",
+      "cause_ar": "ارتداد متكرر للموجات بين عاكسين قويين.",
+      "fix_ar": "قلّل الكسب (gain) وغيّر زاوية المجس."
+    },
+    {
+      "mod": "us",
+      "name_en": "Doppler Aliasing",
+      "name_ar": "انقلاب لون الدوبلر (Aliasing)",
+      "cause_en": "Flow velocity exceeds Nyquist limit (PRF/2).",
+      "fix_en": "Increase PRF/scale, lower Doppler frequency, shift baseline.",
+      "cause_ar": "سرعة الدم أعلى من حد نايكويست (PRF/2).",
+      "fix_ar": "ارفع مقياس PRF أو خفّض التردد أو حرّك الخط القاعدي."
+    },
+    {
+      "mod": "xray",
+      "name_en": "Moiré Pattern",
+      "name_ar": "نمط مواريه (خطوط متموجة)",
+      "cause_en": "Grid line frequency aligns closely with digital detector sampling frequency (or wrong grid orientation).",
+      "fix_en": "Orient grid lines perpendicular to the scan direction or use a grid with matched frequency.",
+      "cause_ar": "تداخل تردد خطوط الشبكة مع تردد أخذ العينات بالكاشف الرقمي أو اتجاه شبكة خاطئ.",
+      "fix_ar": "وجّه خطوط الشبكة عموديًا على اتجاه المسح أو استخدم شبكة بتردد متوافق."
+    },
+    {
+      "mod": "xray",
+      "name_en": "Backscatter Artifact",
+      "name_ar": "شائبة التشتت الخلفي",
+      "cause_en": "High-energy photons pass through the detector and scatter back from the wall/cassette holder, ghosting internal components.",
+      "fix_en": "Check lead backing, reduce unnecessary kVp/mAs, and collimate tightly.",
+      "cause_ar": "اختراق فوتونات عالية الطاقة للكاشف وارتدادها من الحامل الخلفي مسببة ظل مكونات داخلية.",
+      "fix_ar": "افحص التبطين الرصاصي، وقلل kVp/mAs الزائد، وحسّن التحجيم (Collimation)."
+    },
+    {
+      "mod": "ct",
+      "name_en": "Cone-Beam Artifact",
+      "name_ar": "شائبة الحزمة المخروطية",
+      "cause_en": "Divergent X-ray beam geometry in wide multi-detector CT scanners, prominent near skull base and diaphragm.",
+      "fix_en": "Use narrower collimation, lower pitch, or cone-beam reconstruction algorithms.",
+      "cause_ar": "تباعد حزمة الأشعة في أجهزة CT متعددة الكواشف العريضة خاصة عند قاعدة الجمجمة والحجاب الحاجز.",
+      "fix_ar": "استخدم تحجيمًا أضيق أو Pitch أقل أو خوارزميات إعادة بناء مخصصة."
+    },
+    {
+      "mod": "ct",
+      "name_en": "Helical (Windmill) Artifact",
+      "name_ar": "شائبة الطاحونة الحلزونية",
+      "cause_en": "Undersampling along the z-axis during high-pitch helical scanning at sharp density transitions (ribs/skull).",
+      "fix_en": "Lower the pitch or use thicker slice reconstruction / adaptive z-filtering.",
+      "cause_ar": "نقص أخذ العينات على المحور z عند استخدام Pitch مرتفع قرب تغيرات الكثافة الحادة.",
+      "fix_ar": "اخفض Pitch أو أعد بناء شرائح أسمك مع ترشيح تكيفي على المحور z."
+    },
+    {
+      "mod": "mri",
+      "name_en": "Motion (Ghosting) Artifact",
+      "name_ar": "شائبة الحركة (الأشباح)",
+      "cause_en": "Periodic or bulk patient movement (breathing, pulsatile vessels) appearing along the phase-encoding direction.",
+      "fix_en": "Use respiratory/cardiac gating, saturation bands, immobilization, or faster sequences.",
+      "cause_ar": "حركة المريض أو التنفس أو نبض الأوعية وتظهر على محور ترميز الطور (Phase-encoding).",
+      "fix_ar": "استخدم التزامن التنفسي/القلبي أو شرائط الإشباع أو تسلسلات أسرع."
+    },
+    {
+      "mod": "mri",
+      "name_en": "Zipper Artifact",
+      "name_ar": "شائبة السحّاب (Zipper)",
+      "cause_en": "External radiofrequency (RF) interference entering the magnet room (often an open door or unshielded electronics).",
+      "fix_en": "Close the RF-shielded door tightly and remove unapproved electronic devices.",
+      "cause_ar": "تداخل موجات راديوية خارجية تدخل غرفة الرنين (غالبًا باب مفتوح أو جهاز غير محجوب).",
+      "fix_ar": "أغلق باب الحجب الراديوي بإحكام وأزل أي أجهزة إلكترونية غير مصرح بها."
+    },
+    {
+      "mod": "us",
+      "name_en": "Mirror Image Artifact",
+      "name_ar": "شائبة الصورة المرآتية",
+      "cause_en": "Sound reflects off a strong specular reflector (e.g., diaphragm) creating a duplicated structure deep to the reflector.",
+      "fix_en": "Change transducer angle or acoustic window to verify the true anatomy.",
+      "cause_ar": "انعكاس الصوت عن عاكس قوي (مثل الحجاب الحاجز) فيظهر نسخ كاذب للبنية خلفه.",
+      "fix_ar": "غيّر زاوية المجس أو النافذة الصوتية للتحقق من التشريح الحقيقي."
+    },
+    {
+      "mod": "us",
+      "name_en": "Refraction (Edge Shadowing)",
+      "name_ar": "شائبة الانكسار (ظل الحواف)",
+      "cause_en": "Ultrasound beam bends at curved interfaces with different acoustic speeds, producing faint shadows along the edges of cysts/vessels.",
+      "fix_en": "Scan from an alternate angle so the beam hits the curved margin perpendicularly.",
+      "cause_ar": "انحناء شعاع الصوت عند حدود منحنية مختلفة السرعة مسببًا ظلالًا على حواف الأكياس أو الأوعية.",
+      "fix_ar": "افحص من زاوية أخرى بحيث يسقط الشعاع عموديًا على الحافة المنحنية."
+    }
+  ]
+}

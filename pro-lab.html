@@ -1,0 +1,1466 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <title>RadiEye Pro Lab — Positioning, Appropriateness, Report Trainer &amp; Sync</title>
+  <meta name="description" content="Interactive radiology training suite: Live Positioning & Beam Simulator, Appropriateness Decision Simulator, Satisfaction of Search & Report Scorer, Zero-Server Shareable State, and DICOM-to-3D Plane Sync.">
+  <style>
+    :root {
+      --bg: #0B0F17;
+      --bg2: #101724;
+      --surface: #141D2E;
+      --glass: rgba(15, 23, 36, 0.84);
+      --line: rgba(148, 163, 184, 0.16);
+      --line-s: rgba(34, 211, 238, 0.4);
+      --acc: #22D3EE;
+      --acc2: #67E8F9;
+      --acc-ink: #0b1016;
+      --txt: #E8F0F7;
+      --mut: #94A3B8;
+      --ok: #34D399;
+      --warn: #FBBF24;
+      --bad: #F87171;
+      --r: 14px;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: radial-gradient(circle at top right, #122036 0%, var(--bg) 52%);
+      color: var(--txt);
+      font-family: "IBM Plex Sans Arabic", "Inter", system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+      line-height: 1.55;
+    }
+    a { color: var(--acc2); }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 20px 16px 64px; }
+    header {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; padding-bottom: 16px; border-bottom: 1px solid var(--line); margin-bottom: 20px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .dot {
+      width: 12px; height: 12px; border-radius: 50%;
+      background: var(--acc); box-shadow: 0 0 18px rgba(34, 211, 238, 0.7);
+    }
+    .brand h1 { margin: 0; font-size: 1.25rem; letter-spacing: -0.01em; }
+    .brand small { display: block; color: var(--mut); font-size: 0.8rem; }
+    .hdr-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .btn, .pill {
+      appearance: none; border: 1px solid var(--line); background: var(--surface);
+      color: var(--txt); padding: 8px 13px; border-radius: 999px; font-size: 0.84rem;
+      font-weight: 600; cursor: pointer; text-decoration: none; display: inline-flex;
+      align-items: center; gap: 6px; transition: 150ms ease;
+    }
+    .btn:hover, .pill:hover { border-color: var(--line-s); background: #1a263b; }
+    .btn.primary { background: var(--acc); color: var(--acc-ink); border-color: transparent; }
+    .btn.primary:hover { background: var(--acc2); }
+    nav.tabs {
+      display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 20px;
+      scrollbar-width: thin;
+    }
+    nav.tabs button {
+      appearance: none; border: 1px solid var(--line); background: var(--bg2);
+      color: var(--mut); padding: 10px 16px; border-radius: 12px; font-size: 0.86rem;
+      font-weight: 600; cursor: pointer; white-space: nowrap; transition: 150ms ease;
+    }
+    nav.tabs button[aria-selected="true"] {
+      background: rgba(34, 211, 238, 0.14); color: var(--acc2); border-color: var(--line-s);
+    }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 16px; }
+    @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--r);
+      padding: 16px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    }
+    .card h2 { margin: 0 0 8px; font-size: 1.05rem; }
+    .card h3 { margin: 12px 0 6px; font-size: 0.94rem; color: var(--acc2); }
+    .mut { color: var(--mut); font-size: 0.86rem; }
+    label.field { display: block; margin-bottom: 12px; font-size: 0.86rem; }
+    .field-top { display: flex; justify-content: space-between; margin-bottom: 4px; }
+    .field-val { color: var(--acc2); font-family: "JetBrains Mono", monospace; font-size: 0.82rem; }
+    input[type="range"] { width: 100%; accent-color: var(--acc); }
+    select, textarea, input[type="text"] {
+      width: 100%; background: var(--bg2); color: var(--txt); border: 1px solid var(--line);
+      border-radius: 10px; padding: 10px 12px; font-family: inherit; font-size: 0.88rem;
+    }
+    select:focus, textarea:focus, input[type="text"]:focus { outline: none; border-color: var(--line-s); }
+    .alert {
+      border-radius: 10px; padding: 10px 12px; margin-top: 8px; font-size: 0.85rem;
+      border: 1px solid var(--line); background: var(--bg2);
+    }
+    .alert.ok { border-color: rgba(52, 211, 153, 0.45); background: rgba(52, 211, 153, 0.1); }
+    .alert.warn { border-color: rgba(251, 191, 36, 0.45); background: rgba(251, 191, 36, 0.1); }
+    .alert.bad { border-color: rgba(248, 113, 113, 0.45); background: rgba(248, 113, 113, 0.1); }
+    .stage {
+      background: #070b12; border: 1px solid var(--line); border-radius: 12px;
+      padding: 12px; display: flex; align-items: center; justify-content: center; min-height: 290px;
+    }
+    .stage img { max-width: 100%; max-height: 280px; border-radius: 8px; object-fit: contain; }
+    .choices { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .choice {
+      border: 1px solid var(--line); background: var(--bg2); color: var(--txt);
+      padding: 8px 12px; border-radius: 10px; cursor: pointer; font-size: 0.85rem; font-weight: 600;
+    }
+    .choice:hover { border-color: var(--line-s); }
+    .choice.picked-ok { border-color: var(--ok); background: rgba(52, 211, 153, 0.16); }
+    .choice.picked-bad { border-color: var(--bad); background: rgba(248, 113, 113, 0.16); }
+    .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0; }
+    .kpi {
+      background: var(--bg2); border: 1px solid var(--line); border-radius: 10px; padding: 10px;
+      text-align: center;
+    }
+    .kpi b { display: block; font-size: 1.05rem; color: var(--acc2); font-family: "JetBrains Mono", monospace; }
+    .kpi span { font-size: 0.74rem; color: var(--mut); }
+    .chip {
+      display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: 0.75rem;
+      margin: 2px 3px 2px 0; border: 1px solid var(--line); background: var(--bg2);
+    }
+    .chip.hit { border-color: rgba(52, 211, 153, 0.5); color: var(--ok); }
+    .chip.miss { border-color: rgba(248, 113, 113, 0.45); color: var(--bad); }
+    .checks { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+    .checks label {
+      display: flex; align-items: center; gap: 8px; font-size: 0.85rem; cursor: pointer;
+      background: var(--bg2); padding: 7px 10px; border-radius: 8px; border: 1px solid var(--line);
+    }
+    .note-banner {
+      background: rgba(34, 211, 238, 0.12); border: 1px solid var(--line-s);
+      border-radius: 12px; padding: 10px 14px; margin-bottom: 14px; font-size: 0.88rem; display: none;
+    }
+    .disclaimer {
+      margin-top: 24px; font-size: 0.78rem; color: var(--mut); text-align: center;
+      border-top: 1px solid var(--line); padding-top: 12px;
+    }
+    .ladder-imgs { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin-top: 10px; }
+    .ladder-imgs figure { margin: 0; background: #070b12; border: 1px solid var(--line); border-radius: 8px; padding: 6px; }
+    .ladder-imgs img { width: 100%; height: 120px; object-fit: contain; border-radius: 4px; }
+    .ladder-imgs figcaption { font-size: 0.74rem; color: var(--mut); margin-top: 4px; text-align: center; }
+    .mono { font-family: "JetBrains Mono", monospace; font-size: 0.8rem; word-break: break-all; }
+    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    .split-box { position: relative; width: 100%; max-width: 520px; height: 320px; overflow: hidden; border-radius: 10px; border: 1px solid var(--line); background: #070b12; margin: 0 auto; user-select: none; }
+    .split-box img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+    .split-top { position: absolute; inset: 0; overflow: hidden; width: 50%; border-right: 2px solid var(--acc); }
+    .split-badge { position: absolute; top: 8px; padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; background: rgba(11,15,23,0.85); border: 1px solid var(--line); color: var(--txt); z-index: 3; }
+    .cal-wrap { position: relative; width: 100%; max-width: 520px; margin: 0 auto; background: #070b12; border-radius: 10px; border: 1px solid var(--line); overflow: hidden; }
+    .cal-wrap img { display: block; width: 100%; max-height: 360px; object-fit: contain; }
+    .cal-wrap canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: crosshair; }
+    @media print {
+      body { background: #fff !important; color: #111 !important; }
+      header, nav.tabs, .btn, .pill, input, select, textarea, .hdr-actions { display: none !important; }
+      .panel { display: none !important; }
+      .panel.active { display: block !important; }
+      .card { background: #fff !important; border: 1px solid #ccc !important; box-shadow: none !important; color: #111 !important; }
+    }
+  </style>
+<link rel="stylesheet" href="./css/00-tokens.css">
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <span class="dot"></span>
+        <div>
+          <h1 data-i18n="title">RadiEye Pro Lab</h1>
+          <small data-i18n="subtitle">أدوات التدريب التنافسية: الوضع والإشعاع · القرار السريري · تقرير الأشعة · المشاركة · مزامنة DICOM</small>
+        </div>
+      </div>
+      <div class="hdr-actions">
+        <button id="lang-btn" class="btn" type="button">EN</button>
+        <a class="pill" href="./index.html" data-i18n="nav_3d">← المجسم ثلاثي الأبعاد</a>
+        <a class="pill" href="./dicom-viewer.html" data-i18n="nav_dicom">DICOM Viewer</a>
+      </div>
+    </header>
+
+    <div id="shared-banner" class="note-banner"></div>
+
+    <nav class="tabs" role="tablist">
+      <button type="button" role="tab" data-tab="pos" aria-selected="true" data-i18n="tab_pos">1. محاكي الوضع والأشعة</button>
+      <button type="button" role="tab" data-tab="app" aria-selected="false" data-i18n="tab_app">2. محاكي قرار الطلب السريري</button>
+      <button type="button" role="tab" data-tab="rep" aria-selected="false" data-i18n="tab_rep">3. مدرب الأخطاء وتقرير الأشعة</button>
+      <button type="button" role="tab" data-tab="share" aria-selected="false" data-i18n="tab_share">4. رابط مشاركة بدون سيرفر</button>
+      <button type="button" role="tab" data-tab="sync" aria-selected="false" data-i18n="tab_sync">5. مزامنة DICOM مع الـ 3D</button>
+      <button type="button" role="tab" data-tab="spec" aria-selected="false" data-i18n="tab_spec">6. مسارات التخصصات</button>
+      <button type="button" role="tab" data-tab="osce" aria-selected="false" data-i18n="tab_osce">7. امتحان OSCE / Viva بمؤقت</button>
+      <button type="button" role="tab" data-tab="cmp" aria-selected="false" data-i18n="tab_cmp">8. مقارنة طبيعي/مرضي + قياسات (CTR/Angle)</button>
+    </nav>
+
+    <!-- TAB 1: LIVE POSITIONING & BEAM SIMULATOR -->
+    <section id="tab-pos" class="panel active" role="tabpanel">
+      <div class="grid">
+        <div class="card">
+          <h2 data-i18n="pos_h">إعدادات الوضع والتعريض الإشعاعي</h2>
+          <p class="mut" data-i18n="pos_p">عدّل دوران المريض أو زاوية الأنبوب أو الـ SID وشوف تأثيرها الفوري على جودة الصورة والتقييم التشخيصي.</p>
+          <label class="field">
+            <span class="field-top"><span data-i18n="pos_proj">الإسقاط (Projection)</span></span>
+            <select id="pos-proj">
+              <option value="chest-pa">Chest PA (180 cm SID · 110–125 kVp)</option>
+              <option value="chest-ap">Chest AP Supine (100–120 cm SID · Portable)</option>
+              <option value="lumbar-ap">Lumbar Spine AP (100 cm SID · 75–85 kVp)</option>
+              <option value="wrist-pa">Wrist PA (100 cm SID · 55–65 kVp)</option>
+              <option value="knee-ap">Knee AP (100 cm SID · 65–72 kVp)</option>
+            </select>
+          </label>
+          <label class="field">
+            <span class="field-top"><span data-i18n="pos_rot">دوران المريض (Rotation)</span><span class="field-val" id="v-rot">0°</span></span>
+            <input id="r-rot" type="range" min="-30" max="30" value="0">
+          </label>
+          <label class="field">
+            <span class="field-top"><span data-i18n="pos_ang">زاوية الشعاع المركزي (Tube Angle)</span><span class="field-val" id="v-ang">0°</span></span>
+            <input id="r-ang" type="range" min="-25" max="25" value="0">
+          </label>
+          <label class="field">
+            <span class="field-top"><span data-i18n="pos_sid">المسافة SID</span><span class="field-val" id="v-sid">180 cm</span></span>
+            <input id="r-sid" type="range" min="80" max="200" value="180">
+          </label>
+          <label class="field">
+            <span class="field-top"><span data-i18n="pos_insp">الشهيق / Effort</span><span class="field-val" id="v-insp">95%</span></span>
+            <input id="r-insp" type="range" min="40" max="100" value="95">
+          </label>
+          <div class="row2">
+            <label class="field">
+              <span class="field-top"><span>kVp</span><span class="field-val" id="v-kvp">115</span></span>
+              <input id="r-kvp" type="range" min="45" max="140" value="115">
+            </label>
+            <label class="field">
+              <span class="field-top"><span>mAs</span><span class="field-val" id="v-mas">4</span></span>
+              <input id="r-mas" type="range" min="1" max="40" value="4">
+            </label>
+          </div>
+          <div class="kpis">
+            <div class="kpi"><b id="kpi-mag">1.05×</b><span data-i18n="kpi_mag">معامل التكبير</span></div>
+            <div class="kpi"><b id="kpi-dose">0.017</b><span>mSv (est.)</span></div>
+            <div class="kpi"><b id="kpi-score">96%</b><span data-i18n="kpi_score">جودة الوضع</span></div>
+          </div>
+        </div>
+        <div class="card">
+          <h2 data-i18n="pos_sim">المعاينة الهندسية والتنبيهات التشخيصية</h2>
+          <div class="stage">
+            <svg id="beam-svg" viewBox="0 0 380 250" width="100%" height="250" aria-label="X-ray beam geometry">
+              <defs>
+                <linearGradient id="beamGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.55"/>
+                  <stop offset="100%" stop-color="#22D3EE" stop-opacity="0.08"/>
+                </linearGradient>
+              </defs>
+              <rect x="0" y="0" width="380" height="250" rx="10" fill="#070b12"/>
+              <g id="svg-beam-cone"></g>
+              <rect id="svg-tube" x="18" y="106" width="34" height="38" rx="6" fill="#1e293b" stroke="#22D3EE" stroke-width="2"/>
+              <circle cx="52" cy="125" r="4" fill="#67E8F9"/>
+              <g id="svg-patient"></g>
+              <rect id="svg-detector" x="336" y="40" width="12" height="170" rx="4" fill="#334155" stroke="#94A3B8" stroke-width="1.5"/>
+              <text x="20" y="236" fill="#94A3B8" font-size="11" data-i18n="tube_lbl">Tube</text>
+              <text x="315" y="236" fill="#94A3B8" font-size="11" data-i18n="det_lbl">Detector</text>
+              <text id="svg-info" x="120" y="22" fill="#67E8F9" font-size="11"></text>
+            </svg>
+          </div>
+          <div id="pos-alerts"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: APPROPRIATENESS DECISION SIMULATOR -->
+    <section id="tab-app" class="panel" role="tabpanel">
+      <div class="grid">
+        <div class="card">
+          <h2 data-i18n="app_h">سيناريو الطوارئ — اختر أول فحص</h2>
+          <p class="mut" data-i18n="app_p">مبني مباشرة على بيانات Modality Ladders وجرعات الإشعاع الحقيقية داخل RadiEye.</p>
+          <div class="row2">
+            <label class="field">
+              <span class="field-top"><span data-i18n="app_case">الحالة السريرية</span></span>
+              <select id="app-case"></select>
+            </label>
+            <label class="field">
+              <span class="field-top"><span data-i18n="app_mod">عامل أمان إضافي</span></span>
+              <select id="app-modifier">
+                <option value="none">None / بالغ طبيعي</option>
+                <option value="pregnancy">Pregnancy / حمل مشتبه</option>
+                <option value="renal">Severe Renal Impairment (eGFR &lt; 30)</option>
+                <option value="allergy">Contrast Allergy / حساسية صبغة</option>
+              </select>
+            </label>
+          </div>
+          <div id="app-prompt" class="alert"></div>
+          <h3 data-i18n="app_choose">أي فحص تختاره كخطوة أولى؟</h3>
+          <div id="app-choices" class="choices"></div>
+          <div id="app-result"></div>
+        </div>
+        <div class="card">
+          <h2 data-i18n="app_ladder">التدرج الحقيقي لنفس الحالة (Modality Ladder)</h2>
+          <div id="app-ladder-view" class="mut">اختر فحصاً لتظهر المقارنة والصور الحقيقية.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: SATISFACTION OF SEARCH & STRUCTURED REPORT TRAINER -->
+    <section id="tab-rep" class="panel" role="tabpanel">
+      <div class="grid">
+        <div class="card">
+          <h2 data-i18n="rep_h">مدرب تقرير الأشعة المنظم (Structured Report)</h2>
+          <div class="row2" style="margin-bottom:8px">
+            <input id="rep-search" type="text" placeholder="ابحث عن حالة (مثل: stroke, disc, fracture)...">
+            <select id="rep-mod-filter">
+              <option value="all">كل الفحوصات (All)</option>
+              <option value="ct">CT</option>
+              <option value="mr">MRI</option>
+              <option value="xr">X-ray</option>
+              <option value="us">Ultrasound</option>
+            </select>
+          </div>
+          <label class="field">
+            <span class="field-top"><span data-i18n="rep_case">اختر حالة حقيقية من مكتبة RadiEye</span><span id="rep-count" class="field-val"></span></span>
+            <select id="rep-case"></select>
+          </label>
+          <div class="stage" id="rep-img-box"><span class="mut">Loading case...</span></div>
+          <p class="mut" id="rep-mod"></p>
+          <h3 data-i18n="abcde_h">ABCDE / Satisfaction of Search Checklist</h3>
+          <div class="checks" id="sos-checks">
+            <label><input type="checkbox"> Primary obvious abnormality identified</label>
+            <label><input type="checkbox"> Checked edges, pleura, free air, or second fracture</label>
+            <label><input type="checkbox"> Compared against normal anatomy / contralateral side</label>
+            <label><input type="checkbox"> Ruled out technical artifact / rotation</label>
+          </div>
+        </div>
+        <div class="card">
+          <h2 data-i18n="rep_write">اكتب تقريرك (Viva / Reporting Practice)</h2>
+          <label class="field"><span class="field-top"><span data-i18n="find_h">Findings &amp; Impression</span></span>
+            <textarea id="rep-text" rows="5" placeholder="Describe the key finding, anatomical level, normal comparison, and clinical pearl..."></textarea>
+          </label>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button id="rep-eval" class="btn primary" type="button" data-i18n="rep_eval">تقييم التقرير</button>
+            <button id="rep-reveal" class="btn" type="button" data-i18n="rep_reveal">عرض الإجابة النموذجية</button>
+          </div>
+          <div id="rep-feedback"></div>
+          <hr style="border:none;border-top:1px solid var(--line);margin:16px 0">
+          <h3 data-i18n="err_h">تحدي سريع: أخطاء التصوير (ERR_CASES)</h3>
+          <div id="err-quiz"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: ZERO-SERVER SHAREABLE STATE -->
+    <section id="tab-share" class="panel" role="tabpanel">
+      <div class="grid">
+        <div class="card">
+          <h2 data-i18n="sh_h">إنشاء رابط حالة/وضعية بدون سيرفر</h2>
+          <p class="mut" data-i18n="sh_p">مثالي لمشاركة الزوايا والأسئلة على قنوات Telegram أو جروبات الكلية بدون قاعدة بيانات.</p>
+          <div class="row2">
+            <label class="field"><span class="field-top"><span data-i18n="bdy_l">Body / Sex</span></span>
+              <select id="sh-sex"><option value="male">Male</option><option value="female">Female</option></select>
+            </label>
+            <label class="field"><span class="field-top"><span data-i18n="mod_l">Modality</span></span>
+              <select id="sh-mod"><option value="xr">X-ray</option><option value="ct">CT</option><option value="mr">MRI</option><option value="us">Ultrasound</option></select>
+            </label>
+          </div>
+          <div class="row2">
+            <label class="field"><span class="field-top"><span data-i18n="org_l">Organ ID</span></span>
+              <select id="sh-organ"></select>
+            </label>
+            <label class="field"><span class="field-top"><span data-i18n="slice_l">Slice Depth (%)</span></span>
+              <input id="sh-slice" type="range" min="0" max="100" value="42">
+            </label>
+          </div>
+          <label class="field"><span class="field-top"><span>Educator / Study Group Note (optional)</span></span>
+            <input id="sh-note" type="text" placeholder="e.g. Notice the right costophrenic angle before answering!">
+          </label>
+          <button id="sh-gen" class="btn primary" type="button" data-i18n="sh_gen">توليد الرابط ونسخه</button>
+        </div>
+        <div class="card">
+          <h2 data-i18n="sh_out">الرابط المُولّد والمعاينة</h2>
+          <div id="sh-url" class="alert mono" style="min-height:64px">—</div>
+          <h3 data-i18n="dpp">Decoded Payload Preview</h3>
+          <pre id="sh-json" class="alert mono" style="white-space:pre-wrap;margin:0">{}</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: DICOM-TO-3D PLANE SYNC RECEIVER -->
+    <section id="tab-sync" class="panel" role="tabpanel">
+      <div class="grid">
+        <div class="card">
+          <h2 data-i18n="sy_h">استقبال مزامنة DICOM الحية</h2>
+          <p class="mut" data-i18n="sy_p">افتح DICOM Viewer في تبويب آخر ومرّر الشرائح، وهيتحرك مستوى القطع هنا لحظياً بدون إرسال أي بيانات مريض.</p>
+          <div id="sy-status" class="alert warn">في انتظار إشارة من <code>dicom-viewer.html</code> (أو جرّب الشريط بالأسفل).</div>
+          <label class="field" style="margin-top:14px">
+            <span class="field-top"><span data-i18n="mt">Manual Test / Preview Cut Depth</span><span class="field-val" id="v-sy">40%</span></span>
+            <input id="r-sy" type="range" min="0" max="100" value="40">
+          </label>
+          <label class="field">
+            <span class="field-top"><span data-i18n="plane_l">Plane</span></span>
+            <select id="sy-plane">
+              <option value="axial" data-i18n="ax_l">Axial</option>
+              <option value="coronal" data-i18n="cor_l">Coronal</option>
+              <option value="sagittal" data-i18n="sag_l">Sagittal</option>
+            </select>
+          </label>
+          <div id="sy-organs" class="alert ok"></div>
+        </div>
+        <div class="card">
+          <h2 data-i18n="sy_map">مستوى القطع التشريحي</h2>
+          <div class="stage">
+            <svg id="sync-svg" viewBox="0 0 240 310" width="240" height="310" aria-label="Anatomical cut plane">
+              <rect x="0" y="0" width="240" height="310" rx="12" fill="#070b12"/>
+              <!-- Stylized anatomical silhouette -->
+              <g fill="#162235" stroke="#334155" stroke-width="1.5">
+                <circle cx="120" cy="40" r="22"/>
+                <rect x="108" y="62" width="24" height="16" rx="4"/>
+                <path d="M80 82 Q120 72 160 82 L172 145 L154 148 L150 105 L146 185 L152 292 L126 292 L122 200 L118 200 L114 292 L88 292 L94 185 L90 105 L86 148 L68 145 Z"/>
+              </g>
+              <line id="cut-line" x1="28" y1="124" x2="212" y2="124" stroke="#22D3EE" stroke-width="3" stroke-dasharray="6 3"/>
+              <circle id="cut-dot-l" cx="28" cy="124" r="5" fill="#22D3EE"/>
+              <circle id="cut-dot-r" cx="212" cy="124" r="5" fill="#22D3EE"/>
+              <text id="cut-lbl" x="34" y="116" fill="#67E8F9" font-size="11" font-family="JetBrains Mono, monospace">AXIAL 40%</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+        <!-- TAB 6: SPECIALTY TRACKS -->
+    <section id="tab-spec" class="panel" role="tabpanel">
+      <div class="card">
+        <h2 data-i18n="sp_h">مسارات تخصصات الأشعة (من content/radiology-specialties.json)</h2>
+        <p class="mut" data-i18n="sp_p">خريطة حقيقية للحالات والسلاسل المتاحة حالياً في كل تخصص، والفجوات المطلوبة للمراجعة السريرية.</p>
+        <div id="spec-grid" class="grid" style="margin-top:12px"></div>
+      </div>
+    </section>
+
+    <!-- TAB 7: TIMED OSCE / VIVA SIMULATOR -->
+    <section id="tab-osce" class="panel" role="tabpanel">
+      <div class="grid">
+        <div class="card">
+          <h2 data-i18n="os_h">إعداد امتحان OSCE / Viva</h2>
+          <p class="mut" data-i18n="os_p">امتحان محاكاة بمؤقت حقيقي يسحب حالات من مكتبة RadiEye مع حفظ نتيجتك محلياً.</p>
+          <div class="row2">
+            <label class="field"><span class="field-top"><span>عدد المحطات (Stations)</span></span>
+              <select id="osce-count"><option value="3">3 محطات</option><option value="5" selected>5 محطات</option><option value="8">8 محطات</option></select>
+            </label>
+            <label class="field"><span class="field-top"><span>الزمن لكل محطة</span></span>
+              <select id="osce-sec"><option value="60">60 ثانية</option><option value="90" selected>90 ثانية</option><option value="120">120 ثانية</option></select>
+            </label>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px">
+            <button id="osce-start" class="btn primary" type="button">ابدأ الامتحان</button>
+            <button id="osce-pause" class="btn" type="button" disabled>إيقاف مؤقت</button>
+            <button id="osce-next" class="btn" type="button" disabled>المحطة التالية →</button>
+          </div>
+          <div class="kpis" style="margin-top:14px">
+            <div class="kpi"><b id="osce-timer">00:00</b><span>الوقت المتبقي</span></div>
+            <div class="kpi"><b id="osce-prog">0/0</b><span>المحطة</span></div>
+            <div class="kpi"><b id="osce-score">—</b><span>آخر نتيجة</span></div>
+          </div>
+          <h3>سجل المحاولات السابقة (localStorage)</h3>
+          <div id="osce-history" class="mut">لا توجد محاولات محفوظة بعد.</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+            <button id="osce-export" class="btn" type="button">تصدير نسخة احتياطية (JSON)</button>
+            <label class="btn" style="margin:0;cursor:pointer">استيراد نسخة احتياطية<input id="osce-import" type="file" accept="application/json" style="display:none"></label>
+          </div>
+          <div id="osce-backup-msg" class="mut" style="margin-top:6px"></div>
+        </div>
+        <div class="card">
+          <h2 id="osce-st-title">جاهز للبدء</h2>
+          <div class="stage" id="osce-stage"><span class="mut">اضغط "ابدأ الامتحان" لبدء أول محطة.</span></div>
+          <div id="osce-prompt" style="margin-top:10px"></div>
+          <textarea id="osce-ans" rows="4" placeholder="اكتب إجابتك / انطباعك التشخيصي قبل انتهاء المؤقت..." style="margin-top:10px;display:none"></textarea>
+          <div id="osce-summary" style="margin-top:10px"></div>
+        </div>
+      </div>
+    </section>
+
+        <!-- TAB 8: SPLIT SLIDER COMPARE + ON-IMAGE CALIPER + PRINT STUDY SHEET -->
+    <section id="tab-cmp" class="panel" role="tabpanel">
+      <div class="grid">
+        <div class="card">
+          <h2 data-i18n="cmp_h">مقارنة مباشر: طبيعي vs مرضي (Split Slider)</h2>
+          <p class="mut">اسحب المؤشر لمقارنة التشريح الطبيعي مع الحالة المرضية فوق بعض.</p>
+          <label class="field">
+            <span class="field-top"><span>اختر زوج المقارنة</span></span>
+            <select id="cmp-pair">
+              <option value="pancreas">Pancreas CT: Normal vs Acute Pancreatitis</option>
+              <option value="chest">Chest: Normal Lateral X-ray vs Pneumothorax</option>
+              <option value="knee">Knee: Normal X-ray vs Lumbar/Spine Comparison</option>
+            </select>
+          </label>
+          <div class="split-box" id="split-box">
+            <span class="split-badge" style="left:8px" data-i18n="norm_l">Normal</span>
+            <span class="split-badge" style="right:8px;color:var(--warn)" data-i18n="path_l">Pathology</span>
+            <img id="cmp-img-right" alt="Pathology">
+            <div class="split-top" id="split-top">
+              <img id="cmp-img-left" alt="Normal" style="max-width:none">
+            </div>
+          </div>
+          <label class="field" style="margin-top:10px">
+            <span class="field-top"><span>نسبة المقارنة</span><span id="v-split" class="field-val">50%</span></span>
+            <input id="r-split" type="range" min="0" max="100" value="50">
+          </label>
+        </div>
+        <div class="card">
+          <h2 data-i18n="cal_h">أداة القياسات على الصورة (CTR / Angle)</h2>
+          <div class="row2" style="margin-bottom:8px">
+            <select id="cal-mode">
+              <option value="ctr">Cardiothoracic Ratio (CTR) — 4 نقاط</option>
+              <option value="angle">Angle / Cobb — 4 نقاط (خطان)</option>
+            </select>
+            <select id="cal-case"></select>
+          </div>
+          <div class="cal-wrap" id="cal-wrap">
+            <img id="cal-img" alt="Caliper case">
+            <canvas id="cal-canvas"></canvas>
+          </div>
+          <div id="cal-out" class="alert" style="margin-top:8px">اضغط 4 نقاط على الصورة: أول نقطتين للعرض القلبي (أو الخط الأول)، والتاليتين للعرض الصدري (أو الخط الثاني).</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+            <button id="cal-clear" class="btn" type="button">مسح النقاط</button>
+            <button id="cmp-print" class="btn primary" type="button">طباعة / حفظ PDF (Study Sheet)</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="disclaimer">
+      Shortcuts: <code>1–8</code> tabs · <code>L</code> AR/EN · Educational anatomy &amp; medical imaging training tool only — not for clinical diagnosis or patient care. Uses RadiEye public dataset (<code>data.public.json</code>, <code>content/ladders.json</code>, <code>content/radiation.json</code>).
+    </div>
+  </div>
+
+  <script src="./js/share-state.js"></script>
+  <script>
+  (function () {
+    "use strict";
+    function $(id) { return document.getElementById(id); }
+    function esc(s) {
+      return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+      });
+    }
+
+    var LANG = "ar";
+    var I18N = {
+      ar: {
+        title: "RadiEye Pro Lab",
+        subtitle: "أدوات التدريب التنافسية: الوضع والإشعاع · القرار السريري · تقرير الأشعة · المشاركة · مزامنة DICOM",
+        nav_3d: "← المجسم ثلاثي الأبعاد",
+        nav_dicom: "DICOM Viewer",
+        tube_lbl: "الأنبوب",
+        det_lbl: "الكاشف",
+        abcde_h: "قائمة ABCDE / استيفاء البحث",
+        find_h: "النتائج والانطباع",
+        bdy_l: "الجسم / الجنس",
+        male_l: "ذكر",
+        female_l: "أنثى",
+        mod_l: "وسيلة التصوير",
+        org_l: "معرّف العضو",
+        slice_l: "عمق المقطع (%)",
+        dpp: "معاينة الحمولة المفكوكة",
+        mt: "اختبار يدوي / معاينة عمق القطع",
+        plane_l: "المستوى",
+        ax_l: "محوري",
+        cor_l: "إكليلي",
+        sag_l: "سهمي",
+        norm_l: "طبيعي",
+        path_l: "مرضي",
+        tab_pos: "1. محاكي الوضع والأشعة",
+        tab_app: "2. محاكي قرار الطلب السريري",
+        tab_rep: "3. مدرب الأخطاء وتقرير الأشعة",
+        tab_share: "4. رابط مشاركة بدون سيرفر",
+        tab_sync: "5. مزامنة DICOM مع الـ 3D",
+        pos_h: "إعدادات الوضع والتعريض الإشعاعي",
+        pos_p: "عدّل دوران المريض أو زاوية الأنبوب أو الـ SID وشوف تأثيرها الفوري على جودة الصورة والتقييم التشخيصي.",
+        pos_proj: "الإسقاط (Projection)",
+        pos_rot: "دوران المريض (Rotation)",
+        pos_ang: "زاوية الشعاع المركزي (Tube Angle)",
+        pos_sid: "المسافة SID",
+        pos_insp: "الشهيق / Effort",
+        kpi_mag: "معامل التكبير",
+        kpi_score: "جودة الوضع",
+        pos_sim: "المعاينة الهندسية والتنبيهات التشخيصية",
+        app_h: "سيناريو الطوارئ — اختر أول فحص",
+        app_p: "مبني مباشرة على بيانات Modality Ladders وجرعات الإشعاع الحقيقية داخل RadiEye.",
+        app_case: "الحالة السريرية",
+        app_mod: "عامل أمان إضافي",
+        app_choose: "أي فحص تختاره كخطوة أولى؟",
+        app_ladder: "التدرج الحقيقي لنفس الحالة (Modality Ladder)",
+        rep_h: "مدرب تقرير الأشعة المنظم (Structured Report)",
+        rep_case: "اختر حالة حقيقية من مكتبة RadiEye",
+        rep_write: "اكتب تقريرك (Viva / Reporting Practice)",
+        rep_eval: "تقييم التقرير",
+        rep_reveal: "عرض الإجابة النموذجية",
+        err_h: "تحدي سريع: أخطاء التصوير (ERR_CASES)",
+        sh_h: "إنشاء رابط حالة/وضعية بدون سيرفر",
+        sh_p: "مثالي لمشاركة الزوايا والأسئلة على قنوات Telegram أو جروبات الكلية بدون قاعدة بيانات.",
+        sh_gen: "توليد الرابط ونسخه",
+        sh_out: "الرابط المُولّد والمعاينة",
+        sy_h: "استقبال مزامنة DICOM الحية",
+        sy_p: "افتح DICOM Viewer في تبويب آخر ومرّر الشرائح، وهيتحرك مستوى القطع هنا لحظياً بدون إرسال أي بيانات مريض.",
+        sy_map: "مستوى القطع التشريحي",
+        tab_spec: "6. مسارات التخصصات",
+        tab_osce: "7. امتحان OSCE / Viva بمؤقت",
+        tab_cmp: "8. مقارنة طبيعي/مرضي + قياسات (CTR/Angle)",
+        cmp_h: "مقارنة مباشر: طبيعي vs مرضي (Split Slider)",
+        cal_h: "أداة القياسات على الصورة (CTR / Angle)",
+        sp_h: "مسارات تخصصات الأشعة (من content/radiology-specialties.json)",
+        sp_p: "خريطة حقيقية للحالات والسلاسل المتاحة حالياً في كل تخصص، والفجوات المطلوبة للمراجعة السريرية.",
+        os_h: "إعداد امتحان OSCE / Viva",
+        os_p: "امتحان محاكاة بمؤقت حقيقي يسحب حالات من مكتبة RadiEye مع حفظ نتيجتك محلياً."
+      },
+      en: {
+        title: "RadiEye Pro Lab",
+        subtitle: "Competitive Training Suite: Positioning · Appropriateness · Report Scorer · Shareable State · DICOM Sync",
+        nav_3d: "← 3D Body",
+        nav_dicom: "DICOM Viewer",
+        tube_lbl: "Tube",
+        det_lbl: "Detector",
+        abcde_h: "ABCDE / Satisfaction of Search Checklist",
+        find_h: "Findings &amp; Impression",
+        bdy_l: "Body / Sex",
+        male_l: "Male",
+        female_l: "Female",
+        mod_l: "Modality",
+        org_l: "Organ ID",
+        slice_l: "Slice Depth (%)",
+        dpp: "Decoded Payload Preview",
+        mt: "Manual Test / Preview Cut Depth",
+        plane_l: "Plane",
+        ax_l: "Axial",
+        cor_l: "Coronal",
+        sag_l: "Sagittal",
+        norm_l: "Normal",
+        path_l: "Pathology",
+        tab_pos: "1. Positioning & Beam",
+        tab_app: "2. Appropriateness Sim",
+        tab_rep: "3. SoS & Report Trainer",
+        tab_share: "4. Zero-Server Share",
+        tab_sync: "5. DICOM-to-3D Sync",
+        pos_h: "Positioning & Exposure Controls",
+        pos_p: "Adjust patient rotation, central ray angle, and SID to see instant geometry and diagnostic warnings.",
+        pos_proj: "Projection",
+        pos_rot: "Patient Rotation",
+        pos_ang: "Central Ray Angle",
+        pos_sid: "Source-to-Image Distance (SID)",
+        pos_insp: "Inspiration / Effort",
+        kpi_mag: "Magnification",
+        kpi_score: "Position Score",
+        pos_sim: "Geometry Preview & Diagnostic Warnings",
+        app_h: "Emergency Scenario — Choose First Study",
+        app_p: "Powered directly by RadiEye's real Modality Ladders and radiation dose JSON data.",
+        app_case: "Clinical Scenario",
+        app_mod: "Safety Modifier",
+        app_choose: "Which study would you order first?",
+        app_ladder: "Real Same-Patient / Pathology Ladder",
+        rep_h: "Structured Radiology Report Trainer",
+        rep_case: "Choose a real case from RadiEye",
+        rep_write: "Write Your Findings & Impression",
+        rep_eval: "Evaluate Report",
+        rep_reveal: "Reveal Reference Answer",
+        err_h: "Quick Drill: Positioning Errors (ERR_CASES)",
+        sh_h: "Generate Zero-Server Shareable URL",
+        sh_p: "Built for Telegram channels & study groups — encodes state in the URL hash with no database.",
+        sh_gen: "Generate & Copy Link",
+        sh_out: "Generated URL & Preview",
+        sy_h: "Live DICOM Slice Sync Receiver",
+        sy_p: "Open DICOM Viewer in another tab and scroll slices to move the cut plane here live (no PHI transmitted).",
+        sy_map: "Anatomical Cut Plane",
+        tab_spec: "6. Specialty Tracks",
+        tab_osce: "7. Timed OSCE / Viva",
+        tab_cmp: "8. Split Compare & Caliper",
+        cmp_h: "Normal vs. Pathology Split Slider",
+        cal_h: "On-Image Caliper (CTR / Angle)",
+        sp_h: "Radiology Specialty Tracks (content/radiology-specialties.json)",
+        sp_p: "Live coverage map of existing cases, ladders, and videos per subspecialty plus gaps awaiting review.",
+        os_h: "Timed OSCE / Viva Exam Setup",
+        os_p: "Mock exam with countdown timer pulling real RadiEye cases and saving results locally."
+      }
+    };
+
+    function applyLang(l) {
+      LANG = l;
+      document.documentElement.lang = l;
+      document.documentElement.dir = l === "ar" ? "rtl" : "ltr";
+      $("lang-btn").textContent = l === "ar" ? "EN" : "عربي";
+      document.querySelectorAll("[data-i18n]").forEach(function (el) {
+        var k = el.getAttribute("data-i18n");
+        if (I18N[l][k]) el.textContent = I18N[l][k];
+      });
+    }
+    $("lang-btn").addEventListener("click", function () { applyLang(LANG === "ar" ? "en" : "ar"); updatePos(); });
+    /* the page is Arabic by default, so the dictionary has to be applied once at load as well */
+    applyLang(LANG);
+
+    // Tabs
+    function openTab(id) {
+      document.querySelectorAll("nav.tabs button").forEach(function (b) {
+        b.setAttribute("aria-selected", b.getAttribute("data-tab") === id ? "true" : "false");
+      });
+      document.querySelectorAll(".panel").forEach(function (p) {
+        p.classList.toggle("active", p.id === "tab-" + id);
+      });
+    }
+    document.querySelectorAll("nav.tabs button").forEach(function (b) {
+      b.addEventListener("click", function () { openTab(b.getAttribute("data-tab")); });
+    });
+
+    // Data store
+    var DATA = null, LADDERS = [], RAD = null, SPECS = [];
+    function loadAll() {
+      return Promise.all([
+        fetch("./data.public.json").then(function (r) { return r.json(); }).catch(function () { return {}; }),
+        fetch("./content/ladders.json").then(function (r) { return r.json(); }).catch(function () { return { ladders: [] }; }),
+        fetch("./content/radiation.json").then(function (r) { return r.json(); }).catch(function () { return { studies: [], background: { ukAnnual: 2.1 } }; }),
+        fetch("./content/radiology-specialties.json").then(function (r) { return r.json(); }).catch(function () { return { specialties: [] }; })
+      ]).then(function (res) {
+        DATA = res[0] || {};
+        LADDERS = (res[1] && res[1].ladders) || [];
+        RAD = res[2] || { studies: [], background: { ukAnnual: 2.1 } };
+        SPECS = (res[3] && res[3].specialties) || [];
+        initAppSim();
+        initReportTrainer();
+        initShare();
+        initSpecialties();
+        initOsce();
+        initCompareAndCaliper();
+        applySharedHash();
+      });
+    }
+
+    // ---------- TAB 1: LIVE POSITIONING & BEAM SIMULATOR ----------
+    var PROJ_PRESETS = {
+      "chest-pa": { sid: 180, kvp: 115, mas: 4, baseDose: 0.017, oid: 8, targetKvp: [105, 130], minSid: 150, needsInsp: true },
+      "chest-ap": { sid: 110, kvp: 95, mas: 5, baseDose: 0.02, oid: 18, targetKvp: [85, 110], minSid: 100, needsInsp: true },
+      "lumbar-ap": { sid: 100, kvp: 80, mas: 22, baseDose: 0.7, oid: 14, targetKvp: [72, 88], minSid: 95, needsInsp: false },
+      "wrist-pa": { sid: 100, kvp: 58, mas: 3, baseDose: 0.001, oid: 2, targetKvp: [50, 65], minSid: 95, needsInsp: false },
+      "knee-ap": { sid: 100, kvp: 68, mas: 6, baseDose: 0.005, oid: 6, targetKvp: [60, 75], minSid: 95, needsInsp: false }
+    };
+
+    function updatePos() {
+      var pid = $("pos-proj").value;
+      var p = PROJ_PRESETS[pid] || PROJ_PRESETS["chest-pa"];
+      var rot = parseInt($("r-rot").value, 10);
+      var ang = parseInt($("r-ang").value, 10);
+      var sid = parseInt($("r-sid").value, 10);
+      var insp = parseInt($("r-insp").value, 10);
+      var kvp = parseInt($("r-kvp").value, 10);
+      var mas = parseInt($("r-mas").value, 10);
+
+      $("v-rot").textContent = rot + "°";
+      $("v-ang").textContent = ang + "°";
+      $("v-sid").textContent = sid + " cm";
+      $("v-insp").textContent = insp + "%";
+      $("v-kvp").textContent = kvp;
+      $("v-mas").textContent = mas;
+
+      var mag = sid / Math.max(20, sid - p.oid);
+      var dose = p.baseDose * Math.pow(kvp / p.kvp, 2) * (mas / p.mas) * Math.pow(p.sid / sid, 2);
+      var score = 100;
+      var alerts = [];
+
+      if (Math.abs(rot) > 5) {
+        score -= Math.min(35, Math.abs(rot) * 1.4);
+        alerts.push({
+          t: Math.abs(rot) > 12 ? "bad" : "warn",
+          m: LANG === "ar"
+            ? "دوران المريض " + Math.abs(rot) + "° (" + (rot > 0 ? "يمين" : "يسار") + "): عدم تماثل الترقوة/العظام قد يُشوّه تقييم المنصف أو المفاصل."
+            : "Patient rotated " + Math.abs(rot) + "°: asymmetric clavicles/landmarks may distort mediastinal or joint assessment."
+        });
+      }
+      if (Math.abs(ang) > 8) {
+        score -= Math.min(25, Math.abs(ang));
+        alerts.push({
+          t: "warn",
+          m: LANG === "ar"
+            ? "زاوية الشعاع المركزي " + ang + "° قد تسبب تشوهاً طولياً (Foreshortening/Elongation) إلا إذا كان الإسقاط مخصصاً بزاوية."
+            : "Central ray angle of " + ang + "° may cause elongation or foreshortening unless clinically indicated."
+        });
+      }
+      if (sid < p.minSid) {
+        score -= 22;
+        alerts.push({
+          t: "bad",
+          m: LANG === "ar"
+            ? "SID منخفض (" + sid + " cm): معامل التكبير " + mag.toFixed(2) + "× — يؤدي لتضخم ظاهري للقلب وتقليل الحدة الهندسية."
+            : "Low SID (" + sid + " cm): magnification " + mag.toFixed(2) + "× — causes apparent cardiomegaly and geometric unsharpness."
+        });
+      }
+      if (p.needsInsp && insp < 75) {
+        score -= 20;
+        alerts.push({
+          t: "warn",
+          m: LANG === "ar"
+            ? "شهيق غير كافٍ (" + insp + "%): قد تظهر أقل من 8 أضلاع خلفية مع ازدحام الأوعية القاعدية ومحاكاة تضخم القلب."
+            : "Suboptimal inspiration (" + insp + "%): fewer than 8 posterior ribs visible, crowding basal markings and mimicking cardiomegaly."
+        });
+      }
+      if (kvp < p.targetKvp[0]) {
+        score -= 10;
+        alerts.push({ t: "warn", m: LANG === "ar" ? "kVp أقل من المدى الموصى به — اختراق ضعيف (Under-penetrated) وتباين عالٍ مع جرعة أعلى." : "kVp below recommended range — risk of under-penetration and higher patient dose." });
+      } else if (kvp > p.targetKvp[1]) {
+        score -= 10;
+        alerts.push({ t: "warn", m: LANG === "ar" ? "kVp أعلى من المدى الموصى به — فقدان للتباين (Low contrast / over-penetrated)." : "kVp above recommended range — reduced subject contrast (over-penetrated)." });
+      }
+      if (!alerts.length) {
+        alerts.push({ t: "ok", m: LANG === "ar" ? "وضع وتكوين ممتاز: معامل التكبير منخفض، والـ kVp/SID مناسبين للإسقاط المختار." : "Optimal positioning and exposure parameters for the selected projection." });
+      }
+
+      score = Math.max(0, Math.round(score));
+      $("kpi-mag").textContent = mag.toFixed(2) + "×";
+      $("kpi-dose").textContent = dose < 0.01 ? dose.toFixed(4) : dose.toFixed(3);
+      $("kpi-score").textContent = score + "%";
+
+      $("pos-alerts").innerHTML = alerts.map(function (a) {
+        return '<div class="alert ' + a.t + '">' + esc(a.m) + "</div>";
+      }).join("");
+
+      // Update live SVG geometry
+      var tubeX = Math.max(18, Math.min(180, 336 - sid * 1.55));
+      $("svg-tube").setAttribute("x", String(tubeX));
+      var beamStartX = tubeX + 34;
+      var dy = Math.tan(ang * Math.PI / 180) * (336 - beamStartX);
+      var topY = Math.max(18, 42 + dy);
+      var botY = Math.min(232, 208 + dy);
+      $("svg-beam-cone").innerHTML =
+        '<polygon points="' + beamStartX + ',125 336,' + topY + ' 336,' + botY + '" fill="url(#beamGrad)" />' +
+        '<line x1="' + beamStartX + '" y1="125" x2="336" y2="' + Math.max(20, Math.min(230, 125 + dy)) + '" stroke="#22D3EE" stroke-width="1.5" stroke-dasharray="5 4"/>';
+      var patX = 336 - (p.oid * 2.2) - 42;
+      $("svg-patient").innerHTML =
+        '<g transform="translate(' + (patX + 20) + ',125) rotate(' + rot + ')">' +
+        '<ellipse cx="0" cy="0" rx="22" ry="' + (52 * (0.75 + insp / 400)) + '" fill="#1e293b" stroke="#67E8F9" stroke-width="2"/>' +
+        '<line x1="-14" y1="-22" x2="14" y2="-22" stroke="#FBBF24" stroke-width="2"/>' +
+        '<circle cx="0" cy="8" r="9" fill="#F87171" fill-opacity="0.6"/>' +
+        "</g>";
+      $("svg-info").textContent = "SID " + sid + "cm · Mag " + mag.toFixed(2) + "x · Tube " + ang + "°";
+    }
+    $("pos-proj").addEventListener("change", function () {
+      var p = PROJ_PRESETS[$("pos-proj").value];
+      if (p) {
+        $("r-sid").value = p.sid;
+        $("r-kvp").value = p.kvp;
+        $("r-mas").value = p.mas;
+      }
+      updatePos();
+    });
+    ["r-rot", "r-ang", "r-sid", "r-insp", "r-kvp", "r-mas"].forEach(function (id) {
+      $(id).addEventListener("input", updatePos);
+    });
+    updatePos();
+
+    // ---------- TAB 2: APPROPRIATENESS DECISION SIMULATOR ----------
+    function lookupDose(modText) {
+      var t = String(modText || "").toLowerCase();
+      var studies = (RAD && RAD.studies) || [];
+      if (t.indexOf("mri") >= 0 || t.indexOf("mr ") >= 0 || t.indexOf("ultrasound") >= 0 || t.indexOf("us") >= 0) {
+        return { msv: 0, label: "0 mSv (non-ionizing)" };
+      }
+      var match = null;
+      if (t.indexOf("ctpa") >= 0 || t.indexOf("pulmonary") >= 0) match = studies.find(function (s) { return s.id === "ct-chest" || /chest/i.test(s.name); });
+      else if (t.indexOf("head") >= 0 || t.indexOf("brain") >= 0) match = studies.find(function (s) { return /head|brain/i.test(s.name) && /ct/i.test(s.name); });
+      else if (t.indexOf("ct") >= 0) match = studies.find(function (s) { return /abdo|chest/i.test(s.name) && /ct/i.test(s.name); });
+      else match = studies.find(function (s) { return s.id === "chest-xr"; });
+      if (!match) return { msv: t.indexOf("ct") >= 0 ? 6.0 : 0.02, label: t.indexOf("ct") >= 0 ? "~2–7 mSv (CT range)" : "~0.02 mSv (X-ray)" };
+      var v = typeof match.value === "number" ? match.value : ((match.low + match.high) / 2);
+      return { msv: v, label: v.toFixed(v < 0.1 ? 3 : 2) + " mSv (" + match.name + ")" };
+    }
+
+    function initAppSim() {
+      var sel = $("app-case");
+      if (!LADDERS.length) {
+        sel.innerHTML = "<option>No ladders loaded</option>";
+        return;
+      }
+      sel.innerHTML = LADDERS.map(function (L, i) {
+        return '<option value="' + i + '">' + esc(L.pathology) + "</option>";
+      }).join("");
+      sel.addEventListener("change", renderAppCase);
+      $("app-modifier").addEventListener("change", renderAppCase);
+      renderAppCase();
+    }
+
+    function renderAppCase() {
+      var L = LADDERS[parseInt($("app-case").value, 10) || 0];
+      if (!L) return;
+      var mod = $("app-modifier").value;
+      $("app-prompt").innerHTML = "<b>" + esc(L.pathology) + "</b>" +
+        (mod !== "none" ? '<br><span style="color:var(--warn)">Safety context: ' + esc(mod) + "</span>" : "");
+      $("app-result").innerHTML = "";
+      $("app-choices").innerHTML = (L.steps || []).map(function (st, i) {
+        return '<button type="button" class="choice" data-step="' + i + '">' + esc(st.modality_display || st.modality) + "</button>";
+      }).join("");
+      $("app-choices").querySelectorAll("button").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var idx = parseInt(btn.getAttribute("data-step"), 10);
+          evaluateAppChoice(L, idx, mod);
+        });
+      });
+      $("app-ladder-view").innerHTML = '<div class="ladder-imgs">' + (L.steps || []).map(function (st) {
+        var img = st.file ? "./" + esc(st.file) : "";
+        return "<figure>" + (img ? '<img src="' + img + '" alt="' + esc(st.modality) + '" loading="lazy">' : '<div style="height:120px"></div>') +
+          "<figcaption>" + esc(st.modality_display || st.modality) + "</figcaption></figure>";
+      }).join("") + "</div>";
+    }
+
+    function evaluateAppChoice(L, idx, mod) {
+      var st = L.steps[idx];
+      var d = lookupDose(st.modality_display || st.modality);
+      var ukAnnual = (RAD && RAD.background && RAD.background.ukAnnual) || 2.1;
+      var bgDays = Math.round((d.msv / ukAnnual) * 365);
+      var isBestFirst = idx === 0;
+      var safetyWarn = "";
+      var modLower = String(st.modality_display || st.modality).toLowerCase();
+      if (mod === "pregnancy" && modLower.indexOf("ct") >= 0) {
+        safetyWarn = '<div class="alert bad"><b>Safety Alert (Pregnancy):</b> Ionizing CT requires strict risk/benefit review; prefer Ultrasound or MRI when diagnostically suitable.</div>';
+      } else if ((mod === "renal" || mod === "allergy") && (modLower.indexOf("ctpa") >= 0 || modLower.indexOf("contrast") >= 0 || modLower.indexOf("myelogram") >= 0)) {
+        safetyWarn = '<div class="alert bad"><b>Safety Alert (' + esc(mod) + "):</b> Contrast-enhanced modality requires pre-check/alternative consideration.</div>";
+      }
+      $("app-choices").querySelectorAll("button").forEach(function (b, i) {
+        b.classList.remove("picked-ok", "picked-bad");
+        if (i === idx) b.classList.add(isBestFirst ? "picked-ok" : "picked-bad");
+      });
+      $("app-result").innerHTML =
+        safetyWarn +
+        '<div class="alert ' + (isBestFirst ? "ok" : "warn") + '">' +
+        "<b>" + esc(st.modality_display || st.modality) + "</b> — " +
+        (isBestFirst ? "Typical first-step modality in this ladder." : "Downstream / advanced step — review what the first step misses vs. dose.") +
+        "<br><b>Estimated dose:</b> " + esc(d.label) + (d.msv > 0 ? " (≈ " + bgDays + " days of UK natural background)" : "") +
+        "<br><b>Shows:</b> " + esc(st.shows || "—") +
+        "<br><b>Cannot show:</b> " + esc(st.cannot_show || "—") +
+        (st.wrongly_expected ? "<br><b>Commonly expected wrongly:</b> " + esc(st.wrongly_expected) : "") +
+        "</div>";
+    }
+
+    // ---------- TAB 3: REPORT TRAINER & ERR_CASES ----------
+    var STOP = { the: 1, and: 1, for: 1, with: 1, that: 1, this: 1, from: 1, into: 1, over: 1, are: 1, was: 1, not: 1, its: 1, has: 1, have: 1, both: 1, left: 0, right: 0 };
+    function keywordsOf(txt) {
+      var words = String(txt || "").toLowerCase().replace(/[^a-z0-9\-\s]/g, " ").split(/\s+/);
+      var seen = {}, out = [];
+      words.forEach(function (w) {
+        if (w.length >= 4 && !STOP[w] && !seen[w]) { seen[w] = 1; out.push(w); }
+      });
+      return out.slice(0, 12);
+    }
+
+    function initReportTrainer() {
+      var cases = (DATA && DATA.CASES) || [];
+      var sel = $("rep-case");
+      function populateCases() {
+        var q = ($("rep-search") ? $("rep-search").value : "").trim().toLowerCase();
+        var mf = ($("rep-mod-filter") ? $("rep-mod-filter").value : "all").toLowerCase();
+        var list = [];
+        cases.forEach(function (c, i) {
+          var hay = ((c.title || "") + " " + (c.modality || "") + " " + (c.finding || "")).toLowerCase();
+          var modStr = String(c.modality || "").toLowerCase();
+          var okQ = !q || hay.indexOf(q) >= 0;
+          var okM = mf === "all" ||
+            (mf === "ct" && modStr.indexOf("ct") >= 0) ||
+            (mf === "mr" && (modStr.indexOf("mr") >= 0 || modStr.indexOf("t2") >= 0 || modStr.indexOf("t1") >= 0)) ||
+            (mf === "xr" && (modStr.indexOf("x-ray") >= 0 || modStr.indexOf("radiograph") >= 0 || modStr.indexOf("xr") >= 0)) ||
+            (mf === "us" && (modStr.indexOf("ultrasound") >= 0 || modStr.indexOf("sono") >= 0));
+          if (okQ && okM) list.push({ c: c, i: i });
+        });
+        if ($("rep-count")) $("rep-count").textContent = list.length + "/" + cases.length;
+        sel.innerHTML = list.length
+          ? list.map(function (item) { return '<option value="' + item.i + '">' + esc(item.c.title || ("Case " + (item.i + 1))) + "</option>"; }).join("")
+          : '<option value="-1">لا توجد حالات مطابقة</option>';
+        renderReportCase();
+      }
+      if ($("rep-search")) $("rep-search").addEventListener("input", populateCases);
+      if ($("rep-mod-filter")) $("rep-mod-filter").addEventListener("change", populateCases);
+      sel.addEventListener("change", renderReportCase);
+      populateCases();
+
+      $("rep-eval").addEventListener("click", function () {
+        var c = cases[parseInt(sel.value, 10) || 0];
+        if (!c) return;
+        var kws = keywordsOf((c.finding || "") + " " + (c.pearl || ""));
+        var user = ($("rep-text").value || "").toLowerCase();
+        var hits = [], misses = [];
+        kws.forEach(function (k) { (user.indexOf(k) >= 0 ? hits : misses).push(k); });
+        var pct = kws.length ? Math.round((hits.length / kws.length) * 100) : 0;
+        $("rep-feedback").innerHTML =
+          '<div class="alert ' + (pct >= 50 ? "ok" : "warn") + '">' +
+          "<b>Keyword Coverage: " + pct + "%</b> (" + hits.length + "/" + kws.length + ")<br>" +
+          hits.map(function (k) { return '<span class="chip hit">✓ ' + esc(k) + "</span>"; }).join("") +
+          misses.map(function (k) { return '<span class="chip miss">✗ ' + esc(k) + "</span>"; }).join("") +
+          "</div>";
+      });
+
+      $("rep-reveal").addEventListener("click", function () {
+        var c = cases[parseInt(sel.value, 10) || 0];
+        if (!c) return;
+        $("rep-feedback").innerHTML =
+          '<div class="alert ok"><b>Reference Finding:</b> ' + esc(c.finding || "—") +
+          (c.normalCompare ? "<br><b>Normal Compare:</b> " + esc(c.normalCompare) : "") +
+          (c.pearl ? "<br><b>Teaching Pearl:</b> " + esc(c.pearl) : "") +
+          "</div>";
+      });
+
+      // ERR_CASES quick drill
+      var errs = (DATA && DATA.ERR_CASES) || [];
+      if (errs.length) {
+        var box = $("err-quiz"), cur = 0;
+        function drawErr() {
+          var e = errs[cur % errs.length];
+          box.innerHTML = '<div class="alert"><b>' + esc(e.proj || "Projection") + ":</b> " + esc(e.scenario || "") + "</div>" +
+            '<div class="choices">' + (e.opts || []).map(function (o, i) {
+              return '<button type="button" class="choice" data-ei="' + i + '">' + esc(o) + "</button>";
+            }).join("") + '</div><div id="err-res"></div>';
+          box.querySelectorAll("button[data-ei]").forEach(function (b) {
+            b.addEventListener("click", function () {
+              var i = parseInt(b.getAttribute("data-ei"), 10);
+              var ok = i === e.ans;
+              $("err-res").innerHTML = '<div class="alert ' + (ok ? "ok" : "bad") + '">' +
+                (ok ? "✓ Correct! " : "✗ Not quite. ") + esc(e.why || "") +
+                ' <button type="button" class="btn" id="err-next" style="margin-inline-start:8px;padding:4px 10px">Next →</button></div>';
+              $("err-next").addEventListener("click", function () { cur++; drawErr(); });
+            });
+          });
+        }
+        drawErr();
+      }
+    }
+
+    function renderReportCase() {
+      var cases = (DATA && DATA.CASES) || [];
+      var c = cases[parseInt($("rep-case").value, 10) || 0];
+      if (!c) return;
+      $("rep-img-box").innerHTML = c.src ? '<img src="./' + esc(c.src) + '" alt="' + esc(c.title || "") + '">' : '<span class="mut">No image</span>';
+      $("rep-mod").textContent = (c.modality || "") + (c.source ? " · " + c.source : "");
+      $("rep-feedback").innerHTML = "";
+    }
+
+    // ---------- TAB 4: ZERO-SERVER SHAREABLE STATE ----------
+    function initShare() {
+      var organs = (DATA && DATA.ORGANS) || [];
+      $("sh-organ").innerHTML = organs.map(function (o) {
+        return '<option value="' + esc(o.id) + '">' + esc(o.en || o.id) + "</option>";
+      }).join("");
+      function refreshPreview() {
+        var st = {
+          sex: $("sh-sex").value,
+          mod: $("sh-mod").value,
+          organ: $("sh-organ").value,
+          slice: parseInt($("sh-slice").value, 10),
+          note: $("sh-note").value,
+          tab: "pos"
+        };
+        var url = window.RadiEyeShareState ? window.RadiEyeShareState.buildUrl(st, "./pro-lab.html") : "";
+        $("sh-url").textContent = url;
+        $("sh-json").textContent = JSON.stringify(window.RadiEyeShareState ? window.RadiEyeShareState.sanitizeState(st) : st, null, 2);
+        return url;
+      }
+      ["sh-sex", "sh-mod", "sh-organ", "sh-slice", "sh-note"].forEach(function (id) {
+        $(id).addEventListener("input", refreshPreview);
+        $(id).addEventListener("change", refreshPreview);
+      });
+      $("sh-gen").addEventListener("click", function () {
+        var url = refreshPreview();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(function () {
+            $("sh-gen").textContent = "Copied ✓";
+            setTimeout(function () { $("sh-gen").textContent = I18N[LANG].sh_gen; }, 1600);
+          });
+        }
+      });
+      refreshPreview();
+    }
+
+    function applySharedHash() {
+      if (!window.RadiEyeShareState) return;
+      var st = window.RadiEyeShareState.readFromHash(window.location.hash);
+      if (!st) return;
+      if (st.tab && document.getElementById("tab-" + st.tab)) openTab(st.tab);
+      if (typeof st.slice === "number") updateSyncVisual(st.slice / 100, "axial", "From shared link");
+      if (st.note) {
+        var bn = $("shared-banner");
+        bn.style.display = "block";
+        bn.innerHTML = "<b>Shared Note:</b> " + esc(st.note) + (st.organ ? " · Organ: <code>" + esc(st.organ) + "</code>" : "");
+      }
+    }
+
+    // ---------- TAB 5: DICOM-TO-3D PLANE SYNC ----------
+    function organsAtDepth(pct) {
+      if (pct < 16) return "Head / Brain · Skull, Cerebrum, Cerebellum, Orbits";
+      if (pct < 26) return "Neck · Thyroid, Trachea, Esophagus, Cervical Spine (C1–C7)";
+      if (pct < 44) return "Thorax · Lungs, Heart, Great Vessels, Thoracic Spine (T1–T12)";
+      if (pct < 60) return "Upper/Mid Abdomen · Liver, Spleen, Stomach, Pancreas, Kidneys";
+      if (pct < 72) return "Pelvis · Bowel Loops, Bladder, Sacrum, Iliac Vessels";
+      return "Lower Limb · Femur / Knee / Tibia & Muscle Compartments";
+    }
+
+    function updateSyncVisual(ratio, plane, label) {
+      var pct = Math.max(0, Math.min(100, Math.round(ratio * 100)));
+      var y = Math.round(18 + ratio * 274);
+      $("cut-line").setAttribute("y1", String(y));
+      $("cut-line").setAttribute("y2", String(y));
+      $("cut-dot-l").setAttribute("cy", String(y));
+      $("cut-dot-r").setAttribute("cy", String(y));
+      $("cut-lbl").setAttribute("y", String(Math.max(20, y - 8)));
+      $("cut-lbl").textContent = String(plane || "axial").toUpperCase() + " " + pct + "%";
+      $("v-sy").textContent = pct + "%";
+      $("r-sy").value = String(pct);
+      $("sy-organs").innerHTML = "<b>" + esc(label || "Estimated Level") + " (" + pct + "%):</b> " + esc(organsAtDepth(pct));
+    }
+
+    $("r-sy").addEventListener("input", function () {
+      updateSyncVisual(parseInt($("r-sy").value, 10) / 100, $("sy-plane").value, "Manual Preview");
+    });
+    $("sy-plane").addEventListener("change", function () {
+      updateSyncVisual(parseInt($("r-sy").value, 10) / 100, $("sy-plane").value, "Manual Preview");
+    });
+    updateSyncVisual(0.4, "axial", "Manual Preview");
+
+    try {
+      if (typeof BroadcastChannel === "function") {
+        var bc = new BroadcastChannel("radieye-dicom-sync");
+        bc.addEventListener("message", function (ev) {
+          var d = ev.data;
+          if (d && d.type === "radieye:dicom-slice" && typeof d.ratio === "number") {
+            $("sy-status").className = "alert ok";
+            $("sy-status").textContent = "Live Sync Connected — Slice " + d.slice + "/" + d.total + " (" + String(d.plane || "axial").toUpperCase() + ")";
+            updateSyncVisual(d.ratio, d.plane, "Live DICOM Slice");
+          }
+        });
+      }
+    } catch (_e) {}
+
+
+    // ---------- TAB 6: SPECIALTY TRACKS ----------
+    function initSpecialties() {
+      var grid = $("spec-grid");
+      if (!grid) return;
+      if (!SPECS.length) {
+        grid.innerHTML = '<div class="alert warn">No specialty metadata found.</div>';
+        return;
+      }
+      grid.innerHTML = SPECS.map(function (sp) {
+        var ex = sp.existing || {};
+        var cases = ex.cases || [];
+        var lads = ex.ladders || [];
+        var vids = ex.videos || [];
+        var gaps = sp.gaps || [];
+        var ladBtns = lads.map(function (lid) {
+          return '<button type="button" class="chip hit" style="cursor:pointer" data-jump-lad="' + esc(lid) + '">↗ Ladder: ' + esc(lid) + '</button>';
+        }).join("");
+        var caseBtns = cases.map(function (cn) {
+          return '<button type="button" class="chip" style="cursor:pointer;color:var(--txt)" data-jump-case="' + esc(cn) + '">↗ ' + esc(cn) + '</button>';
+        }).join("");
+        var gapChips = gaps.map(function (g) {
+          return '<span class="chip miss">' + esc(g) + '</span>';
+        }).join("");
+        return '<div class="card" style="background:var(--bg2)">' +
+          '<h3>' + esc(sp.title || sp.id) + '</h3>' +
+          '<div class="mut" style="margin-bottom:6px">Reviewer: ' + esc(sp.reviewer || "Pending") + ' · ' + cases.length + ' cases · ' + lads.length + ' ladders · ' + vids.length + ' videos</div>' +
+          (caseBtns ? '<div>' + caseBtns + '</div>' : '') +
+          (ladBtns ? '<div style="margin-top:4px">' + ladBtns + '</div>' : '') +
+          (gapChips ? '<div style="margin-top:8px"><small class="mut">Gaps to add:</small><br>' + gapChips + '</div>' : '') +
+          '</div>';
+      }).join("");
+
+      grid.querySelectorAll("button[data-jump-lad]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          var lid = b.getAttribute("data-jump-lad");
+          var idx = LADDERS.findIndex(function (L) { return L.id === lid; });
+          if (idx >= 0) {
+            $("app-case").value = String(idx);
+            renderAppCase();
+            openTab("app");
+          }
+        });
+      });
+      grid.querySelectorAll("button[data-jump-case]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          var q = (b.getAttribute("data-jump-case") || "").toLowerCase();
+          var cases = (DATA && DATA.CASES) || [];
+          var idx = cases.findIndex(function (c) { return String(c.title || "").toLowerCase().indexOf(q.split(" ")[0]) >= 0; });
+          if (idx >= 0) {
+            $("rep-case").value = String(idx);
+            renderReportCase();
+            openTab("rep");
+          }
+        });
+      });
+    }
+
+    // ---------- TAB 7: TIMED OSCE / VIVA SIMULATOR ----------
+    var OSCE_KEY = "radieye_osce_history_v1";
+    var osce = { queue: [], idx: 0, secLeft: 0, totalSec: 0, timer: null, paused: false, results: [] };
+
+    function loadOsceHist() {
+      try { return JSON.parse(localStorage.getItem(OSCE_KEY) || "[]"); } catch (_e) { return []; }
+    }
+    function saveOsceHist(entry) {
+      var h = loadOsceHist();
+      h.unshift(entry);
+      h = h.slice(0, 8);
+      try { localStorage.setItem(OSCE_KEY, JSON.stringify(h)); } catch (_e) {}
+      renderOsceHist();
+    }
+    function renderOsceHist() {
+      var h = loadOsceHist();
+      var el = $("osce-history");
+      if (!el) return;
+      if (!h.length) { el.textContent = "لا توجد محاولات محفوظة بعد."; return; }
+      el.innerHTML = h.map(function (x) {
+        return '<div class="alert" style="margin-top:6px;padding:7px 10px"><b>' + esc(x.score + "%") + '</b> · ' + esc(x.stations) + ' محطات · ' + esc(x.date) + '</div>';
+      }).join("");
+      $("osce-score").textContent = h[0].score + "%";
+    }
+    function fmtTime(s) {
+      var m = Math.floor(s / 60), r = s % 60;
+      return (m < 10 ? "0" : "") + m + ":" + (r < 10 ? "0" : "") + r;
+    }
+    function stopOsceTimer() {
+      if (osce.timer) { clearInterval(osce.timer); osce.timer = null; }
+    }
+    function scoreStation(st, text) {
+      var kws = keywordsOf((st.finding || "") + " " + (st.pearl || ""));
+      if (!kws.length) return 0;
+      var low = String(text || "").toLowerCase();
+      var hits = kws.filter(function (k) { return low.indexOf(k) >= 0; }).length;
+      return Math.round((hits / kws.length) * 100);
+    }
+    function drawOsceStation() {
+      stopOsceTimer();
+      if (osce.idx >= osce.queue.length) {
+        var avg = osce.results.length ? Math.round(osce.results.reduce(function (a, b) { return a + b.score; }, 0) / osce.results.length) : 0;
+        $("osce-st-title").textContent = "انتهى الامتحان — النتيجة: " + avg + "%";
+        $("osce-stage").innerHTML = '<div class="alert ok" style="width:100%"><b>OSCE Complete!</b> المتوسط: ' + avg + "% عبر " + osce.queue.length + " محطات.</div>";
+        $("osce-prompt").innerHTML = "";
+        $("osce-ans").style.display = "none";
+        $("osce-pause").disabled = true;
+        $("osce-next").disabled = true;
+        $("osce-timer").textContent = "00:00";
+        $("osce-summary").innerHTML = osce.results.map(function (r, i) {
+          return '<div class="alert ' + (r.score >= 50 ? "ok" : "warn") + '"><b>Station ' + (i + 1) + ": " + esc(r.title) + "</b> — " + r.score + "%<br><small>" + esc(r.ref) + "</small></div>";
+        }).join("");
+        saveOsceHist({ score: avg, stations: osce.queue.length, date: new Date().toLocaleString() });
+        return;
+      }
+      var st = osce.queue[osce.idx];
+      osce.secLeft = osce.totalSec;
+      osce.paused = false;
+      $("osce-st-title").textContent = "محطة " + (osce.idx + 1) + " / " + osce.queue.length;
+      $("osce-prog").textContent = (osce.idx + 1) + "/" + osce.queue.length;
+      $("osce-stage").innerHTML = st.src ? '<img src="./' + esc(st.src) + '" alt="OSCE station">' : '<span class="mut">No image</span>';
+      $("osce-prompt").innerHTML = '<div class="alert"><b>' + esc(st.modality || "Imaging Case") + "</b> — صف أهم علامة مرضية وانطباعك التشخيصي قبل انتهاء الوقت.</div>";
+      $("osce-ans").style.display = "block";
+      $("osce-ans").value = "";
+      $("osce-summary").innerHTML = "";
+      $("osce-pause").disabled = false;
+      $("osce-next").disabled = false;
+      $("osce-timer").textContent = fmtTime(osce.secLeft);
+      osce.timer = setInterval(function () {
+        if (osce.paused) return;
+        osce.secLeft--;
+        $("osce-timer").textContent = fmtTime(Math.max(0, osce.secLeft));
+        if (osce.secLeft <= 0) advanceOsce();
+      }, 1000);
+    }
+    function pushWeakToReviewDb(st) {
+      if (!window.indexedDB || !st || !st.title) return;
+      try {
+        var req = indexedDB.open("radieye-review", 1);
+        req.onupgradeneeded = function () {
+          var db = req.result;
+          if (!db.objectStoreNames.contains("cards")) db.createObjectStore("cards", { keyPath: "id" });
+        };
+        req.onsuccess = function () {
+          var db = req.result;
+          try {
+            var tx = db.transaction("cards", "readwrite");
+            tx.objectStore("cards").put({
+              id: "osce-" + String(st.title).toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 48),
+              organ: st.organ || "",
+              title: st.title,
+              due: Date.now(),
+              interval: 1,
+              source: "pro-lab-osce"
+            });
+          } catch (_e) {}
+        };
+      } catch (_e) {}
+    }
+    function advanceOsce() {
+      var st = osce.queue[osce.idx];
+      if (!st) return;
+      var sc = scoreStation(st, $("osce-ans").value);
+      osce.results.push({ title: st.title || "Case", score: sc, ref: st.finding || "" });
+      if (sc < 50) pushWeakToReviewDb(st);
+      osce.idx++;
+      drawOsceStation();
+    }
+    function initOsce() {
+      renderOsceHist();
+      $("osce-start").addEventListener("click", function () {
+        var cases = ((DATA && DATA.CASES) || []).slice().sort(function () { return Math.random() - 0.5; });
+        var n = Math.min(cases.length, parseInt($("osce-count").value, 10) || 5);
+        osce.queue = cases.slice(0, n);
+        osce.totalSec = parseInt($("osce-sec").value, 10) || 90;
+        osce.idx = 0;
+        osce.results = [];
+        drawOsceStation();
+      });
+      $("osce-pause").addEventListener("click", function () {
+        osce.paused = !osce.paused;
+        $("osce-pause").textContent = osce.paused ? "استئناف" : "إيقاف مؤقت";
+      });
+      $("osce-next").addEventListener("click", advanceOsce);
+
+      var expBtn = $("osce-export"), impIn = $("osce-import"), msgEl = $("osce-backup-msg");
+      if (expBtn) expBtn.addEventListener("click", function () {
+        var data = { app: "RadiEye", version: "v383", exportedAt: new Date().toISOString(), osceHistory: loadOsceHist() };
+        var blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "radieye-osce-backup.json";
+        a.click();
+        setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+        if (msgEl) msgEl.textContent = "تم تصدير النسخة الاحتياطية بنجاح.";
+      });
+      if (impIn) impIn.addEventListener("change", function (ev) {
+        var f = ev.target.files && ev.target.files[0];
+        if (!f || f.size > 512 * 1024) { if (msgEl) msgEl.textContent = "الملف غير صالح أو أكبر من 512 KB."; return; }
+        var rd = new FileReader();
+        rd.onload = function () {
+          try {
+            var obj = JSON.parse(String(rd.result || "{}"));
+            if (!obj || !Array.isArray(obj.osceHistory)) throw new Error("Invalid format");
+            var clean = obj.osceHistory.slice(0, 20).map(function (x) {
+              return { score: Math.max(0, Math.min(100, parseInt(x.score, 10) || 0)), stations: Math.max(1, Math.min(20, parseInt(x.stations, 10) || 1)), date: String(x.date || "").slice(0, 40) };
+            });
+            localStorage.setItem(OSCE_KEY, JSON.stringify(clean));
+            renderOsceHist();
+            if (msgEl) msgEl.textContent = "تم استيراد " + clean.length + " محاولة.";
+          } catch (_e) {
+            if (msgEl) msgEl.textContent = "تعذر قراءة ملف النسخة الاحتياطية.";
+          }
+        };
+        rd.readAsText(f);
+      });
+
+    }
+
+
+    // ---------- TAB 8: SPLIT SLIDER COMPARE + ON-IMAGE CALIPER ----------
+    var CMP_PAIRS = {
+      pancreas: {
+        left: "./img/organs/27_Normal_Pancreas_VS_Pancreatic_Agenesis.webp",
+        right: "./img/organs/82_Akute_exsudative_Pankreatitis_-_CT_axial.webp"
+      },
+      chest: {
+        left: "./img/organs/4_Normal_lateral_chest_radiograph__X-ray_.webp",
+        right: "./assets/ladders/pneumo_ct.webp"
+      },
+      knee: {
+        left: "./img/organs/11_X-ray_of_a_normal_knee_by_lateral_projection.webp",
+        right: "./img/organs/12_AP_lumbar_xray.webp"
+      }
+    };
+    function initCompareAndCaliper() {
+      var pairSel = $("cmp-pair"), splitR = $("r-split");
+      function syncSplitImg() {
+        var box = $("split-box");
+        var li = $("cmp-img-left");
+        if (box && li) li.style.width = box.clientWidth + "px";
+      }
+      function loadPair() {
+        var p = CMP_PAIRS[pairSel.value] || CMP_PAIRS.pancreas;
+        $("cmp-img-left").src = p.left;
+        $("cmp-img-right").src = p.right;
+        syncSplitImg();
+      }
+      pairSel.addEventListener("change", loadPair);
+      splitR.addEventListener("input", function () {
+        var v = parseInt(splitR.value, 10) || 50;
+        $("split-top").style.width = v + "%";
+        $("v-split").textContent = v + "%";
+        syncSplitImg();
+      });
+      window.addEventListener("resize", syncSplitImg);
+      loadPair();
+
+      // Caliper
+      var cases = (DATA && DATA.CASES) || [];
+      var calSel = $("cal-case");
+      calSel.innerHTML = cases.map(function (c, i) { return '<option value="' + i + '">' + esc(c.title || ("Case " + (i + 1))) + "</option>"; }).join("");
+      var pts = [], cv = $("cal-canvas"), ctx = cv.getContext("2d");
+      function resizeCanvas() {
+        var wrap = $("cal-wrap");
+        if (!wrap) return;
+        cv.width = wrap.clientWidth || 480;
+        cv.height = wrap.clientHeight || 320;
+        drawCal();
+      }
+      function loadCalImg() {
+        var c = cases[parseInt(calSel.value, 10) || 0];
+        pts = [];
+        if (c && c.src) $("cal-img").src = "./" + c.src;
+        $("cal-img").onload = resizeCanvas;
+        setTimeout(resizeCanvas, 80);
+        $("cal-out").textContent = "اضغط 4 نقاط على الصورة لحساب القياس.";
+      }
+      function drawCal() {
+        ctx.clearRect(0, 0, cv.width, cv.height);
+        pts.forEach(function (pt, idx) {
+          ctx.fillStyle = idx < 2 ? "#22D3EE" : "#FBBF24";
+          ctx.beginPath(); ctx.arc(pt.x, pt.y, 5, 0, Math.PI * 2); ctx.fill();
+        });
+        if (pts.length >= 2) {
+          ctx.strokeStyle = "#22D3EE"; ctx.lineWidth = 2.5;
+          ctx.beginPath(); ctx.moveTo(pts[0].x, pts[0].y); ctx.lineTo(pts[1].x, pts[1].y); ctx.stroke();
+        }
+        if (pts.length === 4) {
+          ctx.strokeStyle = "#FBBF24"; ctx.lineWidth = 2.5;
+          ctx.beginPath(); ctx.moveTo(pts[2].x, pts[2].y); ctx.lineTo(pts[3].x, pts[3].y); ctx.stroke();
+          var mode = $("cal-mode").value;
+          if (mode === "ctr") {
+            var d1 = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+            var d2 = Math.hypot(pts[3].x - pts[2].x, pts[3].y - pts[2].y);
+            var ctr = d2 > 0 ? (d1 / d2) * 100 : 0;
+            var status = ctr <= 50 ? "Normal PA (≤50%)" : (ctr <= 55 ? "Borderline (50–55%)" : "Enlarged (>55%)");
+            $("cal-out").className = "alert " + (ctr <= 50 ? "ok" : (ctr <= 55 ? "warn" : "bad"));
+            $("cal-out").innerHTML = "<b>CTR ≈ " + ctr.toFixed(1) + "%</b> — " + esc(status) + " (educational estimate)";
+          } else {
+            var a1 = Math.atan2(pts[1].y - pts[0].y, pts[1].x - pts[0].x);
+            var a2 = Math.atan2(pts[3].y - pts[2].y, pts[3].x - pts[2].x);
+            var deg = Math.abs((a1 - a2) * 180 / Math.PI);
+            if (deg > 180) deg = 360 - deg;
+            if (deg > 90) deg = 180 - deg;
+            $("cal-out").className = "alert ok";
+            $("cal-out").innerHTML = "<b>Measured Angle ≈ " + deg.toFixed(1) + "°</b> (acute angle between the two drawn lines)";
+          }
+        }
+      }
+      cv.addEventListener("click", function (ev) {
+        var r = cv.getBoundingClientRect();
+        if (pts.length >= 4) pts = [];
+        pts.push({ x: (ev.clientX - r.left) * (cv.width / r.width), y: (ev.clientY - r.top) * (cv.height / r.height) });
+        drawCal();
+      });
+      $("cal-clear").addEventListener("click", function () { pts = []; drawCal(); $("cal-out").className = "alert"; $("cal-out").textContent = "تم مسح النقاط."; });
+      $("cal-mode").addEventListener("change", drawCal);
+      calSel.addEventListener("change", loadCalImg);
+      $("cmp-print").addEventListener("click", function () { window.print(); });
+      loadCalImg();
+    }
+
+
+    // v391: Keyboard shortcuts (1-8 switch tabs, L toggles AR/EN) when not typing in inputs
+    var TAB_ORDER = ["pos", "app", "rep", "share", "sync", "spec", "osce", "cmp"];
+    document.addEventListener("keydown", function (ev) {
+      var tag = (ev.target && ev.target.tagName) ? ev.target.tagName.toLowerCase() : "";
+      if (tag === "input" || tag === "textarea" || tag === "select" || ev.metaKey || ev.ctrlKey || ev.altKey) return;
+      if (ev.key >= "1" && ev.key <= "8") {
+        var tid = TAB_ORDER[parseInt(ev.key, 10) - 1];
+        if (tid && document.getElementById("tab-" + tid)) openTab(tid);
+      } else if (ev.key === "l" || ev.key === "L") {
+        applyLang(LANG === "ar" ? "en" : "ar");
+        updatePos();
+      }
+    });
+
+    loadAll();
+  })();
+  </script>
+</body>
+</html>
